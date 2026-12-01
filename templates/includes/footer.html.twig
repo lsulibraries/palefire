@@ -25,9 +25,8 @@
  * home page (#ask-question, includes/ask-special.html.twig), which frames
  * itself in gold on arrival (_ask.scss), instead of AskUs.
  *
- * Also at LSU Libraries: `others`, each a building or unit with its
- * hours (`lid`), or a `note` in their place where they would repeat the
- * Today row (Special Collections, under the same roof as Oral History).
+ * Also at LSU Libraries: `others`, each a building or unit with its hours
+ * (`lid`).
  *
  * Content: edit the `footers` map below. `lid` is a LibCal location (the
  * same IDs as hours_locations in utility-panels.html.twig). Social icons
@@ -61,7 +60,7 @@
       phone: '225-578-7439',
       ask: { label: 'Ask the Williams Center'|t, url: oh ~ '#ask' },
       others: [
-        { name: 'Special Collections'|t, note: 'Same building, same hours'|t, url: sc },
+        { name: 'Special Collections'|t, lid: '236', url: sc },
         { name: 'Main Library'|t, lid: '241', url: base_path },
       ],
       links: [
@@ -185,15 +184,11 @@
         {% for other in f.others %}
           <div class="pf-footer__other-item">
             <p class="pf-footer__other-name"><a href="{{ other.url }}">{{ other.name }}</a></p>
-            {% if other.lid %}
-              <p class="pf-footer__hours pf-footer__hours--other" data-pf-footer-lid="{{ other.lid }}">
-                <span class="pf-footer__dot" aria-hidden="true"></span>
-                <span data-pf-hours-status>{{ 'Hours'|t }}</span>
-                <span class="pf-footer__today" data-pf-hours-today></span>
-              </p>
-            {% else %}
-              <p class="pf-footer__hours--other">{{ other.note }}</p>
-            {% endif %}
+            <p class="pf-footer__hours pf-footer__hours--other" data-pf-footer-lid="{{ other.lid }}">
+              <span class="pf-footer__dot" aria-hidden="true"></span>
+              <span data-pf-hours-status>{{ 'Hours'|t }}</span>
+              <span class="pf-footer__today" data-pf-hours-today></span>
+            </p>
           </div>
         {% endfor %}
       </div>

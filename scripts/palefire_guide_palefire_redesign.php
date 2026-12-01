@@ -1403,7 +1403,7 @@ HTML),
 HTML),
   $text('Mon Dec 1: Special Collections in the Oral History footer', <<<'HTML'
 <ul>
-<li>The footer on Oral History pages now lists Special Collections under “Also at LSU Libraries,” above the Main Library, noting it’s in the same building with the same hours.</li>
+<li>The footer on Oral History pages now lists Special Collections under “Also at LSU Libraries,” above the Main Library, each with today’s hours.</li>
 </ul>
 HTML),
 ]);
