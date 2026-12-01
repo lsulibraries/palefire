@@ -369,6 +369,11 @@ html#{$pf-themed} .pf-footer {
   color: var(--bs-secondary-color);
 }
 
+// Two or more (Oral History: Special Collections, then the Main Library).
+.pf-footer__other-item + .pf-footer__other-item {
+  margin-top: 1rem;
+}
+
 .pf-footer__other-name {
   color: var(--bs-emphasis-color);
   font-weight: $font-weight-medium;
