@@ -136,7 +136,7 @@ $intro = '<p>What the new search page, Combined Search, covers, what\'s finished
 
 $section('Status at a glance', [
   $text(NULL, <<<'HTML'
-<p><strong>Status as of Thu 12 Nov 2026:</strong> the first build is running on production at /v2/search and searches real content in all four modes. The Special Collections hero search now opens it, with All sources: the Catalog (set to Special Collections), Special Collections Guides and PDF Finding Aids. The header's Search drawer opens it too, starting on the section you're in. A search for hours starts with today's hours. The site's other search forms still go to the old page. Catalog rows now show where each copy is, and a shelf with several boxes or volumes lists each one with its own request. The look of the result rows may still change: a second round of designs is waiting for a decision. Research now has a Journals section, and a search for a journal by name shows that journal first. Oral histories is a source of its own beside PDF Finding Aids, with a list of every series under it, and its own section in Special Collections. An interview no longer shows a second time as its Catalog record. Results now arrive with some motion, the term searched is set large over them, and a search that finds nothing suggests searches to try and shows a piece from the collections.</p>
+<p><strong>Status as of Tue 1 Dec 2026:</strong> the first build is running on production at /v2/search and searches real content in all four modes. The Special Collections hero search now opens it, with All sources: the Catalog (set to Special Collections), Special Collections Guides and PDF Finding Aids. The header's Search drawer opens it too, starting on the section you're in. A search for hours starts with today's hours. The site's other search forms still go to the old page. Catalog rows now show where each copy is, and a shelf with several boxes or volumes lists each one with its own request. The look of the result rows may still change: a second round of designs is waiting for a decision. Research now has a Journals section, and a search for a journal by name shows that journal first. Oral histories is a source of its own beside PDF Finding Aids, with a list of every series under it, and its own section in Special Collections. An interview no longer shows a second time as its Catalog record. Results now arrive with some motion, the term searched is set large over them, and a search that finds nothing suggests searches to try and shows a piece from the collections.</p>
 HTML, 'callout'),
   $status('Where each stage stands', [
     ['done', 'Review of the current search', 'The one_search module, its 11 Views, the search index and the connector modules are read.'],
@@ -456,6 +456,14 @@ HTML),
 <li>News and Notes results now start with the newest story, by each article’s date. Sorted by relevance, a search for library opened with posts from 2017 and 2021 ahead of this month’s.</li>
 <li>Its section under All is newest first too, and so is its Show all list. Relevance and Oldest first are still in the Sort menu, and a sort someone chooses stays through new searches.</li>
 <li>Every other source still starts on Relevance.</li>
+</ul>
+HTML),
+  $text('Tue Dec 1: Staff feedback on phrases and requests', <<<'HTML'
+<ul>
+<li>Quoted phrases now work in finding aids, oral histories and library pages, not just in the Catalog: "Mississippi River Commission" finds those words together and in that order. Before, it found every finding aid with the three words anywhere, which is why "artists’ books" brought up 60. Case and punctuation between the words don’t matter. Search tips now says so.</li>
+<li>Request to view opens in a new tab, so the list of boxes stays open while you fill in the request form.</li>
+<li>Copies kept in the Vault (call numbers starting VAULT) no longer offer Request to view.</li>
+<li>The Book Arts Collection guide didn’t appear under Special Collections Guides because it isn’t tagged Special Collections on the guides site. Adding the tag there brings it in; nothing changes in the search.</li>
 </ul>
 HTML),
 ]);

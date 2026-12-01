@@ -1378,6 +1378,11 @@ HTML),
 <li>Most pictures are new copies from the exhibition’s 2011 scans, two and a half times the old pages’ size. The corrections and each picture’s source are in the Special Collections Exhibitions guide.</li>
 </ul>
 HTML),
+  $text('Tue Dec 1: Combined Search feedback', <<<'HTML'
+<ul>
+<li>Combined Search acted on the first staff feedback: quoted phrases now find their exact words in finding aids, oral histories and library pages; Request to view opens in a new tab; and Vault copies can no longer be requested.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
