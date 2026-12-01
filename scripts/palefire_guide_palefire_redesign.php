@@ -1383,6 +1383,12 @@ HTML),
 <li>Combined Search acted on the first staff feedback: quoted phrases now find their exact words in finding aids, oral histories and library pages; Request to view opens in a new tab; and Vault copies can no longer be requested.</li>
 </ul>
 HTML),
+  $text('Mon Dec 1: Reach out stays on the page', <<<'HTML'
+<ul>
+<li>On the Oral History homepage, “Reach out” in the Quick Start now opens the Ask us tab and highlights the question form, as it does on Special Collections, instead of sending you to the AskUs site.</li>
+<li>“Listen at Hill” now says Reading Room instead of Room 201.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

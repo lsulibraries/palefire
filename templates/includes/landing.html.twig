@@ -713,11 +713,12 @@
         {% else %}
           <p class="pf-quick-guide__intro">{{ 'Special Collections materials don’t circulate. Choose one of <strong>three ways</strong> to start: see it in the Reading Room (A), order a digital copy (B), or have a librarian help you find what you need first (C).'|t }}</p>
         {% endif %}
-        {# "Reach out" glides to the question form in the Ask Special
-           Collections section (includes/ask-special.html.twig: further
-           down, or in the Ask us tab, which opens for it), which frames
-           itself in gold, as the footer's Ask link does (js/footer.js). #}
-        {% include '@palefire/includes/guide-request-paths.html.twig' with { uid: quick_id, img_base: file_url(directory) ~ '/images/guides/special-collections/', ask_href: oral_history ? 'https://askus.lib.lsu.edu/search/?t=0&g=12395' : '#ask-question', unit: hero_unit } only %}
+        {# "Reach out" glides to the question form in the Ask section
+           (includes/ask-special.html.twig: further down, or in the Ask us
+           tab, which opens for it; on Oral History the Williams Center's),
+           which frames itself in gold, as the footer's Ask link does
+           (js/footer.js). #}
+        {% include '@palefire/includes/guide-request-paths.html.twig' with { uid: quick_id, img_base: file_url(directory) ~ '/images/guides/special-collections/', ask_href: '#ask-question', unit: hero_unit } only %}
         {# Phones: the paths fold to their first option under a fade, and
            this shows the rest (js/palefire.js; without it, all show). #}
         <button type="button" class="pf-quick-guide__expand" aria-expanded="true">{{ 'Show all steps'|t }}</button>

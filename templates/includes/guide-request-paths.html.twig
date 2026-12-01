@@ -113,7 +113,7 @@
 {# Oral History's three ways (unit 'oral_history', from the landing hero on
    /v2/oralhistory): A listens online, B orders a copy as Special
    Collections does (B above, renamed), C meets the Williams Center's staff
-   in Room 201 at Hill. #}
+   at Hill (listening in the Reading Room). #}
 {% if unit|default('') == 'oral_history' %}
   {% set paths = [
     {
@@ -137,7 +137,7 @@
       stops: [
         { icon: 'comments-alt', label: 'Reach out'|t, note: 'AskUs or email'|t, href: ask_href|default('https://askus.lib.lsu.edu/search/?t=0&g=12395') },
         { icon: 'calendar-check', label: 'Book a time'|t, note: 'By appointment'|t },
-        { icon: 'headphones-alt', label: 'Listen at Hill'|t, note: 'Room 201'|t },
+        { icon: 'headphones-alt', label: 'Listen at Hill'|t, note: 'Reading Room'|t },
       ],
     },
   ] %}
