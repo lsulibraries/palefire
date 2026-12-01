@@ -1381,6 +1381,7 @@ HTML),
   $text('Tue Dec 1: Combined Search feedback', <<<'HTML'
 <ul>
 <li>Combined Search acted on the first staff feedback: quoted phrases now find their exact words in finding aids, oral histories and library pages; Request to view opens in a new tab; and Vault copies can no longer be requested.</li>
+<li>Results found by a phrase now highlight the phrase itself and show the passage where it appears.</li>
 </ul>
 HTML),
   $text('Mon Dec 1: Reach out stays on the page', <<<'HTML'

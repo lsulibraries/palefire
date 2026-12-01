@@ -466,6 +466,11 @@ HTML),
 <li>The Book Arts Collection guide didn’t appear under Special Collections Guides because it isn’t tagged Special Collections on the guides site. Adding the tag there brings it in; nothing changes in the search.</li>
 </ul>
 HTML),
+  $text('Tue Dec 1: Phrases highlighted as phrases', <<<'HTML'
+<ul>
+<li>Results found by a quoted phrase now highlight the phrase itself, not each of its words wherever they fall, and a finding aid’s Found in the PDF shows the passage where the phrase is. Before, "Mississippi River Commission" found the right 7 finding aids but still highlighted "river" and "commission" in other places, so it looked unchanged.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
