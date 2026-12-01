@@ -569,14 +569,21 @@
               {% set map_page = hero_unit ? '' : hero_map_banner.url %}
               {% set map_out = not toc_hours_id and not map_page and visit.maps_url %}
               <a class="pf-hero-banner__link" href="{{ toc_hours_id ? '#' ~ toc_hours_id : (map_page ?: (visit.maps_url ?: '#' ~ (toc_map_id ?: hero_map_banner.anchor))) }}"{% if map_out %} target="_blank" rel="noopener"{% endif %}>
-                <span class="pf-hero-banner__media pf-hero-banner__media--map" aria-hidden="true">
-                  <span class="pf-hero-banner__photo"></span>
-                  <span class="pf-hero-banner__map">
+                {# Special Collections (hero_map_banner.campus): Hill from
+                   the outside among its neighbors, no photo in hand. #}
+                {% if hero_map_banner.campus %}
+                  {{ attach_library('palefire/campus-map') }}
+                {% endif %}
+                <span class="pf-hero-banner__media pf-hero-banner__media--map{{ hero_map_banner.campus ? ' pf-hero-banner__media--campus' }}" aria-hidden="true">
+                  {% if not hero_map_banner.campus %}
+                    <span class="pf-hero-banner__photo"></span>
+                  {% endif %}
+                  <span class="pf-hero-banner__map{{ hero_map_banner.campus ? ' pf-hero-banner__map--campus' }}">
                     {% include hero_map_banner.template with { uid: input_id ~ '-banner-map', spaces: hero_map_banner.spaces, static: true, lit: hero_map_banner.lit } only %}
                   </span>
                 </span>
                 <span class="pf-hero-banner__text">
-                  <span class="pf-hero-banner__label">{{ 'Floor @n · @building'|t({ '@n': hero_map_banner.floor, '@building': hero_map_banner.building }) }}</span>
+                  <span class="pf-hero-banner__label">{{ hero_map_banner.campus ? 'LSU campus · Northwest of the Quad'|t : 'Floor @n · @building'|t({ '@n': hero_map_banner.floor, '@building': hero_map_banner.building }) }}</span>
                   <span class="pf-hero-banner__title">{{ 'Find us: @room'|t({ '@room': hero_map_banner.title }) }}{% if map_out %}<span class="visually-hidden">{{ ', directions (opens in a new tab)'|t }}</span>{% endif %}</span>
                 </span>
               </a>
@@ -1073,6 +1080,13 @@
         external: true,
       } : {}) }}
       {% include '@palefire/includes/visit-strip.html.twig' with { visit: visit, visit_id: input_id ~ '-visit', indexed: true } only %}
+      {# The campus banner's drawing (hero_map_banner.campus) is made from
+         OpenStreetMap data, whose license (ODbL) asks for a credit near
+         it: here, where the banner links, legible rather than in the
+         drawing at 4 px. #}
+      {% if hero_map_banner.campus|default(false) %}
+        <p class="pf-cm-credit">{{ 'Campus map data © <a href="@url">OpenStreetMap</a> contributors'|t({ '@url': 'https://www.openstreetmap.org/copyright' }) }}</p>
+      {% endif %}
     </div>
   {% elseif visit and not hero %}
     {% include '@palefire/includes/visit-strip.html.twig' with { visit: visit, visit_id: input_id ~ '-visit', indexed: false } only %}

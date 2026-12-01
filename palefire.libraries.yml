@@ -763,3 +763,12 @@ exhibit-bio:
     - core/once
     - palefire/viewer
     - palefire/exhibition
+
+# Hill on campus: the Special Collections "Find us" banner's drawing
+# (includes/hill-campus-map.svg.twig, scss/campus-map.scss). Attached by
+# includes/landing.html.twig only when the campus banner renders.
+campus-map:
+  version: 1.0.0
+  css:
+    component:
+      css/campus-map.css: {}

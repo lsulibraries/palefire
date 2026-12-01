@@ -1395,6 +1395,12 @@ HTML),
 <li>The Oral History homepage now says the Reading Room at Hill everywhere it mentions where to listen or meet for a consultation (it said Room 201 in two places).</li>
 </ul>
 HTML),
+  $text('Tue Dec 1: Hill on the campus map', <<<'HTML'
+<ul>
+<li>The Special Collections homepage now opens its right-hand column with a small campus map, “Find us: Hill Memorial”: Hill drawn from the outside in gold among Allen, Peabody, Main Library, the Quad and the Campus Mounds, in the same style as the Oral History floor map. It links down to Hours and directions.</li>
+<li>The map is made from OpenStreetMap data, credited under Hours and directions.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

@@ -1315,6 +1315,9 @@ function palefire_preprocess_paragraph__news_events(array &$variables): void {
  *   (url), the unit's homepage having no Rooms and access section
  *   (palefire_preprocess_paragraph__landing_hero(), _palefire_hero_rules()). Keys: template, spaces (every room, none a
  *   link), lit, title, floor, building, anchor, url.
+ * A hero whose map is Hill's with no room marked here (Special Collections,
+ * /v2/special) gets the campus banner instead: campus TRUE, Hill among its
+ * neighbors (includes/hill-campus-map.svg.twig), hero_unit ''.
  *
  * @return array
  *   ['hero_unit' => string, 'hero_map_banner' => ?array].
@@ -1326,10 +1329,32 @@ function _palefire_hero_map_banner(ParagraphInterface $paragraph, array &$variab
     return $none;
   }
   $here = trim((string) $map->get('field_map_here')->value);
+  $building = ($map->hasField('field_map_building') ? $map->get('field_map_building')->value : NULL) ?: (string) array_key_first(palefire_buildings());
+  // Hill's own homepage (Special Collections: its map is Hill's, with no
+  // room marked here): the building from the outside among its neighbors,
+  // Hill lit (includes/hill-campus-map.svg.twig, made by
+  // build/hill-campus-map/build.js). The page has Rooms and access, so the
+  // banner links down to Hours and directions as Oral History's does.
+  if ($here === '' && $building === 'hill_memorial') {
+    CacheableMetadata::createFromRenderArray($variables)->addCacheableDependency($map)->applyTo($variables);
+    return [
+      'hero_unit' => '',
+      'hero_map_banner' => [
+        'template' => '@palefire/includes/hill-campus-map.svg.twig',
+        'campus' => TRUE,
+        'spaces' => [],
+        'lit' => '',
+        'title' => 'Hill Memorial',
+        'floor' => '',
+        'building' => 'Hill Memorial Library',
+        'anchor' => '',
+        'url' => '',
+      ],
+    ];
+  }
   if ($here === '') {
     return $none;
   }
-  $building = ($map->hasField('field_map_building') ? $map->get('field_map_building')->value : NULL) ?: (string) array_key_first(palefire_buildings());
   $built = _palefire_building_map($building, $here, $map);
   if (!$built) {
     return $none;
