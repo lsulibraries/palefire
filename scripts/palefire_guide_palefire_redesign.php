@@ -1390,6 +1390,11 @@ HTML),
 <li>“Listen at Hill” now says Reading Room instead of Room 201.</li>
 </ul>
 HTML),
+  $text('Mon Dec 1: Reading Room throughout', <<<'HTML'
+<ul>
+<li>The Oral History homepage now says the Reading Room at Hill everywhere it mentions where to listen or meet for a consultation (it said Room 201 in two places).</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
