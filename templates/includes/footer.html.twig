@@ -89,17 +89,19 @@
       place: { name: 'Hill Memorial Library'|t, query: 'Hill Memorial Library, Baton Rouge, LA' },
       phone: '225-578-6544',
       ask: { label: 'Ask Special Collections'|t, url: sc ~ '#ask-question' },
-      others: [{ name: 'Main Library'|t, lid: '241', url: base_path }],
+      others: [
+        { name: 'T. Harry Williams Center for Oral History'|t, lid: '236', url: oh },
+        { name: 'Main Library'|t, lid: '241', url: base_path },
+      ],
       links: [
         { title: 'Visit'|t, items: [
           { label: 'How to use Special Collections'|t, url: sc ~ '/guides/special-collections' },
           { label: 'Special Collections account'|t, url: 'https://specialcollections.lib.lsu.edu/logon' },
-          { label: 'Reading room policies'|t, url: 'https://lib.lsu.edu/visitsc#scpolicies' },
-          { label: 'All library hours'|t, url: 'https://lsu.libcal.com/hours' },
+          { label: 'Quiet study at Hill'|t, url: sc ~ '/quietstudy' },
         ] },
         { title: 'Explore'|t, items: [
           { label: 'Special Collections home'|t, url: sc },
-          { label: 'Audubon digital exhibition'|t, url: 'https://lib.lsu.edu/v2/exhibitions/audubon' },
+          { label: 'University Archives'|t, url: sc ~ '/universityarchives' },
           { label: 'Louisiana Digital Library'|t, url: 'https://louisianadigitallibrary.org/' },
         ] },
       ],

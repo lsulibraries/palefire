@@ -1406,6 +1406,11 @@ HTML),
 <li>The footer on Oral History pages now lists Special Collections under “Also at LSU Libraries,” above the Main Library, each with today’s hours.</li>
 </ul>
 HTML),
+  $text('Mon Dec 1: Oral History and University Archives in the Special Collections footer', <<<'HTML'
+<ul>
+<li>The footer on Special Collections pages now lists the Williams Center for Oral History beside the Main Library, and links to University Archives and the Quiet Study room in place of the reading room policies, all library hours and the Audubon exhibition.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

@@ -190,6 +190,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-01:** Special Collections footer content: `others` Oral History (236), Main Library (241); Visit adds Quiet study at Hill (`/v2/special/quietstudy`); Explore adds University Archives (`special_root ~ '/universityarchives'`).
 - **2026-12-01:** Footer, Also at LSU Libraries: `others` (a list) in place of `other`; each `.pf-footer__other-item` holds `__other-name` and its hours line (`lid`); `.pf-footer__other-item + .pf-footer__other-item` 1rem apart. Oral History: Special Collections (236), then the Main Library (241).
 - **2026-12-01:** Campus map banner (`.pf-cm`, `scss/campus-map.scss`): tokens `--pf-cm-surface` (the column’s wash), `--pf-cm-ink` (`--pf-map-ink`), `--pf-cm-line` 56%, `--pf-cm-dim` 24%, `--pf-cm-lawn` 13% and `--pf-cm-tree` 30% of the ink, `--pf-cm-floor` (`--pf-map-floor-ink`), `--pf-cm-accent` (`--pf-map-hover`). Names in drawing units: standing 19 (Hill 24), lying 16, on a 5px halo of the surface. `.pf-hero-banner__map--campus` padding 4% 0 34%. `.pf-cm-credit`: the OpenStreetMap credit under Hours and directions, .75rem at 72% of the text color.
 - **2026-11-25:** Stage player (`.pf-viewer--exhibit.is-staged .pf-exhibit-object__body .pf-audio`, from lg): `top: auto` with `position: relative`, so the sticky offset no longer shifts it over the credit.
