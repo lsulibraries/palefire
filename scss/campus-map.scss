@@ -242,6 +242,16 @@
         font-size: 15px;
         letter-spacing: .26em;
       }
+
+      // The street a step under the buildings: smaller (16 to 13 units,
+      // about 9 px) and in the outlines' gray (56%, still about 5:1 on the
+      // column), so it reads as the road's name, not a third place beside
+      // Hill's. Hill's gold, the buildings, then the street.
+      .pf-cm-street {
+        font-size: 13px;
+        letter-spacing: .2em;
+        fill: var(--pf-cm-line);
+      }
     }
   }
 }

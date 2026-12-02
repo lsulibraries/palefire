@@ -1504,6 +1504,7 @@ HTML),
 <li>A large area northeast of Hill was being shaded like a lawn, which drew a stray diagonal band across the top of the map. That shading is gone.</li>
 <li>On Special Collections and Oral History, the right-hand column no longer has a panel sliding across it as the page opens, so the map draws itself in where you can see it. A soft shadow now runs down the column’s left edge, as if the main side lies on top of it. It is barely there where the words start, so they are just as easy to read.</li>
 <li>That shadow is now longer and fainter, so it melts into the column instead of showing as a dark stripe, and it fades out toward the bottom instead of ending in a straight line. The map itself is also less faded: it stays at full strength down past the “Find us” title and is lighter near the top.</li>
+<li>On computers the street name on the map, Field House Drive, is smaller and a quieter gray, so it reads as the road’s name instead of crowding Hill Memorial’s label. It stays on the map because it is the street people use to drive up or be dropped off.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faster moves between big pages', <<<'HTML'
