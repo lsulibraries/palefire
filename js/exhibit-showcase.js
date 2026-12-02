@@ -248,14 +248,24 @@
     // an exhibition's own end band, on that exhibition): the rail set
     // there at once, without a glide, and nothing announced (the reader
     // has not moved it).
+    // Measured with every other component, then set, once the band is
+    // drawn (Drupal.palefireMeasureShown, palefire.js). Until then the
+    // first canvas is the shown one, as printed.
     const start = Math.max(0, Math.min(total - 1, parseInt(region.dataset.pfShowcaseStart, 10) || 0));
-    if (start) {
-      const x = Math.min(maxScroll(), offset(start));
-      rail.scrollTo({ left: rtl() ? -x : x, behavior: 'instant' });
-      current = start;
-      said = start;
-    }
-    show(start || indexAt());
+    Drupal.palefireMeasureShown(rail, () => {
+      if (start) {
+        const x = Math.min(maxScroll(), offset(start));
+        return { k: start, left: rtl() ? -x : x };
+      }
+      return { k: indexAt(), left: null };
+    }, (first) => {
+      if (first.left !== null) {
+        rail.scrollTo({ left: first.left, behavior: 'instant' });
+        current = start;
+        said = start;
+      }
+      show(first.k);
+    });
     if ('IntersectionObserver' in window) {
       const watch = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {

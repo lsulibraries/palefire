@@ -82,12 +82,9 @@
       return;
     }
 
-    const tick = () => {
-      if (!stage.isConnected) {
-        window.clearInterval(timer);
-        return;
-      }
-      if (getComputedStyle(stage).display !== 'grid') {
+    const staged = () => getComputedStyle(stage).display === 'grid';
+    const step = (grid) => {
+      if (!grid) {
         return;
       }
       if (!wrap || !button || still()) {
@@ -115,13 +112,26 @@
         rest();
       }
     };
+    const tick = () => {
+      if (!stage.isConnected) {
+        window.clearInterval(timer);
+        return;
+      }
+      step(staged());
+    };
 
     if (wrap) {
       wrap.addEventListener('playing', () => { playing = true; }, { capture: true, once: true });
     }
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(stage);
     timer = window.setInterval(tick, TICK);
-    tick();
+    // The first step with every other component's first measurement
+    // (palefire.js), not between their changes.
+    Drupal.palefireMeasure(staged, (grid) => {
+      if (stage.isConnected) {
+        step(grid);
+      }
+    });
   };
 
   const cue = (stage) => {
@@ -141,20 +151,28 @@
       calm.abort();
       button.classList.add('is-away');
     };
-    const away = () => {
+    // 'gone' (its job done), 'away' (the page has moved) or 'here'.
+    const where = () => {
       if (!button.isConnected) {
-        retire();
-        return;
+        return 'gone';
       }
       const moved = window.scrollY > AT_TOP;
       // Runs on every scroll event: positions from palefire.js's cache, so
       // it never makes the browser lay out the page mid-scroll.
       if (moved && Drupal.palefireLayout.top(next) <= Drupal.palefireLayout.scrollPadding() + 2) {
-        retire();
-        return;
+        return 'gone';
       }
-      button.classList.toggle('is-away', moved);
+      return moved ? 'away' : 'here';
     };
+    const settle = (state) => {
+      if (state === 'gone') {
+        retire();
+      }
+      else {
+        button.classList.toggle('is-away', state === 'away');
+      }
+    };
+    const away = () => settle(where());
     window.addEventListener('scroll', away, { passive: true, signal: stop.signal });
     button.addEventListener('click', () => {
       retire();
@@ -188,7 +206,9 @@
       window.addEventListener(type, wait, { passive: true, signal: calm.signal });
     });
     wait();
-    away();
+    // In the next frame, with every other first measurement: after a Swup
+    // visit the new page has been scrolled to its top by then.
+    Drupal.palefireMeasure(where, settle);
   };
 
   const layOut = (stage) => {
@@ -199,7 +219,13 @@
     const stop = new AbortController();
     const lay = () => {
       stop.abort();
+      if (!sections.isConnected || sections.classList.contains('is-laid')) {
+        return;
+      }
       sections.classList.add('is-laid');
+      // For measurements waiting on what was skipped
+      // (Drupal.palefireMeasureShown, palefire.js).
+      document.dispatchEvent(new CustomEvent('palefire:laid'));
     };
     if (window.location.hash) {
       lay();
@@ -282,7 +308,9 @@
     marker.appendChild(arrow);
     svg.appendChild(marker);
 
-    const place = () => {
+    // Everything read first (the letters, the drawing's matrix, the label's
+    // box), then written, and only what changed.
+    const measure = () => {
       const cs = getComputedStyle(label);
       const em = parseFloat(cs.fontSize) || 62;
       const spacing = parseFloat(cs.letterSpacing) || 0;
@@ -305,28 +333,43 @@
         }
       });
       if (!Number.isFinite(box.left)) {
-        return;
+        return null;
       }
-      knocks.forEach((knock) => {
-        knock.setAttribute('x', (box.left - pad).toFixed(1));
-        knock.setAttribute('y', (box.top - pad).toFixed(1));
-        knock.setAttribute('width', (box.right - box.left + pad * 2).toFixed(1));
-        knock.setAttribute('height', (box.bottom - box.top + pad * 2).toFixed(1));
-      });
+      const plate = {
+        x: (box.left - pad).toFixed(1),
+        y: (box.top - pad).toFixed(1),
+        width: (box.right - box.left + pad * 2).toFixed(1),
+        height: (box.bottom - box.top + pad * 2).toFixed(1),
+      };
       // Over the name's middle, clear of its plate, as building-map.js
       // places it.
       const m = svg.getScreenCTM();
       const r = label.getBoundingClientRect();
       if (!m || !r.width) {
-        return;
+        return { plate, transform: null };
       }
       const pt = new DOMPoint(r.left + r.width / 2, r.top).matrixTransform(m.inverse());
-      marker.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y - 50).toFixed(1) + ')');
+      return { plate, transform: 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y - 50).toFixed(1) + ')' };
     };
-    place();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(place);
-    }
+    const set = (el, name, value) => {
+      if (el.getAttribute(name) !== value) {
+        el.setAttribute(name, value);
+      }
+    };
+    const apply = (spot) => {
+      if (!spot) {
+        return;
+      }
+      knocks.forEach((knock) => {
+        Object.keys(spot.plate).forEach((name) => set(knock, name, spot.plate[name]));
+      });
+      if (spot.transform) {
+        set(marker, 'transform', spot.transform);
+      }
+    };
+    const place = () => apply(measure());
+    Drupal.palefireMeasure(measure, apply);
+    Drupal.palefireFontsLoaded(() => Drupal.palefireMeasure(measure, apply));
     if ('ResizeObserver' in window) {
       new ResizeObserver(place).observe(svg);
     }

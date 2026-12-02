@@ -117,25 +117,56 @@
 
     const current = () => tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
 
-    function placeKey() {
+    // Each placement is read, then written (Drupal.palefireMeasure,
+    // palefire.js, batches the two with every other component's).
+    function keyPlace() {
       const tab = tabs[Math.max(0, current())];
-      key.style.width = tab.offsetWidth + 'px';
-      key.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+      return { width: tab.offsetWidth, left: tab.offsetLeft };
+    }
+
+    function setKey(place) {
+      key.style.width = place.width + 'px';
+      key.style.transform = 'translateX(' + place.left + 'px)';
+    }
+
+    function placeKey() {
+      setKey(keyPlace());
     }
 
     // A link to a panel's own id, or a reload at one, stops with the tab bar in view, not above the window: a margin as tall
     // as the bar, past the sticky breadcrumb strip. A link to something inside
     // a panel (#ask-question) still lands on that.
-    function placeMargin() {
+    function marginOf() {
       const shown = panels.find((panel) => !panel.hasAttribute('hidden'));
       if (!shown) {
-        return;
+        return null;
       }
       const strip = document.querySelector('.pf-landing__bar');
-      const margin = shown.getBoundingClientRect().top - list.getBoundingClientRect().top
+      return shown.getBoundingClientRect().top - list.getBoundingClientRect().top
         + (strip ? strip.offsetHeight : 0) + 16;
+    }
+
+    function setMargin(margin) {
+      if (margin === null) {
+        return;
+      }
       panels.forEach((panel) => {
         panel.style.scrollMarginTop = Math.round(margin) + 'px';
+      });
+    }
+
+    function placeMargin() {
+      setMargin(marginOf());
+    }
+
+    // Both, with everything else's measurements; then `after`.
+    function queuePlaces(after) {
+      Drupal.palefireMeasure(() => ({ key: keyPlace(), margin: marginOf() }), (places) => {
+        setKey(places.key);
+        setMargin(places.margin);
+        if (after) {
+          after();
+        }
       });
     }
 
@@ -406,15 +437,12 @@
         hide(panel);
       }
     });
-    placeKey();
-    placeMargin();
-    requestAnimationFrame(() => requestAnimationFrame(() => key.classList.remove('is-instant')));
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        placeKey();
-        placeMargin();
-      });
-    }
+    // Placed before the page is drawn; the key slides only from the frame
+    // after.
+    queuePlaces(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => key.classList.remove('is-instant')));
+    });
+    Drupal.palefireFontsLoaded(() => queuePlaces());
     window.addEventListener('resize', placeMargin);
   }
 

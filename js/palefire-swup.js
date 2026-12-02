@@ -37,7 +37,9 @@
  *
  * - View transitions (2026-11-03): where the browser has them (Chrome,
  *   Edge, Safari 18+) and the next page is already in the cache (a
- *   prefetch), the visit runs as a native view transition (Swup's native
+ *   prefetch) and isn't a heavy one (NATIVE_MAX, 2026-12-02: the screen
+ *   froze while a landing was laid out), the visit runs as a native view
+ *   transition (Swup's native
  *   option): the old page fades out and the new one rises in as one
  *   picture, and a card's picture and title glide into the new page's
  *   lead picture and <h1> (see "Morph"). Otherwise, and in every other
@@ -54,6 +56,12 @@
   // Also swapped when present, so menu active-trail classes stay correct
   // and the footer follows the section (includes/footer.html.twig).
   const OPTIONAL_CONTAINERS = ['#pf-primary-menu', '#pf-footer'];
+
+  // The largest page (characters of HTML) that visits as a view transition
+  // (see visit:start). Rooms and guides are 120-330K; Special Collections
+  // and Oral History, 500K and up, froze the screen for about a second at
+  // 4x CPU (2026-12-02).
+  const NATIVE_MAX = 400000;
 
   // Paths that must always get a full page load.
   const IGNORE_PATHS = [
@@ -192,11 +200,15 @@
    * page's libraries less this one's, exclude = this one's (dependencies
    * resolved by Drupal, so core and anything loaded stays out). Drupal builds
    * any include/exclude set on request; with a name that isn't its own hash
-   * it serves the file without saving it. CSS first, then header and footer
-   * scripts, each group (delta) in order until one past the last answers
-   * 400. Files the next page links outside aggregates are added as they
-   * are. Then ajaxPageState.libraries becomes the union, so Drupal AJAX and
-   * the next visit know what is loaded.
+   * it redirects to one. Every group is asked for at once (2026-12-02: one
+   * after another, with the 400s past the last, they took half a second):
+   * as many of each kind (CSS, header and footer scripts) as the next page
+   * itself links, the most there can be. They go in CSS first, then header
+   * and footer scripts, each kind in order up to its first 400. A page
+   * prefetched on hover has its groups fetched then too (warmMissing).
+   * Files the next page links outside aggregates are added as they are.
+   * Then ajaxPageState.libraries becomes the union, so Drupal AJAX and the
+   * next visit know what is loaded.
    * ------------------------------------------------------------------ */
 
   // ajaxPageState.libraries once more libraries have been added; null while
@@ -228,18 +240,28 @@
 
   const AGGREGATE = /\/(css|js)\/(css|js)_[^/]+\.(css|js)$/;
 
-  // One group of the missing libraries' aggregate: fetched first, since a
-  // group past the last answers 400 "Invalid filename." and a <script src>
-  // ran that text as a script; then its code goes in as a <style> or an
-  // inline <script> (which runs as it is added, so groups keep their order).
-  // Drupal rewrites url()s in aggregated CSS to root-relative ones, so they
-  // hold in a <style>.
-  const addGroup = async (url, type) => {
-    const response = await fetch(url, { credentials: 'same-origin' });
-    if (!response.ok) {
-      throw new Error(url);
+  // One group of the missing libraries' aggregate, fetched as text: a group
+  // past the last answers 400 "Invalid filename." (null here), and a
+  // <script src> ran that text as a script. Kept by URL, so a group fetched
+  // ahead of the click (warmMissing) isn't fetched again.
+  const groupTexts = new Map();
+  const fetchGroup = (url) => {
+    if (!groupTexts.has(url)) {
+      const request = fetch(url, { credentials: 'same-origin' })
+        .then((response) => (response.ok ? response.text() : null))
+        .catch(() => {
+          groupTexts.delete(url);
+          return null;
+        });
+      groupTexts.set(url, request);
     }
-    const code = await response.text();
+    return groupTexts.get(url);
+  };
+
+  // Its code goes in as a <style> or an inline <script> (which runs as it
+  // is added, so groups keep their order). Drupal rewrites url()s in
+  // aggregated CSS to root-relative ones, so they hold in a <style>.
+  const addGroup = (url, type, code) => {
     // An empty group (the theme's CSS is one global file): nothing to add.
     if (!code.trim()) {
       return;
@@ -248,6 +270,76 @@
     el.dataset.pfAsset = url;
     el.textContent = code;
     document.head.append(el);
+  };
+
+  // How many aggregate groups the next page links for each kind: the most
+  // the missing libraries' aggregate can have, so all of them are asked for
+  // at once instead of one after another until a 400.
+  const GROUP_KINDS = [['css', null], ['js', 'header'], ['js', 'footer']];
+  const groupCounts = (urls) => GROUP_KINDS.map(([type, scope]) => {
+    let count = 0;
+    urls.forEach((url) => {
+      const next = new URL(url, window.location.href);
+      if (AGGREGATE.test(next.pathname) && next.pathname.endsWith('.' + type) && (!scope || next.searchParams.get('scope') === scope)) {
+        count = Math.max(count, (parseInt(next.searchParams.get('delta'), 10) || 0) + 1);
+      }
+    });
+    return count;
+  });
+
+  // The URLs of every group the missing libraries may need, by kind, in
+  // order; null when nothing is missing or it can't be worked out.
+  const missingGroups = async (then, counts) => {
+    const now = drupalSettings.ajaxPageState;
+    if (!('CompressionStream' in window) || !now || !then || !now.libraries || !then.libraries) {
+      return null;
+    }
+    const have = await uncompress(pageLibraries || now.libraries);
+    const missing = (await uncompress(then.libraries)).filter((library) => !have.includes(library));
+    const sample = document.querySelector('script[src*="/js/js_"]');
+    if (!missing.length || !sample) {
+      return { missing, have, sample, kinds: [] };
+    }
+    const src = new URL(sample.src);
+    const jsDir = src.pathname.replace(/[^/]+$/, '');
+    const include = await compress(missing.join(','));
+    const exclude = pageLibraries || now.libraries;
+    const name = nameFor(include + exclude);
+    const base = { language: src.searchParams.get('language') || document.documentElement.lang || 'en', theme: now.theme || src.searchParams.get('theme') || '', include, exclude };
+    const kinds = GROUP_KINDS.map(([type, scope], i) => {
+      const dir = type === 'css' ? jsDir.replace(/\/js\/$/, '/css/') : jsDir;
+      const urls = [];
+      // At least one: a page whose own aggregates weren't recognized.
+      for (let delta = 0; delta < Math.max(1, Math.min(8, counts[i])); delta++) {
+        const params = new URLSearchParams(Object.assign(scope ? { scope } : {}, { delta: String(delta) }, base));
+        urls.push(`${dir}${type}_pf${name}${delta}.${type}?${params}`);
+      }
+      return { type, urls };
+    });
+    return { missing, have, sample, kinds };
+  };
+
+  // The settings and asset URLs of a fetched page's HTML, without parsing
+  // the whole document (for warmMissing, on hover).
+  const SETTINGS = /<script type="application\/json" data-drupal-selector="drupal-settings-json">([\s\S]*?)<\/script>/;
+  const ASSET = /<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]*\shref)="([^"]+)"/g;
+  const warmMissing = async (html) => {
+    const found = SETTINGS.exec(html);
+    if (!found) {
+      return;
+    }
+    let settings = null;
+    try {
+      settings = JSON.parse(found[1]);
+    }
+    catch (e) {
+      return;
+    }
+    const urls = Array.from(html.matchAll(ASSET), (match) => match[1].replace(/&amp;/g, '&'));
+    const groups = await missingGroups(settings.ajaxPageState, groupCounts(urls)).catch(() => null);
+    if (groups) {
+      groups.kinds.forEach((kind) => kind.urls.forEach(fetchGroup));
+    }
   };
 
   // Adds a stylesheet or script the next page links outside aggregates, and
@@ -280,35 +372,22 @@
    *   visit then falls back to a full load.
    */
   const loadMissing = async (doc, next, loadedAssets) => {
-    const now = drupalSettings.ajaxPageState;
-    const then = next.ajaxPageState;
-    if (!('CompressionStream' in window) || !now || !then || !now.libraries || !then.libraries) {
+    const groups = await missingGroups(next.ajaxPageState, groupCounts(assetUrls(doc)));
+    if (!groups) {
       return false;
     }
-    const have = await uncompress(pageLibraries || now.libraries);
-    const missing = (await uncompress(then.libraries)).filter((library) => !have.includes(library));
-    const sample = document.querySelector('script[src*="/js/js_"]');
-    if (missing.length && sample) {
-      const src = new URL(sample.src);
-      const jsDir = src.pathname.replace(/[^/]+$/, '');
-      const include = await compress(missing.join(','));
-      const exclude = pageLibraries || now.libraries;
-      const name = nameFor(include + exclude);
-      const base = { language: src.searchParams.get('language') || document.documentElement.lang || 'en', theme: now.theme || src.searchParams.get('theme') || '', include, exclude };
+    const { missing, have, sample } = groups;
+    if (groups.kinds.length) {
+      // Every group at once (most were fetched on hover, warmMissing);
+      // added in order, CSS first, each kind up to its first 400.
+      const texts = await Promise.all(groups.kinds.map((kind) => Promise.all(kind.urls.map(fetchGroup))));
       let loaded = 0;
-      for (const [type, scope] of [['css', null], ['js', 'header'], ['js', 'footer']]) {
-        const dir = type === 'css' ? jsDir.replace(/\/js\/$/, '/css/') : jsDir;
-        for (let delta = 0; delta < 8; delta++) {
-          const params = new URLSearchParams(Object.assign(scope ? { scope } : {}, { delta: String(delta) }, base));
-          try {
-            await addGroup(`${dir}${type}_pf${name}${delta}.${type}?${params}`, type);
-            loaded++;
-          }
-          catch (e) {
-            break;
-          }
+      groups.kinds.forEach((kind, i) => {
+        for (let delta = 0; delta < kind.urls.length && texts[i][delta] !== null; delta++) {
+          addGroup(kind.urls[delta], kind.type, texts[i][delta]);
+          loaded++;
         }
-      }
+      });
       if (!loaded) {
         return false;
       }
@@ -536,7 +615,15 @@
       if (url === window.location.pathname + window.location.search || prefetching.has(url) || prefetching.size >= PREFETCH_MAX || swup.cache.has(url)) {
         return;
       }
+      // The scripts and styles it needs that this page hasn't come along
+      // (warmMissing), so a click has nothing left to wait for.
       const request = swup.fetchPage(url)
+        .then((page) => {
+          if (page && page.html) {
+            warmMissing(page.html).catch(() => {});
+          }
+          return page;
+        })
         .catch(() => null)
         .finally(() => prefetching.delete(url));
       prefetching.set(url, request);
@@ -675,11 +762,16 @@
       if (reducedMotion.matches || document.documentElement.classList.contains('pf-a11y-motion')) {
         visit.animation.animate = false;
       }
-      // Native only for a page already fetched: a view transition freezes
-      // the screen until the new page is in, so a page still on its way
-      // fades out with the loading line instead.
-      if (visit.animation.native && !swup.cache.has(visit.to.url)) {
-        visit.animation.native = false;
+      // Native only for a page already fetched, and not a heavy one: a view
+      // transition freezes the screen until the new page is in and laid
+      // out, so a page still on its way, or one that takes long to lay out
+      // (a landing, a long guide), fades out with the loading line instead,
+      // which keeps moving meanwhile.
+      if (visit.animation.native) {
+        const cached = swup.cache.has(visit.to.url) ? swup.cache.get(visit.to.url) : null;
+        if (!cached || !cached.html || cached.html.length > NATIVE_MAX) {
+          visit.animation.native = false;
+        }
       }
       const native = visit.animation.animate && visit.animation.native;
       document.documentElement.classList.toggle('pf-vt', native);
@@ -792,7 +884,12 @@
         return;
       }
       stopLoading();
-      focusTarget(visit.to.hash || window.location.hash);
+      // After the new page's first measurements (Drupal.palefireMeasure,
+      // palefire.js), in their second round, where the ones that measure
+      // twice (the reading rail, the TOC bar) finish: focus() lays the page
+      // out, and done here it did so before they ran, then again for them.
+      const hash = visit.to.hash || window.location.hash;
+      Drupal.palefireMeasure(null, () => Drupal.palefireMeasure(null, () => focusTarget(hash)));
       Drupal.announce(Drupal.t('Page loaded: @title', { '@title': document.title }));
       // Analytics: a Swup visit is a page view Google Tag Manager can't see
       // (no page load). Sent once the title and <html> labels are the new

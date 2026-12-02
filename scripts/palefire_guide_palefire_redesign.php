@@ -1469,6 +1469,15 @@ HTML),
 <li>Phones, and tablets held upright, are unchanged.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Faster moves between big pages', <<<'HTML'
+<ul>
+<li>Going from the Special Collections homepage to Oral History took close to 4 seconds on a slower computer, with the screen frozen for 2 of them. The new page’s moving parts (table of contents, tabs, tiles, the podcast player) each measured the page and changed it in turn, so the browser worked the whole page out about 14 times. They now measure together and then make their changes together, so it is worked out once or twice.</li>
+<li>Parts of the page further down wait until they are near the screen before they measure, so the browser can keep skipping them.</li>
+<li>Files a page needs that the previous page didn’t now load all at once, and start loading when the pointer rests on a link.</li>
+<li>Big pages fade in instead of using the browser’s page-turn effect, which held the screen still until the new page was ready.</li>
+<li>On the same slower computer, the move now takes about 2 seconds after a click (it took 3.8) and 2.5 after resting the pointer on the link (it took 5.5). Nothing looks different.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

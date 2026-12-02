@@ -114,30 +114,42 @@
     if (!grid) {
       return;
     }
-    const measure = (resized) => {
+    // The grid's last column, or null in the list view.
+    const lastTrack = () => {
       if (wrapper.dataset.pfView !== 'grid') {
+        return null;
+      }
+      const tracks = getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat).filter((w) => w > 0);
+      return tracks.length ? tracks[tracks.length - 1] : undefined;
+    };
+    const setTrack = (track, resized) => {
+      if (track === null) {
         if (resized) {
           group.style.removeProperty('--pf-views-w');
           group.classList.remove('pf-tiles__views--column');
         }
         return;
       }
-      const tracks = getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat).filter((w) => w > 0);
-      if (tracks.length) {
-        group.style.setProperty('--pf-views-w', tracks[tracks.length - 1] + 'px');
+      if (track !== undefined) {
+        group.style.setProperty('--pf-views-w', track + 'px');
         group.classList.add('pf-tiles__views--column');
       }
     };
-    measure(false);
-    if ('ResizeObserver' in window) {
-      let width = grid.clientWidth;
-      new ResizeObserver(() => {
-        if (grid.clientWidth !== width) {
-          width = grid.clientWidth;
-          measure(true);
-        }
-      }).observe(grid);
-    }
+    const measure = (resized) => setTrack(lastTrack(), resized);
+    // First measured with every other component, once the grid is drawn
+    // (palefire.js).
+    Drupal.palefireMeasureShown(grid, () => ({ track: lastTrack(), width: grid.clientWidth }), (first) => {
+      setTrack(first.track, false);
+      if ('ResizeObserver' in window) {
+        let width = first.width;
+        new ResizeObserver(() => {
+          if (grid.clientWidth !== width) {
+            width = grid.clientWidth;
+            measure(true);
+          }
+        }).observe(grid);
+      }
+    });
     new MutationObserver(() => measure(false)).observe(wrapper, { attributes: true, attributeFilter: ['data-pf-view'] });
   };
 
@@ -196,8 +208,15 @@
       const rows = parseInt(getComputedStyle(list).getPropertyValue('--pf-fold-rows'), 10) || FOLD_ROWS[wrapper.dataset.pfView] || FOLD_ROWS.grid;
       return cols * rows;
     };
-    const apply = () => {
-      const size = page();
+    // Written only when the page size or the pages shown change: the
+    // ResizeObserver below reports once as it starts, and the tally's text
+    // swap restyled the page each time.
+    let applied = '';
+    const apply = (size = page()) => {
+      if (applied === size + '/' + pages) {
+        return;
+      }
+      applied = size + '/' + pages;
       const shown = size * pages;
       items.forEach((item, i) => {
         item.hidden = i >= shown;
@@ -240,11 +259,14 @@
       }
     });
 
-    apply();
+    // First folded with every other component's measurements, once the
+    // list is drawn (palefire.js): under a landing's first screen, the
+    // browser skips it until it comes near.
+    Drupal.palefireMeasureShown(list, page, (size) => apply(size));
     if ('ResizeObserver' in window) {
-      new ResizeObserver(apply).observe(list);
+      new ResizeObserver(() => apply()).observe(list);
     }
-    new MutationObserver(apply).observe(wrapper, { attributes: true, attributeFilter: ['data-pf-view'] });
+    new MutationObserver(() => apply()).observe(wrapper, { attributes: true, attributeFilter: ['data-pf-view'] });
   };
 
   Drupal.behaviors.palefireTileViews = {

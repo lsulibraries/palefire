@@ -5042,7 +5042,11 @@ $pf-stage: 'html:root .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landi
 // The page is long, and laying it all out as it arrives is what held the entrance
 // back. The sections under a cover are skipped until they're near the screen, or
 // until js/hero-highlights.js adds .is-laid once the entrance is over, so that
-// jumps to them land exactly.
+// jumps to them land exactly. Components that measure in these sections wait
+// until they're drawn (Drupal.palefireMeasureShown, js/palefire.js): measuring
+// sooner made the browser lay them out anyway (2026-12-02). The lead's series
+// band was tried here too and left out: the TOC title lines up with the hero,
+// and a stand-in height there put it 6px off.
 .pf-sections:not(.is-laid):has(> .pf-section:first-child .pf-landing--cover) > .pf-section:not(:first-child) {
   content-visibility: auto;
   contain-intrinsic-size: auto 50rem;
