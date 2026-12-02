@@ -1415,6 +1415,9 @@ HTML),
 <ul>
 <li>On phones, the What Endures episode list on the Oral History home page squeezed each title into a narrow strip with the play button over it. The episode numbers are back, so each row reads number, title and date, then play, as it does on larger screens.</li>
 <li>The podcast player’s captions show the words being spoken in gold. In the transcript, everything heard so far turns gold as the voice goes and the rest stays gray, as in the exhibition oral history clips.</li>
+<li>In an oral history’s full view, the photo’s caption now sits under the photo on larger screens, so the title leads straight into the recording. On phones, where the transcript covers the photo, it stays under the title.</li>
+<li>Woven Louisiana History’s two interviews now light up their transcripts in gold as they play, like the other oral history exhibitions. They had no timing files.</li>
+<li>In the Keep listening bar for oral history clips, the Expand button sat on top of Close while captions showed, so the two looked like one broken button. Expand now sits in the corner of the captions, just above Close.</li>
 </ul>
 HTML),
 ]);

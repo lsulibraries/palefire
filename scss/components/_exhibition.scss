@@ -3126,7 +3126,7 @@ html[data-pf-mode="exhibition"] .pf-guide-prose a {
   // (it's in the view; phones have their own buttons).
   //
   // Expand (.pf-listen__open) is its icon alone, no square. While the
-  // caption band shows, it sits in the band's top right corner, the band's
+  // caption band shows, it sits in the band's right corner, the band's
   // words kept clear of it; otherwise (CC off, no captions, before the
   // first words) it's in the row, left of Close.
   .pf-listen__inner {
@@ -3167,12 +3167,15 @@ html[data-pf-mode="exhibition"] .pf-guide-prose a {
       padding-inline-end: 4.5rem;
     }
 
-    // Placed on the bar (.pf-listen, whose top is the band's): the band is
-    // centered in the bar's padding, at most 50rem wide.
+    // Placed from the row, the band's twin in width: its glass
+    // (backdrop-filter) makes it the box an absolute child is placed in,
+    // so the bar can't be (2026-12-02: Expand sat on Close). Just over
+    // the row's top edge, in the band's bottom corner, beside the phrase
+    // heard and over Close; it stays put as the band grows and shrinks.
     .pf-listen__open {
       position: absolute;
-      top: .375rem;
-      right: calc(max(.75rem, env(safe-area-inset-right, 0px)) + max(0px, (100% - 1.5rem - 50rem) / 2) + .375rem);
+      right: 1rem;
+      bottom: calc(100% + 1px);
     }
   }
 
@@ -5504,6 +5507,63 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
 
 .pf-viewer--exhibit.is-transcript .pf-exhibit-audio__text {
   max-width: 36rem;
+}
+
+// An oral history's photo caption under the photo (js/exhibition.js
+// underLabel()), from lg, where the photo and the transcript stand side
+// by side; the panel's copy goes, so the title leads straight into Listen.
+// The photo and its caption are one column as wide as the photo
+// (min-content), centered on the stage; the photo leaves the caption room
+// (cqh, the stage's height). Below lg the transcript covers the photo and
+// the caption stays in the panel.
+.pf-viewer__under {
+  display: none;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--pf-exhibit-muted);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .pf-viewer--exhibit.is-transcript {
+    .pf-viewer__under {
+      display: block;
+    }
+
+    &:has(.pf-viewer__under) .pf-viewer__panel > .pf-viewer__label {
+      display: none;
+    }
+
+    .pf-viewer__media:has(> .pf-viewer__under) {
+      container-type: size;
+      grid-template-rows: auto auto;
+      grid-template-columns: min-content;
+      align-content: center;
+      justify-content: center;
+      justify-items: start;
+      gap: .875rem;
+
+      // Its shadow shows; zoomed, the frame crops again.
+      > .pf-viewer__frame {
+        width: auto;
+        height: auto;
+
+        &:not(.is-zoomed) {
+          overflow: visible;
+        }
+      }
+
+      .pf-viewer__img {
+        position: static;
+        display: block;
+        max-width: 100cqw;
+        max-height: calc(100cqh - 7rem);
+      }
+    }
+  }
 }
 
 // A clip with no picture (exhibit-reel.html.twig): a reel in its box, drawn

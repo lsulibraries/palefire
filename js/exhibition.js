@@ -2799,6 +2799,29 @@
   // itself, with a line break after the description; anything else shows
   // as written, nothing guessed.
   function setLabel(view, caption) {
+    fillLabel(view, caption);
+    underLabel(view);
+  }
+
+  // The caption again, under a single picture on the stage
+  // (.pf-viewer__under). An oral history's panel is its transcript, so from
+  // lg the caption shows there, under the photo, instead of between the
+  // title and the player (_exhibition.scss); anywhere else it stays hidden
+  // and the panel's label is the one read.
+  function underLabel(view) {
+    view.media.querySelectorAll(':scope > .pf-viewer__under').forEach((el) => el.remove());
+    const frame = view.media.querySelector(':scope > .pf-viewer__frame:not(.pf-exhibit-compare)');
+    if (view.label.hidden || !frame || frame.querySelectorAll('.pf-viewer__img').length !== 1) {
+      return;
+    }
+    const under = document.createElement('div');
+    under.className = 'pf-viewer__under pf-guide-prose';
+    under.append(...Array.from(view.label.cloneNode(true).childNodes));
+    under.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    view.media.append(under);
+  }
+
+  function fillLabel(view, caption) {
     view.label.replaceChildren(...(caption ? Array.from(caption.cloneNode(true).childNodes) : []));
     view.label.hidden = !caption;
     const br = caption ? view.label.querySelector('br') : null;
