@@ -1275,10 +1275,12 @@ $pf-cassette-dark: color-mix(in srgb, var(--bs-body-bg) 55%, #{$pf-cassette-ink}
     }
   }
 
+  // The phrase being heard, in the accent, as the transcript marks it.
   .pf-listen__caption-text {
     font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
     line-height: 1.4;
     text-wrap: pretty;
+    color: var(--pf-exhibit-accent);
   }
 
   // A pause: the words stay, in the muted ink, till the next phrase.
@@ -1343,20 +1345,24 @@ $pf-cassette-dark: color-mix(in srgb, var(--bs-body-bg) 55%, #{$pf-cassette-ink}
     display: block;
   }
 
+  // As the exhibitions' timed transcripts: everything heard so far, up to
+  // and including the phrase being heard, is in the accent and what's still
+  // to come muted, so the gold fills the text as the voice goes
+  // (js/podcast.js marks .is-past; a seek back unmarks what comes after).
   .pf-listen__phrase {
+    color: var(--pf-exhibit-muted);
     cursor: pointer;
-    border-radius: 2px;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
 
     &:hover {
+      color: var(--pf-g-heading, var(--bs-emphasis-color));
       text-decoration: underline;
       text-decoration-color: $pf-hairline;
       text-underline-offset: .2em;
     }
 
+    &.is-past,
     &.is-current {
-      background: color-mix(in srgb, var(--pf-exhibit-accent) 24%, transparent);
+      color: var(--pf-exhibit-accent);
     }
   }
 }
@@ -1368,7 +1374,7 @@ $pf-cassette-dark: color-mix(in srgb, var(--bs-body-bg) 55%, #{$pf-cassette-ink}
     }
 
     .pf-listen__phrase {
-      transition: background-color .2s ease;
+      transition: color .7s $pf-exhibit-ease;
     }
   }
 }

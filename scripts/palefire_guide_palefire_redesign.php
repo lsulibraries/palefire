@@ -1414,6 +1414,7 @@ HTML),
   $text('Wed Dec 2: What Endures episodes on phones', <<<'HTML'
 <ul>
 <li>On phones, the What Endures episode list on the Oral History home page squeezed each title into a narrow strip with the play button over it. The episode numbers are back, so each row reads number, title and date, then play, as it does on larger screens.</li>
+<li>The podcast player’s captions show the words being spoken in gold. In the transcript, everything heard so far turns gold as the voice goes and the rest stays gray, as in the exhibition oral history clips.</li>
 </ul>
 HTML),
 ]);

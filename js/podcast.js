@@ -252,6 +252,8 @@
     files: new Map(),
     cues: [],
     index: -1,
+    // How many cues have ended: their phrases are marked heard (.is-past).
+    past: 0,
     // The cue the band shows (it stays through a pause).
     shown: null,
     src: '',
@@ -320,6 +322,37 @@
     return { cues, source: notes[1] || '' };
   }
 
+  // How many cues have ended by this time (cues are in order).
+  function cuesEnded(time) {
+    const cues = captions.cues;
+    let lo = 0;
+    let hi = cues.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cues[mid].end <= time) {
+        lo = mid + 1;
+      }
+      else {
+        hi = mid;
+      }
+    }
+    return lo;
+  }
+
+  // Marks every phrase before `past` heard, touching only those that
+  // changed (a seek back unmarks what comes after).
+  function markHeard(panel, past) {
+    const from = Math.min(past, captions.past);
+    const to = Math.max(past, captions.past);
+    for (let i = from; i < to; i++) {
+      const el = panel.querySelector('[data-cue="' + i + '"]');
+      if (el) {
+        el.classList.toggle('is-past', i < past);
+      }
+    }
+    captions.past = past;
+  }
+
   // The cue heard at a time, or -1 in a pause.
   function cueAt(time) {
     const cues = captions.cues;
@@ -383,6 +416,7 @@
     const tools = bar.querySelectorAll('.pf-listen__cc, .pf-listen__text');
     captions.cues = [];
     captions.index = -1;
+    captions.past = 0;
     captions.src = url;
     captions.shown = null;
     const band = bar.querySelector('.pf-listen__caption');
@@ -459,12 +493,17 @@
       return;
     }
     const index = cueAt(audio.currentTime);
+    const past = cuesEnded(audio.currentTime);
+    if (index === captions.index && past === captions.past) {
+      return;
+    }
+    const panel = state.bar.querySelector('.pf-listen__transcript');
+    markHeard(panel, past);
     if (index === captions.index) {
       return;
     }
     captions.index = index;
     paintCaption(index < 0 ? null : captions.cues[index]);
-    const panel = state.bar.querySelector('.pf-listen__transcript');
     panel.querySelectorAll('.pf-listen__phrase.is-current').forEach((el) => el.classList.remove('is-current'));
     const phrase = index < 0 ? null : panel.querySelector('[data-cue="' + index + '"]');
     if (!phrase) {
