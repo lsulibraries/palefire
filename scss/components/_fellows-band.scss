@@ -437,26 +437,29 @@ $pf-fellows-ink: #f8f6f1;
     }
   }
 
-  // Current cohort, on the wall label and as a tab over the canvas's top
-  // edge: pale gold whatever the reading theme (its ink 14:1 on it).
+  // Current cohort, on the wall label and as a strip on the canvas: pale
+  // gold whatever the reading theme (its ink 14:1 on it).
   .pf-showcase__badge {
     color: #18120d;
     background: #f2dc9b;
     font-weight: 400;
   }
 
+  // On the canvas: a strip from its left edge under the Fellow line, its
+  // words on the plate's margin (1.125rem), as a label tab on a frame.
   .pf-showcase__ribbon {
-    top: 0;
-    left: 1.125rem;
+    // Clear of the course code on a phone's narrower canvas too.
+    top: calc(1.75rem + var(--pf-showcase-w) * .06);
+    left: 0;
     z-index: 1;
-    padding: .375rem .5rem .3125rem;
-    transform: translateY(-50%);
+    padding: .375rem .625rem .3125rem 1.125rem;
   }
 }
 
 [dir="rtl"] .pf-fellows__band .pf-showcase__ribbon {
-  right: 1.125rem;
+  right: 0;
   left: auto;
+  padding-inline: 1.125rem .625rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

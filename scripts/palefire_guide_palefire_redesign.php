@@ -1494,6 +1494,11 @@ HTML),
 <li>Each of the eight 2025–26 Faculty Fellows now has a short description of the course they built, taken from this year’s Impact Report, in place of “Project summary coming at the end of the fellowship year.”</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: “Current cohort” moves onto the canvas', <<<'HTML'
+<ul>
+<li>On the Faculty Fellows canvases, “Current cohort” is now a gold strip running in from the canvas’s left edge, just under the word Fellow, instead of a tab over the top edge.</li>
+</ul>
+HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
