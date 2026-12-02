@@ -44,36 +44,51 @@ $pf-fellows-ink: #f8f6f1;
 }
 
 // The bar ------------------------------------------------------------------
-// One hairline across the band; the cohort scale hangs from it at the
-// start and Gallery / List at the end, the chosen one of each a 2px
-// segment of that line, and the switch's words on the scale's meta line.
-// Narrower (the band under 52rem), the switch takes its own row on its
-// own hairline; the scale scrolls sideways and never wraps.
+// One hairline across the band. Gallery / List stand on it at the end,
+// the cohort scale hangs from it, the chosen one of each a 2px segment of
+// that line. Narrower (the band under 52rem), the switch takes its own
+// row under the scale, on its own hairline; the scale scrolls sideways
+// and never wraps.
+//
+// The bar sits over the band (z-index): a band fading in is a stacking
+// context for the animation, and its tint, which reaches up behind the
+// bar, would otherwise cover the line for that moment.
 .pf-fellows__bar {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-width: 0;
-  border-top: 1px solid #{$pf-hairline};
+  // Only its controls take the pointer: on /v2/special its empty start
+  // lies over the section's index rule.
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 
   &[hidden] {
     display: none;
   }
 
   > .pf-fellows__views {
-    flex: none;
-    margin: 0 0 0 auto;
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+
+  > .pf-fellows__cohorts {
+    grid-area: 2 / 1 / auto / -1;
+    border-top: 1px solid #{$pf-hairline};
   }
 }
 
-// Gallery / List: the landing's switch, restyled to hang from the bar's
-// line like the years (no underline of its own).
+// Gallery / List: the landing's switch, restyled to stand on the bar's
+// line (no underline of its own), its words on the index rule's.
 .pf-fellows__views .pf-tiles__view {
   position: relative;
   align-items: flex-end;
   min-height: 2.75rem;
-  padding: 0 .875rem .75rem;
+  padding: 0 .875rem .625rem;
   color: var(--pf-fellows-muted);
   border-bottom: 0;
   box-shadow: none;
@@ -91,10 +106,11 @@ $pf-fellows-ink: #f8f6f1;
     margin-bottom: .125rem;
   }
 
+  // The pressed one's segment covers the line as a year's does.
   &::before {
     content: "";
     position: absolute;
-    inset: -1px 0 auto;
+    inset: auto 0 -2px;
     height: 2px;
     background: var(--pf-fellows-fg);
     transform: scaleX(0);
@@ -122,24 +138,33 @@ $pf-fellows-ink: #f8f6f1;
 
 // On the Special Collections homepage the section's index rule is that
 // line: the band rises by the rule's gap (.pf-section--indexed) and 1px,
-// so the bar's hairline lies on the rule's instead of making a second.
+// and, wide, the bar by the switch's row (--pf-fellows-lift), so the
+// switch stands in the rule's row and the scale hangs from its line.
 // No :has(), which restyles the whole page on focus (2026-12-02).
 .pf-index-rule ~ .pf-fellows-section {
+  --pf-fellows-lift: 1;
   margin-top: calc(-1 * var(--pf-hero-rule-gap, clamp(1.25rem, 2.5vw, 2rem)) - 1px);
+}
+
+@container pf-fellows (width >= 52rem) {
+  .pf-fellows__bar {
+    margin-top: calc(var(--pf-fellows-lift, 0) * -2.75rem);
+  }
 }
 
 @container pf-fellows (width < 52rem) {
   .pf-fellows__bar {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
+    border-top: 1px solid #{$pf-hairline};
 
-    // Stacked, the scale is held to the band's width and scrolls inside it.
     > .pf-fellows__cohorts {
-      width: 100%;
+      grid-area: 1 / 1;
+      border-top: 0;
     }
 
     > .pf-fellows__views {
-      margin: 0;
+      grid-area: 2 / 1;
       border-top: 1px solid #{$pf-hairline};
     }
   }
@@ -150,6 +175,10 @@ $pf-fellows-ink: #f8f6f1;
 
     svg {
       margin-bottom: 0;
+    }
+
+    &::before {
+      inset: -1px 0 auto;
     }
   }
 }
@@ -357,6 +386,83 @@ $pf-fellows-ink: #f8f6f1;
 // left, its title under them, the department at the foot.
 .pf-showcase__card--plate {
   --pf-showcase-blank: var(--pf-fellows-tone);
+}
+
+// Canvases as boxes: each a gallery-wrapped canvas seen from a step to
+// its left and below, so its top (lit) and right side (in shade) show,
+// drawn as an oblique: a top face slanted over it and the end edge
+// slanted beside it, both --pf-fellows-depth deep, meeting at the corner.
+// The canvases not shown step back into the wall and come forward when
+// shown, as in the proposal. Fellows' bands only.
+.pf-fellows__band {
+  .pf-showcase__rail {
+    --pf-fellows-depth: .75rem;
+  }
+
+  .pf-showcase__card {
+    // Back, the top takes the face's veil (.pf-showcase__face::after).
+    --pf-fellows-veil: color-mix(in srgb, var(--pf-showcase-bg) 40%, transparent);
+    transform: translateZ(-3rem);
+    transition: transform .6s $pf-fellows-ease;
+
+    &.is-active {
+      --pf-fellows-veil: transparent;
+      transform: none;
+    }
+
+    // The top: lit from above.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--pf-fellows-depth)) 0 100%;
+      background: linear-gradient(var(--pf-fellows-veil), var(--pf-fellows-veil)), linear-gradient(0deg, color-mix(in srgb, var(--pf-showcase-blank) 80%, #{$pf-fellows-ink}), color-mix(in srgb, var(--pf-showcase-blank) 92%, #{$pf-fellows-ink}));
+      transform: skewX(-45deg);
+      transform-origin: left bottom;
+    }
+  }
+
+  .pf-showcase__edge--start {
+    display: none;
+  }
+
+  // The right side: in shade, darker toward the wall.
+  .pf-showcase__edge--end {
+    right: calc(-1 * var(--pf-fellows-depth));
+    width: var(--pf-fellows-depth);
+    transform: skewY(-45deg);
+    transform-origin: left top;
+
+    &::after {
+      background: linear-gradient(90deg, rgba(#18120d, .3), rgba(#18120d, .5));
+    }
+  }
+
+  // Current cohort, on the wall label and as a tab over the canvas's top
+  // edge: pale gold whatever the reading theme (its ink 14:1 on it).
+  .pf-showcase__badge {
+    color: #18120d;
+    background: #f2dc9b;
+    font-weight: 400;
+  }
+
+  .pf-showcase__ribbon {
+    top: 0;
+    left: 1.125rem;
+    z-index: 1;
+    padding: .375rem .5rem .3125rem;
+    transform: translateY(-50%);
+  }
+}
+
+[dir="rtl"] .pf-fellows__band .pf-showcase__ribbon {
+  right: 1.125rem;
+  left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-fellows__band .pf-showcase__card {
+    transition: none;
+  }
 }
 
 .pf-plate {

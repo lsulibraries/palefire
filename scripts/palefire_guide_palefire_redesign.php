@@ -1482,6 +1482,13 @@ HTML),
 <li>On the Faculty Fellowship guide, the application status figures are a little smaller, so “Spring 2027” stays on one line.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Faculty Fellows canvases and switch, as in the proposal', <<<'HTML'
+<ul>
+<li>In the Faculty Fellows section, Gallery and List now stand on the line, level with the section’s name, and the years hang below it. Choosing a year no longer makes the line flicker.</li>
+<li>Each fellow’s canvas is drawn as a box, with its top and right side showing, and the canvases beside the one shown sit a step back.</li>
+<li>“Current cohort” is a pale gold tab over the top of the canvas, and the same gold on the label beside it, so it no longer covers the word Fellow.</li>
+</ul>
+HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
