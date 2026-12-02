@@ -146,7 +146,12 @@ function build(cfg) {
   const inCrop = box(cfg.crop);
   const out = [];
 
-  const lawns = ways.filter((w) => (w.tags.leisure === 'park' && !/Parade/.test(w.tags.name || '') || w.tags.landuse === 'grass') && w.nd.length > 3);
+  // Not the unnamed 0.42 km2 "park" northeast of Hill (OSM way 1503372468,
+  // most of that side of campus): hatched, it reads as a lawn with a
+  // diagonal edge across the wide-screen sheet. Real lawns here are under
+  // 0.02 km2.
+  const lawns = ways.filter((w) => (w.tags.leisure === 'park' && !/Parade/.test(w.tags.name || '') || w.tags.landuse === 'grass') && w.nd.length > 3)
+    .filter((w) => Math.abs(area2(w.nd.map(ground))) / 2 < 100000);
   const blds = ways.filter((w) => w.tags.building && w.nd.length > 3).map((w) => {
     let g = w.nd.map(ground);
     if (g.length > 1 && g[0][0] === g[g.length - 1][0] && g[0][1] === g[g.length - 1][1]) g = g.slice(0, -1);
