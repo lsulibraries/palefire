@@ -1425,6 +1425,11 @@ HTML),
 <li>On the Special Collections homepage, two headings that only screen readers use skipped a level: the search box’s heading came straight after the page title one level too deep, and “This week” in Hours and directions was two levels under its section. Both now sit one level down, so the page reads as a clean outline. Nothing changes on screen.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Exhibition pictures load when you reach them', <<<'HTML'
+<ul>
+<li>The exhibitions carousel near the foot of the Special Collections and Oral History homepages now loads its pictures as you scroll to it, instead of with the top of the page, so the page’s first picture loads sooner. The carousel looks the same. The Exhibitions page, where the carousel is the first thing you see, still loads its first picture right away.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

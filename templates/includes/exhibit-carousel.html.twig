@@ -54,6 +54,10 @@
  * - id: the band's id (the TOC's target on the Exhibitions page).
  * - label: the carousel's accessible name.
  * - heading: 'h2' (default) or 'h3' under a section's own heading.
+ * - eager: TRUE where the band opens the page (the Exhibitions page): the
+ *   shown canvas's picture loads at once, at high priority. Otherwise
+ *   (a tile showcase far down a landing, an exhibition's end band) every
+ *   picture is lazy, so none competes with the page's own first picture.
  * - rule: optional index rule: num, label, href, link (its text), more
  *   (said after the link's text to screen readers).
  */
@@ -83,6 +87,7 @@
 {% set shown = items|length %}
 {% set start = start|default(0) %}
 {% set start = start >= 0 and start < shown ? start : 0 %}
+{% set eager = eager|default(false) %}
 {% set captioned = items|filter(ex => ex.object)|length > 0 %}
 {% if items %}
   {{ attach_library('palefire/exhibit-showcase') }}
@@ -111,7 +116,7 @@
           <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover ? '' : ' is-blank' }}" data-pf-showcase-card data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% endif %}>
             {% if ex.cover %}
               <span class="pf-showcase__edge pf-showcase__edge--start">{{ pf.picture(ex.cover, false) }}</span>
-              <span class="pf-showcase__face">{{ pf.picture(ex.cover, loop.index0 == start) }}</span>
+              <span class="pf-showcase__face">{{ pf.picture(ex.cover, eager and loop.index0 == start) }}</span>
               <span class="pf-showcase__edge pf-showcase__edge--end">{{ pf.picture(ex.cover, false) }}</span>
             {% else %}
               <span class="pf-showcase__face"></span>
