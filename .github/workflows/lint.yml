@@ -33,7 +33,9 @@ jobs:
             grep -v '^No syntax errors detected' /tmp/php-lint.txt
             exit 1
           fi
-          echo "$(wc -l < /tmp/php-lint.txt) PHP files OK"
+          n=$(wc -l < /tmp/php-lint.txt)
+          if [ "$n" -eq 0 ]; then echo "::error::No PHP files found to check"; exit 1; fi
+          echo "::notice title=PHP::$n PHP files, 0 with syntax errors"
 
       - name: Twig syntax
         if: ${{ !cancelled() }}

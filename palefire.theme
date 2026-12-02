@@ -34,6 +34,7 @@ use Drupal\palefire\NewsletterReview;
 use Drupal\palefire\PageReview;
 use Drupal\palefire\PodcastFeed;
 use Drupal\palefire\PrTimeline;
+use Drupal\palefire\QualityReport;
 use Drupal\palefire\ResearchFigures;
 use Drupal\palefire\StaffDirectory;
 use Drupal\palefire\Hook\PalefireHooks;
@@ -3628,6 +3629,12 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * (includes/research-figures.html.twig, Drupal\palefire\ResearchFigures):
  * part and data. Public. NULL without a marker.
  *
+ * quality: a paragraph that is only "[quality:<part>]" (scores, fixes or
+ * checks) draws that part of the site quality figures after the text
+ * (includes/quality-report.html.twig, Drupal\palefire\QualityReport): part
+ * and data, from last night's Lighthouse and GitHub pull. NULL without a
+ * marker.
+ *
  * fellows, fellows_apply: a paragraph that is only "[fellows]" draws every
  * Faculty Fellow (includes/fellows-band.html.twig, without the program's
  * card); one that is only "[fellows:apply]" draws the program's status,
@@ -3666,6 +3673,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['plates'] = [];
   $variables['analytics'] = NULL;
   $variables['research'] = NULL;
+  $variables['quality'] = NULL;
   $variables['podcast'] = NULL;
   $variables['interviews'] = NULL;
   $variables['fellows'] = NULL;
@@ -3737,6 +3745,17 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
     if (isset($item['#text']) && preg_match($research_marker, (string) $item['#text'], $research_match)) {
       $item['#text'] = preg_replace($research_marker, '', (string) $item['#text']);
       $research = strtolower($research_match[1]);
+    }
+    // "[quality:<part>]": the site quality figures follow, redrawn when the
+    // nightly pull saves. Guarded, so this file never needs
+    // src/QualityReport.php deployed with it.
+    if (class_exists(QualityReport::class) && isset($item['#text']) && preg_match(QualityReport::MARKER, (string) $item['#text'], $quality_match)) {
+      $item['#text'] = preg_replace(QualityReport::MARKER, '', (string) $item['#text']);
+      $quality_part = strtolower($quality_match[1]);
+      $variables['quality'] = ['part' => $quality_part, 'data' => QualityReport::view($quality_part)];
+      CacheableMetadata::createFromRenderArray($variables)
+        ->addCacheTags([QualityReport::CACHE_TAG])
+        ->applyTo($variables);
     }
     // "[podcast]": Oral History's podcast episodes follow (PodcastFeed).
     if (isset($item['#text']) && preg_match(PodcastFeed::MARKER, (string) $item['#text'])) {

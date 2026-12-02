@@ -141,7 +141,7 @@ HTML),
 <li><a href="/v2/special/guides/ldl-quartex-migration">LDL Quartex Migration</a>: the Louisiana Digital Library's move to Quartex, which runs beside the redesign.</li>
 <li><a href="/v2/guides/exhibition-migration-review">Exhibition Migration Review</a> and <a href="/v2/guides/special-collections-exhibitions">Special Collections Exhibitions</a>: how the oral history and Special Collections exhibitions moved, with every correction for curators to check.</li>
 <li><a href="/v2/special/internal/styleguide">Palefire style guide</a>: the palette, type, components and the rules behind them, for editors and developers.</li>
-<li><a href="/v2/internal/analytics">Website Analytics</a>: the last 28 days of visits, searches and Combined Search feedback, for staff only.</li>
+<li><a href="/v2/internal/analytics">Website Analytics</a>: the last 28 days of visits, searches and Combined Search feedback, and the main pages’ Lighthouse scores, for staff only.</li>
 </ul>
 HTML),
 ]);
@@ -1501,6 +1501,13 @@ HTML),
   $text('Wed Dec 2: Quicker keyboard moves on the homepages', <<<'HTML'
 <ul>
 <li>On the Special Collections and Oral History homepages, moving with the Tab key onto or off the video’s Pause button, the hero cards, the Contents button or the tiles further down made the browser recheck the look of most of the page, up to about a quarter of a second each time on a slow phone. A handful of style rules were written so the browser could not tell which part of the page they affected. They now name their part of the page directly, so a move in the top of the page rechecks only that part (about a fifteenth as many items), and a move among the tiles only a few dozen. Nothing looks or behaves differently.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Site quality on the Website Analytics page', <<<'HTML'
+<ul>
+<li>The Website Analytics page has a new Site quality section: each night five of the main pages (Special Collections, Exhibitions, Oral History, Combined Search and LSU Research) are measured with Google’s PageSpeed Insights, on a phone and on a computer, for speed, accessibility, good practice and search. Each score shows its change since about a week before.</li>
+<li>Below the scores, the checks that fail on the most pages, each with a link to Google’s explanation of the fix, and how long the main content takes to show on a phone.</li>
+<li>It also shows the latest GitHub check of the theme, which now says how many PHP files and templates it read, so a pass can no longer mean nothing was checked.</li>
 </ul>
 HTML),
 ]);

@@ -94,5 +94,13 @@ foreach ($files as $file) {
     echo "::error file={$file}::Checker error: {$message}\n";
   }
 }
-echo count($files) . ' templates, ' . $failed . " with syntax errors\n";
+// The count as a notice too, so the run page shows how many templates were
+// read (a pass with none read would otherwise look the same).
+$summary = count($files) . ' templates, ' . $failed . ' with syntax errors';
+echo $summary . "\n";
+echo "::notice title=Twig::{$summary}\n";
+if (!$files) {
+  echo "::error::No templates found to check\n";
+  exit(1);
+}
 exit($failed ? 1 : 0);

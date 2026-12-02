@@ -25,6 +25,9 @@
  *   analytics-feedback.html.twig).
  * - research: the text had a "[research:<part>]" paragraph; that part of the
  *   LSU research figures follows it (includes/research-figures.html.twig).
+ * - quality: the text had a "[quality:<part>]" paragraph; that part of the
+ *   site quality figures follows it (includes/quality-report.html.twig,
+ *   QualityReport).
  * - podcast: the text had a "[podcast]" paragraph; Oral History's podcast
  *   episodes follow it (includes/podcast.html.twig, PodcastFeed).
  * - interviews: the text had an "[interviews:<set>]" paragraph; that oral
@@ -77,6 +80,9 @@
   {% endif %}
   {% if research %}
     {% include '@palefire/includes/research-figures.html.twig' with research only %}
+  {% endif %}
+  {% if quality %}
+    {% include '@palefire/includes/quality-report.html.twig' with quality only %}
   {% endif %}
   {% if podcast %}
     {% include '@palefire/includes/podcast.html.twig' with podcast only %}
