@@ -53,7 +53,7 @@
 #}
 {% if location %}
   {% set sounds = { quiet: 'Quiet'|t, conversation: 'Conversation'|t, collaborative: 'Collaborative'|t } %}
-  <div{{ attributes.addClass('pf-landing', 'pf-location-page') }}>
+  <div{{ attributes.addClass('pf-landing', 'pf-location-page', lead_breadcrumb ? 'pf-landing--bar') }}>
     {% if lead_breadcrumb %}
       <div class="pf-landing__bar">
         <div class="pf-landing__bar-inner">

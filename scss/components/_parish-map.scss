@@ -333,10 +333,12 @@
 .pf-parishes__links li:has(> a) {
   font-size: 0.875rem;
   color: var(--pf-guide-muted);
+}
 
-  > a {
-    font-size: 0.9375rem;
-  }
+// Any li > a is in an li with a link: no :has() needed, and none before a
+// bare a (it would put a in Chrome's shared :has() list).
+.pf-parishes__links li > a {
+  font-size: 0.9375rem;
 }
 
 // The Microfilm field's city names (bold paragraphs, so they aren't

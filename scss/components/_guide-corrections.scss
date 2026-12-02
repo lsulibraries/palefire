@@ -26,12 +26,15 @@
     background: none;
   }
 
-  // No box, so the text lines up with the prose on both edges.
-  tr > :first-child {
+  // No box, so the text lines up with the prose on both edges. Every selector
+  // after the :has() ends in a type, never a bare :first-child or *: Chrome
+  // shares one :has() invalidation set, and one featureless ending makes it
+  // restyle the whole page on every focus or hover change anywhere.
+  tr > :is(th, td):first-child {
     padding-inline-start: 0;
   }
 
-  tr > :last-child {
+  tr > :is(th, td):last-child {
     padding-inline-end: 0;
   }
 
@@ -79,8 +82,21 @@
     display: block;
     font-size: 1rem;
 
+    // Bootstrap's visually-hidden, with its "thead *" named by type (see above).
     thead {
-      @include visually-hidden;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      position: absolute !important;
+
+      :is(tr, th, td) {
+        overflow: hidden !important;
+      }
     }
 
     tbody,

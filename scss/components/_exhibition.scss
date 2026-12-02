@@ -2355,14 +2355,17 @@ html[data-pf-mode="exhibition"] .pf-guide-prose a {
   .pf-exhibit-figure__caption em {
     color: var(--pf-g-heading, var(--bs-emphasis-color));
     text-decoration: underline;
-    text-decoration-color: $pf-hairline;
+    text-decoration-color: var(--pf-figure-cite-line, #{$pf-hairline});
     text-underline-offset: .2em;
-    transition: text-decoration-color $pf-hover-out ease;
+    transition: text-decoration-color var(--pf-figure-cite-time, #{$pf-hover-out}) ease;
   }
 
-  &:has(.pf-exhibit-figure__out:is(:hover, :focus-visible)) .pf-exhibit-figure__caption em {
-    text-decoration-color: currentColor;
-    transition-duration: $pf-hover-in;
+  // Set on the figure, read by the em above: a :has() before a bare em
+  // would put em in Chrome's shared :has() list, and every focus or hover
+  // change would restyle every em on the page.
+  &:has(.pf-exhibit-figure__out:is(:hover, :focus-visible)) {
+    --pf-figure-cite-line: currentColor;
+    --pf-figure-cite-time: #{$pf-hover-in};
   }
 }
 

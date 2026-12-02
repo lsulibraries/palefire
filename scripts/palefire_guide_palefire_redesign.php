@@ -1498,6 +1498,11 @@ HTML),
 <li>Two exhibition setup scripts left a name out of their notes when they skipped something; they now name it.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Quicker keyboard moves on the homepages', <<<'HTML'
+<ul>
+<li>On the Special Collections and Oral History homepages, moving with the Tab key onto or off the video’s Pause button, the hero cards, the Contents button or the tiles further down made the browser recheck the look of most of the page, up to about a quarter of a second each time on a slow phone. A handful of style rules were written so the browser could not tell which part of the page they affected. They now name their part of the page directly, so a move in the top of the page rechecks only that part (about a fifteenth as many items), and a move among the tiles only a few dozen. Nothing looks or behaves differently.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

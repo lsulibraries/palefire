@@ -460,9 +460,6 @@
     margin: 0;
   }
 
-  .libcal-day__feature img {
-    transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
-  }
 
   > .libcal-day__events {
     z-index: 1;
@@ -504,6 +501,15 @@
   }
 }
 
+// The photo's zoom on hover comes from the card (--pf-day-zoom, below), not a
+// .libcal-day__main:has() ... img rule: a :has() before a bare tag puts img in
+// Chrome's shared :has() list, and every focus or hover change then restyled
+// every image on the page. The photo is always the card's own child's.
+.pf-events-carousel .libcal-day__main > .libcal-day__feature img {
+  transform: var(--pf-day-zoom, none);
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+
 // One event: the whole card is the link.
 .pf-events-carousel .libcal-day__main:has(> .libcal-day__feature):has(.libcal-day__event:only-child a.libcal-day__event-title) {
   .libcal-day__event {
@@ -533,9 +539,7 @@
       text-decoration-color: #fff;
     }
 
-    .libcal-day__feature img {
-      transform: scale(1.04);
-    }
+    --pf-day-zoom: scale(1.04);
   }
 }
 

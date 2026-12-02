@@ -304,10 +304,11 @@ html.pf-bar-pinned .pf-sections > .pf-section:first-child:has(.pf-landing > .pf-
       display: none;
     }
 
-    // li, not a bare :nth-last-child(2): a :has() rule ending in a
-    // compound with no type or class makes Chrome restyle the whole page
-    // whenever any :has() might change (see _exhibition.scss).
-    > li:nth-last-child(2) {
+    // A class, not a bare :nth-last-child(2) or li: a :has() rule ending in
+    // a compound with no class makes Chrome restyle the whole page, or every
+    // element of that type, whenever any :has() might change (see
+    // _exhibition.scss).
+    > .breadcrumb-item:nth-last-child(2) {
       min-width: 4em;
     }
 
@@ -927,8 +928,12 @@ html.pf-a11y-contrast .pf-landing--cover .pf-landing__lead .pf-landing__media::b
 // jumps (modular-toc.js reads scroll-margin) land below it (WCAG 2.2
 // SC 2.4.11), as does the drawing when a tapped room brings it into view
 // (building-map.js). The map wrapper keeps its own 5rem stop, which already
-// clears the bar.
-.pf-landing:has(> .pf-landing__bar) {
+// clears the bar. .pf-landing--bar (landing.html.twig, location-space) marks a
+// landing with the bar, not .pf-landing:has(> .pf-landing__bar): a :has()
+// before a selector that ends in a bare tag (a, button) puts that tag in
+// Chrome's shared :has() list, and every focus or hover change in the hero
+// then restyled every link and button in the section.
+.pf-landing.pf-landing--bar {
   > :is(.pf-landing__lead, .pf-landing__visit, .pf-landing__directions) :is(a[href], button, input, select, textarea, summary, [tabindex]) {
     scroll-margin-top: calc(var(--pf-landing-bar-h) + 1rem);
   }
@@ -5046,8 +5051,10 @@ $pf-stage: 'html:root .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landi
 // until they're drawn (Drupal.palefireMeasureShown, js/palefire.js): measuring
 // sooner made the browser lay them out anyway (2026-12-02). The lead's series
 // band was tried here too and left out: the TOC title lines up with the hero,
-// and a stand-in height there put it 6px off.
-.pf-sections:not(.is-laid):has(> .pf-section:first-child .pf-landing--cover) > .pf-section:not(:first-child) {
+// and a stand-in height there put it 6px off. A cover in the first section is
+// the html.pf-lead-cover page flag (html.html.twig), not .pf-sections:has():
+// that made every focus or hover change in the hero restyle the whole page.
+html.pf-lead-cover .pf-sections:not(.is-laid) > .pf-section:not(:first-child) {
   content-visibility: auto;
   contain-intrinsic-size: auto 50rem;
 }

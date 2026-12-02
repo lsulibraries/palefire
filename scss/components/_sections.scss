@@ -99,16 +99,30 @@
 // so it still stands off; --pf-band holds the surface from above that swap.
 // A section with its own color (a dark theme, a background picture) keeps
 // it, and still counts in the alternation, so the rest do not shift.
+// Whether the page has that Hours and directions band is the html.pf-hours-band
+// page flag (html.html.twig), not .pf-sections:has(): a :has() on
+// .pf-sections made every focus, hover or class change in a hero card or
+// video toggle restyle the whole page (about 900 elements on
+// /v2/special, 2026-12-02).
 $pf-hours-band: '.pf-landing--cover > .pf-landing__visit ~ .pf-landing__directions';
 $pf-band-own: ':not(.pf-section--theme-dark, .pf-section--theme-light-map, .pf-section--has-bg)';
 $pf-band-even: '> .pf-section--auto:nth-child(even of .pf-section--auto)#{$pf-band-own}';
 $pf-band-odd: '> .pf-section--auto:nth-child(odd of .pf-section--auto)#{$pf-band-own}:not(:has(.pf-landing--cover))';
 
+$pf-band-on: 'html#{$pf-themed}#{$pf-banded}:not(.pf-hours-band) .pf-sections #{$pf-band-even}, html#{$pf-themed}#{$pf-banded}.pf-hours-band .pf-sections #{$pf-band-odd}';
+
 html#{$pf-themed}#{$pf-banded} .pf-sections {
   --pf-band: var(--pf-g-surface);
 
-  &:not(:has(#{$pf-hours-band})) #{$pf-band-even},
-  &:has(#{$pf-hours-band}) #{$pf-band-odd},
+  @at-root #{$pf-band-on} {
+    --pf-section-bg: var(--pf-band);
+    --pf-g-surface: var(--pf-g-bg);
+    --pf-guide-surface: var(--pf-g-bg);
+    --bs-secondary-bg: var(--pf-g-bg);
+    --bs-tertiary-bg: var(--pf-g-bg);
+    background-color: var(--pf-band);
+  }
+
   #{$pf-hours-band},
   .pf-quick-guide {
     --pf-section-bg: var(--pf-band);
@@ -116,11 +130,6 @@ html#{$pf-themed}#{$pf-banded} .pf-sections {
     --pf-guide-surface: var(--pf-g-bg);
     --bs-secondary-bg: var(--pf-g-bg);
     --bs-tertiary-bg: var(--pf-g-bg);
-  }
-
-  &:not(:has(#{$pf-hours-band})) #{$pf-band-even},
-  &:has(#{$pf-hours-band}) #{$pf-band-odd} {
-    background-color: var(--pf-band);
   }
 
   // Hours and directions' band: a layer behind it, edge to edge, as the
