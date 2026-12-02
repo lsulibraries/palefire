@@ -1489,6 +1489,11 @@ HTML),
 <li>“Current cohort” is a pale gold tab over the top of the canvas, and the same gold on the label beside it, so it no longer covers the word Fellow.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Summaries for the 2025–26 Faculty Fellows', <<<'HTML'
+<ul>
+<li>Each of the eight 2025–26 Faculty Fellows now has a short description of the course they built, taken from this year’s Impact Report, in place of “Project summary coming at the end of the fellowship year.”</li>
+</ul>
+HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>

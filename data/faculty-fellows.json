@@ -1,5 +1,5 @@
 {
-  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. program: the intro card that opens the current cohort (status open or closed; deadline shown while open, opens while closed; apply_url is the button while open; while closed, guide_url once that guide is published, else info_url; the section Lede, when set, replaces summary). Sources: Impact Reports 2023-24 and 2024-25, and the program's master list.",
+  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. program: the intro card that opens the current cohort (status open or closed; deadline shown while open, opens while closed; apply_url is the button while open; while closed, guide_url once that guide is published, else info_url; the section Lede, when set, replaces summary). Sources: Impact Reports 2023-24, 2024-25 and 2025-26, and the program's master list.",
   "program": {
     "summary": "Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists and curators to build a course around the rare books, manuscripts and archives at Hill Memorial Library.",
     "for": "A year-long fellowship for LSU teaching faculty",
@@ -76,7 +76,7 @@
       "department": "English",
       "course": "ENGL 2005: LSU Literary Tour",
       "classes": 2,
-      "summary": "",
+      "summary": "Students read LSU’s fiction writers through their own papers at Hill, seeing how time and place, literary communities, and changing media shaped their work, and build their own critical judgment and research skills along the way.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -87,7 +87,7 @@
       "department": "Education",
       "course": "ELRC 7601: Foundations of Higher Education",
       "classes": 2,
-      "summary": "",
+      "summary": "The history of American higher education, from the colonial college to today, told alongside LSU’s own: its campus, its students’ lives, its changing curriculum, and the widening of access to it.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -98,7 +98,7 @@
       "department": "History",
       "course": "HIST 4196: Premodern Information Transmission",
       "classes": 1,
-      "summary": "",
+      "summary": "A new upper-division course on how knowledge moved before print. Students set the sources they usually read in translation beside how those texts were first made, copied, and passed on.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -109,7 +109,7 @@
       "department": "Entomology",
       "course": "ENTM 4018: Forest Insects and Diseases",
       "classes": 1,
-      "summary": "",
+      "summary": "A new course on forest insects and diseases built on a century of LSU theses and dissertations, so students see how knowledge of forest ecosystems was gathered and put to use over time.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -120,7 +120,7 @@
       "department": "History",
       "course": "",
       "classes": 0,
-      "summary": "",
+      "summary": "An honors course, “Medieval Martyrs, Mystics and Monastics,” on the pursuit of holiness in medieval Europe, taught with Hill’s facsimiles of medieval manuscripts and early printed books. Students plan a research or creative project on one of its themes.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -131,7 +131,7 @@
       "department": "Interior Design",
       "course": "",
       "classes": 0,
-      "summary": "",
+      "summary": "A course in historic preservation. With Special Collections’ records and digital humanities tools, students build a shared digital archive of the 57 or so places on LSU’s campus listed on the National Register of Historic Places.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -142,7 +142,7 @@
       "department": "Environmental Sciences",
       "course": "ENVS 3102: Mathematical Methods in Science",
       "classes": 2,
-      "summary": "",
+      "summary": "Students gather and analyze archival records and data on Louisiana’s environmental history, from sea-level rise and wetland loss to Hurricane Katrina, applying quantitative methods and helping build a digital archive.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -153,7 +153,7 @@
       "department": "English",
       "course": "ENGL 3304: Victorian True Crime",
       "classes": 2,
-      "summary": "",
+      "summary": "Victorian crime as the Victorians consumed it, across the media and texts of the nineteenth century. The fellowship also shapes a new graduate course, “Victorian Multimedia,” on how the period communicated.",
       "worked_with": [],
       "collection": null,
       "work": null
