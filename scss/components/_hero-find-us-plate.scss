@@ -16,7 +16,11 @@ $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--ma
 @container pf-cover (width < 44rem) {
   #{$pf-plate-hero} {
     --pf-plate-bg: var(--pf-band, var(--pf-g-surface, var(--pf-wash-bg, var(--bs-body-bg))));
-    --pf-plate-fade: 3rem;
+    // The fade runs from under the search to the top of the drawing (the
+    // label and title sit in its last, nearly solid part), so the
+    // balustrade melts away instead of stopping at a line.
+    --pf-plate-fade: 5.5rem;
+    --pf-plate-top: 2.5rem;
 
     #{$pf-plate-list} {
       // The list's name ("On this page") goes with the rows.
@@ -30,11 +34,21 @@ $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--ma
 
       // The plate: a fade from the film into the band's color, then the
       // color, painted out to the screen's edges by the border image's
-      // outset (ink only: it never widens the page).
+      // outset (ink only: it never widens the page). The fade is eased
+      // (slow to start, gentle to land), so no edge shows where it ends.
       > .pf-hero-banner.pf-hero-banner--map {
         display: block;
-        padding: calc(var(--pf-plate-fade) - .5rem) 0 .5rem;
-        border-image: linear-gradient(transparent, var(--pf-plate-bg) var(--pf-plate-fade)) fill 0 / 0 / 0 100vmax;
+        padding: var(--pf-plate-top) 0 .5rem;
+        border-image:
+          linear-gradient(
+            transparent,
+            color-mix(in srgb, var(--pf-plate-bg) 6%, transparent) calc(var(--pf-plate-fade) * .15),
+            color-mix(in srgb, var(--pf-plate-bg) 20%, transparent) calc(var(--pf-plate-fade) * .3),
+            color-mix(in srgb, var(--pf-plate-bg) 45%, transparent) calc(var(--pf-plate-fade) * .48),
+            color-mix(in srgb, var(--pf-plate-bg) 72%, transparent) calc(var(--pf-plate-fade) * .66),
+            color-mix(in srgb, var(--pf-plate-bg) 90%, transparent) calc(var(--pf-plate-fade) * .82),
+            var(--pf-plate-bg) var(--pf-plate-fade)
+          ) fill 0 / 0 / 0 100vmax;
 
         // No number column and no row hairline: one block on the plate.
         &::before,
