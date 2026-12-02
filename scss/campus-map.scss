@@ -174,6 +174,72 @@
   padding: 4% 0 34%;
 }
 
+// Wide screens (the cover from 60rem, where the banner is the top of the
+// right-hand column): the drawing fills the whole column at a fixed size,
+// as on a 1600 px screen, instead of a small picture above the title. A
+// bigger column shows more campus, not a bigger Hill. The SVG is the crop
+// phones see plus the sheet around it (build.js, sheet); here its box is
+// the crop at that size, the rest spills out (overflow: visible) and the
+// column crops it. Hill (--pf-cm-hx/-hy, drawing units from the crop's
+// corner) is pinned 44% across and 14.375rem (230 px) above the title
+// (--pf-cm-title, set by js/campus-map.js; an estimate until then). The
+// baked-in round fade is off; the column fades it instead: softer under
+// the header icons, full strength down to the title, then down to about a
+// quarter under the rows, and round at the edges past the sheet. Names
+// stay where they clear the title. Mockups: the Special Collections
+// desktop landing review (Option A3, fixed scale).
+// (The prefix outranks the stage's placing of the drawing,
+// _landing-features.scss, $pf-stage.)
+@container pf-cover (width >= 60rem) {
+  html:root .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landing__lead--hero .pf-hero-banners > .pf-hero-banner--map .pf-hero-banner__media--campus {
+    // One drawing unit: 469 px over the crop's 700 units at 1600 px.
+    --pf-cm-u: .0419rem;
+    --pf-cm-t: var(--pf-cm-title, calc(100% - 29.5rem));
+    --pf-cm-pin-y: calc(var(--pf-cm-t) - 14.375rem);
+    display: block;
+    overflow: hidden;
+    -webkit-mask:
+      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .5) calc(var(--pf-cm-t) + 5rem), rgb(0 0 0 / .3) calc(var(--pf-cm-t) + 13rem), rgb(0 0 0 / .22)),
+      radial-gradient(48rem 40rem at 44% var(--pf-cm-pin-y), #000 50%, transparent);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .5) calc(var(--pf-cm-t) + 5rem), rgb(0 0 0 / .3) calc(var(--pf-cm-t) + 13rem), rgb(0 0 0 / .22)),
+      radial-gradient(48rem 40rem at 44% var(--pf-cm-pin-y), #000 50%, transparent);
+    mask-composite: intersect;
+
+    .pf-hero-banner__map--campus {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      padding: 0;
+    }
+
+    .pf-cm--sheet {
+      position: absolute;
+      top: calc(var(--pf-cm-pin-y) - var(--pf-cm-hy) * var(--pf-cm-u));
+      left: calc(44% - var(--pf-cm-hx) * var(--pf-cm-u));
+      width: calc(700 * var(--pf-cm-u));
+      max-width: none;
+      height: calc(504 * var(--pf-cm-u));
+      overflow: visible;
+
+      // The baked-in round fade is for the crop alone.
+      g[mask*="-fade"] {
+        mask: none;
+      }
+    }
+  }
+}
+
+// A narrow column (up to about 1150 px wide screens): the street's name
+// would run into the column's left edge.
+@container pf-cover (60rem <= width < 72rem) {
+  html:root .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landing__lead--hero .pf-hero-banners > .pf-hero-banner--map .pf-hero-banner__media--campus .pf-cm-street {
+    display: none;
+  }
+}
+
 // Draw-in, once on load: the ground, then the buildings rising from Hill
 // outward (--k, its distance from Hill), Hill's hatch, then the names.
 @keyframes pf-cm-in {

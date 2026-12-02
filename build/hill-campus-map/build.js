@@ -76,7 +76,13 @@ const LABELS = [
 // The frame: D meters across, centered on `center`, drawn on a 1000 x 720
 // board; the banner shows its middle (crop, the viewBox), where the fade
 // leaves the drawing whole. Plan-view trees in the lawns.
-const CFG = { D: 330, center: [40, -20], crop: [150, 95, 700, 504], labels: LABELS.filter((l) => l.key), trees: 'plan', id: '{{ uid }}' };
+// Wide screens (campus-map.scss) show the drawing at a fixed size, Hill
+// pinned in the column, so a bigger column shows more campus rather than a
+// bigger drawing: the sheet is the campus around Hill drawn past the crop
+// (left, up, right, down of Hill, in drawing units; enough for a 2000 x
+// 1250 screen), reach takes in the data that far out. Phones still see
+// only the crop, unchanged.
+const CFG = { D: 330, center: [40, -20], crop: [150, 95, 700, 504], sheet: [500, 870, 620, 1060], reach: 2.6, labels: LABELS.filter((l) => l.key), trees: 'plan', id: '{{ uid }}' };
 
 function pip(pt, poly) {
   let inside = false;
@@ -119,11 +125,25 @@ function build(cfg) {
   const ox = W / 2 - s * (fn * C25 + fe * C30), oy = H / 2 - s * (-fn * S25 + fe * S30);
   const P = ([e, n], h = 0) => [ox + s * (n * C25 + e * C30), oy + s * (-n * S25 + e * S30 - h)];
   const pts = (arr) => arr.map((p) => f(p[0]) + ' ' + f(p[1])).join(' L');
-  const near = ([e, n], k = 1.5) => Math.hypot(e - fe, n - fn) < Rv * k;
+  // reach: how far out the data is taken (the sheet needs more than the
+  // banner's crop). `inner` is the banner's own reach, for thinning.
+  const reach = cfg.reach || 1;
+  const near = ([e, n], k = 1.5) => Math.hypot(e - fe, n - fn) < Rv * k * reach;
+  const inner = ([e, n], k = 1.5) => Math.hypot(e - fe, n - fn) < Rv * k;
   const id = cfg.id;
-  // Left out when wholly outside the crop: nothing there would show.
-  const [cx0, cy0, cw, ch] = cfg.crop;
-  const shows = (xy) => { const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]); return Math.max(...xs) > cx0 && Math.min(...xs) < cx0 + cw && Math.max(...ys) > cy0 && Math.min(...ys) < cy0 + ch; };
+  // Left out when wholly outside the sheet (the crop, unless a larger sheet
+  // is drawn for wide screens): nothing there would show.
+  const box = (r) => (xy) => { const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]); return Math.max(...xs) > r[0] && Math.min(...xs) < r[0] + r[2] && Math.max(...ys) > r[1] && Math.min(...ys) < r[1] + r[3]; };
+  // The pin: Hill's middle, half way up its walls (its footprint is set
+  // below, centered here). sheet: [left, up, right, down] of it, in
+  // drawing units.
+  const pinP = P([-1.25, -1.7], 8);
+  const SH = cfg.sheet ? [pinP[0] - cfg.sheet[0], pinP[1] - cfg.sheet[1], cfg.sheet[0] + cfg.sheet[2], cfg.sheet[1] + cfg.sheet[3]] : cfg.crop;
+  const shows = box(SH);
+  // Inside the crop (what phones see): drawn exactly as before. Outside it
+  // (only the wide-screen sheet), shapes are merged into fewer paths to keep
+  // the page's node count down.
+  const inCrop = box(cfg.crop);
   const out = [];
 
   const lawns = ways.filter((w) => (w.tags.leisure === 'park' && !/Parade/.test(w.tags.name || '') || w.tags.landuse === 'grass') && w.nd.length > 3);
@@ -248,7 +268,7 @@ function build(cfg) {
     if (r.ring) continue;
     for (const p of [r.g[0], r.g[r.g.length - 1]]) if (seen.get(key(p)) === 1 && !onRing(p) && near(p, 1.9)) ends.push(p);
   }
-  out.push(`<mask id="${id}-ends" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${ends.map((p) => { const [x, y] = P(p); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(22 * s)}" fill="url(#${id}-endg)"/>`; }).join('')}</mask>`);
+  out.push(`<mask id="${id}-ends" maskUnits="userSpaceOnUse" x="${f(SH[0])}" y="${f(SH[1])}" width="${f(SH[2])}" height="${f(SH[3])}"><rect x="${f(SH[0])}" y="${f(SH[1])}" width="${f(SH[2])}" height="${f(SH[3])}" fill="#fff"/>${ends.map((p) => { const [x, y] = P(p); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(22 * s)}" fill="url(#${id}-endg)"/>`; }).join('')}</mask>`);
   out.push(`<g class="pf-cm-roads" mask="url(#${id}-fade)"><g mask="url(#${id}-ends)">`);
   for (const r of rd) out.push(`<path class="pf-cm-road" d="${r.d}" stroke-width="${f(r.wd + 2)}"/>`);
   for (const r of rd) out.push(`<path class="pf-cm-road-in" d="${r.d}" stroke-width="${f(r.wd)}"/>`);
@@ -271,14 +291,17 @@ function build(cfg) {
   out.push('</g>');
 
   // Trees in plan: seeded points in the lawns, clear of buildings and the
-  // mounds' park.
+  // mounds' park. Lawns past the banner's own reach (only on the sheet) get
+  // an eighth as many, so the far edges stay quiet.
   const trees = [];
   const r = rng(7);
-  for (const g of lawns.map((l) => l.nd.map(ground)).filter((x) => near(centroid(x), 1.6))) {
+  // The banner's own lawns first, so their seeded trees stay where they were.
+  const lawnG = lawns.map((l) => l.nd.map(ground)).filter((x) => near(centroid(x), 1.6));
+  for (const g of [...lawnG.filter((x) => inner(centroid(x), 1.6)), ...lawnG.filter((x) => !inner(centroid(x), 1.6))]) {
     if (pip(mc, g)) continue;
     const xs = g.map((p) => p[0]), ys = g.map((p) => p[1]);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const want = Math.abs(area2(g)) / 2 / 420;
+    const want = Math.abs(area2(g)) / 2 / 420 / (inner(centroid(g), 1.6) ? 1 : 8);
     for (let k = 0; k < want * 6 && trees.filter((t) => t.g === g).length < want; k++) {
       const p = [x0 + r() * (x1 - x0), y0 + r() * (y1 - y0)];
       if (!pip(p, g)) continue;
@@ -289,7 +312,13 @@ function build(cfg) {
     }
   }
   out.push(`<g class="pf-cm-tree" mask="url(#${id}-fade)">`);
-  for (const t of trees.filter((x) => shows([P(x.p)]))) out.push(`<path d="${ring(t.p[0], t.p[1], t.r, 0)}"/>`);
+  const treeIn = (t) => inCrop([P([t.p[0] - t.r, t.p[1] - t.r]), P([t.p[0] + t.r, t.p[1] + t.r])]);
+  for (const t of trees.filter((x) => shows([P(x.p)]) && treeIn(x))) out.push(`<path d="${ring(t.p[0], t.p[1], t.r, 0)}"/>`);
+  // Off the crop, one tree in three (picked by position, so the choice is
+  // stable from build to build): the sheet's edges stay quiet.
+  const third = (t) => (Math.round(t.p[0] * 7 + t.p[1] * 13) % 3 + 3) % 3 === 0;
+  const farTrees = trees.filter((x) => shows([P(x.p)]) && !treeIn(x) && third(x));
+  if (farTrees.length) out.push(`<path d="${farTrees.map((t) => ring(t.p[0], t.p[1], t.r, 0)).join(' ')}"/>`);
   out.push('</g>');
 
   // Volumes, back to front. --k: distance from Hill (0 to 1), for the
@@ -315,6 +344,16 @@ function build(cfg) {
     walls.sort((x, y) => x.d - y.d);
     const k = Math.round(Math.min(1, Math.hypot(b.c[0] - hill.c[0], b.c[1] - hill.c[1]) / (Rv * 1.5)) * 100) / 100;
     out.push(`<g class="pf-cm-b${isHill ? ' pf-cm-hill' : ''}" style="--k:${k}">`);
+    // Off the crop (wide screens only): its walls as one path and its edges
+    // as another. Visible walls of these blocks barely overlap, and they are
+    // drawn faint, so the merge doesn't show.
+    if (!isHill && !inCrop(b.g.flatMap((p) => [P(p, b.base || 0), P(p, b.h)]))) {
+      const quads = walls.map((wl) => [P(wl.a, b.base || 0), P(wl.c, b.base || 0), P(wl.c, b.h), P(wl.a, b.h)]);
+      const edges = walls.map((wl, i) => { const q = quads[i]; let e = `M${pts([q[0], q[1]])}`; if (wl.va) e += ` M${pts([q[0], q[3]])}`; if (wl.vc) e += ` M${pts([q[1], q[2]])}`; return e; });
+      if (quads.length) out.push(`<path class="pf-cm-wall" d="${quads.map((q) => `M${pts(q)} Z`).join(' ')}"/>`, `<path class="pf-cm-edge" d="${edges.join(' ')}"/>`);
+      out.push(`<path class="pf-cm-roof" d="M${pts(g.map((p) => P(p, b.h)))} Z"/>`, '</g>');
+      continue;
+    }
     for (const wl of walls) {
       const q = [P(wl.a, b.base || 0), P(wl.c, b.base || 0), P(wl.c, b.h), P(wl.a, b.h)];
       out.push(`<path class="pf-cm-wall" d="M${pts(q)} Z"/>`);
@@ -403,7 +442,12 @@ function build(cfg) {
 <radialGradient id="${id}-fade-g" gradientUnits="userSpaceOnUse" cx="${f(fadeC[0])}" cy="${f(fadeC[1])}" r="${f(W * 0.52)}" gradientTransform="translate(${f(fadeC[0])} ${f(fadeC[1])}) scale(1 .72) translate(${f(-fadeC[0])} ${f(-fadeC[1])})"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="${id}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-fade-g)"/></mask>
 </defs>`;
-  return `<svg class="pf-cm" viewBox="${cfg.crop.join(' ')}" aria-hidden="true" focusable="false">${defs}\n${out.join('\n')}\n<g class="pf-cm-labels">${lab.join('')}</g></svg>`;
+  // Where Hill stands in the crop (drawing units from its top left), so the
+  // wide-screen column can pin it (campus-map.scss) while the rest of the
+  // sheet spills out of the viewBox.
+  const [hx, hy] = pinP;
+  const pin =cfg.sheet ? ` style="--pf-cm-hx: ${f(hx - cfg.crop[0])}; --pf-cm-hy: ${f(hy - cfg.crop[1])}"` : '';
+  return `<svg class="pf-cm${cfg.sheet ? ' pf-cm--sheet' : ''}" viewBox="${cfg.crop.join(' ')}"${pin} aria-hidden="true" focusable="false">${defs}\n${out.join('\n')}\n<g class="pf-cm-labels">${lab.join('')}</g></svg>`;
 }
 
 const header = `{#

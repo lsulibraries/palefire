@@ -1455,6 +1455,13 @@ HTML),
 <li>A short introduction above the cohorts says what the Faculty Fellows program is. It is the section’s Lede, so it can be edited on the page like any other section’s.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
+<ul>
+<li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
+<li>The map stays the same size on every screen. A wider or taller screen shows more of the campus around Hill instead of a bigger drawing, and the buildings and trees toward the edges are kept sparse so the column stays calm.</li>
+<li>Phones, and tablets held upright, are unchanged.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
