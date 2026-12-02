@@ -8,7 +8,8 @@
  * applications are open. Data: Drupal\palefire\FacultyFellows::apply().
  *
  * Variables:
- * - facts: label, value, url (a mailto for the contact).
+ * - facts: label, value, url (a mailto for the contact). A linked fact is
+ *   words, not a figure, so it is set at reading size (pf-fellows-apply__text).
  * - url, cta: the Apply button; url '' while applications are closed.
  */
 #}
@@ -16,7 +17,7 @@
 <div class="pf-fellows-apply">
   <dl class="pf-stats">
     {% for fact in facts %}
-      <div class="pf-stats__item">
+      <div class="pf-stats__item{{ fact.url ? ' pf-fellows-apply__text' }}">
         <dt class="pf-stats__label">{{ fact.label }}</dt>
         <dd class="pf-stats__value">
           {%- if fact.value and fact.url -%}

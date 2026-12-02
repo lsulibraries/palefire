@@ -559,6 +559,18 @@ $pf-fellows-ink: #f8f6f1;
     text-decoration-thickness: 1px;
     text-underline-offset: .2em;
   }
+
+  // The contact is words, not a figure: reading size, on the figures'
+  // bottom line, so its label stays level with the others.
+  .pf-fellows-apply__text .pf-stats__value {
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem) * 1.1);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
 }
 
 .pf-fellows-apply__action {

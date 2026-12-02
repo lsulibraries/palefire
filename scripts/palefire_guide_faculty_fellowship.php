@@ -31,6 +31,9 @@
  *                         /v2/special/guides/faculty-fellowship).
  *   old=<alias>           The program page's alias (default
  *                         /v2/special/programs/faculty-fellowship).
+ *   retitle=1             Instead: bring the existing guide's section titles
+ *                         up to date ("Past fellows" is now "Fellows by
+ *                         cohort"), as new revisions.
  *
  * Program facts are from the fellowship's page and files (checked
  * 2026-12-02). Two guide text blocks hold markers the theme fills from
@@ -117,6 +120,57 @@ if (($args['retire'] ?? '') === '1') {
     $record->save();
   }
   echo "Done. node/{$old->id()} is unpublished (nothing deleted; its revisions are kept) and $old_alias opens the guide. Run: drush cr" . PHP_EOL;
+  return;
+}
+
+// Retitle sections on the existing guide. -----------------------------------
+
+if (($args['retitle'] ?? '') === '1') {
+  // Old title => new title. The section opens on the current cohort, so
+  // "Past fellows" undersold it (2026-12-02).
+  $titles = ['Past fellows' => 'Fellows by cohort'];
+  $guide = $node_at($alias);
+  if (!$guide || !$guide->hasField('field_scroll_section')) {
+    throw new \RuntimeException("No guide at $alias.");
+  }
+  $latest = $nodes->getLatestRevisionId($guide->id());
+  if ($latest && (int) $latest !== (int) $guide->getRevisionId()) {
+    throw new \RuntimeException("node/{$guide->id()} has a newer draft (revision $latest). Publish or discard it first.");
+  }
+  $changed = 0;
+  foreach ($guide->get('field_scroll_section') as $delta => $item) {
+    $section = $item->entity;
+    if (!$section || !$section->hasField('field_section_title')) {
+      continue;
+    }
+    $old_title = (string) $section->get('field_section_title')->value;
+    if (!isset($titles[$old_title])) {
+      continue;
+    }
+    echo ($apply ? 'Retitling' : 'Dry run: would retitle') . " section “{$old_title}” to “{$titles[$old_title]}”." . PHP_EOL;
+    $changed++;
+    if ($apply) {
+      $section->set('field_section_title', $titles[$old_title]);
+      $section->setNewRevision(TRUE);
+      $section->save();
+      $guide->get('field_scroll_section')->set($delta, [
+        'target_id' => $section->id(),
+        'target_revision_id' => $section->getRevisionId(),
+      ]);
+    }
+  }
+  if ($changed === 0) {
+    echo 'Nothing to retitle: already done.' . PHP_EOL;
+    return;
+  }
+  if (!$apply) {
+    echo 'Run again with -- retitle=1 apply=1.' . PHP_EOL;
+    return;
+  }
+  $guide->setNewRevision(TRUE);
+  $guide->setRevisionLogMessage('Section titles updated (palefire_guide_faculty_fellowship.php retitle=1).');
+  $guide->save();
+  echo "Done: node/{$guide->id()} saved as a new revision. Run: drush cr" . PHP_EOL;
   return;
 }
 
@@ -293,7 +347,7 @@ HTML),
 <p>[fellows:apply]</p>
 HTML),
   ]),
-  $section('Past fellows', [
+  $section('Fellows by cohort', [
     $text(NULL, <<<'HTML'
 <p>Every fellow so far, by cohort, with the course they built and the collections they worked with. Switch to List to see them all at once.</p>
 <p>[fellows]</p>
