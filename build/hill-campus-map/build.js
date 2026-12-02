@@ -69,7 +69,7 @@ const LABELS = [
   { kind: 'stand', name: 'Himes Hall', at: [228, -62.5], h: 7.4, text: 'Himes' },
   { kind: 'stand', name: 'Thomas Boyd Hall', at: [218, 61], h: 9, text: 'Thomas|Boyd' },
   { kind: 'lie', key: true, at: [140.5, -136], text: 'The Quad' },
-  { kind: 'lie', key: true, road: 'Field House Drive', at: [-96, 0], text: 'Field House Dr' },
+  { kind: 'lie', key: true, road: 'Field House Drive', at: [-93, 40], text: 'Field House Dr' },
   { kind: 'lie', road: 'Tower Drive', at: [313, -120], text: 'Tower Dr' },
 ];
 
