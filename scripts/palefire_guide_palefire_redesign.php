@@ -1475,6 +1475,13 @@ HTML),
 <li>The fellows section is now called “Fellows by cohort”, since it opens on the current fellows, not only past ones.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Faculty Fellows years and views, lined up', <<<'HTML'
+<ul>
+<li>In the Faculty Fellows section, the row of years and the Gallery / List switch now hang from one thin line: on the Special Collections homepage, the section’s own rule under “Faculty Fellows”. The chosen year and the chosen view are each marked the same way, with a heavier stretch of that line, and Gallery and List sit level with the fellow counts under the years.</li>
+<li>On phones and narrow screens, Gallery and List move to their own row under the years, on their own line.</li>
+<li>On the Faculty Fellowship guide, the application status figures are a little smaller, so “Spring 2027” stays on one line.</li>
+</ul>
+HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
