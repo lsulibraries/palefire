@@ -1420,6 +1420,11 @@ HTML),
 <li>In the Keep listening bar for oral history clips, the Expand button sat on top of Close while captions showed, so the two looked like one broken button. Expand now sits in the corner of the captions, just above Close.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Clearer headings on Special Collections', <<<'HTML'
+<ul>
+<li>On the Special Collections homepage, two headings that only screen readers use skipped a level: the search box’s heading came straight after the page title one level too deep, and “This week” in Hours and directions was two levels under its section. Both now sit one level down, so the page reads as a clean outline. Nothing changes on screen.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

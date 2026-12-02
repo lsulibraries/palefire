@@ -17,7 +17,7 @@
  *   <div data-pf-hours data-lid="241">
  *     <span data-pf-hours-status></span>   Open now | Closes soon | ...
  *     <span data-pf-hours-today></span>    9 AM–5 PM today | Opens tomorrow 9 AM
- *     <h4 data-pf-hours-week-label></h4>   This week | Next week
+ *     <h3 data-pf-hours-week-label></h3>   This week | Next week (h3 or h4)
  *     <ol data-pf-hours-week></ol>         seven rows, Monday to Sunday
  *   </div>
  *   <a data-pf-hours-jump href="#id">      smooth jump to a Visit panel's

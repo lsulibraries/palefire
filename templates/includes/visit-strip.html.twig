@@ -42,7 +42,10 @@
          fills it; "Next week" on Sundays). Seven blank rows hold its height
          until LibCal answers, so nothing below moves. #}
       <div class="pf-visit__week">
-        <h4 class="pf-visit__week-title" data-pf-hours-week-label>{{ 'This week'|t }}</h4>
+        {# One level under the strip's heading (h2 indexed, h3 aside), so the
+           outline never skips a level. #}
+        {% set week_tag = indexed ? 'h3' : 'h4' %}
+        <{{ week_tag }} class="pf-visit__week-title" data-pf-hours-week-label>{{ 'This week'|t }}</{{ week_tag }}>
         <ol class="pf-visit__days" data-pf-hours-week>
           {% for i in 1..7 %}<li class="pf-visit__day" aria-hidden="true">&nbsp;</li>{% endfor %}
         </ol>

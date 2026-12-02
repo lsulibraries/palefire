@@ -68,7 +68,8 @@
  *   (_palefire_hero_toc()).
  *
  * "Search LSU Libraries" (not on the hero) and the map heading are h3s so
- * the TOC lists them.
+ * the TOC lists them. On the hero the search heading is a hidden h2, right
+ * under the page's h1.
  * While the map is in view, building-map.js adds .is-map-in-view here to
  * dim and blur the background video.
  */
@@ -415,10 +416,12 @@
       {% if search_mode %}<input type="hidden" name="mode" value="{{ search_mode }}">{% endif %}
       {% for source in search_sources|default([]) %}<input type="hidden" name="source[]" value="{{ source }}">{% endfor %}
       {# Hero: the label for screen readers only (the field and its placeholder
-         say it on screen), so the links above sit close over the field. #}
-      <h3 class="pf-landing__heading{{ hero ? ' visually-hidden' }}" id="{{ input_id }}-heading"{% if not hero %} data-toc{% endif %}>
+         say it on screen), so the links above sit close over the field. It
+         follows the page's h1 there, so it is an h2 (an h3 skipped a level). #}
+      {% set search_tag = hero ? 'h2' : 'h3' %}
+      <{{ search_tag }} class="pf-landing__heading{{ hero ? ' visually-hidden' }}" id="{{ input_id }}-heading"{% if not hero %} data-toc{% endif %}>
         <label class="pf-landing__label" for="{{ input_id }}">{{ search_label }}</label>
-      </h3>
+      </{{ search_tag }}>
       <div class="pf-landing__field">
         {# Hero: the magnifier is the button's icon instead, so none leads the
            field. Other landings keep it here and an arrow on the button. #}
