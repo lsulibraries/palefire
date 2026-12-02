@@ -83,7 +83,15 @@ foreach ($files as $file) {
   }
   catch (SyntaxError $e) {
     $failed++;
-    echo "{$file}:{$e->getTemplateLine()}: {$e->getRawMessage()}\n";
+    $message = str_replace(["\r", "\n"], ' ', $e->getRawMessage());
+    echo "::error file={$file},line={$e->getTemplateLine()}::{$message}\n";
+  }
+  catch (\Throwable $e) {
+    // Anything else is a fault in this checker, not the template: say so
+    // and fail, rather than pass a template nobody read.
+    $failed++;
+    $message = str_replace(["\r", "\n"], ' ', get_class($e) . ': ' . $e->getMessage());
+    echo "::error file={$file}::Checker error: {$message}\n";
   }
 }
 echo count($files) . ' templates, ' . $failed . " with syntax errors\n";

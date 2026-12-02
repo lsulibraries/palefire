@@ -17,30 +17,41 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
+      # Each problem is also printed as an ::error annotation, so it shows
+      # on the run's summary page without signing in to read the log.
       - name: PHP syntax (php -l)
+        if: ${{ !cancelled() }}
         run: |
           php -v | head -n 1
           git ls-files -z '*.php' '*.theme' '*.module' '*.inc' '*.install' \
             | xargs -0 -n 1 -P 4 php -n -l > /tmp/php-lint.txt 2>&1 || true
           if grep -v '^No syntax errors detected' /tmp/php-lint.txt | grep -q .; then
+            grep -v '^No syntax errors detected' /tmp/php-lint.txt \
+              | sed -nE 's/.*error: (.*) in ([^ ]+) on line ([0-9]+).*/::error file=\2,line=\3::\1/p'
             grep -v '^No syntax errors detected' /tmp/php-lint.txt
             exit 1
           fi
           echo "$(wc -l < /tmp/php-lint.txt) PHP files OK"
 
       - name: Twig syntax
+        if: ${{ !cancelled() }}
         run: |
-          composer require --quiet --no-interaction --working-dir=/tmp/twig "twig/twig:^3.14"
-          php .github/scripts/twig-lint.php /tmp/twig/vendor/autoload.php
+          mkdir -p /tmp/twig
+          if ! composer require --no-interaction --no-progress --working-dir=/tmp/twig "twig/twig:^3.14" > /tmp/composer.txt 2>&1; then
+            cat /tmp/composer.txt
+            echo "::error::Couldn't install Twig to check the templates"
+            exit 1
+          fi
+          php -d error_reporting='E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED' .github/scripts/twig-lint.php /tmp/twig/vendor/autoload.php
 
       - name: LF line endings
+        if: ${{ !cancelled() }}
         run: |
           bad=$(git ls-files --eol | awk '$2 ~ /crlf/ { print $NF }')
           if [ -n "$bad" ]; then
-            echo "CRLF line endings in:"
-            echo "$bad"
+            for f in $bad; do echo "::error file=$f::CRLF line endings; save it with LF"; done
             exit 1
           fi
           echo "No CRLF line endings"
