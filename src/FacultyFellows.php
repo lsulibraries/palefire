@@ -1,0 +1,192 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\palefire;
+
+/**
+ * The Faculty Fellows band (includes/fellows-band.html.twig).
+ *
+ * A Tile showcase whose Layout is "fellows" (the value is added to
+ * field_tile_layout's allowed values by hand; the section by
+ * scripts/palefire_special_fellows_section.php) draws every Special
+ * Collections Faculty Fellow from data/faculty-fellows.json: one
+ * exhibitions band per cohort (includes/exhibit-carousel.html.twig, with
+ * noun "fellow"), newest first, the newest open, and a list of everyone.
+ *
+ * Each fellow becomes a card in the band's own shape
+ * (PalefireHooks::exhibitionCard()): title (the name), kicker (the
+ * course), subtitle (the department), lede (the summary), facts (Cohort,
+ * Classes, Worked with), object (the footnote under the canvas: the
+ * collection, else the course), and plate, a type plate in place of a
+ * cover: the course's subject and number set large on the cohort's color.
+ * The button goes to the most real thing the fellow has: the students'
+ * work, else the collection; with neither there is no button.
+ *
+ * The file ships with the theme: a change shows after drush cr.
+ */
+final class FacultyFellows {
+
+  /**
+   * The data file, from the theme's folder.
+   */
+  const FILE = 'data/faculty-fellows.json';
+
+  /**
+   * The band, or NULL when the file is missing or holds no fellows.
+   *
+   * @return array|null
+   *   - cohorts: newest first, each: key (the year it began), label
+   *     ("2026–27"), current (the newest), tone (0–3, the plate color:
+   *     the year mod 4, so a cohort keeps its color), count, items (cards).
+   *   - rows: every fellow for the list, newest cohort first: name,
+   *     cohort (key), label, current, department, course, classes, work
+   *     (label, url) or NULL, index (its place in its cohort's band).
+   *   - total: how many fellows.
+   */
+  public static function band(): ?array {
+    $file = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.theme')->getPath('palefire') . '/' . self::FILE;
+    if (!is_readable($file)) {
+      return NULL;
+    }
+    $data = json_decode((string) file_get_contents($file), TRUE);
+    $fellows = is_array($data['fellows'] ?? NULL) ? $data['fellows'] : [];
+
+    $by_cohort = [];
+    foreach ($fellows as $fellow) {
+      $name = trim((string) ($fellow['name'] ?? ''));
+      $year = (int) ($fellow['cohort'] ?? 0);
+      if ($name === '' || $year < 2000) {
+        continue;
+      }
+      $by_cohort[$year][] = $fellow;
+    }
+    if (!$by_cohort) {
+      return NULL;
+    }
+    krsort($by_cohort);
+    $newest = array_key_first($by_cohort);
+
+    $cohorts = [];
+    $rows = [];
+    $total = 0;
+    foreach ($by_cohort as $year => $list) {
+      $label = $year . '–' . substr((string) ($year + 1), -2);
+      $current = $year === $newest;
+      $items = [];
+      foreach ($list as $index => $fellow) {
+        $items[] = self::card($fellow, $label, $current, $index === 0);
+        $work = self::link($fellow['work'] ?? NULL, 'label');
+        $rows[] = [
+          'name' => trim((string) $fellow['name']),
+          'cohort' => $year,
+          'label' => $label,
+          'current' => $current,
+          'department' => trim((string) ($fellow['department'] ?? '')),
+          'course' => trim((string) ($fellow['course'] ?? '')),
+          'classes' => (int) ($fellow['classes'] ?? 0),
+          'work' => $work,
+          'index' => $index,
+        ];
+      }
+      $total += count($items);
+      $cohorts[] = [
+        'key' => $year,
+        'label' => $label,
+        'current' => $current,
+        'tone' => $year % 4,
+        'count' => count($items),
+        'items' => $items,
+      ];
+    }
+
+    return ['cohorts' => $cohorts, 'rows' => $rows, 'total' => $total];
+  }
+
+  /**
+   * One fellow as a card of the exhibitions band.
+   */
+  private static function card(array $fellow, string $label, bool $current, bool $first): array {
+    $name = trim((string) $fellow['name']);
+    $course = trim((string) ($fellow['course'] ?? ''));
+    [$code, $course_title] = array_pad(array_map('trim', explode(':', $course, 2)), 2, '');
+    [$subject, $number] = array_pad(explode(' ', $code, 2), 2, '');
+    $classes = (int) ($fellow['classes'] ?? 0);
+    $worked_with = array_filter(array_map('trim', (array) ($fellow['worked_with'] ?? [])));
+    $summary = trim((string) ($fellow['summary'] ?? ''));
+    $collection = self::link($fellow['collection'] ?? NULL, 'title');
+    $work = self::link($fellow['work'] ?? NULL, 'label');
+
+    // The most real thing there is: what the students made, else the
+    // collection (only with a link), else no button.
+    $url = '';
+    $cta = '';
+    if ($work && $work['url'] !== '') {
+      $url = $work['url'];
+      $cta = t('See the student work');
+    }
+    elseif ($collection && $collection['url'] !== '') {
+      $url = $collection['url'];
+      $cta = t('See the collection');
+    }
+
+    // The footnote under the canvas: the collection the course is built
+    // on, else the course itself.
+    if ($collection) {
+      $object = ['maker' => (string) t('Collection'), 'title' => $collection['text']];
+    }
+    elseif ($course !== '') {
+      $object = ['maker' => $code, 'title' => $course_title];
+    }
+    else {
+      $object = ['maker' => (string) t('Course'), 'title' => (string) t('In development')];
+    }
+
+    return [
+      'title' => $name,
+      'url' => $url,
+      'cta' => $cta,
+      'kicker' => $course !== '' ? $code . ' · ' . $course_title : (string) t('Course in development'),
+      'subtitle' => trim((string) ($fellow['department'] ?? '')),
+      'lede' => $summary !== '' ? $summary : (string) t('Project summary coming at the end of the fellowship year.'),
+      'title_style' => 'sans',
+      'featured' => $current,
+      'badge' => t('Current cohort'),
+      // The ribbon on the canvas: the current cohort's first only.
+      'ribbon' => $current && $first,
+      'facts' => [
+        ['label' => t('Cohort'), 'value' => $label],
+        ['label' => t('Classes'), 'value' => $classes ? (string) $classes : (string) t('In development')],
+        ['label' => t('Worked with'), 'value' => implode(', ', $worked_with)],
+      ],
+      'object' => $object,
+      'plate' => [
+        'label' => $label,
+        'subject' => $subject,
+        'number' => $number,
+        'title' => $course_title,
+        'foot' => trim((string) ($fellow['department'] ?? '')),
+        'blank' => $course === '',
+      ],
+    ];
+  }
+
+  /**
+   * A {title or label, url} pair from the file, or NULL.
+   *
+   * @return array|null
+   *   text and url (url '' when there is none).
+   */
+  private static function link(mixed $value, string $key): ?array {
+    if (!is_array($value)) {
+      return NULL;
+    }
+    $text = trim((string) ($value[$key] ?? ''));
+    $url = trim((string) ($value['url'] ?? ''));
+    if ($text === '' || ($url !== '' && !preg_match('#^https://#', $url))) {
+      return NULL;
+    }
+    return ['text' => $text, 'label' => $text, 'url' => $url];
+  }
+
+}

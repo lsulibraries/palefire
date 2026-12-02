@@ -28,6 +28,7 @@ use Drupal\palefire\ExhibitFieldGuide;
 use Drupal\palefire\ExhibitInterviews;
 use Drupal\palefire\ExhibitSources;
 use Drupal\palefire\ExhibitTimeline;
+use Drupal\palefire\FacultyFellows;
 use Drupal\palefire\GlossaryTerms;
 use Drupal\palefire\NewsletterReview;
 use Drupal\palefire\PageReview;
@@ -4115,12 +4116,13 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
   $variables['tiles'] = [];
   $variables['groups'] = [];
   $variables['books'] = [];
+  $variables['fellows'] = NULL;
   $paragraph = $variables['paragraph'] ?? NULL;
   if (!$paragraph instanceof ParagraphInterface) {
     return;
   }
   $layout = $paragraph->hasField('field_tile_layout') ? $paragraph->get('field_tile_layout')->value : NULL;
-  if (in_array($layout, ['grid', 'index', 'ledger', 'masonry', 'ask', 'covers'], TRUE)) {
+  if (in_array($layout, ['grid', 'index', 'ledger', 'masonry', 'ask', 'covers', 'fellows'], TRUE)) {
     $variables['layout'] = $layout;
   }
   if ($variables['layout'] === 'ask') {
@@ -4150,6 +4152,15 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
         ? \Drupal::formBuilder()->getForm($form_class, 0, 'ask-oral-history', $mail_to)
         : \Drupal::formBuilder()->getForm($form_class, 2616, 'ask-special-collections');
     }
+    return;
+  }
+  // Faculty Fellows (Special Collections homepage,
+  // scripts/palefire_special_fellows_section.php): every fellow from the
+  // theme's data file, one exhibitions band per cohort
+  // (includes/fellows-band.html.twig). Guarded, so this file never needs
+  // src/FacultyFellows.php deployed with it.
+  if ($variables['layout'] === 'fellows') {
+    $variables['fellows'] = class_exists(FacultyFellows::class) ? FacultyFellows::band() : NULL;
     return;
   }
   if ($variables['layout'] === 'covers') {
@@ -4748,6 +4759,11 @@ function palefire_preprocess_field(array &$variables): void {
     // A tile showcase drawn as the exhibitions band: its section holds the
     // band's faded plate (.pf-section--exhibitions, _exhibit-showcase.scss).
     if ($paragraph->bundle() === 'tile_showcase' && _palefire_exhibition_tiles($paragraph)) {
+      $item['section']['exhibitions'] = TRUE;
+    }
+    // Faculty Fellows is the same band: the rule names the section, its
+    // heading visually hidden over the fellows' h3 names, no Lede.
+    if ($paragraph->bundle() === 'tile_showcase' && $paragraph->hasField('field_tile_layout') && $paragraph->get('field_tile_layout')->value === 'fellows') {
       $item['section']['exhibitions'] = TRUE;
     }
     $lede = $paragraph->hasField('field_tile_lede') ? trim((string) $paragraph->get('field_tile_lede')->value) : '';

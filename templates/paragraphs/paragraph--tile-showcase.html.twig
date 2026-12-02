@@ -20,6 +20,8 @@
  *   cover's object label, or NULL).
  * - backdrops: whether any ledger row has a backdrop.
  * - faqs: layout 'ask' only (includes/ask-special.html.twig).
+ * - fellows: layout 'fellows' only (Drupal\palefire\FacultyFellows):
+ *   includes/fellows-band.html.twig.
  * - whole_covers: .pf-tiles--whole, 16:9 pictures with the title under, a
  *   gallery listing: only a showcase whose every card is a whole wide
  *   cover (a mixed showcase keeps its masonry cards).
@@ -110,6 +112,15 @@
       id: carousel_id,
       label: 'Exhibitions'|t,
       heading: 'h3',
+    } only %}
+  </div>
+{% elseif layout == 'fellows' and fellows %}
+  {# Faculty Fellows: one exhibitions band per cohort, a cohort scale and
+     a Gallery / List switch (includes/fellows-band.html.twig). #}
+  <div{{ attributes.addClass('pf-fellows-section') }}>
+    {% include '@palefire/includes/fellows-band.html.twig' with {
+      fellows: fellows,
+      id: 'pf-fellows-' ~ (paragraph.id() ?: random()),
     } only %}
   </div>
 {% elseif layout == 'covers' and books %}

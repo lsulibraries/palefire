@@ -32,6 +32,7 @@
 declare(strict_types=1);
 
 use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -502,6 +503,24 @@ HTML),
     'field_section_title' => 'Happening at Hill',
     'field_tile_eyebrow' => 'News and events',
     'field_tile_lede' => 'A live example: the same events, post and picture as the Special Collections homepage.',
+  ]);
+}
+
+$fellows_layout = FieldStorageConfig::loadByName('paragraph', 'field_tile_layout');
+if (ParagraphsType::load('tile_showcase') && $fellows_layout
+  && isset($fellows_layout->getSetting('allowed_values')['fellows'])
+  && class_exists('Drupal\palefire\FacultyFellows')) {
+  $gallery('Faculty Fellows', 'fellows', [
+    $text(<<<'HTML'
+<p>A page section for the Faculty Fellows: each fellow is a canvas on the exhibitions carousel, set as a type plate in the cohort’s color (the course’s subject and number, or “Course in development”), with a wall label beside it: name, department, course, project and three facts (Cohort, Classes, Worked with). The button goes to the students’ work, else the collection, else there is none. A row of years above it changes cohorts, and a Gallery / List switch shows every fellow in a ruled list, where a name opens that fellow in the gallery.</p>
+HTML),
+    $note('<p><strong>Tile showcase, Layout Fellows</strong>: add a Tile showcase and set its Layout to Fellows; fill in only the Title and Eyebrow. The fellows come from the theme’s <code>data/faculty-fellows.json</code>: add a cohort there each fall; the newest shows first by itself. The example below is the live list.</p>'),
+  ]);
+  $sections[] = Paragraph::create([
+    'type' => 'tile_showcase',
+    'field_section_title' => 'Faculty Fellows',
+    'field_tile_eyebrow' => 'Faculty Fellows',
+    'field_tile_layout' => 'fellows',
   ]);
 }
 

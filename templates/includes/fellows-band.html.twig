@@ -1,0 +1,117 @@
+{#
+/**
+ * @file
+ * The Faculty Fellows band: a Tile showcase whose Layout is "fellows"
+ * (paragraph--tile-showcase.html.twig), on the Special Collections
+ * homepage. Data: Drupal\palefire\FacultyFellows (data/faculty-fellows.json).
+ *
+ * - A bar: the cohort scale (one button per cohort, newest first, each
+ *   with its count; the newest marked Current) and, at its end, the
+ *   landing's Grid / List switch as Gallery / List (.pf-tiles__view).
+ * - Gallery: one exhibitions band per cohort
+ *   (includes/exhibit-carousel.html.twig, noun "fellow"), the newest
+ *   shown, the others hidden. Each fellow's canvas is a type plate in the
+ *   cohort's color; the wall label beside it names the fellow, their
+ *   department and course, the project, and three facts (Cohort, Classes,
+ *   Worked with); the button goes to the students' work, else the
+ *   collection, else there is none.
+ * - List: every fellow, one ruled row each (cohort, name, department,
+ *   course, classes), the cohort's color as a spine at its left. In List
+ *   the scale gains All and filters the rows; a name opens that fellow in
+ *   the Gallery.
+ *
+ * js/fellows-band.js runs the scale and the switch, and remembers the
+ * visitor's view. Without it the bar is hidden, the newest cohort's band
+ * shows and the list follows it with everyone.
+ *
+ * The section's own index rule names it and its heading is visually
+ * hidden (palefire_modular_preprocess_field(), as for the exhibitions
+ * band); each fellow's name is an h3 under it.
+ *
+ * Variables:
+ * - fellows: FacultyFellows::band(): cohorts, rows, total.
+ * - id: a prefix for the bands' ids.
+ */
+#}
+{% set cohorts = fellows.cohorts %}
+{% if cohorts %}
+  {{ attach_library('palefire/fellows-band') }}
+  <div class="pf-fellows" data-pf-fellows data-view="gallery" data-toc-skip>
+    <div class="pf-fellows__bar" data-pf-fellows-bar hidden>
+      <div class="pf-fellows__cohorts" role="group" aria-label="{{ 'Cohort'|t }}">
+        <button type="button" class="pf-fellows__cohort pf-fellows__cohort--all" data-cohort="all" aria-pressed="false">
+          <span class="pf-fellows__year">{{ 'All'|t }}</span>
+          <span class="pf-fellows__meta">{{ '@count fellows'|t({'@count': fellows.total}) }}</span>
+        </button>
+        {% for cohort in cohorts %}
+          <button type="button" class="pf-fellows__cohort pf-fellows--tone-{{ cohort.tone }}" data-cohort="{{ cohort.key }}" aria-pressed="{{ cohort.current ? 'true' : 'false' }}">
+            <span class="pf-fellows__year">{{ cohort.label }}</span>
+            <span class="pf-fellows__meta">
+              {%- if cohort.current -%}
+                <span class="pf-fellows__dot" aria-hidden="true"></span>{{ 'Current'|t ~ ' · ' }}
+              {%- endif -%}
+              {{ cohort.count == 1 ? '1 fellow'|t : '@count fellows'|t({'@count': cohort.count}) }}
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+      <div class="pf-tiles__views pf-fellows__views" role="group" aria-label="{{ 'Show as'|t }}">
+        <button type="button" class="pf-tiles__view" data-pf-fellows-view="gallery" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="4" width="10" height="16"/><path d="M3 6v12M21 6v12"/></svg>
+          <span>{{ 'Gallery'|t }}</span>
+        </button>
+        <button type="button" class="pf-tiles__view" data-pf-fellows-view="list" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+          <span>{{ 'List'|t }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pf-fellows__gallery">
+      {% for cohort in cohorts %}
+        <div class="pf-showcase pf-showcase--embed pf-fellows__band pf-fellows--tone-{{ cohort.tone }}" data-pf-showcase data-pf-fellows-band="{{ cohort.key }}"{{ cohort.current ? '' : ' hidden' }}>
+          {% include '@palefire/includes/exhibit-carousel.html.twig' with {
+            items: cohort.items,
+            id: id ~ '-' ~ cohort.key,
+            label: 'Faculty Fellows, @cohort cohort'|t({'@cohort': cohort.label}),
+            heading: 'h3',
+            noun: 'fellow',
+          } only %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="pf-fellows__list" data-pf-fellows-list>
+      <table class="pf-fellows__table">
+        <caption class="visually-hidden">{{ 'Every Faculty Fellow, newest cohort first'|t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Cohort'|t }}</th>
+            <th scope="col">{{ 'Fellow'|t }}</th>
+            <th scope="col">{{ 'Department'|t }}</th>
+            <th scope="col">{{ 'Fellowship course'|t }}</th>
+            <th scope="col" class="pf-fellows__classes">{{ 'Classes'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in fellows.rows %}
+            <tr class="pf-fellows__row pf-fellows--tone-{{ row.cohort % 4 }}" data-cohort="{{ row.cohort }}">
+              <td class="pf-fellows__when">{{ row.label }}</td>
+              <th scope="row" class="pf-fellows__name">
+                <button type="button" class="pf-fellows__open" data-cohort="{{ row.cohort }}" data-index="{{ row.index }}">{{ row.name }}<span class="visually-hidden">, {{ 'show in the gallery'|t }}</span></button>
+                {% if row.current %}<span class="pf-showcase__badge pf-fellows__tag">{{ 'Current'|t }}</span>{% endif %}
+                {% if row.work and row.work.url %}
+                  <a class="pf-fellows__work" href="{{ row.work.url }}">{{ row.work.label }}<span class="visually-hidden">: {{ row.name }}</span></a>
+                {% endif %}
+              </th>
+              <td>{{ row.department }}</td>
+              <td class="pf-fellows__course">{{ row.course ?: 'In development'|t }}</td>
+              <td class="pf-fellows__classes"><span class="pf-fellows__classes-label" aria-hidden="true">{{ 'Classes'|t }} </span>{{ row.classes ?: '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-pf-fellows-live></p>
+  </div>
+{% endif %}

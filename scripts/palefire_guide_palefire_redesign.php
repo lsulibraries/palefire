@@ -1436,6 +1436,18 @@ HTML),
 <li>The four “On this page” links under the map are gone on phones. The Contents button and the Contents menu at the top of the page already lead to the same places. The Research, Study and Ask us tabs now come right after the map, about a third of a screen sooner. Tablets and computers keep the links.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Matching arrows in the exhibitions carousel', <<<'HTML'
+<ul>
+<li>In the exhibitions carousel, the arrow on the Enter button was smaller and heavier than the Previous and Next arrows beside it. All three now use the same drawing at the same size, so the row reads as one set. This shows on the Exhibitions page, at the foot of the Special Collections and Oral History homepages, and at the end of each exhibition.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Faculty Fellows on Special Collections', <<<'HTML'
+<ul>
+<li>The Special Collections homepage has a new Faculty Fellows section, after Written at Hill. It works like the exhibitions carousel: each fellow is a card in their cohort’s color showing their course, and beside it their name, department, project, the number of classes taught, and the archivists and curators they worked with. Where the students’ work or the collection is online, a button goes to it.</li>
+<li>A row of years above it starts on the current cohort and shows earlier ones with one click. A Gallery / List switch, like the grid and list buttons on the homepage, lists every fellow in one table, where a year narrows the list and a name opens that fellow’s card.</li>
+<li>Fellows are kept in one file in the theme, so a new cohort needs no page editing. The style guide shows the section too.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

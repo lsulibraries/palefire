@@ -1,0 +1,487 @@
+// Faculty Fellows band (includes/fellows-band.html.twig,
+// Drupal\palefire\FacultyFellows, js/fellows-band.js): on the Special
+// Collections homepage, a Tile showcase whose Layout is "fellows".
+//
+// Each cohort is an exhibitions band (_exhibit-showcase.scss); this adds
+// what fellows need on top: the type plate that stands in for a cover,
+// the cohort's color (its plates, its tint behind the band, its spine in
+// the list), three facts in place of four, the cohort scale and the
+// Gallery / List switch above, and the list of every fellow.
+//
+// Every selector here belongs to the fellows' markup only.
+
+$pf-fellows-ease: cubic-bezier(.22, 1, .36, 1);
+
+// A cohort keeps its color: its first year mod 4 (FacultyFellows::band()).
+// Deep tones, so the plates' light ink keeps well over 7:1 on each.
+$pf-fellows-tones: (
+  0: #6a3530, // oxblood
+  1: #2f4a43, // bottle green
+  2: #4a3f62, // plum
+  3: #2e3f57, // slate blue
+);
+$pf-fellows-ink: #f8f6f1;
+
+@each $tone, $color in $pf-fellows-tones {
+  .pf-fellows--tone-#{$tone} {
+    --pf-fellows-tone: #{$color};
+  }
+}
+
+.pf-fellows {
+  --pf-fellows-fg: var(--pf-section-fg, var(--bs-body-color));
+  --pf-fellows-muted: var(--pf-g-muted, var(--pf-section-muted, var(--bs-secondary-color)));
+  --pf-fellows-mono: 'Consolas', 'Monaco', 'Liberation Mono', monospace;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  container: pf-fellows / inline-size;
+  color: var(--pf-fellows-fg);
+
+  :focus-visible {
+    outline: 2px solid var(--pf-fellows-fg);
+    outline-offset: 3px;
+  }
+}
+
+// The bar ------------------------------------------------------------------
+// The cohort scale at the start, Gallery / List at the end, on one line
+// where they fit; the scale scrolls sideways on phones and never wraps.
+.pf-fellows__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-width: 0;
+
+  &[hidden] {
+    display: none;
+  }
+
+  > .pf-fellows__views {
+    margin: 0 0 0 auto;
+  }
+}
+
+// The scale: years on a ruled line, as a timeline marks them; the shown
+// one's line drawn in the text color.
+.pf-fellows__cohorts {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pf-fellows__meta,
+.pf-fellows__when,
+.pf-fellows__table thead th,
+.pf-fellows__classes,
+.pf-fellows__work {
+  color: var(--pf-fellows-muted);
+  font: var(--pf-mono-label)/1.5 var(--pf-fellows-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-fellows__cohort {
+  position: relative;
+  display: grid;
+  flex: none;
+  gap: .125rem;
+  min-height: 2.75rem;
+  margin-inline-end: 1.5rem;
+  padding: .875rem 1.25rem .75rem 0;
+  color: var(--pf-fellows-muted);
+  text-align: start;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-top: 1px solid #{$pf-hairline};
+  cursor: pointer;
+  transition: color $pf-hover-out ease;
+
+  // The shown one's line, drawn from its start.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--pf-fellows-fg);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s $pf-fellows-ease;
+  }
+
+  &:hover {
+    color: var(--pf-fellows-fg);
+    transition-duration: $pf-hover-in;
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--pf-fellows-fg);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .pf-fellows__meta {
+      color: var(--pf-fellows-fg);
+    }
+  }
+}
+
+[dir="rtl"] .pf-fellows__cohort::before {
+  transform-origin: right;
+}
+
+// All: in List only.
+.pf-fellows[data-view="gallery"] .pf-fellows__cohort--all {
+  display: none;
+}
+
+.pf-fellows__year {
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-fellows__meta {
+  font-size: .6875rem;
+}
+
+.pf-fellows__dot {
+  display: inline-block;
+  width: .4375rem;
+  height: .4375rem;
+  margin-inline-end: .375rem;
+  vertical-align: .0625rem;
+  background: var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold}));
+  border-radius: 50%;
+}
+
+@media (forced-colors: active) {
+  .pf-fellows__cohort[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+// The two views ------------------------------------------------------------
+// Without the script both show, the list after the band. With it, one
+// shows and rises in.
+.pf-fellows[data-view="list"] .pf-fellows__gallery,
+.pf-fellows.is-ready[data-view="gallery"] .pf-fellows__list {
+  display: none;
+}
+
+.pf-fellows.is-ready :is(.pf-fellows__gallery, .pf-fellows__list) {
+  animation: pf-fellows-in .55s $pf-fellows-ease;
+}
+
+@keyframes pf-fellows-in {
+  from {
+    opacity: 0;
+    transform: translateY(.5rem);
+  }
+}
+
+// The band's top padding is the section's (its rule and the bar above).
+.pf-fellows__band .pf-showcase__carousel {
+  padding-top: 0;
+}
+
+// The tint behind the band: the cohort's color, faint, in place of an
+// exhibition's faded picture.
+.pf-fellows__band .pf-showcase__plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 70% at 75% 45%, color-mix(in srgb, var(--pf-fellows-tone) 24%, transparent), transparent 70%);
+}
+
+// The type plate -----------------------------------------------------------
+// A canvas in the cohort's color (its edges too: --pf-showcase-blank),
+// on a faint Swiss grid: the course's subject and number large at the
+// left, its title under them, the department at the foot.
+.pf-showcase__card--plate {
+  --pf-showcase-blank: var(--pf-fellows-tone);
+}
+
+.pf-plate {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 1.125rem;
+  color: $pf-fellows-ink;
+
+  // The grid: a third across, 38% down.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent calc(33.333% - .5px), rgba($pf-fellows-ink, .14) 0, rgba($pf-fellows-ink, .14) calc(33.333% + .5px), transparent 0),
+      linear-gradient(0deg, transparent calc(38% - .5px), rgba($pf-fellows-ink, .14) 0, rgba($pf-fellows-ink, .14) calc(38% + .5px), transparent 0);
+    pointer-events: none;
+  }
+
+  .is-pending > & {
+    background: repeating-linear-gradient(135deg, rgba($pf-fellows-ink, .07) 0 1px, transparent 1px 9px);
+  }
+}
+
+.pf-plate__top,
+.pf-plate__foot {
+  position: relative;
+  font: .625rem/1.4 var(--pf-exhibit-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.pf-plate__top {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.pf-plate__code {
+  position: relative;
+  align-self: end;
+  padding-bottom: 1rem;
+  font-size: calc(var(--pf-showcase-w) * .22);
+  font-weight: 500;
+  line-height: .88;
+  letter-spacing: -.035em;
+
+  > span {
+    display: block;
+  }
+
+  small {
+    display: block;
+    max-width: 16ch;
+    margin-top: .75rem;
+    font-size: .8125rem;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+}
+
+.pf-plate__code--pending {
+  font-size: calc(var(--pf-showcase-w) * .13);
+  letter-spacing: -.02em;
+}
+
+.pf-plate__foot {
+  padding-top: .625rem;
+  border-top: 1px solid rgba($pf-fellows-ink, .3);
+}
+
+// Three facts (Cohort, Classes, Worked with): the last takes the room
+// left, the names wrapping in it.
+@container pf-showcase-summary (min-width: 28rem) {
+  .pf-showcase__facts--3 {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+}
+
+.pf-showcase__facts--3 .pf-showcase__fact:last-child dd {
+  font-size: 1.0625rem;
+}
+
+// The list ------------------------------------------------------------------
+// The Exhibitions page's table, one ruled row per fellow, the cohort's
+// color as a 4px spine at the row's start.
+.pf-fellows__table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 1rem 1.25rem 1rem 0;
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid #{$pf-hairline};
+  }
+
+  thead th {
+    padding-top: 0;
+    font-weight: 400;
+  }
+
+  thead th:first-child,
+  .pf-fellows__when {
+    padding-inline-start: 1.25rem;
+  }
+
+  .pf-fellows__classes {
+    padding-inline-end: 0;
+    text-align: end;
+  }
+}
+
+.pf-fellows__row {
+  transition: background-color $pf-hover-out ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--pf-fellows-fg) 4%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+}
+
+.pf-fellows__when {
+  position: relative;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: .875rem;
+    inset-inline-start: 0;
+    width: 4px;
+    background: var(--pf-fellows-tone);
+  }
+}
+
+.pf-fellows__name {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.pf-fellows__open {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: #{$pf-hairline};
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: text-decoration-color $pf-hover-out ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+    transition-duration: $pf-hover-in;
+  }
+}
+
+// The exhibitions band's badge, outside the band: its colors from the list.
+.pf-fellows__tag {
+  --pf-showcase-fg: var(--pf-fellows-fg);
+  --pf-showcase-bg: var(--pf-section-bg, var(--pf-g-bg, var(--bs-body-bg)));
+  --pf-exhibit-mono: var(--pf-fellows-mono);
+  margin-inline-start: .5rem;
+  vertical-align: .1875rem;
+}
+
+.pf-fellows__work {
+  display: block;
+  width: fit-content;
+  margin-top: .375rem;
+  font-size: .6875rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+
+  &:hover {
+    color: var(--pf-fellows-fg);
+  }
+}
+
+.pf-fellows__course {
+  font-size: .9375rem;
+}
+
+// The column's own heading names it; the label is for the stacked rows.
+.pf-fellows__classes-label {
+  display: none;
+}
+
+// Narrow: each row an entry (cohort, name, department, course), the
+// classes at its top right.
+@container pf-fellows (width < 44rem) {
+  .pf-fellows__table {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    tr[hidden] {
+      display: none;
+    }
+
+    th,
+    td {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .pf-fellows__row {
+    position: relative;
+    padding: 1rem 0 1rem 1.25rem;
+    border-bottom: 1px solid #{$pf-hairline};
+  }
+
+  .pf-fellows__table .pf-fellows__when {
+    position: static;
+    padding: 0;
+
+    &::before {
+      inset-block: 1rem;
+    }
+  }
+
+  .pf-fellows__name {
+    margin-block: .25rem;
+  }
+
+  .pf-fellows__table .pf-fellows__classes {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 0;
+  }
+
+  .pf-fellows__classes-label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-fellows.is-ready :is(.pf-fellows__gallery, .pf-fellows__list) {
+    animation: none;
+  }
+
+  .pf-fellows__cohort::before {
+    transition: none;
+  }
+}
+
+.pf-a11y-motion .pf-fellows.is-ready :is(.pf-fellows__gallery, .pf-fellows__list) {
+  animation: none;
+}

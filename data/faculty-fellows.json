@@ -1,0 +1,318 @@
+{
+  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. collection and work: a link each, or null. Sources: Impact Reports 2023-24 and 2024-25, and the program's master list.",
+  "fellows": [
+    {
+      "name": "William Hunter",
+      "cohort": 2026,
+      "department": "School of Architecture",
+      "course": "ARCH 5000: Design Studio",
+      "classes": 1,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Touria Khannous",
+      "cohort": 2026,
+      "department": "World Languages, Literatures & Cultures",
+      "course": "",
+      "classes": 0,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Wonik Kim",
+      "cohort": 2026,
+      "department": "Political Science",
+      "course": "",
+      "classes": 0,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Scott Madere",
+      "cohort": 2026,
+      "department": "International Studies",
+      "course": "INTL 4003: Senior Seminar",
+      "classes": 1,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Sarah Rosser",
+      "cohort": 2026,
+      "department": "English",
+      "course": "ENGL 1001: Composition",
+      "classes": 1,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Nolde Alexius",
+      "cohort": 2025,
+      "department": "English",
+      "course": "ENGL 2005: LSU Literary Tour",
+      "classes": 2,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Joy Blanchard",
+      "cohort": 2025,
+      "department": "Education",
+      "course": "ELRC 7601: Foundations of Higher Education",
+      "classes": 2,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Maribel Dietz",
+      "cohort": 2025,
+      "department": "History",
+      "course": "HIST 4196: Premodern Information Transmission",
+      "classes": 1,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Todd Johnson",
+      "cohort": 2025,
+      "department": "Entomology",
+      "course": "ENTM 4018: Forest Insects and Diseases",
+      "classes": 1,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Sherri Johnson",
+      "cohort": 2025,
+      "department": "History",
+      "course": "",
+      "classes": 0,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Nolonda Jones",
+      "cohort": 2025,
+      "department": "Interior Design",
+      "course": "",
+      "classes": 0,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Yong-Ha Kim",
+      "cohort": 2025,
+      "department": "Environmental Sciences",
+      "course": "ENVS 3102: Mathematical Methods in Science",
+      "classes": 2,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Jessica Valdez",
+      "cohort": 2025,
+      "department": "English",
+      "course": "ENGL 3304: Victorian True Crime",
+      "classes": 2,
+      "summary": "",
+      "worked_with": [],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Heather O’Connell",
+      "cohort": 2024,
+      "department": "Sociology",
+      "course": "SOCL 4571: Racial Inequality",
+      "classes": 1,
+      "summary": "Students trace a Confederate monument that once stood on the State Capitol lawn, from its construction to its removal, through newspapers, United Daughters of the Confederacy records, 1890s letters, and Civil Rights–era oral histories.",
+      "worked_with": [
+        "Narcissa Haskins"
+      ],
+      "collection": {
+        "title": "United Daughters of the Confederacy records",
+        "url": "https://www.lib.lsu.edu/special/manuscripts/guides/united-daughters-confederacy-0"
+      },
+      "work": null
+    },
+    {
+      "name": "Dorota K. Heneghan",
+      "cohort": 2024,
+      "department": "World Languages, Literatures & Cultures",
+      "course": "",
+      "classes": 0,
+      "summary": "Digital humanities methods, such as mapping word frequencies and tracking objects in the text, bring close reading to Sherlock Holmes, detective fiction, and the gender norms of the Victorian gentleman’s world.",
+      "worked_with": [
+        "Elizabeth Allen"
+      ],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "William Ma",
+      "cohort": 2024,
+      "department": "Art History",
+      "course": "ARTH 2411: Asian Art",
+      "classes": 4,
+      "summary": "A research seminar built on the Judith Ann Schiebout Chinese Communist Poster Collection, which Ma helped bring to Hill. Students research, write, and curate an online exhibition of posters from the early 1980s.",
+      "worked_with": [
+        "Kelly Larson"
+      ],
+      "collection": {
+        "title": "Judith Ann Schiebout Chinese Communist Poster Collection",
+        "url": ""
+      },
+      "work": null
+    },
+    {
+      "name": "Will Mari",
+      "cohort": 2024,
+      "department": "Manship School of Mass Communication",
+      "course": "HNRS 2030: Propaganda of the Cold War",
+      "classes": 4,
+      "summary": "A new Honors College course on NATO and Warsaw Pact propaganda. By spring 2025 students were working directly in University Archives on primary source research.",
+      "worked_with": [
+        "Zach Tompkins"
+      ],
+      "collection": {
+        "title": "University Archives",
+        "url": "https://www.lib.lsu.edu/special/archives"
+      },
+      "work": null
+    },
+    {
+      "name": "Cynthia Sampson",
+      "cohort": 2024,
+      "department": "Communication Studies",
+      "course": "CMST 7941: Graduate Seminar",
+      "classes": 6,
+      "summary": "A graduate seminar in the papers of François Delsarte, at LSU for nearly a century. Students write intellectual histories and map how his ideas on voice and movement crossed the Atlantic.",
+      "worked_with": [
+        "John Miles",
+        "Leah Wood Jewett"
+      ],
+      "collection": {
+        "title": "François Delsarte Papers",
+        "url": "https://www.lib.lsu.edu/special/manuscripts/guides/delsarte-fran%C3%A7ois-alexandre-nicolas-papers"
+      },
+      "work": null
+    },
+    {
+      "name": "John Bardes",
+      "cohort": 2023,
+      "department": "History",
+      "course": "HIST 3119: Slavery in Baton Rouge",
+      "classes": 3,
+      "summary": "An archives-driven course in undergraduate primary source research, taught three times since the fellowship. Students publish what they find on a public website.",
+      "worked_with": [
+        "Alia Kempton",
+        "Sarah Simms"
+      ],
+      "collection": null,
+      "work": {
+        "label": "Student website",
+        "url": "https://slaverybr.org/"
+      }
+    },
+    {
+      "name": "Michael Bibler",
+      "cohort": 2023,
+      "department": "English",
+      "course": "ENGL 7321: Queer American Literature",
+      "classes": 1,
+      "summary": "Students read historical identities through Special Collections’ LGBTQ+ holdings, including mid-century pulp novels.",
+      "worked_with": [
+        "Leah Duncan"
+      ],
+      "collection": {
+        "title": "LGBTQ+ pulp fiction",
+        "url": ""
+      },
+      "work": null
+    },
+    {
+      "name": "Fabio Capra-Ribeiro",
+      "cohort": 2023,
+      "department": "School of Architecture",
+      "course": "ARCH 7004: Urban Renewal Catalysts",
+      "classes": 1,
+      "summary": "Master of Architecture students researched North Baton Rouge in the archives and presented what they found in short films.",
+      "worked_with": [
+        "Leah Wood Jewett"
+      ],
+      "collection": null,
+      "work": {
+        "label": "Library news post",
+        "url": "https://www.lib.lsu.edu/24/03/22/facultyfellowsribeirohighlight"
+      }
+    },
+    {
+      "name": "Anne Stuckey Williams",
+      "cohort": 2023,
+      "department": "School of Social Work",
+      "course": "SW 7003: History of Social Welfare & Policy",
+      "classes": 2,
+      "summary": "Social work students meet the Civil Rights Movement through the records of its cruelty and its heroism held at Hill.",
+      "worked_with": [
+        "Zach Tompkins"
+      ],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Johanna Warwick",
+      "cohort": 2023,
+      "department": "Photography",
+      "course": "ART 4941: New Archive",
+      "classes": 1,
+      "summary": "Art students use Special Collections as inspiration and as source material for their own work.",
+      "worked_with": [
+        "Caroline Ziegler",
+        "Marty Miller"
+      ],
+      "collection": null,
+      "work": null
+    },
+    {
+      "name": "Carla White",
+      "cohort": 2023,
+      "department": "Art History",
+      "course": "ARTH 4420: Art of the Book",
+      "classes": 3,
+      "summary": "Students study Hill’s 125+ facsimiles of medieval and Renaissance manuscripts, both their illumination and what they show about how books were made.",
+      "worked_with": [
+        "John Miles"
+      ],
+      "collection": {
+        "title": "Medieval and Renaissance manuscript facsimiles",
+        "url": "https://guides.lib.lsu.edu/rarebooks/medieval"
+      },
+      "work": null
+    }
+  ]
+}

@@ -169,11 +169,15 @@
     const rest = () => {
       if (live && said !== current) {
         said = current;
-        live.textContent = Drupal.t('Exhibition @n of @total: @title', {
+        const args = {
           '@n': current + 1,
           '@total': total,
           '@title': summaries[current].dataset.title,
-        });
+        };
+        // The Faculty Fellows band (data-pf-showcase-noun="fellow").
+        live.textContent = region.dataset.pfShowcaseNoun === 'fellow'
+          ? Drupal.t('Fellow @n of @total: @title', args)
+          : Drupal.t('Exhibition @n of @total: @title', args);
       }
     };
 
@@ -230,7 +234,10 @@
       }
       const k = cards.indexOf(card);
       if (k === current) {
-        window.location.href = card.dataset.url;
+        // A fellow with nothing to link to has no url: it stays.
+        if (card.dataset.url) {
+          window.location.href = card.dataset.url;
+        }
       }
       else {
         go(k);

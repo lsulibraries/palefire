@@ -813,6 +813,13 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
     justify-content: space-between;
     min-height: var(--pf-showcase-control);
     padding-inline: 1.5rem;
+
+    // The arrows' own drawing and size (.pf-showcase__arrow), so the
+    // three arrows on this line match.
+    svg {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
   }
 }
 

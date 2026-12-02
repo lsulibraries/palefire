@@ -60,11 +60,29 @@
  *   picture is lazy, so none competes with the page's own first picture.
  * - rule: optional index rule: num, label, href, link (its text), more
  *   (said after the link's text to screen readers).
+ * - noun: 'exhibition' (default) or 'fellow' (the Faculty Fellows band,
+ *   includes/fellows-band.html.twig): the arrows' names and what
+ *   js/exhibit-showcase.js announces.
+ *
+ * Optional per item (the Faculty Fellows band, Drupal\palefire\FacultyFellows;
+ * an exhibition sets none of them and is drawn as before):
+ * - plate: a type plate in place of a cover (label, subject, number,
+ *   title, foot, blank): the course's subject and number set large on the
+ *   cohort's color (_fellows-band.scss). Decorative, as a cover is.
+ * - facts: label / value pairs in place of the exhibition's four slots.
+ * - badge: the Featured label's text; ribbon: FALSE leaves it off the
+ *   canvas (the label keeps it).
+ * - url '' : no button (its place kept), and the shown canvas opens nothing.
  */
 #}
+{# One drawn arrow for the band: Previous / Next and Enter's (left, right,
+   up for an exhibition's own end band), so all three are the same size
+   and weight. #}
 {% macro arrow(direction) %}
   {% if direction == 'left' %}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M21 12H3.5M10 5.5 3.5 12l6.5 6.5"/></svg>
+  {% elseif direction == 'up' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M12 21V3.5M5.5 10 12 3.5l6.5 6.5"/></svg>
   {% else %}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5"/></svg>
   {% endif %}
@@ -89,9 +107,10 @@
 {% set start = start >= 0 and start < shown ? start : 0 %}
 {% set eager = eager|default(false) %}
 {% set captioned = items|filter(ex => ex.object)|length > 0 %}
+{% set fellows = noun|default('') == 'fellow' %}
 {% if items %}
   {{ attach_library('palefire/exhibit-showcase') }}
-  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}">
+  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
     {# The plate: two layers that crossfade, given their pictures by
        js/exhibit-showcase.js once the band nears the screen (none without
        script: it is decorative). #}
@@ -113,15 +132,30 @@
     <div class="pf-showcase__stage{{ captioned ? ' pf-showcase__stage--captioned' }}">
       <div class="pf-showcase__rail" aria-hidden="true" tabindex="-1" data-pf-showcase-scene>
         {% for ex in items %}
-          <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover ? '' : ' is-blank' }}" data-pf-showcase-card data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% endif %}>
+          <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover or ex.plate ? '' : ' is-blank' }}{{ ex.plate ? ' pf-showcase__card--plate' ~ (ex.plate.blank ? ' is-pending') }}" data-pf-showcase-card data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% endif %}>
             {% if ex.cover %}
               <span class="pf-showcase__edge pf-showcase__edge--start">{{ pf.picture(ex.cover, false) }}</span>
               <span class="pf-showcase__face">{{ pf.picture(ex.cover, eager and loop.index0 == start) }}</span>
               <span class="pf-showcase__edge pf-showcase__edge--end">{{ pf.picture(ex.cover, false) }}</span>
+            {% elseif ex.plate %}
+              {# The type plate: the course's subject and number, large, on
+                 the cohort's color, on a faint Swiss grid; its edges the
+                 same color, shaded. #}
+              <span class="pf-showcase__edge pf-showcase__edge--start"></span>
+              <span class="pf-showcase__face pf-plate">
+                <span class="pf-plate__top"><span>{{ 'Fellow'|t }}</span><span>{{ ex.plate.label }}</span></span>
+                {% if ex.plate.blank %}
+                  <span class="pf-plate__code pf-plate__code--pending"><span>{{ 'Course in'|t }}</span><span>{{ 'development'|t }}</span></span>
+                {% else %}
+                  <span class="pf-plate__code"><span>{{ ex.plate.subject }}</span><span>{{ ex.plate.number }}</span><small>{{ ex.plate.title }}</small></span>
+                {% endif %}
+                <span class="pf-plate__foot">{{ ex.plate.foot }}</span>
+              </span>
+              <span class="pf-showcase__edge pf-showcase__edge--end"></span>
             {% else %}
               <span class="pf-showcase__face"></span>
             {% endif %}
-            {% if ex.featured %}<span class="pf-showcase__badge pf-showcase__ribbon">{{ 'Featured'|t }}</span>{% endif %}
+            {% if ex.featured and ex.ribbon is not same as(false) %}<span class="pf-showcase__badge pf-showcase__ribbon">{{ ex.badge|default('Featured'|t) }}</span>{% endif %}
           </div>
         {% endfor %}
       </div>
@@ -150,7 +184,7 @@
             <div class="pf-showcase__label">
               {% if ex.featured or not plain_kicker or ex.unpublished %}
                 <p class="pf-showcase__feature">
-                  {% if ex.featured %}<span class="pf-showcase__badge">{{ 'Featured'|t }}</span>{% endif %}
+                  {% if ex.featured %}<span class="pf-showcase__badge">{{ ex.badge|default('Featured'|t) }}</span>{% endif %}
                   {% if ex.featured and ex.note %}<span class="pf-showcase__note">{{ ex.note }}</span>{% endif %}
                   {% if not plain_kicker %}<span class="pf-showcase__kicker">{{ ex.kicker }}</span>{% endif %}
                   {% if ex.unpublished %}<span class="pf-showcase__draft">{{ 'Unpublished'|t }}</span>{% endif %}
@@ -161,7 +195,15 @@
               {# As many whole lines as the label has room for (js). #}
               {% set lede = ex.lede|default(ex.blurb) %}
               {% if lede %}<p class="pf-showcase__blurb" data-pf-showcase-blurb>{{ lede }}</p>{% endif %}
-              <dl class="pf-showcase__facts">
+              <dl class="pf-showcase__facts{{ ex.facts ? ' pf-showcase__facts--' ~ ex.facts|length }}">
+                {% if ex.facts %}
+                {% for fact in ex.facts %}
+                <div class="pf-showcase__fact">
+                  <dt>{{ fact.label }}</dt>
+                  <dd>{{ fact.value ?: pf.none() }}</dd>
+                </div>
+                {% endfor %}
+                {% else %}
                 <div class="pf-showcase__fact">
                   <dt>{{ 'Year'|t }}</dt>
                   <dd>{{ ex.year ?: pf.none() }}</dd>
@@ -209,17 +251,18 @@
                     {% endif %}
                   </dd>
                 </div>
+                {% endif %}
               </dl>
             </div>
+            {# No link (a fellow with neither student work nor a collection
+               page): no button, its row kept, so the arrows hold still. #}
             <div class="pf-showcase__actions">
-              <a class="pf-exhibit-button pf-exhibit-button--primary{{ ex.top ? ' pf-exhibit-button--top' }}" href="{{ ex.url }}">
-                {{ ex.cta }}<span class="visually-hidden">: {{ ex.title }}</span>
-                {% if ex.top %}
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/></svg>
-                {% else %}
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-                {% endif %}
-              </a>
+              {% if ex.url %}
+                <a class="pf-exhibit-button pf-exhibit-button--primary{{ ex.top ? ' pf-exhibit-button--top' }}" href="{{ ex.url }}">
+                  {{ ex.cta }}<span class="visually-hidden">: {{ ex.title }}</span>
+                  {{ pf.arrow(ex.top ? 'up' : 'right') }}
+                </a>
+              {% endif %}
             </div>
           </div>
         {% endfor %}
@@ -232,11 +275,11 @@
           <div class="pf-showcase__browse">
             <button type="button" class="pf-showcase__arrow" data-pf-showcase-prev{{ start == 0 ? ' disabled' }}>
               {{ pf.arrow('left') }}
-              <span class="visually-hidden">{{ 'Previous exhibition'|t }}</span>
+              <span class="visually-hidden">{{ fellows ? 'Previous fellow'|t : 'Previous exhibition'|t }}</span>
             </button>
             <button type="button" class="pf-showcase__arrow" data-pf-showcase-next{{ start == shown - 1 ? ' disabled' }}>
               {{ pf.arrow('right') }}
-              <span class="visually-hidden">{{ 'Next exhibition'|t }}</span>
+              <span class="visually-hidden">{{ fellows ? 'Next fellow'|t : 'Next exhibition'|t }}</span>
             </button>
             <p class="pf-showcase__upnext" aria-hidden="true">
               <span class="pf-showcase__upnext-label">{{ 'Next'|t }}</span>

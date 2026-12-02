@@ -583,6 +583,17 @@ exhibit-showcase:
     - core/once
     - palefire/drag-glide
 
+# The Faculty Fellows band (includes/fellows-band.html.twig): its cohort
+# scale and Gallery / List switch. Each cohort's band is the exhibitions
+# band (exhibit-showcase). Attached by the band's template only.
+fellows-band:
+  js:
+    js/fellows-band.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - palefire/exhibit-showcase
+
 # Site footer (includes/footer.html.twig): starts the footer's LibCal hours
 # once it nears the viewport. Attached by page.html.twig on every page.
 footer:
