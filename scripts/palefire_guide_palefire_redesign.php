@@ -1432,7 +1432,7 @@ HTML),
 HTML),
   $text('Wed Dec 2: Special Collections “Find us” map on phones', <<<'HTML'
 <ul>
-<li>On phones, the Special Collections homepage’s campus map sat on top of the building photo, so the photo’s windows and railings ran through the map’s lines. The photo now ends at the search box, and the map sits on a solid band the full width of the screen, with Hill Memorial in gold and the street names larger. The photo fades gently into the band, with no line where it ends.</li>
+<li>On phones, the Special Collections homepage’s campus map sat on top of the building photo, so the photo’s windows and railings ran through the map’s lines. The photo now ends at the search box, and the map sits on a solid band the full width of the screen, with Hill Memorial in gold and the street names larger. The photo fades gently into the band, with no line where it ends, and the map’s title sits on the solid band with room above it.</li>
 <li>The four “On this page” links under the map are gone on phones. The Contents button and the Contents menu at the top of the page already lead to the same places. The Research, Study and Ask us tabs now come right after the map, about a third of a screen sooner. Tablets and computers keep the links.</li>
 </ul>
 HTML),

@@ -16,11 +16,12 @@ $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--ma
 @container pf-cover (width < 44rem) {
   #{$pf-plate-hero} {
     --pf-plate-bg: var(--pf-band, var(--pf-g-surface, var(--pf-wash-bg, var(--bs-body-bg))));
-    // The fade runs from under the search to the top of the drawing (the
-    // label and title sit in its last, nearly solid part), so the
-    // balustrade melts away instead of stopping at a line.
-    --pf-plate-fade: 5.5rem;
-    --pf-plate-top: 2.5rem;
+    // The fade runs from under the search into the plate, so the balustrade
+    // melts away instead of stopping at a line. The words start once it has
+    // landed, 1.5rem into the solid color (the link's own .875rem top
+    // padding counted), so they sit on the plate, not on the fade.
+    --pf-plate-fade: 5rem;
+    --pf-plate-top: calc(var(--pf-plate-fade) + .625rem);
 
     #{$pf-plate-list} {
       // The list's name ("On this page") goes with the rows.
