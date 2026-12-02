@@ -66,7 +66,7 @@ foreach ($links as $nid => [$word, $post_nid, $post_word, $show]) {
     continue;
   }
   if (stripos($exhibition->label(), $word) === FALSE) {
-    echo "Skip node/$nid: its title “{$exhibition->label()}” no longer mentions “$word”." . PHP_EOL;
+    echo "Skip node/$nid: its title “{$exhibition->label()}” no longer mentions “{$word}”." . PHP_EOL;
     continue;
   }
   if (!$post instanceof NodeInterface || $post->bundle() !== 'article' || !$post->isPublished()) {
@@ -74,7 +74,7 @@ foreach ($links as $nid => [$word, $post_nid, $post_word, $show]) {
     continue;
   }
   if (stripos($post->label(), $post_word) === FALSE) {
-    echo "Skip node/$nid: post node/$post_nid “{$post->label()}” no longer mentions “$post_word”." . PHP_EOL;
+    echo "Skip node/$nid: post node/$post_nid “{$post->label()}” no longer mentions “{$post_word}”." . PHP_EOL;
     continue;
   }
   $current = $exhibition->get('field_exhibit_physical_post')->target_id;

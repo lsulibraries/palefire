@@ -1,0 +1,46 @@
+# Syntax checks on every push and pull request, before production pulls.
+# PHP: php -l on every PHP file. Twig: every template parsed with Twig 3
+# (Drupal's own filters, functions and the trans tag are accepted by name).
+# Line endings: no CRLF in any committed text file.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP syntax (php -l)
+        run: |
+          php -v | head -n 1
+          git ls-files -z '*.php' '*.theme' '*.module' '*.inc' '*.install' \
+            | xargs -0 -n 1 -P 4 php -n -l > /tmp/php-lint.txt 2>&1 || true
+          if grep -v '^No syntax errors detected' /tmp/php-lint.txt | grep -q .; then
+            grep -v '^No syntax errors detected' /tmp/php-lint.txt
+            exit 1
+          fi
+          echo "$(wc -l < /tmp/php-lint.txt) PHP files OK"
+
+      - name: Twig syntax
+        run: |
+          composer require --quiet --no-interaction --working-dir=/tmp/twig "twig/twig:^3.14"
+          php .github/scripts/twig-lint.php /tmp/twig/vendor/autoload.php
+
+      - name: LF line endings
+        run: |
+          bad=$(git ls-files --eol | awk '$2 ~ /crlf/ { print $NF }')
+          if [ -n "$bad" ]; then
+            echo "CRLF line endings in:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "No CRLF line endings"

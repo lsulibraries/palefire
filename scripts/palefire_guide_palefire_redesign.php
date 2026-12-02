@@ -1479,6 +1479,12 @@ HTML),
 <li>On the same slower computer, the move now takes about 2 seconds after a click (it took 3.8) and 2.5 after resting the pointer on the link (it took 5.5). Nothing looks different.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Every change checked before it reaches the site', <<<'HTML'
+<ul>
+<li>Each change to the theme is now checked on GitHub as soon as it is pushed: every PHP file and every template is read for mistakes that would stop a page from loading, and files saved with the wrong line endings are caught. A red mark on the change means it doesn’t go to the live site until it is fixed.</li>
+<li>Two exhibition setup scripts left a name out of their notes when they skipped something; they now name it.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
