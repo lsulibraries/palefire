@@ -161,8 +161,11 @@ $pf-enter-cover: '.pf-landing--cover .pf-landing__lead--hero';
   // The top layer, the page's colour from 70% down, stands in for the
   // ::before's mask (the panel itself must stay opaque to its foot). The
   // scale draws it back with the panel, so the film is never lit.
+  // Not where that third holds the banners instead (Special Collections:
+  // the film behind the type, the Find us map in the column): the map has
+  // its own draw-in (campus-map.scss), which the panel would hide.
   @container pf-cover (min-width: 44rem) {
-    #{$pf-enter-on} #{$pf-enter-cover} .pf-landing__stage::after {
+    #{$pf-enter-on} #{$pf-enter-cover} .pf-landing__stage:not(:has(> .pf-hero-banners))::after {
       --pf-panel-bg: var(--pf-cover-bg, var(--pf-g-bg, var(--bs-body-bg)));
       content: "";
       position: absolute;

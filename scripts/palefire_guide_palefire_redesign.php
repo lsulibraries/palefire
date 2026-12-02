@@ -1490,6 +1490,7 @@ HTML),
 <li>The names of the other buildings (Allen, Peabody, Main Library) are now a soft gray, like the street and the Quad, instead of bright white, so only Hill Memorial’s gold stands out and none of them looks like a link.</li>
 <li>The map now reaches the bottom of the column, behind the four links, instead of stopping just under the “Find us” title with a hard edge. It fades more gently there, to about half strength, and on computers the other buildings’ names are a size smaller.</li>
 <li>A large area northeast of Hill was being shaded like a lawn, which drew a stray diagonal band across the top of the map. That shading is gone.</li>
+<li>On Special Collections and Oral History, the right-hand column no longer has a panel sliding across it as the page opens, so the map draws itself in where you can see it. A soft shadow now runs down the column’s left edge, as if the main side lies on top of it. It stops before the words, so they are just as easy to read.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faster moves between big pages', <<<'HTML'
