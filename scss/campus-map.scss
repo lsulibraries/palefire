@@ -125,11 +125,14 @@
   stroke-linejoin: round;
 }
 
+// Every name but Hill's in the ground names' gray, a step above the
+// outlines (64% to their 56%), so only Hill's gold reads as the point and
+// none reads as a link.
 .pf-cm-stand {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: .3em;
-  fill: var(--pf-cm-ink);
+  fill: var(--pf-cm-floor);
 }
 
 .pf-cm-lie {

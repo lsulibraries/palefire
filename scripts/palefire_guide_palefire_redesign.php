@@ -1467,6 +1467,7 @@ HTML),
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
 <li>The map stays the same size on every screen. A wider or taller screen shows more of the campus around Hill instead of a bigger drawing, and the buildings and trees toward the edges are kept sparse so the column stays calm.</li>
 <li>Phones, and tablets held upright, are unchanged.</li>
+<li>The names of the other buildings (Allen, Peabody, Main Library) are now a soft gray, like the street and the Quad, instead of bright white, so only Hill Memorial’s gold stands out and none of them looks like a link.</li>
 </ul>
 HTML),
 ]);
