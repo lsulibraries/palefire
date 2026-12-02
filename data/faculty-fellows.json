@@ -1,5 +1,5 @@
 {
-  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. collection and work: a link each, or null. Sources: Impact Reports 2023-24 and 2024-25, and the program's master list.",
+  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. Sources: Impact Reports 2023-24 and 2024-25, and the program's master list.",
   "fellows": [
     {
       "name": "William Hunter",

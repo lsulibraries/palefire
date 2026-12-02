@@ -1448,6 +1448,13 @@ HTML),
 <li>Fellows are kept in one file in the theme, so a new cohort needs no page editing. The style guide shows the section too.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Faculty Fellows, in order and introduced', <<<'HTML'
+<ul>
+<li>Within each cohort, fellows are now listed by last name, then first name, in the cards and in the list.</li>
+<li>The Previous and Next arrows now sit under the fellow’s name and stay in the same place as you browse, whether or not a fellow has a button. The button, when there is one, sits under the cards on the right.</li>
+<li>A short introduction above the cohorts says what the Faculty Fellows program is. It is the section’s Lede, so it can be edited on the page like any other section’s.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

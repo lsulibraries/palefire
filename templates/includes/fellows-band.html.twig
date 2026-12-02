@@ -31,11 +31,16 @@
  * Variables:
  * - fellows: FacultyFellows::band(): cohorts, rows, total.
  * - id: a prefix for the bands' ids.
+ * - lede: the section's Lede, what the program is, over the bar (the
+ *   field template leaves it out for a band, as for the exhibitions).
  */
 #}
 {% set cohorts = fellows.cohorts %}
 {% if cohorts %}
   {{ attach_library('palefire/fellows-band') }}
+  {% if lede %}
+    <p class="pf-section__lede pf-fellows__lede">{{ lede }}</p>
+  {% endif %}
   <div class="pf-fellows" data-pf-fellows data-view="gallery" data-toc-skip>
     <div class="pf-fellows__bar" data-pf-fellows-bar hidden>
       <div class="pf-fellows__cohorts" role="group" aria-label="{{ 'Cohort'|t }}">

@@ -199,6 +199,50 @@ $pf-fellows-ink: #f8f6f1;
   padding-top: 0;
 }
 
+// From lg the arrows and Next sit under the wall label, where an
+// exhibition has Enter, so they never move while browsing; a fellow's
+// button (only some have one) sits under the canvases, at the end. The
+// summary spans the band's columns (a subgrid both ways) to reach there;
+// it lets clicks through to the rail it lies over, its parts take them.
+// One column keeps the band's order: every summary shares one cell, so
+// the arrows below stay put there too.
+@include media-breakpoint-up(lg) {
+  .pf-fellows__band .pf-showcase__carousel {
+    .pf-showcase__browse {
+      grid-column: 1 / span 2;
+    }
+
+    .pf-showcase__summaries {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .pf-showcase__summary {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      pointer-events: none;
+
+      > * {
+        pointer-events: auto;
+      }
+    }
+
+    .pf-showcase__label {
+      grid-column: 1 / span 2;
+    }
+
+    .pf-showcase__actions {
+      grid-column: 3 / -1;
+      justify-content: flex-end;
+
+      > .pf-exhibit-button {
+        flex: 0 1 auto;
+        min-width: min(100%, 20rem);
+      }
+    }
+  }
+}
+
 // The tint behind the band: the cohort's color, faint, in place of an
 // exhibition's faded picture.
 .pf-fellows__band .pf-showcase__plate::before {

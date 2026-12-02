@@ -13,6 +13,7 @@ namespace Drupal\palefire;
  * Collections Faculty Fellow from data/faculty-fellows.json: one
  * exhibitions band per cohort (includes/exhibit-carousel.html.twig, with
  * noun "fellow"), newest first, the newest open, and a list of everyone.
+ * Fellows within a cohort go by last name, then first (sortKey()).
  *
  * Each fellow becomes a card in the band's own shape
  * (PalefireHooks::exhibitionCard()): title (the name), kicker (the
@@ -65,6 +66,11 @@ final class FacultyFellows {
       return NULL;
     }
     krsort($by_cohort);
+    // Within a cohort: by last name, then first, whatever the file's order.
+    foreach ($by_cohort as &$list) {
+      usort($list, static fn (array $a, array $b): int => strcmp(self::sortKey($a), self::sortKey($b)));
+    }
+    unset($list);
     $newest = array_key_first($by_cohort);
 
     $cohorts = [];
@@ -101,6 +107,24 @@ final class FacultyFellows {
     }
 
     return ['cohorts' => $cohorts, 'rows' => $rows, 'total' => $total];
+  }
+
+  /**
+   * A fellow's sort key: last name, then the rest ("Williams Anne Stuckey").
+   *
+   * The last name is the name's last word ("Capra-Ribeiro", "O’Connell");
+   * an optional "sort" in the data file ("Last First") overrides it, for a
+   * two-word last name. Accents and punctuation are ignored.
+   */
+  private static function sortKey(array $fellow): string {
+    $key = trim((string) ($fellow['sort'] ?? ''));
+    if ($key === '') {
+      $words = preg_split('/\s+/u', trim((string) $fellow['name']));
+      $last = array_pop($words);
+      $key = $last . ' ' . implode(' ', $words);
+    }
+    $key = \Drupal::transliteration()->transliterate($key, 'en');
+    return trim((string) preg_replace('/[^a-z ]+/', '', strtolower($key)));
   }
 
   /**

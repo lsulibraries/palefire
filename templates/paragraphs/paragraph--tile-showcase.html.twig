@@ -121,6 +121,7 @@
     {% include '@palefire/includes/fellows-band.html.twig' with {
       fellows: fellows,
       id: 'pf-fellows-' ~ (paragraph.id() ?: random()),
+      lede: paragraph.field_tile_lede.value|default('')|trim,
     } only %}
   </div>
 {% elseif layout == 'covers' and books %}

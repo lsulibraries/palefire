@@ -28,14 +28,15 @@
  * - Adds one tile_showcase section: Title "Faculty Fellows" (the TOC's
  *   entry; on the page it is visually hidden, as on the exhibitions band),
  *   Eyebrow "Faculty Fellows" (the index rule; its number follows the
- *   page), Layout Fellows. No tiles, lede or link: the band is the data
- *   file's. Snap, height, theme and hide from TOC are copied from the
- *   section it follows.
+ *   page), Layout Fellows, and a Lede saying what the program is (shown
+ *   over the band). No tiles or link: the band is the data file's. Snap,
+ *   height, theme and hide from TOC are copied from the section it follows.
  * - Saves a new revision of the homepage.
  *
- * It stops, saving nothing, when a section titled "Faculty Fellows" is
- * already on the page, or the homepage has a newer draft than its
- * published revision.
+ * When a section titled "Faculty Fellows" is already on the page, it only
+ * adds that Lede, and only if the section has none (an editor's Lede is
+ * never replaced). It stops, saving nothing, when the homepage has a newer
+ * draft than its published revision.
  */
 
 declare(strict_types=1);
@@ -61,6 +62,8 @@ $after = $args['after'] ?? 'Written at Hill';
 $fallback = 'Off the Walls, Online';
 $title = 'Faculty Fellows';
 $type = 'tile_showcase';
+// The section's Lede: what the program is, shown over the band.
+$lede = 'Each year, LSU faculty join Special Collections as Faculty Fellows. Working with our archivists and curators, each fellow builds or redesigns a course around the rare books, manuscripts and archives at Hill Memorial Library, so their students learn from the original sources. Meet the current cohort, and browse every one before it.';
 
 // The fields this needs, and the Fellows layout. ---------------------------
 foreach (['field_section_title', 'field_tile_layout', 'field_tile_eyebrow'] as $name) {
@@ -101,7 +104,28 @@ $before = NULL;
 foreach ($sections as $delta => $section) {
   $label = $section->hasField('field_section_title') ? (string) $section->get('field_section_title')->value : '';
   if ($label === $title) {
-    echo "\"$title\" is already on $alias (section " . ($delta + 1) . '). Nothing to do.' . PHP_EOL;
+    // Already there: fill in its Lede if it has none; never replace one.
+    $has = $section->hasField('field_tile_lede') && trim((string) $section->get('field_tile_lede')->value) !== '';
+    if ($has || !$section->hasField('field_tile_lede')) {
+      echo "\"$title\" is already on $alias (section " . ($delta + 1) . '), with its Lede. Nothing to do.' . PHP_EOL;
+      return;
+    }
+    echo ($apply ? '' : '[dry run] ') . "\"$title\" is already on $alias: add its Lede: $lede" . PHP_EOL;
+    if (!$apply) {
+      echo 'Dry run: nothing saved. Run again with apply=1 to save.' . PHP_EOL;
+      return;
+    }
+    $section->set('field_tile_lede', $lede);
+    $section->setNewRevision(TRUE);
+    $section->save();
+    // Point the page at the section's new revision.
+    $items = $node->get('field_scroll_section')->getValue();
+    $items[$delta] = ['target_id' => $section->id(), 'target_revision_id' => $section->getRevisionId()];
+    $node->set('field_scroll_section', $items);
+    $node->setNewRevision(TRUE);
+    $node->setRevisionLogMessage("Special Collections: \"$title\" Lede (palefire_special_fellows_section.php).");
+    $node->save();
+    echo "Saved the Lede and a new revision of \"{$node->label()}\". Run: drush cr" . PHP_EOL;
     return;
   }
   if ($position === NULL && $label === $after) {
@@ -132,6 +156,7 @@ $values = [
   'field_section_title' => $title,
   'field_tile_eyebrow' => $title,
   'field_tile_layout' => 'fellows',
+  'field_tile_lede' => $lede,
 ];
 // Match the section it follows.
 foreach (['field_section_snap', 'field_section_height', 'field_section_theme', 'field_section_toc_hide'] as $name) {
