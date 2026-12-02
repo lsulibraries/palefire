@@ -384,6 +384,15 @@ plain floor.
   tooltip's delay and crossfades (`--pf-map-photo-fade`, .7s; none with
   reduced motion). Photos load only when their room is first lit. Tooltips
   no longer carry a photo.
+- **Resting photo**: the building's own term (map key = the building alone,
+  e.g. `hill_memorial`) may have a Photo too (`map.photo`, as
+  `data-map-rest-photo` on `.pf-map`, landing only). It shows, veiled and
+  frosted, while no room is lit; a lit room's photo crossfades over it and
+  back. Fetched after the page's load event once the map is within a screen
+  of the window. To reuse a room's picture, pick the same media item.
+- On the cover landings the photo layer runs out over the `--pf-hero-gap`
+  above the section's index rule and before Hours and directions, fading
+  only across those gaps.
 - "Legend & spaces" is a `<details>` that opens like the guide accordions.
 - The map heading is an h2 on the hero, h3 elsewhere; it carries `data-toc`.
 
@@ -1279,6 +1288,7 @@ and number. Add the issue to the page's list with its sent date:
 
 ## Changelog
 
+- **2026-12-02:** Building map resting photo and full bleed. `_palefire_building_map()` returns `photo`: the building term's `field_space_media` in `pf_location_backdrop`, or ''. `paragraph--building-map.html.twig` prints it as `data-map-rest-photo` (not on room pages). `building-map.js` (`photoBackdrop`): the resting photo shows, veiled and frosted like a room's, whenever no room is lit; it is fetched after `load` once the map is within a screen of the window (IntersectionObserver, 100% root margin), so it never competes with the first paint. Lit rooms crossfade over it and back (400 ms linger, no fade with reduced motion); more contrast and forced colors still hide the layer. `_building-map.scss`: on `.pf-landing--cover`, `.pf-map-photo` gets `inset-block: calc(-1 * var(--pf-hero-gap))` and its mask fades only across that gap (was 10rem inside the section), so the photo reaches from section 01's end to 03's start and is at full strength at the 02 rule. Measured on /v2/special at 1440: photo 1848–3365 (was 1944–3269, faded over 160px at each end). New `scripts/palefire_map_rest_photo.php` sets Hill Memorial's photo to the McIlhenny Room's media item (dry run unless apply=1; leaves a set photo unless force=1). Why: the section read as a dark band with a photo that stopped short top and bottom, and was bare until a room was hovered.
 - **2026-12-02:** Campus map: the Field House Dr label's anchor moves from [-96, 0] to [-93, 40] (`build/hill-campus-map/build.js`, LABELS). At the old point the drive splits into a small loop beside the roundabout, so the label snapped to one side of it and ran below the road it names; now it sits on the straight stretch beside Hill, centered on the road and parallel to it. Phones and wide screens alike. Checked at 390, 1440 and 2000 with the road's OSM centerline drawn over the map.
 - **2026-12-02:** Campus map, wide screens: the street's name (Field House Dr, `.pf-cm-street`) 13 units (was 16), letter-spacing .2em, in the outlines' gray `--pf-cm-line` (56%, about 5:1 on the column; was the ground names' 64%), so it ranks under the buildings' names and clears Hill's (`campus-map.scss`). Phones unchanged; still hidden from 60rem to 72rem. Checked at 390, 1440 and 2000.
 - **2026-12-02:** Banners column shadow reworked (`_landing-features.scss`): 7rem wide (was the gutter) on an eased falloff from black .28 (was .42 to clear over 2rem), and masked out over the column's last 14rem so it no longer stops in a line at the column's foot; about 7% black where the words start, text well over 4.5:1. Campus map's column fade lightened (`campus-map.scss`): 70% under the header icons (was 45%), full strength to 2rem past the title (was 1.25rem before it), then .9 and .78 under the rows (was .85, .66, .55); the rows' own wash still guards their contrast. Checked at 1024, 1440 and 2000.

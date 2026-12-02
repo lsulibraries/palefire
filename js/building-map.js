@@ -81,12 +81,20 @@
   // slots crossfade: the new photo fades in over the old, which goes once
   // it is covered. Nothing happens where CSS hides the layer (light
   // swatches, more contrast, forced colors).
+  //
+  // The building's own photo (data-map-rest-photo) shows while no room is
+  // lit: fetched once the page has loaded and the map is within a screen of
+  // the window, so it never competes with the page's first paint. Veiled
+  // and frosted as a room's photo is.
   function photoBackdrop(root, wrap, svg, delay) {
+    const REST = ' rest'; // a space: no room key has one
     const urls = {};
     root.querySelectorAll('.pf-map__tip-src[data-map-photo]').forEach((src) => {
       urls[src.dataset.mapTip] = src.dataset.mapPhoto;
     });
+    if (root.dataset.mapRestPhoto) urls[REST] = root.dataset.mapRestPhoto;
     if (!Object.keys(urls).length) return null;
+    let restOn = false; // the map is near the window, after the page's load
     const LINGER = 400; // ms the photo stays after the last room goes out
 
     const layer = document.createElement('div');
@@ -160,17 +168,44 @@
       });
     };
 
+    const want = (key) => {
+      let next = key && key !== REST && urls[key] ? key : (restOn ? REST : null);
+      if (next && getComputedStyle(layer).display === 'none') next = null;
+      if (next === wanted) return;
+      wanted = next;
+      clearTimeout(timer);
+      timer = setTimeout(() => apply(next), next && next !== REST ? delay() : LINGER);
+    };
+
+    let watch = null;
+    const onLoad = () => {
+      const start = () => {
+        restOn = true;
+        if (!wanted) want(null);
+      };
+      if (!('IntersectionObserver' in window)) {
+        start();
+        return;
+      }
+      watch = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        watch.disconnect();
+        watch = null;
+        start();
+      }, { rootMargin: '100% 0px' });
+      watch.observe(wrap);
+    };
+    if (urls[REST]) {
+      if (document.readyState === 'complete') onLoad();
+      else window.addEventListener('load', onLoad, { once: true });
+    }
+
     return {
-      want(key) {
-        let next = key && urls[key] ? key : null;
-        if (next && getComputedStyle(layer).display === 'none') next = null;
-        if (next === wanted) return;
-        wanted = next;
-        clearTimeout(timer);
-        timer = setTimeout(() => apply(next), next ? delay() : LINGER);
-      },
+      want,
       disconnect() {
         clearTimeout(timer);
+        window.removeEventListener('load', onLoad);
+        if (watch) watch.disconnect();
         wanted = null;
         layer.remove();
         if (frost) frost.remove();

@@ -717,6 +717,17 @@ html[data-pf-theme] .pf-landing__visit.has-map-photos {
   }
 }
 
+// On the cover landings the photo fills the whole Rooms and access band:
+// out over the space above its index rule and the space before Hours and
+// directions (--pf-hero-gap, the margins in _landing-features.scss),
+// fading in and out across those spaces only, so it is at full strength
+// from the rule down to the end of the map.
+html[data-pf-theme] .pf-landing--cover > .pf-landing__visit.has-map-photos .pf-map-photo {
+  inset-block: calc(-1 * var(--pf-hero-gap));
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--pf-hero-gap), #000 calc(100% - var(--pf-hero-gap)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--pf-hero-gap), #000 calc(100% - var(--pf-hero-gap)), transparent);
+}
+
 // Light swatches: the text over the photo in the heading colour, as on the
 // room pages, the map's intro at full strength (it is the heading colour at
 // 80% elsewhere, --pf-quick-text): Lavender's was 3.9:1 over the floor.

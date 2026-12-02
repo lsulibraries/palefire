@@ -1535,6 +1535,13 @@ HTML),
 <li>It also shows the latest GitHub check of the theme, which now says how many PHP files and templates it read, so a pass can no longer mean nothing was checked.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: A photo behind Rooms and access', <<<'HTML'
+<ul>
+<li>On the Special Collections homepage, the Rooms and access map now rests on a photo of the McIlhenny Room instead of a plain background. Pointing at a room still brings up that room’s photo, and the map returns to the McIlhenny Room when you move away.</li>
+<li>The photo now fills the whole Rooms and access section, from the end of the section above to the start of Hours and directions. Before, it faded out well short of both, leaving a dark band at the top and the foot.</li>
+<li>The resting photo is the Photo on the Hill Memorial term in Building spaces, so it can be changed there without any code. It loads only once the page has finished loading and the map is close, so it does not slow the page down.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

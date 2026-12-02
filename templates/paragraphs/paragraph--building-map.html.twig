@@ -10,6 +10,8 @@
  *   map.heading   h3 above the map; data-toc lists it in the TOC in any mode
  *   map.summary   this paragraph's Intro (field_map_intro), under the heading
  *   map.note      the building term's description, above the legend
+ *   map.photo     the building term's photo (pf_location_backdrop URL) or '':
+ *                 behind the landing map while no room is lit
  *   map.template  the building's drawing (maps/buildings.yml)
  *   map.spaces    key => { key, title, access, access_label, hatch, floor, url, cta, tip, body },
  *                 one per published room term, Floor 1 first
@@ -35,7 +37,7 @@
 {% if map %}
 {{ attach_library('palefire/building-map') }}
 {{ map.cache }}
-<div{{ attributes.addClass('pf-map', 'pf-map--' ~ map.key|clean_class).setAttribute('aria-labelledby', map.uid ~ '-heading').setAttribute('role', 'region') }} data-pf-map data-pf-track="map"{% if map.here %} data-map-here="{{ map.here }}"{% endif %}>
+<div{{ attributes.addClass('pf-map', 'pf-map--' ~ map.key|clean_class).setAttribute('aria-labelledby', map.uid ~ '-heading').setAttribute('role', 'region') }} data-pf-map data-pf-track="map"{% if map.here %} data-map-here="{{ map.here }}"{% endif %}{% if map.photo and not map.no_key %} data-map-rest-photo="{{ map.photo }}"{% endif %}>
   {# Inside the grid, so the drawing starts level with the heading. #}
   {# h2 on the landing hero, where the map is a section of the page under
      its h1 (map.heading_tag); h3 elsewhere. data-toc keeps it in the TOC

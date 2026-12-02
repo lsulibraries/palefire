@@ -192,6 +192,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-02:** Building map, landing: `.pf-map` may carry `data-map-rest-photo` (the building term's photo), shown in `.pf-map-photo` with `.is-map-photo` (veil, lifted floor ink, frost) while no room is lit. On `.pf-landing--cover` the photo layer is `inset-block: calc(-1 * var(--pf-hero-gap))`, masked to fade over `--pf-hero-gap` at each end (was 10rem inside the section).
 - **2026-12-02:** Campus map, wide screens: `.pf-cm-street` 13 units in `--pf-cm-line` (was 16 in `--pf-cm-floor`).
 - **2026-12-02:** Banners column shadow: 7rem eased falloff from black .28, tapering out over the column's last 14rem. Campus map column fade: .7 top, full to title + 2rem, .78 at the foot.
 - **2026-12-02:** Split cover, banners column: no entrance panel (`pf-split-open`) where the stage holds `.pf-hero-banners`; new left-edge shadow on `.pf-landing__stage:has(> .pf-hero-banners)::after` (gutter wide, black .42 to clear, hidden while a row has `:focus-visible`).

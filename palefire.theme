@@ -2426,6 +2426,10 @@ function _palefire_building_map(string $key, string $here, ParagraphInterface $p
     'heading' => $value('field_map_heading') ?: ($building['heading'] ?? t('Visit @building', ['@building' => $building['label'] ?? $key])),
     'summary' => $text($summary),
     'note' => $text($note),
+    // The building's own photo (its Building spaces term's Photo): behind
+    // the landing map while no room is lit (building-map.js), or ''. A
+    // room's photo is used by picking the same image from the media library.
+    'photo' => $building_term ? $photo($building_term) : '',
     'template' => $building['template'],
     'spaces' => $spaces,
     'here' => $here,
