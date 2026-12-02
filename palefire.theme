@@ -3628,6 +3628,12 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * (includes/research-figures.html.twig, Drupal\palefire\ResearchFigures):
  * part and data. Public. NULL without a marker.
  *
+ * fellows, fellows_apply: a paragraph that is only "[fellows]" draws every
+ * Faculty Fellow (includes/fellows-band.html.twig, without the program's
+ * card); one that is only "[fellows:apply]" draws the program's status,
+ * dates, contact and Apply (includes/fellows-apply.html.twig). Both from
+ * Drupal\palefire\FacultyFellows. NULL without a marker.
+ *
  * newsletter: a paragraph that is only
  * "[newsletter-review:<account>/<activity id>]" draws that Constant Contact
  * draft for review, with Comment buttons and the feedback form
@@ -3662,6 +3668,8 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['research'] = NULL;
   $variables['podcast'] = NULL;
   $variables['interviews'] = NULL;
+  $variables['fellows'] = NULL;
+  $variables['fellows_apply'] = NULL;
   $variables['newsletter'] = NULL;
   $variables['newsletter_archive'] = NULL;
   $variables['newsletter_compare'] = NULL;
@@ -3748,6 +3756,24 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
       // The block takes the gallery's full width (exhibit-interviews.scss).
       if ($variables['interviews']) {
         $variables['attributes']['class'][] = 'pf-guide-block--interviews';
+      }
+    }
+    // "[fellows]": every Faculty Fellow, the band without its program card
+    // (the guide is the program's page); "[fellows:apply]": the program's
+    // status, dates, contact and Apply (FacultyFellows, the data file).
+    if (class_exists(FacultyFellows::class) && isset($item['#text']) && preg_match_all(FacultyFellows::MARKER, (string) $item['#text'], $fellows_matches)) {
+      $item['#text'] = preg_replace(FacultyFellows::MARKER, '', (string) $item['#text']);
+      foreach ($fellows_matches[1] as $fellows_part) {
+        if (strtolower($fellows_part) === 'apply') {
+          $variables['fellows_apply'] = FacultyFellows::apply();
+        }
+        else {
+          $variables['fellows'] = FacultyFellows::band('', FALSE);
+        }
+      }
+      // The band takes the guide's full width (_fellows-band.scss).
+      if ($variables['fellows']) {
+        $variables['attributes']['class'][] = 'pf-guide-block--fellows';
       }
     }
     if ($newsletter_ready && isset($item['#text']) && preg_match(NewsletterReview::MARKER, (string) $item['#text'], $newsletter_match)) {

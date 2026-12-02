@@ -1,5 +1,5 @@
 {
-  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. program: the intro card that opens the current cohort (status open or closed; deadline shown while open, opens while closed; apply_url is the button while open, info_url while closed; the section Lede, when set, replaces summary). Sources: Impact Reports 2023-24 and 2024-25, and the program's master list.",
+  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. program: the intro card that opens the current cohort (status open or closed; deadline shown while open, opens while closed; apply_url is the button while open; while closed, guide_url once that guide is published, else info_url; the section Lede, when set, replaces summary). Sources: Impact Reports 2023-24 and 2024-25, and the program's master list.",
   "program": {
     "summary": "Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists and curators to build a course around the rare books, manuscripts and archives at Hill Memorial Library.",
     "for": "A year-long fellowship for LSU teaching faculty",
@@ -11,6 +11,7 @@
       "email": "special@lsu.edu"
     },
     "apply_url": "",
+    "guide_url": "/v2/special/guides/faculty-fellowship",
     "info_url": "https://lib.lsu.edu/special#fellows"
   },
   "fellows": [

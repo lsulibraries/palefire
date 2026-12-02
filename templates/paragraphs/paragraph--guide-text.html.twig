@@ -30,6 +30,10 @@
  * - interviews: the text had an "[interviews:<set>]" paragraph; that oral
  *   history project's full interviews follow it
  *   (includes/exhibit-interviews.html.twig, ExhibitInterviews).
+ * - fellows, fellows_apply: the text had a "[fellows]" or "[fellows:apply]"
+ *   paragraph; every Faculty Fellow (includes/fellows-band.html.twig), or
+ *   the program's status and Apply (includes/fellows-apply.html.twig),
+ *   follows it (FacultyFellows).
  * - newsletter: the text had a "[newsletter-review:<account>/<activity id>]"
  *   paragraph; that Constant Contact draft follows it, for review, with its
  *   feedback form (includes/newsletter-review.html.twig).
@@ -79,6 +83,12 @@
   {% endif %}
   {% if interviews %}
     {% include '@palefire/includes/exhibit-interviews.html.twig' with interviews only %}
+  {% endif %}
+  {% if fellows_apply %}
+    {% include '@palefire/includes/fellows-apply.html.twig' with fellows_apply only %}
+  {% endif %}
+  {% if fellows %}
+    {% include '@palefire/includes/fellows-band.html.twig' with { fellows: fellows, id: 'pf-fellows-' ~ paragraph.id() } only %}
   {% endif %}
   {% if newsletter %}
     {% include '@palefire/includes/newsletter-review.html.twig' with newsletter|merge({ uid: 'nlr-' ~ paragraph.id() }) only %}

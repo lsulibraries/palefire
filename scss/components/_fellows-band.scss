@@ -529,3 +529,38 @@ $pf-fellows-ink: #f8f6f1;
 .pf-a11y-motion .pf-fellows.is-ready :is(.pf-fellows__gallery, .pf-fellows__list) {
   animation: none;
 }
+
+// In a guide ----------------------------------------------------------------
+// "[fellows]" in a guide's text (paragraph--guide-text.html.twig): the
+// band leaves the reading measure for the guide's full width, its opening
+// text keeping the measure, as the full interviews do.
+.pf-guide:has(> .pf-guide-block--fellows) {
+  max-width: none;
+}
+
+.pf-guide-block--fellows {
+  max-width: none;
+
+  > .pf-guide-prose {
+    max-width: var(--pf-guide-prose, 42rem);
+  }
+
+  > .pf-fellows {
+    margin-top: 2rem;
+  }
+}
+
+// "[fellows:apply]": the program's facts as the guide's Figures, Apply
+// under them while applications are open.
+.pf-fellows-apply {
+  margin-top: 1.5rem;
+
+  .pf-stats__value a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+}
+
+.pf-fellows-apply__action {
+  margin: 1.5rem 0 0;
+}

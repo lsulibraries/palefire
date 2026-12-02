@@ -1462,6 +1462,13 @@ HTML),
 <li>The introduction that sat above the years moved into this card, in a shorter version that fits.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: A Faculty Fellowship guide', <<<'HTML'
+<ul>
+<li>The Faculty Fellowship has a new guide page, ready for review: what the fellowship is, how the year goes from applying in spring to teaching the course, what fellows receive, how to apply, every past fellow by cohort, and common questions.</li>
+<li>Whether applications are open, when they reopen, whom to contact, and the fellows themselves come from the same file as the Special Collections homepage, so the guide never falls out of date.</li>
+<li>Once it is published, “Read about the fellowship” on the homepage goes to it, and the older program page is retired: its address opens the guide instead.</li>
+</ul>
+HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>

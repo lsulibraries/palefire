@@ -4,6 +4,11 @@
  * @file
  * Faculty Fellowship: brings the existing program page up to date.
  *
+ * Retired (2026-12-02): the fellowship's page is now the guide at
+ * /v2/special/guides/faculty-fellowship (palefire_guide_faculty_fellowship.php),
+ * and retire=1 there unpublishes this page. Kept for its history; it stops
+ * when the alias leads to the guide.
+ *
  * For a site where palefire_special_programs.php already built
  * /v2/special/programs/faculty-fellowship. This script is now that page's
  * source, and it can be run again:
@@ -220,6 +225,12 @@ if (!$node) {
 }
 if (!$node instanceof Node || $node->bundle() !== 'modular_page') {
   throw new \RuntimeException("$alias is not a Modular page.");
+}
+// Retired: the fellowship's page is now the guide built by
+// palefire_guide_faculty_fellowship.php, and this alias may lead to it.
+if ($node->hasField('field_modular_type') && $node->get('field_modular_type')->value === 'guide') {
+  echo "Skipped: $alias is now the Faculty Fellowship guide (node/{$node->id()}). This script no longer updates it; edit the guide instead." . PHP_EOL;
+  return;
 }
 
 $latest = $storage->getLatestRevisionId($node->id());
