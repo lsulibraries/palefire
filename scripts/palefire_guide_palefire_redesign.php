@@ -1411,6 +1411,11 @@ HTML),
 <li>The footer on Special Collections pages now lists the Williams Center for Oral History beside the Main Library, and links to University Archives and the Quiet Study room in place of the reading room policies, all library hours and the Audubon exhibition.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: What Endures episodes on phones', <<<'HTML'
+<ul>
+<li>On phones, the What Endures episode list on the Oral History home page squeezed each title into a narrow strip with the play button over it. The episode numbers are back, so each row reads number, title and date, then play, as it does on larger screens.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

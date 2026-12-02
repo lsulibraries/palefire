@@ -66,13 +66,15 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
   border-bottom: 1px solid $pf-hairline;
 }
 
-.pf-podcast__num,
 // Off its page (js/podcast.js pages the list with this class, not [hidden]).
 // Important, as Bootstrap's [hidden] is: the rows set their own display.
 .pf-podcast__row--off {
   display: none !important;
 }
 
+// The number holds the first column: hidden, the title fell into its
+// 1.75rem and Play took the wide one (phones, 2026-12-02).
+.pf-podcast__num,
 .pf-podcast__row-meta {
   font: var(--pf-mono-label, .75rem)/1.5 var(--pf-exhibit-mono);
   letter-spacing: .12em;
