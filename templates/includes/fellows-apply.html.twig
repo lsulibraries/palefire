@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * The Faculty Fellows program's status in a guide: "[fellows:apply]" in a
+ * guide text block (paragraph--guide-text.html.twig). The facts the
+ * program's card shows on the Special Collections homepage (Status,
+ * Deadline or Opens, Contact), as the guide's Figures, then Apply while
+ * applications are open. Data: Drupal\palefire\FacultyFellows::apply().
+ *
+ * Variables:
+ * - facts: label, value, url (a mailto for the contact). A linked fact is
+ *   words, not a figure, so it is set at reading size (pf-fellows-apply__text).
+ * - url, cta: the Apply button; url '' while applications are closed.
+ */
+#}
+{{ attach_library('palefire/guide-blocks') }}
+<div class="pf-fellows-apply">
+  <dl class="pf-stats">
+    {% for fact in facts %}
+      <div class="pf-stats__item{{ fact.url ? ' pf-fellows-apply__text' }}">
+        <dt class="pf-stats__label">{{ fact.label }}</dt>
+        <dd class="pf-stats__value">
+          {%- if fact.value and fact.url -%}
+            <a href="{{ fact.url }}">{{ fact.value }}</a>
+          {%- else -%}
+            {{ fact.value ?: '—' }}
+          {%- endif -%}
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+  {% if url %}
+    <p class="pf-fellows-apply__action">
+      <a class="pf-exhibit-button pf-exhibit-button--primary" href="{{ url }}">
+        {{ cta }}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5"/></svg>
+      </a>
+    </p>
+  {% endif %}
+</div>

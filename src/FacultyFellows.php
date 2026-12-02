@@ -37,6 +37,13 @@ final class FacultyFellows {
   const FILE = 'data/faculty-fellows.json';
 
   /**
+   * In a guide's text, a paragraph that is only "[fellows]" draws the band
+   * (no program card: the guide is the program's page); "[fellows:apply]"
+   * draws the program's status, dates and contact with its button.
+   */
+  public const MARKER = '#<p>\s*\[fellows(?::(apply))?\]\s*</p>#i';
+
+  /**
    * The band, or NULL when the file is missing or holds no fellows.
    *
    * @return array|null
@@ -48,12 +55,11 @@ final class FacultyFellows {
    *     (label, url) or NULL, index (its place in its cohort's band).
    *   - total: how many fellows.
    */
-  public static function band(string $lede = ''): ?array {
-    $file = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.theme')->getPath('palefire') . '/' . self::FILE;
-    if (!is_readable($file)) {
+  public static function band(string $lede = '', bool $with_intro = TRUE): ?array {
+    $data = self::data();
+    if ($data === NULL) {
       return NULL;
     }
-    $data = json_decode((string) file_get_contents($file), TRUE);
     $fellows = is_array($data['fellows'] ?? NULL) ? $data['fellows'] : [];
 
     $by_cohort = [];
@@ -84,7 +90,7 @@ final class FacultyFellows {
       $label = $year . '–' . substr((string) ($year + 1), -2);
       $current = $year === $newest;
       // The current cohort's band opens on the program itself.
-      $intro = $current ? self::intro($program, $lede, array_sum(array_map('count', $by_cohort)), array_key_last($by_cohort), $label) : NULL;
+      $intro = $current && $with_intro ? self::intro($program, $lede, array_sum(array_map('count', $by_cohort)), array_key_last($by_cohort), $label) : NULL;
       $shift = $intro ? 1 : 0;
       $items = [];
       foreach ($list as $index => $fellow) {
@@ -114,6 +120,52 @@ final class FacultyFellows {
     }
 
     return ['cohorts' => $cohorts, 'rows' => $rows, 'total' => $total];
+  }
+
+  /**
+   * The data file, decoded, or NULL.
+   */
+  private static function data(): ?array {
+    $file = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.theme')->getPath('palefire') . '/' . self::FILE;
+    if (!is_readable($file)) {
+      return NULL;
+    }
+    $data = json_decode((string) file_get_contents($file), TRUE);
+    return is_array($data) ? $data : NULL;
+  }
+
+  /**
+   * The program's status for "[fellows:apply]" in a guide, or NULL.
+   *
+   * @return array|null
+   *   facts (label, value, url) as on the program card, and url and cta for
+   *   its button: Apply while open, none while closed (the guide says how).
+   */
+  public static function apply(): ?array {
+    $data = self::data();
+    $program = is_array($data['program'] ?? NULL) ? $data['program'] : NULL;
+    if (!$program) {
+      return NULL;
+    }
+    $open = strtolower(trim((string) ($program['status'] ?? ''))) === 'open';
+    $apply = trim((string) ($program['apply_url'] ?? ''));
+    return [
+      'facts' => self::intro($program, '', 0, 0, '')['facts'],
+      'url' => $open && preg_match('#^https://#', $apply) ? $apply : '',
+      'cta' => t('Apply for the fellowship'),
+    ];
+  }
+
+  /**
+   * Whether an alias ("/v2/…") belongs to a published node.
+   */
+  private static function published(string $alias): bool {
+    $path = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
+    if (!preg_match('#^/node/(\d+)$#', $path, $m)) {
+      return FALSE;
+    }
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($m[1]);
+    return $node !== NULL && $node->isPublished();
   }
 
   /**
@@ -208,8 +260,9 @@ final class FacultyFellows {
    * From the data file's "program": summary (the section's Lede wins when
    * it has one), status ("open" or "closed"), deadline (shown while open),
    * opens (when it reopens, shown while closed), contact {text, email},
-   * apply_url (the button while open) and info_url (the button while
-   * closed, none without it). Its plate sets the fellows' count large.
+   * apply_url (the button while open) and, while closed, guide_url (the
+   * program's guide, once it is published), else info_url, else no button.
+   * Its plate sets the fellows' count large.
    */
   private static function intro(array $program, string $lede, int $count, int $first_year, string $label): array {
     $open = strtolower(trim((string) ($program['status'] ?? ''))) === 'open';
@@ -219,12 +272,16 @@ final class FacultyFellows {
     $email = trim((string) ($contact['email'] ?? ''));
     $apply = trim((string) ($program['apply_url'] ?? ''));
     $info = trim((string) ($program['info_url'] ?? ''));
+    $guide = trim((string) ($program['guide_url'] ?? ''));
     $https = static fn (string $url): string => preg_match('#^https://#', $url) ? $url : '';
     $summary = $lede !== '' ? $lede : trim((string) ($program['summary'] ?? ''));
     $since = (string) t('Since @year', ['@year' => $first_year]);
 
     if ($open && $https($apply) !== '') {
       [$url, $cta] = [$apply, t('Apply for the fellowship')];
+    }
+    elseif (str_starts_with($guide, '/v2/') && self::published($guide)) {
+      [$url, $cta] = [$guide, t('Read about the fellowship')];
     }
     elseif ($https($info) !== '') {
       [$url, $cta] = [$info, t('Read about the fellowship')];

@@ -141,7 +141,7 @@ HTML),
 <li><a href="/v2/special/guides/ldl-quartex-migration">LDL Quartex Migration</a>: the Louisiana Digital Library's move to Quartex, which runs beside the redesign.</li>
 <li><a href="/v2/guides/exhibition-migration-review">Exhibition Migration Review</a> and <a href="/v2/guides/special-collections-exhibitions">Special Collections Exhibitions</a>: how the oral history and Special Collections exhibitions moved, with every correction for curators to check.</li>
 <li><a href="/v2/special/internal/styleguide">Palefire style guide</a>: the palette, type, components and the rules behind them, for editors and developers.</li>
-<li><a href="/v2/internal/analytics">Website Analytics</a>: the last 28 days of visits, searches and Combined Search feedback, for staff only.</li>
+<li><a href="/v2/internal/analytics">Website Analytics</a>: the last 28 days of visits, searches and Combined Search feedback, and the main pages’ Lighthouse scores, for staff only.</li>
 </ul>
 HTML),
 ]);
@@ -1462,6 +1462,26 @@ HTML),
 <li>The introduction that sat above the years moved into this card, in a shorter version that fits.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: A Faculty Fellowship guide', <<<'HTML'
+<ul>
+<li>The Faculty Fellowship has a new guide page, ready for review: what the fellowship is, how the year goes from applying in spring to teaching the course, what fellows receive, how to apply, every past fellow by cohort, and common questions.</li>
+<li>Whether applications are open, when they reopen, whom to contact, and the fellows themselves come from the same file as the Special Collections homepage, so the guide never falls out of date.</li>
+<li>Once it is published, “Read about the fellowship” on the homepage goes to it, and the older program page is retired: its address opens the guide instead.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Faculty Fellowship guide, tidied', <<<'HTML'
+<ul>
+<li>On the Faculty Fellowship guide, whom to contact is now set at reading size beside Status and Opens, rather than as a large figure that broke onto two lines.</li>
+<li>The fellows section is now called “Fellows by cohort”, since it opens on the current fellows, not only past ones.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Faculty Fellows years and views, lined up', <<<'HTML'
+<ul>
+<li>In the Faculty Fellows section, the row of years and the Gallery / List switch now hang from one thin line: on the Special Collections homepage, the section’s own rule under “Faculty Fellows”. The chosen year and the chosen view are each marked the same way, with a heavier stretch of that line, and Gallery and List sit level with the fellow counts under the years.</li>
+<li>On phones and narrow screens, Gallery and List move to their own row under the years, on their own line.</li>
+<li>On the Faculty Fellowship guide, the application status figures are a little smaller, so “Spring 2027” stays on one line.</li>
+</ul>
+HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
 <li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
@@ -1478,6 +1498,24 @@ HTML),
 <li>Files a page needs that the previous page didn’t now load all at once, and start loading when the pointer rests on a link.</li>
 <li>Big pages fade in instead of using the browser’s page-turn effect, which held the screen still until the new page was ready.</li>
 <li>On the same slower computer, the move now takes about 2 seconds after a click (it took 3.8) and 2.5 after resting the pointer on the link (it took 5.5). Nothing looks different.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Every change checked before it reaches the site', <<<'HTML'
+<ul>
+<li>Each change to the theme is now checked on GitHub as soon as it is pushed: every PHP file and every template is read for mistakes that would stop a page from loading, and files saved with the wrong line endings are caught. A red mark on the change means it doesn’t go to the live site until it is fixed.</li>
+<li>Two exhibition setup scripts left a name out of their notes when they skipped something; they now name it.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Quicker keyboard moves on the homepages', <<<'HTML'
+<ul>
+<li>On the Special Collections and Oral History homepages, moving with the Tab key onto or off the video’s Pause button, the hero cards, the Contents button or the tiles further down made the browser recheck the look of most of the page, up to about a quarter of a second each time on a slow phone. A handful of style rules were written so the browser could not tell which part of the page they affected. They now name their part of the page directly, so a move in the top of the page rechecks only that part (about a fifteenth as many items), and a move among the tiles only a few dozen. Nothing looks or behaves differently.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Site quality on the Website Analytics page', <<<'HTML'
+<ul>
+<li>The Website Analytics page has a new Site quality section: each night five of the main pages (Special Collections, Exhibitions, Oral History, Combined Search and LSU Research) are measured with Google’s PageSpeed Insights, on a phone and on a computer, for speed, accessibility, good practice and search. Each score shows its change since about a week before.</li>
+<li>Below the scores, the checks that fail on the most pages, each with a link to Google’s explanation of the fix, and how long the main content takes to show on a phone.</li>
+<li>It also shows the latest GitHub check of the theme, which now says how many PHP files and templates it read, so a pass can no longer mean nothing was checked.</li>
 </ul>
 HTML),
 ]);

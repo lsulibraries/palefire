@@ -1,0 +1,150 @@
+{#
+/**
+ * @file
+ * One part of the site quality figures, drawn after a guide text whose
+ * paragraph is only "[quality:<part>]" (palefire_preprocess_paragraph__guide_text(),
+ * Drupal\palefire\QualityReport). Built on the guide's tables and the
+ * analytics report's Figures, with a mark per score (guide-blocks.scss,
+ * .pf-quality).
+ *
+ * - part: scores, fixes or checks.
+ * - data: QualityReport::view(part), or NULL before the first nightly pull.
+ *   scores: updated, since (the date changes are measured from, or NULL),
+ *   categories, devices (label, rows: name, url, cells: score, band,
+ *   change; measured when it is an older result) and speed (name, lcp,
+ *   cls, tbt: value and band, or NULL). fixes: total, fixes (title,
+ *   category, where, savings, learn). checks: lint (state, commit,
+ *   message, when, url, counts) or NULL, errors, pages.
+ *
+ * Each score says its band in words (hidden) as well as by its mark's
+ * shape: a filled dot good, a ring needs work, a diamond poor.
+ */
+#}
+{{ attach_library('palefire/guide-blocks') }}
+{% set bands = { good: 'good'|t, fair: 'needs work'|t, poor: 'poor'|t } %}
+{% macro mark(band, bands) %}
+  {%- if band in ['good', 'fair', 'poor'] -%}
+    <span class="pf-quality__mark pf-quality__mark--{{ band }}" aria-hidden="true"></span>
+    <span class="visually-hidden">, {{ attribute(bands, band) }}</span>
+  {%- endif -%}
+{% endmacro %}
+{% import _self as q %}
+<div class="pf-analytics pf-quality" data-pf-quality="{{ part }}">
+  {% if not data %}
+    <p class="pf-stats__caption">{{ 'These figures arrive each night, once the server has its PageSpeed Insights key.'|t }}</p>
+
+  {% elseif part == 'scores' %}
+    {% for device in data.devices %}
+      <div class="pf-guide-prose">
+      <table class="pf-quality__table">
+        <caption>{{ device.label }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Page'|t }}</th>
+            {% for category in data.categories %}
+              <th scope="col">{{ category }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in device.rows %}
+            <tr>
+              <th scope="row">
+                <a href="{{ row.url }}">{{ row.name }}</a>
+                {% if row.measured %}<br><small>{{ 'Measured @date'|t({ '@date': row.measured }) }}</small>{% endif %}
+              </th>
+              {% for cell in row.cells %}
+                <td class="pf-quality__score">
+                  {% if cell.score is null %}
+                    <span aria-hidden="true">–</span><span class="visually-hidden">{{ 'Not measured'|t }}</span>
+                  {% else %}
+                    {{ q.mark(cell.band, bands) }}{{ cell.score }}
+                    {%- if cell.change %} <span class="pf-quality__change">{{ cell.change }}<span class="visually-hidden"> {{ 'since @date'|t({ '@date': data.since }) }}</span></span>{% endif %}
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endfor %}
+
+    <div class="pf-guide-prose">
+    <table class="pf-quality__table">
+      <caption>{{ 'Loading on a phone'|t }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Page'|t }}</th>
+          <th scope="col">{{ 'Main content shown'|t }}</th>
+          <th scope="col">{{ 'Layout shift'|t }}</th>
+          <th scope="col">{{ 'Time blocked'|t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data.speed %}
+          <tr>
+            <th scope="row">{{ row.name }}</th>
+            {% for metric in [row.lcp, row.cls, row.tbt] %}
+              <td class="pf-quality__score">
+                {% if metric %}{{ q.mark(metric.band, bands) }}{{ metric.value }}{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">{{ 'Not measured'|t }}</span>{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    <p class="pf-stats__caption pf-quality__legend">
+      <span class="pf-quality__key"><span class="pf-quality__mark pf-quality__mark--good" aria-hidden="true"></span>{{ '90 to 100: good'|t }}</span>
+      <span class="pf-quality__key"><span class="pf-quality__mark pf-quality__mark--fair" aria-hidden="true"></span>{{ '50 to 89: needs work'|t }}</span>
+      <span class="pf-quality__key"><span class="pf-quality__mark pf-quality__mark--poor" aria-hidden="true"></span>{{ '0 to 49: poor'|t }}</span>
+    </p>
+    <p class="pf-stats__caption">
+      {{ 'Lighthouse scores out of 100, measured @updated by Google’s PageSpeed Insights, as a visitor who isn’t signed in sees each page.'|t({ '@updated': data.updated }) }}
+      {% if data.since %}{{ 'Changes are since @since.'|t({ '@since': data.since }) }}{% endif %}
+      {{ 'Loading uses Google’s Core Web Vitals limits: main content within 2.5 seconds, layout shift under 0.1, and less than 200 ms with the page unable to respond.'|t }}
+    </p>
+
+  {% elseif part == 'fixes' %}
+    {% if data.fixes %}
+      <ol class="pf-analytics__notes pf-quality__fixes">
+        {% for fix in data.fixes %}
+          <li class="pf-analytics__note">
+            <p class="pf-analytics__note-meta">{{ fix.category }}<span aria-hidden="true"> · </span><span class="visually-hidden">: </span>{{ fix.where }}</p>
+            <p class="pf-analytics__note-text">{{ fix.title }}{% if fix.savings %}<br><small>{{ fix.savings }}</small>{% endif %}</p>
+            {% if fix.learn %}
+              <p class="pf-analytics__note-meta"><a href="{{ fix.learn }}">{{ 'How to fix it'|t }}<span class="visually-hidden">: {{ fix.title }}</span></a></p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+      <p class="pf-stats__caption">{{ 'The @shown that fail on the most pages, of @total checks that fail anywhere, measured @updated.'|t({ '@shown': data.fixes|length, '@total': data.total, '@updated': data.updated }) }}</p>
+    {% else %}
+      <p class="pf-stats__caption">{{ 'Every check passes on every page, measured @updated.'|t({ '@updated': data.updated }) }}</p>
+    {% endif %}
+
+  {% elseif part == 'checks' %}
+    {% set lint = data.lint %}
+    {% if lint %}
+      {% set states = { passed: 'Passed'|t, failed: 'Failed'|t, running: 'Running'|t } %}
+      <ul class="pf-status">
+        <li class="pf-status__item pf-status__item--{{ lint.state == 'passed' ? 'done' : (lint.state == 'failed' ? 'attention' : 'running') }}">
+          <span class="pf-status__state"><span class="pf-status__mark" aria-hidden="true"></span>{{ attribute(states, lint.state) }}</span>
+          <span class="pf-status__title"><a href="{{ lint.url }}">{{ 'Syntax check on GitHub'|t }}</a></span>
+          <span class="pf-status__note">
+            {{ lint.message }} ({{ lint.commit }}), {{ lint.when }}.
+            {% for count in lint.counts %}<br>{{ count }}{% endfor %}
+          </span>
+        </li>
+      </ul>
+    {% else %}
+      <p class="pf-stats__caption">{{ 'GitHub couldn’t be reached last night.'|t }}</p>
+    {% endif %}
+    <p class="pf-stats__caption">
+      {{ 'Every change to the theme is checked on GitHub before it reaches the site: each PHP file and template is read for mistakes that would stop a page from loading.'|t }}
+      {% if data.errors %}{{ 'Last night @count of the @total Lighthouse measurements failed; those pages show their last good result.'|t({ '@count': data.errors, '@total': data.pages * 2 }) }}{% endif %}
+    </p>
+  {% endif %}
+</div>

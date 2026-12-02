@@ -589,6 +589,67 @@ $pf-reveal-from: 0.85; // As _variables.scss.
   font-size: 0.8125rem;
 }
 
+// Site quality (includes/quality-report.html.twig): the analytics report's
+// tables with a score in each cell. A score's band is in its words (hidden)
+// and its mark's shape, never its color: a filled dot good, a ring needs
+// work, a diamond poor, all in the text color.
+.pf-quality {
+  // Five columns: wider than a phone, so the table's wrapper scrolls
+  // (_guide.scss), never the page. Positioned, so the hidden band words in
+  // its cells (absolute) are clipped with it instead of widening the page.
+  .pf-guide-prose:has(> .pf-quality__table) {
+    position: relative;
+  }
+
+  .pf-quality__table {
+    min-width: 30rem;
+    max-width: none;
+  }
+
+  .pf-quality__table th:last-child,
+  .pf-quality__table td:last-child {
+    width: auto;
+    text-align: start;
+  }
+}
+
+.pf-quality__score {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pf-quality__mark {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-inline-end: 0.45rem;
+  vertical-align: 0.05em;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+}
+
+.pf-quality__mark--good {
+  border-width: 0.3125rem;
+}
+
+.pf-quality__mark--poor {
+  border-width: 0.3125rem;
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.8);
+}
+
+.pf-quality__change {
+  margin-inline-start: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--pf-guide-muted);
+}
+
+.pf-quality__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
 // Pie chart ---------------------------------------------------------------------
 // Shares of one whole as a ring: each slice a stroke on a circle 100 long
 // (pathLength), --pf-pie-dash long, starting at --pf-pie-offset, from twelve

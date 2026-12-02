@@ -44,22 +44,122 @@ $pf-fellows-ink: #f8f6f1;
 }
 
 // The bar ------------------------------------------------------------------
-// The cohort scale at the start, Gallery / List at the end, on one line
-// where they fit; the scale scrolls sideways on phones and never wraps.
+// One hairline across the band; the cohort scale hangs from it at the
+// start and Gallery / List at the end, the chosen one of each a 2px
+// segment of that line, and the switch's words on the scale's meta line.
+// Narrower (the band under 52rem), the switch takes its own row on its
+// own hairline; the scale scrolls sideways and never wraps.
 .pf-fellows__bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: stretch;
   justify-content: space-between;
   gap: 1rem 2rem;
   min-width: 0;
+  border-top: 1px solid #{$pf-hairline};
 
   &[hidden] {
     display: none;
   }
 
   > .pf-fellows__views {
+    flex: none;
     margin: 0 0 0 auto;
+  }
+}
+
+// Gallery / List: the landing's switch, restyled to hang from the bar's
+// line like the years (no underline of its own).
+.pf-fellows__views .pf-tiles__view {
+  position: relative;
+  align-items: flex-end;
+  min-height: 2.75rem;
+  padding: 0 .875rem .75rem;
+  color: var(--pf-fellows-muted);
+  border-bottom: 0;
+  box-shadow: none;
+
+  &:first-child {
+    padding-inline-start: 0;
+  }
+
+  &:last-child {
+    padding-inline-end: 0;
+  }
+
+  // The icon sits on the words' center line, not their foot.
+  svg {
+    margin-bottom: .125rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--pf-fellows-fg);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s $pf-fellows-ease;
+  }
+
+  &:hover {
+    color: var(--pf-fellows-fg);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--pf-fellows-fg);
+    box-shadow: none;
+
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+}
+
+[dir="rtl"] .pf-fellows__views .pf-tiles__view::before {
+  transform-origin: right;
+}
+
+// On the Special Collections homepage the section's index rule is that
+// line: the band rises by the rule's gap (.pf-section--indexed) and 1px,
+// so the bar's hairline lies on the rule's instead of making a second.
+// No :has(), which restyles the whole page on focus (2026-12-02).
+.pf-index-rule ~ .pf-fellows-section {
+  margin-top: calc(-1 * var(--pf-hero-rule-gap, clamp(1.25rem, 2.5vw, 2rem)) - 1px);
+}
+
+@container pf-fellows (width < 52rem) {
+  .pf-fellows__bar {
+    flex-direction: column;
+    gap: 1.25rem;
+
+    // Stacked, the scale is held to the band's width and scrolls inside it.
+    > .pf-fellows__cohorts {
+      width: 100%;
+    }
+
+    > .pf-fellows__views {
+      margin: 0;
+      border-top: 1px solid #{$pf-hairline};
+    }
+  }
+
+  .pf-fellows__views .pf-tiles__view {
+    align-items: center;
+    padding-block: .5rem 0;
+
+    svg {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Phones: the two halves of the switch share the row.
+@container pf-fellows (width < 30rem) {
+  .pf-fellows__views .pf-tiles__view {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: .5rem;
   }
 }
 
@@ -103,11 +203,10 @@ $pf-fellows-ink: #f8f6f1;
   white-space: nowrap;
   background: none;
   border: 0;
-  border-top: 1px solid #{$pf-hairline};
   cursor: pointer;
   transition: color $pf-hover-out ease;
 
-  // The shown one's line, drawn from its start.
+  // The shown one's line, drawn from its start over the bar's hairline.
   &::before {
     content: "";
     position: absolute;
@@ -528,4 +627,58 @@ $pf-fellows-ink: #f8f6f1;
 
 .pf-a11y-motion .pf-fellows.is-ready :is(.pf-fellows__gallery, .pf-fellows__list) {
   animation: none;
+}
+
+// In a guide ----------------------------------------------------------------
+// "[fellows]" in a guide's text (paragraph--guide-text.html.twig): the
+// band leaves the reading measure for the guide's full width, its opening
+// text keeping the measure, as the full interviews do.
+.pf-guide:has(> .pf-guide-block--fellows) {
+  max-width: none;
+}
+
+.pf-guide-block--fellows {
+  max-width: none;
+
+  > .pf-guide-prose {
+    max-width: var(--pf-guide-prose, 42rem);
+  }
+
+  > .pf-fellows {
+    margin-top: 2rem;
+  }
+}
+
+// "[fellows:apply]": the program's facts as the guide's Figures, Apply
+// under them while applications are open.
+.pf-fellows-apply {
+  // A notch under the guide's figures (2.5rem at most), so a date such as
+  // “Spring 2027” stays on one line in a third of the measure.
+  --pf-fellows-apply-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  margin-top: 1.5rem;
+
+  .pf-stats__value {
+    font-size: var(--pf-fellows-apply-size);
+  }
+
+  .pf-stats__value a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+
+  // The contact is words, not a figure: reading size, on the figures'
+  // bottom line, so its label stays level with the others.
+  .pf-fellows-apply__text .pf-stats__value {
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(var(--pf-fellows-apply-size) * 1.1);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+}
+
+.pf-fellows-apply__action {
+  margin: 1.5rem 0 0;
 }

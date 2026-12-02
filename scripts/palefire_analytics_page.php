@@ -62,7 +62,7 @@ if ($format === NULL || !isset($formats[$format])) {
   throw new \RuntimeException('No WYSIWYG text format found. Pass format=<machine name>.');
 }
 
-$intro = '<p>How people use the new library website while it is tested: page views, the kinds of page people read, what they search for and what they find, the controls they use, and what they say in the Combined Search feedback. For library staff; updated each night from Google Analytics, with feedback as it arrives.</p>';
+$intro = '<p>How people use the new library website while it is tested: page views, the kinds of page people read, what they search for and what they find, the controls they use, and what they say in the Combined Search feedback; then how well the main pages score for speed, accessibility and search. For library staff; updated each night from Google Analytics and Google’s PageSpeed Insights, with feedback as it arrives.</p>';
 
 $sections = [
   [
@@ -75,6 +75,22 @@ $sections = [
     'title' => 'Combined Search feedback',
     'blocks' => [
       [NULL, '<p>[analytics:feedback]</p>'],
+    ],
+  ],
+  [
+    'title' => 'Site quality',
+    'blocks' => [
+      ['Scores', <<<'HTML'
+<p>How five of the new site’s main pages do in Lighthouse, the test Google’s PageSpeed Insights runs, on a phone and on a computer: how fast they load, how accessible they are, whether they follow good web practice, and how well search engines can read them. Siteimprove’s scores look at much the same things.</p>
+<p>[quality:scores]</p>
+HTML],
+      ['What to fix first', <<<'HTML'
+<p>The checks that fail on the most pages, with the pages and devices they fail on. Each links to Google’s explanation of the fix.</p>
+<p>[quality:fixes]</p>
+HTML],
+      ['Checks before each change', <<<'HTML'
+<p>[quality:checks]</p>
+HTML],
     ],
   ],
   [

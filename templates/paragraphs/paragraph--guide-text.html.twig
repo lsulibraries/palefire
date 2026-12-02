@@ -25,11 +25,18 @@
  *   analytics-feedback.html.twig).
  * - research: the text had a "[research:<part>]" paragraph; that part of the
  *   LSU research figures follows it (includes/research-figures.html.twig).
+ * - quality: the text had a "[quality:<part>]" paragraph; that part of the
+ *   site quality figures follows it (includes/quality-report.html.twig,
+ *   QualityReport).
  * - podcast: the text had a "[podcast]" paragraph; Oral History's podcast
  *   episodes follow it (includes/podcast.html.twig, PodcastFeed).
  * - interviews: the text had an "[interviews:<set>]" paragraph; that oral
  *   history project's full interviews follow it
  *   (includes/exhibit-interviews.html.twig, ExhibitInterviews).
+ * - fellows, fellows_apply: the text had a "[fellows]" or "[fellows:apply]"
+ *   paragraph; every Faculty Fellow (includes/fellows-band.html.twig), or
+ *   the program's status and Apply (includes/fellows-apply.html.twig),
+ *   follows it (FacultyFellows).
  * - newsletter: the text had a "[newsletter-review:<account>/<activity id>]"
  *   paragraph; that Constant Contact draft follows it, for review, with its
  *   feedback form (includes/newsletter-review.html.twig).
@@ -74,11 +81,20 @@
   {% if research %}
     {% include '@palefire/includes/research-figures.html.twig' with research only %}
   {% endif %}
+  {% if quality %}
+    {% include '@palefire/includes/quality-report.html.twig' with quality only %}
+  {% endif %}
   {% if podcast %}
     {% include '@palefire/includes/podcast.html.twig' with podcast only %}
   {% endif %}
   {% if interviews %}
     {% include '@palefire/includes/exhibit-interviews.html.twig' with interviews only %}
+  {% endif %}
+  {% if fellows_apply %}
+    {% include '@palefire/includes/fellows-apply.html.twig' with fellows_apply only %}
+  {% endif %}
+  {% if fellows %}
+    {% include '@palefire/includes/fellows-band.html.twig' with { fellows: fellows, id: 'pf-fellows-' ~ paragraph.id() } only %}
   {% endif %}
   {% if newsletter %}
     {% include '@palefire/includes/newsletter-review.html.twig' with newsletter|merge({ uid: 'nlr-' ~ paragraph.id() }) only %}

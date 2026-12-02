@@ -202,7 +202,7 @@ foreach ($node->get('field_scroll_section') as $section) {
     [$name, $caption] = $leads[$anchor];
     $id = $media_id($name);
     if (!$id) {
-      $log[] = "Skipped: no media item “$name” for {$anchor}’s lead.";
+      $log[] = "Skipped: no media item “{$name}” for {$anchor}’s lead.";
     }
     else {
       $changed($gallery, 'field_exhibit_lead', ['target_id' => $id], "Lead of “{$gallery->get('field_section_title')->value}”: $name");

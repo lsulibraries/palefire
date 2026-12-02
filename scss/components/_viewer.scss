@@ -534,10 +534,22 @@ html.pf-viewer-open {
   &:focus-visible .pf-viewer__name {
     transition-delay: 0s;
   }
+}
 
-  svg {
-    width: 1rem;
-  }
+// The squares' icons. Close's comes from the row (--pf-viewer-close-icon),
+// not a .pf-viewer__actions:has() ... svg rule: a :has() before a bare tag
+// puts svg in Chrome's shared :has() list, and every focus or hover change
+// then restyled every icon on the page.
+.pf-viewer__act svg {
+  width: 1rem;
+}
+
+.pf-viewer__actions:has(.pf-viewer__act:not([hidden])) {
+  --pf-viewer-close-icon: 1rem;
+}
+
+.pf-viewer__close svg {
+  width: var(--pf-viewer-close-icon, 0.9rem);
 }
 
 // One label at a time: with the pointer in the row, only the one under it.
