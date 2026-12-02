@@ -186,10 +186,12 @@
 // column crops it. Hill (--pf-cm-hx/-hy, drawing units from the crop's
 // corner) is pinned 44% across and 14.375rem (230 px) above the title
 // (--pf-cm-title, set by js/campus-map.js; an estimate until then). The
-// baked-in round fade is off; the column fades it instead: softer under
-// the header icons, full strength down to the title, then easing to about
-// half under the rows (the drawing reaches the column's foot), and round at
-// the edges past the sheet. Names
+// baked-in round fade is off; the column fades it instead, lightly: a
+// little under the header icons (70%), full strength to just past the
+// title, then easing to about 80% under the rows (the drawing reaches the
+// column's foot; the rows' own wash, _landing-features.scss, does the rest
+// there and keeps their words at 4.5:1), and round at the edges past the
+// sheet. Names
 // stay where they clear the title. Mockups: the Special Collections
 // desktop landing review (Option A3, fixed scale).
 // (The prefix outranks the stage's placing of the drawing,
@@ -203,11 +205,11 @@
     display: block;
     overflow: hidden;
     -webkit-mask:
-      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .85) calc(var(--pf-cm-t) + 4rem), rgb(0 0 0 / .66) calc(var(--pf-cm-t) + 12rem), rgb(0 0 0 / .55)),
+      linear-gradient(rgb(0 0 0 / .7), #000 6rem, #000 calc(var(--pf-cm-t) + 2rem), rgb(0 0 0 / .9) calc(var(--pf-cm-t) + 10rem), rgb(0 0 0 / .78)),
       radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent);
     -webkit-mask-composite: source-in;
     mask:
-      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .85) calc(var(--pf-cm-t) + 4rem), rgb(0 0 0 / .66) calc(var(--pf-cm-t) + 12rem), rgb(0 0 0 / .55)),
+      linear-gradient(rgb(0 0 0 / .7), #000 6rem, #000 calc(var(--pf-cm-t) + 2rem), rgb(0 0 0 / .9) calc(var(--pf-cm-t) + 10rem), rgb(0 0 0 / .78)),
       radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent);
     mask-composite: intersect;
 

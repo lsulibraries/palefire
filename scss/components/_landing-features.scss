@@ -5273,12 +5273,15 @@ html.pf-lead-cover .pf-sections:not(.is-laid) > .pf-section:not(:first-child) {
         color: inherit;
       }
 
-      // The type side lies over the column: a short shadow along the
-      // column's left edge, head to foot, over the map or picture and the
-      // rows' wash. Only as wide as the column's padding, so it ends where
-      // the words start and never darkens them; gone while a row has
-      // keyboard focus, so its ring keeps 3:1 (WCAG 1.4.11). On the
-      // stage, above the list, which it doesn't take the pointer from.
+      // The type side lies over the column: a soft shadow along the
+      // column's left edge, over the map or picture and the rows' wash.
+      // A long, faint throw (7rem) on an eased falloff, so it has no edge
+      // of its own, and it thins out over the column's last 14rem rather
+      // than stopping at its foot. Where the words start (the column's
+      // padding in) it is down to about 7% black, which leaves the text
+      // well over 4.5:1. Gone while a row has keyboard focus, so its ring
+      // keeps 3:1 (WCAG 1.4.11). On the stage, above the list, which it
+      // doesn't take the pointer from.
       .pf-landing__stage:has(> .pf-hero-banners)::after {
         content: "";
         position: absolute;
@@ -5286,8 +5289,19 @@ html.pf-lead-cover .pf-sections:not(.is-laid) > .pf-section:not(:first-child) {
         bottom: 0;
         left: calc(100% - var(--pf-split-film));
         z-index: 2;
-        width: var(--pf-grid-gutter);
-        background: linear-gradient(90deg, rgb(0 0 0 / .42), rgb(0 0 0 / .16) 40%, rgb(0 0 0 / .05) 75%, transparent);
+        width: 7rem;
+        background: linear-gradient(
+          90deg,
+          rgb(0 0 0 / .28),
+          rgb(0 0 0 / .19) 8%,
+          rgb(0 0 0 / .125) 18%,
+          rgb(0 0 0 / .075) 30%,
+          rgb(0 0 0 / .04) 45%,
+          rgb(0 0 0 / .018) 62%,
+          rgb(0 0 0 / .006) 80%,
+          transparent
+        );
+        mask: linear-gradient(#000 calc(100% - 14rem), rgb(0 0 0 / .45) calc(100% - 7rem), transparent);
         pointer-events: none;
         transition: opacity .2s ease-out;
       }
