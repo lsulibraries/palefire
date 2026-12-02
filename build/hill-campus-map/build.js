@@ -82,7 +82,7 @@ const LABELS = [
 // (left, up, right, down of Hill, in drawing units; enough for a 2000 x
 // 1250 screen), reach takes in the data that far out. Phones still see
 // only the crop, unchanged.
-const CFG = { D: 330, center: [40, -20], crop: [150, 95, 700, 504], sheet: [500, 870, 620, 1060], reach: 2.6, labels: LABELS.filter((l) => l.key), trees: 'plan', id: '{{ uid }}' };
+const CFG = { D: 330, center: [40, -20], crop: [150, 95, 700, 504], sheet: [500, 870, 620, 1060], reach: 3.6, labels: LABELS.filter((l) => l.key), trees: 'plan', id: '{{ uid }}' };
 
 function pip(pt, poly) {
   let inside = false;
@@ -317,7 +317,7 @@ function build(cfg) {
   // Off the crop, one tree in three (picked by position, so the choice is
   // stable from build to build): the sheet's edges stay quiet.
   const third = (t) => (Math.round(t.p[0] * 7 + t.p[1] * 13) % 3 + 3) % 3 === 0;
-  const farTrees = trees.filter((x) => shows([P(x.p)]) && !treeIn(x) && third(x));
+  const farTrees = trees.filter((x) => shows([P(x.p)]) && !treeIn(x) && third(x) && inner(x.p, 1.6 * 2.6));
   if (farTrees.length) out.push(`<path d="${farTrees.map((t) => ring(t.p[0], t.p[1], t.r, 0)).join(' ')}"/>`);
   out.push('</g>');
 
@@ -328,7 +328,7 @@ function build(cfg) {
   for (const { b } of items) {
     const isHill = b === hill;
     if (!shows(b.g.flatMap((p) => [P(p, b.base || 0), P(p, b.h)]))) continue;
-    const g = b.exact ? b.g : simplify(b.g, isHill ? 40 : 10);
+    const g = b.exact ? b.g : simplify(b.g, isHill ? 40 : inner(b.c, 1.6 * 2.6) ? 10 : 60);
     const n = g.length;
     const dir = (i) => { const a = g[(i + n) % n], c = g[(i + 1 + n) % n]; const l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [(c[0] - a[0]) / l, (c[1] - a[1]) / l]; };
     const vis = (i) => { const [de, dn] = dir(i); return dn * S30 + de * S25 > 0; }; // outward normal (dn, -de) faces the viewer

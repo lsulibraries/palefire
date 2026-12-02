@@ -187,8 +187,9 @@
 // corner) is pinned 44% across and 14.375rem (230 px) above the title
 // (--pf-cm-title, set by js/campus-map.js; an estimate until then). The
 // baked-in round fade is off; the column fades it instead: softer under
-// the header icons, full strength down to the title, then down to about a
-// quarter under the rows, and round at the edges past the sheet. Names
+// the header icons, full strength down to the title, then easing to about
+// half under the rows (the drawing reaches the column's foot), and round at
+// the edges past the sheet. Names
 // stay where they clear the title. Mockups: the Special Collections
 // desktop landing review (Option A3, fixed scale).
 // (The prefix outranks the stage's placing of the drawing,
@@ -202,12 +203,12 @@
     display: block;
     overflow: hidden;
     -webkit-mask:
-      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .5) calc(var(--pf-cm-t) + 5rem), rgb(0 0 0 / .3) calc(var(--pf-cm-t) + 13rem), rgb(0 0 0 / .22)),
-      radial-gradient(48rem 40rem at 44% var(--pf-cm-pin-y), #000 50%, transparent);
+      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .85) calc(var(--pf-cm-t) + 4rem), rgb(0 0 0 / .66) calc(var(--pf-cm-t) + 12rem), rgb(0 0 0 / .55)),
+      radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent);
     -webkit-mask-composite: source-in;
     mask:
-      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .5) calc(var(--pf-cm-t) + 5rem), rgb(0 0 0 / .3) calc(var(--pf-cm-t) + 13rem), rgb(0 0 0 / .22)),
-      radial-gradient(48rem 40rem at 44% var(--pf-cm-pin-y), #000 50%, transparent);
+      linear-gradient(rgb(0 0 0 / .45), #000 7rem, #000 calc(var(--pf-cm-t) - 1.25rem), rgb(0 0 0 / .85) calc(var(--pf-cm-t) + 4rem), rgb(0 0 0 / .66) calc(var(--pf-cm-t) + 12rem), rgb(0 0 0 / .55)),
+      radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent);
     mask-composite: intersect;
 
     .pf-hero-banner__map--campus {
@@ -230,6 +231,14 @@
       // The baked-in round fade is for the crop alone.
       g[mask*="-fade"] {
         mask: none;
+      }
+
+      // The other buildings' names smaller than on phones (19 to 15 units,
+      // about 10 px), a size under the ground names, so they label the
+      // drawing rather than compete with the column's titles.
+      .pf-cm-stand:not(.is-hill) {
+        font-size: 15px;
+        letter-spacing: .26em;
       }
     }
   }
