@@ -1430,6 +1430,12 @@ HTML),
 <li>The exhibitions carousel near the foot of the Special Collections and Oral History homepages now loads its pictures as you scroll to it, instead of with the top of the page, so the page’s first picture loads sooner. The carousel looks the same. The Exhibitions page, where the carousel is the first thing you see, still loads its first picture right away.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Special Collections “Find us” map on phones', <<<'HTML'
+<ul>
+<li>On phones, the Special Collections homepage’s campus map sat on top of the building photo, so the photo’s windows and railings ran through the map’s lines. The photo now ends at the search box, and the map sits on a solid band the full width of the screen, with Hill Memorial in gold and the street names larger.</li>
+<li>The four “On this page” links under the map are gone on phones. The Contents button and the Contents menu at the top of the page already lead to the same places. The Research, Study and Ask us tabs now come right after the map, about a third of a screen sooner. Tablets and computers keep the links.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

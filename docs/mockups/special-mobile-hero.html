@@ -1,0 +1,411 @@
+<title>Special Collections Phone Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column of notes, phone mockups set inline as figures (no artboards). */
+:root {
+  --bg: #f6f4f0; --fg: #221c16; --muted: #5f564c; --rule: rgba(34,28,22,.2);
+  --accent: #7a5c12; --panel: #ece8e1;
+  --good: #2f6b3a; --warn: #8a5a00; --bad: #9b2f22;
+  --body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+  /* The site itself (fixed: the mockups show the live dark theme). */
+  --ink: #18120d; --plate: #211a14; --stone: #8d7d68; --gold: #f1e3a6; --cream: #f4efe6;
+  --line: rgba(244,239,230,.2);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15110d; --fg: #eee8de; --muted: #b3a999; --rule: rgba(238,232,222,.2);
+  --accent: #e8d48e; --panel: #201a14; --good: #7fc28a; --warn: #e2b456; --bad: #f08b7c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15110d; --fg: #eee8de; --muted: #b3a999; --rule: rgba(238,232,222,.2);
+  --accent: #e8d48e; --panel: #201a14; --good: #7fc28a; --warn: #e2b456; --bad: #f08b7c; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.doc { max-width: 60rem; margin: 0 auto; padding-block: 3rem 5rem; display: grid; gap: 3.5rem; }
+.prose { max-width: 40rem; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font: 700 .72rem/1.2 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 1.25rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.head { display: grid; gap: .6rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
+ul.notes, ol.notes { margin: 0; padding-left: 1.2rem; display: grid; gap: .55rem; max-width: 42rem; }
+.notes li::marker { color: var(--accent); font-weight: 700; }
+code { font: 500 .85em var(--mono); background: var(--panel); padding: .1em .35em; border-radius: 3px; }
+.pick { display: inline-block; font: 700 .7rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--bg); background: var(--accent); padding: .35rem .5rem; margin-left: .5rem; vertical-align: .3em; }
+
+/* Figures: phone(s) beside their notes */
+.fig { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; align-items: start; }
+.fig > div { min-width: 0; display: grid; gap: .9rem; }
+figure { margin: 0; display: grid; gap: .6rem; justify-items: center; }
+figcaption { font: 500 .78rem/1.4 var(--mono); color: var(--muted); text-align: center; max-width: 17rem; }
+
+/* --- Phone mockup (the live site's dark hero, 320px wide) --- */
+.phone { width: 300px; max-width: 100%; border: 1px solid var(--rule); border-radius: 26px; padding: 10px;
+  background: var(--panel); }
+.screen { border-radius: 18px; overflow: hidden; background: var(--ink); color: var(--cream); font-family: var(--body);
+  font-size: 11px; line-height: 1.45; }
+.s-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.s-logo { font: 700 15px/1 var(--body); letter-spacing: .02em; }
+.s-logo small { font: 500 8px var(--body); margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--line); vertical-align: 2px; }
+.s-navr { font: 700 7.5px var(--mono); letter-spacing: .16em; }
+.s-crumb { font: 700 7px var(--mono); letter-spacing: .14em; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.s-photo { position: relative; padding: 18px 14px 16px; display: grid; gap: 10px;
+  background:
+    linear-gradient(180deg, rgba(24,18,13,.45), rgba(24,18,13,.72)),
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.05) 34px 36px),
+    radial-gradient(120% 60% at 70% 20%, #6e6152, #3e352b 60%, #2a231c); }
+.s-photo.fade::after { content: ""; position: absolute; inset: auto 0 0; height: 40px;
+  background: linear-gradient(180deg, transparent, var(--plate)); }
+.s-title { font: 700 30px/1 var(--body); color: var(--gold); letter-spacing: -.02em; }
+.s-open { font: 700 7px var(--mono); letter-spacing: .16em; }
+.s-open::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #4caf50; margin-right: 6px; }
+.s-btns { display: flex; gap: 6px; }
+.s-btn { font-weight: 500; font-size: 10px; padding: 7px 9px; background: rgba(244,239,230,.09); }
+.s-search { display: flex; position: relative; z-index: 1; }
+.s-search span:first-child { flex: 1; background: #2a2420; padding: 9px; color: #b8ad9e; }
+.s-search span:last-child { background: var(--gold); color: var(--ink); padding: 9px 10px; font-weight: 500; }
+.s-label { font: 700 7px var(--mono); letter-spacing: .18em; color: #d8cfc1; text-transform: uppercase; }
+.s-find { font: 700 13px/1.2 var(--body); }
+.s-row { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid var(--line); }
+.s-row b { font-size: 12px; }
+.s-next { padding: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; background: var(--ink); }
+/* Section tabs: the slider under the hero (Research, Study, Ask us) */
+.s-tabs { background: #26211d; padding: 10px 10px 8px; display: grid; gap: 6px; }
+.s-tabs .lbls, .s-tabs .tiles, .s-tabs .dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.s-tabs .lbls span { font: 700 7px var(--mono); letter-spacing: .16em; color: #9d9488; }
+.s-tabs .lbls span.on { color: var(--cream); }
+.s-tabs .tiles { background: #1f1b18; border-radius: 10px; padding: 4px; }
+.s-tabs .tiles span { height: 34px; border-radius: 8px; display: grid; place-items: center; color: #9d9488; }
+.s-tabs .tiles span.on { background: #322c27; color: var(--cream); box-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.s-tabs svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.s-tabs .dots span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #5a524a; }
+.s-tabs .dots span.on::before { background: var(--gold); }
+.s-tabs.new { outline: 1.5px dashed var(--good); outline-offset: -2px; }
+.s-next .s-find { font-size: 15px; }
+.s-dim { color: #b8ad9e; }
+
+/* Map stand-in: hairline isometric blocks, Hill in gold */
+svg.map { display: block; width: 100%; height: auto; }
+.map .blk { fill: none; stroke: rgba(244,239,230,.55); stroke-width: .8; }
+.map .hill { fill: rgba(241,227,166,.12); stroke: var(--gold); stroke-width: 1.2; }
+.map .road { stroke: rgba(244,239,230,.22); stroke-width: 7; fill: none; stroke-linecap: round; }
+.map text { font: 700 7px var(--mono); letter-spacing: .14em; fill: rgba(244,239,230,.75); }
+.map text.h { fill: var(--gold); font-size: 8px; }
+.map.ghost { opacity: .55; }
+.map.ghost .blk { stroke: rgba(244,239,230,.45); }
+
+/* Current: map over the photo */
+.s-maplayer { position: relative; display: grid; gap: 8px; }
+.s-maplayer .s-label, .s-maplayer .s-find { padding-left: 22px; }
+.s-maplayer .map { padding: 0 16%; box-sizing: border-box; }
+
+/* Plate (options A/B) */
+.s-plate { background: var(--plate); padding: 16px 14px 18px; display: grid; gap: 10px; }
+.s-plate .s-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.s-plate .s-go { font: 700 7px var(--mono); letter-spacing: .16em; color: var(--gold); white-space: nowrap; }
+.s-plate .map { border-top: 1px solid var(--line); padding-top: 6px; }
+.s-hours { display: flex; justify-content: space-between; font: 700 7px var(--mono); letter-spacing: .14em; color: #d8cfc1;
+  border-top: 1px solid var(--line); padding-top: 9px; }
+
+/* Option B: index row */
+.s-index { background: var(--plate); padding: 14px; display: grid; grid-template-columns: 1fr 96px; gap: 12px; align-items: center; }
+.s-index .thumb { border: 1px solid var(--line); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+.s-index .thumb svg { width: 100%; }
+
+/* Markup: callout pins on the current mockup */
+.pinwrap { position: relative; }
+.pin { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--bad); color: #fff;
+  font: 700 11px/20px var(--mono); text-align: center; box-shadow: 0 0 0 2px var(--panel); }
+ol.pins { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; max-width: 34rem; }
+ol.pins li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .6rem; }
+ol.pins li > span { width: 20px; height: 20px; border-radius: 50%; background: var(--bad); color: #fff;
+  font: 700 11px/20px var(--mono); text-align: center; margin-top: .15rem; }
+
+/* Comparison table */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 38rem; font-size: .92rem; }
+th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 700 .7rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--mono); white-space: nowrap; }
+.chip { display: inline-block; font: 700 .68rem/1 var(--mono); letter-spacing: .08em; padding: .3rem .45rem; border: 1px solid currentColor; }
+.chip.good { color: var(--good); } .chip.warn { color: var(--warn); } .chip.bad { color: var(--bad); }
+
+.kv { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .5rem 1.25rem; max-width: 46rem; margin: 0; }
+.kv dt { font: 700 .72rem/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; }
+@media (max-width: 34rem) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: .6rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .phone { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .phone:hover { transform: translateY(-3px); }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="campus" viewBox="0 0 360 210"></symbol>
+</svg>
+
+<main class="doc">
+  <header class="head">
+    <p class="eyebrow">Palefire · /v2/special · phones under 44rem · 2 Dec 2026</p>
+    <h1>Special Collections phone hero</h1>
+    <p class="lede">The Find us map sits on the hero photo, so the building's windows and balustrade run through the drawing. Under it, four "On this page" rows repeat the Contents button. I recommend ending the photo at the search, putting the map on a solid plate, and dropping the rows on phones.</p>
+  </header>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Measured at 390 × 844</p>
+      <h2>What the phone shows today</h2>
+    </div>
+    <div class="fig">
+      <figure>
+        <div class="pinwrap">
+          <div class="phone"><div class="screen">
+            <div class="s-nav"><span class="s-logo">LSU<small>Libraries</small></span><span class="s-navr">SEARCH &nbsp; MENU</span></div>
+            <div class="s-crumb">HOME / SPECIAL COLLECTIONS / CONTENTS ⌄</div>
+            <div class="s-photo">
+              <div class="s-title">Special<br>Collections</div>
+              <div class="s-open">OPEN NOW · 9 AM–7 PM TODAY</div>
+              <p>Rare books, manuscripts, photographs, and oral histories documenting Louisiana and the Lower Mississippi Valley.</p>
+              <div class="s-btns"><span class="s-btn">Log in or register ↗</span><span class="s-btn">Contents ☰</span></div>
+              <div class="s-search"><span>Civil War diaries</span><span>Search</span></div>
+              <div class="s-label" style="margin-top:6px;border-top:1px solid var(--line);padding-top:10px">On this page</div>
+              <div class="s-maplayer">
+                <div class="s-label">LSU campus · Northwest of the Quad</div>
+                <div class="s-find">Find us: Hill Memorial</div>
+                <svg class="map ghost" data-map viewBox="0 0 360 210" aria-hidden="true"></svg>
+              </div>
+              <div class="s-row"><span class="s-label">Start your research</span><b>Quick Start Guide</b></div>
+              <div class="s-row"><span class="s-label">Rooms and access</span><b>Map</b></div>
+              <div class="s-row"><span class="s-label">Hours and directions</span><b>Visit</b></div>
+              <div class="s-row"><span class="s-label">Collections</span><b>What Hill Holds</b></div>
+            </div>
+            <div class="s-tabs">
+            <div class="lbls"><span class="on">RESEARCH</span><span>STUDY</span><span>ASK US</span></div>
+            <div class="tiles"><span class="on"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5V19c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6v13.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div>
+            <div class="dots"><span class="on"></span><span></span><span></span></div>
+          </div>
+          </div></div>
+          <span class="pin" style="top:345px;left:-8px">1</span>
+          <span class="pin" style="top:440px;left:282px">2</span>
+          <span class="pin" style="top:480px;left:-8px">3</span>
+          <span class="pin" style="top:560px;left:282px">4</span>
+          <span class="pin" style="top:88px;left:200px">5</span>
+        </div>
+        <figcaption>Now · the list under the search is 620px tall; the Quick Start starts at 1274px, 1.5 screens down</figcaption>
+      </figure>
+      <div>
+        <ol class="pins">
+          <li><span>1</span><p><strong>Two labels, two left edges.</strong> "On this page" sits on the gutter, and "LSU campus · Northwest of the Quad" is indented 2.25rem under it. The Swiss grid breaks right where the eye lands.</p></li>
+          <li><span>2</span><p><strong>The drawing fights the photo.</strong> The map has no plate (<code>background: none</code> under <code>@container pf-cover (width &lt; 44rem)</code>), so the balustrade, windows, and veil gradient show through the hairlines. On a phone this reads as a busy double exposure, not a map.</p></li>
+          <li><span>3</span><p><strong>The drawing is narrow.</strong> 16:9 with <code>padding: 6% 16%</code> leaves about two thirds of the width for the map, and the labels (Allen, Peabody, The Quad) shrink to about 7px.</p></li>
+          <li><span>4</span><p><strong>Same list three times.</strong> Quick Start, Map, Visit, and What Hill Holds are already behind the Contents button and the breadcrumb's Contents menu, both on the first screen. The rows add 292px and no new destination.</p></li>
+          <li><span>5</span><p><strong>The photo carries too much.</strong> Title, status, intro, two buttons, a guide link, search, a map, and four rows all sit on one veiled photo. The photo stops working as an image well before the hero ends.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Option A</p>
+      <h2>Map on a solid plate, rows dropped <span class="pick">Recommended</span></h2>
+    </div>
+    <div class="fig">
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="s-nav"><span class="s-logo">LSU<small>Libraries</small></span><span class="s-navr">SEARCH &nbsp; MENU</span></div>
+          <div class="s-crumb">HOME / SPECIAL COLLECTIONS / CONTENTS ⌄</div>
+          <div class="s-photo fade">
+            <div class="s-title">Special<br>Collections</div>
+            <div class="s-open">OPEN NOW · 9 AM–7 PM TODAY</div>
+            <p>Rare books, manuscripts, photographs, and oral histories documenting Louisiana and the Lower Mississippi Valley.</p>
+            <div class="s-btns"><span class="s-btn">Log in or register ↗</span><span class="s-btn">Contents ☰</span></div>
+            <div class="s-search"><span>Civil War diaries</span><span>Search</span></div>
+          </div>
+          <div class="s-plate">
+            <div class="s-meta"><span class="s-label">LSU campus · Northwest of the Quad</span></div>
+            <div class="s-meta"><span class="s-find">Find us: Hill Memorial</span><span class="s-go">DIRECTIONS ↓</span></div>
+            <svg class="map" data-map viewBox="0 0 360 210" aria-hidden="true"></svg>
+            <div class="s-hours"><span>OPEN NOW · 9 AM–7 PM</span><span>WEEK ↓</span></div>
+          </div>
+          <div class="s-tabs">
+            <div class="lbls"><span class="on">RESEARCH</span><span>STUDY</span><span>ASK US</span></div>
+            <div class="tiles"><span class="on"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5V19c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6v13.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div>
+            <div class="dots"><span class="on"></span><span></span><span></span></div>
+          </div>
+          <div class="s-next">
+            <span class="s-label">01.1 · Start your research</span>
+            <span class="s-find">Quick Start Guide</span>
+            <span class="s-dim">Special Collections materials don’t circulate. Choose one of three ways to start…</span>
+          </div>
+        </div></div>
+        <figcaption>A · the photo ends at the search; the map gets its own plate (simplified stand-in for the real drawing)</figcaption>
+      </figure>
+      <div>
+        <ul class="notes">
+          <li><strong>Photo ends at the search.</strong> The last 40px of the photo fades into the plate color, so the change of ground is a soft edge, not a hard cut.</li>
+          <li><strong>Solid plate in the page's ink</strong> (a step lighter than <code>#18120d</code>, the same plate the Quick Start band uses). The hairlines draw at full strength, and Hill's footprint is the only gold on it.</li>
+          <li><strong>Full-width drawing.</strong> Drop the 16% side padding, so the map runs gutter to gutter and the street labels grow from about 7px to about 9px.</li>
+          <li><strong>One left edge.</strong> No "On this page" label and no 2.25rem indent. The label, title, and drawing share the gutter.</li>
+          <li><strong>Rows hidden under 44rem only.</strong> Desktop keeps its column of rows next to the film. Contents stays on the first screen as the way into the page.</li>
+          <li><strong>Tab slider unchanged.</strong> Research, Study, and Ask us follow the plate as they follow the hero today. With the rows gone, the slider starts about 290px higher (about 1020px instead of 1314px), near the end of the second screen.</li>
+          <li><strong>Optional hours line</strong> at the plate's foot (data already on the page from LibCal), so "Find us" answers "can I go now?" too. Drop it if it feels like a repeat of the status line above.</li>
+          <li><strong>Motion:</strong> Hill's footprint rises 4px and its gold fill fades in once the plate scrolls into view (400ms ease-out). Under <code>prefers-reduced-motion</code> it's simply there.</li>
+        </ul>
+        <p class="s-dim" style="color:var(--muted)">Hero list height on a 390px phone goes from about 620px to about 330px.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Option B</p>
+      <h2>Find us as one index row</h2>
+    </div>
+    <div class="fig">
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="s-nav"><span class="s-logo">LSU<small>Libraries</small></span><span class="s-navr">SEARCH &nbsp; MENU</span></div>
+          <div class="s-crumb">HOME / SPECIAL COLLECTIONS / CONTENTS ⌄</div>
+          <div class="s-photo fade">
+            <div class="s-title">Special<br>Collections</div>
+            <div class="s-open">OPEN NOW · 9 AM–7 PM TODAY</div>
+            <p>Rare books, manuscripts, photographs, and oral histories documenting Louisiana and the Lower Mississippi Valley.</p>
+            <div class="s-btns"><span class="s-btn">Log in or register ↗</span><span class="s-btn">Contents ☰</span></div>
+            <div class="s-search"><span>Civil War diaries</span><span>Search</span></div>
+          </div>
+          <div class="s-index">
+            <div style="display:grid;gap:4px">
+              <span class="s-label">LSU campus · Northwest of the Quad</span>
+              <span class="s-find">Find us: Hill Memorial</span>
+              <span class="s-go" style="font:700 7px var(--mono);letter-spacing:.16em;color:var(--gold)">DIRECTIONS ↓</span>
+            </div>
+            <div class="thumb"><svg class="map" data-map data-crop viewBox="0 0 360 210" aria-hidden="true"></svg></div>
+          </div>
+          <div class="s-tabs">
+            <div class="lbls"><span class="on">RESEARCH</span><span>STUDY</span><span>ASK US</span></div>
+            <div class="tiles"><span class="on"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5V19c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6v13.5"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div>
+            <div class="dots"><span class="on"></span><span></span><span></span></div>
+          </div>
+          <div class="s-next">
+            <span class="s-label">01.1 · Start your research</span>
+            <span class="s-find">Quick Start Guide</span>
+            <span class="s-dim">Special Collections materials don’t circulate. Choose one of three ways to start…</span>
+          </div>
+        </div></div>
+        <figcaption>B · a square crop centered on Hill, at the row's end</figcaption>
+      </figure>
+      <div>
+        <ul class="notes">
+          <li>Matches the Swiss index rows used under the poster on other heroes (category and title, picture at the row's end).</li>
+          <li>Shortest version that keeps the map: about 120px.</li>
+          <li>The crop shows Hill and its neighbors only, so it works as a marker, not a map. "Northwest of the Quad" has to carry the location in words.</li>
+          <li>Needs a cropped viewBox (or a second, smaller drawing) so the thumbnail isn't the full map shrunk to 96px.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Option C</p>
+      <h2>No map in the hero on phones</h2>
+    </div>
+    <div class="prose" style="display:grid;gap:.8rem">
+      <p>The hero ends at the search and the Quick Start follows right away. The full drawing moves down to Hours and directions, where the banner links today and where the OpenStreetMap credit already sits.</p>
+      <p>This is the shortest hero, but it loses the one picture that's specific to this page on a phone, and the first screen has no answer to "where is it?". I'd keep this as the fallback if A still feels heavy once it's live.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">Side by side</p>
+      <h2>How the options compare</h2>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Option</th><th>List height at 390px</th><th>Map legibility</th><th>Keeps the "where" on screen 1–2</th><th>Work</th></tr></thead>
+        <tbody>
+          <tr><td>Now</td><td class="num">≈ 620px</td><td><span class="chip bad">Poor</span> photo shows through</td><td><span class="chip good">Yes</span></td><td>–</td></tr>
+          <tr><td><strong>A · plate</strong></td><td class="num">≈ 330px</td><td><span class="chip good">Good</span> full width, full strength</td><td><span class="chip good">Yes</span></td><td>SCSS, plus moving the photo's end</td></tr>
+          <tr><td>B · index row</td><td class="num">≈ 120px</td><td><span class="chip warn">Marker only</span></td><td><span class="chip good">Yes</span></td><td>SCSS, plus a cropped drawing</td></tr>
+          <tr><td>C · no map</td><td class="num">0</td><td><span class="chip warn">Further down</span></td><td><span class="chip bad">No</span></td><td>SCSS only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <p class="eyebrow">If we go with A</p>
+      <h2>Build notes and edge cases</h2>
+    </div>
+    <dl class="kv">
+      <dt>Scope</dt><dd>Only under <code>@container pf-cover (width &lt; 44rem)</code> in <code>scss/components/_landing-features.scss</code> (the block at about line 4509). 768px and wider keep today's layout. Other heroes with a Find us banner (location pages) get the same plate unless we scope it to <code>.pf-hero-banners--toc</code>.</dd>
+      <dt>Rows</dt><dd>Hide the <code>.pf-hero-banner--toc</code> rows with CSS on phones; leave the markup so desktop and the TOC script are unchanged. With only the map left, the list's <code>aria-label</code> "On this page" is slightly off; a phone-only visually hidden label isn't possible, so either accept it or rename the list to "Find us" when it holds one item.</dd>
+      <dt>Photo end</dt><dd>The cover video/poster layer spans the whole lead today. The plate needs either a solid background that covers the layer (simplest; full-bleed with negative inline margins equal to the gutter) or the layer clipped at the search. Check that the Pause button still sits on the film.</dd>
+      <dt>Contrast</dt><dd>Mono labels in the cream at 75% on the plate measure about 8:1; street lines are decoration (<code>aria-hidden</code>), so 3:1 doesn't apply to them, but Hill's gold outline stays above 3:1 anyway.</dd>
+      <dt>Tap target</dt><dd>The whole plate stays one link, to Hours and directions, as now. "Directions ↓" is a visual cue inside it, not a second link.</dd>
+      <dt>320px</dt><dd>The title and "Directions ↓" wrap onto two lines; let the cue drop under the title rather than squeeze it.</dd>
+      <dt>Layout shift</dt><dd>The drawing keeps its 16:9 box, so nothing moves when the SVG paints. The hours line fills from LibCal; reserve one line for it or leave it out.</dd>
+      <dt>Ships with</dt><dd>README changelog, Palefire Redesign guide entry, and a style guide plate for the phone Find us plate. No content or config change.</dd>
+    </dl>
+  </section>
+</main>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var C = Math.cos(Math.PI / 6);
+  function P(x, y, z) { return [180 + (x - y) * C * 11, 16 + (x + y) * .5 * 11 - z * 1.3]; }
+  function poly(pts) { return pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  // [x, y, w, d, h, kind]: grid units; h in px
+  var blocks = [
+    [1, 2, 3, 2, 10], [5, 1, 2, 3, 12], [1, 6, 2, 2, 8],
+    [6, 6, 4, 2, 14, 'hill'],
+    [11, 4, 3, 3, 12], [12, 9, 4, 2, 16], [6, 11, 3, 4, 12],
+    [2, 10, 2, 3, 9], [15, 1, 2, 2, 8], [10, 14, 3, 2, 10], [16, 13, 2, 3, 12]
+  ];
+  var roads = [[[0, 5], [18, 5]], [[10, 0], [10, 18]], [[4, 9], [16, 9]]];
+  var labels = [
+    { at: [8, 6.4, 40], t: 'HILL MEMORIAL', h: 1 },
+    { at: [12.8, 5.4, 26], t: 'PEABODY' },
+    { at: [7.6, 12.6, 26], t: 'ALLEN' },
+    { at: [14.2, 10.2, 30], t: 'MAIN LIBRARY' },
+    { at: [11.8, 16, 4], t: 'THE QUAD' },
+    { at: [2, 4.6, 2], t: 'FIELD HOUSE DR' }
+  ];
+  document.querySelectorAll('svg[data-map]').forEach(function (svg) {
+    roads.forEach(function (r) {
+      var a = P(r[0][0], r[0][1], 0), b = P(r[1][0], r[1][1], 0);
+      el('path', { d: 'M' + a + 'L' + b, class: 'road' }, svg);
+    });
+    blocks.slice().sort(function (a, b) { return (a[0] + a[1]) - (b[0] + b[1]); }).forEach(function (b) {
+      var x = b[0], y = b[1], w = b[2], d = b[3], h = b[4], cls = b[5] === 'hill' ? 'blk hill' : 'blk';
+      var g = el('g', b[5] === 'hill' ? { 'data-hill': '' } : {}, svg);
+      el('polygon', { class: cls, points: poly([P(x, y + d, 0), P(x + w, y + d, 0), P(x + w, y + d, h), P(x, y + d, h)]) }, g);
+      el('polygon', { class: cls, points: poly([P(x + w, y, 0), P(x + w, y + d, 0), P(x + w, y + d, h), P(x + w, y, h)]) }, g);
+      el('polygon', { class: cls, points: poly([P(x, y, h), P(x + w, y, h), P(x + w, y + d, h), P(x, y + d, h)]) }, g);
+    });
+    labels.forEach(function (l) {
+      var p = P(l.at[0], l.at[1], l.at[2]);
+      var t = el('text', { x: p[0], y: p[1], 'text-anchor': 'middle', class: l.h ? 'h' : '' }, svg);
+      t.textContent = l.t;
+    });
+    var bb = svg.getBBox(), pad = 8;
+    if (svg.hasAttribute('data-crop')) {
+      var hb = svg.querySelector('[data-hill]').getBBox(), side = hb.width * 2.6;
+      svg.setAttribute('viewBox', [hb.x + hb.width / 2 - side / 2, hb.y + hb.height / 2 - side / 2, side, side].join(' '));
+    } else {
+      svg.setAttribute('viewBox', [bb.x - pad, bb.y - pad, bb.width + pad * 2, bb.height + pad * 2].join(' '));
+    }
+  });
+})();
+</script>

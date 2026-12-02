@@ -1,0 +1,92 @@
+// Palefire — Find us on a plate (phones, Video in the main column, with
+// Contents: Special Collections). Under 44rem the film ends at the search:
+// the Find us banner sits on a solid plate in the guide band's color, edge
+// to edge, its top fading out of the film, and the band (Section tabs, then
+// the Quick Start) carries on from it as one ground. The drawing runs the
+// column's width at full strength, the words on the page's left edge.
+// The section rows under it (Quick Start, Map, Visit, What Hill Holds) are
+// hidden here: the Contents button and the breadcrumb's Contents menu, both
+// on the first screen, lead to the same places. The podcast's row stays (its
+// Play is not in Contents). Wider screens keep the column of rows.
+// Mockup and evaluation: docs/mockups/special-mobile-hero.html (option A).
+
+$pf-plate-hero: 'html:root .pf-landing.pf-landing--cover.pf-landing--wash > .pf-landing__lead.pf-landing__lead--hero';
+$pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--map)';
+
+@container pf-cover (width < 44rem) {
+  #{$pf-plate-hero} {
+    --pf-plate-bg: var(--pf-band, var(--pf-g-surface, var(--pf-wash-bg, var(--bs-body-bg))));
+    --pf-plate-fade: 3rem;
+
+    #{$pf-plate-list} {
+      // The list's name ("On this page") goes with the rows.
+      &::before {
+        content: none;
+      }
+
+      > .pf-hero-banner--toc:not(.pf-hero-banner--episode) {
+        display: none;
+      }
+
+      // The plate: a fade from the film into the band's color, then the
+      // color, painted out to the screen's edges by the border image's
+      // outset (ink only: it never widens the page).
+      > .pf-hero-banner.pf-hero-banner--map {
+        display: block;
+        padding: calc(var(--pf-plate-fade) - .5rem) 0 .5rem;
+        border-image: linear-gradient(transparent, var(--pf-plate-bg) var(--pf-plate-fade)) fill 0 / 0 / 0 100vmax;
+
+        // No number column and no row hairline: one block on the plate.
+        &::before,
+        &::after {
+          content: none;
+        }
+
+        .pf-hero-banner__link {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: .75rem;
+          padding: .875rem 0 0;
+        }
+
+        .pf-hero-banner__text {
+          grid-area: 1 / 1;
+          padding-inline-start: 0;
+        }
+
+        // The drawing gutter to gutter, at the shape of its own frame, its
+        // sides and foot fading into the plate so the crop has no hard edge.
+        .pf-hero-banner__media {
+          grid-area: 2 / 1;
+          aspect-ratio: 700 / 504;
+          -webkit-mask:
+            linear-gradient(#000 70%, transparent),
+            linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+          -webkit-mask-composite: source-in;
+          mask:
+            linear-gradient(#000 70%, transparent),
+            linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+          mask-composite: intersect;
+        }
+
+        .pf-hero-banner__map {
+          padding: 0;
+        }
+
+        // Nothing behind the drawing to frost or show: the plate is solid.
+        // (Hidden, the backdrop blur costs nothing and the photo never loads.)
+        .pf-hero-banner__frost,
+        .pf-hero-banner__photo {
+          display: none;
+        }
+      }
+    }
+
+    // The band starts at the guide's top, so the Section tabs sit on the
+    // plate's color with no strip of film between them.
+    // (:has() can't hold another :has(), so the list is named directly.)
+    &:has(.pf-hero-banners--toc > .pf-hero-banner--map) > .pf-quick-guide {
+      --pf-quick-band-top: 0px;
+    }
+  }
+}
