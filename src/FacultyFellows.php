@@ -13,7 +13,10 @@ namespace Drupal\palefire;
  * Collections Faculty Fellow from data/faculty-fellows.json: one
  * exhibitions band per cohort (includes/exhibit-carousel.html.twig, with
  * noun "fellow"), newest first, the newest open, and a list of everyone.
- * Fellows within a cohort go by last name, then first (sortKey()).
+ * Fellows within a cohort go by last name, then first (sortKey()). The
+ * current cohort's band opens on the program's own card (intro()): what
+ * it is, and Status, Deadline or Opens, and Contact, from the file's
+ * "program".
  *
  * Each fellow becomes a card in the band's own shape
  * (PalefireHooks::exhibitionCard()): title (the name), kicker (the
@@ -45,7 +48,7 @@ final class FacultyFellows {
    *     (label, url) or NULL, index (its place in its cohort's band).
    *   - total: how many fellows.
    */
-  public static function band(): ?array {
+  public static function band(string $lede = ''): ?array {
     $file = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.theme')->getPath('palefire') . '/' . self::FILE;
     if (!is_readable($file)) {
       return NULL;
@@ -76,9 +79,13 @@ final class FacultyFellows {
     $cohorts = [];
     $rows = [];
     $total = 0;
+    $program = is_array($data['program'] ?? NULL) ? $data['program'] : [];
     foreach ($by_cohort as $year => $list) {
       $label = $year . '–' . substr((string) ($year + 1), -2);
       $current = $year === $newest;
+      // The current cohort's band opens on the program itself.
+      $intro = $current ? self::intro($program, $lede, array_sum(array_map('count', $by_cohort)), array_key_last($by_cohort), $label) : NULL;
+      $shift = $intro ? 1 : 0;
       $items = [];
       foreach ($list as $index => $fellow) {
         $items[] = self::card($fellow, $label, $current, $index === 0);
@@ -92,7 +99,7 @@ final class FacultyFellows {
           'course' => trim((string) ($fellow['course'] ?? '')),
           'classes' => (int) ($fellow['classes'] ?? 0),
           'work' => $work,
-          'index' => $index,
+          'index' => $index + $shift,
         ];
       }
       $total += count($items);
@@ -102,7 +109,7 @@ final class FacultyFellows {
         'current' => $current,
         'tone' => $year % 4,
         'count' => count($items),
-        'items' => $items,
+        'items' => $intro ? array_merge([$intro], $items) : $items,
       ];
     }
 
@@ -191,6 +198,74 @@ final class FacultyFellows {
         'title' => $course_title,
         'foot' => trim((string) ($fellow['department'] ?? '')),
         'blank' => $course === '',
+      ],
+    ];
+  }
+
+  /**
+   * The program's own card, first in the current cohort's band.
+   *
+   * From the data file's "program": summary (the section's Lede wins when
+   * it has one), status ("open" or "closed"), deadline (shown while open),
+   * opens (when it reopens, shown while closed), contact {text, email},
+   * apply_url (the button while open) and info_url (the button while
+   * closed, none without it). Its plate sets the fellows' count large.
+   */
+  private static function intro(array $program, string $lede, int $count, int $first_year, string $label): array {
+    $open = strtolower(trim((string) ($program['status'] ?? ''))) === 'open';
+    $deadline = trim((string) ($program['deadline'] ?? ''));
+    $opens = trim((string) ($program['opens'] ?? ''));
+    $contact = is_array($program['contact'] ?? NULL) ? $program['contact'] : [];
+    $email = trim((string) ($contact['email'] ?? ''));
+    $apply = trim((string) ($program['apply_url'] ?? ''));
+    $info = trim((string) ($program['info_url'] ?? ''));
+    $https = static fn (string $url): string => preg_match('#^https://#', $url) ? $url : '';
+    $summary = $lede !== '' ? $lede : trim((string) ($program['summary'] ?? ''));
+    $since = (string) t('Since @year', ['@year' => $first_year]);
+
+    if ($open && $https($apply) !== '') {
+      [$url, $cta] = [$apply, t('Apply for the fellowship')];
+    }
+    elseif ($https($info) !== '') {
+      [$url, $cta] = [$info, t('Read about the fellowship')];
+    }
+    else {
+      [$url, $cta] = ['', ''];
+    }
+
+    return [
+      'title' => (string) t('Faculty Fellows'),
+      'url' => $url,
+      'cta' => $cta,
+      'kicker' => (string) t('Special Collections') . ' · ' . $since,
+      'subtitle' => trim((string) ($program['for'] ?? '')),
+      'lede' => $summary,
+      'title_style' => 'sans',
+      'featured' => FALSE,
+      'facts' => [
+        ['label' => t('Status'), 'value' => $open ? (string) t('Open') : (string) t('Closed')],
+        [
+          'label' => $open ? t('Deadline') : t('Opens'),
+          'value' => $open ? $deadline : $opens,
+        ],
+        [
+          'label' => t('Contact'),
+          'value' => trim((string) ($contact['text'] ?? '')) ?: $email,
+          'url' => preg_match('/^[^@\s]+@[^@\s]+$/', $email) ? 'mailto:' . $email : '',
+        ],
+      ],
+      'object' => [
+        'maker' => (string) t('Faculty Fellows'),
+        'title' => (string) t('@count fellows @since', ['@count' => $count, '@since' => strtolower($since)]),
+      ],
+      'plate' => [
+        'label' => $label,
+        'top' => (string) t('Program'),
+        'subject' => (string) $count,
+        'number' => '',
+        'title' => (string) t('Fellows @since', ['@since' => strtolower($since)]),
+        'foot' => (string) t('Special Collections'),
+        'blank' => FALSE,
       ],
     ];
   }

@@ -66,10 +66,11 @@
  *
  * Optional per item (the Faculty Fellows band, Drupal\palefire\FacultyFellows;
  * an exhibition sets none of them and is drawn as before):
- * - plate: a type plate in place of a cover (label, subject, number,
- *   title, foot, blank): the course's subject and number set large on the
+ * - plate: a type plate in place of a cover (label, top (default
+ *   Fellow), subject, number, title, foot, blank): the course's subject and number set large on the
  *   cohort's color (_fellows-band.scss). Decorative, as a cover is.
- * - facts: label / value pairs in place of the exhibition's four slots.
+ * - facts: label / value pairs in place of the exhibition's four slots;
+ *   a pair with a url links its value (the Press slot's link).
  * - badge: the Featured label's text; ribbon: FALSE leaves it off the
  *   canvas (the label keeps it).
  * - url '' : no button (its place kept), and the shown canvas opens nothing.
@@ -143,7 +144,7 @@
                  same color, shaded. #}
               <span class="pf-showcase__edge pf-showcase__edge--start"></span>
               <span class="pf-showcase__face pf-plate">
-                <span class="pf-plate__top"><span>{{ 'Fellow'|t }}</span><span>{{ ex.plate.label }}</span></span>
+                <span class="pf-plate__top"><span>{{ ex.plate.top|default('Fellow'|t) }}</span><span>{{ ex.plate.label }}</span></span>
                 {% if ex.plate.blank %}
                   <span class="pf-plate__code pf-plate__code--pending"><span>{{ 'Course in'|t }}</span><span>{{ 'development'|t }}</span></span>
                 {% else %}
@@ -200,7 +201,11 @@
                 {% for fact in ex.facts %}
                 <div class="pf-showcase__fact">
                   <dt>{{ fact.label }}</dt>
+                  {% if fact.value and fact.url %}
+                  <dd><span class="pf-showcase__fact-place"><a href="{{ fact.url }}">{{ fact.value }}</a></span></dd>
+                  {% else %}
                   <dd>{{ fact.value ?: pf.none() }}</dd>
+                  {% endif %}
                 </div>
                 {% endfor %}
                 {% else %}

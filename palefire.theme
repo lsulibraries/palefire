@@ -4160,7 +4160,7 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
   // (includes/fellows-band.html.twig). Guarded, so this file never needs
   // src/FacultyFellows.php deployed with it.
   if ($variables['layout'] === 'fellows') {
-    $variables['fellows'] = class_exists(FacultyFellows::class) ? FacultyFellows::band() : NULL;
+    $variables['fellows'] = class_exists(FacultyFellows::class) ? FacultyFellows::band($paragraph->hasField('field_tile_lede') ? trim((string) $paragraph->get('field_tile_lede')->value) : '') : NULL;
     return;
   }
   if ($variables['layout'] === 'covers') {
