@@ -1455,6 +1455,13 @@ HTML),
 <li>A short introduction above the cohorts says what the Faculty Fellows program is. It is the section’s Lede, so it can be edited on the page like any other section’s.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: The Faculty Fellows program’s own card', <<<'HTML'
+<ul>
+<li>The Faculty Fellows section now opens on a card for the program itself, before the current fellows: what the fellowship is and who it is for, whether applications are open, when they open next (or the deadline while open), and whom to contact. Its card shows how many fellows there have been since 2023.</li>
+<li>While applications are open, its button is Apply; while closed, it links to the full description of the fellowship. Right now applications are closed and reopen in spring 2027, as the Special Collections page says.</li>
+<li>The introduction that sat above the years moved into this card, in a shorter version that fits.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
