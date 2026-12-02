@@ -291,15 +291,18 @@
       });
     }
 
-    function trackSubHeadings() {
-      if (!active || !active.subs.length) {
-        return;
+    // The entry's sub-heading at or above the line, or null. Reads
+    // window.scrollY, which lays the page out if anything has changed since
+    // it last was: ask before writing.
+    function subAtLine(entry) {
+      if (!entry || !entry.subs.length) {
+        return null;
       }
       const line = headerHeight() + (window.innerHeight - headerHeight()) * ACTIVATION_LINE;
       let current = null;
       // data-toc-passive items (side-by-side carousel events) are listed
       // but never highlighted by scroll position.
-      for (const sub of active.subs) {
+      for (const sub of entry.subs) {
         if (sub.passive) {
           continue;
         }
@@ -310,7 +313,14 @@
           break;
         }
       }
-      setActiveSub(current);
+      return current;
+    }
+
+    function trackSubHeadings() {
+      if (!active || !active.subs.length) {
+        return;
+      }
+      setActiveSub(subAtLine(active));
     }
 
     /* ---------------- Indicator ---------------- */
@@ -333,28 +343,28 @@
     // and easing, so a jump into a newly opened list lands with the list.
     // Re-measuring partway through gives the same answer, so
     // ResizeObserver calls during the animation don't change its course.
+    // Measured, then placed, with every other component's measurements
+    // (Drupal.palefireMeasure, palefire.js), so a section change never
+    // makes the browser lay the page out between other changes.
     let indicatorQueued = false;
+    let readying = false;
     function queueIndicator() {
       if (indicatorQueued || !indicator || destroyed) {
         return;
       }
       indicatorQueued = true;
-      requestAnimationFrame(() => {
-        indicatorQueued = false;
-        placeIndicator();
-      });
+      Drupal.palefireMeasure(measureIndicator, placeIndicator);
     }
 
-    function placeIndicator() {
+    // { top, height }, { hidden: true } or null (nothing to place).
+    function measureIndicator() {
+      indicatorQueued = false;
       if (!active || destroyed) {
-        return;
+        return null;
       }
       const railRect = rail.getBoundingClientRect();
       if (!railRect.height) {
-        // Hidden (display: none). Start over without animating once the
-        // TOC is shown again.
-        nav.classList.remove('is-ready');
-        return;
+        return { hidden: true };
       }
       const linkRect = active.link.getBoundingClientRect();
       let top = linkRect.top - railRect.top;
@@ -374,15 +384,32 @@
           + subRect.top - active.sublist.getBoundingClientRect().top;
         height = subRect.height;
       }
+      return { top, height };
+    }
 
-      indicator.style.transform = 'translateY(' + Math.round(top) + 'px)';
-      indicator.style.height = Math.round(height) + 'px';
+    function placeIndicator(spot) {
+      if (!spot || destroyed) {
+        return;
+      }
+      if (spot.hidden) {
+        // Hidden (display: none). Start over without animating once the
+        // TOC is shown again.
+        nav.classList.remove('is-ready');
+        return;
+      }
+      indicator.style.transform = 'translateY(' + Math.round(spot.top) + 'px)';
+      indicator.style.height = Math.round(spot.height) + 'px';
 
-      if (!nav.classList.contains('is-ready')) {
-        // First placement: snap into place, then enable transitions.
-        // eslint-disable-next-line no-unused-expressions
-        indicator.offsetHeight;
-        nav.classList.add('is-ready');
+      if (!nav.classList.contains('is-ready') && !readying) {
+        // First placement: snap into place, then enable transitions from
+        // the next frame (the place is drawn by then, so nothing slides).
+        readying = true;
+        requestAnimationFrame(() => {
+          readying = false;
+          if (!destroyed) {
+            nav.classList.add('is-ready');
+          }
+        });
       }
     }
 
@@ -555,7 +582,7 @@
     const railMedia = window.matchMedia('(min-width: 992px)');
     const railOn = () => !!railRow && railMedia.matches && ROOT.dataset.pfMode !== 'guide';
     let railTicking = false;
-    let railFrame = 0;
+    let railFrame = false;
     let lastPointer = 'mouse';
     let holdTimer = 0;
     let panelList = null; // the index panel's list (buildPanel())
@@ -586,38 +613,71 @@
 
     // Weights from the sections' heights, on load and when they resize,
     // never on scroll.
-    function measureRail() {
-      railFrame = 0;
+    // In two rounds of Drupal.palefireMeasure (palefire.js), both in the
+    // same frame and with every other component: the sections' heights
+    // give the segments their weights, then the segments' places give each
+    // name its room.
+    let railReady = false;
+    function readRail() {
+      railFrame = false;
       if (destroyed || !railOn()) {
+        return null;
+      }
+      return {
+        spans: railSpans((el) => {
+          const rect = el.getBoundingClientRect();
+          return { top: rect.top + window.scrollY, height: rect.height };
+        }),
+        listHeight: list.clientHeight,
+      };
+    }
+
+    function weighRail(read) {
+      if (!read || destroyed) {
         return;
       }
-      const spans = railSpans((el) => {
-        const rect = el.getBoundingClientRect();
-        return { top: rect.top + window.scrollY, height: rect.height };
-      });
       const shown = entries.filter((entry) => !entry.li.hidden);
       shown.forEach((entry, i) => {
         // A gallery that isn't open (exhibitions) has no height: give it a
         // screen's worth, so it still has a segment to aim at.
-        const span = spans[entries.indexOf(entry)];
+        const span = read.spans[entries.indexOf(entry)];
         const height = isShown(entry) && span ? span.height : window.innerHeight;
         entry.li.style.setProperty('--pf-rail-w', Math.max(1, Math.round(height)));
         entry.li.style.setProperty('--pf-rail-i', i);
       });
-      nav.classList.toggle('pf-toc--ticks', shown.length * RAIL_MIN > list.clientHeight);
+      nav.classList.toggle('pf-toc--ticks', shown.length * RAIL_MIN > read.listHeight);
       // The current name runs down beside the rail from its segment's top:
       // it may take what's left of the rail (--pf-rail-room), no more.
-      const bottom = list.getBoundingClientRect().bottom;
-      shown.forEach((entry) => {
-        const room = Math.max(0, Math.floor(bottom - entry.li.getBoundingClientRect().top));
-        entry.li.style.setProperty('--pf-rail-room', `${room}px`);
+      Drupal.palefireMeasure(() => {
+        if (destroyed) {
+          return null;
+        }
+        const bottom = list.getBoundingClientRect().bottom;
+        return {
+          rooms: shown.map((entry) => Math.max(0, Math.floor(bottom - entry.li.getBoundingClientRect().top))),
+          fill: readRailFill(),
+        };
+      }, (rail) => {
+        if (!rail || destroyed) {
+          return;
+        }
+        shown.forEach((entry, i) => {
+          entry.li.style.setProperty('--pf-rail-room', `${rail.rooms[i]}px`);
+        });
+        paintRail(rail.fill);
+        // Transitions on once the first sizes are drawn (.is-rail-ready),
+        // so the segments don't animate in on load.
+        if (!railReady) {
+          railReady = true;
+          requestAnimationFrame(() => nav.classList.add('is-rail-ready'));
+        }
       });
-      updateRail();
     }
 
     function queueRail() {
       if (!railFrame && !destroyed) {
-        railFrame = requestAnimationFrame(measureRail);
+        railFrame = true;
+        Drupal.palefireMeasure(readRail, weighRail);
       }
     }
 
@@ -626,8 +686,13 @@
     // frame never forces a style or layout pass of its own.
     function updateRail() {
       railTicking = false;
+      paintRail(readRailFill());
+    }
+
+    // The rail's fills and the name's peek, or null while there is no rail.
+    function readRailFill() {
       if (destroyed || !railOn()) {
-        return;
+        return null;
       }
       const head = headerHeight();
       const span = window.innerHeight - head;
@@ -660,6 +725,14 @@
       if (crumb || hushed || (peek > 0 && peekCovers(active))) {
         peek = 0;
       }
+      return { fills, peek };
+    }
+
+    function paintRail(fill) {
+      if (!fill || destroyed) {
+        return;
+      }
+      const { fills, peek } = fill;
       entries.forEach((entry, i) => {
         const p = fills[i].toFixed(3);
         const read = fills[i] >= 1;
@@ -735,9 +808,7 @@
           onRailScroll();
         }
       }, { signal });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(queueRail);
-      }
+      Drupal.palefireFontsLoaded(queueRail);
 
       // Touch (iPad landscape, touch laptops) has no hover: the first tap
       // opens the panel, the next follows a link. A tap elsewhere, Esc or
@@ -964,7 +1035,7 @@
     const ANCHOR_GAP = 8;
     let spacer = null;
     let pinned = false;
-    let pinFrame = 0;
+    let pinFrame = false;
     let pinMeasure = { version: -1 };
     let pinPlace = '';
 
@@ -1091,7 +1162,7 @@
     }
 
     function updatePin() {
-      pinFrame = 0;
+      pinFrame = false;
       if (destroyed || !bar) {
         return;
       }
@@ -1132,9 +1203,12 @@
       }
     }
 
+    // With the other components' measurements (palefire.js). It only reads
+    // (from the layout cache, once per layout) until the bar pins or lets go.
     function queuePin() {
       if (!pinFrame && !destroyed) {
-        pinFrame = requestAnimationFrame(updatePin);
+        pinFrame = true;
+        Drupal.palefireMeasure(updatePin, null);
       }
     }
 
@@ -1198,7 +1272,7 @@
       bar.before(spacer);
       window.addEventListener('scroll', queuePin, { passive: true, signal });
       window.addEventListener('resize', queuePin, { passive: true, signal });
-      updatePin();
+      queuePin();
     }
 
     /* ---------------- Wire up ---------------- */
@@ -1226,28 +1300,45 @@
     // under the line now. Transitions stay off (no .is-ready on the nav)
     // until the first placement, so the page loads with the bar already
     // in place and the active sub-list already open.
+    // Measured in the next frame with every other component (palefire.js),
+    // before the page is drawn: which section is under the line, and where
+    // its sub-headings are (trackSubHeadings() then reads them from the
+    // layout cache).
     const hashed = location.hash && entries.find((e) => '#' + e.section.id === location.hash);
-    setActive((hashed && isShown(hashed) ? hashed : null) || entryAtLine(entries) || firstShown());
-    if (hashed) {
-      hushPeek();
-    }
-    trackSubHeadings();
+    Drupal.palefireMeasure(() => {
+      if (destroyed) {
+        return null;
+      }
+      const entry = (hashed && isShown(hashed) ? hashed : null) || entryAtLine(entries) || firstShown();
+      return { entry, sub: subAtLine(entry) };
+    }, (first) => {
+      if (!first || destroyed) {
+        return;
+      }
+      setActive(first.entry);
+      if (hashed) {
+        hushPeek();
+      }
+      setActiveSub(first.sub);
+    });
     // Sized before the first page fade ends; transitions start after
     // (.is-rail-ready), so the segments don't animate in on load.
     if (railRow) {
-      measureRail();
-      requestAnimationFrame(() => nav.classList.add('is-rail-ready'));
+      queueRail();
     }
 
     // Sub-links are clamped to two lines. Show the full heading as a
     // tooltip only where the text is actually cut off.
-    const titleTruncated = () => entries.forEach((entry) => entry.subs.forEach((sub) => {
+    const titleTruncated = () => Drupal.palefireMeasure(() => entries.reduce((all, entry) => all.concat(entry.subs), []).map((sub) => {
       const box = sub.link.querySelector('.pf-toc__sublabel') || sub.link;
-      const cut = box.scrollWidth > box.clientWidth + 1
-        || box.scrollHeight > box.clientHeight + 1;
-      sub.link.title = cut ? sub.label : '';
+      return [sub, box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1];
+    }), (cuts) => cuts.forEach(([sub, cut]) => {
+      const title = cut ? sub.label : '';
+      if (sub.link.title !== title) {
+        sub.link.title = title;
+      }
     }));
-    requestAnimationFrame(titleTruncated);
+    titleTruncated();
 
     // Line the TOC title up with the breadcrumb (lg and up, where the
     // sidebar sits beside the content). Both start 2rem down in CSS, but
@@ -1260,28 +1351,30 @@
     const title = nav.querySelector('.pf-toc__heading');
     const wide = window.matchMedia('(min-width: 992px)');
     let nudge = 0;
-    const alignTitle = () => {
+    // The difference, or null where there is nothing to line up.
+    const titleOffset = () => {
       // The head's breadcrumb, or the Landing hero's sub-header bar
       // (includes/landing.html.twig), which has it instead.
       const crumb = document.querySelector('.pf-modular__head .breadcrumb-item, .pf-landing__bar .breadcrumb-item')
         || document.querySelector('.pf-modular__head > :first-child');
-      if (!sidebar || !title || !crumb || !wide.matches || window.scrollY > 1) {
-        return;
+      if (destroyed || !sidebar || !title || !crumb || !wide.matches || window.scrollY > 1) {
+        return null;
       }
       const lineHeight = parseFloat(getComputedStyle(title).lineHeight) || title.getBoundingClientRect().height;
       const crumbBox = crumb.getBoundingClientRect();
       const crumbLine = crumb.matches('h1') ? parseFloat(getComputedStyle(crumb).lineHeight) || crumbBox.height : crumbBox.height;
-      const delta = (crumbBox.top + crumbLine / 2) - (title.getBoundingClientRect().top + lineHeight / 2);
-      if (Math.abs(delta) < 0.5) {
+      return (crumbBox.top + crumbLine / 2) - (title.getBoundingClientRect().top + lineHeight / 2);
+    };
+    const nudgeTitle = (delta) => {
+      if (delta === null || Math.abs(delta) < 0.5) {
         return;
       }
       nudge = Math.max(-48, Math.min(48, nudge + delta));
       sidebar.style.setProperty('--pf-toc-title-nudge', nudge.toFixed(1) + 'px');
     };
-    requestAnimationFrame(alignTitle);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(alignTitle);
-    }
+    const alignTitle = () => Drupal.palefireMeasure(titleOffset, nudgeTitle);
+    alignTitle();
+    Drupal.palefireFontsLoaded(alignTitle);
     window.addEventListener('resize', alignTitle, { passive: true, signal });
     wide.addEventListener('change', alignTitle, { signal });
 
@@ -1315,19 +1408,17 @@
           requestAnimationFrame(() => wrap.classList.remove('is-entering'));
         }
       });
-      requestAnimationFrame(titleTruncated);
+      titleTruncated();
       trackSubHeadings();
       queueIndicator();
     }, { signal });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (destroyed) {
-          return;
-        }
-        titleTruncated();
-        queueIndicator();
-      });
-    }
+    Drupal.palefireFontsLoaded(() => {
+      if (destroyed) {
+        return;
+      }
+      titleTruncated();
+      queueIndicator();
+    });
 
     // Swup 'unload': stop tracking a page that is being swapped out.
     return function teardown() {
@@ -1345,9 +1436,8 @@
       if (railObserver) {
         railObserver.disconnect();
       }
-      cancelAnimationFrame(railFrame);
+      // Queued measurements (railFrame, pinFrame) see `destroyed` and stop.
       clearTimeout(holdTimer);
-      cancelAnimationFrame(pinFrame);
       ROOT.classList.remove('pf-bar-pinned');
     };
   }

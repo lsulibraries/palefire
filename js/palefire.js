@@ -206,6 +206,148 @@
     }
   };
 
+  /**
+   * Measures, then changes, in step with every other component.
+   *
+   * Drupal.palefireMeasure(read, write): read() runs in the next animation
+   * frame, before the frame is drawn, and its answer goes to write(). All
+   * the reads queued for that frame run first, then all the writes, so the
+   * browser styles and lays out the page once for all of them. Reading as
+   * each behavior attached, between the others' writes, restyled the whole
+   * page about a dozen times when a Swup visit brought in Oral History: 2s
+   * at 4x CPU (2026-12-02 trace). Either function may be null. Work queued
+   * by a write runs in the same frame, up to a few rounds, then the next.
+   */
+  const measureQueue = [];
+  let measureFrame = 0;
+  const MEASURE_ROUNDS = 4;
+  const report = (error) => {
+    window.setTimeout(() => {
+      throw error;
+    });
+  };
+  const flushMeasure = () => {
+    measureFrame = 0;
+    for (let round = 0; round < MEASURE_ROUNDS && measureQueue.length; round++) {
+      const tasks = measureQueue.splice(0);
+      const values = tasks.map((task) => {
+        try {
+          return { ok: true, value: task.read ? task.read() : undefined };
+        }
+        catch (error) {
+          report(error);
+          return { ok: false };
+        }
+      });
+      tasks.forEach((task, i) => {
+        if (!task.write || !values[i].ok) {
+          return;
+        }
+        try {
+          task.write(values[i].value);
+        }
+        catch (error) {
+          report(error);
+        }
+      });
+    }
+    if (measureQueue.length) {
+      measureFrame = window.requestAnimationFrame(flushMeasure);
+    }
+  };
+  Drupal.palefireMeasure = (read, write) => {
+    measureQueue.push({ read, write });
+    if (!measureFrame) {
+      measureFrame = window.requestAnimationFrame(flushMeasure);
+    }
+  };
+
+  /**
+   * Drupal.palefireMeasureShown(el, read, write): Drupal.palefireMeasure,
+   * except that while el is in a part of the page the browser is skipping
+   * (content-visibility: auto, e.g. a landing's sections under the first
+   * screen, _landing-features.scss), it waits until that part is drawn:
+   * the browser comes near it on scroll (contentvisibilityautostatechange)
+   * or the page is laid out in full (palefire:laid, hero-highlights.js).
+   * Measuring it sooner made the browser lay out what it was skipping.
+   *
+   * Asked of the part's own box only: anything inside a skipped part (even
+   * checkVisibility()) makes the browser lay that part out to answer. A
+   * part within half a screen of the window is measured at once, since the
+   * browser draws it now anyway; HALF_SCREEN is the margin for the rest.
+   */
+  // The parts that may be skipped (_landing-features.scss).
+  const SKIPPABLE = '.pf-sections:not(.is-laid) > .pf-section:not(:first-child)';
+  const HALF_SCREEN = '50% 0px';
+  const skippedBy = (el) => {
+    const part = el.closest(SKIPPABLE);
+    if (!part || getComputedStyle(part).contentVisibility !== 'auto') {
+      return null;
+    }
+    const box = part.getBoundingClientRect();
+    const margin = window.innerHeight / 2;
+    return box.bottom > -margin && box.top < window.innerHeight + margin ? null : part;
+  };
+  const whenDrawn = (part, fn) => {
+    let observer = null;
+    const done = () => {
+      if (observer) {
+        observer.disconnect();
+      }
+      document.removeEventListener('palefire:laid', done);
+      fn();
+    };
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          done();
+        }
+      }, { rootMargin: HALF_SCREEN });
+      observer.observe(part);
+    }
+    document.addEventListener('palefire:laid', done);
+  };
+  Drupal.palefireMeasureShown = (el, read, write) => {
+    Drupal.palefireMeasure(() => {
+      if (!el.isConnected) {
+        return { gone: true };
+      }
+      const part = skippedBy(el);
+      return part ? { part } : { value: read ? read() : undefined };
+    }, (result) => {
+      if (result.gone) {
+        return;
+      }
+      if (result.part) {
+        whenDrawn(result.part, () => Drupal.palefireMeasureShown(el, read, write));
+      }
+      else if (write) {
+        write(result.value);
+      }
+    });
+  };
+
+  /**
+   * Runs fn once the page's web fonts have loaded, if they are still
+   * loading. When they already have (always after a Swup visit), it does
+   * nothing: document.fonts.ready was already settled, so .then() ran the
+   * measurement again straight after the behavior attached, in the middle
+   * of the other behaviors' changes. Asked in the next frame's reads:
+   * document.fonts.status and .ready make the browser style and lay out the
+   * page first (394ms at 4x CPU when asked as a behavior attached).
+   */
+  Drupal.palefireFontsLoaded = (fn) => {
+    // Not even .ready here: reading it lays the page out too.
+    if (!document.fonts) {
+      return;
+    }
+    Drupal.palefireMeasure(() => document.fonts.status === 'loading', (loading) => {
+      if (loading) {
+        document.fonts.ready.then(fn);
+      }
+    });
+  };
+
   if ('ResizeObserver' in window && document.body) {
     new ResizeObserver(clearLayout).observe(document.body);
   }
@@ -466,29 +608,41 @@
     frameId = window.requestAnimationFrame(frame);
   };
 
-  const updateCompactAfter = () => {
+  // Measured with every other component (Drupal.palefireMeasure): the
+  // distance, or null to clear it.
+  const measureCompactAfter = () => {
     compactAfterFrame = 0;
     const header = document.querySelector('.pf-header');
     const sentinel = document.querySelector('.pf-header-sentinel');
     if (!header || !sentinel || alwaysCompact(header)) {
-      return;
+      return null;
     }
     const sidebar = document.querySelector('.pf-modular__sidebar');
     if (!sidebar || window.getComputedStyle(sidebar).position !== 'sticky') {
-      sentinel.style.removeProperty('--pf-compact-after');
-      return;
+      return { sentinel, distance: null };
     }
     // The sidebar's place in the page is the top of its grid. Measured on
     // the grid because a stuck sidebar reports where it is drawn, not where
     // it sits in the page.
     const place = sidebar.parentElement.getBoundingClientRect().top - sentinel.getBoundingClientRect().top;
-    const distance = Math.max(Math.ceil(place - compactBarHeight(header)), 0);
-    sentinel.style.setProperty('--pf-compact-after', `${distance}px`);
+    return { sentinel, distance: Math.max(Math.ceil(place - compactBarHeight(header)), 0) };
+  };
+  const applyCompactAfter = (result) => {
+    if (!result) {
+      return;
+    }
+    if (result.distance === null) {
+      result.sentinel.style.removeProperty('--pf-compact-after');
+    }
+    else {
+      result.sentinel.style.setProperty('--pf-compact-after', `${result.distance}px`);
+    }
   };
 
   const scheduleCompactAfter = () => {
     if (!compactAfterFrame) {
-      compactAfterFrame = window.requestAnimationFrame(updateCompactAfter);
+      compactAfterFrame = 1;
+      Drupal.palefireMeasure(measureCompactAfter, applyCompactAfter);
     }
   };
 
@@ -550,11 +704,14 @@
         if (!section || !pageTop) {
           return;
         }
-        const update = () => {
-          const offset = section.getBoundingClientRect().top - pageTop.getBoundingClientRect().top;
+        const measure = () => section.getBoundingClientRect().top - pageTop.getBoundingClientRect().top;
+        const apply = (offset) => {
           section.style.setProperty('--pf-bleed-block-start', `${Math.max(Math.round(offset), 0)}px`);
         };
-        update();
+        const update = () => apply(measure());
+        // First measured with every other component (Drupal.palefireMeasure),
+        // before the page is drawn.
+        Drupal.palefireMeasure(measure, apply);
         if ('ResizeObserver' in window) {
           // .pf-body resizes when the window does, and when anything above
           // the section (title, tabs, messages) changes height. The

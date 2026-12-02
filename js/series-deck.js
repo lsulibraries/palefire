@@ -355,17 +355,29 @@
     // The fuller description when it fits the caption's six lines, else
     // the short line. Checked again whenever the caption changes size (the
     // deck shown, the column resized, the fonts in): hidden, it measures 0.
-    const fit = () => {
+    // `later`: measured with every other component (Drupal.palefireMeasure,
+    // palefire.js), before the frame is drawn; the deck's first fill.
+    const overflows = () => !!current && !!current.short && !!text.clientHeight && text.scrollHeight > text.clientHeight + 1;
+    const fit = (later) => {
       if (!current) {
         return;
       }
-      text.textContent = current.text;
-      if (current.short && text.clientHeight && text.scrollHeight > text.clientHeight + 1) {
-        text.textContent = current.short;
+      Drupal.palefireSetText(text, current.text);
+      if (later === true) {
+        const series = current;
+        Drupal.palefireMeasureShown(text, overflows, (over) => {
+          if (over && current === series) {
+            Drupal.palefireSetText(text, series.short);
+          }
+        });
+        return;
+      }
+      if (overflows()) {
+        Drupal.palefireSetText(text, current.short);
       }
     };
     if ('ResizeObserver' in window) {
-      new ResizeObserver(fit).observe(now);
+      new ResizeObserver(() => fit()).observe(now);
     }
 
     const put = (link, quiet) => {
@@ -376,7 +388,7 @@
       current = series;
       const fill = () => {
         name.textContent = series.name;
-        fit();
+        fit(quiet);
         // It opens the series' interviews in search: say how many.
         if (view) {
           view.textContent = Drupal.formatPlural(number(series.count), 'View the interview', 'View @count interviews');

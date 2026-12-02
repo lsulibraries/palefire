@@ -149,36 +149,45 @@
         // edge, mirroring the strip's, so both line up with the lead panel
         // (the head's padding is the breadcrumb's gutter, which differs
         // from the section's on wide screens).
-        const align = () => {
+        // Read, then written, with every other component's measurements
+        // (Drupal.palefireMeasure, palefire.js).
+        const measureAlign = () => {
           const head = document.querySelector('.pf-modular__head');
           const crumb = head && head.querySelector('.breadcrumb');
           const host = btn.offsetParent;
-          let top = null;
-          let end = null;
-          if (crumb && host && wrap.closest('.pf-sections > .pf-section:first-child')) {
-            const c = crumb.getBoundingClientRect();
-            const h = head.getBoundingClientRect();
-            const hb = host.getBoundingClientRect();
-            const hs = getComputedStyle(head);
-            top = (c.top + c.height / 2 - hb.top - btn.offsetHeight / 2).toFixed(2);
-            end = (hs.direction === 'rtl'
-              ? (h.left + parseFloat(hs.paddingLeft)) - hb.left
-              : hb.right - (h.right - parseFloat(hs.paddingRight))).toFixed(2);
+          if (!crumb || !host || !wrap.closest('.pf-sections > .pf-section:first-child')) {
+            return null;
           }
-          if (top !== null) {
-            btn.style.setProperty('--pf-landing-toggle-top', `${top}px`);
-            btn.style.setProperty('--pf-landing-toggle-end', `${end}px`);
+          const c = crumb.getBoundingClientRect();
+          const h = head.getBoundingClientRect();
+          const hb = host.getBoundingClientRect();
+          const hs = getComputedStyle(head);
+          return {
+            top: (c.top + c.height / 2 - hb.top - btn.offsetHeight / 2).toFixed(2),
+            end: (hs.direction === 'rtl'
+              ? (h.left + parseFloat(hs.paddingLeft)) - hb.left
+              : hb.right - (h.right - parseFloat(hs.paddingRight))).toFixed(2),
+          };
+        };
+        const applyAlign = (spot) => {
+          if (spot) {
+            btn.style.setProperty('--pf-landing-toggle-top', `${spot.top}px`);
+            btn.style.setProperty('--pf-landing-toggle-end', `${spot.end}px`);
           }
           else {
             btn.style.removeProperty('--pf-landing-toggle-top');
             btn.style.removeProperty('--pf-landing-toggle-end');
           }
         };
-        requestAnimationFrame(align);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+        const align = () => Drupal.palefireMeasure(measureAlign, applyAlign);
+        align();
+        Drupal.palefireFontsLoaded(align);
         if ('ResizeObserver' in window) {
-          const ro = new ResizeObserver(() => requestAnimationFrame(align));
-          [btn.offsetParent, document.querySelector('.pf-modular__head')].forEach((el) => el && ro.observe(el));
+          const ro = new ResizeObserver(align);
+          // offsetParent makes the browser style the page: read with the rest.
+          Drupal.palefireMeasure(() => [btn.offsetParent, document.querySelector('.pf-modular__head')], (els) => {
+            els.forEach((el) => el && ro.observe(el));
+          });
         }
         else {
           window.addEventListener('resize', align, { passive: true });

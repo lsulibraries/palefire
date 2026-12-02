@@ -768,7 +768,12 @@
         if (Math.abs(by) < 1) return;
         const r = event.target.getBoundingClientRect();
         const top = r.top - by;
-        const head = (Drupal.palefireCompactHeaderHeight && Drupal.palefireCompactHeaderHeight()) || 0;
+        // Below the header as it is now (cached), it is below the compact
+        // one too: only then is the compact height worked out, which lays
+        // a copy of the header out (palefire.js) and restyled the page as a
+        // map link was pressed (2026-12-02).
+        const now = Drupal.palefireLayout ? Drupal.palefireLayout.header() : Infinity;
+        const head = top < now ? ((Drupal.palefireCompactHeaderHeight && Drupal.palefireCompactHeaderHeight()) || 0) : 0;
         if (top < head || top + r.height > window.innerHeight) {
           window.scrollTo({ top: window.scrollY + top - head - 16 });
         }

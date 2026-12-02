@@ -918,11 +918,12 @@
     });
     pager.hidden = false;
     set(0, false);
-    hold();
+    // In the next frame, among every other component's measurements, once
+    // the list is drawn (Drupal.palefireMeasureShown, palefire.js): under
+    // a landing's first screen the browser skips it until it comes near.
+    Drupal.palefireMeasureShown(box, hold, null);
     // Again once the type has loaded (the rows' heights change with it).
-    if (document.fonts) {
-      document.fonts.ready.then(hold);
-    }
+    Drupal.palefireFontsLoaded(() => Drupal.palefireMeasureShown(box, hold, null));
     let wait = 0;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(wait);
