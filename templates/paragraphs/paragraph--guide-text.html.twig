@@ -28,6 +28,9 @@
  * - quality: the text had a "[quality:<part>]" paragraph; that part of the
  *   site quality figures follows it (includes/quality-report.html.twig,
  *   QualityReport).
+ * - broken_links: the text had a "[broken-links]" paragraph; the live broken
+ *   links summary follows it (includes/broken-links-report.html.twig,
+ *   BrokenLinksReport).
  * - podcast: the text had a "[podcast]" paragraph; Oral History's podcast
  *   episodes follow it (includes/podcast.html.twig, PodcastFeed).
  * - interviews: the text had an "[interviews:<set>]" paragraph; that oral
@@ -83,6 +86,9 @@
   {% endif %}
   {% if quality %}
     {% include '@palefire/includes/quality-report.html.twig' with quality only %}
+  {% endif %}
+  {% if broken_links %}
+    {% include '@palefire/includes/broken-links-report.html.twig' with broken_links only %}
   {% endif %}
   {% if podcast %}
     {% include '@palefire/includes/podcast.html.twig' with podcast only %}

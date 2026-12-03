@@ -1,0 +1,87 @@
+{#
+/**
+ * @file
+ * The live broken links summary, drawn after a guide text whose paragraph
+ * is only "[broken-links]" (palefire_preprocess_paragraph__guide_text(),
+ * Drupal\palefire\BrokenLinksReport). Built from the guide blocks' Figures
+ * and Progress chart styles and the guide's own tables, so it adds no CSS.
+ *
+ * - allowed: the visitor may see the figures.
+ * - report: BrokenLinksReport::view(), or NULL without the triage module.
+ *
+ * Bars are decoration: every row says its number in words.
+ */
+#}
+{{ attach_library('palefire/guide-blocks') }}
+<div class="pf-analytics">
+  {% if not allowed %}
+    <p class="pf-stats__caption">{{ 'This summary is for staff who look after the website. Sign in to see it.'|t }}</p>
+  {% elseif not report %}
+    <p class="pf-stats__caption">{{ 'The broken links triage module isn’t installed, so there are no figures to show.'|t }}</p>
+  {% else %}
+    <p class="pf-stats__caption">
+      {%- if report.updated -%}
+        {{ 'Live from Link checker. Newest check @updated; refreshed at most every hour.'|t({ '@updated': report.updated }) }}
+      {%- else -%}
+        {{ 'Live from Link checker; refreshed at most every hour.'|t }}
+      {%- endif -%}
+    </p>
+
+    <dl class="pf-stats">
+      {% for figure in report.figures %}
+        <div class="pf-stats__item">
+          <dt class="pf-stats__label">{{ figure.label }}</dt>
+          <dd class="pf-stats__value">{{ figure.value }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+
+    <h4>{{ 'Confirmed broken, most pages first'|t }}</h4>
+    {% if report.top %}
+      <div class="pf-guide-prose">
+        <table>
+          <thead>
+            <tr><th scope="col">{{ 'Link'|t }}</th><th scope="col">{{ 'Problem'|t }}</th><th scope="col">{{ 'Found on'|t }}</th></tr>
+          </thead>
+          <tbody>
+            {% for link in report.top %}
+              <tr>
+                <td>
+                  {%- if link.href -%}
+                    <a href="{{ link.href }}" title="{{ link.url }}">{{ link.short }}</a>
+                  {%- else -%}
+                    {{ link.short }}
+                  {%- endif -%}
+                </td>
+                <td>{{ link.reason }}</td>
+                <td>
+                  {%- for page in link.found -%}
+                    {%- if page.url -%}<a href="{{ page.url }}">{{ page.label }}</a>{%- else -%}{{ page.label }}{%- endif -%}
+                    {%- if not loop.last %}; {% endif -%}
+                  {%- endfor -%}
+                  {%- if link.more -%}
+                    {{ link.found ? ' ' : '' }}{{ link.found ? '+@n more'|t({ '@n': link.more }) : '@n pages'|t({ '@n': link.more }) }}
+                  {%- endif -%}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="pf-stats__caption">
+        {%- if report.confirmed_more %}{{ '@n more on the triage page.'|t({ '@n': report.confirmed_more }) }} {% endif -%}
+        <a href="{{ report.triage_url }}">{{ 'Open the broken links triage page'|t }}</a>
+      </p>
+    {% else %}
+      <p class="pf-stats__caption">{{ 'None right now.'|t }} <a href="{{ report.triage_url }}">{{ 'Open the broken links triage page'|t }}</a></p>
+    {% endif %}
+
+    {% if report.reasons %}
+      <h4>{{ 'To review, by problem'|t }}</h4>
+      {% include '@palefire/includes/analytics-bars.html.twig' with { rows: report.reasons, unit: 'links'|t } only %}
+      {% if report.certificate %}
+        <p class="pf-stats__caption">{{ '@n of these fail only because the web server can’t verify the other site’s security certificate. That is a server setting to fix, not a problem with the links.'|t({ '@n': report.certificate }) }}</p>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+</div>

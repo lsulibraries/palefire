@@ -2,6 +2,7 @@
   "_about": "Built by scripts/palefire_exhibit_mossville_interviews_build.js from the 2017 Mossville directory page; do not edit by hand.",
   "files": "https://lib.lsu.edu/sites/all/files/oralhistory/presentations/mossvilledirectory",
   "summaries": "https://lib.lsu.edu/sites/all/files/oralhistory/abstracts/mossville",
+  "streams": "https://lib.lsu.edu/sites/all/files/oralhistory/presentations/mossvilledirectory/audio-web",
   "narrators": [
     {
       "name": "Lenoria Ambrose",
@@ -17,6 +18,7 @@
           "tape": "T4402",
           "seconds": 1419,
           "audio": "Ambrose_Lenoria_T4402.mp3",
+          "stream": "ambrose_lenoria_t4402.m4a",
           "transcript": "Ambrose_Lenoria_T4402.pdf",
           "summary": "Ambrose_Lenoria_T4402_T4484_T4485_abs.pdf"
         },
@@ -24,6 +26,7 @@
           "tape": "T4484",
           "seconds": 5066,
           "audio": "Ambrose_Lenoria_T4484.mp3",
+          "stream": "ambrose_lenoria_t4484.m4a",
           "transcript": "Ambrose_Lenoria_T4484.pdf",
           "summary": "Ambrose_Lenoria_T4402_T4484_T4485_abs.pdf"
         },
@@ -31,6 +34,7 @@
           "tape": "T4485",
           "seconds": 5098,
           "audio": "Ambrose_Lenoria_T4485.mp3",
+          "stream": "ambrose_lenoria_t4485.m4a",
           "transcript": "Ambrose_Lenoria_T4485.pdf",
           "summary": "Ambrose_Lenoria_T4402_T4484_T4485_abs.pdf"
         }
@@ -50,6 +54,7 @@
           "tape": "T4426",
           "seconds": 1682,
           "audio": "Andrus_Shirley_and_Marshall_Carolyn_T4426.mp3",
+          "stream": "andrus_shirley_and_marshall_carolyn_t4426.m4a",
           "transcript": "Andrus_Shirley_and_Marshall_Carolyn_T4426.pdf",
           "summary": "Andrus_Shirley_and_Marshall_Carolyn_T4426_abs.pdf"
         }
@@ -69,6 +74,7 @@
           "tape": "T4403",
           "seconds": 1077,
           "audio": "Banks_Ronnie_T4403.mp3",
+          "stream": "banks_ronnie_t4403.m4a",
           "transcript": "Banks_Ronnie_T4403.pdf",
           "summary": "Banks_Ronnie_T4403_abs.pdf"
         }
@@ -88,6 +94,7 @@
           "tape": "T4620",
           "seconds": 8146,
           "audio": "Bennett_Delma_and_Christine_T4620.mp3",
+          "stream": "bennett_delma_and_christine_t4620.m4a",
           "transcript": "Bennett_Delma_and_Christine_T4620.pdf",
           "summary": "Bennett_Delma_and_Christine_T4620_abs.pdf"
         }
@@ -107,6 +114,7 @@
           "tape": "T4621",
           "seconds": 3833,
           "audio": "Bernard_Charlotte_T4621.mp3",
+          "stream": "bernard_charlotte_t4621.m4a",
           "transcript": "Bernard_Charlotte_T4621.pdf",
           "summary": "Bernard_Charlotte_T4621_abs.pdf"
         }
@@ -126,6 +134,7 @@
           "tape": "T4427",
           "seconds": 1224,
           "audio": "Bernard_John_T4427.mp3",
+          "stream": "bernard_john_t4427.m4a",
           "transcript": "Bernard_John_T4427.pdf",
           "summary": "Bernard_John_T4427_abs.pdf"
         }
@@ -145,6 +154,7 @@
           "tape": "T4398",
           "seconds": 2022,
           "audio": "Braxton_Donald_T4398.mp3",
+          "stream": "braxton_donald_t4398.m4a",
           "transcript": "Braxton_Donald_T4398.pdf",
           "summary": "Braxton_Donald_T4398_abs.pdf"
         }
@@ -166,6 +176,7 @@
           "tape": "T4428",
           "seconds": 2251,
           "audio": "Braxton_George_and_Carheel_Velma_T4428.mp3",
+          "stream": "braxton_george_and_carheel_velma_t4428.m4a",
           "transcript": "Braxton_George_and_Carheel_Velma_T4428.pdf",
           "summary": "Braxton_George_and_Carheel_Velma_T4428_abs.pdf"
         },
@@ -173,6 +184,7 @@
           "tape": "T4489",
           "seconds": 6381,
           "audio": "Braxton_George_and_Carheel_Velma_T4489.mp3",
+          "stream": "braxton_george_and_carheel_velma_t4489.m4a",
           "transcript": "Braxton_George_and_Carheel_Velma_T4489.pdf",
           "summary": "Braxton_George_and_Carheel_Velma_T4489_T4524_abs.pdf"
         },
@@ -180,6 +192,7 @@
           "tape": "T4524",
           "seconds": 7240,
           "audio": "Braxton_George_and_Carheel_Velma_T4524.mp3",
+          "stream": "braxton_george_and_carheel_velma_t4524.m4a",
           "transcript": "Braxton_George_and_Carheel_Velma_T4524.pdf",
           "summary": "Braxton_George_and_Carheel_Velma_T4489_T4524_abs.pdf"
         }
@@ -199,6 +212,7 @@
           "tape": "T4425",
           "seconds": 1193,
           "audio": "Dotson_Daren_Sr_T4425.mp3",
+          "stream": "dotson_daren_sr_t4425.m4a",
           "transcript": "Dotson_Daren_Sr_T4425.pdf",
           "summary": "Dotson_Daren_Sr_T4425_abs.pdf"
         }
@@ -218,6 +232,7 @@
           "tape": "T4488",
           "seconds": 6996,
           "audio": "Dotson_Della_T4488.mp3",
+          "stream": "dotson_della_t4488.m4a",
           "transcript": "Dotson_Della_T4488.pdf",
           "summary": "Dotson_Della_T4488_abs.pdf"
         }
@@ -237,6 +252,7 @@
           "tape": "T4429",
           "seconds": 2038,
           "audio": "Edwards_Barry_T4429.mp3",
+          "stream": "edwards_barry_t4429.m4a",
           "transcript": "Edwards_Barry_T4429.pdf",
           "summary": "Edwards_Barry_T4429_T4521_abs.pdf"
         },
@@ -244,6 +260,7 @@
           "tape": "T4521",
           "seconds": 2696,
           "audio": "Edwards_Barry_T4521.mp3",
+          "stream": "edwards_barry_t4521.m4a",
           "transcript": "Edwards_Barry_T4521.pdf",
           "summary": "Edwards_Barry_T4429_T4521_abs.pdf"
         }
@@ -263,6 +280,7 @@
           "tape": "T4520",
           "seconds": 1061,
           "audio": "Edwards_McKenneth_T4520.mp3",
+          "stream": "edwards_mckenneth_t4520.m4a",
           "transcript": "Edwards_McKenneth_T4520.pdf",
           "summary": "Edwards_McKenneth_T4520_abs.pdf"
         }
@@ -282,6 +300,7 @@
           "tape": "T4404",
           "seconds": 2215,
           "audio": "Felix_Dorothy_and_Gasaway_Evelyn_Shelton_T4404.mp3",
+          "stream": "felix_dorothy_and_gasaway_evelyn_shelton_t4404.m4a",
           "transcript": "Felix_Dorothy_and_Gasaway_Evelyn_Shelton_T4404.pdf",
           "summary": "Felix_Dorothy_and_Shelton_Evelyn_T4404_abs.pdf"
         }
@@ -301,6 +320,7 @@
           "tape": "T4400",
           "seconds": 1294,
           "audio": "Fondel_Kevin_Sr_T4400.mp3",
+          "stream": "fondel_kevin_sr_t4400.m4a",
           "transcript": "Fondel_Kevin_Sr_T4400.pdf",
           "summary": "Fondel_Kevin_Sr_T4400_abs.pdf"
         }
@@ -320,6 +340,7 @@
           "tape": "T4407",
           "seconds": 1314,
           "audio": "Gardner_Janie_T4407.mp3",
+          "stream": "gardner_janie_t4407.m4a",
           "transcript": "Gardner_Janie_T4407.pdf",
           "summary": "Gardner_Janie_T4407_abs.pdf"
         }
@@ -339,6 +360,7 @@
           "tape": "T4409",
           "seconds": 6649,
           "audio": "Gordwin_Edward_Julia_Lemelle_T4409.mp3",
+          "stream": "gordwin_edward_julia_lemelle_t4409.m4a",
           "transcript": "Gordwin_Edward_Julia_Lemelle_T4409.pdf",
           "summary": "Gordwin_Edward_Julia_Lemelle_T4409_abs.pdf"
         }
@@ -358,6 +380,7 @@
           "tape": "T4490",
           "seconds": 3467,
           "audio": "Guidry_Mildred_T4490.mp3",
+          "stream": "guidry_mildred_t4490.m4a",
           "transcript": "Guidry_Mildred_T4490.pdf",
           "summary": "Guidry_Mildred_T4490_abs.pdf"
         }
@@ -377,6 +400,7 @@
           "tape": "T4550",
           "seconds": 5978,
           "audio": "Guillory_Audrey_Sims_T4550.mp3",
+          "stream": "guillory_audrey_sims_t4550.m4a",
           "transcript": "Guillory_Audrey_Sims_T4550.pdf",
           "summary": "Guillory_Audrey_Sims_T4550_abs.pdf"
         }
@@ -396,6 +420,7 @@
           "tape": "T4624",
           "seconds": 6782,
           "audio": "Huntsberry_Jawanna_T4624.mp3",
+          "stream": "huntsberry_jawanna_t4624.m4a",
           "transcript": "Huntsberry_Jawanna_T4624.pdf",
           "summary": "Huntsberry_Jawanna_T4624_abs.pdf"
         }
@@ -415,6 +440,7 @@
           "tape": "T4535",
           "seconds": 5522,
           "audio": "Jackson_Roger_Clay_T4535.mp3",
+          "stream": "jackson_roger_clay_t4535.m4a",
           "transcript": "Jackson_Roger_Clay_T4535.pdf",
           "summary": "Jackson_Roger_Clay_T4535_abs.pdf"
         }
@@ -434,6 +460,7 @@
           "tape": "T4622",
           "seconds": 6950,
           "audio": "Jones_Brenda_Cole_T4622.mp3",
+          "stream": "jones_brenda_cole_t4622.m4a",
           "transcript": "Jones_Brenda_Cole_T4622.pdf",
           "summary": "Jones_Brenda_Cole_T4622_abs.pdf"
         }
@@ -453,6 +480,7 @@
           "tape": "T4519",
           "seconds": 587,
           "audio": "Jones_MaryJane_T4519.mp3",
+          "stream": "jones_maryjane_t4519.m4a",
           "transcript": "Jones_MaryJane_T4519.pdf",
           "summary": "Jones_Mary_Jane_T4519_abs.pdf"
         }
@@ -472,6 +500,7 @@
           "tape": "T4625",
           "seconds": 6250,
           "audio": "Jourdan_Family_T4625.mp3",
+          "stream": "jourdan_family_t4625.m4a",
           "transcript": "Jourdan_Family_T4625.pdf",
           "summary": "Jourdan_Family_T4625_abs.pdf"
         }
@@ -491,6 +520,7 @@
           "tape": "T4532",
           "seconds": 6830,
           "audio": "LaTour-Pitre_Enola_Margaret_T4532.mp3",
+          "stream": "latour_pitre_enola_margaret_t4532.m4a",
           "transcript": "LaTour-Pitre_Enola_Margaret_T4532.pdf",
           "summary": "LaTour-Pitre_Enola_Margaret_T4532_T4544_abs.pdf"
         },
@@ -498,6 +528,7 @@
           "tape": "T4544",
           "seconds": 5009,
           "audio": "LaTour-Pitre_Enola_Margaret_T4544.mp3",
+          "stream": "latour_pitre_enola_margaret_t4544.m4a",
           "transcript": "LaTour-Pitre_Enola_Margaret_T4544.pdf",
           "summary": "LaTour-Pitre_Enola_Margaret_T4532_T4544_abs.pdf"
         }
@@ -519,6 +550,7 @@
           "tape": "T4408",
           "seconds": 1822,
           "audio": "Lee_Arthur_Kenneth_T4408.mp3",
+          "stream": "lee_arthur_kenneth_t4408.m4a",
           "transcript": "Lee_Arthur_Kenneth_T4408.pdf",
           "summary": "Lee_Arthur_Kenneth_T4408_abs.pdf"
         },
@@ -526,6 +558,7 @@
           "tape": "T4531",
           "seconds": 6069,
           "audio": "Lee_Arthur_Kenneth_T4531.mp3",
+          "stream": "lee_arthur_kenneth_t4531.m4a",
           "transcript": "Lee_Arthur_Kenneth_T4531.pdf",
           "summary": "Lee_Arthur_Kenneth_T4531_T4536_abs.pdf"
         },
@@ -533,6 +566,7 @@
           "tape": "T4536",
           "seconds": 8138,
           "audio": "Lee_Arthur_Kenneth_T4536.mp3",
+          "stream": "lee_arthur_kenneth_t4536.m4a",
           "transcript": "Lee_Arthur_Kenneth_T4536.pdf",
           "summary": "Lee_Arthur_Kenneth_T4531_T4536_abs.pdf"
         }
@@ -552,6 +586,7 @@
           "tape": "T4623",
           "seconds": 8141,
           "audio": "Lee_Theresa_T4623.mp3",
+          "stream": "lee_theresa_t4623.m4a",
           "transcript": "Lee_Theresa_T4623.pdf",
           "summary": "Lee_Theresa_T4623_T4674_abs.pdf",
           "note": "With Dawn Holman"
@@ -560,6 +595,7 @@
           "tape": "T4674",
           "seconds": 2472,
           "audio": "Lee_Theresa_T4674.mp3",
+          "stream": "lee_theresa_t4674.m4a",
           "transcript": "Lee_Theresa_T4674.pdf",
           "summary": "Lee_Theresa_T4623_T4674_abs.pdf"
         }
@@ -579,6 +615,7 @@
           "tape": "T4522",
           "seconds": 2353,
           "audio": "Lemelle_Edward_Jr_T4522.mp3",
+          "stream": "lemelle_edward_jr_t4522.m4a",
           "transcript": "Lemelle_Edward_Jr_T4522.pdf",
           "summary": "Lemelle_Edward_Jr_T4522_4545_4557_abs.pdf"
         },
@@ -586,6 +623,7 @@
           "tape": "T4545",
           "seconds": 5256,
           "audio": "Lemelle_Edward_Jr_T4545.mp3",
+          "stream": "lemelle_edward_jr_t4545.m4a",
           "transcript": "Lemelle_Edward_Jr_T4545.pdf",
           "summary": "Lemelle_Edward_Jr_T4522_4545_4557_abs.pdf"
         },
@@ -593,6 +631,7 @@
           "tape": "T4557",
           "seconds": 4876,
           "audio": "Lemelle_Edward_Jr_T4557.mp3",
+          "stream": "lemelle_edward_jr_t4557.m4a",
           "transcript": "Lemelle_Edward_Jr_T4557.pdf",
           "summary": "Lemelle_Edward_Jr_T4522_4545_4557_abs.pdf"
         }
@@ -612,6 +651,7 @@
           "tape": "T4641",
           "seconds": 7083,
           "audio": "McMillin_Hal_T4641.mp3",
+          "stream": "mcmillin_hal_t4641.m4a",
           "transcript": "McMillin_Hal_T4641.pdf",
           "summary": "McMillin_Hal_T4641_abs.pdf"
         }
@@ -631,6 +671,7 @@
           "tape": "T4513",
           "seconds": 3394,
           "audio": "Montgomery_Wesley_T4513.mp3",
+          "stream": "montgomery_wesley_t4513.m4a",
           "transcript": "Montgomery_Wesley_T4513.pdf",
           "summary": "Montgomery_Wesley_T4513_T4514_abs.pdf"
         },
@@ -638,6 +679,7 @@
           "tape": "T4514",
           "seconds": 4987,
           "audio": "Montgomery_Wesley_T4514.mp3",
+          "stream": "montgomery_wesley_t4514.m4a",
           "transcript": "Montgomery_Wesley_T4514.pdf",
           "summary": "Montgomery_Wesley_T4513_T4514_abs.pdf"
         }
@@ -658,6 +700,7 @@
           "tape": "T4401",
           "seconds": 747,
           "audio": "Montgomery-Gauthia_Judy_T4401.mp3",
+          "stream": "montgomery_gauthia_judy_t4401.m4a",
           "transcript": "Montgomery-Gauthia_Judy_T4401.pdf",
           "summary": "Montgomery-Gauthia_Judy_T4401_abs.pdf"
         },
@@ -665,6 +708,7 @@
           "tape": "T4518",
           "seconds": 901,
           "audio": "Montgomery-Gauthia_Judy_T4518.mp3",
+          "stream": "montgomery_gauthia_judy_t4518.m4a",
           "transcript": "Montgomery-Gauthia_Judy_T4518.pdf",
           "summary": "Montgomery-Gauthia_Judy_T4518_4547_abs.pdf"
         },
@@ -672,6 +716,7 @@
           "tape": "T4547",
           "seconds": 3818,
           "audio": "Montgomery-Gauthia_Judy_T4547.mp3",
+          "stream": "montgomery_gauthia_judy_t4547.m4a",
           "transcript": "Montgomery-Gauthia_Judy_T4547.pdf",
           "summary": "Montgomery-Gauthia_Judy_T4518_4547_abs.pdf"
         }
@@ -691,6 +736,7 @@
           "tape": "T4569",
           "seconds": 5463,
           "audio": "Montgomery-Gauthia_Judy_and_Robinson_Elaine_T4569.mp3",
+          "stream": "montgomery_gauthia_judy_and_robinson_elaine_t4569.m4a",
           "transcript": "Montgomery-Gauthia_Judy_and_Robinson_Elaine_T4569.pdf",
           "summary": "Montgomery-Gauthia_Judy_and_Robinson_Elaine_T4569_abs.pdf"
         }
@@ -710,6 +756,7 @@
           "tape": "T4523",
           "seconds": 1365,
           "audio": "Paige_Julia_T4523.mp3",
+          "stream": "paige_julia_t4523.m4a",
           "transcript": "Paige_Julia_T4523.pdf",
           "summary": "Paige_Julia_T4523_abs.pdf"
         }
@@ -729,6 +776,7 @@
           "tape": "T4529",
           "seconds": 1566,
           "audio": "Payne_Barbara_T4529.mp3",
+          "stream": "payne_barbara_t4529.m4a",
           "transcript": "Payne_Barbara_T4529.pdf",
           "summary": "Payne_Barbara_T4529_abs.pdf"
         }
@@ -748,6 +796,7 @@
           "tape": "T4399",
           "seconds": 1668,
           "audio": "Payne_Joseph_T4399.mp3",
+          "stream": "payne_joseph_t4399.m4a",
           "transcript": "Payne_Joseph_T4399.pdf",
           "summary": "Payne_Joseph_T4399_abs.pdf"
         }
@@ -767,6 +816,7 @@
           "tape": "T4421",
           "seconds": 1430,
           "audio": "Payne_Larry_T4421.mp3",
+          "stream": "payne_larry_t4421.m4a",
           "transcript": "Payne_Larry_T4421.pdf",
           "summary": "Payne_Larry_T4421_abs.pdf"
         }
@@ -788,6 +838,7 @@
           "tape": "T4419",
           "seconds": 1535,
           "audio": "Payne_Vera_T4419.mp3",
+          "stream": "payne_vera_t4419.m4a",
           "transcript": "Payne_Vera_T4419.pdf",
           "summary": "Payne_Vera_T4419_abs.pdf"
         },
@@ -795,6 +846,7 @@
           "tape": "T4483",
           "seconds": 5748,
           "audio": "Payne_Vera_T4483.mp3",
+          "stream": "payne_vera_t4483.m4a",
           "transcript": "Payne_Vera_T4483.pdf",
           "summary": "Payne_Vera_T4483_abs.pdf"
         }
@@ -815,6 +867,7 @@
           "tape": "T4558",
           "seconds": 2689,
           "audio": "Prater_Morris_T4558.mp3",
+          "stream": "prater_morris_t4558.m4a",
           "transcript": "Prater_Morris_T4558.pdf",
           "summary": "Prater_Morris_T4558_T4563_abs.pdf"
         },
@@ -822,6 +875,7 @@
           "tape": "T4563",
           "seconds": 6567,
           "audio": "Prater_Morris_T4563.mp3",
+          "stream": "prater_morris_t4563.m4a",
           "transcript": "Prater_Morris_T4563.pdf",
           "summary": "Prater_Morris_T4558_T4563_abs.pdf"
         }
@@ -841,6 +895,7 @@
           "tape": "T4570",
           "seconds": 10342,
           "audio": "Riggs_Jimmie_Lee_T4570.mp3",
+          "stream": "riggs_jimmie_lee_t4570.m4a",
           "transcript": "Riggs_Jimmie_Lee_T4570.pdf",
           "summary": "Riggs_Jimmie_Lee_T4570_abs.pdf"
         }
@@ -860,6 +915,7 @@
           "tape": "T4486",
           "seconds": 5085,
           "audio": "Rigmaiden-Frank_Carolyn_T4486.mp3",
+          "stream": "rigmaiden_frank_carolyn_t4486.m4a",
           "transcript": "Rigmaiden-Frank_Carolyn_T4486.pdf",
           "summary": "Rigmaiden-Frank_Carolyn_T4486_T4508_abs.pdf"
         },
@@ -867,6 +923,7 @@
           "tape": "T4508",
           "seconds": 6710,
           "audio": "Rigmaiden-Frank_Carolyn_T4508.mp3",
+          "stream": "rigmaiden_frank_carolyn_t4508.m4a",
           "transcript": "Rigmaiden-Frank_Carolyn_T4508.pdf",
           "summary": "Rigmaiden-Frank_Carolyn_T4486_T4508_abs.pdf"
         }
@@ -886,6 +943,7 @@
           "tape": "T4517",
           "seconds": 1442,
           "audio": "Rogers_Gloria_T4517.mp3",
+          "stream": "rogers_gloria_t4517.m4a",
           "transcript": "Rogers_Gloria_T4517.pdf",
           "summary": "Rogers_Gloria_T4517_T4530_abs.pdf"
         },
@@ -893,6 +951,7 @@
           "tape": "T4530",
           "seconds": 3649,
           "audio": "Rogers_Gloria_T4530.mp3",
+          "stream": "rogers_gloria_t4530.m4a",
           "transcript": "Rogers_Gloria_T4530.pdf",
           "summary": "Rogers_Gloria_T4517_T4530_abs.pdf"
         }
@@ -912,6 +971,7 @@
           "tape": "T4406",
           "seconds": 1856,
           "audio": "Rosamore_Myrtle_Marie_T4406.mp3",
+          "stream": "rosamore_myrtle_marie_t4406.m4a",
           "transcript": "Rosamore_Myrtle_Marie_T4406.pdf",
           "summary": "Rosamore_Myrtle_Marie_T4406_T4482_abs.pdf"
         },
@@ -919,6 +979,7 @@
           "tape": "T4482",
           "seconds": 5255,
           "audio": "Rosamore_Myrtle_Marie_T4482.mp3",
+          "stream": "rosamore_myrtle_marie_t4482.m4a",
           "transcript": "Rosamore_Myrtle_Marie_T4482.pdf",
           "summary": "Rosamore_Myrtle_Marie_T4406_T4482_abs.pdf"
         }
@@ -938,6 +999,7 @@
           "tape": "T4418",
           "seconds": 877,
           "audio": "Rubit_Patricia_Prater_T4418.mp3",
+          "stream": "rubit_patricia_prater_t4418.m4a",
           "transcript": "Rubit_Patricia_Prater_T4418.pdf",
           "summary": "Rubit_Patricia_Prater_T4418_abs.pdf"
         }
@@ -957,6 +1019,7 @@
           "tape": "T4548",
           "seconds": 4765,
           "audio": "Shelton_Evelyn_Gasaway_T4548.mp3",
+          "stream": "shelton_evelyn_gasaway_t4548.m4a",
           "transcript": "Shelton_Evelyn_Gasaway_T4548.pdf",
           "summary": "Shelton_Evelyn_Gasaway_T4548_abs.pdf"
         }
@@ -976,6 +1039,7 @@
           "tape": "T4534",
           "seconds": 6667,
           "audio": "Smith_Huber_Sr_T4534.mp3",
+          "stream": "smith_huber_sr_t4534.m4a",
           "transcript": "Smith_Huber_T4534.pdf",
           "summary": "Smith_Huber_T4534_abs.pdf"
         }
@@ -995,6 +1059,7 @@
           "tape": "T4546",
           "seconds": 7364,
           "audio": "Towner_Marie_and_Ambrose_Lenoria_T4546.mp3",
+          "stream": "towner_marie_and_ambrose_lenoria_t4546.m4a",
           "transcript": "Towner_Marie_and_Ambrose_Lenoria_T4546.pdf",
           "summary": "Towner_Marie_and_Ambrose_Lenoria_T4546_abs.pdf"
         }
@@ -1014,6 +1079,7 @@
           "tape": "T4420",
           "seconds": 840,
           "audio": "Victorian_Rufus_T4420.mp3",
+          "stream": "victorian_rufus_t4420.m4a",
           "transcript": "Victorian_Rufus_T4420.pdf",
           "summary": "Victorian_Rufus_T4420_abs.pdf"
         }
@@ -1033,6 +1099,7 @@
           "tape": "T4430",
           "seconds": 1310,
           "audio": "Vincent_Haki_T4430.mp3",
+          "stream": "vincent_haki_t4430.m4a",
           "transcript": "Vincent_Haki_T4430.pdf",
           "summary": "Vincent_Haki_T4430_T4487_T4509_T4568_abs.pdf"
         },
@@ -1040,6 +1107,7 @@
           "tape": "T4487",
           "seconds": 2938,
           "audio": "Vincent_Haki_T4487.mp3",
+          "stream": "vincent_haki_t4487.m4a",
           "transcript": "Vincent_Haki_T4487.pdf",
           "summary": "Vincent_Haki_T4430_T4487_T4509_T4568_abs.pdf"
         },
@@ -1047,6 +1115,7 @@
           "tape": "T4509",
           "seconds": 6166,
           "audio": "Vincent_Haki_T4509.mp3",
+          "stream": "vincent_haki_t4509.m4a",
           "transcript": "Vincent_Haki_T4509.pdf",
           "summary": "Vincent_Haki_T4430_T4487_T4509_T4568_abs.pdf"
         },
@@ -1054,6 +1123,7 @@
           "tape": "T4568",
           "seconds": 4168,
           "audio": "Vincent_Haki_T4568.mp3",
+          "stream": "vincent_haki_t4568.m4a",
           "transcript": "Vincent_Haki_T4568.pdf",
           "summary": "Vincent_Haki_T4430_T4487_T4509_T4568_abs.pdf"
         }
@@ -1073,6 +1143,7 @@
           "tape": "T4549",
           "seconds": 6981,
           "audio": "Washington_Lillian_T4549.mp3",
+          "stream": "washington_lillian_t4549.m4a",
           "transcript": "Washington_Lillian_T4549.pdf",
           "summary": "Washington_Lillian_T4549_abs.pdf"
         }
@@ -1094,6 +1165,7 @@
           "tape": "T4431",
           "seconds": 3597,
           "audio": "Williams_LaSalle_T4431.mp3",
+          "stream": "williams_lasalle_t4431.m4a",
           "transcript": "Williams_LaSalle_T4431.pdf",
           "summary": "Williams_LaSalle_T4431_abs.pdf"
         },
@@ -1101,6 +1173,7 @@
           "tape": "T4551",
           "seconds": 7149,
           "audio": "Williams_LaSalle_T4551.mp3",
+          "stream": "williams_lasalle_t4551.m4a",
           "transcript": "Williams_LaSalle_T4551.pdf",
           "summary": "Williams_LaSalle_T4551_abs.pdf"
         }

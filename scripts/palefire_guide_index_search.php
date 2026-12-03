@@ -154,7 +154,7 @@ HTML, 'callout'),
     ['running', 'Catalog filters', 'Type, Library, Language and Year, one choice to a filter because that is all the service takes. Totals and counts come from the catalog\'s results page, and the filters still work without them.'],
     ['running', 'Catalog holdings', 'Catalog rows say whether a copy is available and where, and open to list each library, shelf, floor, material type, call number and what LSU has, with links to the shelf map, holds and Special Collections requests. Special Collections can search the Catalog too, set to its own library until changed. The feed still orders the rows, and the catalog\'s web service adds copies just after, and takes over the search, newest first, if the feed goes down.'],
     ['running', 'Each box and volume', 'A shelf with several items lists each one, up to 20, with its own status and request, so a request names the box wanted. What LSU has appears on the row of the call number it belongs to, or of the box it names. Requests still need a check in a browser, to confirm the form receives the right box.'],
-    ['running', 'Special Collections Guides', 'Research guides tagged Special Collections, as their own source in Special Collections mode, from the guides site search with no key. A guide joins when it is tagged. Needs a check on production.'],
+    ['running', 'Special Collections Guides', 'Research guides in the guides site’s LSU Libraries - Special Collections group, as their own source in Special Collections mode, from the guides site search with no key. A guide joins when it is filed in that group; no tag is needed.'],
     ['running', 'Catalog and finding aids linked', 'A Catalog record that links a finding aid or oral history abstract gets an Open PDF button, and a PDF Finding Aids result gets its Catalog record\'s copies, matched by the PDF\'s address. Archive and manuscript copies head their numbers Stack location. Needs a check on production.'],
     ['running', 'Reading room wording', 'Special Collections copies say Available to view and Request to view, with one note per record that they are viewed in the Hill Memorial reading room and a link to how requests work. Sign-in wording waits until requests move to Alma.'],
     ['running', 'Special Collections hero search', 'The search on /v2/special is switched on and opens Combined Search in Special Collections mode, with All sources and the Catalog set to Special Collections. Landing searches now show the loading mark while results load, so the wait no longer looks as if nothing happened.'],
@@ -469,6 +469,12 @@ HTML),
   $text('Tue Dec 1: Phrases highlighted as phrases', <<<'HTML'
 <ul>
 <li>Results found by a quoted phrase now highlight the phrase itself, not each of its words wherever they fall, and a finding aid’s Found in the PDF shows the passage where the phrase is. Before, "Mississippi River Commission" found the right 7 finding aids but still highlighted "river" and "commission" in other places, so it looked unchanged.</li>
+</ul>
+HTML),
+  $text('Tue Dec 1: Special Collections Guides by group', <<<'HTML'
+<ul>
+<li>Special Collections Guides now lists every guide filed in the guides site’s LSU Libraries - Special Collections group, the one each guide’s breadcrumb shows, instead of only guides tagged Special Collections. Most guides weren’t tagged: 18 of the group’s 33 were. The Book Arts Collection, Laughlin, Sherlock Holmes and Bowlus guides now come up, with no change to the guides themselves.</li>
+<li>See all Special Collections guides opens the guides site’s search within that group.</li>
 </ul>
 HTML),
 ]);

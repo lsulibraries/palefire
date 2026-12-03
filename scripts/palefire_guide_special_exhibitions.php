@@ -459,6 +459,42 @@ $section('Woven Louisiana History: Acadian Textiles', [
 HTML),
 ]);
 
+$section('British Voices from South Asia', [
+  $text(NULL, <<<'HTML'
+<p>Built at <a href="/v2/special/exhibitions/british-voices">/v2/special/exhibitions/british-voices</a>, not published yet.</p>
+<p>Exhibition: British Voices from South Asia, held in Hill Memorial Library, April 8 to August 6, 1996, curated and edited by Rosan Augusta Jordan and Frank de Caro, marking the T. Harry Williams Center for Oral History’s acquisition of their interviews with British people who lived and worked in India before Independence.<br>Old site: the 1996 web version at /special/exhibits/india/, copied to thirteen Showcase pages under /BritishVoices: an Introduction, six history sections and six pages of interview excerpts.</p>
+<h3>Changed on the page</h3>
+<ul><li>Thirteen galleries, all walls with a lead picture. Each history section is followed by its own interview excerpts (the old site kept them as six pages at the end).
+</li><li>History sections: the interviewees’ quotations open each gallery; the essay is a text plate; every picture is an entry with its 1996 caption and the words that followed it. Pictures that shared a caption are one entry each, as an image group.
+</li><li>Interview galleries: 42 text plates, each a few speakers’ excerpts in the old order, under the old pages’ own topic headings as sub-galleries.
+</li><li>Pictures: the 103 JPEGs of the 1996 site, up to 600 px. No larger scans on the R: drive, in the Louisiana Digital Library or in the Wayback Machine; most of the objects were anonymous loans in 1996.
+</li></ul>
+<h3>Corrected</h3>
+<table>
+<thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td><del>on July 10, 1947</del></td><td><ins>on August 14 and 15, 1947</ins></td></tr>
+<tr><td><del>Samuel Hewitt, Samuel Hewett</del></td><td><ins>Samuel Howitt</ins></td></tr>
+<tr><td><del>Mortimer Menpe7s</del></td><td><ins>Mortimer Menpes</ins></td></tr>
+<tr><td><del>19xx</del></td><td><ins>1924</ins> <em>the British Empire Exhibition, Wembley</em></td></tr>
+<tr><td><del>Byderabad</del></td><td><ins>Hyderabad</ins></td></tr>
+</tbody>
+</table>
+<ul><li>The Benares and Calcutta burning ghat postcards had each other’s captions, and one caption held two pictures; both are fixed.
+</li><li>Left out: the second half of the old No India to Go To interviews page, which repeated The Lure of the East word for word, and a caption for a picture that isn’t there.
+</li><li>The full list, with small typos, is in the theme’s docs/special-exhibition-corrections/british-voices.md.
+</li></ul>
+<h3>To verify</h3>
+<ul><li>“Barely more than fifty years ago” (written in 1996).
+</li><li>“Sir Robert Baden-Powell, Bart.” as the author of Pig-Sticking or Hog-Hunting, and “J. Hedway” as an engraver.
+</li><li>The interviewees’ names and ranks as the old pages give them.
+</li></ul>
+<h3>New wording to check</h3>
+<ul><li>The credit line and subtitle, the six essay plate headings, the interview plate headings and the 51 summaries, the cover’s object label and the alt text.
+</li></ul>
+HTML),
+]);
+
 $section('Made in America: Selected Imprints from 1776–1826', [
   $text(NULL, <<<'HTML'
 <p>Built at <a href="/v2/special/exhibitions/made-in-america">/v2/special/exhibitions/made-in-america</a>, not published yet.</p>
@@ -489,6 +525,49 @@ $section('Made in America: Selected Imprints from 1776–1826', [
 </li></ul>
 <h3>New wording to check</h3>
 <ul><li>The gallery titles Louisiana and Natural History and Science, every plate title and summary, every object caption except the Bigelow and Darby labels, the four lead captions, the cover label and the alt text.
+</li></ul>
+HTML),
+]);
+
+$section('New from Old Natchez', [
+  $text(NULL, <<<'HTML'
+<p>Built at <a href="/v2/special/exhibitions/natchez">/v2/special/exhibitions/natchez</a>, not published yet.</p>
+<p>Exhibition: New from Old Natchez, manuscripts about the Natchez area recently acquired by LSU Libraries Special Collections, shown at the Historic Natchez Foundation from February to August 2002 during the Historic Natchez Conference. Texts by Tara Zachary, Assistant Curator for Manuscripts.<br>Old site: the Showcase pages /natchez/introduction and nodes 290–298 (eight collections and the bibliography), whose Image and Transcript links go to the 2002 files. The text is from the Showcase pages, the transcriptions from the 2002 files.</p>
+<h3>Changed on the page</h3>
+<ul><li>Ten galleries, all walls with a lead picture: Introduction; the eight collections (Conner, Farrar, Hunt, McMurran-Austen, Muggah-Glover-Guyther, Peirce-Haralson-Rumble, Schwartz, Stewart); About the Exhibition (the Louisiana and Lower Mississippi Valley Collections, the credits and the bibliography).
+</li><li>Each collection opens with text plates on the family and the papers; the Schwartz note on the Federal occupation is a plate of its own, Natchez under occupation. Each numbered item is an entry with a short title: its pages, turned in the object view, its note and its transcription. Rebecca Minor’s two letters, one item on the old page, are two entries.
+</li><li>Pictures: 77, each the best copy found. Most are the 2002 exhibition’s own 300 dpi scans on the R: drive (EXHIB_Natchez Exhibit Images - 2002), about twice the old web size. Two McMurran letters come from the Louisiana Digital Library at full length (12 and 4 pages, where the old site showed 9 and 3 images); three McMurran letters are only in the old web images. The cover and two Introduction tiles are new crops from the scrapbook scans: the 1913 baptism under the hill and La Belle Talton.
+</li><li>The 2002 contact details (e-mail, phone, the Foundation’s address) are gone; the physical exhibition is in the credit line.
+</li></ul>
+<h3>Corrected</h3>
+<table>
+<thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td><del>January 17, 1817</del></td><td><ins>January 29, 1817</ins> <em>Israel Loring’s letter, dated “29th Jany 1817”</em></td></tr>
+<tr><td><del>Zachary’s Taylor’s nomination</del></td><td><ins>Zachary Taylor’s nomination</ins></td></tr>
+<tr><td><del>J.W. Alfvord</del></td><td><ins>J.W. Alvord</ins></td></tr>
+<tr><td><del>A letter … give an account</del></td><td><ins>gives an account</ins></td></tr>
+<tr><td><del>Pierce-Haralson-Rumble</del></td><td><ins>Peirce-Haralson-Rumble</ins> <em>the Introduction</em></td></tr>
+<tr><td><del>as new member of the elite</del></td><td><ins>as a new member of the elite</ins></td></tr>
+<tr><td><del>Cartes de visites</del></td><td><ins>Cartes de visite</ins></td></tr>
+<tr><td><del>teachers salaries</del></td><td><ins>teachers’ salaries</ins></td></tr>
+</tbody>
+</table>
+<ul><li>Small fixes in “the John T. McMurran Sr.’s death”, “(d.1899) … Md,”, “p. 64-74” and the Harris citation; curly quotes and en dashes in ranges.
+</li><li>Transcriptions: 20 characters the old files had lost in the Minor and Rumble letters are restored from context as quotation marks or dashes.
+</li><li>The full list is in the theme’s docs/special-exhibition-corrections/natchez.md.
+</li></ul>
+<h3>To verify</h3>
+<p>Left as written:</p>
+<ul><li>Alie McMurran’s November 1856 letter has no transcription: the old file stops after its first line, and neither R: nor the LDL has one. The Lovell and Brady transcriptions end before the letters do, as on the old site.
+</li><li>Mary Elizabeth McMurran is “(1835–1861)” but died “in 1864” in the next paragraph.
+</li><li>The scrapbook is dated “ca. 1898–1903”, but holds photographs of 1905–1906 and ca. 1913.
+</li><li>McCrery, MacCrerys and Macrery: three spellings of one family.
+</li><li>The Schwartz collection is “Papers” in its heading and “J.C. Schwartz Records” in the Introduction.
+</li></ul>
+<h3>New wording to check</h3>
+<ul><li>The subtitle (“Manuscripts recently acquired by LSU Special Collections”), the credit line and the physical-exhibition note.
+</li><li>The entry and plate titles, the plates’ Summaries, the Introduction’s three tile notes, the captions, the cover’s object label and the alt text for every picture.
 </li></ul>
 HTML),
 ]);
@@ -622,125 +701,45 @@ $section('From Red Stick to River Capital: Three Centuries of Baton Rouge Histor
 HTML),
 ]);
 
-$section('British Voices from South Asia', [
+$section('Creole Echoes: The Francophone Music and Literature of Nineteenth-Century New Orleans', [
   $text(NULL, <<<'HTML'
-<p>Built at <a href="/v2/special/exhibitions/british-voices">/v2/special/exhibitions/british-voices</a>, not published yet.</p>
-<p>Exhibition: British Voices from South Asia, held in Hill Memorial Library, April 8 to August 6, 1996, curated and edited by Rosan Augusta Jordan and Frank de Caro, marking the T. Harry Williams Center for Oral History’s acquisition of their interviews with British people who lived and worked in India before Independence.<br>Old site: the 1996 web version at /special/exhibits/india/, copied to thirteen Showcase pages under /BritishVoices: an Introduction, six history sections and six pages of interview excerpts.</p>
+<p>Built at <a href="/v2/special/exhibitions/creole">/v2/special/exhibitions/creole</a>, not published yet.</p>
+<p>Exhibition: Résonances créoles / Creole Echoes, Hill Memorial Library, August 20 – November 3, 2001, curated by Frédérique Spill and Jean-Marc Allard Duplantier, with an introduction by Salwa Nacouzi.<br>Old site: the Showcase pages under /creole (introduction, case1–case20, three biographies, the lesson plans, questions and credits). The French version under /creole/fr is not migrated.</p>
 <h3>Changed on the page</h3>
-<ul><li>Thirteen galleries, all walls with a lead picture. Each history section is followed by its own interview excerpts (the old site kept them as six pages at the end).
-</li><li>History sections: the interviewees’ quotations open each gallery; the essay is a text plate; every picture is an entry with its 1996 caption and the words that followed it. Pictures that shared a caption are one entry each, as an image group.
-</li><li>Interview galleries: 42 text plates, each a few speakers’ excerpts in the old order, under the old pages’ own topic headings as sub-galleries.
-</li><li>Pictures: the 103 JPEGs of the 1996 site, up to 600 px. No larger scans on the R: drive, in the Louisiana Digital Library or in the Wayback Machine; most of the objects were anonymous loans in 1996.
+<ul><li>Seventeen galleries, all walls with a lead picture: Introduction, the twenty cases (grouped where the old site split one subject over several pages: The Doctor, the Priest and the Dandy; Beyond the “Belle Créole”; Crossing the Musical Color Line; Opera in New Orleans) and For Teachers, which takes in the letter to educators, the three lesson plans and the Questions for Comprehension.
+</li><li>Each gallery opens with a text plate, a heading and a summary from the case’s own text; the long biographies are plates of their own. Quotations set apart in italics are block quotes, and “See:” lines are citations.
+</li><li>Pictures: 147. Eight are new masters from the Louisiana Digital Library: four George François Mugnier stereographs, shown as whole cards (No. 374 is the cover; Nos. 375 and 418 lead Introduction and The Creole Family), and four items from the Sidonie de la Houssaye Papers. The other 139 are the 2001 images at about 300px; there are no larger copies on the R: drive or in the LDL.
+</li><li>Leads: four galleries open on an LDL master of 720p or more and fill the screen (Beyond the “Belle Créole” now on the postcard of de la Houssaye’s home, The Creole Family on Mugnier’s No. 418). The other thirteen have only 2001 images, so their leads have “Show whole image” ticked: shown whole over a blurred wash, not enlarged. The cover is large enough, so it is not framed.
+</li><li>Free People of Color in Louisiana covers some of the same people (Barès, Desdunes, Lanusse, Roudanez); the two share no pictures.
 </li></ul>
 <h3>Corrected</h3>
 <table>
 <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
-<tr><td><del>on July 10, 1947</del></td><td><ins>on August 14 and 15, 1947</ins></td></tr>
-<tr><td><del>Samuel Hewitt, Samuel Hewett</del></td><td><ins>Samuel Howitt</ins></td></tr>
-<tr><td><del>Mortimer Menpe7s</del></td><td><ins>Mortimer Menpes</ins></td></tr>
-<tr><td><del>19xx</del></td><td><ins>1924</ins> <em>the British Empire Exhibition, Wembley</em></td></tr>
-<tr><td><del>Byderabad</del></td><td><ins>Hyderabad</ins></td></tr>
+<tr><td><del>a perineal favorite</del></td><td><ins>a perennial favorite</ins></td></tr>
+<tr><td><del>Pierre Delcour</del></td><td><ins>Pierre Dalcour</ins></td></tr>
+<tr><td><del>Frédérique Chopin</del></td><td><ins>Frédéric Chopin</ins></td></tr>
+<tr><td><del>cause of back people</del></td><td><ins>cause of black people</ins></td></tr>
+<tr><td><del>Nantes then to Renne</del></td><td><ins>Nantes then to Rennes</ins></td></tr>
+<tr><td><del>(New Orleans, 1972)</del></td><td><ins>(New Orleans, 1872)</ins> <em>a caption</em></td></tr>
+<tr><td><del>Peychaus &amp; Garcia, 1976</del></td><td><ins>Peychaud &amp; Garcia, 1876</ins> <em>a caption</em></td></tr>
+<tr><td><del>Gwendolin Midlo Hall</del></td><td><ins>Gwendolyn Midlo Hall</ins> <em>Lesson 1</em></td></tr>
 </tbody>
 </table>
-<ul><li>The Benares and Calcutta burning ghat postcards had each other’s captions, and one caption held two pictures; both are fixed.
-</li><li>Left out: the second half of the old No India to Go To interviews page, which repeated The Lure of the East word for word, and a caption for a picture that isn’t there.
-</li><li>The full list, with small typos, is in the theme’s docs/special-exhibition-corrections/british-voices.md.
-</li></ul>
-<h3>To verify</h3>
-<ul><li>“Barely more than fifty years ago” (written in 1996).
-</li><li>“Sir Robert Baden-Powell, Bart.” as the author of Pig-Sticking or Hog-Hunting, and “J. Hedway” as an engraver.
-</li><li>The interviewees’ names and ranks as the old pages give them.
-</li></ul>
-<h3>New wording to check</h3>
-<ul><li>The credit line and subtitle, the six essay plate headings, the interview plate headings and the 51 summaries, the cover’s object label and the alt text.
-</li></ul>
-HTML),
-]);
-
-$section('New from Old Natchez', [
-  $text(NULL, <<<'HTML'
-<p>Built at <a href="/v2/special/exhibitions/natchez">/v2/special/exhibitions/natchez</a>, not published yet.</p>
-<p>Exhibition: New from Old Natchez, manuscripts about the Natchez area recently acquired by LSU Libraries Special Collections, shown at the Historic Natchez Foundation from February to August 2002 during the Historic Natchez Conference. Texts by Tara Zachary, Assistant Curator for Manuscripts.<br>Old site: the Showcase pages /natchez/introduction and nodes 290–298 (eight collections and the bibliography), whose Image and Transcript links go to the 2002 files. The text is from the Showcase pages, the transcriptions from the 2002 files.</p>
-<h3>Changed on the page</h3>
-<ul><li>Ten galleries, all walls with a lead picture: Introduction; the eight collections (Conner, Farrar, Hunt, McMurran-Austen, Muggah-Glover-Guyther, Peirce-Haralson-Rumble, Schwartz, Stewart); About the Exhibition (the Louisiana and Lower Mississippi Valley Collections, the credits and the bibliography).
-</li><li>Each collection opens with text plates on the family and the papers; the Schwartz note on the Federal occupation is a plate of its own, Natchez under occupation. Each numbered item is an entry with a short title: its pages, turned in the object view, its note and its transcription. Rebecca Minor’s two letters, one item on the old page, are two entries.
-</li><li>Pictures: 77, each the best copy found. Most are the 2002 exhibition’s own 300 dpi scans on the R: drive (EXHIB_Natchez Exhibit Images - 2002), about twice the old web size. Two McMurran letters come from the Louisiana Digital Library at full length (12 and 4 pages, where the old site showed 9 and 3 images); three McMurran letters are only in the old web images. The cover and two Introduction tiles are new crops from the scrapbook scans: the 1913 baptism under the hill and La Belle Talton.
-</li><li>The 2002 contact details (e-mail, phone, the Foundation’s address) are gone; the physical exhibition is in the credit line.
-</li></ul>
-<h3>Corrected</h3>
-<table>
-<thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-<tbody>
-<tr><td><del>January 17, 1817</del></td><td><ins>January 29, 1817</ins> <em>Israel Loring’s letter, dated “29th Jany 1817”</em></td></tr>
-<tr><td><del>Zachary’s Taylor’s nomination</del></td><td><ins>Zachary Taylor’s nomination</ins></td></tr>
-<tr><td><del>J.W. Alfvord</del></td><td><ins>J.W. Alvord</ins></td></tr>
-<tr><td><del>A letter … give an account</del></td><td><ins>gives an account</ins></td></tr>
-<tr><td><del>Pierce-Haralson-Rumble</del></td><td><ins>Peirce-Haralson-Rumble</ins> <em>the Introduction</em></td></tr>
-<tr><td><del>as new member of the elite</del></td><td><ins>as a new member of the elite</ins></td></tr>
-<tr><td><del>Cartes de visites</del></td><td><ins>Cartes de visite</ins></td></tr>
-<tr><td><del>teachers salaries</del></td><td><ins>teachers’ salaries</ins></td></tr>
-</tbody>
-</table>
-<ul><li>Small fixes in “the John T. McMurran Sr.’s death”, “(d.1899) … Md,”, “p. 64-74” and the Harris citation; curly quotes and en dashes in ranges.
-</li><li>Transcriptions: 20 characters the old files had lost in the Minor and Rumble letters are restored from context as quotation marks or dashes.
-</li><li>The full list is in the theme’s docs/special-exhibition-corrections/natchez.md.
-</li></ul>
-<h3>To verify</h3>
-<p>Left as written:</p>
-<ul><li>Alie McMurran’s November 1856 letter has no transcription: the old file stops after its first line, and neither R: nor the LDL has one. The Lovell and Brady transcriptions end before the letters do, as on the old site.
-</li><li>Mary Elizabeth McMurran is “(1835–1861)” but died “in 1864” in the next paragraph.
-</li><li>The scrapbook is dated “ca. 1898–1903”, but holds photographs of 1905–1906 and ca. 1913.
-</li><li>McCrery, MacCrerys and Macrery: three spellings of one family.
-</li><li>The Schwartz collection is “Papers” in its heading and “J.C. Schwartz Records” in the Introduction.
-</li></ul>
-<h3>New wording to check</h3>
-<ul><li>The subtitle (“Manuscripts recently acquired by LSU Special Collections”), the credit line and the physical-exhibition note.
-</li><li>The entry and plate titles, the plates’ Summaries, the Introduction’s three tile notes, the captions, the cover’s object label and the alt text for every picture.
-</li></ul>
-HTML),
-]);
-
-$section('Blue and Gray for Boys and Girls', [
-  $text(NULL, <<<'HTML'
-<p>Built at <a href="/v2/special/exhibitions/blue-and-grey">/v2/special/exhibitions/blue-and-grey</a>, not published yet.</p>
-<p>Exhibition: Blue and Gray for Boys and Girls, Civil War books for young people from the Michael Lehman Williamson Collection in Hill Memorial Library, in twelve cases from 1860 to 2001, with author profiles. The online text dates from July 2012; the 2012 introduction is signed by Leah Wood Jewett, Exhibitions Coordinator.<br>Old site: fifteen pages under /BlueandGrey (node/299–313). Cases 1, 2, 4 and 12 and Author Profiles return an error: each save had mis-encoded their characters again, until the pages were many megabytes. Their text comes from the exhibition’s 2012 label files on the R: drive, which match the pages that still open word for word. The old Introduction had no text, so the 2012 wall label is used.</p>
-<h3>Changed on the page</h3>
-<ul><li>Fifteen galleries, all walls with a lead picture: Introduction, Cases 1–12, Author Profiles and Links.
-</li><li>Each case: its wall text as a text plate, with its Sources; its books as tiles, each with its catalog record and the old note; an “Also in the case” plate for books with no picture; and the old photograph of the case. Case 9 had no wall text.
-</li><li>Author Profiles: 21 name tiles under Nineteenth century and Twentieth century, each with its source.
-</li><li>Pictures: the old pages had a 750px photograph of each case and one small drawing. The 61 covers and 11 illustrations are new, from the exhibition’s 2012 scans on the R: drive (up to 10,000px). Boykin’s Boys and Girls Stories of the War, which LSU has only on microfilm, is Duke University Libraries’ copy from the Internet Archive. None of the books are in the Louisiana Digital Library. Eleven books have no scan anywhere; most can be seen in the case photographs.
-</li><li>Cover: General Lee and Santa Claus (1867), with its object label. Every picture used as a cover or lead is 720p or larger, so the cover isn’t framed and no lead has “Show whole image” ticked: they fill the screen.
-</li></ul>
-<h3>Corrected</h3>
-<table>
-<thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-<tbody>
-<tr><td><del>Bellock &amp; Co.</del></td><td><ins>Blelock &amp; Co.</ins></td></tr>
-<tr><td><del>W. E. B. Dubois</del></td><td><ins>W. E. B. Du Bois</ins></td></tr>
-<tr><td><del>Schomberg Center for the Study of Black Culture</del></td><td><ins>Schomburg Center for Research in Black Culture</ins></td></tr>
-<tr><td><del>Zienert, Karen</del></td><td><ins>Zeinert, Karen</ins></td></tr>
-<tr><td><del>the Newberry Award-winning <em>Across Five Aprils</em></del></td><td><ins><em>Across Five Aprils</em>, a Newbery Honor book</ins></td></tr>
-<tr><td><del>in 1950 he claimed the same prize</del></td><td><ins>in 1951</ins> (Carl Sandburg)</td></tr>
-<tr><td><del>Fahs … 1990</del></td><td><ins>2001</ins> (Case 7 sources)</td></tr>
-<tr><td><del>Matthew Brady</del></td><td><ins>Mathew Brady</ins></td></tr>
-</tbody>
-</table>
-<ul><li>Curly quotes, dashes, titles in italics and call numbers in catalog form (PS1449 .C475 D78).
-</li><li>The full list, with small typos, is in the theme’s docs/special-exhibition-corrections/blue-and-grey.md.
+<ul><li>About 40 more typos in the text, captions and lessons (Tabacco, Cemetary, L’Ouverature, Craegus, McIlheney and others), italics that started or stopped a letter off, and book and newspaper titles put in italics; the full list is in the theme’s docs/special-exhibition-corrections/creole.md.
 </li></ul>
 <h3>Links</h3>
-<ul><li>Kept: Carol Hurst’s Civil War in Children’s Literature; the Baldwin Library, de Grummond Collection and University of Minnesota at their new addresses; two Merry Coz pages and Dartmouth’s Casting Characters through the Wayback Machine.
-</li><li>Dropped: nine links that are dead or now lead only to a home page.
+<ul><li>The lesson plans keep The Hermitage, the National Park Service’s Chalmette Battlefield and All Things Cherokee. Links that no longer work (the Louisiana State Museum’s and the Secretary of State’s old sites, HistoryNet, Hillsdale College, a GeoCities page) and the lessons’ links to other exhibition pages are gone.
+</li><li>The lessons and questions use the galleries’ new names.
 </li></ul>
 <h3>To verify</h3>
-<ul><li>The year, 2012, and the credit: the case photographs and author sources look older (Case 12 ends in 2001), and the first curator isn’t named.
-</li><li>Hannah Courageous’s call number “S 3523 O4711 H36”.
-</li><li>“Reissued … see Case 12” for General Lee and Santa Claus and On the Blockade, which Case 12 doesn’t list.
-</li><li>Robertson as “Chairman” of the Centennial Commission, born 1930 with no death date; Tate among the “Fugitive Poets” of the 1930s.
+<ul><li>“the 1764 transfer” of Louisiana to Spain (ceded 1762, completed 1769).
+</li><li>Sarah Bernhardt called a “singer” (she was an actress).
+</li><li>L’Athénée louisianais founded in 1875, while the declaration shown is dated 1882.
+</li><li>“beyond the confident veneer”, and Dear Educator’s mention of links in the lesson plans, some of which are gone.
 </li></ul>
 <h3>New wording to check</h3>
-<ul><li>The subtitle, credit line, cover label, plate headings, the Introduction’s closing sentence, the “Also in the case” plates, captions and the 86 alt texts.
+<ul><li>Every plate title and summary, the picture titles, the alt text, the cover label, the caption for the five Mugnier stereographs and the summaries of the lessons.
 </li></ul>
 HTML),
 ]);
@@ -790,40 +789,46 @@ $section('The Baton Rouge Bus Boycott', [
 HTML),
 ]);
 
-$section('Louisiana for Bibliophiles: A History of Reading in the Bayou State', [
+$section('Blue and Gray for Boys and Girls', [
   $text(NULL, <<<'HTML'
-<p>Built at <a href="/v2/special/exhibitions/louisiana-for-bibliophiles">/v2/special/exhibitions/louisiana-for-bibliophiles</a>, not published yet.</p>
-<p>Exhibition: Louisiana for Bibliophiles, Hill Memorial Library, June–September 2011, opened for the RBMS conference in Baton Rouge; curated by Tara Zachary Laver and Michael Taylor, the online version designed by Rachel Miller.<br>Old site: ten pages under /louisianaforbibliophile (node/113705–113714), with some characters mis-encoded.</p>
+<p>Built at <a href="/v2/special/exhibitions/blue-and-grey">/v2/special/exhibitions/blue-and-grey</a>, not published yet.</p>
+<p>Exhibition: Blue and Gray for Boys and Girls, Civil War books for young people from the Michael Lehman Williamson Collection in Hill Memorial Library, in twelve cases from 1860 to 2001, with author profiles. The online text dates from July 2012; the 2012 introduction is signed by Leah Wood Jewett, Exhibitions Coordinator.<br>Old site: fifteen pages under /BlueandGrey (node/299–313). Cases 1, 2, 4 and 12 and Author Profiles return an error: each save had mis-encoded their characters again, until the pages were many megabytes. Their text comes from the exhibition’s 2012 label files on the R: drive, which match the pages that still open word for word. The old Introduction had no text, so the 2012 wall label is used.</p>
 <h3>Changed on the page</h3>
-<ul><li>The Introduction is the page’s intro. Eight galleries, all walls with a lead picture: Early Days, Creole Authors, African Americans, Women’s Reading and Novels, Practical Reading, Newspapers, Louisiana Libraries, and About the Exhibition (the curators, and the old Index as a plate whose “See …” lines link to the galleries).
-</li><li>The text between pictures is 45 text plates, each with a new heading and summary, hung before the pictures it describes; the longest sections are split where the subject turns. Books shown in several pages are one tile that pages through them.
-</li><li>Pictures: 58 of the 74 are new copies from the exhibition’s 2011 TIFF scans on the R: drive, cropped as the old pages had them, up to 2,560px (the old pages’ were 1,000px). Huey Long’s Bible is shown whole, the map beside his notes. Sixteen have no scan; the Louisiana Digital Library has none of them either.
-</li><li>Cover: the Hill reading room, 1903–1904, with its object label.
+<ul><li>Fifteen galleries, all walls with a lead picture: Introduction, Cases 1–12, Author Profiles and Links.
+</li><li>Each case: its wall text as a text plate, with its Sources; its books as tiles, each with its catalog record and the old note; an “Also in the case” plate for books with no picture; and the old photograph of the case. Case 9 had no wall text.
+</li><li>Author Profiles: 21 name tiles under Nineteenth century and Twentieth century, each with its source.
+</li><li>Pictures: the old pages had a 750px photograph of each case and one small drawing. The 61 covers and 11 illustrations are new, from the exhibition’s 2012 scans on the R: drive (up to 10,000px). Boykin’s Boys and Girls Stories of the War, which LSU has only on microfilm, is Duke University Libraries’ copy from the Internet Archive. None of the books are in the Louisiana Digital Library. Eleven books have no scan anywhere; most can be seen in the case photographs.
+</li><li>Cover: General Lee and Santa Claus (1867), with its object label. Every picture used as a cover or lead is 720p or larger, so the cover isn’t framed and no lead has “Show whole image” ticked: they fill the screen.
 </li></ul>
 <h3>Corrected</h3>
 <table>
 <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
-<tr><td><del>“Read—and share with your neighbors”</del></td><td><ins>“Read, and lend to your Neighbors”</ins> (as printed on Fisher’s pamphlet)</td></tr>
-<tr><td><del>Pouponne et Balthazaar</del></td><td><ins>Pouponne et Balthazar</ins></td></tr>
-<tr><td><del>appendre le français</del></td><td><ins>apprendre le français</ins> (Cherbonnier)</td></tr>
-<tr><td><del>Fenelon’s</del></td><td><ins>Fénelon’s</ins></td></tr>
-<tr><td><del>Pointe a la Hache</del></td><td><ins>Pointe à la Hache</ins></td></tr>
-<tr><td><del>LLLMVC</del></td><td><ins>LLMVC</ins></td></tr>
-<tr><td><del>LOUISiana Digital Library</del></td><td><ins>Louisiana Digital Library</ins></td></tr>
+<tr><td><del>Bellock &amp; Co.</del></td><td><ins>Blelock &amp; Co.</ins></td></tr>
+<tr><td><del>W. E. B. Dubois</del></td><td><ins>W. E. B. Du Bois</ins></td></tr>
+<tr><td><del>Schomberg Center for the Study of Black Culture</del></td><td><ins>Schomburg Center for Research in Black Culture</ins></td></tr>
+<tr><td><del>Zienert, Karen</del></td><td><ins>Zeinert, Karen</ins></td></tr>
+<tr><td><del>the Newberry Award-winning <em>Across Five Aprils</em></del></td><td><ins><em>Across Five Aprils</em>, a Newbery Honor book</ins></td></tr>
+<tr><td><del>in 1950 he claimed the same prize</del></td><td><ins>in 1951</ins> (Carl Sandburg)</td></tr>
+<tr><td><del>Fahs … 1990</del></td><td><ins>2001</ins> (Case 7 sources)</td></tr>
+<tr><td><del>Matthew Brady</del></td><td><ins>Mathew Brady</ins></td></tr>
 </tbody>
 </table>
-<ul><li>Three paragraphs that were printed twice (Esther Wright; Sherman’s library, two) appear once.
-</li><li>Curly quotes, dashes, accents and titles in italics.
-</li><li>The full list is in the theme’s docs/special-exhibition-corrections/louisiana-for-bibliophiles.md, with the source of every picture.
+<ul><li>Curly quotes, dashes, titles in italics and call numbers in catalog form (PS1449 .C475 D78).
+</li><li>The full list, with small typos, is in the theme’s docs/special-exhibition-corrections/blue-and-grey.md.
+</li></ul>
+<h3>Links</h3>
+<ul><li>Kept: Carol Hurst’s Civil War in Children’s Literature; the Baldwin Library, de Grummond Collection and University of Minnesota at their new addresses; two Merry Coz pages and Dartmouth’s Casting Characters through the Wayback Machine.
+</li><li>Dropped: nine links that are dead or now lead only to a home page.
 </li></ul>
 <h3>To verify</h3>
-<ul><li>Henrietta Brock’s source: the caption says the Thirty-Seventh Annual Session (1916); the scan’s folder says thirty-sixth (1915–1916).
-</li><li>The Laussat bookplate is signed “Ph. Favrot”; the lead caption names him.
-</li><li>The curators’ and helpers’ titles are as of 2011.
+<ul><li>The year, 2012, and the credit: the case photographs and author sources look older (Case 12 ends in 2001), and the first curator isn’t named.
+</li><li>Hannah Courageous’s call number “S 3523 O4711 H36”.
+</li><li>“Reissued … see Case 12” for General Lee and Santa Claus and On the Blockade, which Case 12 doesn’t list.
+</li><li>Robertson as “Chairman” of the Centennial Commission, born 1930 with no death date; Tate among the “Fugitive Poets” of the 1930s.
 </li></ul>
 <h3>New wording to check</h3>
-<ul><li>The 45 plate headings and summaries, the tiles’ short titles, the cover label and the 74 alt texts.
+<ul><li>The subtitle, credit line, cover label, plate headings, the Introduction’s closing sentence, the “Also in the case” plates, captions and the 86 alt texts.
 </li></ul>
 HTML),
 ]);
@@ -872,45 +877,40 @@ $section('Sugar at LSU: A Chronology', [
 HTML),
 ]);
 
-$section('Creole Echoes: The Francophone Music and Literature of Nineteenth-Century New Orleans', [
+$section('Louisiana for Bibliophiles: A History of Reading in the Bayou State', [
   $text(NULL, <<<'HTML'
-<p>Built at <a href="/v2/special/exhibitions/creole">/v2/special/exhibitions/creole</a>, not published yet.</p>
-<p>Exhibition: Résonances créoles / Creole Echoes, Hill Memorial Library, August 20 – November 3, 2001, curated by Frédérique Spill and Jean-Marc Allard Duplantier, with an introduction by Salwa Nacouzi.<br>Old site: the Showcase pages under /creole (introduction, case1–case20, three biographies, the lesson plans, questions and credits). The French version under /creole/fr is not migrated.</p>
+<p>Built at <a href="/v2/special/exhibitions/louisiana-for-bibliophiles">/v2/special/exhibitions/louisiana-for-bibliophiles</a>, not published yet.</p>
+<p>Exhibition: Louisiana for Bibliophiles, Hill Memorial Library, June–September 2011, opened for the RBMS conference in Baton Rouge; curated by Tara Zachary Laver and Michael Taylor, the online version designed by Rachel Miller.<br>Old site: ten pages under /louisianaforbibliophile (node/113705–113714), with some characters mis-encoded.</p>
 <h3>Changed on the page</h3>
-<ul><li>Seventeen galleries, all walls with a lead picture: Introduction, the twenty cases (grouped where the old site split one subject over several pages: The Doctor, the Priest and the Dandy; Beyond the “Belle Créole”; Crossing the Musical Color Line; Opera in New Orleans) and For Teachers, which takes in the letter to educators, the three lesson plans and the Questions for Comprehension.
-</li><li>Each gallery opens with a text plate, a heading and a summary from the case’s own text; the long biographies are plates of their own. Quotations set apart in italics are block quotes, and “See:” lines are citations.
-</li><li>Pictures: 147. Eight are new masters from the Louisiana Digital Library: four George François Mugnier stereographs, shown as whole cards (No. 374 is the cover; Nos. 375 and 418 lead Introduction and The Creole Family), and four items from the Sidonie de la Houssaye Papers. The other 139 are the 2001 images at about 300px; there are no larger copies on the R: drive or in the LDL.
-</li><li>Leads: four galleries open on an LDL master of 720p or more and fill the screen (Beyond the “Belle Créole” now on the postcard of de la Houssaye’s home, The Creole Family on Mugnier’s No. 418). The other thirteen have only 2001 images, so their leads have “Show whole image” ticked: shown whole over a blurred wash, not enlarged. The cover is large enough, so it is not framed.
-</li><li>Free People of Color in Louisiana covers some of the same people (Barès, Desdunes, Lanusse, Roudanez); the two share no pictures.
+<ul><li>The Introduction is the page’s intro. Eight galleries, all walls with a lead picture: Early Days, Creole Authors, African Americans, Women’s Reading and Novels, Practical Reading, Newspapers, Louisiana Libraries, and About the Exhibition (the curators, and the old Index as a plate whose “See …” lines link to the galleries).
+</li><li>The text between pictures is 45 text plates, each with a new heading and summary, hung before the pictures it describes; the longest sections are split where the subject turns. Books shown in several pages are one tile that pages through them.
+</li><li>Pictures: 58 of the 74 are new copies from the exhibition’s 2011 TIFF scans on the R: drive, cropped as the old pages had them, up to 2,560px (the old pages’ were 1,000px). Huey Long’s Bible is shown whole, the map beside his notes. Sixteen have no scan; the Louisiana Digital Library has none of them either.
+</li><li>Cover: the Hill reading room, 1903–1904, with its object label. African Americans’ lead, the Teachers’ Journal cover, is the only picture under 720p (819 × 1,000, no scan), so it is shown whole over a blur of itself; the other leads fill the screen.
 </li></ul>
 <h3>Corrected</h3>
 <table>
 <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
-<tr><td><del>a perineal favorite</del></td><td><ins>a perennial favorite</ins></td></tr>
-<tr><td><del>Pierre Delcour</del></td><td><ins>Pierre Dalcour</ins></td></tr>
-<tr><td><del>Frédérique Chopin</del></td><td><ins>Frédéric Chopin</ins></td></tr>
-<tr><td><del>cause of back people</del></td><td><ins>cause of black people</ins></td></tr>
-<tr><td><del>Nantes then to Renne</del></td><td><ins>Nantes then to Rennes</ins></td></tr>
-<tr><td><del>(New Orleans, 1972)</del></td><td><ins>(New Orleans, 1872)</ins> <em>a caption</em></td></tr>
-<tr><td><del>Peychaus &amp; Garcia, 1976</del></td><td><ins>Peychaud &amp; Garcia, 1876</ins> <em>a caption</em></td></tr>
-<tr><td><del>Gwendolin Midlo Hall</del></td><td><ins>Gwendolyn Midlo Hall</ins> <em>Lesson 1</em></td></tr>
+<tr><td><del>“Read—and share with your neighbors”</del></td><td><ins>“Read, and lend to your Neighbors”</ins> (as printed on Fisher’s pamphlet)</td></tr>
+<tr><td><del>Pouponne et Balthazaar</del></td><td><ins>Pouponne et Balthazar</ins></td></tr>
+<tr><td><del>appendre le français</del></td><td><ins>apprendre le français</ins> (Cherbonnier)</td></tr>
+<tr><td><del>Fenelon’s</del></td><td><ins>Fénelon’s</ins></td></tr>
+<tr><td><del>Pointe a la Hache</del></td><td><ins>Pointe à la Hache</ins></td></tr>
+<tr><td><del>LLLMVC</del></td><td><ins>LLMVC</ins></td></tr>
+<tr><td><del>LOUISiana Digital Library</del></td><td><ins>Louisiana Digital Library</ins></td></tr>
 </tbody>
 </table>
-<ul><li>About 40 more typos in the text, captions and lessons (Tabacco, Cemetary, L’Ouverature, Craegus, McIlheney and others), italics that started or stopped a letter off, and book and newspaper titles put in italics; the full list is in the theme’s docs/special-exhibition-corrections/creole.md.
-</li></ul>
-<h3>Links</h3>
-<ul><li>The lesson plans keep The Hermitage, the National Park Service’s Chalmette Battlefield and All Things Cherokee. Links that no longer work (the Louisiana State Museum’s and the Secretary of State’s old sites, HistoryNet, Hillsdale College, a GeoCities page) and the lessons’ links to other exhibition pages are gone.
-</li><li>The lessons and questions use the galleries’ new names.
+<ul><li>Three paragraphs that were printed twice (Esther Wright; Sherman’s library, two) appear once.
+</li><li>Curly quotes, dashes, accents and titles in italics.
+</li><li>The full list is in the theme’s docs/special-exhibition-corrections/louisiana-for-bibliophiles.md, with the source of every picture.
 </li></ul>
 <h3>To verify</h3>
-<ul><li>“the 1764 transfer” of Louisiana to Spain (ceded 1762, completed 1769).
-</li><li>Sarah Bernhardt called a “singer” (she was an actress).
-</li><li>L’Athénée louisianais founded in 1875, while the declaration shown is dated 1882.
-</li><li>“beyond the confident veneer”, and Dear Educator’s mention of links in the lesson plans, some of which are gone.
+<ul><li>Henrietta Brock’s source: the caption says the Thirty-Seventh Annual Session (1916); the scan’s folder says thirty-sixth (1915–1916).
+</li><li>The Laussat bookplate is signed “Ph. Favrot”; the lead caption names him.
+</li><li>The curators’ and helpers’ titles are as of 2011.
 </li></ul>
 <h3>New wording to check</h3>
-<ul><li>Every plate title and summary, the picture titles, the alt text, the cover label, the caption for the five Mugnier stereographs and the summaries of the lessons.
+<ul><li>The 45 plate headings and summaries, the tiles’ short titles, the cover label and the 74 alt texts.
 </li></ul>
 HTML),
 ]);

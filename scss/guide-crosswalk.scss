@@ -66,6 +66,14 @@
   display: grid;
   gap: 0.25rem;
   min-width: 0;
+
+  // No Bootstrap purple border and glow on focus: the border stays at rest and
+  // keyboard focus takes the theme's :focus-visible outline (base/_base).
+  .form-select:focus,
+  .form-control:focus {
+    border-color: var(--bs-border-color);
+    box-shadow: none;
+  }
 }
 
 .pf-crosswalk__label {

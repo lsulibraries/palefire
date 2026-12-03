@@ -24,6 +24,7 @@ use Drupal\paragraphs\ParagraphInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\palefire\AnalyticsReport;
 use Drupal\palefire\AskAnswer;
+use Drupal\palefire\BrokenLinksReport;
 use Drupal\palefire\ExhibitFieldGuide;
 use Drupal\palefire\ExhibitInterviews;
 use Drupal\palefire\ExhibitSources;
@@ -3628,6 +3629,11 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * and the figures (report or feedback) for visitors who may see them. NULL
  * without a marker.
  *
+ * broken_links: a paragraph that is only "[broken-links]" draws the live
+ * broken links summary after the text (includes/broken-links-report.html.twig,
+ * Drupal\palefire\BrokenLinksReport): allowed, and the report for visitors
+ * with Link checker's report permission. NULL without a marker.
+ *
  * research: a paragraph that is only "[research:<part>]" draws that part of
  * the LSU research figures from OpenAlex after the text
  * (includes/research-figures.html.twig, Drupal\palefire\ResearchFigures):
@@ -3676,6 +3682,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['faqs'] = [];
   $variables['plates'] = [];
   $variables['analytics'] = NULL;
+  $variables['broken_links'] = NULL;
   $variables['research'] = NULL;
   $variables['quality'] = NULL;
   $variables['podcast'] = NULL;
@@ -3745,6 +3752,22 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
     if (isset($item['#text']) && preg_match($analytics_marker, (string) $item['#text'], $analytics_match)) {
       $item['#text'] = preg_replace($analytics_marker, '', (string) $item['#text']);
       $analytics = strtolower($analytics_match[1]);
+    }
+    // "[broken-links]": the live broken links summary follows. Guarded, so
+    // this file never needs src/BrokenLinksReport.php deployed with it.
+    if (class_exists(BrokenLinksReport::class) && isset($item['#text']) && preg_match(BrokenLinksReport::MARKER, (string) $item['#text'])) {
+      $item['#text'] = preg_replace(BrokenLinksReport::MARKER, '', (string) $item['#text']);
+      $allowed = \Drupal::currentUser()->hasPermission(BrokenLinksReport::PERMISSION);
+      $variables['broken_links'] = [
+        'allowed' => $allowed,
+        'report' => $allowed ? BrokenLinksReport::view() : NULL,
+      ];
+      // Link checker rechecks on cron and has no cache tag of its own, so
+      // the summary is kept an hour at most.
+      CacheableMetadata::createFromRenderArray($variables)
+        ->addCacheContexts(['user.permissions'])
+        ->mergeCacheMaxAge(BrokenLinksReport::MAX_AGE)
+        ->applyTo($variables);
     }
     if (isset($item['#text']) && preg_match($research_marker, (string) $item['#text'], $research_match)) {
       $item['#text'] = preg_replace($research_marker, '', (string) $item['#text']);

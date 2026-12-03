@@ -6268,7 +6268,10 @@ html.pf-a11y-motion .pf-hero-banner__map {
 // A series card (series-reel.html.twig): the reel under a frosted case
 // (::before, a 3px backdrop blur with a faint sheen from the top left),
 // the count and the name over both. The tape is a brown mixed into the
-// page, so it reads in either theme.
+// page, so it reads in either theme. The case clears by fading out, its
+// blur fixed (a blur whose radius changes is drawn again every frame, which
+// stutters on phones); the clear glass that stays, a fainter sheen and the
+// top edge's light, is ::after.
 .pf-series-reel {
   --pf-series-bg: var(--pf-g-bg, var(--bs-body-bg));
   position: absolute;
@@ -6281,26 +6284,30 @@ html.pf-a11y-motion .pf-hero-banner__map {
   // clearing is the cue (the link has its own focus outline).
   border: 1px solid #{$pf-hairline};
 
-  &::before {
+  &::before,
+  &::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
+  }
+
+  &::before {
     background:
-      linear-gradient(135deg, color-mix(in srgb, currentcolor 7%, transparent), transparent 42%),
+      linear-gradient(135deg, color-mix(in srgb, currentcolor 3%, transparent), transparent 42%),
       color-mix(in srgb, var(--pf-series-bg) 38%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, currentcolor 10%, transparent);
     -webkit-backdrop-filter: blur(3px) saturate(1.1);
     backdrop-filter: blur(3px) saturate(1.1);
   }
 
-  .pf-series__link:is(:hover, :focus-visible) & {
-    &::before {
-      background: linear-gradient(135deg, color-mix(in srgb, currentcolor 4%, transparent), transparent 42%);
-      -webkit-backdrop-filter: blur(0) saturate(1);
-      backdrop-filter: blur(0) saturate(1);
-    }
+  &::after {
+    background: linear-gradient(135deg, color-mix(in srgb, currentcolor 4%, transparent), transparent 42%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, currentcolor 10%, transparent);
+  }
+
+  .pf-series__link:is(:hover, :focus-visible) &::before {
+    opacity: 0;
   }
 }
 
@@ -6335,11 +6342,6 @@ html.pf-a11y-motion .pf-hero-banner__map {
     stroke-width: 1px;
     vector-effect: non-scaling-stroke;
   }
-}
-
-.pf-series-reel__turn {
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
 .pf-series-reel__pack {
@@ -6399,22 +6401,30 @@ html.pf-a11y-motion .pf-hero-banner__map {
 @media (prefers-reduced-motion: no-preference) {
   html:not(.pf-a11y-motion) {
     .pf-series-reel::before {
-      transition: backdrop-filter .5s cubic-bezier(.2, .7, .2, 1), -webkit-backdrop-filter .5s cubic-bezier(.2, .7, .2, 1), background .5s ease;
+      transition: opacity .5s cubic-bezier(.2, .7, .2, 1);
     }
 
     .pf-series-reel__name,
     .pf-series-reel__count {
       transition: color .5s ease, background-color .5s ease, opacity .5s cubic-bezier(.2, .7, .2, 1), filter .5s cubic-bezier(.2, .7, .2, 1);
     }
+  }
+}
 
-    .pf-series-reel__turn {
+// The reel turns as a whole drawing (the <svg>, not a group inside it, which
+// would be drawn again at every angle), so the turn runs off the main
+// thread. Pointer only: on a touch screen a tap opens the series at once,
+// and a turn that starts as the page leaves only looks like a stall.
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) {
+    .pf-series-reel__reel {
       transition: rotate 1.1s cubic-bezier(.2, .7, .2, 1);
     }
 
     // The reel turns once the focus pull has mostly settled (its .5s ease
     // is most of the way at .4s), so the two don't happen at once; it turns
     // back at once when the pointer leaves.
-    .pf-series__link:is(:hover, :focus-visible) .pf-series-reel__turn {
+    .pf-series__link:is(:hover, :focus-visible) .pf-series-reel__reel {
       rotate: -120deg;
       transition-delay: .4s;
     }
@@ -6422,7 +6432,8 @@ html.pf-a11y-motion .pf-hero-banner__map {
 }
 
 @media (forced-colors: active) {
-  .pf-series-reel::before {
+  .pf-series-reel::before,
+  .pf-series-reel::after {
     display: none;
   }
 }
@@ -6458,7 +6469,8 @@ html.pf-a11y-motion .pf-hero-banner__map {
     border: 0;
     translate: 0 -50%;
 
-    &::before {
+    &::before,
+    &::after {
       display: none;
     }
   }

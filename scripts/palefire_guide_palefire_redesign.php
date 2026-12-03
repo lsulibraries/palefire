@@ -142,6 +142,7 @@ HTML),
 <li><a href="/v2/guides/exhibition-migration-review">Exhibition Migration Review</a> and <a href="/v2/guides/special-collections-exhibitions">Special Collections Exhibitions</a>: how the oral history and Special Collections exhibitions moved, with every correction for curators to check.</li>
 <li><a href="/v2/special/internal/styleguide">Palefire style guide</a>: the palette, type, components and the rules behind them, for editors and developers.</li>
 <li><a href="/v2/internal/analytics">Website Analytics</a>: the last 28 days of visits, searches and Combined Search feedback, and the main pages’ Lighthouse scores, for staff only.</li>
+<li><a href="/v2/internal/broken-links">Broken Links</a>: live broken link figures, sorted the Siteimprove way, for staff who look after the website.</li>
 </ul>
 HTML),
 ]);
@@ -643,6 +644,7 @@ HTML),
 <li>Double-click the Oral History tape deck to see it large across the page; Restore, Escape or another double-click puts it back.</li>
 <li>The tape deck’s double-click enlargement is now a true secret: no magnifier cursor hints at it.</li>
 <li>Double-clicked, the tape deck now fills the whole width of the section.</li>
+<li>The series cards’ hover is smooth on phones now: the frosted glass fades instead of un-blurring, and the reel turns only where there is a pointer.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Scholarly Repository full text', <<<'HTML'
@@ -872,6 +874,14 @@ HTML),
 <ul>
 <li>Each exhibition’s description in the band now uses whatever room is left beside the picture, so a short title shows more of its introduction, ending in “…” on a whole line. The pictures keep their height.</li>
 <li>Moving between exhibitions, the text now slides sideways in the direction you’re going, the way the Oral History tabs do, instead of bobbing up and down.</li>
+</ul>
+HTML),
+  $text('Thu Nov 19: Broken links, sorted the Siteimprove way', <<<'HTML'
+<ul>
+<li>271 old news articles copied over from the previous site showed their HTML as text. Their body had no text format, so Drupal printed the code; they now use the site’s normal format.</li>
+<li>Broken links are sorted the way Siteimprove sorts them: confirmed broken (the page or site is gone, two checks in a row), to review (may be temporary, or only fail for the checker), and dismissed. Of nearly 11,000 rows in the old report, 45 are confirmed broken; most of the rest were working links or false alarms.</li>
+<li>A triage page lists each broken address once, with the pages it’s on and edit links, the links that affect the most pages first, and lets editors recheck, dismiss or restore links. A new staff page, Broken Links, shows the live figures and explains the lists.</li>
+<li>108 pages had links to www.lib.lsu.edu, the staging site, plain http, or Outlook’s Safe Links wrappers; they now point straight at lib.lsu.edu or the real address.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Teaching & Research is a list again', <<<'HTML'
@@ -1238,6 +1248,13 @@ HTML),
 <li>It comes back by itself within an hour of an event appearing in LibCal, a new blog post, or an exhibition’s On view dates starting. Nothing to switch on or off.</li>
 </ul>
 HTML),
+  $text('Fri Nov 20: Past newsletters kept on our own site', <<<'HTML'
+<ul>
+<li>The newsletter archive now keeps its own copy of every sent issue, pictures included, so past issues stay readable even if we stop using Constant Contact or a picture is deleted there. Drafts under review still come straight from Constant Contact.</li>
+<li>Newsletter review: notes no longer go missing when the section they name doesn’t match a headline exactly. A note finds its story despite differences in capitals or punctuation, or by the small label above it (“Oral history”) when only one story has that label; any other note stays in the Notes and thumbs list under the draft.</li>
+<li>Newsletter review: a note marked Changed now shows a check on a gold chip, so finished notes stand out at a glance. Kept as is shows an equals sign.</li>
+</ul>
+HTML),
   $text('Fri Nov 20: Special Collections exhibitions get their own guide and facts', <<<'HTML'
 <ul>
 <li>A new guide, <a href="/v2/guides/special-collections-exhibitions">Special Collections Exhibitions</a>, records how AVES, Audubon, Occult and the Union Art Gallery moved to the new site: what changed, what was corrected, and what curators still need to check. It also sets out proposals for AVES’s 43 biographies.</li>
@@ -1298,6 +1315,11 @@ HTML),
 <li>Biographies, a typed list of names, is now a timeline of the lives in the order they were born, each name opening its biography. Life dates move out of the headings into each entry’s Date, so links to the old addresses still work.</li>
 <li>Most people in AVES are shown by a plate from their own book, which read like a portrait of them. Each of those tiles now says which book it comes from (“from Birds of Jamaica”) under the person’s name, taken from the picture’s caption. Alt text in AVES now spells color the American way.</li>
 <li>A wall’s line of facts (“10 entries”) no longer ends in a Contents button, which read as the contents of those entries. The exhibition’s contents are still a click away in the rail.</li>
+</ul>
+HTML),
+  $text('Fri Nov 20: The podcast captions, proofread', <<<'HTML'
+<ul>
+<li>We read every What Endures caption against what was being said and fixed nearly 500 words the computer misheard: names like Tureaud, Pitchenik and the Houma, places like the Atchafalaya Basin and West Feliciana, and words that sounded alike but made no sense in the sentence.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A clip’s biography behind a button', <<<'HTML'
@@ -1382,6 +1404,7 @@ HTML),
 <ul>
 <li>Combined Search acted on the first staff feedback: quoted phrases now find their exact words in finding aids, oral histories and library pages; Request to view opens in a new tab; and Vault copies can no longer be requested.</li>
 <li>Results found by a phrase now highlight the phrase itself and show the passage where it appears.</li>
+<li>Special Collections Guides now includes every guide filed under Special Collections on the guides site, so the Book Arts Collection guide comes up without needing a tag.</li>
 </ul>
 HTML),
   $text('Mon Dec 1: Reach out stays on the page', <<<'HTML'

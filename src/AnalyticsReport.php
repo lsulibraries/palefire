@@ -76,6 +76,33 @@ final class AnalyticsReport {
   ];
 
   /**
+   * Labels for Combined Search modes (search_mode).
+   */
+  private const MODES = [
+    'all' => 'All',
+    '(not set)' => 'All',
+    'research' => 'Research',
+    'special' => 'Special Collections',
+    'website' => 'Website',
+  ];
+
+  /**
+   * Labels for Combined Search sources (source[] and the "source:" part of a
+   * refine value, palefire_search's SearchSources).
+   */
+  private const SOURCES = [
+    'catalog' => 'Catalog',
+    'articles' => 'Discovery',
+    'journals' => 'Journals',
+    'databases' => 'Databases',
+    'etextbooks' => 'E-Textbooks',
+    'guides' => 'Research Guides',
+    'repository' => 'Scholarly Repository',
+    'archive' => 'PDF Finding Aids',
+    'oral_histories' => 'Oral histories',
+  ];
+
+  /**
    * The Combined Search feedback Webform (palefire_search module).
    */
   public const FEEDBACK_FORM = 'combined_search_feedback';
@@ -160,14 +187,15 @@ final class AnalyticsReport {
         'metrics' => [['name' => 'eventCount']],
         'dimensionFilter' => $event('search'),
       ],
-      // 4: what people searched for.
+      // 4: what people searched for, in which mode: one row per word and
+      // mode, folded into the 25 most frequent words by byMode().
       [
         'dateRanges' => [$now],
-        'dimensions' => [['name' => 'customEvent:search_term']],
+        'dimensions' => [['name' => 'customEvent:search_term'], ['name' => 'customEvent:search_mode']],
         'metrics' => [['name' => 'eventCount']],
         'dimensionFilter' => $event('search'),
         'orderBys' => $most('eventCount'),
-        'limit' => 25,
+        'limit' => 250,
       ],
       // 5: searches by mode (All, Special Collections...).
       [
@@ -186,16 +214,16 @@ final class AnalyticsReport {
         'dimensionFilter' => $palefire,
         'orderBys' => [['dimension' => ['dimensionName' => 'isoYearIsoWeek']]],
       ],
-      // 7: searches that found nothing anywhere (js/index-search.js), with
-      // the total beyond the 25 listed.
+      // 7: searches that found nothing anywhere (js/index-search.js), by
+      // mode as report 4, with the total beyond the 25 listed.
       [
         'dateRanges' => [$now],
-        'dimensions' => [['name' => 'customEvent:search_term']],
+        'dimensions' => [['name' => 'customEvent:search_term'], ['name' => 'customEvent:search_mode']],
         'metrics' => [['name' => 'eventCount']],
         'dimensionFilter' => $event('pf_search_empty'),
         'orderBys' => $most('eventCount'),
         'metricAggregations' => ['TOTAL'],
-        'limit' => 25,
+        'limit' => 250,
       ],
       // 8: the controls people use (data-pf-track, js/palefire.js).
       [
@@ -269,18 +297,14 @@ final class AnalyticsReport {
       $range = ($row['d'][0] ?? 'date_range_0') === 'date_range_0' ? 0 : 1;
       $data['searches'][$range] += (int) $row['m'][0];
     }
-    foreach (self::rows($reports[4]) as $row) {
-      $data['terms'][] = ['term' => $row['d'][0], 'count' => (int) $row['m'][0]];
-    }
+    $data['terms'] = self::byMode($reports[4]);
     foreach (self::rows($reports[5]) as $row) {
       $data['modes'][] = ['mode' => $row['d'][0], 'count' => (int) $row['m'][0]];
     }
     foreach (self::rows($reports[6]) as $row) {
       $data['weeks'][$row['d'][0]][$row['d'][1]] = ($data['weeks'][$row['d'][0]][$row['d'][1]] ?? 0) + (int) $row['m'][0];
     }
-    foreach (self::rows($reports[7]) as $row) {
-      $data['empty'][] = ['term' => $row['d'][0], 'count' => (int) $row['m'][0]];
-    }
+    $data['empty'] = self::byMode($reports[7]);
     foreach (self::rows($reports[8]) as $row) {
       $data['controls'][] = ['component' => $row['d'][0], 'action' => $row['d'][1], 'count' => (int) $row['m'][0]];
     }
@@ -297,7 +321,71 @@ final class AnalyticsReport {
     foreach (self::rows($reports[11]) as $row) {
       $data['feedback_events'][$row['d'][0]] = (int) $row['m'][0];
     }
+
+    // The filters people choose (pf_search_filter, js/index-search.js), on
+    // their own request: until "Search filter" is a custom dimension in GA4,
+    // Google refuses any report that names it, and that mustn't stop the rest
+    // of the pull. NULL: not available yet.
+    $data['filters'] = NULL;
+    try {
+      [$filters] = self::run($token, [[
+        'dateRanges' => [$now],
+        'dimensions' => [['name' => 'customEvent:search_filter'], ['name' => 'customEvent:search_mode']],
+        'metrics' => [['name' => 'eventCount']],
+        'dimensionFilter' => $event('pf_search_filter'),
+        'orderBys' => $most('eventCount'),
+        'limit' => 250,
+      ]]);
+      $data['filters'] = self::byMode($filters);
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('palefire')->notice('Analytics report: filters left out (@message). Register search_filter as a custom dimension in GA4.', ['@message' => $e->getMessage()]);
+    }
     return $data;
+  }
+
+  /**
+   * Folds a report of (value, search_mode) rows into the 25 most frequent
+   * values, each with its count in each mode, most first.
+   *
+   * @return array
+   *   Rows of ['term' => value, 'count' => total, 'modes' => [mode => count]].
+   */
+  private static function byMode(array $report): array {
+    $folded = [];
+    foreach (self::rows($report) as $row) {
+      $value = $row['d'][0];
+      $mode = $row['d'][1] ?? '(not set)';
+      $folded[$value]['term'] = $value;
+      $folded[$value]['count'] = ($folded[$value]['count'] ?? 0) + (int) $row['m'][0];
+      $folded[$value]['modes'][$mode] = ($folded[$value]['modes'][$mode] ?? 0) + (int) $row['m'][0];
+    }
+    foreach ($folded as &$item) {
+      arsort($item['modes']);
+    }
+    unset($item);
+    usort($folded, fn ($a, $b) => $b['count'] <=> $a['count']);
+    return array_slice($folded, 0, 25);
+  }
+
+  /**
+   * A pf_search_filter value in words: "catalog:type_book" as "Catalog:
+   * type book", "source:archive" as "Source: PDF Finding Aids".
+   */
+  private static function filterLabel(string $filter): string {
+    if ($filter === 'years') {
+      return 'Year range';
+    }
+    [$group, $value] = array_pad(explode(':', $filter, 2), 2, '');
+    $words = fn (string $s) => str_replace('_', ' ', $s);
+    if ($group === 'source') {
+      return 'Source: ' . (self::SOURCES[$value] ?? ucfirst($words($value)));
+    }
+    if ($group === 'sort') {
+      return 'Sort: ' . $words($value);
+    }
+    $name = self::SOURCES[$group] ?? ucfirst($words($group));
+    return $value === '' ? $name : $name . ': ' . $words($value);
   }
 
   /**
@@ -336,6 +424,18 @@ final class AnalyticsReport {
       ], $rows);
     };
     $counted = fn (array $rows) => array_map(fn ($row) => $row + ['count_text' => number_format((int) $row['count'])], $rows);
+    $mode_name = fn (string $mode) => self::MODES[$mode] ?? ucfirst($mode);
+    // byMode() rows with their modes in words: "Special Collections 3, All 2",
+    // or just the mode's name when it is the only one. Figures pulled before
+    // modes were recorded have none, and show a dash.
+    $with_modes = fn (array $rows) => array_map(function ($row) use ($mode_name) {
+      $modes = $row['modes'] ?? [];
+      $parts = [];
+      foreach ($modes as $mode => $count) {
+        $parts[] = count($modes) > 1 ? $mode_name((string) $mode) . ' ' . number_format((int) $count) : $mode_name((string) $mode);
+      }
+      return $row + ['modes_text' => $parts ? implode(', ', $parts) : '–'];
+    }, $counted($rows));
 
     $weeks = [];
     // The week the pull ran in is only partly counted (through yesterday).
@@ -384,9 +484,12 @@ final class AnalyticsReport {
       ], 'name', 'views'),
       'types' => $bars($data['types'], 'type', 'views', fn (string $type) => self::TYPES[$type] ?? $type),
       'pages' => array_map(fn ($page) => $page + ['views_text' => number_format($page['views'])], $data['pages']),
-      'modes' => $bars($data['modes'], 'mode', 'count', fn (string $mode) => ['all' => 'All', '(not set)' => 'All', 'special' => 'Special Collections'][$mode] ?? ucfirst($mode)),
-      'terms' => $counted($data['terms']),
-      'empty' => $counted($data['empty'] ?? []),
+      'modes' => $bars($data['modes'], 'mode', 'count', $mode_name),
+      'terms' => $with_modes($data['terms']),
+      'empty' => $with_modes($data['empty'] ?? []),
+      // NULL until GA4 knows the Search filter dimension; [] once it does but
+      // no filter was chosen.
+      'filters' => isset($data['filters']) ? $with_modes(array_map(fn ($row) => ['term' => self::filterLabel((string) $row['term'])] + $row, $data['filters'])) : NULL,
       'controls' => $counted(array_map(fn ($row) => [
         'control' => self::CONTROLS[$row['component']] ?? $row['component'],
         'action' => $row['action'],

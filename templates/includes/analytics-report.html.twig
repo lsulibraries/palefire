@@ -90,16 +90,16 @@
       <div class="pf-guide-prose">
         <table>
           <thead>
-            <tr><th scope="col">{{ 'Search'|t }}</th><th scope="col">{{ 'Times'|t }}</th></tr>
+            <tr><th scope="col">{{ 'Search'|t }}</th><th scope="col">{{ 'Mode'|t }}</th><th scope="col">{{ 'Times'|t }}</th></tr>
           </thead>
           <tbody>
             {% for term in report.terms %}
-              <tr><td>{{ term.term }}</td><td>{{ term.count_text }}</td></tr>
+              <tr><td>{{ term.term }}</td><td>{{ term.modes_text }}</td><td>{{ term.count_text }}</td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
-      <p class="pf-stats__caption">{{ 'The 25 most frequent. Email addresses are removed before they reach Google Analytics; rare searches may be withheld by Google.'|t }}</p>
+      <p class="pf-stats__caption">{{ 'The 25 most frequent, with the mode each was searched in (All, Research, Special Collections or Website). Email addresses are removed before they reach Google Analytics; rare searches may be withheld by Google.'|t }}</p>
     {% else %}
       <p class="pf-stats__caption">{{ 'None recorded yet.'|t }}</p>
     {% endif %}
@@ -109,16 +109,37 @@
       <div class="pf-guide-prose">
         <table>
           <thead>
-            <tr><th scope="col">{{ 'Search'|t }}</th><th scope="col">{{ 'Times'|t }}</th></tr>
+            <tr><th scope="col">{{ 'Search'|t }}</th><th scope="col">{{ 'Mode'|t }}</th><th scope="col">{{ 'Times'|t }}</th></tr>
           </thead>
           <tbody>
             {% for term in report.empty %}
-              <tr><td>{{ term.term }}</td><td>{{ term.count_text }}</td></tr>
+              <tr><td>{{ term.term }}</td><td>{{ term.modes_text }}</td><td>{{ term.count_text }}</td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
       <p class="pf-stats__caption">{{ 'Every source came back empty. Worth a look for misspellings, missing guides or words the catalog doesn’t use.'|t }}</p>
+    {% else %}
+      <p class="pf-stats__caption">{{ 'None recorded yet.'|t }}</p>
+    {% endif %}
+
+    <h4>{{ 'Filters chosen'|t }}</h4>
+    {% if report.filters %}
+      <div class="pf-guide-prose">
+        <table>
+          <thead>
+            <tr><th scope="col">{{ 'Filter'|t }}</th><th scope="col">{{ 'Mode'|t }}</th><th scope="col">{{ 'Times'|t }}</th></tr>
+          </thead>
+          <tbody>
+            {% for row in report.filters %}
+              <tr><td>{{ row.term }}</td><td>{{ row.modes_text }}</td><td>{{ row.count_text }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="pf-stats__caption">{{ 'The 25 most chosen sources, filters, year ranges and sort orders, counted each time one is added to a search. Clearing a filter doesn’t count.'|t }}</p>
+    {% elseif report.filters is null %}
+      <p class="pf-stats__caption">{{ 'Not recorded yet: Search filter still needs adding as a custom dimension in Google Analytics.'|t }}</p>
     {% else %}
       <p class="pf-stats__caption">{{ 'None recorded yet.'|t }}</p>
     {% endif %}
