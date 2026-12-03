@@ -1587,6 +1587,7 @@ HTML),
   $text('Wed Dec 2: Oral History FAQs stay on the site', <<<'HTML'
 <ul>
 <li>The Oral History FAQs link in the Oral History footer now opens the Ask Us tab on the Oral History homepage, instead of sending people to a separate FAQ website.</li>
+<li>The Oral History footer no longer has an All library hours link. The hours for Hill and the Main Library already show right beside it.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Better examples on the donating guide', <<<'HTML'
