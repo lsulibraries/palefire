@@ -27,9 +27,9 @@
  * "[Editor: …]" where only the curators can say.
  *
  * Example images reuse the exhibitions' Image media items by name
- * ("Audubon: …", "Occult: …", "Mossville: …"). One that isn't found, and
- * the two left for the curators to choose, are figures without an image,
- * which only editors see ("Image to add").
+ * ("Bibliophiles: …", "Red Stick: …", "Audubon: …"). One that isn't found
+ * is a figure without an image, which only editors see ("Image to add").
+ * palefire_guide_donating_examples.php puts the same six on the live page.
  *
  * Creates:
  * - Resources for the donation links (found by link first, so existing
@@ -270,12 +270,12 @@ HTML),
   ]),
   $section('Examples from our collections', [
     $gallery(NULL, [
-      $example('Audubon: folio-carolina-parrot', '<p><strong>Rare books and plates.</strong> Carolina Parrot, from John James Audubon\'s <em>The Birds of America</em>. Shown in <a href="/v2/special/exhibitions/audubon">John James Audubon in Louisiana</a>.</p>'),
-      $example('Occult: bacon-sylva-sylvarum-frontispiece', '<p><strong>Early printed books.</strong> The frontispiece of Francis Bacon\'s <em>Sylva Sylvarum</em>. Shown in <a href="/v2/special/exhibitions/occult">Occult Science and Philosophy in the Renaissance</a>.</p>'),
-      $example('Mossville: smith_huber_hand_drawn_map', '<p><strong>Community history.</strong> A memory map of Mossville drawn by Huber “Mickey” Smith Sr. Shown in the <a href="/v2/special/exhibitions/mossville">Mossville History Project</a>.</p>'),
-      $example('Mossville: ambrose_lenoria_and_interviewer_2', '<p><strong>Oral histories.</strong> Lenoria Ambrose, interviewed by Chelsea Arseneault and Teresha Ussin, 2015. From the <a href="/v2/special/exhibitions/mossville">Mossville History Project</a>.</p>'),
-      $example(NULL, '<p><strong>Family papers.</strong> [Editor: add an image of letters, a diary or a family album from a donated collection, with its name.]</p>'),
-      $example(NULL, '<p><strong>LSU history.</strong> [Editor: add an image from University Archives, such as a yearbook, program or photograph, with its collection.]</p>'),
+      $example('Bibliophiles: esther-wright-letter-1857-1', '<p><strong>Letters.</strong> Esther Wright to her mother, Sarah Wright, April 19, 1857. Wright-Boyd Family Papers. Shown in <a href="/v2/special/exhibitions/louisiana-for-bibliophiles">Louisiana for Bibliophiles</a>.</p>'),
+      $example('Red Stick: lytle-j-m-white', '<p><strong>Photographs.</strong> The river steamer <em>J. M. White</em> loaded with cotton, off Baton Rouge. Andrew D. Lytle Collection. Shown in <a href="/v2/special/exhibitions/brhistory">From Red Stick to River Capital</a>.</p>'),
+      $example('Bibliophiles: student-journalists-1932', '<p><strong>Scrapbooks.</strong> “Student Journalists on the Job,” 1932. Marvin G. Osborn Scrapbooks. Shown in <a href="/v2/special/exhibitions/louisiana-for-bibliophiles">Louisiana for Bibliophiles</a>.</p>'),
+      $example('Red Stick: ua-boyd-dedication-1926', '<p><strong>LSU history.</strong> President Thomas D. Boyd at the dedication of the new campus, April 30, 1926. LSU Photograph Collection, University Archives. Shown in <a href="/v2/special/exhibitions/brhistory">From Red Stick to River Capital</a>.</p>'),
+      $example('Bibliophiles: camp-claiborne-library-1941', '<p><strong>Personal papers.</strong> Soldiers of the 34th Infantry Division in the Camp Claiborne library, about 1941. Beth Skoog Root Papers. Shown in <a href="/v2/special/exhibitions/louisiana-for-bibliophiles">Louisiana for Bibliophiles</a>.</p>'),
+      $example('Audubon: folio-carolina-parrot', '<p><strong>Rare books and plates.</strong> Carolina Parrot, from John James Audubon’s <em>The Birds of America</em>. Shown in <a href="/v2/special/exhibitions/audubon">John James Audubon in Louisiana</a>.</p>'),
     ], '<p>Materials like these are open to researchers in our Reading Room. Select an image to see it larger.</p>'),
   ]),
   $section('Making the gift', [
@@ -341,4 +341,4 @@ $page = Node::create($values);
 $page->setRevisionLogMessage("Guide: $title (palefire_guide_donating.php).");
 $page->save();
 echo 'Created unpublished guide page: node/' . $page->id() . ' (' . $page->toUrl('canonical', ['absolute' => TRUE])->toString() . ')' . PHP_EOL;
-echo 'Fill in the [Editor: …] notes, add the two example images, review, then publish. Run: drush cr' . PHP_EOL;
+echo 'Fill in the [Editor: …] notes, review, then publish. Run: drush cr' . PHP_EOL;

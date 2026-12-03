@@ -1589,6 +1589,12 @@ HTML),
 <li>The Oral History FAQs link in the Oral History footer now opens the Ask Us tab on the Oral History homepage, instead of sending people to a separate FAQ website.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Better examples on the donating guide', <<<'HTML'
+<ul>
+<li>The Examples from our collections gallery on Donating Materials to Special Collections now shows the kinds of things people actually give: a family letter from 1857, a Baton Rouge photograph from the Andrew D. Lytle Collection, a 1932 student scrapbook, a University Archives photo of the 1926 campus dedication, a soldier’s papers from Camp Claiborne, and an Audubon plate.</li>
+<li>Each one comes from a donated collection and links to the exhibition where it is shown. The two empty spaces left for editors to fill are gone.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
