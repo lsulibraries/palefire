@@ -1534,6 +1534,7 @@ HTML),
 <li>That shadow is now longer and fainter, so it melts into the column instead of showing as a dark stripe, and it fades out toward the bottom instead of ending in a straight line. The map itself is also less faded: it stays at full strength down past the “Find us” title and is lighter near the top.</li>
 <li>On computers the street name on the map, Field House Drive, is smaller and a quieter gray, so it reads as the road’s name instead of crowding Hill Memorial’s label. It stays on the map because it is the street people use to drive up or be dropped off.</li>
 <li>The Field House Drive name now sits on the street itself, running along it, instead of slightly off it near the roundabout.</li>
+<li>Hill Memorial and its gold name now sit in a soft clearing: the street, contour lines and lawn shading around them fade out just before they reach the gold, instead of running right up to it, so Hill reads first among the map’s lines. The neighboring buildings are untouched.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faster moves between big pages', <<<'HTML'

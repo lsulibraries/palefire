@@ -349,6 +349,10 @@ function build(cfg) {
     walls.sort((x, y) => x.d - y.d);
     const k = Math.round(Math.min(1, Math.hypot(b.c[0] - hill.c[0], b.c[1] - hill.c[1]) / (Rv * 1.5)) * 100) / 100;
     out.push(`<g class="pf-cm-b${isHill ? ' pf-cm-hill' : ''}" style="--k:${k}">`);
+    // Hill's halo: a blurred copy of its block in the ground's color, under
+    // it and inside its group so it rises with it. The lines that run up to
+    // the gold fade out first; the buildings drawn later (Allen) stay on top.
+    if (isHill) out.push(`<use class="pf-cm-halo" href="#${id}-hill" filter="url(#${id}-halo)"/>`, `<g id="${id}-hill">`);
     // Off the crop (wide screens only): its walls as one path and its edges
     // as another. Visible walls of these blocks barely overlap, and they are
     // drawn faint, so the merge doesn't show.
@@ -372,7 +376,7 @@ function build(cfg) {
     }
     const roof = 'M' + pts(g.map((p) => P(p, b.h))) + ' Z';
     out.push(`<path class="pf-cm-roof" d="${roof}"/>`);
-    if (isHill) out.push(`<path class="pf-cm-roof-hatch" d="${roof}" fill="url(#${id}-hatch)"/>`);
+    if (isHill) out.push(`<path class="pf-cm-roof-hatch" d="${roof}" fill="url(#${id}-hatch)"/>`, '</g>');
     out.push('</g>');
   }
   out.push('</g>');
@@ -389,7 +393,11 @@ function build(cfg) {
     const w = Math.max(...lines.map((t) => t.length)) * size * 0.93;
     const body = lines.length > 1 ? lines.map((t, i) => `<tspan x="${start ? 0 : f(-w / 2)}" dy="${i ? '1.15em' : -(lines.length - 1) * 1.15 + 'em'}">${t}</tspan>`).join('') : text;
     if (lines.length > 1) extra += ' is-stack';
-    lab.push(`<text class="pf-cm-label pf-cm-stand${extra}" transform="translate(${f(x)} ${f(y)}) rotate(-25) skewX(-25)">${body}</text>`);
+    // Hill's name: the same halo, first in the names, in place of the hard
+    // stroke the other names keep (campus-map.scss).
+    const hill = /is-hill/.test(extra);
+    if (hill) lab.push(`<use class="pf-cm-halo" href="#${id}-hill-name" filter="url(#${id}-halo)"/>`);
+    lab.push(`<text${hill ? ` id="${id}-hill-name"` : ''} class="pf-cm-label pf-cm-stand${extra}" transform="translate(${f(x)} ${f(y)}) rotate(-25) skewX(-25)">${body}</text>`);
   };
   const lie = (p, text, extra = '') => {
     const [x, y] = P(p);
@@ -446,6 +454,7 @@ function build(cfg) {
 <radialGradient id="${id}-endg"><stop offset=".2" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
 <radialGradient id="${id}-fade-g" gradientUnits="userSpaceOnUse" cx="${f(fadeC[0])}" cy="${f(fadeC[1])}" r="${f(W * 0.52)}" gradientTransform="translate(${f(fadeC[0])} ${f(fadeC[1])}) scale(1 .72) translate(${f(-fadeC[0])} ${f(-fadeC[1])})"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="${id}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-fade-g)"/></mask>
+<filter id="${id}-halo" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="5"/><feGaussianBlur stdDeviation="6"/><feComponentTransfer result="a"><feFuncA type="linear" slope="1.8"/></feComponentTransfer><feFlood class="pf-cm-halo-ink"/><feComposite in2="a" operator="in"/></filter>
 </defs>`;
   // Where Hill stands in the crop (drawing units from its top left), so the
   // wide-screen column can pin it (campus-map.scss) while the rest of the

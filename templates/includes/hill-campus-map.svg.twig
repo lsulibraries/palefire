@@ -23,6 +23,7 @@
 <radialGradient id="{{ uid }}-endg"><stop offset=".2" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
 <radialGradient id="{{ uid }}-fade-g" gradientUnits="userSpaceOnUse" cx="500" cy="360" r="520" gradientTransform="translate(500 360) scale(1 .72) translate(-500 -360)"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="{{ uid }}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><rect width="1000" height="720" fill="url(#{{ uid }}-fade-g)"/></mask>
+<filter id="{{ uid }}-halo" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="5"/><feGaussianBlur stdDeviation="6"/><feComponentTransfer result="a"><feFuncA type="linear" slope="1.8"/></feComponentTransfer><feFlood class="pf-cm-halo-ink"/><feComposite in2="a" operator="in"/></filter>
 </defs>
 <g class="pf-cm-lawn" mask="url(#{{ uid }}-fade)">
 <path d="M1120 135 L1152 150 L1161 157 L1167 165 L1175 174 L1185 181 L1173 185 L1164 189 L1168 199 L1170 210 L1166 221 L1159 230 L1151 238 L1145 241 L1138 242 L1115 239 L1103 237 L1078 233 L1046 230 L1027 228 L1011 224 L996 221 L983 217 L956 208 L942 200 L934 195 L926 172 L932 152 L960 126 L986 116 L1008 110 L1031 108 L1059 111 L1076 113 L1095 118 L1096 122 L1101 128 L1109 132 L1120 135 Z" fill="url(#{{ uid }}-lawn)"/>
@@ -841,6 +842,8 @@
 <path class="pf-cm-roof" d="M160 233 L150 227 L130 222 L124 228 L112 231 L102 239 L104 251 L99 257 L119 263 L132 264 L128 269 L160 278 L174 263 L180 264 L191 252 L185 251 L198 237 L165 228 Z"/>
 </g>
 <g class="pf-cm-b pf-cm-hill" style="--k:0">
+<use class="pf-cm-halo" href="#{{ uid }}-hill" filter="url(#{{ uid }}-halo)"/>
+<g id="{{ uid }}-hill">
 <path class="pf-cm-wall" d="M471 282 L490 293 L490 266 L471 255 Z"/>
 <path class="pf-cm-wall-hatch" d="M471 282 L490 293 L490 266 L471 255 Z" fill="url(#{{ uid }}-hatch)"/>
 <path class="pf-cm-edge" d="M471 282 L490 293 M471 282 L471 255 M490 293 L490 266"/>
@@ -852,6 +855,7 @@
 <path class="pf-cm-edge" d="M388 321 L442 351 M388 321 L388 293 M442 351 L442 324"/>
 <path class="pf-cm-roof" d="M388 293 L442 324 L546 275 L493 244 L471 255 L490 266 L429 294 L410 283 Z"/>
 <path class="pf-cm-roof-hatch" d="M388 293 L442 324 L546 275 L493 244 L471 255 L490 266 L429 294 L410 283 Z" fill="url(#{{ uid }}-hatch)"/>
+</g>
 </g>
 <g class="pf-cm-b" style="--k:0.39">
 <path class="pf-cm-wall" d="M632 301 L638 298 L638 272 L632 275 Z"/>
@@ -1380,4 +1384,4 @@
 <path class="pf-cm-roof" d="M954 1352 L978 1340 L932 1314 L998 1292 L1006 1297 L1080 1259 L1055 1245 L1006 1268 L971 1260 L925 1281 L886 1318 Z"/>
 </g>
 </g>
-<g class="pf-cm-labels"><text class="pf-cm-label pf-cm-stand is-hill is-stack" transform="translate(389 283) rotate(-25) skewX(-25)"><tspan x="0" dy="-1.15em">Hill</tspan><tspan x="0" dy="1.15em">Memorial</tspan></text><text class="pf-cm-label pf-cm-stand is-stack" transform="translate(672 398) rotate(-25) skewX(-25)"><tspan x="-62" dy="-1.15em">Main</tspan><tspan x="-62" dy="1.15em">Library</tspan></text><text class="pf-cm-label pf-cm-stand" transform="translate(492 373) rotate(-25) skewX(-25)">Allen</text><text class="pf-cm-label pf-cm-stand" transform="translate(663 284) rotate(-25) skewX(-25)">Peabody</text><text class="pf-cm-label pf-cm-lie" transform="translate(469 530) rotate(-25) skewX(35)">The Quad</text><text class="pf-cm-label pf-cm-lie pf-cm-street" dy=".36em" transform="matrix(1.023 -0.345 0.884 0.679 396 203)">Field House Dr</text></g></svg>
+<g class="pf-cm-labels"><use class="pf-cm-halo" href="#{{ uid }}-hill-name" filter="url(#{{ uid }}-halo)"/><text id="{{ uid }}-hill-name" class="pf-cm-label pf-cm-stand is-hill is-stack" transform="translate(389 283) rotate(-25) skewX(-25)"><tspan x="0" dy="-1.15em">Hill</tspan><tspan x="0" dy="1.15em">Memorial</tspan></text><text class="pf-cm-label pf-cm-stand is-stack" transform="translate(672 398) rotate(-25) skewX(-25)"><tspan x="-62" dy="-1.15em">Main</tspan><tspan x="-62" dy="1.15em">Library</tspan></text><text class="pf-cm-label pf-cm-stand" transform="translate(492 373) rotate(-25) skewX(-25)">Allen</text><text class="pf-cm-label pf-cm-stand" transform="translate(663 284) rotate(-25) skewX(-25)">Peabody</text><text class="pf-cm-label pf-cm-lie" transform="translate(469 530) rotate(-25) skewX(35)">The Quad</text><text class="pf-cm-label pf-cm-lie pf-cm-street" dy=".36em" transform="matrix(1.023 -0.345 0.884 0.679 396 203)">Field House Dr</text></g></svg>

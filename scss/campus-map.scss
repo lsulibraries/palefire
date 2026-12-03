@@ -149,6 +149,16 @@
 .pf-cm-label.is-hill {
   font-size: 24px;
   fill: var(--pf-cm-accent);
+  stroke: none;
+}
+
+// Hill's halo (build.js, the halo filter): a blurred copy of its block and
+// its name, widened 5 units and softened over about 12, in the ground's own
+// color, so the lines that run up to the gold fade out before they reach it
+// rather than stop at a hard edge. Hill's name lies on it instead of the
+// other names' hard stroke.
+.pf-cm-halo-ink {
+  flood-color: var(--pf-cm-surface);
 }
 
 .pf-cm-label.is-stack {
