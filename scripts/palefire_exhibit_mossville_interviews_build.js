@@ -132,12 +132,7 @@ const narrators = cards.map((c) => {
     const audio = fileFor(audioFiles, t.tape, transcript);
     const length = audio ? mp3Seconds(path.join(DIR, 'audio', audio)) : null;
     seconds += length || 0;
-    // What the page plays: the tape leveled as the exhibition's clips are
-    // (scripts/palefire_exhibit_media.py: -16 LUFS, AAC 64 kbps mono), named
-    // as that script names it. `audio` stays the original, which
-    // scripts/palefire_interviews_vtt.py times.
-    const stream = audio ? audio.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.m4a' : null;
-    const out = { tape: t.tape, seconds: length, audio, stream, transcript, summary: t.summary };
+    const out = { tape: t.tape, seconds: length, audio, transcript, summary: t.summary };
     if (t.with) {
       out.note = t.with;
     }
@@ -162,7 +157,6 @@ const data = {
   _about: 'Built by scripts/palefire_exhibit_mossville_interviews_build.js from the 2017 Mossville directory page; do not edit by hand.',
   files: 'https://lib.lsu.edu/sites/all/files/oralhistory/presentations/mossvilledirectory',
   summaries: 'https://lib.lsu.edu/sites/all/files/oralhistory/abstracts/mossville',
-  streams: 'https://lib.lsu.edu/sites/all/files/oralhistory/presentations/mossvilledirectory/audio-web',
   narrators,
 };
 fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
