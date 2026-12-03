@@ -1570,6 +1570,24 @@ HTML),
 <li>The resting photo is the Photo on the Hill Memorial term in Building spaces, so it can be changed there without any code. It loads only once the page has finished loading and the map is close, so it does not slow the page down.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Oral History on phones, no Latest episode row', <<<'HTML'
+<ul>
+<li>On phones, the Oral History homepage’s opening no longer shows the Latest episode row under the “Find us” map. The opening now goes straight from the map to the research paths.</li>
+<li>Every episode, the newest first, is still in the What Endures section further down the page. Tablets and larger screens keep the row.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: What Endures episodes play right on the page', <<<'HTML'
+<ul>
+<li>Clicking anywhere on an episode in the What Endures list now plays it in the small player at the foot of the screen. Before, the title opened the episode on SoundCloud.</li>
+<li>The round Play buttons at the end of each row are gone, since the whole row now plays. While an episode plays, its title turns gold with three small moving bars beside it.</li>
+<li>Listen on SoundCloud, under the list, still goes to every episode on SoundCloud.</li>
+</ul>
+HTML),
+  $text('Wed Dec 2: Oral History FAQs stay on the site', <<<'HTML'
+<ul>
+<li>The Oral History FAQs link in the Oral History footer now opens the Ask Us tab on the Oral History homepage, instead of sending people to a separate FAQ website.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

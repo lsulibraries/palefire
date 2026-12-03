@@ -34,11 +34,12 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
 
 // Every episode in one table: the list is the grid and each row a subgrid,
 // so the columns line up from row to row. Narrow: number, title (the date
-// and length under it), Play. From 44rem: number, title, date, length,
-// Play, each its own column.
+// and length under it). From 44rem: number, title, date, length, each its
+// own column. The title is the episode's Play (2026-12-02: was a link to
+// SoundCloud, with a round Play at the row's end).
 .pf-podcast__list {
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
   column-gap: 1rem;
   margin: 0;
   padding: 0;
@@ -64,6 +65,8 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
   margin: 0;
   padding: .875rem 0;
   border-bottom: 1px solid $pf-hairline;
+  // Holds the title's ::after, the row-wide target.
+  position: relative;
 }
 
 // Off its page (js/podcast.js pages the list with this class, not [hidden]).
@@ -93,23 +96,73 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
   min-width: 0;
 }
 
+// The title is a button (Play, in the docked player); its ::after covers
+// the row, so a click anywhere on it plays, and the focus ring is the
+// row's.
 .pf-podcast__row-title {
+  justify-self: start;
+  padding: 0;
+  font: inherit;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.35;
+  text-align: start;
   color: inherit;
-  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
   transition: color $pf-hover-out ease;
 
-  &:hover,
-  &:focus-visible {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .pf-podcast__row:hover &,
+  &:focus-visible,
+  &.is-playing {
     color: var(--pf-g-hover, var(--pf-exhibit-accent));
     transition-duration: $pf-hover-in;
   }
 
   &:focus-visible {
+    outline: 0;
+  }
+
+  &:focus-visible::after {
     outline: 2px solid var(--bs-body-color);
-    outline-offset: 3px;
+    outline-offset: -2px;
+  }
+}
+
+// Playing: three small bars after the title (still with reduced motion;
+// they move only where motion is allowed, further down).
+.pf-podcast__eq {
+  display: none;
+  gap: 2px;
+  align-items: end;
+  height: .75em;
+  margin-inline-start: .5rem;
+  vertical-align: baseline;
+
+  span {
+    width: 2px;
+    height: 100%;
+    background: currentColor;
+    transform-origin: bottom;
+  }
+
+  span:nth-child(2) {
+    height: 60%;
+  }
+
+  span:last-child {
+    height: 80%;
+  }
+
+  .is-playing & {
+    display: inline-flex;
   }
 }
 
@@ -135,7 +188,7 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
 
 @container pf-podcast (min-width: 44rem) {
   .pf-podcast__list {
-    grid-template-columns: 3rem minmax(0, 1fr) max-content max-content auto;
+    grid-template-columns: 3rem minmax(0, 1fr) max-content max-content;
     column-gap: $pf-podcast-gap;
   }
 
@@ -164,10 +217,6 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
     grid-column: 4;
     min-width: 3.5em;
     text-align: end;
-  }
-
-  .pf-podcast__row .pf-podcast__play {
-    grid-column: 5;
   }
 }
 
@@ -215,35 +264,6 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
   &:focus-visible {
     outline: 2px solid var(--bs-body-color);
     outline-offset: 3px;
-  }
-
-  &:has(.pf-podcast__play-text) {
-    gap: .625rem;
-    width: auto;
-    margin-top: .375rem;
-    padding: 0 1.25rem 0 1rem;
-  }
-}
-
-.pf-podcast__play-text {
-  font: var(--pf-mono-ui, .8125rem)/1 var(--pf-exhibit-mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.pf-podcast__row .pf-podcast__play {
-  color: var(--bs-body-color);
-  background: none;
-  // A round button, so a UI edge (3:1, about 3.8:1 on the dark swatch),
-  // not the soft hairline.
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 60%, transparent);
-
-  &:hover,
-  &:focus-visible,
-  &.is-playing {
-    color: var(--bs-body-bg);
-    background: var(--bs-body-color);
   }
 }
 
@@ -430,6 +450,16 @@ $pf-podcast-gap: clamp(1.25rem, 2.25vw, 2rem);
         }
       }
     }
+  }
+}
+
+// Phones: no Latest episode banner. The episodes' own section is further
+// down the page, each with its Play, so the hero keeps to the map and the
+// research paths. Important, as [hidden] is: the narrow cover's row rules
+// (_landing-features.scss) set display at a higher specificity.
+@media (max-width: 767.98px) {
+  .pf-hero-banners > .pf-hero-banner.pf-hero-banner--episode {
+    display: none !important;
   }
 }
 
@@ -1368,6 +1398,23 @@ $pf-cassette-dark: color-mix(in srgb, var(--bs-body-bg) 55%, #{$pf-cassette-ink}
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) .pf-podcast__row-title.is-playing .pf-podcast__eq span {
+    animation: pf-podcast-eq .9s ease-in-out infinite alternate;
+
+    &:nth-child(2) {
+      animation-delay: -.3s;
+    }
+
+    &:last-child {
+      animation-delay: -.6s;
+    }
+  }
+
+  @keyframes pf-podcast-eq {
+    from { transform: scaleY(.3); }
+    to { transform: scaleY(1); }
+  }
+
   html:not(.pf-a11y-motion) .pf-listen--podcast {
     .pf-listen__caption-text {
       transition: color .4s ease;

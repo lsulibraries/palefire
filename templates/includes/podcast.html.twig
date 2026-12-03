@@ -14,9 +14,10 @@
  * shows and the arrows stay hidden.
  *
  * Each row: its number (counted from the first episode, so the newest has
- * the highest; the feed's own episode numbers repeat and skip), the title (a link to the episode's SoundCloud page,
- * for its comments and sharing; the newest in gold, marked Latest), the
- * date, the length, and a round Play. Each row carries its episode's photo
+ * the highest; the feed's own episode numbers repeat and skip), the title,
+ * which is the episode's Play (the newest in gold, marked Latest; three
+ * small bars while it plays), the date and the length. The whole row is
+ * the button's target. Each row carries its episode's photo
  * and length (seconds) for js/podcast.js: pointed at, focused or playing,
  * the section's backdrop takes the photo, the cassette's tape the length,
  * the line under the cassette the photo's credit, and the head (in place of
@@ -28,7 +29,7 @@
  *
  * Under the list, Listen on SoundCloud: the account, as a button.
  *
- * Play opens the episode in the docked listening bar, the exhibitions' own
+ * Play (a row's title) opens the episode in the docked listening bar, the exhibitions' own
  * player (js/podcast.js); nothing loads from SoundCloud until then. Without
  * a pull yet: a link to the account only (with episodes, the section's own
  * "All episodes" link in its rule goes there).
@@ -41,16 +42,6 @@
  * - profile: the SoundCloud account's address.
  */
 #}
-{% macro play(episode, label) %}
-  <button type="button" class="pf-podcast__play" data-pf-podcast-src="{{ episode.mp3 }}" data-pf-podcast-title="{{ episode.title }}" data-pf-podcast-kicker="{{ episode.kicker }}"{% if episode.captions %} data-pf-podcast-captions="{{ episode.captions }}"{% endif %}>
-    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="pf-podcast__icon-play" d="M5 3.2v9.6L12.6 8z"/><path class="pf-podcast__icon-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/></svg>
-    {%- if label -%}
-      <span class="pf-podcast__play-text" aria-hidden="true">{{ 'Play'|t }} · {{ episode.time }}</span>
-    {%- endif -%}
-    <span class="visually-hidden" data-pf-podcast-state>{{ 'Play @title'|t({ '@title': episode.title }) }}</span>
-  </button>
-{% endmacro %}
-{% import _self as podcast %}
 {{ attach_library('palefire/podcast') }}
 <div class="pf-podcast" id="podcast">
   {% if latest %}
@@ -62,17 +53,22 @@
         <li class="pf-podcast__row{{ loop.first ? ' pf-podcast__row--latest' }}" data-pf-podcast-photo="{{ episode.cover }}" data-pf-podcast-length="{{ episode.length }}" data-pf-podcast-kicker="{{ num }} · {{ episode.month ?: episode.kicker }}" data-pf-podcast-about="{{ episode.body|first ?: episode.summary }}" data-pf-podcast-credits="{{ episode.credits }}" data-pf-podcast-credit="{{ episode.photo }}">
           <span class="pf-podcast__num" aria-hidden="true">{{ num }}</span>
           <div class="pf-podcast__row-text">
-            <a class="pf-podcast__row-title" href="{{ episode.link }}" target="_blank" rel="noopener">
-              {%- if loop.first -%}<span class="visually-hidden">{{ 'Latest episode:'|t }} </span>{%- endif -%}
-              {{- episode.title -}}
-              {%- if loop.first %} <span class="pf-podcast__new" aria-hidden="true">{{ 'Latest'|t }}</span>{% endif -%}
-              <span class="visually-hidden"> {{ '(on SoundCloud, opens in a new tab)'|t }}</span>
-            </a>
+            {# The title is the episode's Play, in the docked player
+               (js/podcast.js); the whole row is its target (::after).
+               SoundCloud is the Listen on SoundCloud button below. #}
+            <button type="button" class="pf-podcast__row-title" data-pf-podcast-src="{{ episode.mp3 }}" data-pf-podcast-title="{{ episode.title }}" data-pf-podcast-kicker="{{ episode.kicker }}"{% if episode.captions %} data-pf-podcast-captions="{{ episode.captions }}"{% endif %}>
+              <span class="visually-hidden" data-pf-podcast-state>{{ 'Play @title'|t({ '@title': episode.title }) }}</span>
+              {%- if loop.first %}<span class="visually-hidden">, {{ 'latest episode'|t }}</span>{% endif -%}
+              <span aria-hidden="true">
+                {{- episode.title -}}
+                {%- if loop.first %} <span class="pf-podcast__new">{{ 'Latest'|t }}</span>{% endif -%}
+                <span class="pf-podcast__eq"><span></span><span></span><span></span></span>
+              </span>
+            </button>
             <span class="pf-podcast__row-meta">
               <span class="pf-podcast__date">{{ episode.month ?: episode.kicker }}</span><span class="pf-podcast__sep" aria-hidden="true"> · </span><time class="pf-podcast__time" datetime="{{ episode.duration }}">{{ episode.time }}</time>
             </span>
           </div>
-          {{ podcast.play(episode, false) }}
         </li>
       {% endfor %}
     </ol>
