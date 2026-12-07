@@ -24,6 +24,14 @@
  * measured in the Grid; the List keeps that width until the page is
  * resized, and opened on the List the switch is as wide as its buttons.
  *
+ * A carousel's switch (Gallery / List on a default showcase, the Covers
+ * shelf and an embedded exhibitions band) stands on the section's index
+ * rule instead, as on Faculty Fellows: it moves into .pf-index-rule, and
+ * the rule's own link moves under the showcase (.pf-tiles__foot). Without
+ * this script the rule keeps its link and the carousel shows alone. A List
+ * longer than twelve rows (table[data-pf-fold]) opens on ten, with "Show
+ * all" beneath it (Drupal.palefireRowFold, js/row-fold.js).
+ *
  * Oral History's series (.pf-series__views, landing.html.twig) open
  * folded: two rows of the grid (four beside the tape deck, the stylesheet's
  * --pf-fold-rows), or eight of the list (twelve beside it), at the columns of the
@@ -66,10 +74,60 @@
   // The cards of a wrapper: a showcase's tiles, a reading list's covers.
   const itemsOf = (wrapper) => Array.from(wrapper.querySelectorAll('.pf-tiles__item, .pf-exhibit-group__grid > *'));
 
+  // Each wrapper's switch, which may stand on the section's rule (below),
+  // outside the wrapper.
+  const groups = new WeakMap();
+
   const set = (wrapper, view) => {
     wrapper.dataset.pfView = view;
-    wrapper.querySelectorAll('.pf-tiles__views [data-pf-view]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.pfView === view));
+    const group = groups.get(wrapper) || wrapper.querySelector('.pf-tiles__views');
+    if (group) {
+      group.querySelectorAll('[data-pf-view]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.pfView === view));
+      });
+    }
+  };
+
+  // A landing section's carousels (a showcase's Gallery shelf, the books,
+  // the exhibitions band): the switch stands on the section's index rule,
+  // at its right end, as Faculty Fellows' does, and the rule's link (All
+  // publications, See all) moves under the section, where it says what
+  // lies beyond the list. Not where the section has no rule. Without this
+  // script the rule keeps its link and there is no switch.
+  const CAROUSELS = '.pf-tiles--shelf, .pf-tiles--covers, .pf-showcase--embed';
+
+  const stand = (wrapper, group) => {
+    const inner = wrapper.matches(CAROUSELS) && wrapper.closest('.pf-section__inner');
+    const rule = inner && inner.querySelector(':scope > .pf-index-rule');
+    if (!rule) {
+      return false;
+    }
+    const link = rule.querySelector('.pf-index-rule__link');
+    if (link) {
+      const foot = document.createElement('p');
+      foot.className = 'pf-tiles__foot';
+      foot.append(link);
+      wrapper.after(foot);
+    }
+    group.classList.add('pf-index-rule__views');
+    rule.classList.add('pf-index-rule--views');
+    rule.append(group);
+    return true;
+  };
+
+  // A List's long table opens at ten rows (js/row-fold.js).
+  const foldTables = (wrapper) => {
+    if (!Drupal.palefireRowFold) {
+      return;
+    }
+    wrapper.querySelectorAll('table[data-pf-fold]').forEach((table) => {
+      const books = Boolean(table.closest('.pf-tiles--covers'));
+      Drupal.palefireRowFold(table, {
+        rows: () => Array.from(table.tBodies[0] ? table.tBodies[0].rows : []).filter((row) => !row.hidden),
+        label: (count) => books
+          ? Drupal.t('Show all @count books', { '@count': count })
+          : Drupal.t('Show all @count exhibitions', { '@count': count }),
+      });
     });
   };
 
@@ -276,10 +334,14 @@
         if (!group) {
           return;
         }
+        groups.set(wrapper, group);
         wrapper.dataset.pfViewReady = '';
         set(wrapper, stored(keyOf(wrapper)) || 'grid');
         group.hidden = false;
-        span(wrapper, group);
+        if (!stand(wrapper, group)) {
+          span(wrapper, group);
+        }
+        foldTables(wrapper);
         group.querySelectorAll('[data-pf-view]').forEach((button) => {
           button.addEventListener('click', () => change(wrapper, button.dataset.pfView));
         });

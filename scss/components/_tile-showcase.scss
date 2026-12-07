@@ -1643,63 +1643,130 @@ html.pf-a11y-motion .pf-tile-line:is(:hover, :focus-visible) .pf-tile-line__arro
   scroll-snap-align: start;
 }
 
-// Previous / Next: square buttons on the right, above the shelf. Wide, the
-// lede (at most 40rem) leaves room beside it, so they rise into its row,
-// level with its last line: the lede's bottom margin above the shelf.
+// The shelf's controls, under it (transport() in the template,
+// js/book-shelf.js): the exhibitions band's row, so every carousel on a
+// landing reads the same. The count of the cards in view over the end of
+// a progress line (the hairline, filled in the text color to the last of
+// them), then Previous / Next, square and joined, at the start. Hidden
+// (visibility) until the script is ready, so it holds its place; gone
+// (hidden) while the shelf fits.
 .pf-tiles__shelf-nav {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  visibility: hidden;
+
+  .is-shelf-ready > & {
+    visibility: visible;
+  }
 
   &[hidden] {
     display: none;
   }
 }
 
-@container pf-tiles (min-width: #{$pf-tile-break-wide}) {
-  .pf-tiles__shelf-nav {
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + clamp(1.5rem, 3vw, 2.5rem));
-    margin: 0;
+.pf-tiles__shelf-progress {
+  display: grid;
+  gap: .5rem;
+}
+
+.pf-tiles__shelf-count {
+  @extend %pf-landing-label;
+  justify-self: end;
+  margin: 0;
+  color: var(--pf-toc-color);
+  font-variant-numeric: tabular-nums;
+
+  span {
+    color: var(--pf-section-fg, var(--bs-body-color));
   }
 }
 
+.pf-tiles__shelf-meter {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: #{$pf-hairline};
+}
+
+.pf-tiles__shelf-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pf-section-fg, var(--bs-body-color));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+[dir="rtl"] .pf-tiles__shelf-fill {
+  transform-origin: right center;
+}
+
+.pf-tiles__shelf-browse {
+  display: flex;
+}
+
+// As the band's arrows (.pf-showcase__arrow): 3.5rem, the text color's
+// edge (wordless, so 3:1, WCAG 1.4.11), one shared line between the two;
+// text and fill swap on hover, the arrow steps its way.
 .pf-tiles__shelf-button {
   display: inline-grid;
+  flex: 0 0 auto;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
   padding: 0;
-  // Wordless, so the edge keeps 3:1 (WCAG 1.4.11), not the hairline.
-  border: 1px solid var(--pf-section-border, currentColor);
-  background: none;
-  color: var(--pf-index-muted);
+  border: 1px solid var(--pf-section-fg, var(--bs-body-color));
+  border-radius: 0;
+  background: transparent;
+  color: var(--pf-section-fg, var(--bs-body-color));
   cursor: pointer;
-  transition: color $pf-hover-out ease, border-color $pf-hover-out ease;
+  transition: color $pf-hover-out ease, background-color $pf-hover-out ease;
+
+  + .pf-tiles__shelf-button {
+    margin-inline-start: -1px;
+  }
 
   svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    transition: translate $pf-hover-out ease;
   }
 
   &:hover:not(:disabled) {
-    border-color: currentColor;
-    color: var(--pf-index-accent);
+    position: relative;
+    background: var(--pf-section-fg, var(--bs-body-color));
+    color: var(--pf-section-bg, var(--bs-body-bg));
     transition-duration: $pf-hover-in;
+
+    svg {
+      transition-duration: $pf-hover-in;
+    }
+  }
+
+  &[data-pf-shelf="prev"]:hover:not(:disabled) svg {
+    translate: -.1875rem 0;
+  }
+
+  &[data-pf-shelf="next"]:hover:not(:disabled) svg {
+    translate: .1875rem 0;
   }
 
   &:focus-visible {
-    outline: 3px solid var(--pf-index-accent);
-    outline-offset: 2px;
+    position: relative;
+    outline: 2px solid var(--pf-section-fg, var(--bs-body-color));
+    outline-offset: 3px;
   }
 
   // At the shelf's end: still there, so the pair doesn't jump.
   &:disabled {
     cursor: default;
-    opacity: 0.35;
+    opacity: .35;
   }
+}
+
+[dir="rtl"] .pf-tiles__shelf-button svg {
+  transform: scaleX(-1);
 }
 
 .pf-book {
@@ -2203,5 +2270,303 @@ html.pf-a11y-motion .pf-tiles--reveal .pf-tiles__item > :is(.pf-tile, .pf-tile-r
     .pf-tiles__list {
       --pf-gap: 1rem;
     }
+  }
+}
+
+// Gallery as one row (.pf-tiles--shelf: every default showcase, 2026-12-07).
+// The cards keep the Grid's columns of the moment (--pf-cols, a card a
+// column) and the row scrolls sideways as the books do: snapping, fading
+// at the side with more (.pf-tiles__shelf), the controls under it
+// (.pf-tiles__shelf-nav, js/book-shelf.js). The list's padding holds a
+// card's shadow and lift and a focus ring; the shelf reaches out by it, so
+// the first card still lines up with the heading. Five or fewer at five
+// across keep the Grid's row as it was (a leading card fills it), with no
+// controls. The phone's mosaic seams open to the gutter, as cards that
+// move should. List is unchanged.
+.pf-tiles--shelf[data-pf-view="grid"] .pf-tiles__list {
+  display: flex;
+  padding: 1rem .5rem 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: .5rem;
+  @include pf-thin-scrollbar;
+
+  > .pf-tiles__item {
+    position: relative;
+    flex: 0 0 calc((100cqi - (var(--pf-cols) - 1) * var(--pf-gap)) / var(--pf-cols));
+    scroll-snap-align: start;
+  }
+}
+
+@media (pointer: coarse) {
+  .pf-tiles--shelf[data-pf-view="grid"] .pf-tiles__list {
+    scroll-snap-type: x proximity;
+  }
+}
+
+.pf-tiles--shelf:not([data-pf-view="grid"]) .pf-tiles__shelf {
+  margin-inline: 0;
+}
+
+@container pf-tiles (min-width: 72rem) {
+  .pf-tiles--shelf[data-pf-view="grid"]:is([data-pf-count="1"], [data-pf-count="2"], [data-pf-count="3"], [data-pf-count="4"], [data-pf-count="5"]) .pf-tiles__list {
+    display: grid;
+    overflow: visible;
+  }
+}
+
+@container pf-tiles (width < 36rem) {
+  .pf-tiles--shelf.pf-tiles--masonry[data-pf-view="grid"] .pf-tiles__list {
+    --pf-gap: #{$pf-tile-grid-gap-narrow};
+  }
+}
+
+// Gallery / List on the section's index rule (js/tile-views.js moves it
+// there): Faculty Fellows' switch (_fellows-band.scss). It stands on the
+// rule's line at its right end, its words on the number's baseline; the
+// pressed one's 2px segment covers the line. It reaches up into the space
+// above the rule rather than making the rule taller. On phones the words
+// go (still each button's name) and the two icons share the end.
+.pf-index-rule__views {
+  display: flex;
+  align-self: flex-end;
+  margin: -1.25rem 0 -.625rem auto;
+}
+
+.pf-index-rule__views .pf-tiles__view {
+  position: relative;
+  align-items: flex-end;
+  min-height: 2.75rem;
+  padding: 0 .875rem .625rem;
+  border-bottom: 0;
+  box-shadow: none;
+  color: var(--pf-toc-color);
+
+  &:last-child {
+    padding-inline-end: 0;
+  }
+
+  svg {
+    margin-bottom: .125rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--pf-section-fg, var(--bs-body-color));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  &:last-child::before {
+    inset-inline-end: 0;
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--pf-section-fg, var(--bs-body-color));
+    box-shadow: none;
+  }
+
+  &[aria-pressed="true"]::before {
+    transform: scaleX(1);
+  }
+}
+
+[dir="rtl"] .pf-index-rule__views .pf-tiles__view::before {
+  transform-origin: right;
+}
+
+@include media-breakpoint-down(sm) {
+  .pf-index-rule__views .pf-tiles__view {
+    justify-content: center;
+    width: 2.75rem;
+    padding-inline: 0;
+
+    span {
+      @include visually-hidden;
+    }
+  }
+}
+
+// The rule's link, moved under the section (js/tile-views.js): what lies
+// beyond the list, in the rule's own voice, at the start.
+.pf-tiles__foot {
+  margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
+
+  .pf-index-rule__link {
+    margin: 0;
+  }
+}
+
+// The two views of the books and of the exhibitions band: the shelf (or
+// band) in Gallery, the table in List. Without the script, only the shelf.
+.pf-tiles--covers[data-pf-view="list"] > :is(.pf-tiles__shelf, .pf-tiles__shelf-nav),
+.pf-showcase--embed[data-pf-view="list"] > .pf-showcase__carousel,
+.pf-tiles--covers:not([data-pf-view="list"]) > .pf-tiles__table-wrap,
+.pf-showcase--embed:not([data-pf-view="list"]) > .pf-showcase-list--embed {
+  display: none;
+}
+
+.pf-showcase-list.pf-showcase-list--embed {
+  padding: 0;
+}
+
+// The books' List: the Exhibitions page's table (.pf-showcase-list__table)
+// in the section's colors: the year in mono, the title in the text color
+// at 500 (its subtitle under it, muted), author and publisher; a hairline
+// under each row. On phones each book is a block: year over the title,
+// author and publisher under it.
+.pf-tiles__table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--pf-section-fg, var(--bs-body-color));
+
+  :is(th, td) {
+    padding: 1.125rem 1.5rem 1.125rem 0;
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid #{$pf-hairline};
+  }
+
+  :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  thead th {
+    @extend %pf-landing-label;
+    padding-block: 0 .75rem;
+    color: var(--pf-toc-color);
+  }
+}
+
+td.pf-tiles__table-year {
+  @extend %pf-landing-label;
+  width: 5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th.pf-tiles__table-year {
+  width: 5rem;
+}
+
+.pf-tiles__table-name {
+  width: 40%;
+
+  a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+    transition: text-decoration-color $pf-hover-out ease;
+
+    &:hover,
+    &:focus-visible {
+      color: inherit;
+      text-decoration-color: currentColor;
+      transition-duration: $pf-hover-in;
+    }
+  }
+}
+
+.pf-tiles__table-sub {
+  display: block;
+  margin-top: .25rem;
+  color: var(--pf-section-muted, var(--bs-secondary-color));
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+
+@container pf-tiles (width < 48rem) {
+  .pf-tiles__table {
+    thead {
+      @include visually-hidden;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .25rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #{$pf-hairline};
+    }
+
+    tbody :is(th, td) {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    tbody td:nth-child(n + 3) {
+      color: var(--pf-section-muted, var(--bs-secondary-color));
+      font-size: .9375rem;
+    }
+  }
+}
+
+// Long lists (js/row-fold.js): past twelve rows, ten show and then "Show
+// all 33 books", a secondary button (the 9% plate, no line), with "Showing
+// 10 of 33" beside it. The rows it opens rise in one after another (none
+// with reduced motion). Print shows every row and no button.
+[data-pf-fold] tr.is-folded {
+  display: none;
+}
+
+[data-pf-fold] tr.is-unfolding {
+  animation: pf-row-in .45s cubic-bezier(.22, 1, .36, 1) calc(var(--pf-fold-i, 0) * 40ms) backwards;
+}
+
+@keyframes pf-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(.5rem);
+  }
+}
+
+.pf-row-fold {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-top: 1.5rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pf-row-fold__button {
+  @extend %pf-button-secondary;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+}
+
+.pf-row-fold__tally {
+  @extend %pf-landing-label;
+  margin: 0;
+  color: var(--pf-toc-color);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pf-fold] tr.is-unfolding {
+    animation: none;
+  }
+}
+
+@media print {
+  [data-pf-fold] tr.is-folded {
+    display: table-row;
+  }
+
+  .pf-row-fold {
+    display: none;
   }
 }

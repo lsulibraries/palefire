@@ -1679,6 +1679,16 @@ HTML),
 <li>Dated events without a picture keep the same text size however wide they hang, so they never stand taller than the pictures in their row.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Every carousel on the Special Collections page works the same way', <<<'HTML'
+<ul>
+<li>Beyond the Basics, Faculty Fellows, Written at Hill and Off the Walls, Online now share one set of controls under each row: how many are in view, such as “1–4 / 33”, over a thin line that fills as you go, then the previous and next arrows. Before, each section put its arrows somewhere else.</li>
+<li>Beyond the Basics is now a row you scroll sideways too, like the others, instead of a tall grid. Any default Tile showcase on the site does the same; one with five cards or fewer still shows them all at once on a wide screen.</li>
+<li>The Gallery and List buttons sit at the right of each section’s top line, as on Faculty Fellows. Written at Hill and Off the Walls, Online gain a List: every book with its year, author and publisher, or every exhibition with its year and summary.</li>
+<li>A list longer than 12 shows its first 10 with a “Show all” button, so the page does not grow all at once; “Show fewer” folds it again. The Faculty Fellows list does the same.</li>
+<li>Links such as “All publications” and “See all” now sit under the carousel. The Explore guides link in Beyond the Basics went to a page that does not exist and is removed (a content change, run on the server).</li>
+<li>The background pictures and the look of Faculty Fellows and Off the Walls, Online are unchanged.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

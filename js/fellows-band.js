@@ -100,6 +100,16 @@
       return shown;
     };
 
+    // Over twelve rows (All), the list opens at ten with "Show all"
+    // (js/row-fold.js); a year's few rows show whole.
+    const table = root.querySelector('[data-pf-fold]');
+    const folded = table && Drupal.palefireRowFold
+      ? Drupal.palefireRowFold(table, {
+        rows: () => rows.filter((row) => !row.hidden),
+        label: (count) => Drupal.t('Show all @count fellows', { '@count': count }),
+      })
+      : null;
+
     const filterRows = (key) => {
       state.filter = key;
       let n = 0;
@@ -107,6 +117,9 @@
         row.hidden = key !== 'all' && row.dataset.cohort !== key;
         n += row.hidden ? 0 : 1;
       });
+      if (folded) {
+        folded.refresh();
+      }
       return n;
     };
 

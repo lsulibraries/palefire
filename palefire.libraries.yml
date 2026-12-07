@@ -260,6 +260,15 @@ tile-views:
   dependencies:
     - core/drupal
     - core/once
+    - palefire/row-fold
+
+# A List view's long table opens at ten rows with "Show all". Used by
+# tile-views (the books' list) and fellows-band (the fellows' list).
+row-fold:
+  js:
+    js/row-fold.js: {}
+  dependencies:
+    - core/drupal
 
 # Oral History's series: the tape deck held beside them on wide screens.
 # Attached by includes/landing.html.twig with the series.
@@ -593,6 +602,7 @@ fellows-band:
     - core/drupal
     - core/once
     - palefire/exhibit-showcase
+    - palefire/row-fold
 
 # Site footer (includes/footer.html.twig): starts the footer's LibCal hours
 # once it nears the viewport. Attached by page.html.twig on every page.

@@ -589,6 +589,53 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   --pf-showcase-col: 0px;
 }
 
+// A band in a section (Off the Walls, Online; Oral History's Showcase;
+// Faculty Fellows): from lg the arrows and Next sit under the wall label,
+// so they never move while browsing, and the shown one's button (Enter,
+// or a fellow's) under the canvases, at the end: one order for every
+// carousel on a landing (the shelves' arrows sit at the start too). The
+// summary spans the band's columns (a subgrid both ways) to reach there;
+// it lets clicks through to the rail it lies over, its parts take them.
+// One column keeps the band's order: every summary shares one cell, so
+// the arrows below stay put there too. The Exhibitions page's own band
+// keeps Enter under the label.
+@include media-breakpoint-up(lg) {
+  .pf-showcase--embed .pf-showcase__carousel {
+    .pf-showcase__browse {
+      grid-column: 1 / span 2;
+    }
+
+    .pf-showcase__summaries {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .pf-showcase__summary {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      pointer-events: none;
+
+      > * {
+        pointer-events: auto;
+      }
+    }
+
+    .pf-showcase__label {
+      grid-column: 1 / span 2;
+    }
+
+    .pf-showcase__actions {
+      grid-column: 3 / -1;
+      justify-content: flex-end;
+
+      > .pf-exhibit-button {
+        flex: 0 1 auto;
+        min-width: min(100%, 20rem);
+      }
+    }
+  }
+}
+
 // On a cover the label is black on white (21:1) whatever the page.
 .pf-showcase__ribbon {
   position: absolute;

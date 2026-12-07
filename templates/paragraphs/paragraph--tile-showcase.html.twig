@@ -98,6 +98,50 @@
     </span>
   </span>
 {% endmacro %}
+{# Gallery / List (js/tile-views.js, which shows it, keeps the pick and, in
+   a numbered section, stands it on the section's index rule, as Faculty
+   Fellows has it). The buttons' keys stay grid / list, the picks already
+   saved in visitors' browsers. #}
+{% macro views() %}
+  {% set views = {
+    grid: { label: 'Gallery'|t, icon: '<rect x="7" y="4" width="10" height="16"/><path d="M3 6v12M21 6v12"/>' },
+    list: { label: 'List'|t, icon: '<path d="M3 5h18M3 12h18M3 19h18"/>' },
+  } %}
+  <div class="pf-tiles__views" role="group" aria-label="{{ 'Show as'|t }}" hidden>
+    {% for key, view in views %}
+      <button type="button" class="pf-tiles__view" data-pf-view="{{ key }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ view.icon|raw }}</svg>
+        <span>{{ view.label }}</span>
+      </button>
+    {% endfor %}
+  </div>
+{% endmacro %}
+{# A shelf's controls, under it: the exhibitions band's row (the count over
+   the end of a progress line, then the joined arrows at the start), kept by
+   js/book-shelf.js, which hides it when the shelf doesn't overflow. Until
+   the script runs it holds its place unseen (visibility), so nothing
+   moves when it appears. The count, "1–4 / 9", is the cards in view.
+   - id: the shelf's list, which the buttons control.
+   - total: how many cards.
+   - prev, next: the buttons' names ("Previous books").
+   - group: the pair's name ("Scroll the books"). #}
+{% macro transport(id, total, prev, next, group) %}
+  <div class="pf-tiles__shelf-nav" data-pf-shelf-nav>
+    <div class="pf-tiles__shelf-progress" aria-hidden="true">
+      <p class="pf-tiles__shelf-count"><span data-pf-shelf-range>1</span> / {{ total }}</p>
+      <span class="pf-tiles__shelf-meter"><span class="pf-tiles__shelf-fill" data-pf-shelf-meter></span></span>
+    </div>
+    <div class="pf-tiles__shelf-browse" role="group" aria-label="{{ group }}">
+      {% for dir, label in { prev: prev, next: next } %}
+        <button type="button" class="pf-tiles__shelf-button" data-pf-shelf="{{ dir }}" aria-controls="{{ id }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ dir == 'prev' ? 'M20 12H5M11 6l-6 6 6 6' : 'M4 12h15M13 6l6 6-6 6' }}"/></svg>
+          <span class="visually-hidden">{{ label }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-pf-shelf-live></p>
+  </div>
+{% endmacro %}
 {% if layout == 'ask' %}
   {# Ask Special Collections: FAQs and the question form, not cards. #}
   {% include '@palefire/includes/ask-special.html.twig' %}
@@ -105,14 +149,48 @@
   {# Every item an online exhibition (Showcase on Oral History's homepage,
      Off the Walls, Online on Special Collections'): the Exhibitions page's
      band, under the section's own heading, so each title is an <h3>. Its faded plate fills the section
-     (_exhibit-showcase.scss, .pf-section--exhibitions). #}
-  <div{{ attributes.addClass('pf-showcase', 'pf-showcase--embed') }} data-pf-showcase data-toc-skip>
+     (_exhibit-showcase.scss, .pf-section--exhibitions).
+     Gallery / List (js/tile-views.js, its own pick: data-pf-views): List
+     is the Exhibitions page's table of them (includes/exhibit-showcase),
+     year, exhibition and summary; every one here is online, so no Kind.
+     The table is the visitor's second way in: without the script only the
+     band shows. The section's rule link ("See all", physical shows too)
+     moves under it (.pf-tiles__foot). #}
+  {{ attach_library('palefire/tile-views') }}
+  <div{{ attributes.addClass('pf-showcase', 'pf-showcase--embed') }} data-pf-showcase data-toc-skip data-pf-views="pf-band-view">
+    {{ _self.views() }}
     {% include '@palefire/includes/exhibit-carousel.html.twig' with {
       items: exhibitions,
       id: carousel_id,
       label: 'Exhibitions'|t,
       heading: 'h3',
     } only %}
+    <div class="pf-showcase-list pf-showcase-list--embed">
+      <table class="pf-showcase-list__table" data-pf-fold>
+        <caption class="visually-hidden">{{ 'Exhibitions'|t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="pf-showcase-list__year">{{ 'Year'|t }}</th>
+            <th scope="col">{{ 'Exhibition'|t }}</th>
+            <th scope="col">{{ 'Summary'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ex in exhibitions %}
+            <tr class="pf-showcase-list__row">
+              <td class="pf-showcase-list__year">{{ ex.year ?: '—' }}</td>
+              <th scope="row" class="pf-showcase-list__name">
+                <a class="pf-showcase-list__link" href="{{ ex.url }}">{{ ex.title }}</a>
+              </th>
+              <td class="pf-showcase-list__summary">
+                {% if ex.subtitle %}<p class="pf-showcase-list__subtitle">{{ ex.subtitle }}</p>{% endif %}
+                {% if ex.blurb %}<p class="pf-showcase-list__blurb">{{ ex.blurb }}</p>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 {% elseif layout == 'fellows' and fellows %}
   {# Faculty Fellows: one exhibitions band per cohort, a cohort scale and
@@ -132,22 +210,20 @@
      title names the link. Not headings: thirty would bury the page's
      outline; the list and its section heading name the shelf. The shelf scrolls sideways inside the section's
      gutters, fading out at the side with more books (data-pf-at:
-     start, middle, end or none, kept by js/book-shelf.js, which also shows
-     the Previous / Next buttons when it overflows). The buttons come first:
-     wide, they sit beside the lede, above the shelf. Not in "On this page"
-     (no data-toc): thirty books would crowd the section's own entry. #}
+     start, middle, end or none, kept by js/book-shelf.js, which also keeps
+     the controls under it: transport()). Not in "On this page"
+     (no data-toc): thirty books would crowd the section's own entry.
+     Gallery / List (js/tile-views.js, its own pick: data-pf-views): List
+     is a table, newest first: year, book (its subtitle under), author,
+     publisher, read from the imprint ("LSU Press, 2025"). Over twelve
+     rows it opens at ten (js/row-fold.js). Without the script only the
+     shelf shows. #}
   {{ attach_library('palefire/tile-reveal') }}
   {{ attach_library('palefire/book-shelf') }}
+  {{ attach_library('palefire/tile-views') }}
   {% set shelf_id = 'pf-shelf-' ~ (paragraph.id() ?: random()) %}
-  <div{{ attributes.addClass('pf-tiles', 'pf-tiles--covers') }} data-toc-skip>
-    <div class="pf-tiles__shelf-nav" role="group" aria-label="{{ 'Scroll the books'|t }}" hidden>
-      {% for dir, label in { prev: 'Previous books'|t, next: 'Next books'|t } %}
-        <button type="button" class="pf-tiles__shelf-button" data-pf-shelf="{{ dir }}" aria-controls="{{ shelf_id }}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ dir == 'prev' ? 'M20 12H5M11 6l-6 6 6 6' : 'M4 12h15M13 6l6 6-6 6' }}"/></svg>
-          <span class="visually-hidden">{{ label }}</span>
-        </button>
-      {% endfor %}
-    </div>
+  <div{{ attributes.addClass('pf-tiles', 'pf-tiles--covers') }} data-toc-skip data-pf-views="pf-books-view">
+    {{ _self.views() }}
     <div class="pf-tiles__shelf" data-pf-at="start">
       <ul class="pf-tiles__list" id="{{ shelf_id }}" role="list">
         {% for book in books %}
@@ -188,12 +264,47 @@
         {% endfor %}
       </ul>
     </div>
+    {{ _self.transport(shelf_id, books|length, 'Previous books'|t, 'Next books'|t, 'Scroll the books'|t) }}
+    <div class="pf-tiles__table-wrap">
+      <table class="pf-tiles__table" data-pf-fold>
+        <caption class="visually-hidden">{{ 'Books, newest first'|t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="pf-tiles__table-year">{{ 'Year'|t }}</th>
+            <th scope="col">{{ 'Book'|t }}</th>
+            <th scope="col">{{ 'Author'|t }}</th>
+            <th scope="col">{{ 'Publisher'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in books %}
+            {% set imprint = book.imprint|split(', ') %}
+            {% set year = imprint|length > 1 and imprint|last matches '/^[0-9]{4}$/' ? imprint|last : '' %}
+            <tr>
+              <td class="pf-tiles__table-year">{{ year ?: '—' }}</td>
+              <th scope="row" class="pf-tiles__table-name">
+                {% if book.url %}
+                  <a href="{{ book.url }}">{{ book.title }}</a>
+                {% else %}
+                  {{ book.title }}
+                {% endif %}
+                {% if book.subtitle %}
+                  <span class="pf-tiles__table-sub">{{ book.subtitle }}</span>
+                {% endif %}
+              </th>
+              <td>{{ book.author }}</td>
+              <td>{{ year ? imprint|slice(0, imprint|length - 1)|join(', ') : book.imprint }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 {% elseif tiles %}
   {# Scroll-in animation, as on the concept page, once per page load
      (skipped for reduced motion). #}
   {{ attach_library('palefire/tile-reveal') }}
-  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : []) %}
+  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : []) %}
   <div{{ attributes.addClass(tiles_classes) }} data-toc-skip{% if layout == 'masonry' %} data-pf-view="grid" data-pf-count="{{ tiles|length }}"{% endif %}>
     {% if layout == 'index' %}
       <ol class="pf-tiles__list" role="list">
@@ -265,20 +376,15 @@
         </div>
       {% endif %}
     {% elseif layout == 'masonry' %}
+      {# Gallery is one row that scrolls sideways (.pf-tiles--shelf), the
+         books' shelf and controls (js/book-shelf.js, transport()); a row
+         that fits shows no controls. List is unchanged. #}
       {{ attach_library('palefire/tile-views') }}
-      {% set views = {
-        grid: { label: 'Grid'|t, icon: '<rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/>' },
-        list: { label: 'List'|t, icon: '<path d="M3 5h18M3 12h18M3 19h18"/>' },
-      } %}
-      <div class="pf-tiles__views" role="group" aria-label="{{ 'Show as'|t }}" hidden>
-        {% for key, view in views %}
-          <button type="button" class="pf-tiles__view" data-pf-view="{{ key }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ view.icon|raw }}</svg>
-            <span>{{ view.label }}</span>
-          </button>
-        {% endfor %}
-      </div>
-      <ul class="pf-tiles__list" role="list">
+      {{ attach_library('palefire/book-shelf') }}
+      {% set shelf_id = 'pf-cards-' ~ (paragraph.id() ?: random()) %}
+      {{ _self.views() }}
+      <div class="pf-tiles__shelf" data-pf-at="start">
+      <ul class="pf-tiles__list" id="{{ shelf_id }}" role="list">
         {% for tile in tiles %}
           <li class="pf-tiles__item" data-toc data-toc-label="{{ tile.title }}">
             <a class="pf-tile pf-tile--banner{{ tile.image ? '' : ' pf-tile--no-image' }}{{ tile.whole ? ' pf-tile--whole' }}" href="{{ tile.url }}">
@@ -295,6 +401,8 @@
           </li>
         {% endfor %}
       </ul>
+      </div>
+      {{ _self.transport(shelf_id, tiles|length, 'Previous cards'|t, 'Next cards'|t, 'Scroll the cards'|t) }}
     {% else %}
       <ul class="pf-tiles__list" role="list">
         {% for tile in tiles %}

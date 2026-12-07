@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel controls plan</title>
+<meta name="claude:search" content="A plan and working mockup that gives four landing-page sections one shared set of carousel controls: a header rule that holds a gallery and list switch, and a transport bar under each carousel with arrows, what comes next, a count and a progress line. It compares today's layout of each section with the proposed one, then shows two live demos, a card shelf and a single-item stage.">
+<style>
+/* VOICE: a museum's internal design memo: calm, exact, few words.
+   IDEA: a gallery's wall label system: one place for what it is, one place for where you are.
+   PICTURE: side-by-side wireframes of sections 5-8 (today / proposed), then two live carousels.
+   COLOUR and TYPE: Palefire's dark section ground, near-white ink, gray secondary, gold index; Roboto + Roboto Mono labels.
+   LAYOUT: one column to 1240px; comparisons in a two-up grid that stacks under 760px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f8f7f9,#2e2b30);--ink:light-dark(#18120d,#f8f7f9);--mute:light-dark(#57525b,#b7b3ba);
+  --hair:light-dark(rgba(24,18,13,.2),rgba(248,247,249,.2));--field:light-dark(#57525b,#b7b3ba);
+  --plate:light-dark(rgba(24,18,13,.09),rgba(248,247,249,.09));--gold:light-dark(#7a5c12,#e6c66f);
+  --card:light-dark(#e9e6ec,#3b373e);--card2:light-dark(#dcd8e0,#46414a);--warn:light-dark(#a33a1e,#f0a58c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.mono{font-family:"Roboto Mono",Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}.lede{color:var(--mute);font-size:17px}
+section{padding-block:40px;border-top:1px solid var(--hair)}
+a{color:inherit}
+/* Index rule */
+.rule{display:flex;align-items:center;gap:16px;min-height:44px;border-bottom:1px solid var(--hair);margin-bottom:28px}
+.rule .n{color:var(--gold)}.rule .l{color:var(--mute)}.rule .sp{flex:1}
+.rule .link{color:var(--ink);text-decoration:none;white-space:nowrap}.rule .link:hover{text-decoration:underline}
+.views{display:flex}.views button{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);cursor:pointer;font:inherit}
+.views button[aria-pressed=true]{color:var(--ink);border-bottom-color:currentColor}
+.views svg{width:18px;height:18px}
+.divider{width:1px;height:20px;background:var(--hair)}
+/* Transport */
+.transport{margin-top:28px}
+.meter{height:1px;background:var(--hair);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.prog{display:grid}.prog .count{justify-self:end;margin:0 0 10px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-top:24px}
+.trow .cta{margin:0 0 0 auto;min-height:56px;min-width:min(100%,20rem);justify-content:space-between}
+.arrows{display:flex}
+.arrows button{width:56px;height:56px;display:grid;place-items:center;background:none;border:1px solid var(--field);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.arrows button+button{margin-left:-1px}.arrows button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:22px;height:22px}
+.upnext{display:flex;flex-direction:column;line-height:1.3}.upnext .mono{color:var(--mute);font-size:11px}
+.count{color:var(--mute);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Comparisons */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.panel{border:1px solid var(--hair);padding:16px}
+.panel .tag{color:var(--mute);margin-bottom:12px;display:block}
+.panel.now .tag{color:var(--warn)}
+.wf{font-size:11px;color:var(--mute)}
+.wf .r{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--hair);padding-bottom:6px;margin-bottom:10px}
+.wf .r .g{color:var(--gold)}.wf .sp{flex:1}
+.wf .t{height:10px;width:45%;background:var(--ink);opacity:.8;margin-bottom:6px}
+.wf .s{height:6px;width:70%;background:var(--mute);opacity:.5;margin-bottom:12px}
+.wf .row{display:flex;gap:6px}.wf .c{flex:1;aspect-ratio:3/4;background:var(--card)}
+.wf .stage{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wf .stage .c{aspect-ratio:4/3}
+.wf .txt div{height:6px;background:var(--mute);opacity:.4;margin-bottom:6px}
+.wf .cta{height:16px;width:70%;background:var(--card2);margin-top:10px}
+.wf .m{height:1px;background:var(--hair);margin-top:12px;position:relative}.wf .m:after{content:"";position:absolute;left:0;top:0;height:1px;width:25%;background:var(--ink)}
+.wf .tr{display:flex;align-items:center;gap:4px;margin-top:8px}
+.wf .b{width:16px;height:16px;border:1px solid var(--field);flex:none}
+.wf .hot{outline:2px dashed var(--warn);outline-offset:2px}
+.wf .tog{display:flex;gap:4px}.wf .tog span{border-bottom:1px solid var(--ink);padding:0 2px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+/* Live demos */
+.shelf{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:4px}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>li{flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;list-style:none}
+.shelf,.list{margin:0;padding-left:0}
+.tile{display:block;text-decoration:none}
+.tile .img{aspect-ratio:4/5;background:linear-gradient(160deg,var(--card2),var(--card));display:flex;align-items:flex-end;padding:16px;font-size:19px;font-weight:500;line-height:1.2}
+.tile .k{display:block;margin-top:10px;color:var(--mute)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);list-style:none}
+.list li .mono{color:var(--mute)}
+.stagewrap{overflow:hidden}
+.slides{display:flex;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.slide h3{font-size:30px;font-weight:500;line-height:1.1;color:var(--gold)}
+.slide .pic{aspect-ratio:16/10;background:linear-gradient(140deg,var(--card2),var(--card))}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;background:var(--plate);color:var(--ink);text-decoration:none;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+code{font-family:"Roboto Mono",Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+ol li,ul li{margin-bottom:8px;max-width:72ch}
+.scroll{overflow-x:auto}
+@media(max-width:1023px){.shelf>li{flex-basis:calc((100% - 40px)/3)}}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.shelf>li{flex-basis:calc((100% - 20px)/2)}.slide{grid-template-columns:minmax(0,1fr);gap:20px}.slide .pic{order:-1}}
+@media(max-width:599px){.trow .cta{flex-basis:100%;margin:0}.shelf>li{flex-basis:82%}.views span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.views button{width:44px;justify-content:center;padding:0}.upnext{display:none}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;text-decoration:none;color:var(--ink)}.more:hover{text-decoration:underline}
+.books .img.cover{aspect-ratio:2/3;background:linear-gradient(160deg,hsl(var(--h) 22% 42%),hsl(var(--h) 18% 26%));color:#f8f7f9;font-size:16px}
+.tile .bk{display:block;margin-top:10px;font-weight:500;line-height:1.25}.tile .bk+.k{margin-top:2px;font-size:14px}
+.books>li{flex-basis:calc((100% - 80px)/5)}@media(max-width:1023px){.books>li{flex-basis:calc((100% - 40px)/3)}}@media(max-width:760px){.books>li{flex-basis:calc((100% - 20px)/2)}}@media(max-width:599px){.books>li{flex-basis:62%}}
+.showmore{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border:0;background:var(--plate);color:var(--ink);font:700 12px/1 "Roboto Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.showmore:hover{background:var(--ink);color:var(--bg)}
+.showmore+.live+.more,.showmore~.more{display:flex;width:fit-content}
+.extra.in tr{animation:rowin .4s cubic-bezier(.2,.7,.2,1) both}.extra.in tr:nth-child(n+4){animation-delay:.06s}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.extra.in tr{animation:none}.slides,.meter i,.arrows button{transition:none}.shelf{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>One place to switch the view, one place to move through it</h1>
+  <p class="lede">Sections 5–8 of <a href="https://lib.lsu.edu/v2/special">/v2/special</a> each put their controls somewhere different. The proposal: the <strong>index rule</strong> carries what the section is and how to see it (number, label, Gallery / List); a single <strong>transport bar</strong> directly under the track carries where you are (arrows, what’s next, count, progress line). Same order, same size, same distance from the content, in every carousel.</p>
+
+  <section aria-labelledby="today">
+    <h2 id="today">Today vs. proposed</h2>
+    <p class="lede">Measured on the live page at 1024px. Red dashes mark controls that move from section to section.</p>
+    <div id="cmps"></div>
+  </section>
+
+  <section aria-labelledby="demo5">
+    <div class="rule mono"><span class="n">05</span><span class="l">Go deeper</span><span class="sp"></span><div class="views" role="group" aria-label="Show Beyond the Basics as" data-views></div></div>
+    <h2 id="demo5">Beyond the Basics</h2>
+    <p class="lede">Live demo, shelf type: Gallery is a one-row carousel; List shows every guide and drops the transport. The switch replaces “Explore guides”, which points to a 404 today.</p>
+    <div id="s5"></div>
+  </section>
+
+  <section aria-labelledby="demo7">
+    <div class="rule mono"><span class="n">07</span><span class="l">In print</span><span class="sp"></span><div class="views" role="group" aria-label="Show Written at Hill as" data-views></div></div>
+    <h2 id="demo7">Written at Hill</h2>
+    <p class="lede">Live demo, shelf type with book covers. List is a table of the 33 books, newest first, each linked to the catalog; it opens at 10 with “Show all 33 books”. The research guide also lists articles and book chapters, which the shelf doesn’t hold, so “All publications” moves to the foot of the List as a pointer to those.</p>
+    <div id="s7"></div>
+  </section>
+
+  <section aria-labelledby="demo8">
+    <div class="rule mono"><span class="n">08</span><span class="l">From the galleries</span><span class="sp"></span><div class="views" role="group" aria-label="Show Off the Walls, Online as" data-views></div></div>
+    <h2 id="demo8">Off the Walls, Online</h2>
+    <p class="lede">Live demo, stage type: one exhibition at a time, with section 6’s row: arrows and Next at the left, Enter at the right, the count over the end of the progress line. The stage here is a wireframe: the real band keeps its faded picture, canvases and summary. List is the Exhibitions page’s table (year, exhibition, summary) for the online exhibitions; physical shows live only on the Exhibitions page, so “See all” moves to the foot of the List. Section 6 works the same, with its cohort tabs above.</p>
+    <div id="s8"></div>
+  </section>
+
+  <section aria-labelledby="spec">
+    <h2 id="spec">The rules</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Part</th><th>Where</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>Index rule</td><td>Section top, on the hairline</td><td>Number and label left, Gallery / List switch right, in every section from 5 to 8. No see-all links on the rule. Under 600px the switch goes icon-only (44px, labeled for screen readers).</td></tr>
+        <tr><td>Track</td><td>Under the heading and lede</td><td>Native horizontal scroller with scroll snap (shelves: 5, 7) or the existing showcase stage (one item: 6, 8). Swipe, arrow keys and the buttons all move it.</td></tr>
+        <tr><td>Transport</td><td>Under the track, full content width</td><td>Section 6’s row as it is today: the count (<code>03 / 12</code>, or <code>1–4 / 33</code> on shelves) over the end of a hairline progress line; under it, the joined 56px arrows and “Next · title” (stage only) at the left, the item’s action slab at the right (stage only).</td></tr>
+        <tr><td>Primary action</td><td>Right end of the transport</td><td>“Enter the exhibition” and “Read about the fellowship” stay where 6 has them: the slab as tall as the arrows, changing with the slide.</td></tr>
+        <tr><td>List view</td><td>Replaces the track</td><td>Every item at once, the transport hidden. A table where items have dates and makers (7, 8, and 6 as now), a plain list for guides (5). Lists over 12 rows open at 10 with a <em>Show all 33 books</em> button (see below). When the source holds more than the section (articles, physical exhibitions), one quiet link at the foot of the List says what and where. The pick is remembered, as <code>tile-views.js</code> does now.</td></tr>
+        <tr><td>Long lists</td><td>Foot of the List, above the foot link</td><td>Over 12 rows: show 10 and a secondary button (9% plate, no line) naming the count, “Show all 33 books”. One click shows every row (fade in, none under reduced motion), focus moves to row 11, a polite live line says “Showing all 33 books”. The button becomes “Show fewer”, which scrolls back to the list’s top if it’s above the screen. Not remembered between visits. No-JS and print show everything. Today that means 6 (All, 24) and 7 (33); 5 (5) and 8 (12) never get it.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Ctrl+F can’t find rows hidden this way. <code>hidden="until-found"</code> would fix that for plain lists, but Chrome doesn’t collapse a table body with it, and Bootstrap’s <code>[hidden]{display:none!important}</code> overrides it anyway, so the tables use plain <code>hidden</code>.</p>
+  </section>
+
+  <section aria-labelledby="plan">
+    <h2 id="plan">Build plan</h2>
+    <ol>
+      <li><strong>One transport partial.</strong> New <code>templates/includes/carousel-transport.html.twig</code> (arrows, up-next, count, meter, live region) and <code>scss/components/_carousel-transport.scss</code>. Both <code>exhibit-carousel.html.twig</code> and the book shelf in <code>paragraph--tile-showcase.html.twig</code> include it.</li>
+      <li><strong>JS reads the same hooks.</strong> <code>js/exhibit-showcase.js</code> already drives count, meter and up-next; <code>js/book-shelf.js</code> learns to fill the count as a range and the meter from scroll position, and to disable an arrow at each end (it already tracks start / middle / end).</li>
+      <li><strong>One view switch.</strong> The rule’s Gallery / List uses <code>.pf-tiles__view</code> and <code>tile-views.js</code> (remembered pick) in 5, 7 and 8, as Fellows does in 6. <code>.pf-index-rule__link</code> leaves these four rules.</li>
+      <li><strong>Section 5.</strong> Gallery renders the tiles in the shelf scroller (reusing <code>book-shelf.js</code>, no new library); List stays as is. “Explore guides” (<code>/special/guides</code>, a 404) goes.</li>
+      <li><strong>Section 6.</strong> No visual change. Its controls become the shared pattern; it only gains the shared partial’s markup.</li>
+      <li><strong>Section 7.</strong> The square buttons leave the lede row for the transport under the shelf; count and progress line added. New List: a table (Year · Book · Author · Publisher) from the same <code>books</code> data, each title to its catalog record; the foot link goes to the research guide’s articles and book chapters.</li>
+      <li><strong>Section 8.</strong> In the band grid in <code>_exhibit-showcase.scss</code>, swap the columns of <code>.pf-showcase__browse</code> and <code>.pf-showcase__actions</code> so arrows and Next sit left and Enter right, as in 6. The faded picture behind the band (<code>.pf-showcase__plate</code>), the canvases on the rail and the summary stay as they are. In List view the plate fades out so the table reads on the plain ground. New List: the Exhibitions page’s table markup (<code>.pf-showcase-list__table</code>, Year · Exhibition · Summary, no Kind column since all are online) built from the paragraph’s <code>exhibitions</code>; the foot link goes to <code>/exhibitions</code> for physical shows.</li>
+      <li><strong>Long lists.</strong> One small behavior in <code>tile-views.js</code> (no new library): a List with more than 12 rows gets the cap and the Show all / Show fewer button; the Twig prints every row and the script hides rows 11 on, so no-JS and print keep them. Used by the Fellows list and the new books table; any later List picks it up.</li>
+      <li><strong>Docs.</strong> Style guide plate for the transport and the rule switch (end of <code>PALEFIRE_STYLEGUIDE_PLATES</code>), <code>docs/styleguide.md</code>, README changelog, redesign guide entry. No content or config changes, so <code>git pull</code> + <code>drush cr</code> ships it.</li>
+      <li><strong>Check</strong> at 320 / 768 / 1024 / 1440 with /verify: no horizontal scroll, focus order rule → track → transport, reduced motion, no layout shift when the script shows the transport or swaps views.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="ask">
+    <h2 id="ask">Decisions</h2>
+    <ul>
+      <li><strong>Arrows: decided, below the track</strong> (2026-12-07). Two of the three carousels already had them there, and it keeps the progress line next to what it measures.</li>
+      <li><strong>List view in every section, 5–8: decided</strong> (2026-12-07). The rule holds the switch only; see-all links come off the rule.</li>
+      <li><strong>Long lists: decided</strong> (2026-12-07). Over 12 rows, open at 10 with Show all / Show fewer.</li>
+      <li><strong>Foot links: decided</strong> (2026-12-07). 7 and 8 keep one link at the foot of the List: “Articles and book chapters, on the research guide” and “Physical exhibitions, on the Exhibitions page”.</li>
+      <li><strong>Look of 6 and 8: decided</strong> (2026-12-07). Both keep their layout and backgrounds; 6’s control row is the standard, and 8 mirrors to match it.</li>
+      <li><strong>Label:</strong> Gallery / List everywhere (section 5 says Grid today).</li>
+      <li><strong>Up-next:</strong> on stage carousels (6, 8) only; shelves show four or more at once.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+{
+const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d==='prev'?'M20 12H5M11 6l-6 6 6 6':'M4 12h15M13 6l6 6-6 6'}"/></svg>`;
+const vh='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+const transport=(label,upnext,cta)=>`<div class="transport"><div class="prog" aria-hidden="true"><p class="count mono"></p><div class="meter"><i></i></div></div><div class="trow"><div class="arrows"><button type="button" data-d="prev">${arrow('prev')}<span style="${vh}">Previous ${label}</span></button><button type="button" data-d="next">${arrow('next')}<span style="${vh}">Next ${label}</span></button></div>${upnext?'<p class="upnext" aria-hidden="true"><span class="mono">Next</span><span class="ut"></span></p>':''}${cta?'<a class="btn mono cta" href="#demo8"></a>':''}</div><p aria-live="polite" style="${vh}" class="live"></p></div>`;
+const pad=n=>String(n).padStart(2,'0');
+const more=(text,href)=>`<a class="more mono" href="${href}">${text} ${arrow('next').replace('<svg','<svg width="18" height="18"')}</a>`;
+
+/* Comparison wireframes */
+const R=(n,l,right='')=>`<div class="r"><span class="g">${n}</span><span>${l}</span><span class="sp"></span>${right}</div>`;
+const head='<div class="t"></div><div class="s"></div>';
+const tr=(hot,next,count='01 / 06',cta=false)=>`<div style="text-align:right;margin-top:12px">${count}</div><div class="m" style="margin-top:4px"></div><div class="tr${hot?' hot':''}"><span class="b"></span><span class="b" style="margin-left:-5px"></span>${next?'<span>Next · title</span>':''}<span class="sp"></span>${cta?'<span style="background:var(--card2);padding:2px 8px">'+cta+'</span>':''}</div>`;
+const cards=n=>`<div class="row">${'<div class="c"></div>'.repeat(n)}</div>`;
+const stage=(cta)=>`<div class="stage"><div class="txt"><div></div><div></div><div style="width:60%"></div>${cta?'<div class="cta"></div>':''}</div><div class="c"></div></div>`;
+const tog='<span class="tog"><span>Gallery</span> List</span>';
+const cmp=[
+ {n:'05',t:'Beyond the Basics',now:R('05','Go deeper','Explore guides →')+head+'<div class="tog hot" style="justify-content:flex-end;margin-bottom:8px"><span>Grid</span> List</div>'+cards(4)+'<div class="row" style="margin-top:6px;width:24%"><div class="c"></div></div>',
+  nowNote:'Grid / List sits under the lede on the right; tiles wrap into rows with no carousel.',
+  next:R('05','Go deeper',tog)+head+cards(4)+tr(false,false,'1–4 / 9'),nextNote:'Switch on the rule; “Explore guides” goes (a 404 today). Gallery is one row that scrolls.'},
+ {n:'06',t:'Faculty Fellows',now:R('06','Faculty Fellows',tog)+stage(false)+'<div class="m"></div><div class="tr hot"><span class="b"></span><span class="b"></span><span>Next · title</span><span class="sp"></span><span style="background:var(--card2);padding:2px 8px">Read about →</span></div>',
+  nowNote:'Arrows bottom-left under the text, CTA bottom-right in the same row; count floats above on its own.',
+  next:R('06','Faculty Fellows',tog)+stage(false)+tr(false,true,'01 / 06','Read about →'),nextNote:'Unchanged. Its row becomes the pattern the other three follow.'},
+ {n:'07',t:'Written at Hill',now:R('07','In print','All publications →')+'<div style="display:flex;align-items:flex-end;gap:8px"><div style="flex:1">'+head+'</div><span class="hot" style="display:flex;gap:4px;margin-bottom:12px"><span class="b"></span><span class="b"></span></span></div>'+cards(4),
+  nowNote:'Square buttons beside the lede, above the shelf; no count, no progress line, no List.',
+  next:R('07','In print',tog)+head+cards(4)+tr(false,false,'1–4 / 33'),nextNote:'Gallery / List on the rule; buttons under the shelf with count and progress. List is a table of the books.'},
+ {n:'08',t:'Off the Walls, Online',now:R('08','From the galleries','See all →')+stage(false)+'<div class="m"></div><div class="tr hot"><span style="background:var(--card2);padding:2px 8px">Enter →</span><span class="sp"></span><span class="b"></span><span class="b"></span><span>Next · title</span></div>',
+  nowNote:'Same component as 6 but mirrored: CTA left, arrows in the middle under the picture; no List.',
+  next:R('08','From the galleries',tog)+stage(false)+tr(false,true,'01 / 12','Enter →'),nextNote:'Arrows and Next move to the left, Enter to the right, as in 6. Picture, faded backdrop and canvases unchanged. Adds Gallery / List.'}
+];
+document.getElementById('cmps').innerHTML=cmp.map(c=>`<h3 style="margin-top:28px">${c.n} · ${c.t}</h3><div class="cmp"><div class="panel now"><span class="tag mono">Today</span><div class="wf">${c.now}</div><p class="note">${c.nowNote}</p></div><div class="panel"><span class="tag mono">Proposed</span><div class="wf">${c.next}</div><p class="note">${c.nextNote}</p></div></div>`).join('');
+
+/* Gallery / List switch, one per section */
+const icons={gallery:'<rect x="7" y="4" width="10" height="16"/><path d="M3 6v12M21 6v12"/>',list:'<path d="M3 5h18M3 12h18M3 19h18"/>'};
+const syncs=new Map();
+document.querySelectorAll('[data-views]').forEach(g=>{
+  g.innerHTML=['gallery','list'].map((k,i)=>`<button type="button" aria-pressed="${!i}" data-view="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg><span>${k==='gallery'?'Gallery':'List'}</span></button>`).join('');
+  const sec=g.closest('section');
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const list=b.dataset.view==='list';
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    sec.querySelector('.gal').hidden=list;sec.querySelector('.lst').hidden=!list;if(!list)syncs.get(sec)?.()});
+});
+
+/* Shelf (5, 7) */
+const makeShelf=(root,label)=>{
+  const shelf=root.querySelector('.shelf'),t=root.querySelector('.transport');
+  const sync=()=>{const items=[...shelf.children];if(!items[0].offsetWidth)return;const w=items[0].getBoundingClientRect().width+20,first=Math.round(shelf.scrollLeft/w),vis=Math.max(1,Math.round(shelf.clientWidth/w)),last=Math.min(items.length,first+vis);
+    t.querySelector('.count').textContent=`${first+1}–${last} / ${items.length}`;t.querySelector('.meter i').style.transform=`scaleX(${last/items.length})`;
+    t.querySelector('[data-d=prev]').disabled=shelf.scrollLeft<4;t.querySelector('[data-d=next]').disabled=shelf.scrollLeft+shelf.clientWidth>=shelf.scrollWidth-4;
+    t.querySelector('.live').textContent=`Showing ${label} ${first+1} to ${last} of ${items.length}`};
+  const page=d=>shelf.scrollBy({left:d*shelf.clientWidth});
+  t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)page(b.dataset.d==='next'?1:-1)});
+  shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();page(e.key==='ArrowRight'?1:-1)}});
+  let st;shelf.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sync,60)});
+  const ro=new ResizeObserver(sync);ro.observe(shelf);
+  syncs.set(root.closest('section'),sync);
+};
+
+const guides=[['How to Use Special Collections','Guide'],['Parking and Travel to Hill Memorial Library','Guide'],['Special Collections Glossary','Guide'],['Donating Materials to Special Collections','Giving'],['Louisiana Newspapers','Guide']];
+const s5=document.getElementById('s5');
+s5.innerHTML=`<div class="gal"><ul class="shelf" tabindex="0" aria-label="Guides">${guides.map(g=>`<li><a class="tile" href="#demo5"><span class="img">${g[0]}</span><span class="k mono">${g[1]}</span></a></li>`).join('')}</ul>${transport('guides',false)}</div><ul class="list lst" hidden>${guides.map(g=>`<li><a href="#demo5">${g[0]}</a><span class="mono">${g[1]}</span></li>`).join('')}</ul>`;
+makeShelf(s5,'guides');
+
+const books=[["You Are My Sunshine","Robert Mann","LSU Press",2025],["The Carceral City","John K. Bardes","UNC Press",2024],["Mad with Freedom","Élodie Edwards-Grossi","LSU Press",2023],["Freedom’s Crescent","John C. Rodrigue","Cambridge University Press",2023],["Into the Bright Sunshine","Samuel G. Freedman","Oxford University Press",2023],["The 272","Rachel L. Swarns","Random House",2023],["Kingfish U","Robert Mann","LSU Press",2023],["Lost Causes","Bradley R. Clampitt","LSU Press",2022],["The New Era in American Mathematics, 1920–1950","Karen Hunger Parshall","Princeton University Press",2022],["Escape to the City","Viola Franziska Müller","UNC Press",2022],["Rough Tactics","Mark A. Johnson","University Press of Mississippi",2021],["The Ledger and the Chain","Joshua D. Rothman","Basic Books",2021],["Carville’s Cure","Pam Fessler","Liveright",2020],["Louisiana State University and Agricultural and Mechanical College, 1860–1919","Paul E. Hoffman","LSU Press",2020],["A Kingdom of Water","J. Daniel d’Oney","University of Nebraska Press",2020],["The Frescoes of Conrad Albrizio","Carolyn A. Bercier","LSU Press",2019],["Maryland, My Maryland","James A. Davis","University of Nebraska Press",2019],["Accounting for Slavery","Caitlin Rosenthal","Harvard University Press",2019],["Native Flora of Louisiana","Margaret Stones","LSU Press",2018],["Pistols and Politics","Samuel C. Hyde Jr.","LSU Press",2018],["Beyond Racism and Poverty","Karin Lurvink","Brill",2018],["The Vietnam War","Geoffrey C. Ward","Alfred A. Knopf",2017],["Spiritualism in Nineteenth-Century New Orleans","Melissa Daggett","University Press of Mississippi",2017],["Win the Race or Die Trying","Jack B. McGuire","University Press of Mississippi",2016],["The Louisiana Field Guide","Edited by Ryan Orgera and Wayne Parent","LSU Press",2014],["Imagining the Creole City","Rien Fertel","LSU Press",2014],["The Architecture of LSU","J. Michael Desmond","LSU Press",2013],["Louisiana Women","Edited by Janet Allured and Judith F. Gentry","University of Georgia Press",2009],["Old South Baton Rouge","Petra Munro Hendry, Jay D. Edwards and Carolyn Ware","University of Louisiana at Lafayette Press",2009],["Coolies and Cane","Moon-Ho Jung","Johns Hopkins University Press",2006],["Kingfish","Richard D. White Jr.","Random House",2006],["The Sugar Masters","Richard Follett","LSU Press",2005],["Reconstruction in the Cane Fields","John C. Rodrigue","LSU Press",2001]];
+const CAP=10;
+const rows=(list,attr)=>`<tbody${attr}>${list.map(b=>`<tr><td class="mono">${b[3]}</td><td><a href="#demo7">${b[0]}</a></td><td>${b[1]}</td><td>${b[2]}</td></tr>`).join('')}</tbody>`;
+const s7=document.getElementById('s7');
+s7.innerHTML=`<div class="gal"><ul class="shelf books" tabindex="0" aria-label="Books">${books.map((b,i)=>`<li><a class="tile" href="#demo7"><span class="img cover" style="--h:${(i*47)%360}">${b[0]}</span><span class="bk">${b[0]}</span><span class="k">${b[1]}</span></a></li>`).join('')}</ul>${transport('books',false)}</div>
+<div class="lst" hidden><div class="scroll"><table class="stack"><thead><tr><th>Year</th><th>Book</th><th>Author</th><th>Publisher</th></tr></thead>${rows(books.slice(0,CAP),'')}${books.length>CAP+2?rows(books.slice(CAP),' class="extra" hidden'):''}</table></div>${books.length>CAP+2?`<button type="button" class="showmore" aria-expanded="false" data-noun="books" data-n="${books.length}">Show all ${books.length} books</button><p class="live" aria-live="polite" style="${vh}"></p>`:''}${more('Articles and book chapters, on the research guide','#demo7')}</div>`;
+makeShelf(s7,'books');
+/* Show all / Show fewer: lists over 12 rows open at 10 */
+document.querySelectorAll('.showmore').forEach(btn=>{
+  const lst=btn.closest('.lst'),extra=lst.querySelector('.extra'),live=lst.querySelector('.live'),n=btn.dataset.n,noun=btn.dataset.noun;
+  btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';
+    extra.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Show fewer':`Show all ${n} ${noun}`;
+    if(open){extra.classList.add('in');extra.querySelector('a').focus({preventScroll:true});live.textContent=`Showing all ${n} ${noun}`}
+    else{live.textContent=`Showing ${CAP} of ${n} ${noun}`;const top=lst.getBoundingClientRect().top;if(top<0)lst.scrollIntoView({block:'start'})}});
+});
+
+/* Stage (8; 6 is the same) */
+const ex=[['Woven Louisiana History','Acadian Textiles','2024'],['John James Audubon in Louisiana','Birds and drawings','2023'],['Free People of Color in Louisiana','Records and portraits','2022'],['Blue and Gray for Boys and Girls','Civil War children’s books','2021']];
+const s8=document.getElementById('s8');
+s8.innerHTML=`<div class="gal"><div class="stagewrap"><div class="slides">${ex.map((e,i)=>`<div class="slide" aria-roledescription="slide" aria-label="${i+1} of ${ex.length}"${i?' inert':''}><div><h3>${e[0]}</h3><p class="mono" style="color:var(--mute)">${e[1]} · ${e[2]}</p><p class="lede">A short summary of the exhibition sits here, two or three lines, the way the live band reads.</p></div><div class="pic" role="img" aria-label="Exhibition picture"></div></div>`).join('')}</div></div>${transport('exhibition',true,true)}</div>
+<div class="lst" hidden><div class="scroll"><table class="stack"><thead><tr><th>Year</th><th>Exhibition</th><th>Summary</th></tr></thead><tbody>${ex.map(e=>`<tr><td class="mono">${e[2]}</td><td><a href="#demo8">${e[0]}</a></td><td>${e[1]}. A short summary of the exhibition.</td></tr>`).join('')}</tbody></table></div><p class="note">Titles from the live band; years and summaries here are placeholders.</p>${more('Physical exhibitions, on the Exhibitions page','#demo8')}</div>`;
+const slides=s8.querySelector('.slides'),t8=s8.querySelector('.transport');let at=0;
+const go=i=>{at=Math.max(0,Math.min(ex.length-1,i));slides.style.transform=`translateX(${-100*at}%)`;[...slides.children].forEach((s,j)=>s.inert=j!==at);
+  t8.querySelector('.count').textContent=`${pad(at+1)} / ${pad(ex.length)}`;t8.querySelector('.meter i').style.transform=`scaleX(${(at+1)/ex.length})`;
+  t8.querySelector('.ut').textContent=at<ex.length-1?ex[at+1][0]:'Back to the first';t8.querySelector('[data-d=prev]').disabled=at===0;t8.querySelector('[data-d=next]').disabled=at===ex.length-1;
+  t8.querySelector('.cta').innerHTML=`Enter the exhibition<span style="${vh}">: ${ex[at][0]}</span> ${arrow('next').replace('<svg','<svg width="22" height="22"')}`;
+  t8.querySelector('.live').textContent=`${at+1} of ${ex.length}: ${ex[at][0]}`};
+t8.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(at+(b.dataset.d==='next'?1:-1))});
+s8.querySelector('.stagewrap').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+go(0);
+}
+</script>
+</body>
+</html>

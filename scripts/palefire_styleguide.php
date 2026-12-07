@@ -524,6 +524,15 @@ HTML),
   ]);
 }
 
+if (ParagraphsType::load('tile_showcase')) {
+  $gallery('Carousels', 'carousels', [
+    $text(<<<'HTML'
+<p>Every row of cards that scrolls sideways shares one set of controls under it: how many are in view (“1–4 / 33”) over a line that fills to the last of them, then the previous and next arrows, joined. They show only when the row is wider than the page, and each press moves it most of a screen; where it lands is read out to screen readers once it stops. The Gallery / List switch stands at the right of the section’s top line, and the line’s own link moves under the carousel. A List of more than 12 shows its first 10, with Show all and Show fewer under it.</p>
+HTML),
+    $note('<p><strong>Tile showcase</strong>: the default layout is a carousel of its cards; with five cards or fewer a wide screen shows them all at once. The Covers layout is a shelf of the section’s Publications, with a List of every book. Nothing to set for the controls: the theme draws them. Live examples: Beyond the Basics, Written at Hill and Off the Walls, Online on the Special Collections page.</p>'),
+  ]);
+}
+
 // The page. ------------------------------------------------------------------
 
 $values = [
