@@ -1718,7 +1718,7 @@ HTML),
 <li>What Hill Holds is one list again: the “Webpage” and “More” labels were the site’s own filing words, not headings for visitors.</li>
 <li>Each collection shows a number and what it counts (750+ recorded interviews, 250,000+ photographs, 150,000+ books over five centuries), and its note is written to fit, so nothing is cut off mid-word.</li>
 <li>Later the same day the section was rebuilt as a spread: one wide photo across the section with the collection’s number set large on it (250,000+ photographs), and the four collections in a row of links under it. Pointing at one, or tapping it on a phone, changes the photo, so all four can be browsed before choosing. University Archives still needs a photo, and Book Collections a wide one.</li>
-<li>An asterisk on “What Hill Holds” leads to a note that parts of the collections are kept in off-campus storage, so visitors ask before coming for something specific.</li>
+<li>For a few hours an asterisk on “What Hill Holds” led to a note that parts of the collections are kept in off-campus storage. It read as fine print, so it came off; the heading itself is being reworded instead, so it no longer suggests everything is in the building.</li>
 <li>Time in the Archive became three columns, one each for instructors, visiting scholars and LSU undergraduates, each with a large figure that counts up as it comes into view, who can take part and when.</li>
 <li>Under them a program year shows the months for class visits and the Summer Project, with its application and decision months outlined until the 2027 dates are announced, and the section ends with an Ask about a program button.</li>
 <li>The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
