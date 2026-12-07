@@ -4157,23 +4157,34 @@ function _palefire_ledger_key(string $url): string {
 /**
  * Whether a tile showcase is drawn as program columns.
  *
- * A ledger whose every tile is listed under the data file's programs, as
- * palefire_preprocess_paragraph__tile_showcase() decides (it skips tiles
- * the visitor can't view; this counts every one, so an unpublished
- * program leaves its link on the rule, as the columns then may not show).
+ * A ledger whose every tile the visitor can view is listed under the data
+ * file's programs, as palefire_preprocess_paragraph__tile_showcase()
+ * decides: a tile it skips (unpublished, no access) is skipped here too,
+ * so the rule and the columns never both carry the section's link.
  */
-function _palefire_ledger_programs(ParagraphInterface $paragraph): bool {
+function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMetadata $cache = NULL): bool {
   if (!$paragraph->hasField('field_tile_layout') || $paragraph->get('field_tile_layout')->value !== 'ledger'
     || !$paragraph->hasField('field_tiles') || $paragraph->get('field_tiles')->isEmpty()) {
     return FALSE;
   }
   $programs = _palefire_ledger_data()['programs'] ?? [];
+  $seen = 0;
   foreach ($paragraph->get('field_tiles')->referencedEntities() as $node) {
-    if (!$node instanceof NodeInterface || !isset($programs[_palefire_ledger_key($node->toUrl()->toString())])) {
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $access = $node->access('view', NULL, TRUE);
+    $cache?->addCacheableDependency($node)->addCacheableDependency($access);
+    if (!$access->isAllowed()) {
+      continue;
+    }
+    $node = \Drupal::service('entity.repository')->getTranslationFromContext($node);
+    if (!isset($programs[_palefire_ledger_key($node->toUrl()->toString())])) {
       return FALSE;
     }
+    $seen++;
   }
-  return TRUE;
+  return $seen > 0;
 }
 
 /**
@@ -4203,11 +4214,14 @@ function _palefire_ledger_year(array $lanes): array {
     }
     $pins = [];
     foreach ($lane['pins'] ?? [] as $pin) {
-      if (is_array($pin) && preg_match('/^(\d{2})-(\d{2})$/', (string) ($pin['date'] ?? ''), $m) && (int) $m[1] >= 1 && (int) $m[1] <= 12) {
+      if (is_array($pin) && preg_match('/^(\d{2})(?:-(\d{2}))?$/', (string) ($pin['date'] ?? ''), $m) && (int) $m[1] >= 1 && (int) $m[1] <= 12) {
+        // A month alone ("02"): a date still to be announced, the month outlined.
+        $month = !isset($m[2]) || $m[2] === '';
         $days = (int) date('t', mktime(0, 0, 0, (int) $m[1], 1, 2027));
         $pins[] = [
           'col' => (int) $m[1],
-          'at' => round(100 * (min((int) $m[2], $days) - 1) / $days, 1),
+          'at' => $month ? 0 : round(100 * (min((int) $m[2], $days) - 1) / $days, 1),
+          'month' => $month,
           'label' => trim((string) ($pin['label'] ?? '')),
         ];
       }
@@ -5013,7 +5027,7 @@ function palefire_preprocess_field(array &$variables): void {
     }
     // Program columns (Time in the Archive) close on the section's link as
     // a button (paragraph--tile-showcase.html.twig), so the rule has none.
-    if ($link && $paragraph->bundle() === 'tile_showcase' && _palefire_ledger_programs($paragraph)) {
+    if ($link && $paragraph->bundle() === 'tile_showcase' && _palefire_ledger_programs($paragraph, $cache)) {
       $link = NULL;
     }
     $lede = $paragraph->hasField('field_tile_lede') ? trim((string) $paragraph->get('field_tile_lede')->value) : '';

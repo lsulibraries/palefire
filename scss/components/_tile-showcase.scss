@@ -1342,6 +1342,26 @@ html.pf-a11y-contrast .has-ledger-plate .pf-ledger-plate { display: none !import
   }
 }
 
+// A date still to be announced: the whole month outlined in a dashed
+// accent line, its word inside, cut short with an ellipsis if the month
+// is narrow.
+.pf-programs__pin--month {
+  height: 1.5rem;
+  margin-inline: 2px;
+  border: 1px dashed var(--pf-index-accent);
+  border-radius: 1px;
+
+  &::before { display: none; }
+
+  span {
+    left: .375rem;
+    max-width: calc(100% - .75rem);
+    overflow: hidden;
+    font-size: .6875rem;
+    text-overflow: ellipsis;
+  }
+}
+
 @container pf-tiles (max-width: 40rem) {
   .pf-programs__months,
   .pf-programs__lane { grid-template-columns: 6rem minmax(0, 1fr); }
