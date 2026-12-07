@@ -1792,6 +1792,11 @@ HTML),
 <li>In the program year, the Research Grants and Faculty Fellows bars now end in an arrowhead at December, as both carry on into the next year: a grant runs from July to the following June, and each fellow teaches the course in the spring or fall after the fellowship’s fall meetings.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: A proposal for class requests', <<<'HTML'
+<ul>
+<li>A new guide, Class Requests: A Proposal, sets out how Special Collections class requests could move onto the website: one request form, a record for each class that the instruction team can assign and follow, and a calendar the team controls. It starts unpublished, for the team to discuss.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
