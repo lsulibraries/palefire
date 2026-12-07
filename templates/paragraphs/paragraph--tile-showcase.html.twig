@@ -430,7 +430,7 @@
         </div>
         <div class="pf-spread__stage" aria-hidden="true">
           {% for tile in tiles %}
-            <div class="pf-spread__slide{{ loop.first ? ' is-on' }}{{ tile.backdrop ? '' : ' pf-spread__slide--empty' }}" data-spread-slide>
+            <div class="pf-spread__slide{{ loop.first ? ' is-on' }}{{ tile.backdrop ? '' : ' pf-spread__slide--empty' }}{{ tile.portrait ? ' pf-spread__slide--portrait' }}" data-spread-slide>
               {% if tile.backdrop %}
                 <img class="pf-spread__photo" {{ loop.first ? 'src' : 'data-src' }}="{{ tile.backdrop }}" alt="" decoding="async"{{ loop.first ? ' loading="lazy"' }}>
               {% endif %}

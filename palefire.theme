@@ -4455,6 +4455,11 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
       }
       $variables['tiles'][$i]['backdrop'] = $backdrop;
       $variables['tiles'][$i]['object'] = $backdrop ? $objects_all[$i] : NULL;
+      // A photo taller than wide (a book's plate, a page): the spread shows
+      // it whole, centered, rather than a strip cropped from its middle.
+      $w = (int) ($backdrop ? $covers_all[$i]->width : 0);
+      $h = (int) ($backdrop ? $covers_all[$i]->height : 0);
+      $variables['tiles'][$i]['portrait'] = $w > 0 && $h > $w;
     }
 
     // Figures and notes from data/special-ledger.json (_palefire_ledger_data()):

@@ -1125,7 +1125,10 @@ html.pf-a11y-contrast .pf-spread__plate { display: none; }
   }
 }
 
-.pf-spread__photo {
+// Two classes: `.pf-section img { height: auto }` (an element and a class)
+// outweighs one, and left every photo its natural height, cropped from its
+// top rather than its middle.
+.pf-spread__slide .pf-spread__photo {
   position: absolute;
   inset: 0;
   display: block;
@@ -1135,6 +1138,15 @@ html.pf-a11y-contrast .pf-spread__plate { display: none; }
   // A little below center: the wide crop keeps a scene's ground (the
   // steamboat's hull) over its sky.
   object-position: 50% 62%;
+}
+
+// A portrait photo (palefire.theme: portrait), a book's plate or a page:
+// whole and centered, not a strip from its middle that may hold only
+// paper. The section's plate, the same photo faded, shows in the room
+// either side.
+.pf-spread__slide--portrait .pf-spread__photo {
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 
 .pf-spread__cap {

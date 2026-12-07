@@ -176,6 +176,13 @@
   scroll-margin-top: calc(var(--pf-inquiry-frame) + .5rem);
 }
 
+// Under a landing's sticky breadcrumb bar (the Special Collections page's
+// #ask-question): past the bar too, so the slip's gold rule and frame
+// show, not just its first field.
+.pf-landing--bar .pf-inquiry__panel {
+  scroll-margin-top: calc(var(--pf-landing-bar-h, 2.25rem) + var(--pf-inquiry-frame) + 1rem);
+}
+
 // The slip: the form set as a question slip, so writing to staff reads
 // apart from the browsing and data around it. A ruled form under a gold
 // rule and a dated header, each field in its own cell of a hairline grid,
