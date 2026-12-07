@@ -5,13 +5,13 @@
  * content. /__local/<name> serves a file from css/, js/,
  * templates/includes/ (.twig) or this folder (sim.js).
  *
- * Usage: PF_DEBUG_TOKEN=<token> node build/preview/proxy.js
- * The token is the X-Debug-Token from CLAUDE.md; it is never kept here.
+ * Usage: node build/preview/proxy.js
+ * Optional: PF_DEBUG_TOKEN=<token> sends it as X-Debug-Token, for a
+ * network the WAF does not already allow. It is never kept here.
  */
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path');
 const REPO = path.resolve(__dirname, '../..');
 const TOKEN = process.env.PF_DEBUG_TOKEN;
-if (!TOKEN) { console.error('Set PF_DEBUG_TOKEN (the X-Debug-Token).'); process.exit(1); }
 const reswap = `<script>
 (function(){
   document.querySelectorAll('.pf-ledger-photo').forEach(function(l){l.remove();});
@@ -31,7 +31,7 @@ http.createServer((req, res) => {
     return res.end(fs.readFileSync(file));
   }
   const up = https.request({ host: 'lib.lsu.edu', path: req.url, method: 'GET', rejectUnauthorized: false,
-    headers: { 'X-Debug-Token': TOKEN, 'accept-encoding': 'identity', 'user-agent': 'Mozilla/5.0 local-test' } }, (r) => {
+    headers: { ...(TOKEN && { 'X-Debug-Token': TOKEN }), 'accept-encoding': 'identity', 'user-agent': 'Mozilla/5.0 local-test' } }, (r) => {
     const h = { ...r.headers }; delete h['content-security-policy']; delete h['strict-transport-security'];
     if (h.location) h.location = h.location.replace(/^https?:\/\/lib\.lsu\.edu/, '');
     const isPage = (r.headers['content-type'] || '').includes('text/html');

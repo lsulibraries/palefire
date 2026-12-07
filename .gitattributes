@@ -18,3 +18,31 @@
 *.webm binary
 *.pdf binary
 *.zip binary
+
+# Changelogs: when two branches each add entries at the same spot, keep
+# both sides instead of stopping with a conflict. Both sides editing the same
+# existing line keeps both copies, so read the merged entries once.
+README.md merge=union
+docs/styleguide.md merge=union
+
+# Compiled Sass (every output of build:css in package.json): a merge keeps
+# this branch's copy, and the post-merge hook rebuilds them from the
+# merged Sass (build/rebuild-css.js). Needs, once per clone:
+#   git config merge.ours.driver true
+css/style.css merge=ours
+css/styleguide.css merge=ours
+css/guide-blocks.css merge=ours
+css/index-search.css merge=ours
+css/guide-crosswalk.css merge=ours
+css/guide-wide.css merge=ours
+css/newsletter-review.css merge=ours
+css/pr-timeline.css merge=ours
+css/page-review.css merge=ours
+css/exhibit-timeline.css merge=ours
+css/podcast.css merge=ours
+css/exhibit-interviews.css merge=ours
+css/recorder.css merge=ours
+css/still-life.css merge=ours
+css/ask-confirm.css merge=ours
+css/news-events.css merge=ours
+css/campus-map.css merge=ours

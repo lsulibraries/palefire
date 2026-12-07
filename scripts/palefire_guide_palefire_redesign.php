@@ -1571,6 +1571,12 @@ HTML),
 <li>The resting photo is the Photo on the Hill Memorial term in Building spaces, so it can be changed there without any code. It loads only once the page has finished loading and the map is close, so it does not slow the page down.</li>
 </ul>
 HTML),
+  $text('Wed Dec 2: Fewer clashes when work is combined', <<<'HTML'
+<ul>
+<li>When two pieces of work on the theme are made side by side and then combined, their notes in the change history and the style guide are now kept together automatically, instead of stopping to ask which to keep.</li>
+<li>The site’s stylesheets are rebuilt from their sources each time work is combined, so the live site never gets a half-merged stylesheet.</li>
+</ul>
+HTML),
   $text('Wed Dec 2: Oral History on phones, no Latest episode row', <<<'HTML'
 <ul>
 <li>On phones, the Oral History homepage’s opening no longer shows the Latest episode row under the “Find us” map. The opening now goes straight from the map to the research paths.</li>
@@ -1610,6 +1616,12 @@ HTML),
 <li>Buttons jump to a decade, show the whole span, zoom, or hide a gallery. Dragging the band, or the small strip of the whole span under it, moves through time. Where events crowd together a numbered circle shows how many; clicking it zooms in.</li>
 <li>“Read as a list” shows the timeline as before, top to bottom by decade, and the page remembers which one a reader chose. Screen readers hear each event’s name, date and place in the list as they move.</li>
 <li>Nothing for editors changes: it is drawn from the dates and galleries the exhibition already has, and a wall’s headings (“The lawsuits, 1946–1953”) name the stretches of time.</li>
+</ul>
+HTML),
+  $text('Mon Dec 7: Previewing changes no longer needs a pass key', <<<'HTML'
+<ul>
+<li>The tool that shows unpublished design changes on the live pages before they go out now works without the special pass key it used to need to get past the site’s firewall. The firewall now lets the development computer through on its own.</li>
+<li>Nothing changes on the website itself.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Gallery walls hang in even rows', <<<'HTML'
