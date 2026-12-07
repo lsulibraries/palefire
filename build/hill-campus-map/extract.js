@@ -29,7 +29,7 @@ for (const m of xml.matchAll(/<node id="(\d+)"[^>]*lat="([-\d.]+)" lon="([-\d.]+
   nodes[m[1]] = [+(+m[2]).toFixed(7), +(+m[3]).toFixed(7)];
 }
 
-const ROADS = ['primary', 'primary_link', 'tertiary', 'unclassified', 'service'];
+const ROADS = ['primary', 'primary_link', 'tertiary', 'unclassified', 'residential', 'service'];
 const KEEP = ['name', 'building', 'building:levels', 'leisure', 'landuse', 'amenity', 'highway', 'service', 'area', 'junction', 'oneway'];
 // Hill's middle, and ~950 m around it.
 const LAT0 = 30.41440, LON0 = -91.18150;

@@ -178,6 +178,14 @@ function build(cfg) {
       part(sq(3.3), 49, 12),
       part(sq(2.1), 53, 49));
   }
+  // Ion Baton Rouge (apartments, about 5 stories, on Alaska St at W Chimes
+  // St): OSM has only a point for it, so it was a gap in the drawing.
+  // Footprint traced off satellite imagery (Dec 2026), placed against
+  // OSM's Alaska St and W Chimes St; the pool court on its southwest corner
+  // left open.
+  const ionG = [[30.4187973, -91.1851707], [30.4187973, -91.1842203], [30.4184092, -91.1842203], [30.4184092, -91.1844746], [30.4182627, -91.1844746], [30.4182627, -91.1841935], [30.4178397, -91.1841935], [30.4178397, -91.18501], [30.4181419, -91.18501], [30.4181419, -91.1851707]].map(ground);
+  if (area2(ionG) < 0) ionG.reverse();
+  blds.push({ w: { id: 'ion', tags: { name: 'Ion Baton Rouge', building: 'apartments' } }, g: ionG, c: centroid(ionG), h: 18, exact: true });
   const hill = blds.find((b) => b.w.tags.name === 'Hill Memorial Library');
   hill.h = 16;
   // Hill as a clean C: the north wing mirrors the south wing (14.4 m deep,
@@ -192,16 +200,22 @@ function build(cfg) {
   }
   out.push('</g>');
 
+  // Parking lots: a dashed outline over a light stipple, all lots' stipple
+  // in one path. Without it the lots northwest of Hill (Lot M and its
+  // neighbors) were bare column color among the striped lawns and read as
+  // a dark hole in the wide-screen sheet; the stipple is lighter than the
+  // lawns' stripes, so lots still read as paving, not grass.
+  const lots = ways.filter((w) => w.tags.amenity === 'parking').map((l) => l.nd.map(ground))
+    .filter((g) => near(centroid(g), 1.6) && shows(g.map((p) => P(p))))
+    .map((g) => `M${pts(g.map((p) => P(p)))} Z`);
   out.push(`<g mask="url(#${id}-fade)">`);
-  for (const l of ways.filter((w) => w.tags.amenity === 'parking')) {
-    const g = l.nd.map(ground);
-    if (near(centroid(g), 1.6) && shows(g.map((p) => P(p)))) out.push(`<path class="pf-cm-lot" d="M${pts(g.map((p) => P(p)))} Z"/>`);
-  }
+  if (lots.length) out.push(`<path class="pf-cm-lot-ground" d="${lots.join(' ')}" fill="url(#${id}-lot)"/>`);
+  for (const d of lots) out.push(`<path class="pf-cm-lot" d="${d}"/>`);
   out.push('</g>');
 
   // Roads as one union: a wide stroke in the line color, then a narrower one
   // in the surface color.
-  const roadW = { primary: 14, primary_link: 8, tertiary: 10, unclassified: 8, service: 5 };
+  const roadW = { primary: 14, primary_link: 8, tertiary: 10, unclassified: 8, residential: 7, service: 5 };
   const isRoad = (w) => roadW[w.tags.highway] && w.tags.service !== 'parking_aisle' && w.tags.area !== 'yes';
   const allRoads = ways.filter(isRoad);
   // Roundabouts: OSM draws each as several arcs; drawn here as one true
@@ -316,13 +330,44 @@ function build(cfg) {
       trees.push({ p, g, r: 5 + r() * 3 });
     }
   }
+  // The big unnamed park northwest of Hill (left out of the lawns above):
+  // unhatched, it was a dark hole at the top of the wide-screen column.
+  // Really a rough box around Northgate's streets, Ion Baton Rouge and
+  // West Campus (few of its houses are in OSM): trees in what is left
+  // between its streets, buildings and lots, as in the yards there, thinning
+  // to none over its last 60 m so its arbitrary border never shows. Its own
+  // seed, after the lawns, so their trees stay where they were.
+  const lineD = (p, g) => { let m = Infinity; for (let i = 1; i < g.length; i++) m = Math.min(m, segD(p, g[i - 1], g[i])); return m; };
+  const roadG = allRoads.map((w) => ({ g: w.nd.map(ground), wd: roadW[w.tags.highway] }));
+  const lotG = ways.filter((w) => w.tags.amenity === 'parking').map((w) => w.nd.map(ground));
+  const rp = rng(11);
+  for (const w of ways.filter((x) => x.tags.leisure === 'park' && !x.tags.name && x.nd.length > 3)) {
+    const g = w.nd.map(ground);
+    if (Math.abs(area2(g)) / 2 < 100000) continue;
+    const xs = g.map((p) => p[0]), ys = g.map((p) => p[1]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const want = Math.abs(area2(g)) / 2 / 420 / 6;
+    let n = 0;
+    for (let k = 0; k < want * 12 && n < want; k++) {
+      const p = [x0 + rp() * (x1 - x0), y0 + rp() * (y1 - y0)];
+      if (!pip(p, g) || rp() > Math.min(1, lineD(p, [...g, g[0]]) / 60)) continue;
+      if (trees.some((t) => Math.hypot(t.p[0] - p[0], t.p[1] - p[1]) < 15)) continue;
+      if (blds.some((b) => pip(p, b.g) || lineD(p, [...b.g, b.g[0]]) < 6)) continue;
+      if (lotG.some((l) => pip(p, l) || lineD(p, l) < 6)) continue;
+      if (roadG.some((rd) => lineD(p, rd.g) < rd.wd / 2 + 7)) continue;
+      trees.push({ p, g, r: 5 + rp() * 3, park: true });
+      n++;
+    }
+  }
   out.push(`<g class="pf-cm-tree" mask="url(#${id}-fade)">`);
   const treeIn = (t) => inCrop([P([t.p[0] - t.r, t.p[1] - t.r]), P([t.p[0] + t.r, t.p[1] + t.r])]);
   for (const t of trees.filter((x) => shows([P(x.p)]) && treeIn(x))) out.push(`<path d="${ring(t.p[0], t.p[1], t.r, 0)}"/>`);
   // Off the crop, one tree in three (picked by position, so the choice is
-  // stable from build to build): the sheet's edges stay quiet.
+  // stable from build to build): the sheet's edges stay quiet. The big
+  // park's trees are already sparse and reach past that limit, so all of
+  // them show; the column's fade softens the far ones.
   const third = (t) => (Math.round(t.p[0] * 7 + t.p[1] * 13) % 3 + 3) % 3 === 0;
-  const farTrees = trees.filter((x) => shows([P(x.p)]) && !treeIn(x) && third(x) && inner(x.p, 1.6 * 2.6));
+  const farTrees = trees.filter((x) => shows([P(x.p)]) && !treeIn(x) && (x.park || third(x) && inner(x.p, 1.6 * 2.6)));
   if (farTrees.length) out.push(`<path d="${farTrees.map((t) => ring(t.p[0], t.p[1], t.r, 0)).join(' ')}"/>`);
   out.push('</g>');
 
@@ -450,7 +495,8 @@ function build(cfg) {
   const fadeC = P([fe, fn]);
   const defs = `<defs>
 <pattern id="${id}-lawn" patternUnits="userSpaceOnUse" width="10" height="5"><rect class="pf-cm-lawn-line" y="2" width="10" height="1"/></pattern>
-<pattern id="${id}-hatch" patternUnits="userSpaceOnUse" width="10" height="4"><rect class="pf-cm-hatch-line" y="1.4" width="10" height="1.2"/></pattern>
+<pattern id="${id}-lot" patternUnits="userSpaceOnUse" width="6" height="6"><circle class="pf-cm-lot-dot" cx="1.5" cy="1.5" r=".8"/><circle class="pf-cm-lot-dot" cx="4.5" cy="4.5" r=".8"/></pattern>
+<pattern id="${id}-hatch"patternUnits="userSpaceOnUse" width="10" height="4"><rect class="pf-cm-hatch-line" y="1.4" width="10" height="1.2"/></pattern>
 <radialGradient id="${id}-endg"><stop offset=".2" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
 <radialGradient id="${id}-fade-g" gradientUnits="userSpaceOnUse" cx="${f(fadeC[0])}" cy="${f(fadeC[1])}" r="${f(W * 0.52)}" gradientTransform="translate(${f(fadeC[0])} ${f(fadeC[1])}) scale(1 .72) translate(${f(-fadeC[0])} ${f(-fadeC[1])})"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="${id}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-fade-g)"/></mask>

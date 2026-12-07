@@ -48,6 +48,14 @@
   fill: var(--pf-cm-accent);
 }
 
+// Parking lots: a staggered stipple of fine dots under the dashed outline
+// (build.js), about as much ink overall as the lawns' stripes, so the
+// paved ground northwest of Hill isn't a dark hole among the lawns, yet
+// reads as paving, not grass.
+.pf-cm-lot-dot {
+  fill: color-mix(in srgb, var(--pf-cm-ink) 20%, transparent);
+}
+
 .pf-cm-lot {
   fill: none;
   stroke: var(--pf-cm-dim);

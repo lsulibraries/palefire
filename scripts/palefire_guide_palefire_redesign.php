@@ -1657,6 +1657,13 @@ HTML),
 <li>Dated events without a picture now look like the audio and text plates beside them: the same plain surface, “Event” over the gold rule, and short ones set in the same large type.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The campus map, true to the ground north of Hill', <<<'HTML'
+<ul>
+<li>On wide screens, the campus drawing beside the Special Collections cover had a large dark patch at its top, north of Hill. Checked against satellite photos, the drawing was missing what is really there: the Ion Baton Rouge apartments, a five-story block on Alaska Street, and the small streets of the Northgate neighborhood.</li>
+<li>Both are drawn now. The apartment block’s outline was traced from satellite photos, because the open map data the drawing comes from has only a dot for it. No new names were added to the map.</li>
+<li>Parking lots have a fine dotted texture inside their dashed outlines, so they read as paved ground. Trees fill the yards and open ground left between the streets and buildings, thinning out toward the edge.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
