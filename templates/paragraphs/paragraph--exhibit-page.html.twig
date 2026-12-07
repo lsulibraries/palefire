@@ -290,16 +290,21 @@
           {% for tile in group.tiles %}
             {% set image = tile.images|first %}
             {% if tile.note %}
-              {# A dated event with no picture or clip: a wall label, read
-                 in place, not a link. js/exhibition.js glides here for its
-                 entry's address (data-pf-note). #}
+              {# A dated event with no picture or clip: its words on a
+                 plate, read in place, not a link, with the same label as
+                 any tile under it: its heading, and its date at the right
+                 of the line under that. The plate comes first
+                 (js/exhibition.js measures it). js/exhibition.js glides
+                 here for its entry's address (data-pf-note). #}
               <li class="pf-exhibit-wall__tile pf-exhibit-wall__tile--note" style="--pf-r: {{ tile.ratio }}" data-pf-note="{{ tile.anchor }}" tabindex="-1">
                 <div class="pf-exhibit-note">
-                  <p class="pf-exhibit-note__date"><time datetime="{{ tile.note.iso }}">{{ tile.note.label }}</time></p>
-                  <p class="pf-exhibit-note__title">{{ tile.title }}</p>
                   {% if tile.note.text %}
                     <div class="pf-exhibit-note__text">{{ tile.note.text }}</div>
                   {% endif %}
+                </div>
+                <div class="pf-exhibit-wall__label">
+                  <p class="pf-exhibit-wall__name">{{ tile.title }}</p>
+                  <p class="pf-exhibit-wall__meta"><time class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when" datetime="{{ tile.note.iso }}">{{ tile.note.label }}</time></p>
                 </div>
               </li>
             {% else %}
@@ -350,19 +355,25 @@
                 </span>
                 <span class="pf-exhibit-wall__label">
                   <span class="pf-exhibit-wall__name">{{ tile.title }}</span>
-                  {% if tile.length %}
-                    {# A clip: its speaker and listening time on one line
-                       under the title; a long speaker ends in an ellipsis,
-                       never the time. #}
+                  {# Every tile's facts on one line under its title: who at
+                     the left (a clip's speaker, which gives way with an
+                     ellipsis), and when or how long at the right (a clip's
+                     listening time, a picture's year, a life's dates, a
+                     text plate's reading time, a plate number), so a row's
+                     dates and times stand in one column. #}
+                  {% set who = tile.audio ? tile.tag %}
+                  {% set when = not tile.audio ? tile.tag %}
+                  {% if who or when or tile.length or tile.plate %}
                     <span class="pf-exhibit-wall__meta">
-                      {% if tile.tag %}<span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--speaker">{{ tile.tag }}</span>{% endif %}
-                      <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--length"><span class="visually-hidden">{{ 'Listening time'|t }} </span>{{ tile.length }}</span>
+                      {% if who %}<span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--speaker">{{ who }}</span>{% endif %}
+                      {% if tile.length %}
+                        <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when"><span class="visually-hidden">{{ 'Listening time'|t }} </span>{{ tile.length }}</span>
+                      {% elseif when %}
+                        <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when">{{ when }}</span>
+                      {% elseif tile.plate %}
+                        <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when"><abbr title="{{ 'Plate'|t }}">{{ 'Pl.'|t }}</abbr> {{ tile.plate }}</span>
+                      {% endif %}
                     </span>
-                  {% elseif tile.tag %}
-                    {# A clip's speaker can be long: it wraps on its own line. #}
-                    <span class="pf-exhibit-wall__tag{{ tile.audio ? ' pf-exhibit-wall__tag--speaker' }}">{{ tile.tag }}</span>
-                  {% elseif tile.plate %}
-                    <span class="pf-exhibit-wall__tag"><abbr title="{{ 'Plate'|t }}">{{ 'Pl.'|t }}</abbr> {{ tile.plate }}</span>
                   {% endif %}
                   {% if tile.book %}
                     {# A person's picture comes from their book: said, so the bird is not read as their portrait. #}

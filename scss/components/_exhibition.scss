@@ -5344,7 +5344,9 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
 // has the whole title.
 .pf-exhibit-wall__name {
   display: -webkit-box;
+  flex: 1 1 100%;
   min-width: 0;
+  margin: 0;
   overflow: hidden;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -5365,33 +5367,37 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   }
 }
 
-// A clip's speaker: its own line under the title, one line, so a long
-// name ("Judy Montgomery-Gauthia and Elaine Robinson") never widens the
-// tile or deepens its row: it ends in an ellipsis (the link still reads
-// it whole, and the object view shows it).
-.pf-exhibit-wall__tag--speaker {
-  flex: 1 1 100%;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-// A clip's speaker and listening time (tile.length) share that line: the
-// speaker gives way, the time holds at the right in tabular figures.
+// One line under every title: who at the left, when or how long at the
+// right, so the dates and times of a row stand in one column and never
+// wrap under a two-line title.
 .pf-exhibit-wall__meta {
   display: flex;
   flex: 1 1 100%;
   align-items: baseline;
   gap: 0.75rem;
   min-width: 0;
-
-  > .pf-exhibit-wall__tag--speaker {
-    flex: 0 1 auto;
-  }
+  margin: 0;
 }
 
-.pf-exhibit-wall__tag--length {
+// A clip's speaker: one line, so a long name ("Judy Montgomery-Gauthia
+// and Elaine Robinson") never widens the tile or deepens its row. It gives
+// way first, in an ellipsis (the link still reads it whole, and the
+// object view shows it).
+.pf-exhibit-wall__tag--speaker {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// When or how long: at the right in tabular figures, whole. Only one
+// longer than the tile itself ends in an ellipsis.
+.pf-exhibit-wall__tag--when {
+  flex: none;
+  max-width: 100%;
   margin-inline-start: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
 }
 

@@ -1643,6 +1643,13 @@ HTML),
 <li>Clips keep their speaker and listening time, and people their life dates.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: One label for every tile', <<<'HTML'
+<ul>
+<li>Every tile on an exhibition wall now has the same label under it: the title, then one line with who at the left and when or how long at the right. A year no longer drops to the left under a two-line title, and the dates and times of a row stand in one column.</li>
+<li>The left side names the speaker of a clip, and a long name gives way first. The right side holds the listening time, the year, life dates, pages, reading time or plate number.</li>
+<li>Dated notes with no picture keep their words on the plate with its gold rule. Their title and date now sit on the label below it, like every other tile, so a row of notes and pictures lines up.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
