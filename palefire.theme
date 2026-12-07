@@ -4148,10 +4148,17 @@ function _palefire_ledger_data(): array {
 
 /**
  * A row's key in data/special-ledger.json: its URL's path, no trailing /.
+ *
+ * A path in the file's "moved" list gives the page that replaces it: the
+ * program pages becoming guides (palefire_guide_special_programs.php), so
+ * the wording is found under the guide's path before and after the
+ * section's tiles are swapped.
  */
 function _palefire_ledger_key(string $url): string {
   $path = (string) parse_url($url, PHP_URL_PATH);
-  return $path === '/' ? $path : rtrim($path, '/');
+  $path = $path === '/' ? $path : rtrim($path, '/');
+  $moved = _palefire_ledger_data()['moved'] ?? [];
+  return is_string($moved[$path] ?? NULL) ? $moved[$path] : $path;
 }
 
 /**

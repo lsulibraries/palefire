@@ -52,7 +52,14 @@ $pf-fellows-ink: #f8f6f1;
 //
 // The bar sits over the band (z-index): a band fading in is a stacking
 // context for the animation, and its tint, which reaches up behind the
-// bar, would otherwise cover the line for that moment.
+// bar, would otherwise cover the line for that moment. The section's
+// index rule ("07 Faculty Fellows") is lifted the same way, or it dims
+// and comes back each time a year is chosen.
+.pf-section--tile-showcase > .pf-section__inner > .pf-index-rule {
+  position: relative;
+  z-index: 1;
+}
+
 .pf-fellows__bar {
   position: relative;
   z-index: 1;

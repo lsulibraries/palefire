@@ -20,8 +20,13 @@
       "note": "The history of LSU, told by its own records, from its offices to the Reveille."
     }
   },
+  "moved": {
+    "/v2/special/programs/teaching": "/v2/special/guides/teaching",
+    "/v2/special/programs/research-grants": "/v2/special/guides/research-grants",
+    "/v2/special/programs/summer-project": "/v2/special/guides/summer-project"
+  },
   "programs": {
-    "/v2/special/programs/teaching": {
+    "/v2/special/guides/teaching": {
       "audience": "For instructors",
       "figure": "100+",
       "unit": "class visits a year, for over 2,500 students",
@@ -30,7 +35,7 @@
       "when": "Fall and spring semesters",
       "cta": "Plan a class visit"
     },
-    "/v2/special/programs/research-grants": {
+    "/v2/special/guides/research-grants": {
       "audience": "For visiting scholars",
       "figure": "4",
       "unit": "scholars funded for 2025–26",
@@ -39,7 +44,7 @@
       "when": "Awarded every year",
       "cta": "See the grants"
     },
-    "/v2/special/programs/summer-project": {
+    "/v2/special/guides/summer-project": {
       "audience": "For LSU undergraduates",
       "figure": "$3,000",
       "unit": "at most, paid by the hour; two students each summer",

@@ -1716,6 +1716,8 @@ HTML),
 <li>Under them a program year shows the months for class visits and the Summer Project, with its application and decision months outlined until the 2027 dates are announced, and the section ends with an Ask about a program button.</li>
 <li>The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
 <li>Signed-in editors now see the same three columns as visitors; a draft page in the section’s list had switched it back to the plain list for anyone who could see drafts.</li>
+<li>In Faculty Fellows, the section’s label (“07 Faculty Fellows”) no longer fades out and back each time a year is chosen.</li>
+<li>Teaching with Special Collections, Research Grants and the Summer Project are being rebuilt as guides, as the Faculty Fellowship was: each with its figures, a step-by-step of how it works, who can apply and how. They start unpublished; once each is published, its old page and the link in Time in the Archive both lead to it.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The Special Collections page in a new order', <<<'HTML'
