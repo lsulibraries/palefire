@@ -1717,6 +1717,13 @@ HTML),
 <li>The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The Special Collections page in a new order', <<<'HTML'
+<ul>
+<li>After the visit sections, the page now runs: the collections, then the exhibitions that show them, then the teaching and research programs, the Faculty Fellows they fund, the books written at Hill, and the guides last.</li>
+<li>The guides (how to use Special Collections, parking, the glossary, donating, newspapers) had sat in the middle of the page, between the collections and the exhibitions. They are reference, so they close the page.</li>
+<li>The section numbers follow the new order on their own.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
