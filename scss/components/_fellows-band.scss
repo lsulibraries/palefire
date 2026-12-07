@@ -507,14 +507,23 @@ $pf-fellows-ink: #f8f6f1;
 
 // Three facts (Cohort, Classes, Worked with): the last takes the room
 // left, the names wrapping in it.
+// The program's card has four while applications are closed (Status,
+// Opens, Due, Contact): the dates keep their width, the contact the rest.
+// Scoped to the band, as every exhibition has four of its own.
 @container pf-showcase-summary (min-width: 28rem) {
   .pf-showcase__facts--3 {
     grid-template-columns: auto auto minmax(0, 1fr);
     column-gap: 2.5rem;
   }
+
+  .pf-fellows__band .pf-showcase__facts--4 {
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    column-gap: 2rem;
+  }
 }
 
-.pf-showcase__facts--3 .pf-showcase__fact:last-child dd {
+.pf-showcase__facts--3 .pf-showcase__fact:last-child dd,
+.pf-fellows__band .pf-showcase__facts--4 .pf-showcase__fact:last-child dd {
   font-size: 1.0625rem;
 }
 

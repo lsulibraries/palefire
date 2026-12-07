@@ -1,11 +1,12 @@
 {
-  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. program: the intro card that opens the current cohort (status open or closed; deadline shown while open, opens while closed; apply_url is the button while open; while closed, guide_url once that guide is published, else info_url; the section Lede, when set, replaces summary). Sources: Impact Reports 2023-24, 2024-25 and 2025-26, and the program's master list.",
+  "about": "Special Collections Faculty Fellows, read by src/FacultyFellows.php for the Faculty Fellows band on /v2/special. One entry per fellow; cohort is the year the fellowship began (2023 = 2023-24). course: the course built in the fellowship, as \"CODE NUMBER: Title\". summary: about 60 words. Order does not matter: the page sorts each cohort by last name, then first; add \"sort\": \"Last First\" for a two-word last name. collection and work: a link each, or null. program: the intro card that opens the current cohort (status open or closed; deadline shown while open, opens and due (when applications usually close) while closed; apply_url is the button while open; while closed, guide_url once that guide is published, else info_url; the section Lede, when set, replaces summary). Sources: Impact Reports 2023-24, 2024-25 and 2025-26, and the program's master list; 2026-27 project topics from the Hill all-staff notes of June 24, 2026, until each fellow's summary is written.",
   "program": {
-    "summary": "Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists and curators to build a course around the rare books, manuscripts and archives at Hill Memorial Library.",
+    "summary": "Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists, curators and librarians to build a course around the rare books, manuscripts and archives at Hill Memorial Library. Fellows receive $2,500, start with orientation in August and meet through the fall before teaching the course.",
     "for": "A year-long fellowship for LSU teaching faculty",
     "status": "closed",
     "deadline": "",
     "opens": "Spring 2027",
+    "due": "Mid-May",
     "contact": {
       "text": "Special Collections",
       "email": "special@lsu.edu"
@@ -21,7 +22,7 @@
       "department": "School of Architecture",
       "course": "ARCH 5000: Design Studio",
       "classes": 1,
-      "summary": "",
+      "summary": "A design studio on segregation in Baton Rouge.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -32,7 +33,7 @@
       "department": "World Languages, Literatures & Cultures",
       "course": "",
       "classes": 0,
-      "summary": "",
+      "summary": "A course on hurricanes in Louisiana.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -43,7 +44,7 @@
       "department": "Political Science",
       "course": "",
       "classes": 0,
-      "summary": "",
+      "summary": "A course on race and capitalism.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -54,7 +55,7 @@
       "department": "International Studies",
       "course": "INTL 4003: Senior Seminar",
       "classes": 1,
-      "summary": "",
+      "summary": "A senior seminar on world events as LSU students saw them.",
       "worked_with": [],
       "collection": null,
       "work": null
@@ -65,7 +66,7 @@
       "department": "English",
       "course": "ENGL 1001: Composition",
       "classes": 1,
-      "summary": "",
+      "summary": "A composition course that uses The Reveille to trace major events in LSU’s history.",
       "worked_with": [],
       "collection": null,
       "work": null

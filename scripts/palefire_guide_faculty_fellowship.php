@@ -34,6 +34,10 @@
  *   retitle=1             Instead: bring the existing guide's section titles
  *                         up to date ("Past fellows" is now "Fellows by
  *                         cohort"), as new revisions.
+ *   dates=1               Instead: bring the existing guide's application
+ *                         dates up to date (apply by mid-May, decisions by
+ *                         July) and drop the editor's note on co-taught
+ *                         courses, as new revisions.
  *
  * Program facts are from the fellowship's page and files (checked
  * 2026-12-02). Two guide text blocks hold markers the theme fills from
@@ -169,6 +173,98 @@ if (($args['retitle'] ?? '') === '1') {
   }
   $guide->setNewRevision(TRUE);
   $guide->setRevisionLogMessage('Section titles updated (palefire_guide_faculty_fellowship.php retitle=1).');
+  $guide->save();
+  echo "Done: node/{$guide->id()} saved as a new revision. Run: drush cr" . PHP_EOL;
+  return;
+}
+
+// Bring the existing guide's dates up to date. ------------------------------
+
+if (($args['dates'] ?? '') === '1') {
+  // Old text => new text, wherever it is in the guide's text, steps and
+  // questions. From the old fellowship page's revisions (node 6144):
+  // applications were due May 4 and May 15, 2025, and May 14, 2026, and
+  // applicants were told by July (2024). The editor's note on co-taught
+  // courses is dropped until it is answered (2026-12-07).
+  $replacements = [
+    'Apply in the spring' => 'Apply by mid-May',
+    'A short proposal, a teaching statement and a CV.</p>' => 'A short proposal, a teaching statement and a CV. Decisions by July.</p>',
+    'Applications are open each spring to LSU teaching faculty. Send:' => 'Applications open each spring to LSU teaching faculty and close in mid-May. Send:',
+    ' [Editor: confirm how a co-taught course shares the stipend.]' => '',
+  ];
+  $guide = $node_at($alias);
+  if (!$guide || !$guide->hasField('field_scroll_section')) {
+    throw new \RuntimeException("No guide at $alias.");
+  }
+  $latest = $nodes->getLatestRevisionId($guide->id());
+  if ($latest && (int) $latest !== (int) $guide->getRevisionId()) {
+    throw new \RuntimeException("node/{$guide->id()} has a newer draft (revision $latest). Publish or discard it first.");
+  }
+  $changed = 0;
+  // Fixes one paragraph and those under it, saving each changed one as a
+  // new revision and pointing its parent at it. TRUE when anything changed.
+  $fix = function (Paragraph $paragraph) use (&$fix, $apply, $replacements, &$changed): bool {
+    $dirty = FALSE;
+    foreach (['field_item_title', 'field_flow_note', 'field_block_body'] as $name) {
+      if (!$paragraph->hasField($name) || $paragraph->get($name)->isEmpty()) {
+        continue;
+      }
+      $value = (string) $paragraph->get($name)->value;
+      $new = strtr($value, $replacements);
+      if ($new === $value) {
+        continue;
+      }
+      echo ($apply ? 'Updating' : 'Dry run: would update') . " {$paragraph->bundle()} {$name}: “" . mb_substr(trim(strip_tags($value)), 0, 70) . '…”' . PHP_EOL;
+      $changed++;
+      $dirty = TRUE;
+      if ($apply) {
+        $item = $paragraph->get($name)->first()->getValue();
+        $item['value'] = $new;
+        $paragraph->set($name, $item);
+      }
+    }
+    foreach (['field_guide_blocks', 'field_flow_steps', 'field_accordion_items'] as $name) {
+      if (!$paragraph->hasField($name)) {
+        continue;
+      }
+      foreach ($paragraph->get($name) as $delta => $ref) {
+        $child = $ref->entity;
+        if ($child instanceof Paragraph && $fix($child)) {
+          $dirty = TRUE;
+          if ($apply) {
+            $paragraph->get($name)->set($delta, [
+              'target_id' => $child->id(),
+              'target_revision_id' => $child->getRevisionId(),
+            ]);
+          }
+        }
+      }
+    }
+    if ($dirty && $apply) {
+      $paragraph->setNewRevision(TRUE);
+      $paragraph->save();
+    }
+    return $dirty;
+  };
+  foreach ($guide->get('field_scroll_section') as $delta => $item) {
+    $section = $item->entity;
+    if ($section instanceof Paragraph && $fix($section) && $apply) {
+      $guide->get('field_scroll_section')->set($delta, [
+        'target_id' => $section->id(),
+        'target_revision_id' => $section->getRevisionId(),
+      ]);
+    }
+  }
+  if ($changed === 0) {
+    echo 'Nothing to update: the dates are already current, or an editor has reworded them.' . PHP_EOL;
+    return;
+  }
+  if (!$apply) {
+    echo 'Run again with -- dates=1 apply=1.' . PHP_EOL;
+    return;
+  }
+  $guide->setNewRevision(TRUE);
+  $guide->setRevisionLogMessage('Application dates updated (palefire_guide_faculty_fellowship.php dates=1).');
   $guide->save();
   echo "Done: node/{$guide->id()} saved as a new revision. Run: drush cr" . PHP_EOL;
   return;
@@ -313,7 +409,7 @@ HTML),
   ]),
   $section('How the year goes', [
     $flow(NULL, [
-      ['Apply in the spring', 'A short proposal, a teaching statement and a CV.', 'start'],
+      ['Apply by mid-May', 'A short proposal, a teaching statement and a CV. Decisions by July.', 'start'],
       ['Orientation in August', 'Four days in Special Collections: the collections, the Reading Room and teaching with primary sources.', 'step'],
       ['Meet through the fall', 'Every two weeks, with the other fellows and Special Collections staff, while you build the course.', 'step'],
       ['Teach the course', 'Your students work with the collections in class and in the Reading Room.', 'step'],
@@ -338,7 +434,7 @@ HTML),
   ]),
   $section('How to apply', [
     $text(NULL, <<<'HTML'
-<p>Applications are open each spring to LSU teaching faculty. Send:</p>
+<p>Applications open each spring to LSU teaching faculty and close in mid-May. Send:</p>
 <ol>
 <li>A brief curriculum development proposal: the course, and how you would use Special Collections in it.</li>
 <li>A brief statement of your teaching philosophy, focused on student research.</li>
@@ -358,7 +454,7 @@ HTML),
       ['Who can apply?', '<p>LSU faculty who teach, from any department. The course can be new or one you already teach.</p>'],
       ['How many fellows are chosen each year?', '<p>Five to eight, so each fellow gets time with the collections and with staff.</p>'],
       ['How much time does it take?', '<p>Four days of orientation in August, then a meeting every two weeks through the fall, plus the time you spend building the course.</p>'],
-      ['Can two of us apply together?', '<p>Yes, if you co-teach the course. Please say so in the proposal. [Editor: confirm how a co-taught course shares the stipend.]</p>'],
+      ['Can two of us apply together?', '<p>Yes, if you co-teach the course. Please say so in the proposal.</p>'],
       ['Do my students need any experience with archives?', '<p>No. Special Collections staff teach students how to find and handle materials, in class or in the Reading Room.</p>'],
     ]),
     $text(NULL, '<p>Questions about the fellowship? Email Special Collections at <a href="mailto:special@lsu.edu">special@lsu.edu</a>.</p>', 'callout'),

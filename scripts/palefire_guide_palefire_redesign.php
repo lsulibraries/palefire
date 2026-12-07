@@ -1763,6 +1763,25 @@ HTML),
 <li>Screen readers hear the row as one sentence, as with the other programs.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Research Grants in the program year', <<<'HTML'
+<ul>
+<li>The program year also has a Research Grants row, above Faculty Fellows: applications in May, awards in June, and the grant year from July. Its dates are outlined until the 2027 dates are announced.</li>
+<li>From the grants page’s own history: the cycle opens in March, applications were due May 1 in 2025 (extended to May 15) and in 2026, awards were announced June 9, 2025, and the research runs July 1 to the following June 30.</li>
+</ul>
+HTML),
+  $text('Mon Dec 7: Faculty Fellows, dates and wording', <<<'HTML'
+<ul>
+<li>The program’s card in the Faculty Fellows section now says when applications are due as well as when they open: Opens Spring 2027, Due Mid-May.</li>
+<li>Its introduction adds the $2,500 stipend and how the year goes (orientation in August, meetings through the fall, then the course), and names librarians beside archivists and curators, as the guide does.</li>
+<li>The five 2026–27 fellows each show their project, from the June all-staff notes, in place of “Project summary coming at the end of the fellowship year.” Who each works with is still to be filled in.</li>
+<li>On the Faculty Fellowship guide, the first step is now Apply by mid-May, with decisions by July, How to apply says applications close in mid-May, and an editor’s note that was showing on the page under “Can two of us apply together?” is gone.</li>
+</ul>
+HTML),
+  $text('Mon Dec 7: Written at Hill without the fade', <<<'HTML'
+<ul>
+<li>The book shelf in Written at Hill no longer fades out at its ends. Once Next moved the shelf, the fade covered part of the first book’s title, author and publisher. The books are now simply cut off at the shelf’s edge, as rows of cards are.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

@@ -35,8 +35,8 @@
  * - Saves a new revision of the homepage.
  *
  * When a section titled "Faculty Fellows" is already on the page, it only
- * sets that Lede, when the section has none or still has the longer one
- * this script first set (an editor's own Lede is never replaced). It
+ * sets that Lede, when the section has none or still has one an earlier
+ * version of this script set (an editor's own Lede is never replaced). It
  * stops, saving nothing, when the homepage has a newer draft than its
  * published revision.
  */
@@ -66,10 +66,15 @@ $title = 'Faculty Fellows';
 $type = 'tile_showcase';
 // The section's Lede: what the program is, the text of the intro card that
 // opens the current cohort's band. Short enough to show whole there.
-$lede = 'Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists and curators to build a course around the rare books, manuscripts and archives at Hill Memorial Library.';
-// The Lede the 2026-12-02 version of this script set: replaced by the one
-// above when the section still has it, never an editor's own.
-$old_lede = 'Each year, LSU faculty join Special Collections as Faculty Fellows. Working with our archivists and curators, each fellow builds or redesigns a course around the rare books, manuscripts and archives at Hill Memorial Library, so their students learn from the original sources. Meet the current cohort, and browse every one before it.';
+// Since 2026-12-07 it also gives the stipend and how the year goes, and
+// names librarians, as the guide does.
+$lede = 'Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists, curators and librarians to build a course around the rare books, manuscripts and archives at Hill Memorial Library. Fellows receive $2,500, start with orientation in August and meet through the fall before teaching the course.';
+// The Ledes earlier versions of this script set: replaced by the one above
+// when the section still has one of them, never an editor's own.
+$old_ledes = [
+  'Each year, LSU faculty join Special Collections as Faculty Fellows. Working with our archivists and curators, each fellow builds or redesigns a course around the rare books, manuscripts and archives at Hill Memorial Library, so their students learn from the original sources. Meet the current cohort, and browse every one before it.',
+  'Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists and curators to build a course around the rare books, manuscripts and archives at Hill Memorial Library.',
+];
 
 // The fields this needs, and the Fellows layout. ---------------------------
 foreach (['field_section_title', 'field_tile_layout', 'field_tile_eyebrow'] as $name) {
@@ -113,7 +118,7 @@ foreach ($sections as $delta => $section) {
     // Already there: give it this Lede when it has none or still has the
     // old one this script set; an editor's own Lede is kept.
     $current = $section->hasField('field_tile_lede') ? trim((string) $section->get('field_tile_lede')->value) : NULL;
-    if ($current === NULL || $current === $lede || ($current !== '' && $current !== $old_lede)) {
+    if ($current === NULL || $current === $lede || ($current !== '' && !in_array($current, $old_ledes, TRUE))) {
       echo "\"$title\" is already on $alias (section " . ($delta + 1) . '), with its Lede. Nothing to do.' . PHP_EOL;
       return;
     }

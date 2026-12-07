@@ -250,11 +250,6 @@ $pf-print-theme: (
     display: none;
   }
 
-  .pf-tiles__shelf::before,
-  .pf-tiles__shelf::after {
-    display: none;
-  }
-
   // --- Location pages ----------------------------------------------------
   // The room's photo behind the top is a backdrop for the screen: on paper
   // the title and facts sit on white, the map under them. Photos still to

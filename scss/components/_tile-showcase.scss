@@ -2271,7 +2271,6 @@ html.pf-a11y-motion .pf-tile-line:is(:hover, :focus-visible) .pf-tile-line__arro
   --pf-index-muted: var(--pf-section-muted, var(--bs-secondary-color));
   --pf-index-mono: var(--pf-toc-font, 'Consolas', 'Monaco', monospace);
   --pf-book-turn: -18deg;
-  --pf-shelf-glass-bg: var(--pf-section-bg, var(--bs-body-bg));
   position: relative;
 }
 
@@ -2280,12 +2279,9 @@ html.pf-a11y-motion .pf-tile-line:is(:hover, :focus-visible) .pf-tile-line__arro
 // aren't cut off; the first book still lines up with the heading.
 // Each book takes one column of the card grid (Masonry) at the same
 // width, so the covers stand under the cards above them (2026-11-17).
-// The fade is the gutter wide, plus the padding: at rest it only touches
-// the outer edge of the end books.
 .pf-tiles__shelf {
   --pf-cover-cols: 2;
   --pf-cover-gap: #{$pf-tile-grid-gap-narrow};
-  --pf-shelf-glass: calc(var(--pf-cover-gap) + 0.5rem);
   position: relative;
   margin-inline: -0.5rem;
 }
@@ -2341,42 +2337,10 @@ html.pf-a11y-motion .pf-tile-line:is(:hover, :focus-visible) .pf-tile-line__arro
   }
 }
 
-// The fade: a pane at each end, over the books (not the scrollbar), solid
-// section color at the outer edge, clearing toward the books. Shown at the
-// side with more books (data-pf-at, js/book-shelf.js); without JS, at the
-// end only. No blur (2026-11-12): a backdrop blur is redrawn on every
-// frame the books move, and swapping it for a tint while moving showed.
-// The --pf-shelf-glass names are kept from when it was frosted glass.
-.pf-tiles__shelf::before,
-.pf-tiles__shelf::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  bottom: 1.25rem;
-  width: var(--pf-shelf-glass);
-  background: linear-gradient(var(--pf-shelf-glass-dir), var(--pf-shelf-glass-bg) 20%, color-mix(in srgb, var(--pf-shelf-glass-bg) 88%, transparent) 50%, transparent);
-  -webkit-mask-image: linear-gradient(var(--pf-shelf-glass-dir), #000 50%, transparent);
-  mask-image: linear-gradient(var(--pf-shelf-glass-dir), #000 50%, transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease-out;
-}
-
-.pf-tiles__shelf::before {
-  --pf-shelf-glass-dir: to right;
-  left: 0;
-}
-
-.pf-tiles__shelf::after {
-  --pf-shelf-glass-dir: to left;
-  right: 0;
-}
-
-.pf-tiles__shelf:is([data-pf-at="middle"], [data-pf-at="end"])::before,
-.pf-tiles__shelf:is([data-pf-at="start"], [data-pf-at="middle"])::after {
-  opacity: 1;
-}
+// No fade at the ends (2026-12-07): the panes covered the first book's
+// title, author and imprint once the shelf had moved. The books are cut
+// cleanly by the shelf's edge, as the cards' rows are. data-pf-at
+// (js/book-shelf.js) stays on the shelf as a styling hook.
 
 // Positioned, so the visually hidden subtitles (absolute) are clipped by
 // the shelf instead of widening the page.

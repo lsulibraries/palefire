@@ -62,6 +62,7 @@
   "year": [
     { "label": "Class visits", "spans": [[1, 5], [8, 12]], "pins": [], "said": "Class visits run in the spring and fall semesters." },
     { "label": "Summer Project", "spans": [[6, 8]], "pins": [{ "date": "02", "label": "Apply" }, { "date": "03", "label": "Decisions" }], "said": "Summer Project applications close in February and decisions come in March, the 2027 dates to be announced; projects run June to August." },
+    { "label": "Research Grants", "spans": [[7, 12]], "pins": [{ "date": "05", "label": "Apply" }, { "date": "06", "label": "Decisions" }], "said": "Research Grants applications open in March and close in May, with awards announced in June, the 2027 dates to be announced; the grant year runs from July to the following June." },
     { "label": "Faculty Fellows", "spans": [[9, 12]], "pins": [{ "date": "05", "label": "Apply" }, { "date": "06", "label": "Decisions" }, { "date": "08", "label": "Orientation" }], "said": "Faculty Fellows applications close in May and decisions come by July, with four days of orientation in August, the 2027 dates to be announced; fellows meet every two weeks through the fall, then teach their course in a later semester." }
   ],
   "ask": "Not sure which program fits your work?"

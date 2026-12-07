@@ -150,7 +150,12 @@ final class FacultyFellows {
     $open = strtolower(trim((string) ($program['status'] ?? ''))) === 'open';
     $apply = trim((string) ($program['apply_url'] ?? ''));
     return [
-      'facts' => self::intro($program, '', 0, 0, '')['facts'],
+      // The guide says when applications close in its own steps, so its
+      // figures keep three: Status, Opens or Deadline, Contact.
+      'facts' => array_values(array_filter(
+        self::intro($program, '', 0, 0, '')['facts'],
+        static fn (array $fact): bool => ($fact['key'] ?? '') !== 'due',
+      )),
       'url' => $open && preg_match('#^https://#', $apply) ? $apply : '',
       'cta' => t('Apply for the fellowship'),
     ];
@@ -259,7 +264,8 @@ final class FacultyFellows {
    *
    * From the data file's "program": summary (the section's Lede wins when
    * it has one), status ("open" or "closed"), deadline (shown while open),
-   * opens (when it reopens, shown while closed), contact {text, email},
+   * opens (when it reopens, shown while closed), due (when applications
+   * usually close, shown while closed, optional), contact {text, email},
    * apply_url (the button while open) and, while closed, guide_url (the
    * program's guide, once it is published), else info_url, else no button.
    * Its plate sets the fellows' count large.
@@ -268,6 +274,7 @@ final class FacultyFellows {
     $open = strtolower(trim((string) ($program['status'] ?? ''))) === 'open';
     $deadline = trim((string) ($program['deadline'] ?? ''));
     $opens = trim((string) ($program['opens'] ?? ''));
+    $due = trim((string) ($program['due'] ?? ''));
     $contact = is_array($program['contact'] ?? NULL) ? $program['contact'] : [];
     $email = trim((string) ($contact['email'] ?? ''));
     $apply = trim((string) ($program['apply_url'] ?? ''));
@@ -299,18 +306,25 @@ final class FacultyFellows {
       'lede' => $summary,
       'title_style' => 'sans',
       'featured' => FALSE,
-      'facts' => [
-        ['label' => t('Status'), 'value' => $open ? (string) t('Open') : (string) t('Closed')],
+      // While closed, Due (when applications usually close) follows Opens,
+      // when the data file has one; the card's facts take four slots.
+      'facts' => array_merge(
         [
-          'label' => $open ? t('Deadline') : t('Opens'),
-          'value' => $open ? $deadline : $opens,
+          ['label' => t('Status'), 'value' => $open ? (string) t('Open') : (string) t('Closed')],
+          [
+            'label' => $open ? t('Deadline') : t('Opens'),
+            'value' => $open ? $deadline : $opens,
+          ],
         ],
+        !$open && $due !== '' ? [['label' => t('Due'), 'value' => $due, 'key' => 'due']] : [],
         [
-          'label' => t('Contact'),
-          'value' => trim((string) ($contact['text'] ?? '')) ?: $email,
-          'url' => preg_match('/^[^@\s]+@[^@\s]+$/', $email) ? 'mailto:' . $email : '',
+          [
+            'label' => t('Contact'),
+            'value' => trim((string) ($contact['text'] ?? '')) ?: $email,
+            'url' => preg_match('/^[^@\s]+@[^@\s]+$/', $email) ? 'mailto:' . $email : '',
+          ],
         ],
-      ],
+      ),
       'object' => [
         'maker' => (string) t('Faculty Fellows'),
         'title' => (string) t('@count fellows @since', ['@count' => $count, '@since' => strtolower($since)]),

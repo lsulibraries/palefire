@@ -11,8 +11,8 @@
  * overflows (a Gallery's row that fits, or its List, has none), each
  * arrow moves it most of its width, and is disabled at its end; where they
  * land is announced once the shelf stops. Keeps data-pf-at on .pf-tiles__shelf
- * (start, middle, end or none), which shows the fade at the side with more
- * books. Smooth unless motion is reduced (OS
+ * (start, middle, end or none), a styling hook (the end fades it once
+ * drew were removed 2026-12-07). Smooth unless motion is reduced (OS
  * setting or the Settings drawer's html.pf-a11y-motion). Without JS the
  * buttons stay hidden. Styles: _tile-showcase.scss.
  *
@@ -69,7 +69,7 @@
         // Runs on every scroll frame, so it only writes what changed: a
         // rewritten cursor restyles every book (it is inherited, and the
         // dimming rule uses :has()), and a rewritten data-pf-at restyles
-        // the fades, even when the value is the same.
+        // the shelf, even when the value is the same.
         const shown = {};
         const set = (key, value, apply) => {
           if (shown[key] !== value) {
