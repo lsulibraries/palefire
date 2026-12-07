@@ -6007,13 +6007,23 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
     }
     $tags = count($figures) === 2 ? array_filter(array_map(fn ($f) => $text($f->get('field_figure_caption')), $figures)) : [];
     $first = $images[0] ?? NULL;
+    // A picture's year (its entry's Date, the timeline's), as an object
+    // label gives one: "1953", or "1941–1945" for a span. Not for a clip
+    // (its speaker and time fill the line) or a life (its dates do).
+    $when = '';
+    if ($date && $images && $speaker === NULL && !$bio) {
+      $when = (string) $date['start'][0];
+      if ($date['end'] && $date['end'][0] !== $date['start'][0]) {
+        $when .= '–' . $date['end'][0];
+      }
+    }
     $tiles[] = [
       'anchor' => _palefire_exhibit_entry_anchor($entry),
       'title' => trim((string) $entry->get('field_block_title')->value),
       'plate' => preg_match('/\bplate\s+(\d+)/i', $caption, $m) ? (int) $m[1] : NULL,
       // A portrait of a person with a card: their life dates (a name tile
       // has them on its plate).
-      'tag' => $plate ? $plate['time'] : ($pages ? (string) \Drupal::translation()->formatPlural($pages, '1 page', '@count pages') : (count($tags) === 2 ? implode(' · ', $tags) : (string) ($speaker ?? ($bio && !$person ? $bio['life'] : '')))),
+      'tag' => $plate ? $plate['time'] : ($pages ? implode(' · ', array_filter([$when, (string) \Drupal::translation()->formatPlural($pages, '1 page', '@count pages')])) : (count($tags) === 2 ? implode(' · ', $tags) : (string) ($speaker ?? ($bio && !$person ? $bio['life'] : $when)))),
       'audio' => $speaker !== NULL,
       'person' => $person,
       // A person's picture is a plate or page from their own book: the

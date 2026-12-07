@@ -1636,6 +1636,13 @@ HTML),
 <li>Photographs and documents don’t get an equivalent: a size or file type means little to a visitor, and the labels already line up.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The year beside each picture', <<<'HTML'
+<ul>
+<li>A photograph or document on an exhibition wall now shows its year beside its title, as a museum’s object label does: 1953, or 1941–1945 for a span. A manuscript shows the year and its pages, such as 1953 · 4 pages.</li>
+<li>The year comes from the entry’s Date, the same one that places it on the exhibition’s Timeline, so adding a Date to an entry adds both. Pictures without a Date show their title alone.</li>
+<li>Clips keep their speaker and listening time, and people their life dates.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
