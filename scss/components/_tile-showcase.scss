@@ -1203,15 +1203,20 @@ html.pf-a11y-contrast .pf-spread__plate { display: none; }
   gap: .25rem .75rem;
   height: 100%;
   padding: 1rem 1rem 1.125rem 0;
+  border-top: 1px solid $pf-hairline;
   color: var(--pf-section-fg, var(--bs-body-color));
   text-decoration: none;
 
+  // The chosen (or pointed-at) entry's gold rule, grown along its
+  // hairline from the left (motion below).
   &::before {
     position: absolute;
-    inset: 0 1rem auto 0;
+    inset: -1px 1rem auto 0;
     height: 2px;
-    background: transparent;
+    background: var(--pf-index-accent);
     content: "";
+    transform: scaleX(0);
+    transform-origin: left;
   }
 
   &:hover,
@@ -1226,7 +1231,7 @@ html.pf-a11y-contrast .pf-spread__plate { display: none; }
     outline-offset: 2px;
   }
 
-  &.is-active::before { background: var(--pf-index-accent); }
+  &:is(.is-active, :hover, :focus-visible)::before { transform: none; }
 }
 
 // Four classes to outrank the swatch's heading gold, as the ledger's titles.
@@ -1238,17 +1243,12 @@ html.pf-a11y-contrast .pf-spread__plate { display: none; }
   font-weight: 500;
   line-height: 1.3;
   text-wrap: balance;
+  // The long names (the LLMVC, the T. Harry Williams Center) wrap alike.
+  max-width: 16ch;
 }
 
 .pf-tiles.pf-tiles--spread .pf-spread__item:is(.is-active, :hover, :focus-visible) .pf-spread__name {
   color: var(--pf-index-accent);
-}
-
-.pf-spread__count {
-  grid-column: 1;
-  color: var(--pf-index-muted);
-  font-size: .875rem;
-  line-height: 1.4;
 }
 
 .pf-spread__arrow {
@@ -1257,11 +1257,25 @@ html.pf-a11y-contrast .pf-spread__plate { display: none; }
   width: 1.25rem;
   height: 1.25rem;
   margin-top: .0625rem;
-  color: var(--pf-index-accent);
-  opacity: 0;
+  color: var(--pf-index-muted);
 }
 
-.pf-spread__item:is(.is-active, :hover, :focus-visible) .pf-spread__arrow { opacity: 1; }
+.pf-spread__item:is(.is-active, :hover, :focus-visible) .pf-spread__arrow { color: var(--pf-index-accent); }
+
+// Names only (the photo carries the figure): every entry its hairline and
+// a gray arrow; the chosen one's rule grows in, its name and arrow turn
+// gold, and a pointed-at arrow steps on.
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) {
+    .pf-spread__item::before { transition: transform .45s cubic-bezier(.33, 1, .68, 1); }
+
+    .pf-tiles.pf-tiles--spread .pf-spread__item .pf-spread__name { transition: color .3s ease-out; }
+
+    .pf-spread__arrow { transition: transform .3s ease-out, color .3s ease-out; }
+
+    .pf-spread__item:is(:hover, :focus-visible) .pf-spread__arrow { transform: translateX(.25rem); }
+  }
+}
 
 .pf-spread__foot {
   display: grid;
@@ -1470,18 +1484,46 @@ html.pf-a11y-contrast {
   }
 }
 
+// The column's closing row, in the spread index's voice: a hairline over
+// the words, the arrow at the column's right edge. Hovered or focused, a
+// gold rule grows along the hairline from the left, the words turn gold
+// and the arrow steps on (motion at the end of the file).
 .pf-programs__link {
-  display: inline-flex;
+  position: relative;
+  display: flex;
   align-items: center;
-  align-self: flex-start;
-  gap: .625rem;
-  min-height: 2.75rem;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  margin-top: .75rem;
+  padding: .875rem 0 .75rem;
+  border-top: 1px solid $pf-hairline;
   color: var(--bs-heading-color, var(--pf-section-fg, var(--bs-body-color)));
+  font-size: 1.0625rem;
   font-weight: 500;
+  line-height: 1.3;
   text-decoration: none;
 
+  &::before {
+    position: absolute;
+    inset: -1px 0 auto 0;
+    height: 2px;
+    background: var(--pf-index-accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
   &:hover,
-  &:focus-visible { color: var(--pf-index-accent); }
+  &:focus-visible {
+    color: var(--pf-index-accent);
+
+    &::before { transform: none; }
+
+    .pf-tile-line__arrow { color: var(--pf-index-accent); }
+  }
+
+  .pf-tile-line__arrow { flex: none; }
 
   &:focus { outline: none; }
 
@@ -1489,8 +1531,6 @@ html.pf-a11y-contrast {
     outline: 3px solid var(--pf-index-accent);
     outline-offset: 2px;
   }
-
-  .pf-tile-line__arrow { color: currentColor; }
 }
 
 @container pf-tiles (min-width: 48rem) {
@@ -1551,6 +1591,7 @@ html.pf-a11y-contrast {
   height: .5rem;
   border-radius: 1px;
   background: color-mix(in srgb, var(--pf-index-accent) 60%, transparent);
+  transform-origin: left;
 }
 
 .pf-programs__pin {
@@ -1638,9 +1679,40 @@ html.pf-a11y-contrast {
   font-size: 1.0625rem;
 }
 
+// The program link's rule grows, its words and arrow fade to gold; the
+// program year's bars grow from their first month in calendar order once
+// the chart is in view (js/count-up.js arms them, is-armed, then lets
+// them go, is-grown: without the script, or with less motion, they are
+// simply there), and its dated boxes fade in after.
+$pf-grow-ease: cubic-bezier(.33, 1, .68, 1);
+
 @media (prefers-reduced-motion: no-preference) {
-  .pf-programs__link .pf-tile-line__arrow { transition: transform .3s ease-out; }
-  .pf-programs__link:is(:hover, :focus-visible) .pf-tile-line__arrow { transform: translateX(.25rem); }
+  html:not(.pf-a11y-motion) {
+    .pf-programs__link {
+      transition: color .3s ease-out;
+
+      &::before { transition: transform .45s $pf-grow-ease; }
+
+      .pf-tile-line__arrow { transition: transform .3s ease-out, color .3s ease-out; }
+
+      &:is(:hover, :focus-visible) .pf-tile-line__arrow { transform: translateX(.25rem); }
+    }
+
+    .pf-programs__calendar.is-armed {
+      .pf-programs__span { transform: scaleX(0); }
+      .pf-programs__pin { opacity: 0; }
+    }
+
+    .pf-programs__calendar.is-grown {
+      .pf-programs__span {
+        transition: transform .9s $pf-grow-ease calc(var(--pf-grow-at, 0) * 70ms);
+      }
+
+      .pf-programs__pin {
+        transition: opacity .5s ease-out calc(var(--pf-grow-at, 0) * 70ms + 450ms);
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -4481,6 +4481,13 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
       if (trim((string) ($row['note'] ?? '')) !== '') {
         $variables['tiles'][$i]['note'] = trim((string) $row['note']);
       }
+      // A title in the file names the row here only (the T. Harry
+      // Williams Center for Oral History, whose page is titled Oral
+      // History); the row keeps the anchor its page title gave it.
+      if (trim((string) ($row['title'] ?? '')) !== '') {
+        $variables['tiles'][$i]['anchor'] = $variables['tiles'][$i]['title'];
+        $variables['tiles'][$i]['title'] = trim((string) $row['title']);
+      }
       $variables['figures'] = TRUE;
     }
     $variables['spread'] = $variables['figures'] && $variables['backdrops'];
@@ -4504,8 +4511,13 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
         $programs = [];
         break;
       }
+      // The file's title, when it has one, is a shorter name for this
+      // column only (Class Visits), so the three titles fit one line and
+      // the figures under them line up. The anchor stays the page title's.
+      $name = preg_replace('/^Special Collections\s+(?=\S)/iu', '', $tile['title']);
       $programs[] = [
-        'title' => preg_replace('/^Special Collections\s+(?=\S)/iu', '', $tile['title']),
+        'title' => trim((string) ($program['title'] ?? '')) ?: $name,
+        'anchor' => $name,
         'url' => $tile['url'],
         'key' => _palefire_ledger_key($tile['url']),
       ] + array_map(static fn ($value): string => trim((string) $value), $program + ['audience' => '', 'figure' => '', 'unit' => '', 'note' => '', 'who' => '', 'when' => '', 'cta' => '']);
