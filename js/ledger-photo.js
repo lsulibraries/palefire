@@ -12,7 +12,7 @@
  * citation's link can be reached), lingering a moment after both leave.
  * Two slots crossfade.
  *
- * (A ledger with figures and photos, What Hill Holds, is a spread
+ * (A ledger with figures and photos, Yours to Explore, is a spread
  * instead: js/ledger-spread.js.) Nothing happens where CSS hides the layer (under lg, more contrast,
  * forced colors) or on touch, where a tap simply follows the link.
  *

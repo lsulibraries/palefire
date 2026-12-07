@@ -19,7 +19,7 @@
  *   page=<alias>    The homepage (default /v2/special).
  *
  * The new order (the numbers follow the page, so they change with it):
- *   04 Collections         What Hill Holds
+ *   04 Collections         Yours to Explore            (was What Hill Holds)
  *   05 From the Galleries  Off the Walls, Online       (was 08)
  *   06 Teaching & Research Time in the Archive         (was 09)
  *   07 Faculty Fellows     Faculty Fellows             (was 06)
@@ -53,7 +53,7 @@ $apply = ($args['apply'] ?? '') === '1';
 $alias = '/' . trim($args['page'] ?? '/v2/special', '/');
 
 $order = [
-  'What Hill Holds',
+  'Yours to Explore',
   'Off the Walls, Online',
   'Time in the Archive',
   'Faculty Fellows',
@@ -87,6 +87,10 @@ $found = [];
 foreach ($sections as $delta => $section) {
   $label = $section->hasField('field_section_title') ? trim((string) $section->get('field_section_title')->value) : '';
   $labels[$delta] = $label !== '' ? $label : '(' . $section->bundle() . ')';
+  // Its first title, before palefire_special_collections_heading.php.
+  if ($label === 'What Hill Holds') {
+    $label = 'Yours to Explore';
+  }
   if (in_array($label, $order, TRUE)) {
     if (isset($found[$label])) {
       throw new \RuntimeException("“{$label}” is on $alias twice. Nothing saved.");

@@ -1,6 +1,6 @@
 /**
  * @file
- * The ledger's spread (What Hill Holds, paragraph--tile-showcase.html.twig):
+ * The ledger’s spread (Yours to Explore, paragraph--tile-showcase.html.twig):
  * one wide photo with a row's figure on it, the rows as an index of links
  * under it. Pointing at an entry (after a short wait, so a sweep across
  * the index doesn't flash photos) or focusing it shows its photo, figure,

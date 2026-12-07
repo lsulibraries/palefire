@@ -2,7 +2,8 @@
 
 /**
  * @file
- * Adds the "What Hill Holds" section (Collections) to the Special
+ * Adds the "Yours to Explore" section (Collections; first titled "What
+ * Hill Holds") to the Special
  * Collections homepage: a Tile showcase in the Ledger layout, one row per
  * collection page, after "Plan your visit" and before "Beyond the Basics".
  *
@@ -36,7 +37,8 @@
  * is on each collection's own page.
  *
  * It stops, saving nothing, when:
- * - a section titled "What Hill Holds" is already on the page;
+ * - a section titled "Yours to Explore" (or its first title, "What Hill
+ *   Holds") is already on the page;
  * - none of the collection pages exist;
  * - a collection page is unpublished (unless force=1; a dry run only warns);
  * - the homepage has a newer draft than its published revision, which a
@@ -65,7 +67,8 @@ $force = ($args['force'] ?? '') === '1';
 $alias = '/' . trim($args['page'] ?? '/v2/special', '/');
 $before = $args['before'] ?? 'Beyond the Basics';
 
-$title = 'What Hill Holds';
+// Renamed from "What Hill Holds" by palefire_special_collections_heading.php.
+$title = 'Yours to Explore';
 $collections = [
   'Louisiana and Lower Mississippi Valley Collections',
   'Book Collections',
@@ -110,8 +113,8 @@ $position = NULL;
 $neighbour = NULL;
 foreach ($sections as $delta => $section) {
   $label = $section->hasField('field_section_title') ? (string) $section->get('field_section_title')->value : '';
-  if ($label === $title) {
-    echo "\"$title\" is already on $alias (section " . ($delta + 1) . '). Nothing to do.' . PHP_EOL;
+  if (in_array($label, [$title, 'What Hill Holds'], TRUE)) {
+    echo "\"$label\" is already on $alias (section " . ($delta + 1) . '). Nothing to do.' . PHP_EOL;
     return;
   }
   if ($position === NULL && $label === $before) {
