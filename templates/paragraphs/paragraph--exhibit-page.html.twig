@@ -324,7 +324,15 @@
                       <span class="pf-exhibit-plate__quote">{{ tile.text.summary }}</span>
                     </span>
                   {% elseif not image %}
-                    {# A clip with no picture. #}
+                    {# A clip with no picture: an audio plate, set like a
+                       text plate, "Audio" and its year over the rule and
+                       its summary (else its title) large. The reel is the
+                       object view's stage's (js/exhibition.js copies it
+                       there); hidden on the wall. #}
+                    <span class="pf-exhibit-plate pf-exhibit-plate--text pf-exhibit-plate--audio" aria-hidden="true">
+                      <span class="pf-exhibit-plate__number">{{ 'Audio'|t }}{% if tile.year %} · {{ tile.year }}{% endif %}</span>
+                      <span class="pf-exhibit-plate__quote">{{ tile.clip ?: tile.title }}</span>
+                    </span>
                     {% include '@palefire/includes/exhibit-reel.html.twig' with { title: tile.title, year: tile.year, deck: file_url(directory) ~ '/images/exhibit-deck.svg' } only %}
                   {% else %}
                     <img class="pf-exhibit-wall__img" src="{{ image.src }}"

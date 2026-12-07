@@ -5612,17 +5612,15 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
 // A clip with no picture (exhibit-reel.html.twig): a reel in its box, drawn
 // in 1px lines of the swatch's text color at one opacity per part (the
 // box's edge 60%, the reel 100%, its tape 35% and 20%). The box is 82% the
-// swatch's color, so the reel shows faintly through it. The pair stands in
-// the tile's frame, 1.5 boxes wide and a box high (its --pf-r, from
-// palefire.theme), so the box is as tall as the photographs in its row. On
-// hover or focus the box steps left and the reel rolls out to the right,
-// turning. On the object view's
-// stage, where the tape deck (.pf-deck, below) cannot be had, it is out,
-// and turns while the clip plays. Reduced motion: it
-// steps out without sliding and never turns.
-.pf-exhibit-wall__tile--reel .pf-exhibit-wall__link .pf-exhibit-wall__frame {
-  background: none;
-  box-shadow: none;
+// swatch's color, so the reel shows faintly through it. On the wall the
+// clip hangs as an audio plate instead (.pf-exhibit-plate--audio, set as a
+// text plate: "Audio" and its year over the rule, its summary large), and
+// its reel is hidden there; js/exhibition.js copies it to the object
+// view's stage, where, when the tape deck (.pf-deck, below) cannot be had,
+// it is out of its box, turning while the clip plays (never with reduced
+// motion).
+.pf-exhibit-wall__frame > .pf-exhibit-reel {
+  display: none;
 }
 
 .pf-exhibit-reel {
@@ -5631,7 +5629,6 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   inset: 0;
   color: var(--pf-g-fg, var(--bs-body-color));
 
-  .pf-exhibit-wall__link:is(:hover, :focus-visible) &,
   .pf-viewer & {
     --pf-reel-out: 1;
   }
@@ -5667,7 +5664,6 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   }
 
   // Only turns where the motion rule above gives it an animation.
-  .pf-exhibit-wall__link:is(:hover, :focus-visible) &,
   .pf-viewer:has(.pf-audio.is-playing) & {
     animation-play-state: running;
   }

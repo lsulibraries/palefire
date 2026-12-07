@@ -1621,6 +1621,14 @@ HTML),
 <li>Phones keep their layout. Nothing for editors changes.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Audio clips on walls look like text plates', <<<'HTML'
+<ul>
+<li>A clip with no picture no longer shows as a drawn tape reel on an exhibition wall. It hangs like the wall’s text plates: “Audio” and the year over a short gold rule, then the clip’s Summary, or the first sentences of its text, set large. The title and speaker stay under it, as under every picture.</li>
+<li>Opening one still plays it in the panel beside the page, with the tape deck on the stage.</li>
+<li>Summaries no longer stop after a person’s initials (“A. P.”) or a title such as “Sr.”, on text plates too.</li>
+<li>Editors can change what a clip’s plate says with the entry’s Summary field.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

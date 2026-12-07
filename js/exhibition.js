@@ -3221,11 +3221,11 @@
   }
 
   // An entry with no picture, only a plate (a text plate, or a life with
-  // no portrait).
+  // no portrait). Not a clip's audio plate: its reel goes on the stage.
   function plateOnly(tile) {
     const heading = tile ? document.getElementById(tile.dataset.pfTile) : null;
     const entry = heading ? heading.closest('.pf-exhibit-entry') : null;
-    return !!entry && !entryMedia(entry).links.length && !!tile.querySelector('.pf-exhibit-plate');
+    return !!entry && !entryMedia(entry).links.length && !!tile.querySelector('.pf-exhibit-plate') && !tile.querySelector('.pf-exhibit-reel');
   }
 
   // Fills the view with a wall's entry index, on the stage: a plate alone

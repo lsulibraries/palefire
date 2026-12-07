@@ -5758,7 +5758,9 @@ function palefire_preprocess_paragraph__exhibit_page(array &$variables): void {
  * image group (a drawing and its proof, compared in the object view). A
  * group of three or more is a manuscript's pages, turned in the object
  * view: its first two show (the second on hover), tagged "4 pages". A clip
- * with no image is drawn as a reel in its box (exhibit-reel.html.twig).
+ * with no image is an audio plate ('clip': its summary), set like a text
+ * plate; its reel (exhibit-reel.html.twig) is kept, hidden, for the object
+ * view's stage.
  *
  * An entry with a date (field_entry_date) but no image or clip is a note:
  * a wall label read in place, not a link ('note': ['label', 'iso', 'text'
@@ -6020,12 +6022,14 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       'years' => $life ? ($life['life'] ?: trim((string) $entry->get('field_block_title')->value)) : '',
       'year' => $year,
       'pages' => $pages,
-      // A clip with no picture: its reel and box (exhibit-reel.html.twig),
-      // 1.5 boxes wide, so the box is as tall as the row's photographs.
       // A note (a dated event with no picture) is as wide as its words
       // need beside the row's photographs: 1 to 3 rows' heights.
-      // A name tile or a text plate is a portrait plate's 3:4.
-      'ratio' => $first ? ($first['width'] && $first['height'] ? round($first['width'] / $first['height'], 4) : 1) : ($person || $plate ? 0.75 : ($card ? round(max(1, min(3, $words / 170)), 2) : 1.5)),
+      // A name tile, a text plate or a clip with no picture (an audio
+      // plate) is a portrait plate's 3:4.
+      'ratio' => $first ? ($first['width'] && $first['height'] ? round($first['width'] / $first['height'], 4) : 1) : ($card ? round(max(1, min(3, $words / 170)), 2) : 0.75),
+      // A clip with no picture hangs as an audio plate, set like a text
+      // plate: its Summary, else its opening words (exhibit-page.html.twig).
+      'clip' => $speaker !== NULL && !$images ? ($own !== '' ? $own : _palefire_exhibit_summary($entry)) : '',
       'images' => $images,
       'note' => $card,
       'text' => $plate,
@@ -6127,7 +6131,9 @@ function _palefire_exhibit_summary(ParagraphInterface $entry): string {
       return $text;
     }
     $cut = mb_substr($text, 0, 200);
-    if (preg_match('/^.*[.!?][”’"]?(?=\s)/su', $cut, $s) && mb_strlen($s[0]) >= 60) {
+    // A sentence ends at . ! or ?, never after an initial (“A. P.”) or a
+    // title (“Sr.”, “Dr.”).
+    if (preg_match('/^.*(?<!\b\p{Lu})(?<!\bSr|\bJr|\bDr|\bMr|\bMs|\bMt|\bSt|\bMrs)[.!?][”’"]?(?=\s)/su', $cut, $s) && mb_strlen($s[0]) >= 60) {
       return $s[0];
     }
     return preg_replace('/[\s,;:]+\S*$/u', '', $cut) . '…';
