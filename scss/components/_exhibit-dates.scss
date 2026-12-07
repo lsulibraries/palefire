@@ -44,39 +44,38 @@
   }
 
   // A note's date is written out whole ("June 25, 1950 – July 27, 1953"):
-  // it may take a second line, at the right, rather than end in an
-  // ellipsis.
+  // in a very narrow note it takes a second line, at the right, rather
+  // than end in an ellipsis.
   .pf-exhibit-wall__tag--when {
     white-space: normal;
     text-align: right;
   }
 }
 
-// The plate of words; its heading and date are on the label below it.
-// In a row of notes alone it grows to the row's depth.
+// The plate of words, set as a text plate (.pf-exhibit-plate, in
+// _exhibition.scss): the same surface with no edge, the same margins and
+// "Event" over the same accent rule (.pf-exhibit-plate__number), so a row
+// of notes and plates starts its words on one line. Its heading and date
+// are on the label below it. In a row of notes alone it grows to the row's
+// depth.
 .pf-exhibit-note {
+  container-type: inline-size;
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: .25rem;
+  gap: .75em;
   width: 100%;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
+  padding: min(10%, 3rem) min(9%, 2.75rem);
   background: var(--pf-exhibit-surface);
-  box-shadow: inset 0 0 0 1px $pf-hairline;
+  color: var(--bs-heading-color, var(--bs-body-color));
 
   // Hung (js/exhibition.js): as tall as its row's frames.
   .pf-exhibit-wall__list.is-hung & {
     min-height: var(--pf-h);
   }
 
-  // A short accent rule over the words, as on a text plate.
-  &::before {
-    content: "";
-    flex: none;
-    width: 2rem;
-    height: 2px;
-    margin-bottom: .5rem;
-    background: var(--pf-exhibit-accent);
+  > .pf-exhibit-plate__number {
+    margin: 0;
   }
 }
 
@@ -84,6 +83,17 @@
   max-width: 40rem;
   font-size: .9375rem;
   line-height: 1.55;
+
+  // A sentence or two (palefire.theme, note.short): set large, as a text
+  // plate's words.
+  .pf-exhibit-note--short > & {
+    font-size: clamp(.875rem, 7.5cqw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
 
   > * {
     margin: 0;

@@ -5877,6 +5877,7 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
     $caption = '';
     $caption_html = '';
     $speaker = NULL;
+    $speaker_name = NULL;
     $year = NULL;
     $length = NULL;
     $pages = 0;
@@ -5884,6 +5885,10 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       if ($speaker === NULL && $block->bundle() === 'exhibit_audio' && $block->isPublished()) {
         $credit = trim((string) $block->get('field_audio_credit')->value);
         $speaker = trim((string) preg_replace('/,?\s*interviewed\b.*$/i', '', $credit));
+        // On the wall label the name alone, with any Jr., Sr. or III
+        // ("A. P. Tureaud, Jr., LSU alumnus" is "A. P. Tureaud, Jr."): the
+        // role is in the credit in the object view.
+        $speaker_name = (string) preg_replace('/^([^,]++(?:,\s*(?:Jr\.?|Sr\.?|[IVX]+\b))*+),.*$/u', '$1', $speaker);
         // "…, interviewed by Doug Mungin, 2015": the year that ends it.
         $year = preg_match('/\b(1[89]\d\d|20\d\d)\W*$/', $credit, $m) ? $m[1] : NULL;
         $length = _palefire_exhibit_clip_length($block);
@@ -5957,7 +5962,9 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
           $note_text[] = ['#type' => 'processed_text', '#text' => $field->value, '#format' => $field->format];
         }
       }
-      $card = ['label' => $date['label'], 'iso' => $date['iso'], 'text' => $note_text];
+      // A short note (a sentence or two) is set large, as a text plate's
+      // words are; a longer one at reading size.
+      $card = ['label' => $date['label'], 'iso' => $date['iso'], 'text' => $note_text, 'short' => $words <= 200];
     }
     // An undated entry with a heading, no picture or clip and a Summary
     // hangs as a text plate (exhibit-page.html.twig), numbered in order;
@@ -6023,7 +6030,7 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       'plate' => preg_match('/\bplate\s+(\d+)/i', $caption, $m) ? (int) $m[1] : NULL,
       // A portrait of a person with a card: their life dates (a name tile
       // has them on its plate).
-      'tag' => $plate ? $plate['time'] : ($pages ? implode(' · ', array_filter([$when, (string) \Drupal::translation()->formatPlural($pages, '1 page', '@count pages')])) : (count($tags) === 2 ? implode(' · ', $tags) : (string) ($speaker ?? ($bio && !$person ? $bio['life'] : $when)))),
+      'tag' => $plate ? $plate['time'] : ($pages ? implode(' · ', array_filter([$when, (string) \Drupal::translation()->formatPlural($pages, '1 page', '@count pages')])) : (count($tags) === 2 ? implode(' · ', $tags) : (string) ($speaker_name ?? ($bio && !$person ? $bio['life'] : $when)))),
       'audio' => $speaker !== NULL,
       'person' => $person,
       // A person's picture is a plate or page from their own book: the

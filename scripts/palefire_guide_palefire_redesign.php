@@ -1650,6 +1650,13 @@ HTML),
 <li>Dated notes with no picture keep their words on the plate with its gold rule. Their title and date now sit on the label below it, like every other tile, so a row of notes and pictures lines up.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: A band of facts under every tile', <<<'HTML'
+<ul>
+<li>Each tile’s facts now sit in a thin band between two fine rules, straight under the picture, with the title below. Because the band is always one line tall and always in the same place, every band in a row lines up, however long the titles are.</li>
+<li>Speakers are shown by name alone, such as A. P. Tureaud, Jr.; their role is still in the clip’s credit when the clip is opened.</li>
+<li>Dated events without a picture now look like the audio and text plates beside them: the same plain surface, “Event” over the gold rule, and short ones set in the same large type.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
