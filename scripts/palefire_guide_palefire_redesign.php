@@ -1596,6 +1596,13 @@ HTML),
 <li>Each one comes from a donated collection and links to the exhibition where it is shown. The two empty spaces left for editors to fill are gone.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Mossville interviews at an even volume', <<<'HTML'
+<ul>
+<li>The 72 full interviews in the Mossville exhibition now play leveled copies, made the same way as the exhibition’s short clips: one even volume from tape to tape, so listeners no longer have to turn the sound up and down between narrators.</li>
+<li>The copies are about a quarter of the size of the 2017 recordings (2.3 GB instead of 8 GB), so they start sooner on phones. Each one is the same length as its original, so the transcripts still follow along word for word.</li>
+<li>The 2017 recordings are unchanged and stay on the server.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

@@ -2666,7 +2666,8 @@
     audio.preload = 'none';
     const source = document.createElement('source');
     source.src = tape.href;
-    source.type = 'audio/mpeg';
+    // The leveled .m4a (AAC) as the clips are; an original's .mp3 where not.
+    source.type = /\.mp3(\?|$)/i.test(tape.href) ? 'audio/mpeg' : 'audio/mp4';
     audio.append(source);
     wrap.append(audio);
     clip.append(wrap);

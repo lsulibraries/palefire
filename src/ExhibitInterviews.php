@@ -93,7 +93,11 @@ final class ExhibitInterviews {
           'number' => $tape['tape'],
           'length' => self::length((int) ($tape['seconds'] ?? 0)),
           'note' => $tape['note'] ?? '',
-          'audio' => !empty($tape['audio']) ? $data['files'] . '/audio/' . rawurlencode($tape['audio']) : NULL,
+          // The leveled copy (-16 LUFS, AAC), as the exhibition's clips are;
+          // the 2017 original where there is none.
+          'audio' => !empty($tape['stream']) && !empty($data['streams'])
+            ? $data['streams'] . '/' . rawurlencode($tape['stream'])
+            : (!empty($tape['audio']) ? $data['files'] . '/audio/' . rawurlencode($tape['audio']) : NULL),
           'timings' => self::timings($theme, $base, $set, (string) $tape['tape']),
         ];
       }
