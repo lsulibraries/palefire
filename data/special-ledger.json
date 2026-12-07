@@ -1,7 +1,8 @@
 {
-  "_about": "Figures and short notes for ledger rows (Yours to Explore), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path; moved maps a path a row now links to (a guide that took a page's place) to the key its wording is under. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive; pins are month-day (MM-DD, a line on that day) or a month alone (MM, the whole month outlined, for a date still to be announced). Ships with the theme: a change shows after drush cr.",
+  "_about": "Figures and short notes for ledger rows (Yours to Explore), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path; a title names a row or program column on this page only (shorter, or fuller), keeping the anchor its page title gave it; moved maps a path a row now links to (a guide that took a page's place) to the key its wording is under. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive; pins are month-day (MM-DD, a line on that day) or a month alone (MM, the whole month outlined, for a date still to be announced). Ships with the theme: a change shows after drush cr.",
   "rows": {
     "/v2/oralhistory": {
+      "title": "T. Harry Williams Center for Oral History",
       "figure": "750+",
       "unit": "recorded interviews",
       "note": "Louisiana’s largest oral history archive, and one of the largest in the South."
@@ -30,12 +31,13 @@
   },
   "programs": {
     "/v2/special/guides/teaching": {
+      "title": "Class Visits",
       "audience": "For instructors",
       "figure": "100+",
       "unit": "class visits a year, for over 2,500 students",
       "note": "A librarian builds a session around your course, from medieval manuscripts to Cold War propaganda.",
-      "who": "Any LSU course, in any subject",
-      "when": "Fall and spring semesters",
+      "who": "Any LSU course",
+      "when": "Fall and spring",
       "cta": "Plan a class visit"
     },
     "/v2/special/guides/research-grants": {
@@ -43,8 +45,8 @@
       "figure": "4",
       "unit": "scholars funded for 2025–26",
       "note": "Travel and lodging for a research stay at Hill, for work that needs collections held only at LSU.",
-      "who": "Graduate students to senior faculty",
-      "when": "Awarded every year",
+      "who": "Graduate students, faculty",
+      "when": "Every year",
       "cta": "See the grants"
     },
     "/v2/special/guides/summer-project": {
@@ -52,8 +54,8 @@
       "figure": "$3,000",
       "unit": "at most, paid by the hour; two students each summer",
       "note": "A research or creative project of your own, built on a Hill collection, with an archivist or librarian as your mentor.",
-      "who": "Full time, with a 3.0 GPA or higher",
-      "when": "Apply by Feb TBA; decisions Mar TBA",
+      "who": "Full time, 3.0 GPA or higher",
+      "when": "Apply Feb, decisions Mar",
       "cta": "How to apply"
     }
   },

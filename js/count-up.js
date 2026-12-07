@@ -9,6 +9,8 @@
  * motion, or without IntersectionObserver, the figure is simply there.
  * Each figure keeps its full width from the start (min-width in ch from
  * the final text, with tabular digits), so nothing beside it moves.
+ * It also lets charts marked data-pf-grow (the program year) grow in once
+ * seen, under the same conditions.
  */
 ((Drupal, once) => {
   const COUNT_MS = 1000;
@@ -32,6 +34,31 @@
       }
     };
     window.requestAnimationFrame(step);
+  };
+
+  // Charts whose bars grow in once seen ([data-pf-grow], the program year):
+  // is-armed draws them empty, is-grown lets them grow (the timing is in
+  // _tile-showcase.scss). Armed only here, so without this script, or with
+  // less motion, they are simply there.
+  Drupal.behaviors.palefireGrow = {
+    attach(context) {
+      const charts = once('pf-grow', '[data-pf-grow]', context);
+      if (!charts.length || still() || !('IntersectionObserver' in window)) {
+        return;
+      }
+      const watcher = new IntersectionObserver((records) => {
+        records.forEach((record) => {
+          if (record.isIntersecting) {
+            watcher.unobserve(record.target);
+            record.target.classList.replace('is-armed', 'is-grown');
+          }
+        });
+      }, { threshold: 0.5 });
+      charts.forEach((chart) => {
+        chart.classList.add('is-armed');
+        watcher.observe(chart);
+      });
+    },
   };
 
   Drupal.behaviors.palefireCountUp = {

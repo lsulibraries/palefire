@@ -346,7 +346,7 @@
       {{ attach_library('palefire/count-up') }}
       <ul class="pf-programs" role="list">
         {% for program in programs %}
-          <li class="pf-tiles__item pf-programs__item" id="{{ program.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ program.title }}">
+          <li class="pf-tiles__item pf-programs__item" id="{{ (program.anchor|default(program.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ program.title }}">
             {% if program.audience %}
               <p class="pf-programs__for">{{ program.audience }}</p>
             {% endif %}
@@ -381,7 +381,10 @@
               <li>{{ lane.said }}</li>
             {% endfor %}
           </ul>
-          <div class="pf-programs__calendar" aria-hidden="true">
+          {# data-pf-grow: its bars grow in once seen (js/count-up.js); each
+             span and box waits --pf-grow-at steps, its first month less one,
+             so the year fills from January. #}
+          <div class="pf-programs__calendar" aria-hidden="true" data-pf-grow>
             <div class="pf-programs__months">
               {% for month in year.months %}
                 <span data-initial="{{ month|first }}">{{ month }}</span>
@@ -392,10 +395,10 @@
                 <span class="pf-programs__lane-label">{{ lane.label }}</span>
                 <span class="pf-programs__track">
                   {% for span in lane.spans %}
-                    <span class="pf-programs__span" style="grid-column: {{ span.start }} / {{ span.end }}"></span>
+                    <span class="pf-programs__span" style="grid-column: {{ span.start }} / {{ span.end }}; --pf-grow-at: {{ span.start - 1 }}"></span>
                   {% endfor %}
                   {% for pin in lane.pins %}
-                    <span class="pf-programs__pin{{ pin.month ? ' pf-programs__pin--month' }}" style="grid-column: {{ pin.col }}; --pf-pin-at: {{ pin.at }}%">{% if pin.label %}<span>{{ pin.label }}</span>{% endif %}</span>
+                    <span class="pf-programs__pin{{ pin.month ? ' pf-programs__pin--month' }}" style="grid-column: {{ pin.col }}; --pf-pin-at: {{ pin.at }}%; --pf-grow-at: {{ pin.col - 1 }}">{% if pin.label %}<span>{{ pin.label }}</span>{% endif %}</span>
                   {% endfor %}
                 </span>
               </div>
@@ -436,7 +439,9 @@
               {% endif %}
               <div class="pf-spread__cap">
                 {% if tile.figure %}
-                  <span class="pf-spread__figure">{{ tile.figure }}</span>
+                  {# The first figure counts up once seen (js/count-up.js); the
+                     stage is aria-hidden, the entries say the figures. #}
+                  <span class="pf-spread__figure"{{ loop.first ? ' data-pf-count-up' }}>{{ tile.figure }}</span>
                   {% if tile.unit %}<span class="pf-spread__unit">{{ tile.unit }}</span>{% endif %}
                 {% else %}
                   <span class="pf-spread__figure pf-spread__figure--name">{{ tile.title }}</span>
@@ -445,14 +450,17 @@
             </div>
           {% endfor %}
         </div>
+        {{ attach_library('palefire/count-up') }}
         <ul class="pf-spread__index" role="list">
           {% for tile in tiles %}
             {# The old site's tile anchor, as the ledger's rows. #}
-            <li class="pf-spread__entry" id="{{ tile.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
+            <li class="pf-spread__entry" id="{{ (tile.anchor|default(tile.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
               <a class="pf-spread__item{{ loop.first ? ' is-active' }}" href="{{ tile.url }}" data-spread-item>
                 <h3 class="pf-spread__name">{{ tile.title }}</h3>
+                {# Names only: the photo shows the chosen figure; each link
+                   still says its own. #}
                 {% if tile.figure %}
-                  <span class="pf-spread__count"><span class="visually-hidden">, </span>{{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
+                  <span class="visually-hidden">, {{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
                 {% endif %}
                 {% if tile.note %}
                   <span class="visually-hidden">, {{ tile.note }}</span>
@@ -506,7 +514,7 @@
                    and digits (#louisianaandlowermississippivalleycollections),
                    so old links land on the row. modular-toc.js keeps an id
                    it finds. #}
-                <li class="pf-tiles__item" id="{{ tile.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
+                <li class="pf-tiles__item" id="{{ (tile.anchor|default(tile.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
                   <a class="pf-tile-line" href="{{ tile.url }}"{% if tile.backdrop %} data-ledger-photo="{{ tile.backdrop }}"{% endif %}>
                     <{{ row_heading }} class="pf-tile-line__title">{{ tile.title }}</{{ row_heading }}>
                     {% if tile.figure %}
