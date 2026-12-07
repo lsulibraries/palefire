@@ -1643,6 +1643,18 @@ html.pf-a11y-motion .pf-tile-line:is(:hover, :focus-visible) .pf-tile-line__arro
   scroll-snap-align: start;
 }
 
+// Once the controls are up, the progress line stands for the scrollbar,
+// so the shelf drops its own (it still scrolls by swipe, trackpad, drag,
+// Tab and the arrows). Without the script the scrollbar stays.
+.pf-tiles--covers.is-shelf-ready .pf-tiles__shelf > .pf-tiles__list,
+.pf-tiles--shelf.is-shelf-ready[data-pf-view="grid"] .pf-tiles__shelf > .pf-tiles__list {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 // The shelf's controls, under it (transport() in the template,
 // js/book-shelf.js): the exhibitions band's row, so every carousel on a
 // landing reads the same. The count of the cards in view over the end of

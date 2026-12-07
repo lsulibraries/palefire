@@ -1689,6 +1689,12 @@ HTML),
 <li>The background pictures and the look of Faculty Fellows and Off the Walls, Online are unchanged.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: No second line under the book shelf', <<<'HTML'
+<ul>
+<li>The rows of books and cards on the Special Collections page no longer show a small gray scrollbar under them. The progress line under each row already shows how far along it you are, so the two said the same thing.</li>
+<li>The rows still scroll the same ways: swipe, trackpad, dragging with the mouse, the Tab key and the arrows.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
