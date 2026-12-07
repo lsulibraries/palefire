@@ -420,6 +420,14 @@
          figure and note. #}
       {{ attach_library('palefire/ledger-spread') }}
       <div class="pf-spread" data-pf-spread>
+        {# The plate: the chosen row's photo faded behind the whole section,
+           as Off the Walls, Online does. Two layers that crossfade, given
+           the stage's photo by js/ledger-spread.js (none without script:
+           it is decorative). #}
+        <div class="pf-spread__plate" aria-hidden="true">
+          <div class="pf-spread__plate-img" data-spread-plate></div>
+          <div class="pf-spread__plate-img" data-spread-plate></div>
+        </div>
         <div class="pf-spread__stage" aria-hidden="true">
           {% for tile in tiles %}
             <div class="pf-spread__slide{{ loop.first ? ' is-on' }}{{ tile.backdrop ? '' : ' pf-spread__slide--empty' }}" data-spread-slide>

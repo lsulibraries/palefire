@@ -1051,6 +1051,51 @@ $pf-spread-break: 48rem;
   --pf-spread-ink: #f8f7f9;
 }
 
+// The plate: the chosen row's photo behind the whole section, under washes
+// of the section's own color, as Off the Walls, Online's plate
+// (_exhibit-showcase.scss), so the text keeps its contrast whatever the
+// photo. The section is its frame: nothing between is positioned. Two
+// layers crossfade (js/ledger-spread.js). Decorative: off where contrast
+// comes first.
+.pf-section:has(.pf-tiles--spread) {
+  position: relative;
+  isolation: isolate;
+}
+
+.pf-spread__plate {
+  --pf-spread-plate-bg: var(--pf-section-bg, var(--bs-body-bg));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--pf-spread-plate-bg), transparent 18%, transparent 72%, var(--pf-spread-plate-bg)),
+      color-mix(in srgb, var(--pf-spread-plate-bg) 80%, transparent);
+  }
+}
+
+.pf-spread__plate-img {
+  position: absolute;
+  inset: -3%;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: opacity var(--pf-spread-fade) ease;
+
+  &.is-on { opacity: .34; }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .pf-spread__plate { display: none; }
+}
+
+html.pf-a11y-contrast .pf-spread__plate { display: none; }
+
 .pf-spread__stage {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -1273,6 +1318,7 @@ $pf-spread-break: 48rem;
 
 @media (prefers-reduced-motion: reduce) {
   :is(.pf-spread__slide, .pf-spread__note, .pf-spread__cite) { transition: none !important; }
+  .pf-spread__plate-img { transition: opacity .2s linear; }
 }
 
 html.pf-a11y-motion :is(.pf-spread__slide, .pf-spread__note, .pf-spread__cite) { transition: none !important; }

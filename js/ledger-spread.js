@@ -47,11 +47,29 @@
 
     const set = (list, i) => list.forEach((el, n) => el.classList.toggle('is-on', n === i));
 
+    // The plate: the chosen photo faded behind the section, the same file
+    // as the stage's (already loaded), crossfading between two layers.
+    const plates = Array.from(spread.querySelectorAll('[data-spread-plate]'));
+    let plateOn = 1;
+    let plateShown = null;
+    const plate = (i) => {
+      const img = slides[i].querySelector('img');
+      const url = img && !img.dataset.src ? (img.currentSrc || img.src) : '';
+      if (plates.length !== 2 || url === plateShown) return;
+      plateShown = url;
+      const next = plates[1 - plateOn];
+      next.style.backgroundImage = url ? `url("${url}")` : '';
+      next.classList.toggle('is-on', !!url);
+      plates[plateOn].classList.remove('is-on');
+      plateOn = 1 - plateOn;
+    };
+
     const show = (i) => {
       wanted = i;
       load(i).then(() => {
         if (wanted !== i || current === i) return;
         current = i;
+        plate(i);
         set(slides, i);
         set(notes, i);
         set(cites, i);
@@ -98,6 +116,7 @@
     const near = new IntersectionObserver((records) => {
       if (!records.some((record) => record.isIntersecting)) return;
       near.disconnect();
+      load(current).then(() => plate(current));
       slides.reduce((chain, slide, i) => chain.then(() => load(i)), Promise.resolve());
     }, { rootMargin: '400px 0px' });
     near.observe(spread);
