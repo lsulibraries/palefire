@@ -1750,7 +1750,7 @@ HTML),
   $text('Mon Dec 7: The exhibitions bands come in as you scroll', <<<'HTML'
 <ul>
 <li>Off the Walls, Online and Faculty Fellows were the only sections on the Special Collections page that did not move as they came into view. Now each is hung once, like a wall in a gallery: the faded picture behind it comes up, the canvases slide along the rail and turn into place one after another, then the title, the text, the facts, the button and the arrows follow.</li>
-<li>Faculty Fellows also brings in its row of years one by one, and each colored plate fills from the bottom up before its writing appears. Choosing another year plays a quicker version.</li>
+<li>Faculty Fellows also brings in its row of years one by one, and each colored plate slides in and fills from the bottom up before its writing appears; its top edge and the Current cohort tab follow once it is full, so nothing floats above an empty plate. Choosing another year plays a quicker version.</li>
 <li>The picture behind each band slowly settles as you scroll past it, in browsers that can tie motion to scrolling; in the others it settles once as the band comes in.</li>
 <li>A thin line now sits over the facts (year, clips and so on) in every exhibitions band.</li>
 <li>Clicking, tabbing or pressing a key in a band shows everything at once. With Reduce motion on, in the browser or the site’s Settings, nothing moves.</li>

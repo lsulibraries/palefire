@@ -719,6 +719,12 @@ $pf-fellows-ink: #f8f6f1;
   }
 }
 
+@keyframes pf-fellows-slide {
+  from {
+    translate: calc(5rem * var(--pf-showcase-from)) 0;
+  }
+}
+
 @keyframes pf-fellows-pop {
   from {
     scale: 0;
@@ -749,10 +755,34 @@ $pf-fellows-ink: #f8f6f1;
 }
 
 .pf-fellows__band.pf-showcase.pf-sc-reveal {
+  // The top (the card's ::before) waits hidden with the face.
+  &:not(.is-revealed) .pf-showcase__card::before {
+    opacity: 0;
+  }
+
   &.is-revealed {
+    // These canvases are oblique drawings, their top and side flat shapes
+    // slanted beside the face: turned in 3D they swing away from it, so
+    // they slide in without the turn.
+    .pf-showcase__card {
+      animation-name: pf-fellows-slide;
+    }
+
     .pf-showcase__card--plate > * {
       animation-name: pf-fellows-wipe;
       --pf-sc-d: 1000ms;
+    }
+
+    // The top lands as the fill reaches it, and the Current cohort tab
+    // after it, so neither floats over an empty plate.
+    .pf-showcase__card::before {
+      animation: pf-showcase-show calc(300ms * var(--pf-sc-s, 1)) linear calc((750ms + var(--pf-sc-i, 0) * 120ms) * var(--pf-sc-s, 1)) backwards;
+    }
+
+    .pf-showcase__card--plate > .pf-showcase__ribbon {
+      animation-name: pf-showcase-show;
+      --pf-sc-d: 400ms;
+      --pf-sc-t: calc(950ms + var(--pf-sc-i, 0) * 120ms);
     }
 
     .pf-plate > * {
@@ -769,7 +799,8 @@ $pf-fellows-ink: #f8f6f1;
     --pf-fe-j: 2;
   }
 
-  &.is-instant .pf-plate > * {
+  &.is-instant :is(.pf-plate > *, .pf-showcase__card),
+  &.is-instant .pf-showcase__card::before {
     animation: none;
   }
 }
