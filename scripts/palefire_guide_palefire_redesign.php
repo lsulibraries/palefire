@@ -1715,6 +1715,7 @@ HTML),
 <li>Time in the Archive became three columns, one each for instructors, visiting scholars and LSU undergraduates, each with a large figure that counts up as it comes into view, who can take part and when.</li>
 <li>Under them a program year shows the months for class visits and the Summer Project, with its application and decision months outlined until the 2027 dates are announced, and the section ends with an Ask about a program button.</li>
 <li>The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
+<li>Signed-in editors now see the same three columns as visitors; a draft page in the section’s list had switched it back to the plain list for anyone who could see drafts.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The Special Collections page in a new order', <<<'HTML'

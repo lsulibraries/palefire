@@ -4159,8 +4159,10 @@ function _palefire_ledger_key(string $url): string {
  *
  * A ledger whose every tile the visitor can view is listed under the data
  * file's programs, as palefire_preprocess_paragraph__tile_showcase()
- * decides: a tile it skips (unpublished, no access) is skipped here too,
- * so the rule and the columns never both carry the section's link.
+ * decides: a tile it skips (no access) is skipped here too, so the rule
+ * and the columns never both carry the section's link. An unpublished tile
+ * is left out of the columns for editors as well, as the exhibitions band
+ * does, so a draft in the list never turns the columns back into rows.
  */
 function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMetadata $cache = NULL): bool {
   if (!$paragraph->hasField('field_tile_layout') || $paragraph->get('field_tile_layout')->value !== 'ledger'
@@ -4175,7 +4177,7 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
     }
     $access = $node->access('view', NULL, TRUE);
     $cache?->addCacheableDependency($node)->addCacheableDependency($access);
-    if (!$access->isAllowed()) {
+    if (!$access->isAllowed() || !$node->isPublished()) {
       continue;
     }
     $node = \Drupal::service('entity.repository')->getTranslationFromContext($node);
@@ -4406,6 +4408,7 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     $whole = FALSE;
     $image = $show_image ? _palefire_responsive_cover($card['image_item'], $style, $cache) : NULL;
     $variables['tiles'][] = [
+      'published' => $node->isPublished(),
       'whole' => $whole,
       'oral_history' => $oral_history,
       'title' => $card['title'],
@@ -4482,6 +4485,9 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     $variables['programs'] = [];
     $programs = [];
     foreach ($variables['tiles'] as $tile) {
+      if (!$tile['published']) {
+        continue;
+      }
       $program = $ledger['programs'][_palefire_ledger_key($tile['url'])] ?? NULL;
       if (!is_array($program)) {
         $programs = [];
