@@ -636,12 +636,19 @@ public-notes:
 # An exhibition's timeline (a gallery set to Display "timeline";
 # includes/exhibit-timeline.html.twig, Drupal\palefire\ExhibitTimeline).
 # Attached by palefire_preprocess_paragraph__exhibit_page() only when the
-# gallery has one. Styles only: its links go through js/exhibition.js.
+# gallery has one. The script draws the browse view (a lane per gallery at
+# true time scale, one event at a time on a stage) over the list; its links
+# go through js/exhibition.js.
 exhibit-timeline:
-  version: 1.0.0
+  version: 1.1.0
   css:
     component:
       css/exhibit-timeline.css: {}
+  js:
+    js/exhibit-timeline.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
 
 # Public relations timeline: items anyone can leave a note or a thumb on, and
 # the notes staff approved (includes/pr-timeline.html.twig,

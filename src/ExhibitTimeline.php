@@ -22,6 +22,10 @@ use Drupal\paragraphs\ParagraphInterface;
  * grouped by decade, a filled dot for an entry with a picture or clip and a
  * ring for text only, each naming its gallery. From a 48rem container the
  * decade stands in a column at the left (scss/exhibit-timeline.scss).
+ *
+ * The same events also go to the page as JSON (browse()), for the browse
+ * view js/exhibit-timeline.js draws over the list: a lane per gallery at
+ * true time scale, and one event at a time on a stage beneath it.
  */
 final class ExhibitTimeline {
 
@@ -127,6 +131,8 @@ final class ExhibitTimeline {
    *     picture, clip or card: its biography and text blocks as a render
    *     array, shown in place; it has no link), 'index'].
    *   - decades: ['label' ("1950s"), 'events'].
+   *   - json: the browse view's data (see browse()), as a JSON string
+   *     safe inside <script type="application/json">.
    */
   public static function build(ParagraphInterface $page, CacheableMetadata $cache): ?array {
     $node = $page->getParentEntity();
@@ -141,12 +147,18 @@ final class ExhibitTimeline {
         continue;
       }
       $row = NULL;
+      // The period an event falls in: the last sub-gallery heading above it
+      // ("The lawsuits, 1946–1953").
+      $period = '';
       foreach ($gallery->get('field_guide_blocks')->referencedEntities() as $entry) {
         if ($entry->bundle() !== 'exhibit_entry' || !$entry->isPublished() || !$entry->hasField('field_entry_date')) {
           continue;
         }
         $date = self::parse($entry->get('field_entry_date')->value);
         if (!$date) {
+          if (self::isHeading($entry)) {
+            $period = trim((string) $entry->get('field_block_title')->value);
+          }
           continue;
         }
         if ($row === NULL) {
@@ -155,7 +167,7 @@ final class ExhibitTimeline {
           $row = count($strands);
           $strands[] = ['title' => $title, 'anchor' => $anchor];
         }
-        [$media, $audio, $thumb, $text] = self::media($entry, $cache);
+        [$media, $audio, $thumb, $text, $picture] = self::media($entry, $cache);
         $title = trim((string) $entry->get('field_block_title')->value);
         // A life with a biography's card: a link to it, its name and summary
         // (or opening sentence) here, the life read in its gallery.
@@ -170,6 +182,11 @@ final class ExhibitTimeline {
           'strand' => $strands[$row]['title'],
           'row' => $row,
           'start' => self::decimal($date['start']),
+          'end' => $date['end'] ? self::decimal($date['end'], TRUE) : self::decimal($date['start'], TRUE),
+          'range' => (bool) $date['end'],
+          'period' => $period,
+          'excerpt' => $card ? ($card['summary'] ?: $card['opening']) : self::excerpt($entry),
+          'picture' => $picture,
           'media' => $media,
           'audio' => $audio,
           'thumb' => $thumb,
@@ -187,10 +204,12 @@ final class ExhibitTimeline {
 
     $out = [];
     $decades = [];
+    $browse = [];
     foreach ($order as $i => $key) {
       $e = $events[$key];
       $decade = (int) (floor($e['start'] / 10) * 10) . 's';
-      unset($e['start']);
+      $browse[] = self::browse($e);
+      unset($e['start'], $e['end'], $e['range'], $e['period'], $e['excerpt'], $e['picture']);
       $e['index'] = $i;
       $out[] = $e;
       if (!$decades || end($decades)['label'] !== $decade) {
@@ -203,16 +222,86 @@ final class ExhibitTimeline {
       'strands' => $strands,
       'events' => $out,
       'decades' => $decades,
+      'json' => json_encode([
+        'strands' => array_column($strands, 'title'),
+        'events' => $browse,
+      ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION),
     ];
   }
 
   /**
-   * Whether an entry has a picture or a clip, whether a clip, and its first
-   * picture (for the card), and its words (biography and text blocks, as
-   * a render array), as [media, audio, thumb, text].
+   * One event for the browse view (js/exhibit-timeline.js).
+   *
+   * a, b: start and end as decimal years (a point runs to the end of its
+   * day, month or year); range: a span with a slash; row: its gallery's
+   * lane; clips: how many clips; image: the stage's picture or NULL.
+   */
+  private static function browse(array $e): array {
+    $image = $e['picture'];
+    return [
+      'anchor' => $e['anchor'],
+      'title' => $e['title'],
+      'label' => $e['label'],
+      'iso' => $e['iso'],
+      'row' => $e['row'],
+      'a' => round($e['start'], 5),
+      'b' => round($e['end'], 5),
+      'range' => $e['range'],
+      'period' => $e['period'],
+      'text' => $e['excerpt'],
+      'media' => $e['media'],
+      'clips' => $e['audio'],
+      'image' => $image ? [
+        'src' => $image['src'],
+        'srcset' => $image['srcset'],
+        'sizes' => $image['sizes'],
+        'width' => $image['width'],
+        'height' => $image['height'],
+        'alt' => $image['alt'],
+      ] : NULL,
+    ];
+  }
+
+  /**
+   * An undated entry that heads a sub-gallery on a wall: a heading, maybe
+   * text, but no picture, clip, biography or summary (_palefire_exhibit_wall()).
+   */
+  private static function isHeading(ParagraphInterface $entry): bool {
+    if (trim((string) $entry->get('field_block_title')->value) === '') {
+      return FALSE;
+    }
+    foreach (['field_entry_bio', 'field_entry_summary'] as $field) {
+      if ($entry->hasField($field) && trim(strip_tags((string) $entry->get($field)->value)) !== '') {
+        return FALSE;
+      }
+    }
+    foreach ($entry->get('field_guide_blocks')->referencedEntities() as $block) {
+      if ($block->isPublished() && in_array($block->bundle(), ['exhibit_figure', 'exhibit_gallery', 'exhibit_audio'], TRUE)) {
+        return FALSE;
+      }
+    }
+    return TRUE;
+  }
+
+  /**
+   * An event's words for the stage: its opening sentence or two, plain.
+   */
+  private static function excerpt(ParagraphInterface $entry): string {
+    $text = _palefire_exhibit_summary($entry);
+    if ($text === '' && $entry->hasField('field_entry_bio')) {
+      $text = _palefire_plain_excerpt((string) $entry->get('field_entry_bio')->value, 200);
+    }
+    return $text;
+  }
+
+  /**
+   * Whether an entry has a picture or a clip, how many clips, its first
+   * picture (for the card), its words (biography and text blocks, as a
+   * render array) and its first picture at the browse view's stage size,
+   * as [media, audio, thumb, text, picture].
    */
   private static function media(ParagraphInterface $entry, CacheableMetadata $cache): array {
-    $audio = FALSE;
+    $audio = 0;
     $item = NULL;
     $text = [];
     $add = function ($field) use (&$text): void {
@@ -231,7 +320,7 @@ final class ExhibitTimeline {
         $add($block->get('field_block_body'));
       }
       if ($block->bundle() === 'exhibit_audio') {
-        $audio = TRUE;
+        $audio++;
       }
       if ($item === NULL && $block->bundle() === 'exhibit_figure' && !$block->get('field_figure_image')->isEmpty()) {
         $item = $block->get('field_figure_image')->first();
@@ -246,11 +335,13 @@ final class ExhibitTimeline {
       }
     }
     $thumb = NULL;
+    $picture = NULL;
     if ($item) {
       $image = _palefire_media_image_item($item, $cache);
       $thumb = $image ? _palefire_exhibit_image($image, '5rem', $cache) : NULL;
+      $picture = $image ? _palefire_exhibit_image($image, '(min-width: 62rem) 30rem, (min-width: 40rem) 42vw, 100vw', $cache) : NULL;
     }
-    return [$audio || $thumb !== NULL, $audio, $thumb, $text ?: NULL];
+    return [$audio > 0 || $thumb !== NULL, $audio, $thumb, $text ?: NULL, $picture];
   }
 
 }

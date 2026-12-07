@@ -16,10 +16,51 @@
  * decade stands in a column at the left and stays in view while its events
  * scroll past.
  *
+ * Browse view (js/exhibit-timeline.js, hidden without it): a band with a
+ * lane per gallery at true time scale, a strip of the whole span with a
+ * window to drag, and a stage beneath showing one event at a time, its
+ * picture, words and a link into its gallery. The band and strip are
+ * pictures for the pointer (aria-hidden); the buttons, the stage and the
+ * arrow keys carry everything, and "Read as a list" shows the list below.
+ *
  * Variables: timeline (see ExhibitTimeline::build()), dom_id.
  */
 #}
 <div class="pf-tl" data-pf-timeline>
+  <div class="pf-tl__switch" data-pf-tl-switch hidden>
+    <button type="button" class="pf-tl__switch-button" aria-controls="{{ dom_id }}-tlb {{ dom_id }}-tll" data-pf-tl-toggle
+            data-label-browse="{{ 'Browse by time'|t }}" data-label-list="{{ 'Read as a list'|t }}">{{ 'Read as a list'|t }}</button>
+  </div>
+  <div class="pf-tlb" id="{{ dom_id }}-tlb" role="group" aria-label="{{ 'Browse the timeline'|t }}" data-pf-tl-browse hidden>
+    <div class="pf-tlb__bar">
+      {% if timeline.strands|length > 1 %}
+        <div class="pf-tlb__filters" role="group" aria-label="{{ 'Galleries shown'|t }}">
+          {% for s in timeline.strands %}
+            <button type="button" class="pf-tlb__chip" aria-pressed="true" data-row="{{ loop.index0 }}">{{ s.title }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div class="pf-tlb__range" role="group" aria-label="{{ 'Years shown'|t }}">
+        <span class="pf-tlb__presets" data-pf-tl-presets></span>
+        <span class="pf-tlb__zoom">
+          <button type="button" class="pf-tlb__icon" data-pf-tl-zoom="out" aria-label="{{ 'Zoom out'|t }}"><span aria-hidden="true">−</span></button>
+          <button type="button" class="pf-tlb__icon" data-pf-tl-zoom="in" aria-label="{{ 'Zoom in'|t }}"><span aria-hidden="true">+</span></button>
+        </span>
+      </div>
+    </div>
+    <div class="pf-tlb__band" data-pf-tl-band><svg aria-hidden="true" focusable="false"></svg></div>
+    <div class="pf-tlb__strip" data-pf-tl-strip><svg aria-hidden="true" focusable="false"></svg></div>
+    <div class="pf-tlb__stage" data-pf-tl-stage></div>
+    <div class="pf-tlb__foot">
+      <button type="button" class="pf-tlb__step" data-pf-tl-step="-1"><span aria-hidden="true">←</span> {{ 'Previous'|t }}</button>
+      <span class="pf-tlb__count" data-pf-tl-count></span>
+      <button type="button" class="pf-tlb__step" data-pf-tl-step="1">{{ 'Next'|t }} <span aria-hidden="true">→</span></button>
+      <span class="pf-tlb__hint">{{ 'Arrow keys move through the events.'|t }}</span>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-pf-tl-live></p>
+    <script type="application/json" data-pf-tl-data>{{ timeline.json|raw }}</script>
+  </div>
+  <div class="pf-tl__all" id="{{ dom_id }}-tll" data-pf-tl-list>
   <p class="pf-tl__key">
     <span class="pf-tl__key-item pf-tl__key-item--media">{{ 'With a picture or clip'|t }}</span>
     <span class="pf-tl__key-item">{{ 'Text only'|t }}</span>
@@ -60,4 +101,5 @@
     {% endfor %}
   </ol>
   <p class="visually-hidden" id="{{ dom_id }}-tl">{{ 'Timeline: @count events in date order'|t({'@count': timeline.events|length}) }}</p>
+  </div>
 </div>

@@ -444,7 +444,7 @@ HTML)],
 
 if ($date && FieldConfig::loadByName('paragraph', 'exhibit_page', 'field_exhibit_display')) {
   $gallery('Timeline', 'timeline', [
-    $note('<p><strong>Timeline</strong>: a Gallery with Display set to Timeline lists every entry with a Date in the exhibition’s other galleries, in date order, grouped by decade, each naming its gallery. A filled dot means the entry has a picture or clip, and opens it; an open ring is text only, shown right on the timeline, except a life with a biography card, which shows its summary and opens the biography. Write dates as 1953, 1953-06, 1953-06-20, or a range with a slash: 1941/1945. Below, the designers from Exhibition blocks and the Wall.</p>'),
+    $note('<p><strong>Timeline</strong>: a Gallery with Display set to Timeline lists every entry with a Date in the exhibition’s other galleries, in date order, grouped by decade, each naming its gallery. It opens as a band of time with a row for each gallery, every event at its date, and one event at a time beneath it, with Previous and Next; “Read as a list” shows the same events in date order, grouped by decade. A filled dot means the entry has a picture or clip, and opens it; an open ring is text only, shown right on the list, except a life with a biography card, which shows its summary and opens the biography. A wall’s headings name the stretches of time on the band. Write dates as 1953, 1953-06, 1953-06-20, or a range with a slash: 1941/1945. Below, the designers from Exhibition blocks and the Wall.</p>'),
   ]);
   $sections[array_key_last($sections)]->set('field_exhibit_display', 'timeline');
 }

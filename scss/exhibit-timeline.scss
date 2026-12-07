@@ -13,6 +13,15 @@
 // and stays in view while its events pass. Events brighten and rise a
 // little as they scroll in, unless motion is reduced.
 //
+// Browse view (js/exhibit-timeline.js, .pf-tlb): over the list, a band
+// with a lane per gallery at true time scale (dots, span bars, shaded
+// periods, numbered discs where events crowd), a strip of the whole span
+// with the band's window on it, and a stage beneath with one event at a
+// time: its picture held whole on a tinted plate (or its year set large),
+// and its words. Ink for every mark, the accent for the chosen event only,
+// so it reads on any swatch. Fixed heights and a fixed-ratio picture, so
+// stepping never moves the page.
+//
 // No literal colors: the swatch's tokens, so it reads on any of them.
 
 @import "variables";
@@ -280,6 +289,462 @@
   }
 }
 
+// Browse view ----------------------------------------------------------------
+
+@mixin pf-tl-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--pf-tl-ink) 9%, transparent);
+  color: var(--pf-tl-ink);
+  font-size: .9375rem;
+  line-height: 1.2;
+  cursor: pointer;
+
+  @include pf-tl-motion {
+    transition: background-color .2s var(--pf-tl-ease);
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--pf-tl-ink) 15%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-tl-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: .45;
+    cursor: default;
+  }
+}
+
+.pf-tl.is-browsing {
+  max-width: none;
+}
+
+// Browsing, the gallery body opens to the section's width (as for a
+// reading list, _exhibition.scss) and its other blocks keep the measure.
+// A class from the script, not :has(), which would restyle on every change.
+.pf-gallery__body.pf-tl-wide {
+  --pf-gallery-measure: 52rem;
+  max-width: none;
+}
+
+.pf-tl__switch {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pf-tl__switch-button {
+  @include pf-tl-button;
+}
+
+.pf-tlb {
+  border-top: 1px solid var(--pf-tl-ink);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pf-tlb__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--pf-tl-rule);
+}
+
+.pf-tlb__filters,
+.pf-tlb__range,
+.pf-tlb__presets,
+.pf-tlb__zoom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+// One line: the decades scroll sideways when they don't fit, zoom stays
+// at the end.
+.pf-tlb__range {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.pf-tlb__presets {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    flex: none;
+  }
+}
+
+.pf-tlb__zoom {
+  flex: none;
+  flex-wrap: nowrap;
+  margin-inline-start: auto;
+}
+
+.pf-tlb__chip,
+.pf-tlb__preset,
+.pf-tlb__step {
+  @include pf-tl-button;
+}
+
+@container pf-tl (max-width: 48rem) {
+  .pf-tlb__chip,
+  .pf-tlb__preset {
+    padding: 0 .75rem;
+  }
+}
+
+// Phones: the galleries on one line too, scrolling sideways.
+@container pf-tl (max-width: 30rem) {
+  .pf-tlb__filters {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      flex: none;
+    }
+  }
+}
+
+// A gallery shown: a filled square; hidden: an open one, and its name
+// struck through, so the state never rests on color.
+.pf-tlb__chip {
+  &::before {
+    content: "";
+    flex: none;
+    width: .625rem;
+    height: .625rem;
+    border: 1.5px solid var(--pf-tl-ink);
+    background: var(--pf-tl-ink);
+  }
+
+  &[aria-pressed="false"] {
+    background: transparent;
+    color: var(--pf-exhibit-muted, var(--bs-secondary-color));
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+
+    &::before {
+      background: transparent;
+      border-color: var(--pf-tl-ring);
+    }
+  }
+}
+
+// Wordless: a 3:1 edge.
+.pf-tlb__icon {
+  @include pf-tl-button;
+  justify-content: center;
+  width: 2.75rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--pf-tl-ring);
+  font-size: 1.25rem;
+}
+
+.pf-tlb__band,
+.pf-tlb__strip {
+  position: relative;
+  // Until the script sizes it to its lanes.
+  min-height: 3rem;
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  text {
+    font-family: inherit;
+    font-size: .8125rem;
+    fill: var(--pf-tl-ink);
+    paint-order: stroke;
+    stroke: var(--pf-tl-bg);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+}
+
+.pf-tlb__band {
+  margin-top: .5rem;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+
+  &.is-panning {
+    cursor: grabbing;
+  }
+
+  [data-i],
+  [data-zoom] {
+    cursor: pointer;
+  }
+}
+
+.pf-tlb__strip {
+  border-top: 1px solid var(--pf-tl-rule);
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pf-tlb__rule {
+  stroke: var(--pf-tl-rule);
+  fill: none;
+}
+
+.pf-tlb__lane {
+  font-weight: 700;
+}
+
+.pf-tlb__period {
+  fill: color-mix(in srgb, var(--pf-tl-ink) 5%, transparent);
+}
+
+:is(.pf-tlb__band, .pf-tlb__strip) :is(.pf-tlb__period-name, .pf-tlb__tick) {
+  fill: var(--pf-exhibit-muted, var(--bs-secondary-color));
+}
+
+:is(.pf-tlb__band, .pf-tlb__strip) .pf-tlb__tick {
+  font-family: var(--pf-exhibit-mono, monospace);
+  text-anchor: middle;
+}
+
+.pf-tlb__hit {
+  fill: transparent;
+}
+
+.pf-tlb__dot {
+  fill: var(--pf-tl-bg);
+  stroke: var(--pf-tl-ink);
+  stroke-width: 2;
+
+  &.is-media {
+    fill: var(--pf-tl-ink);
+  }
+
+  &.is-on {
+    stroke: var(--pf-tl-accent);
+
+    &.is-media {
+      fill: var(--pf-tl-accent);
+    }
+  }
+}
+
+.pf-tlb__bar {
+  fill: var(--pf-tl-ink);
+  opacity: .7;
+
+  &.is-on {
+    fill: var(--pf-tl-accent);
+    opacity: 1;
+  }
+}
+
+.pf-tlb__halo {
+  fill: none;
+  stroke: var(--pf-tl-accent);
+  stroke-width: 2;
+}
+
+.pf-tlb__cluster {
+  fill: var(--pf-tl-ink);
+}
+
+.pf-tlb__band .pf-tlb__cluster-count {
+  fill: var(--pf-tl-bg);
+  stroke: none;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.pf-tlb__band .pf-tlb__label.is-on {
+  font-weight: 700;
+}
+
+.pf-tlb__tick-mark {
+  fill: var(--pf-tl-ink);
+  opacity: .6;
+}
+
+.pf-tlb__window {
+  fill: color-mix(in srgb, var(--pf-tl-accent) 10%, transparent);
+  stroke: var(--pf-tl-accent);
+  stroke-width: 2;
+}
+
+// The stage: picture over words on phones, beside them from 40rem.
+.pf-tlb__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--pf-tl-ink);
+
+  &.is-turning > * {
+    @include pf-tl-motion {
+      animation: pf-tlb-turn .4s var(--pf-tl-ease) both;
+    }
+  }
+
+  &.is-turning > * + * {
+    animation-delay: .05s;
+  }
+}
+
+// The picture never sizes its box, so stepping never moves the page.
+.pf-tlb__pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--pf-tl-ink) 6%, var(--pf-tl-bg));
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.pf-tlb__plate {
+  font-size: clamp(4rem, 3rem + 6vw, 7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--pf-tl-accent);
+}
+
+.pf-tlb__text {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.5rem 0;
+}
+
+.pf-tlb__date {
+  @include pf-tl-kicker;
+}
+
+.pf-tlb__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--pf-tl-ink);
+  text-wrap: balance;
+}
+
+.pf-tlb__meta {
+  margin: 0;
+  font-size: .875rem;
+  color: var(--pf-exhibit-muted, var(--bs-secondary-color));
+}
+
+.pf-tlb__words {
+  max-width: 38rem;
+  margin: .25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.pf-tlb__acts {
+  margin: auto 0 0;
+  padding-top: .75rem;
+}
+
+.pf-tlb__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--pf-tl-rule);
+}
+
+.pf-tlb__count {
+  min-width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--pf-exhibit-muted, var(--bs-secondary-color));
+}
+
+.pf-tlb__hint {
+  margin-inline-start: auto;
+  font-size: .875rem;
+  color: var(--pf-exhibit-muted, var(--bs-secondary-color));
+}
+
+@container pf-tl (min-width: 40rem) {
+  .pf-tlb__stage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: 24rem;
+  }
+
+  .pf-tlb__pic {
+    aspect-ratio: auto;
+  }
+
+  .pf-tlb__text {
+    padding: 2rem 0 2rem clamp(1.5rem, 4cqi, 3rem);
+  }
+}
+
+// Phones: no hint (there are no arrow keys).
+@container pf-tl (max-width: 30rem) {
+  .pf-tlb__hint {
+    display: none;
+  }
+}
+
+@keyframes pf-tlb-turn {
+  from {
+    opacity: 0;
+    translate: 0 .5rem;
+  }
+}
+
 // Forced colors: the dots keep their shapes.
 @media (forced-colors: active) {
   .pf-tl__dot,
@@ -290,5 +755,27 @@
   .is-media .pf-tl__dot,
   .pf-tl__key-item--media::before {
     background: CanvasText;
+  }
+
+  .pf-tlb__dot,
+  .pf-tlb__halo,
+  .pf-tlb__window {
+    stroke: CanvasText;
+  }
+
+  .pf-tlb__dot.is-media,
+  .pf-tlb__bar,
+  .pf-tlb__cluster,
+  .pf-tlb__tick-mark {
+    fill: CanvasText;
+  }
+
+  :is(.pf-tlb__band, .pf-tlb__strip) :is(text, .pf-tlb__tick, .pf-tlb__period-name) {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .pf-tlb__band .pf-tlb__cluster-count {
+    fill: Canvas;
   }
 }

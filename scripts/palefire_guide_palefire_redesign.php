@@ -1603,6 +1603,15 @@ HTML),
 <li>The 2017 recordings are unchanged and stay on the server.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Exhibition timelines you can browse', <<<'HTML'
+<ul>
+<li>An exhibition’s Timeline gallery now opens as a band of time with a row for each gallery, so the events sit at their true dates and the stories run side by side. In Integrating LSU, the 1953 bus boycott shows as the burst it was, beside the lawsuits at LSU and the sit-ins in East Baton Rouge.</li>
+<li>Under the band, one event at a time: its picture, date, a few lines, and a link that opens it in its gallery, where its clips play. Previous and Next, the arrow keys or a swipe move through the events, and the band follows.</li>
+<li>Buttons jump to a decade, show the whole span, zoom, or hide a gallery. Dragging the band, or the small strip of the whole span under it, moves through time. Where events crowd together a numbered circle shows how many; clicking it zooms in.</li>
+<li>“Read as a list” shows the timeline as before, top to bottom by decade, and the page remembers which one a reader chose. Screen readers hear each event’s name, date and place in the list as they move.</li>
+<li>Nothing for editors changes: it is drawn from the dates and galleries the exhibition already has, and a wall’s headings (“The lawsuits, 1946–1953”) name the stretches of time.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

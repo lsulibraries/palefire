@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPOE Timeline Revamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a museum design brief, calm and exact, Swiss
+   IDEA the curator's chronology wall: one long band of time with a lane per gallery, and the object you stand in front of
+   PICTURE the working prototype itself, RPOE's 56 events at true scale above a large stage
+   COLOR white ground, near-black ink, LSU purple leading, gold only on purple, one muted hue per gallery lane
+   TYPE Roboto 900/500/400, Roboto Mono for dates (Palefire's kicker)
+   LAYOUT purple band with the verdict and figures; prototype full width; then sections in a 2-column grid that stacks below 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16121b);--ink:light-dark(#18120d,#f2edf7);--mut:light-dark(#5c5660,#b9b0c2);
+--rule:color-mix(in srgb,var(--ink) 20%,transparent);--tint:light-dark(#f5f2f9,#211b29);
+--pu:#461d7c;--pu-ink:light-dark(#461d7c,#cdb8ee);--gold:#fdd023;
+--s0:light-dark(#69635d,#aaa39d);--s1:light-dark(#461d7c,#bda2ea);--s2:light-dark(#a3402b,#f0a08e);--s3:light-dark(#1d5c86,#8cc3ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--pu-ink)}
+:focus-visible{outline:3px solid var(--pu-ink);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.mono{font-family:"Roboto Mono",Consolas,monospace}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-weight:900;font-size:clamp(32px,4.6vw,52px)}
+h2{font-weight:700;font-size:clamp(26px,3vw,36px);margin-bottom:.6em}
+h3{font-weight:700;font-size:20px;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:68ch}
+.hero{background:var(--pu);color:#fff}
+.hero a{color:#fff}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin-top:.7em;color:#f1eafb}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 28px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.28)}
+.figs b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;color:var(--gold);line-height:1.1}
+.figs span{font-size:14px;color:#e6dbf7}
+nav.scroll{display:flex;gap:4px 22px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 0}
+nav.scroll a:hover{color:var(--pu-ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.note{font-size:14px;color:var(--mut)}
+/* prototype */
+.proto{border:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--rule)}
+.bar .sp{flex:1}
+button{font:inherit;font-size:15px;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);border:0;border-radius:2px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+button[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 1px var(--rule);color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+button[aria-pressed=false] .chip i{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.ico{width:44px;padding:0;font-size:20px;line-height:1}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bandw{height:262px}
+#band{touch-action:pan-y}
+#ovw{height:66px;border-top:1px solid var(--rule)}
+#ov{cursor:grab;touch-action:none}
+svg text{font:13px Roboto,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .lane{font-weight:700;fill:var(--mut)}
+svg .tk{fill:var(--mut);font-family:"Roboto Mono",monospace}
+svg .rl{stroke:var(--rule);fill:none}
+svg [data-i],svg [data-z]{cursor:pointer}
+svg .cnt{fill:#fff;stroke:none;font-weight:700;text-anchor:middle}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--rule);min-height:300px}
+.pic{position:relative;background:var(--tint);display:grid;place-items:center;overflow:hidden;min-height:220px}
+.ph{position:absolute;inset:0;background:radial-gradient(circle at 30% 35%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,transparent) 0 2px,transparent 2px 9px)}
+.pic small{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut);background:var(--bg);padding:2px 8px}
+.plate{font-weight:900;font-size:clamp(56px,8vw,104px);color:var(--c);letter-spacing:-.04em;line-height:1}
+.txt{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:10px}
+.txt .dt{font-size:15px;color:var(--c);font-weight:500}
+.txt h3{font-size:clamp(26px,3vw,36px);font-weight:900;margin:0}
+.txt .meta{font-size:14px;color:var(--mut)}
+.txt p{font-size:17px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;align-items:center}
+.clip{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:44px;padding:0 14px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-top:1px solid var(--rule)}
+.foot .ct{font-variant-numeric:tabular-nums;color:var(--mut);margin-inline:8px;white-space:nowrap}
+.fade{animation:fd .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.stage{grid-template-columns:1fr}.pic{min-height:180px;aspect-ratio:16/9}#bandw{height:236px}}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+#whyw{height:300px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.opt{border-top:2px solid var(--rule);padding-top:14px}
+.opt.rec{border-top-color:var(--pu-ink)}
+.opt svg{width:100%;height:auto;display:block;background:var(--tint);margin-bottom:12px}
+.opt .tag{font-size:14px;color:var(--pu-ink);font-weight:700}
+.opt p{font-size:15px}
+.sk{fill:none;stroke:var(--mut);stroke-width:1.5}
+.skf{fill:color-mix(in srgb,var(--ink) 12%,transparent)}
+.ska{fill:var(--pu-ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700}
+td.r{color:var(--pu-ink);font-weight:700}
+ul,ol{padding-left:1.2em;margin:0 0 1em}
+li{margin-bottom:.45em;max-width:70ch}
+code{font:14px "Roboto Mono",monospace;overflow-wrap:anywhere;background:var(--tint);padding:1px 5px}
+.phase{border-top:1px solid var(--rule);padding-top:16px}
+.size{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:400}}
+footer{border-top:1px solid var(--rule)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Make the Integrating LSU timeline browsable at true scale</h1>
+<p class="lede">Build a native “overview and stage” view into Palefire’s existing Timeline gallery: one band showing all four galleries across 1896 to 1990, and one large event at a time beneath it. It borrows what works in TimelineJS without embedding it, and the current list stays as the accessible fallback.</p>
+<div class="figs">
+<div><b>56</b><span>dated events in the exhibition</span></div>
+<div><b>4</b><span>galleries, now interleaved in one list</span></div>
+<div><b>94 yrs</b><span>from <i>Plessy</i> to the Tureaud building</span></div>
+<div><b>13</b><span>events between February and July 1953</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#prototype">Prototype</a><a href="#why-change">Why change</a><a href="#options">Options</a><a href="#compare">Compare</a><a href="#plan">Build plan</a><a href="#edges">Edge cases</a><a href="#questions">Questions</a>
+</nav>
+
+<main>
+<section class="band" id="prototype"><div class="in">
+<h2>Recommended: overview and stage</h2>
+<p>Try it: drag the window in the thin strip, use the presets, click a dot or a number, or use the arrow keys. Filled dots have a picture or clip; rings are text only. Numbers are clusters too close to show apart; click to zoom in.</p>
+<div class="proto" id="pt">
+<div class="bar" role="group" aria-label="Galleries shown" id="filters"></div>
+<div class="bar" role="group" aria-label="Time range">
+<button data-p="1890,1996">Whole span</button><button data-p="1944,1975">1946 to 1972</button><button data-p="1952.95,1953.7">1953 boycott</button><button data-p="1959.9,1964.6">1960 to 1964</button><button data-p="1967.9,1973">1968 to 1972</button>
+<span class="sp"></span>
+<button class="ico" id="zo" aria-label="Zoom out">−</button><button class="ico" id="zi" aria-label="Zoom in">+</button>
+</div>
+<div class="fig" id="bandw"><svg id="band" aria-hidden="true"></svg></div>
+<div class="fig" id="ovw"><svg id="ov" aria-hidden="true"></svg></div>
+<div class="stage" id="stage" tabindex="-1"></div>
+<div class="foot"><button id="pv" aria-label="Previous event">← Previous</button><span class="ct" id="ct"></span><button id="nx" aria-label="Next event">Next →</button><span class="sp" style="flex:1"></span><span class="note">Arrow keys, Home and End work while the timeline has focus.</span></div>
+<p class="sr" aria-live="polite" id="live"></p>
+</div>
+<p class="note" style="margin-top:10px">Dates, titles, galleries, periods and first sentences are the exhibition’s own (from <code>scripts/data/integrating-lsu.json</code>). Pictures are stand-in panels; the clip button and gallery link are not wired.</p>
+</div></section>
+
+<section class="band" id="why-change" style="background:var(--tint)"><div class="in">
+<h2>Today’s list hides the shape of the story</h2>
+<div class="two">
+<div>
+<p>The Timeline gallery lists every event in date order by decade on one vertical spine. It reads well top to bottom, but it can’t show the thing a timeline is for: how events sit in time and against each other.</p>
+<ul>
+<li><b>No scale.</b> Each event is one step down, so the 24 years between <i>Plessy</i> and the NAACP branch take the same space as a day in June 1953.</li>
+<li><b>Four stories in one stream.</b> LSU’s lawsuits, the bus boycott, East Baton Rouge and the nation alternate line by line; you can’t follow one or see them run side by side.</li>
+<li><b>No overview, no “you are here.”</b> At 56 events the list runs many screens, with no map of what’s above or below.</li>
+<li><b>Small pictures.</b> 24 events have a photograph and 26 have clips, shown as thumbnails or a small “Clip” label.</li>
+</ul>
+<p>The 2014 listening station was itself four TimelineJS timelines; the migration rightly moved the content into Drupal entries, but lost the sideways, browsable feel.</p>
+</div>
+<figure style="margin:0">
+<div class="fig" id="whyw"><svg id="why" role="img" aria-label="Each of the 56 events placed evenly, as in the list today, linked to its place at true time scale. At true scale the events bunch into the 1950s and 1960s and thirteen fall within a few months of 1953."></svg></div>
+<figcaption class="note">Top: one step per event, as the list reads now. Bottom: the same events at true scale. Lines are colored by gallery. The 1953 boycott collapses into a sliver, and the early decades are almost empty.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="band" id="options"><div class="in">
+<h2>Four ways to get there</h2>
+<div class="opts">
+<article class="opt">
+<svg viewBox="0 0 320 180" aria-hidden="true"><rect class="skf" x="24" y="18" width="110" height="88"/><rect class="sk" x="146" y="26" width="150" height="10"/><rect class="sk" x="146" y="46" width="120" height="6"/><rect class="sk" x="146" y="58" width="135" height="6"/><rect class="sk" x="146" y="70" width="100" height="6"/><path class="sk" d="M8 62l8-8m-8 8l8 8M312 62l-8-8m8 8l-8 8"/><line class="sk" x1="0" y1="122" x2="320" y2="122"/><rect class="skf" x="40" y="130" width="54" height="14"/><rect class="ska" x="120" y="130" width="60" height="14"/><rect class="skf" x="200" y="146" width="54" height="14"/><rect class="skf" x="70" y="150" width="54" height="14"/><line class="sk" x1="0" y1="170" x2="320" y2="170"/></svg>
+<p class="tag">Option A · Embed TimelineJS</p>
+<h3>Knight Lab’s player, fed from Drupal</h3>
+<p>A route outputs the entries as TimelineJS JSON; the gallery loads the library and draws a slide per event with its timenav underneath, galleries as groups.</p>
+<p><b>For:</b> proven, familiar, quickest to a first version. <b>Against:</b> an external script, stylesheet and fonts on a Lighthouse-first site; its look fights Palefire’s; keyboard and screen-reader support would need an audit and likely overrides; clips and object view wouldn’t connect.</p>
+</article>
+<article class="opt rec">
+<svg viewBox="0 0 320 180" aria-hidden="true"><line class="sk" x1="0" y1="20" x2="320" y2="20"/><line class="sk" x1="0" y1="40" x2="320" y2="40"/><line class="sk" x1="0" y1="60" x2="320" y2="60"/><circle class="ska" cx="60" cy="30" r="4"/><circle class="skf" cx="120" cy="30" r="4"/><circle class="ska" cx="150" cy="50" r="4"/><rect class="skf" x="90" y="10" width="70" height="4"/><circle class="ska" cx="210" cy="50" r="7"/><circle class="skf" cx="250" cy="30" r="4"/><circle class="ska" cx="280" cy="50" r="4"/><rect class="sk" x="8" y="68" width="304" height="10"/><rect class="ska" x="110" y="68" width="80" height="10" opacity=".3"/><rect class="skf" x="8" y="88" width="120" height="84"/><rect class="sk" x="142" y="96" width="60" height="6"/><rect class="ska" x="142" y="110" width="150" height="12"/><rect class="sk" x="142" y="130" width="160" height="6"/><rect class="sk" x="142" y="142" width="130" height="6"/><rect class="sk" x="142" y="156" width="70" height="10"/></svg>
+<p class="tag">Option B · Recommended</p>
+<h3>Native overview and stage</h3>
+<p>The prototype above: a to-scale band with a lane per gallery and era shading, a draggable window, and a large stage for one event, its picture, words and clips.</p>
+<p><b>For:</b> big picture and close reading on one screen; built from the entries you already have; Palefire type, motion and object view; no dependency. <b>Against:</b> the most theme work; needs care on phones and for screen readers.</p>
+</article>
+<article class="opt">
+<svg viewBox="0 0 320 180" aria-hidden="true"><line class="sk" x1="0" y1="45" x2="320" y2="45"/><line class="sk" x1="0" y1="90" x2="320" y2="90"/><line class="sk" x1="0" y1="135" x2="320" y2="135"/><rect class="skf" x="14" y="8" width="70" height="32"/><rect class="skf" x="120" y="8" width="70" height="32"/><rect class="ska" x="96" y="52" width="70" height="32" opacity=".55"/><rect class="skf" x="176" y="52" width="70" height="32"/><rect class="skf" x="40" y="97" width="70" height="32"/><rect class="skf" x="200" y="97" width="70" height="32"/><rect class="skf" x="260" y="142" width="70" height="32"/><rect class="skf" x="150" y="142" width="70" height="32"/><path class="sk" d="M0 172h320"/></svg>
+<p class="tag">Option C</p>
+<h3>Swim-lane river</h3>
+<p>A wide sideways scroller with a lane per gallery and a small card per event at its date; clicking a card opens the existing object view.</p>
+<p><b>For:</b> very browsable, a strong museum-wall picture. <b>Against:</b> cards can’t sit at true scale when 13 share a summer, so scale gives way; long sideways scroll is awkward with a mouse; no room for clips in place.</p>
+</article>
+<article class="opt">
+<svg viewBox="0 0 320 180" aria-hidden="true"><line class="sk" x1="40" y1="8" x2="40" y2="172"/><circle class="ska" cx="40" cy="24" r="4"/><rect class="sk" x="52" y="20" width="120" height="8"/><circle class="skf" cx="40" cy="52" r="4"/><rect class="sk" x="52" y="48" width="100" height="8"/><circle class="ska" cx="40" cy="80" r="4"/><rect class="sk" x="52" y="76" width="140" height="8"/><rect class="skf" x="210" y="70" width="40" height="28"/><circle class="skf" cx="40" cy="108" r="4"/><rect class="sk" x="52" y="104" width="90" height="8"/><circle class="ska" cx="40" cy="136" r="4"/><rect class="sk" x="52" y="132" width="130" height="8"/><rect class="sk" x="290" y="8" width="18" height="164"/><rect class="ska" x="290" y="60" width="18" height="30" opacity=".4"/><line class="sk" x1="294" y1="30" x2="304" y2="30"/><line class="sk" x1="294" y1="44" x2="304" y2="44"/><line class="sk" x1="294" y1="70" x2="304" y2="70"/><line class="sk" x1="294" y1="74" x2="304" y2="74"/><line class="sk" x1="294" y1="78" x2="304" y2="78"/></svg>
+<p class="tag">Option D · Smallest step</p>
+<h3>Keep the list, add a map</h3>
+<p>The list stays; a sticky to-scale minimap of the whole span sits beside it (above it on phones), with gallery filters. Scrolling moves the marker; clicking the map jumps.</p>
+<p><b>For:</b> small, safe, keeps reading order. <b>Against:</b> still one stream and small pictures; it’s an orientation aid, not the big-picture, browsable view you want.</p>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="compare" style="background:var(--tint)"><div class="in">
+<h2>B wins on every point that matters here</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Need</th><th>A · TimelineJS</th><th>B · Overview and stage</th><th>C · River</th><th>D · List and map</th></tr></thead>
+<tbody>
+<tr><td>Big picture at true scale</td><td>Good (timenav)</td><td class="r">Strong</td><td>Fair</td><td>Fair</td></tr>
+<tr><td>Browse one event at a time</td><td>Strong</td><td class="r">Strong</td><td>Fair</td><td>Weak</td></tr>
+<tr><td>Follow one gallery</td><td>Good (groups)</td><td class="r">Strong (lanes, filters)</td><td>Strong</td><td>Fair (filters)</td></tr>
+<tr><td>Phones, 320px</td><td>Fair</td><td class="r">Good</td><td>Weak</td><td>Strong</td></tr>
+<tr><td>WCAG 2.2 AA</td><td>Needs audit and overrides</td><td class="r">Built to it, list fallback</td><td>Good</td><td>Strong</td></tr>
+<tr><td>Lighthouse</td><td>External script, CSS and fonts</td><td class="r">About 8 KB of theme JS, gzipped</td><td>Small</td><td>Smallest</td></tr>
+<tr><td>Palefire look and motion</td><td>Weak</td><td class="r">Strong</td><td>Strong</td><td>Strong</td></tr>
+<tr><td>Clips, object view, deep links</td><td>Separate</td><td class="r">Shared</td><td>Shared</td><td>Shared</td></tr>
+<tr><td>Editors’ workflow</td><td>Same entries, JSON route</td><td class="r">Unchanged</td><td>Unchanged</td><td>Unchanged</td></tr>
+<tr><td>Theme work</td><td>Medium</td><td class="r">Large</td><td>Medium</td><td>Small</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">If time is short, D can ship first and grow into B: the minimap is B’s overview strip.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+<h2>Build plan: no new content, one new script</h2>
+<p>RPOE already has what B needs: every event has a date, a gallery and a period, and the Timeline gallery already gathers them (<code>src/ExhibitTimeline.php</code>). The work is in the theme; nothing for editors changes.</p>
+<div class="two">
+<div class="phase">
+<h3>1. Data from what exists</h3>
+<p class="size">Small · PHP only</p>
+<ul>
+<li><code>ExhibitTimeline::build()</code> adds per event: lane (its gallery), period (the undated “era” entry above it), start and end as decimal years with their precision, picture flag, clip count, and a stage-size image (srcset, width, height).</li>
+<li>Eras come from the period entries already on the walls (“The lawsuits, 1946–1953”, “Sit-ins and marches, 1960–1962”), so the band’s shading needs no new field.</li>
+<li>Output as one <code>&lt;script type="application/json"&gt;</code> beside the list; the list stays in the page.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>2. Markup and styles</h3>
+<p class="size">Medium · Twig and Sass</p>
+<ul>
+<li><code>includes/exhibit-timeline.html.twig</code>: filters, presets, the band and strip (SVG, <code>aria-hidden</code>), the stage, and a “Read as a list” toggle that shows today’s list.</li>
+<li><code>scss/exhibit-timeline.scss</code>: lanes in four gallery hues on the swatch tokens, hairline rules, a fixed-ratio stage so nothing shifts; compile to <code>css/exhibit-timeline.css</code>.</li>
+<li>No JS, or JS failing: the page shows today’s list unchanged.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>3. Behavior</h3>
+<p class="size">Large · new <code>js/exhibit-timeline.js</code></p>
+<ul>
+<li>Added to the existing <code>palefire/exhibit-timeline</code> library, so it loads only with a Timeline gallery. No library, about 8 KB gzipped.</li>
+<li>Band drawn at real pixel size on resize; labels appear as zoom makes room; clusters show a count and zoom in on click.</li>
+<li>The stage reuses the exhibition’s audio player and transcript read-along, and “Open in the gallery” uses <code>js/exhibition.js</code>’s object view.</li>
+<li>Deep links: <code>#anchor</code> of any event opens the stage on it; the hash follows the stage.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>4. Ship and spread</h3>
+<p class="size">Small</p>
+<ul>
+<li>Check with <code>/verify</code> at 320, 768, 1024 and 1440 px on RPOE.</li>
+<li>Style guide plate at the end of <code>PALEFIRE_STYLEGUIDE_PLATES</code>, <code>docs/styleguide.md</code>, the redesign guide script and README.</li>
+<li>AVES’s Biographies timeline gets it for free; there, lifespans become bars in a single lane.</li>
+<li>Only a <code>git pull</code> and <code>drush cr</code>: no content script, unless you want the Harambe date or more Nation pictures added.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="edges" style="background:var(--tint)"><div class="in">
+<h2>Edge cases the design has to absorb</h2>
+<div class="two">
+<ul>
+<li><b>The 1953 cluster.</b> 13 events in 5 months. At the whole-span zoom they become one numbered chip; a “1953 boycott” preset and click-to-zoom open them out with every title readable.</li>
+<li><b>Ranges.</b> World War II, Korea, Vietnam, the first dorm resident (1964–68), <i>Garner v. Louisiana</i> and the mass meetings are bars, not dots; the stage prints the full span.</li>
+<li><b>Undated events.</b> “Harambe Established at LSU” has no date and stays off the band, as it does now; the corrections file asks for its year.</li>
+<li><b>The empty early decades.</b> Only <i>Plessy</i> (1896) and two events before 1940. True scale shows the gap honestly; the default view opens at 1944–1975 so the first screen isn’t mostly empty.</li>
+<li><b>Same-date ties.</b> Three LSU events in 1951 keep the gallery’s own order.</li>
+<li><b>Text-only events.</b> 32 have no picture: the stage shows a typeset year plate in the gallery hue, as walls do for name tiles.</li>
+</ul>
+<ul>
+<li><b>Clips.</b> A playing clip stops when the stage moves on; read-along transcripts work as they do in galleries.</li>
+<li><b>Keyboard and screen readers.</b> The band is a picture for pointers; the stage, buttons and presets carry everything. Arrows, Home and End move the stage; a polite live region reads the title, date and position, such as “Boycott Announced, June 18, 1953, 22 of 56.” The list toggle gives the full sequence.</li>
+<li><b>Phones.</b> Lanes shrink to 44 px, labels show only when they fit, presets wrap, and the stage stacks picture over text. Swipe on the stage moves events; the strip stays draggable.</li>
+<li><b>Reduced motion and high contrast.</b> Window glides and stage fades become instant; forced colors keep dots and bars as system colors.</li>
+<li><b>No layout shift.</b> Band, strip and stage have fixed heights or ratios; images lazy-load except the current event and its neighbors.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+<h2>Decisions needed from you</h2>
+<div class="two">
+<ol>
+<li><b>Which option?</b> Recommended: B, or D now and B next.</li>
+<li><b>Default view.</b> Open on the browse view with “Read as a list” beside it (recommended), or keep the list first with a “Browse” switch?</li>
+<li><b>Where it lives.</b> Keep it as the first gallery (recommended), or also give it a full-screen page of its own, like TimelineJS’s standalone embed?</li>
+</ol>
+<ol start="4">
+<li><b>Clips on the stage.</b> Play in place (recommended), or only through “Open in the gallery”?</li>
+<li><b>Harambe’s date.</b> If you have the founding year, it can join the band.</li>
+<li><b>The Nation lane.</b> Six context events with few pictures. Keep as a quiet gray lane (as here), or fold into the axis as labeled markers?</li>
+</ol>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in note">Plan for <a href="https://lib.lsu.edu/v2/oralhistory/exhibitions/rpoe">The Relentless Pursuit of “Equal”: Integrating LSU</a>. Compared with <a href="https://timeline.knightlab.com/">TimelineJS</a> by Northwestern University Knight Lab. December 7, 2026.</div></footer>
+
+<script>
+{
+const EV=[{"d":"1946","t":"Hatfield Sues LSU Law","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":0,"s":"Army veteran Charles J. Hatfield, III, files suit to attend LSU Law School."},{"d":"1947","t":"Southern University Law School Opens","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":1,"s":"Southern University Law School opens and Hatfield’s case is dismissed as a result."},{"d":"1950","t":"Wilson Sues LSU Law","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":1,"s":"Roy Samuel Wilson successfully sues to attend LSU Law School."},{"d":"1951","t":"LSU Law Admits Collins and Morial","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":1,"s":"Robert Collins and Ernest “Dutch” Morial enroll in LSU Law School."},{"d":"1951","t":"Payne Sues LSU Graduate School","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":1,"s":"Lutrill Payne successfully files suit to attend LSU Graduate School."},{"d":"1951","t":"First Black Graduate","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":0,"s":"Charles E. Harrington graduates from LSU with a master’s degree in education."},{"d":"1952","t":"Foister Sues LSU Medical School","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":0,"s":"Former army nurse Daryle E. Foister successfully sues to enroll in LSU Medical School’s Nursing Program."},{"d":"1953","t":"Tureaud Jr. Sues LSU","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":1,"s":"A. P. Tureaud, Jr., successfully sues to enroll at LSU as an undergraduate."},{"d":"1958","t":"First Black SLIS Graduate","g":1,"p":"Segregation reaffirmed, 1958","img":true,"aud":0,"s":"Ollie H. Burns graduates from the School of Library and Information Science (SLIS)."},{"d":"1958","t":"LSU Stands on Segregation","g":1,"p":"Segregation reaffirmed, 1958","img":true,"aud":0,"s":"The LSU Board of Supervisors reaffirms its formal policy of segregation."},{"d":"1964","t":"Undergraduates Sue to Integrate LSU","g":1,"p":"Undergraduates on campus, 1964–1972","img":false,"aud":1,"s":"Freya Anderson Rivers, Oliver Ferlon Mack, Jr., Clifford Ray Smith, et al., successfully sue to attend LSU as undergraduates."},{"d":"1964/1968","t":"First African American Dorm Resident","g":1,"p":"Undergraduates on campus, 1964–1972","img":true,"aud":1,"s":"Maxine Crump becomes the first African American to live in an LSU dormitory."},{"d":"1972","t":"Kerry Pourciau Elected SGA President","g":1,"p":"Undergraduates on campus, 1964–1972","img":true,"aud":1,"s":"Kerry Louis Pourciau was the first African American to be elected president of the LSU Student Government Association (SGA)."},{"d":"1972/1973","t":"Alpha Kappa Alpha Established at LSU","g":1,"p":"Undergraduates on campus, 1964–1972","img":true,"aud":1,"s":"With help from the Gamma Eta Omega chapter of Alpha Kappa Alpha Sorority, Black women at LSU establish a chapter of their own."},{"d":"1990","t":"LSU Names a Building for A. P. Tureaud, Sr.","g":1,"p":"Recognition, 1990","img":true,"aud":0,"s":"The former Classroom Building, at South Stadium Drive and Forestry Lane, is named for civil rights lawyer A."},{"d":"1953-02-11","t":"Jemison Files Complaint","g":2,"p":"February: Ordinance 222","img":true,"aud":2,"s":"The city raised bus fares from ten cents to fifteen cents."},{"d":"1953-02-25","t":"Ordinance 222","g":2,"p":"February: Ordinance 222","img":false,"aud":1,"s":"The City-Parish Council approved Ordinance 222, stating that blacks could fill the bus from the back to the front and whites could fill the bus from front to back on a first-come, first-served seating basis."},{"d":"1953-06","t":"Compliance Ordered","g":2,"p":"June: The strike and the boycott","img":true,"aud":1,"s":"Bus drivers are ordered to comply with Ordinance 222."},{"d":"1953-06-13","t":"Law Tested","g":2,"p":"June: The strike and the boycott","img":false,"aud":0,"s":"Reverend Jemison tests the law by sitting in the front seat of a bus."},{"d":"1953-06-14","t":"Drivers Suspended","g":2,"p":"June: The strike and the boycott","img":false,"aud":0,"s":"Two bus drivers are suspended for not complying with Ordinance 222."},{"d":"1953-06-15","t":"Drivers Strike","g":2,"p":"June: The strike and the boycott","img":true,"aud":0,"s":"Bus drivers strike for four days in response to the enforcement of Ordinance 222."},{"d":"1953-06-18","t":"Boycott Announced","g":2,"p":"June: The strike and the boycott","img":false,"aud":0,"s":"Raymond Scott announces the bus boycott on radio station WLCS."},{"d":"1953-06-19","t":"Strike Ends, Boycott Begins","g":2,"p":"June: The strike and the boycott","img":true,"aud":2,"s":"Bus drivers end their strike, while African Americans begin a boycott of city buses."},{"d":"1953-06-20/1953-06-22","t":"Mass Meetings","g":2,"p":"June: The strike and the boycott","img":false,"aud":2,"s":"June 20: First mass meeting was held at Mt."},{"d":"1953-06-24","t":"Ordinance 251","g":2,"p":"The compromise and after","img":false,"aud":0,"s":"Ordinance 251 is passed. This reserved the first two bus seats for white people and the last two for black people."},{"d":"1953-06-26","t":"Boycott Ends","g":2,"p":"The compromise and after","img":false,"aud":1,"s":"Jemison and other black leaders negotiate a compromise (Ordinance 251) with the City-Parish Council thus ending boycott."},{"d":"1953-07","t":"Struggle Continues","g":2,"p":"The compromise and after","img":false,"aud":1,"s":"Many objected to the June compromise (including Johnnie Jones, Willis Reed, Dupuy Anderson, Joe Howard and others) and wanted the boycott to continue."},{"d":"1920","t":"NAACP Branch Founded","g":3,"p":"Before 1960","img":false,"aud":0,"s":"African Americans organize the Baton Rouge branch of the National Association for the Advancement of Colored People (NAACP)."},{"d":"1927","t":"McKinley Opens","g":3,"p":"Before 1960","img":true,"aud":1,"s":"McKinley High School opens, attracting students from around the state."},{"d":"1941/1945","t":"Discrimination in World War II","g":3,"p":"Before 1960","img":false,"aud":2,"s":"Veteran Dupuy Anderson describes his first day on assignment at Ryan Field in Baton Rouge."},{"d":"1946-08-02","t":"Integrating Recreation","g":3,"p":"Before 1960","img":true,"aud":1,"s":"After several Boy Scouts drowned in the Mississippi River, the Reverend W."},{"d":"1953-09-18","t":"White-Only Golf Courses","g":3,"p":"Before 1960","img":false,"aud":1,"s":"Park officials denied use of the city’s golf courses to six African Americans: Malcolm Lagarde, Willie Major, Wesley Nicholas, Allen White, Roosevelt Spencer and Alvin Scott."},{"d":"1960-03-28","t":"Kress Sit-In","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":1,"s":"Nearly two months after lunch counter sit-ins in Greensboro, North Carolina, eight Southern University students staged a sit-in at Kress Department Store."},{"d":"1960-03-29","t":"Capitol March","g":3,"p":"Sit-ins and marches, 1960–1962","img":true,"aud":0,"s":"Thousands of students marched from Southern University to the State Capitol in support of their jailed comrades."},{"d":"1961","t":"CORE Sit-Ins","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":1,"s":"Students at Southern University organized a Congress of Racial Equality (CORE) chapter."},{"d":"1961-10/1961-12","t":"Garner v. Louisiana","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":0,"s":"A state court convicted sit-in participants of disturbing the peace and sentenced them to four-month jail terms."},{"d":"1961-12-13","t":"25 CORE Arrests","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":0,"s":"Police arrested twenty-five members of CORE, all Southern University students, for picketing downtown stores."},{"d":"1961-12-15","t":"Cox v. Louisiana","g":3,"p":"Sit-ins and marches, 1960–1962","img":true,"aud":0,"s":"Nearly 4,000 students marched to the parish prison in support of the 25 jailed CORE members."},{"d":"1962-01","t":"SU Students Expelled","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":0,"s":"Southern University expelled seven student activists."},{"d":"1963-07-24","t":"City Park Pool Integration","g":3,"p":"Pools, stores and backlash, 1963–1964","img":true,"aud":1,"s":"NAACP Youth Director Pearl George led a group of African Americans to swim in the white-only City Park pool."},{"d":"1963-08","t":"Backlashes Against Activists","g":3,"p":"Pools, stores and backlash, 1963–1964","img":false,"aud":1,"s":"Inez Anderson, wife of Dupuy Anderson, describes persistent and personal attacks against their family’s home during her husband’s multi-pronged fight for equality."},{"d":"1963-09-06","t":"Department Store Integration","g":3,"p":"Pools, stores and backlash, 1963–1964","img":false,"aud":0,"s":"Twelve downtown Baton Rouge department stores integrated their lunch counters after negotiations with the Biracial Committee, created by Mayor Jack Christian the previous May."},{"d":"1964-05-07","t":"Pool Closed","g":3,"p":"Pools, stores and backlash, 1963–1964","img":false,"aud":0,"s":"Fearing court-ordered integration, the Parks Commission closed City Park swimming pool."},{"d":"1968-04-04","t":"King Assassinated","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":0,"s":"A sniper assassinated Martin Luther King, Jr."},{"d":"1968-04-05","t":"Mourning King’s Murder","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":0,"s":"Students marched from Southern University to the State Capitol mourning King’s murder."},{"d":"1968-04-07","t":"Firebombing","g":3,"p":"Grief and violence, 1968–1972","img":false,"aud":0,"s":"African Americans firebombed several white-owned businesses in Baton Rouge."},{"d":"1968-04-08","t":"Voluntary Curfew","g":3,"p":"Grief and violence, 1968–1972","img":false,"aud":0,"s":"Fearing black citizens were planning a riot, Baton Rouge Mayor Woody Dumas ordered a voluntary curfew to begin at dusk."},{"d":"1969","t":"Police Shoot Youth","g":3,"p":"Grief and violence, 1968–1972","img":false,"aud":1,"s":"Police officers shot and killed two African Americans within a matter of days."},{"d":"1972-01-10","t":"Shootout Leaves Four Dead","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":0,"s":"Black Muslims and the police engaged in a deadly confrontation in downtown Baton Rouge."},{"d":"1972-11-16","t":"SU Students Killed","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":1,"s":"Sheriff’s deputies killed two Southern University students taking part in a rally to protest conditions at the school."},{"d":"1896-05-18","t":"Plessy v. Ferguson","g":4,"p":"","img":true,"aud":0,"s":"The U.S. Supreme Court legitimized the principle of “separate but equal” in its Plessy v."},{"d":"1941/1945","t":"World War II","g":4,"p":"","img":false,"aud":0,"s":"World War II (1939–1945) saw more than 100 million people serving in military units with either the Allied or Axis powers."},{"d":"1950-06-25/1953-07-27","t":"Korean War","g":4,"p":"","img":false,"aud":0,"s":"The Korean War (1950–1953) began nearly five years after Japan’s World War II surrender in September 1945."},{"d":"1956/1975","t":"Vietnam War","g":4,"p":"","img":false,"aud":0,"s":"The Vietnam War (1956–1975) was fought between communist North Vietnam (supported by China and its allies) and the government of South Vietnam (supported by the United States and its allies)."},{"d":"1964","t":"Civil Rights Act","g":4,"p":"","img":false,"aud":0,"s":"The Civil Rights Act of 1964, the nation’s benchmark civil rights legislation, prohibits discrimination on the basis of race, skin color, religion, sex or national origin."},{"d":"1965","t":"Voting Rights Act","g":4,"p":"","img":false,"aud":0,"s":"The Voting Rights Act of 1965, signed into law by President Lyndon B."}];
+const S=[{k:4,n:'The Nation'},{k:1,n:'Integrating LSU'},{k:2,n:'The 1953 Bus Boycott'},{k:3,n:'East Baton Rouge'}];
+const D=[1890,1996];
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MO.map(m=>m.slice(0,3));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const pt=(s,end)=>{const[y,m,d]=s.split('-').map(Number);if(!m)return end?y+1:y;if(!d)return end?y+m/12:y+(m-1)/12;const v=y+(m-1)/12+(d-1)/365.25;return end?v+1/365.25:v};
+const one=s=>{const[y,m,d]=s.split('-');if(!m)return y;if(!d)return MO[m-1]+' '+y;return MO[m-1]+' '+(+d)+', '+y};
+const fmt=e=>{const[a,b]=e.d.split('/');if(!b)return one(a);const A=a.split('-'),B=b.split('-');
+ if(A.length===3&&B.length===3&&A[0]===B[0]&&A[1]===B[1])return MO[A[1]-1]+' '+(+A[2])+'–'+(+B[2])+', '+A[0];
+ if(A.length===2&&B.length===2&&A[0]===B[0])return MO[A[1]-1]+'–'+MO[B[1]-1]+' '+A[0];return one(a)+'–'+one(b)};
+EV.forEach((e,i)=>{const[a,b]=e.d.split('/');e.a=pt(a);e.b=b?pt(b,true):pt(a,true);e.rg=!!b&&(e.b-e.a)>.2;e.m=e.rg?e.a:(e.a+e.b)/2;e.l=S.findIndex(s=>s.k===e.g);e.o=i;e.lab=fmt(e)});
+EV.sort((p,q)=>p.a-q.a||p.o-q.o);
+const ERA=[];EV.forEach(e=>{if(!e.p)return;let r=ERA.find(x=>x.l===e.l&&x.n===e.p);if(!r)ERA.push(r={l:e.l,n:e.p,a:e.a,b:e.b});r.a=Math.min(r.a,e.a);r.b=Math.max(r.b,e.b)});
+const col=l=>'var(--s'+(l===0?0:l)+')';
+let win={a:1944,b:1975},sel=EV.findIndex(e=>e.t==='Undergraduates Sue to Integrate LSU'),on=new Set([0,1,2,3]);
+const vis=()=>EV.filter(e=>on.has(e.l));
+const band=$('#band'),ov=$('#ov'),stage=$('#stage');
+$('#filters').innerHTML='<span class="note" style="margin-right:4px">Galleries</span>'+S.map((s,l)=>`<button aria-pressed="true" data-l="${l}"><span class="chip" style="--c:${col(l)}"><i></i>${esc(s.n)}</span></button>`).join('');
+function drawBand(){
+ const W=band.clientWidth,H=band.clientHeight,L=12,R=12,T=4,LH=(H-T-30)/S.length,sp=win.b-win.a;
+ const x=v=>L+(v-win.a)/sp*(W-L-R);let h='',lab='';
+ ERA.forEach(r=>{if(!on.has(r.l))return;const y0=T+r.l*LH,x0=Math.max(0,x(r.a)),x1=Math.min(W,x(r.b));if(x1<=x0)return;
+  h+=`<rect x="${x0}" y="${y0+22}" width="${x1-x0}" height="${LH-26}" fill="${col(r.l)}" opacity=".07"><title>${esc(r.n)}</title></rect>`});
+ S.forEach((s,l)=>{const y0=T+l*LH;h+=`<line class="rl" x1="0" x2="${W}" y1="${y0+LH}" y2="${y0+LH}"/>`;
+  lab+=`<text class="lane" x="${L}" y="${y0+16}" ${on.has(l)?'':'opacity=".45"'}>${esc(s.n)}</text>`});
+ const step=sp>60?10:sp>25?5:sp>8?2:sp>2.5?1:1/12,yA=H-26;
+ h+=`<line class="rl" x1="0" x2="${W}" y1="${yA}" y2="${yA}"/>`;
+ let lastX=-99;for(let v=Math.ceil(win.a/step-1e-9)*step;v<=win.b;v+=step){const X=x(v);if(X-lastX<(step<1?34:40))continue;lastX=X;const y=Math.floor(v+1e-6),mo=Math.round((v-y)*12);
+  h+=`<line class="rl" x1="${X}" x2="${X}" y1="${yA}" y2="${yA+5}"/><text class="tk" x="${X}" y="${H-6}" text-anchor="middle">${step<1?(mo?MS[mo]:y):y}</text>`}
+ S.forEach((s,l)=>{if(!on.has(l))return;const y0=T+l*LH,yc=y0+22+(LH-26)/2,c=col(l);
+  const it=EV.filter(e=>e.l===l).map(e=>({e,x:x(e.m),x2:e.rg?x(e.b):x(e.m)})).filter(o=>o.x2>-30&&o.x<W+30);
+  const pts=it.filter(o=>!o.e.rg),grp=[];pts.forEach(o=>{const g=grp[grp.length-1];if(g&&o.x-g[g.length-1].x<(g.length>=2?24:16))g.push(o);else grp.push([o])});
+  const items=[];
+  it.filter(o=>o.e.rg).forEach(o=>{const s=EV.indexOf(o.e)===sel;
+   h+=`<g data-i="${EV.indexOf(o.e)}"><title>${esc(o.e.t+', '+o.e.lab)}</title><rect x="${o.x}" y="${yc-12}" width="${Math.max(8,o.x2-o.x)}" height="24" fill="transparent"/><rect x="${o.x}" y="${yc-(s?5:3)}" width="${Math.max(4,o.x2-o.x)}" height="${s?10:6}" rx="3" fill="${c}" opacity="${s?1:.75}"/></g>`;items.push({x:o.x,e:o.e,r:4})});
+  grp.forEach(g=>{if(g.length>=3){const a=g[0].e.a,b=Math.max(...g.map(o=>o.e.b)),cx=g.reduce((t,o)=>t+o.x,0)/g.length,hs=g.some(o=>EV.indexOf(o.e)===sel);
+    h+=`<g data-z="${a},${b}"><title>${g.length} events, ${esc(g[0].e.lab)} to ${esc(g[g.length-1].e.lab)}. Click to zoom in.</title>${hs?`<circle cx="${cx}" cy="${yc}" r="17" fill="none" stroke="${c}" stroke-width="2"/>`:''}<circle cx="${cx}" cy="${yc}" r="13" fill="${c}"/><text class="cnt" x="${cx}" y="${yc+4.5}">${g.length}</text></g>`;items.push({x:cx,r:14});return}
+   g.forEach(o=>{const i=EV.indexOf(o.e),s=i===sel,f=o.e.img||o.e.aud;
+    h+=`<g data-i="${i}"><title>${esc(o.e.t+', '+o.e.lab)}</title><circle cx="${o.x}" cy="${yc}" r="14" fill="transparent"/>${s?`<circle cx="${o.x}" cy="${yc}" r="11" fill="none" stroke="${c}" stroke-width="2"/>`:''}<circle cx="${o.x}" cy="${yc}" r="${s?6.5:5.5}" fill="${f?c:'var(--bg)'}" stroke="${c}" stroke-width="2"/></g>`;items.push({x:o.x,e:o.e,r:7})})});
+  items.sort((p,q)=>p.x-q.x);const taken=[];
+  const tw=t=>t.length*6.9+4;
+  const sIt=items.find(o=>o.e&&EV.indexOf(o.e)===sel);
+  if(sIt){const w=tw(sIt.e.t);let x0=sIt.x+14;if(x0+w>W-4)x0=sIt.x-14-w;x0=Math.max(2,x0);taken.push([x0-6,x0+w+6]);lab+=`<text x="${x0}" y="${yc+4.5}" font-weight="700">${esc(sIt.e.t)}</text>`}
+  items.forEach((o,k)=>{if(!o.e||o===sIt)return;const w=tw(o.e.t),x0=o.x+(o.e.rg?Math.max(6,Math.min(W,x(o.e.b))-o.x+6):12),nx=k+1<items.length?items[k+1].x-items[k+1].r-4:W-4;
+   if(x0+w>nx||x0<0)return;if(taken.some(([a,b])=>x0<b&&x0+w>a))return;taken.push([x0,x0+w]);lab+=`<text x="${x0}" y="${yc+4.5}">${esc(o.e.t)}</text>`})});
+ band.innerHTML=h+lab}
+function drawOv(){
+ const W=ov.clientWidth,H=ov.clientHeight,L=8,R=8,x=v=>L+(v-D[0])/(D[1]-D[0])*(W-L-R),rh=7;let h='';
+ EV.forEach(e=>{const y=8+e.l*(rh+2);h+=`<rect x="${x(e.a)}" y="${y}" width="${Math.max(2,x(e.b)-x(e.a))}" height="${rh}" fill="${col(e.l)}" opacity="${on.has(e.l)?.85:.2}"/>`});
+ const st=W<520?20:10;for(let v=1900;v<=1990;v+=st)h+=`<text class="tk" x="${x(v)}" y="${H-6}" text-anchor="middle">${v}</text>`;
+ const a=x(win.a),b=Math.max(a+6,x(win.b));
+ h+=`<rect x="${a}" y="3" width="${b-a}" height="${4*(rh+2)+8}" fill="var(--pu-ink)" fill-opacity=".1" stroke="var(--pu-ink)" stroke-width="2"/>`;
+ ov.innerHTML=h}
+function draw(){drawBand();drawOv()}
+function clampW(a,b){let s=Math.min(Math.max(b-a,.25),D[1]-D[0]);if(a<D[0])a=D[0];if(a+s>D[1])a=D[1]-s;return{a,b:a+s}}
+let raf=0;
+function go(a,b){const t=clampW(a,b),f={...win};cancelAnimationFrame(raf);
+ if(RM.matches){win=t;draw();return}const t0=performance.now();
+ const k=now=>{let p=Math.min(1,(now-t0)/380);p=1-(1-p)**3;win={a:f.a+(t.a-f.a)*p,b:f.b+(t.b-f.b)*p};draw();if(p<1)raf=requestAnimationFrame(k)};raf=requestAnimationFrame(k)}
+function show(i,move){
+ sel=i;const e=EV[i],c=col(e.l),v=vis(),n=v.indexOf(e);
+ if(move){const sp=win.b-win.a;if(e.a<win.a||e.b>win.b){const w=Math.max(sp,(e.b-e.a)*1.4);go(e.m-w/2,e.m+w/2)}else draw()}else draw();
+ const pic=e.img?`<div class="ph" style="--c:${c}"></div><small>Photograph from the gallery</small>`:`<span class="plate" style="--c:${c}" aria-hidden="true">${esc(e.d.slice(0,4))}</span>`;
+ const clip=e.aud?`<span class="clip" style="--c:${c}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg>${e.aud} ${e.aud>1?'clips':'clip'}</span>`:'';
+ stage.innerHTML=`<div class="pic fade">${pic}</div><div class="txt fade" style="--c:${c}"><span class="dt mono">${esc(e.lab)}</span><h3>${esc(e.t)}</h3><span class="meta">${esc(S[e.l].n)}${e.p?' · '+esc(e.p):''}</span><p>${esc(e.s)}</p><div class="acts">${clip}<a href="#prototype">Open in the gallery</a></div></div>`;
+ $('#ct').textContent=(n+1)+' of '+v.length;
+ $('#live').textContent=e.t+', '+e.lab+', '+(n+1)+' of '+v.length;
+ $('#pv').disabled=n<=0;$('#nx').disabled=n>=v.length-1}
+function step(d){const v=vis();let n=v.indexOf(EV[sel]);n=Math.max(0,Math.min(v.length-1,n+d));show(EV.indexOf(v[n]),true)}
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+$('#pt').addEventListener('keydown',ev=>{const k=ev.key;if(ev.target.closest('button')&&(k==='Enter'||k===' '))return;
+ if(k==='ArrowRight'){step(1);ev.preventDefault()}else if(k==='ArrowLeft'){step(-1);ev.preventDefault()}
+ else if(k==='Home'||k==='End'){const v=vis();show(EV.indexOf(k==='Home'?v[0]:v[v.length-1]),true);ev.preventDefault()}});
+band.addEventListener('click',ev=>{const g=ev.target.closest('[data-i],[data-z]');if(!g)return;
+ if(g.dataset.z){const[a,b]=g.dataset.z.split(',').map(Number),w=Math.max(.5,(b-a)*1.3),m=(a+b)/2;go(m-w/2,m+w/2)}else show(+g.dataset.i,false)});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.p.split(',').map(Number);go(a,c)});
+$('#zi').onclick=()=>{const m=(win.a+win.b)/2,s=(win.b-win.a)/4;go(m-s,m+s)};
+$('#zo').onclick=()=>{const m=(win.a+win.b)/2,s=win.b-win.a;go(m-s,m+s)};
+$('#filters').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;
+ if(on.has(l)){if(on.size===1)return;on.delete(l)}else on.add(l);b.setAttribute('aria-pressed',on.has(l));
+ if(!on.has(EV[sel].l)){const v=vis();let best=v[0];v.forEach(e=>{if(Math.abs(e.a-EV[sel].a)<Math.abs(best.a-EV[sel].a))best=e});show(EV.indexOf(best),true)}else show(sel,false)});
+let drag=null;
+const ovV=cx=>{const r=ov.getBoundingClientRect();return D[0]+(cx-r.left-8)/(r.width-16)*(D[1]-D[0])};
+ov.addEventListener('pointerdown',ev=>{const v=ovV(ev.clientX),s=win.b-win.a;ov.setPointerCapture(ev.pointerId);
+ if(v>=win.a&&v<=win.b)drag=v-win.a;else{drag=s/2;win=clampW(v-s/2,v+s/2);draw()}});
+ov.addEventListener('pointermove',ev=>{if(drag===null)return;const s=win.b-win.a,a=ovV(ev.clientX)-drag;win=clampW(a,a+s);cancelAnimationFrame(raf);draw()});
+const end=()=>drag=null;ov.addEventListener('pointerup',end);ov.addEventListener('pointercancel',end);
+let sx=null;stage.addEventListener('pointerdown',ev=>sx=ev.clientX);stage.addEventListener('pointerup',ev=>{if(sx!==null&&Math.abs(ev.clientX-sx)>50)step(ev.clientX<sx?1:-1);sx=null});
+const roBand=new ResizeObserver(draw);roBand.observe($('#bandw'));
+show(sel,false);
+const why=$('#why');
+function drawWhy(){const W=why.clientWidth,H=why.clientHeight,L=12,R=12,y1=50,y2=H-56,n=EV.length;
+ const xs=i=>L+i*(W-L-R)/(n-1),xt=v=>L+(v-D[0])/(D[1]-D[0])*(W-L-R);let h='',d='';
+ EV.forEach((e,i)=>{const c=col(e.l);h+=`<line x1="${xs(i)}" y1="${y1}" x2="${xt(e.m)}" y2="${y2}" stroke="${c}" stroke-opacity=".4"/>`;
+  d+=`<circle cx="${xs(i)}" cy="${y1}" r="3.5" fill="${c}"/><circle cx="${xt(e.m)}" cy="${y2}" r="3.5" fill="${c}"/>`});
+ let t=`<text x="${L}" y="${y1-16}" font-weight="700">The list today: one step per event</text><text x="${L}" y="${y2+26}" font-weight="700">True scale</text>`;
+ const st=W<520?30:10;for(let v=1900;v<=1990;v+=st)t+=`<text class="tk" x="${xt(v)}" y="${H-8}" text-anchor="middle">${v}</text>`;
+ why.innerHTML=h+d+t}
+const roWhy=new ResizeObserver(drawWhy);roWhy.observe($('#whyw'));
+}
+</script>
+</body>
+</html>
