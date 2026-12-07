@@ -2257,6 +2257,57 @@ html.pf-a11y-motion .pf-hero-banners .pf-hero-banner__link :is(.pf-hero-banner__
   text-wrap: pretty;
 }
 
+// A book shelf's section link at the end of its Lede ("All publications"):
+// the heading's color and weight, underlined, an arrow after the last
+// word that never wraps away from it. Hover or focus turns the underline
+// gold and steps the arrow on.
+.pf-section__lede-link {
+  color: var(--bs-heading-color, var(--pf-section-fg, inherit));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+  transition: text-decoration-color $pf-hover-out ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bs-heading-color, var(--pf-section-fg, inherit));
+    text-decoration-color: var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold}));
+  }
+}
+
+.pf-section__lede-end {
+  white-space: nowrap;
+}
+
+.pf-section__lede-arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: .3em;
+  vertical-align: -.125em;
+  transition: transform $pf-hover-out ease;
+
+  .pf-section__lede-link:hover &,
+  .pf-section__lede-link:focus-visible & {
+    transform: translateX(.2em);
+  }
+
+  [dir="rtl"] & {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] .pf-section__lede-link:hover &,
+  [dir="rtl"] .pf-section__lede-link:focus-visible & {
+    transform: scaleX(-1) translateX(.2em);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 // --- Quick guide: under the banners, in the lead panel ---------------------
 // Index rule 02, then the heading, a line of intro, the request paths from
 // the full guide (includes/guide-request-paths.html.twig, styled in

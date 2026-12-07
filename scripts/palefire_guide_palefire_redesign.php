@@ -1782,6 +1782,16 @@ HTML),
 <li>The book shelf in Written at Hill no longer fades out at its ends. Once Next moved the shelf, the fade covered part of the first book’s title, author and publisher. The books are now simply cut off at the shelf’s edge, as rows of cards are.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: All publications moves into the introduction', <<<'HTML'
+<ul>
+<li>In Written at Hill, the All publications link is now the last words of the introduction under the heading, underlined with an arrow after it, instead of a separate line under the shelf.</li>
+</ul>
+HTML),
+  $text('Mon Dec 7: The program year shows what runs into the next year', <<<'HTML'
+<ul>
+<li>In the program year, the Research Grants and Faculty Fellows bars now end in an arrowhead at December, as both carry on into the next year: a grant runs from July to the following June, and each fellow teaches the course in the spring or fall after the fellowship’s fall meetings.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

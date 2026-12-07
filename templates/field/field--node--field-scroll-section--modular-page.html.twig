@@ -137,8 +137,18 @@
               {%- endif -%}
             </h2>
           {% endif %}
+          {# index.lede_link (a book shelf's section link): the Lede's last
+             words, an arrow after them; the arrow keeps to the last word. #}
           {% if index.lede and not mark and not band %}
-            <p class="pf-section__lede">{{ index.lede }}</p>
+            <p class="pf-section__lede">{{ index.lede }}
+              {%- if index.lede_link.url %}
+                {% set words = (index.lede_link.text ~ '')|split(' ') %}
+                <a class="pf-section__lede-link" href="{{ index.lede_link.url }}"{% if index.lede_link.external %} target="_blank" rel="noopener"{% endif %}>
+                  {{- words|slice(0, words|length - 1)|join(' ') }}{{ words|length > 1 ? ' ' }}<span class="pf-section__lede-end">{{ words|last }}<svg class="pf-section__lede-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                  {%- if index.lede_link.external %}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span>{% endif -%}
+                </a>
+              {%- endif -%}
+            </p>
           {% endif %}
           {% if index.aside %}
             </div>

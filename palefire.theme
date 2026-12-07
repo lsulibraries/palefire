@@ -4215,7 +4215,8 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  *
  * Each lane: label, said (one sentence for screen readers, as the drawing
  * is aria-hidden), spans (start and end columns on a 12-month grid, the
- * end exclusive: [1, 5] is January to May, columns 1 / 6) and pins (col,
+ * end exclusive: [1, 5] is January to May, columns 1 / 6; continues, for
+ * a December bar that runs on into the next year) and pins (col,
  * the month's column; at, how far through the month, as a percentage;
  * label). Lanes with nothing to draw are left out.
  *
@@ -4230,9 +4231,12 @@ function _palefire_ledger_year(array $lanes): array {
     }
     $spans = [];
     foreach ($lane['spans'] ?? [] as $span) {
-      [$start, $end] = array_map('intval', (array) $span + [0, 0]);
+      $span = array_values((array) $span) + [0, 0, ''];
+      [$start, $end] = [(int) $span[0], (int) $span[1]];
       if ($start >= 1 && $end >= $start && $end <= 12) {
-        $spans[] = ['start' => $start, 'end' => $end + 1];
+        // A third value "continues": the bar runs on into the next year
+        // (December to the following months), drawn with an arrowhead.
+        $spans[] = ['start' => $start, 'end' => $end + 1, 'continues' => $end === 12 && $span[2] === 'continues'];
       }
     }
     $pins = [];
@@ -5074,10 +5078,18 @@ function palefire_preprocess_field(array &$variables): void {
       $link = NULL;
     }
     $lede = $paragraph->hasField('field_tile_lede') ? trim((string) $paragraph->get('field_tile_lede')->value) : '';
+    // A book shelf (Covers, Written at Hill) ends its Lede on the section's
+    // link, an arrow after it, so the rule has none and nothing is left to
+    // hang under the shelf (2026-12-07). Without a Lede the rule keeps it.
+    $lede_link = NULL;
+    if ($link && $lede !== '' && $paragraph->bundle() === 'tile_showcase' && $paragraph->hasField('field_tile_layout') && $paragraph->get('field_tile_layout')->value === 'covers') {
+      [$lede_link, $link] = [$link, NULL];
+    }
     $item['section']['index'] = [
       'num' => sprintf('%02d', ++$count),
       'label' => $paragraph->get('field_tile_eyebrow')->value,
       'lede' => $lede,
+      'lede_link' => $lede_link,
       'link' => $link,
     ];
   }
