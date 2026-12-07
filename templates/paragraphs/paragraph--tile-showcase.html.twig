@@ -393,7 +393,7 @@
                     <span class="pf-programs__span" style="grid-column: {{ span.start }} / {{ span.end }}"></span>
                   {% endfor %}
                   {% for pin in lane.pins %}
-                    <span class="pf-programs__pin" style="grid-column: {{ pin.col }}; --pf-pin-at: {{ pin.at }}%">{% if pin.label %}<span>{{ pin.label }}</span>{% endif %}</span>
+                    <span class="pf-programs__pin{{ pin.month ? ' pf-programs__pin--month' }}" style="grid-column: {{ pin.col }}; --pf-pin-at: {{ pin.at }}%">{% if pin.label %}<span>{{ pin.label }}</span>{% endif %}</span>
                   {% endfor %}
                 </span>
               </div>
