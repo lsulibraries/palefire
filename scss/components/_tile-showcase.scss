@@ -1594,6 +1594,13 @@ html.pf-a11y-contrast {
   transform-origin: left;
 }
 
+// A bar carried over from the year before (last year's grants to June,
+// last year's fellows teaching in the spring): a notch cut into its
+// January end, the tail of the arrow that ends the same lane's December.
+.pf-programs__span--continued {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .375rem 50%);
+}
+
 // A bar that runs on into the next year (Research Grants' July to June,
 // Faculty Fellows' course in the next semester): it stops short of the
 // December edge and ends in an arrowhead, so it doesn't read as ending.

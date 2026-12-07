@@ -194,6 +194,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-07:** `.pf-programs__span--continued`: a program-year bar carried over from the year before (`continued` on a January span), `clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .375rem 50%)`, a notch at its start to match `--continues`' arrowhead.
 - **2026-12-07:** Fellows band reveal: `.pf-showcase__card` in `.pf-fellows__band` animates `pf-fellows-slide` (translate only, no `rotate`: the oblique top and side are 2D shapes and swung loose); the card's `::before` (the top) waits at opacity 0 and fades in over 300ms at 750ms + 120ms per card, as the wipe ends; `.pf-showcase__ribbon` fades in at 950ms + 120ms per card.
 - **2026-12-07:** `.pf-section__lede-link`: a section's link at the end of its Lede (Covers showcases, `index.lede_link`): heading color, 500, underline `color-mix(currentColor 45%)` 1px at .25em, gold on hover and focus; `.pf-section__lede-end` (nowrap) keeps the last word and `.pf-section__lede-arrow` (1em, .3em gap, steps .2em on hover, mirrored in RTL) together. `.pf-programs__span--continues`: `--pf-span-tip` .625rem; the bar is a background sized to `100% - tip`, `::after` a .875rem arrowhead (`clip-path` triangle) in the same 60% accent.
 - **2026-12-07:** Book shelf and card rows (`.pf-tiles__shelf`): no end fades. The `::before` / `::after` panes and `--pf-shelf-glass`, `--pf-shelf-glass-bg` are removed; the shelf cuts at its edge. `data-pf-at` (start, middle, end, none) stays on the shelf from `js/book-shelf.js`.

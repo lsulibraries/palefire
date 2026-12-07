@@ -4216,7 +4216,8 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  * Each lane: label, said (one sentence for screen readers, as the drawing
  * is aria-hidden), spans (start and end columns on a 12-month grid, the
  * end exclusive: [1, 5] is January to May, columns 1 / 6; continues, for
- * a December bar that runs on into the next year) and pins (col,
+ * a December bar that runs on into the next year; continued, for a
+ * January bar carried over from the year before) and pins (col,
  * the month's column; at, how far through the month, as a percentage;
  * label). Lanes with nothing to draw are left out.
  *
@@ -4236,7 +4237,14 @@ function _palefire_ledger_year(array $lanes): array {
       if ($start >= 1 && $end >= $start && $end <= 12) {
         // A third value "continues": the bar runs on into the next year
         // (December to the following months), drawn with an arrowhead.
-        $spans[] = ['start' => $start, 'end' => $end + 1, 'continues' => $end === 12 && $span[2] === 'continues'];
+        // "continued": it came in from the year before (January), drawn
+        // with a notched start.
+        $spans[] = [
+          'start' => $start,
+          'end' => $end + 1,
+          'continues' => $end === 12 && $span[2] === 'continues',
+          'continued' => $start === 1 && $span[2] === 'continued',
+        ];
       }
     }
     $pins = [];

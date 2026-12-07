@@ -1797,6 +1797,11 @@ HTML),
 <li>A new guide, Class Requests: A Proposal, sets out how Special Collections class requests could move onto the website: one request form, a record for each class that the instruction team can assign and follow, and a calendar the team controls. It starts unpublished, for the team to discuss.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The program year starts with last year’s grants and fellows', <<<'HTML'
+<ul>
+<li>Research Grants and Faculty Fellows now have bars from January to April too, each with a notch at its start to show it carries on from the year before: last year’s grants run until the end of June, and last year’s fellows teach their courses in the spring. With the arrowheads at December, each row reads as one year running into the next.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

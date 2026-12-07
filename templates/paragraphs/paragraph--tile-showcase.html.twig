@@ -395,7 +395,7 @@
                 <span class="pf-programs__lane-label">{{ lane.label }}</span>
                 <span class="pf-programs__track">
                   {% for span in lane.spans %}
-                    <span class="pf-programs__span{{ span.continues ? ' pf-programs__span--continues' }}" style="grid-column: {{ span.start }} / {{ span.end }}; --pf-grow-at: {{ span.start - 1 }}"></span>
+                    <span class="pf-programs__span{{ span.continues ? ' pf-programs__span--continues' }}{{ span.continued ? ' pf-programs__span--continued' }}" style="grid-column: {{ span.start }} / {{ span.end }}; --pf-grow-at: {{ span.start - 1 }}"></span>
                   {% endfor %}
                   {% for pin in lane.pins %}
                     <span class="pf-programs__pin{{ pin.month ? ' pf-programs__pin--month' }}" style="grid-column: {{ pin.col }}; --pf-pin-at: {{ pin.at }}%; --pf-grow-at: {{ pin.col - 1 }}">{% if pin.label %}<span>{{ pin.label }}</span>{% endif %}</span>
