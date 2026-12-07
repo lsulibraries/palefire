@@ -533,6 +533,16 @@ HTML),
   ]);
 }
 
+if (ParagraphsType::load('tile_showcase')) {
+  $gallery('Ledger figures and programs', 'ledger-figures', [
+    $text(<<<'HTML'
+<p>A Ledger can show scale. Each row gets one figure and what it counts (“750+ recorded interviews”), set light and right-aligned like a price list, and a note written to fit, so nothing is cut short. Beside the rows, a photo plate rests on the first row’s picture and fades to another row’s as it is hovered or focused, with the object’s label under it; on phones and tablets each row opens with a small thumbnail instead.</p>
+<p>A Ledger of programs becomes one column per program: who it is for, the title, a large figure that counts up once it is on screen, a short note, Who and When, and a link. Under the columns a program year draws the twelve months with a lane per program and its deadline pinned; screen readers hear it as sentences. The section’s link closes it as the one gold button.</p>
+HTML),
+    $note('<p><strong>Tile showcase, Layout Ledger</strong>: the figures, notes and program details come from the theme’s <code>data/special-ledger.json</code>, keyed by each row’s page path; a change shows after a cache clear. A row not in the file stays a plain ledger row. Live examples: What Hill Holds and Time in the Archive on the Special Collections page.</p>'),
+  ]);
+}
+
 // The page. ------------------------------------------------------------------
 
 $values = [

@@ -1,0 +1,57 @@
+{
+  "_about": "Figures and short notes for ledger rows (What Hill Holds), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive; pins are month-day. Ships with the theme: a change shows after drush cr.",
+  "rows": {
+    "/v2/oralhistory": {
+      "figure": "750+",
+      "unit": "recorded interviews",
+      "note": "Louisiana’s largest oral history archive, and one of the largest in the South."
+    },
+    "/v2/special/llmvc": {
+      "figure": "~250,000",
+      "unit": "photographs",
+      "note": "Papers of families, plantations, merchants and politicians, with maps, newspapers and sheet music."
+    },
+    "/v2/special/bookcollections": {
+      "figure": "150,000+",
+      "unit": "books, five centuries",
+      "note": "Rare books for study and teaching, from ancient history to present-day Louisiana."
+    },
+    "/v2/special/universityarchives": {
+      "note": "The history of LSU, told by its own records, from its offices to the Reveille."
+    }
+  },
+  "programs": {
+    "/v2/special/programs/teaching": {
+      "audience": "For instructors",
+      "figure": "100+",
+      "unit": "class visits a year, for over 2,500 students",
+      "note": "A librarian builds a session around your course, from medieval manuscripts to Cold War propaganda.",
+      "who": "Any LSU course, in any subject",
+      "when": "Fall and spring semesters",
+      "cta": "Plan a class visit"
+    },
+    "/v2/special/programs/research-grants": {
+      "audience": "For visiting scholars",
+      "figure": "4",
+      "unit": "scholars funded for 2025–26",
+      "note": "Travel and lodging for a research stay at Hill, for work that needs collections held only at LSU.",
+      "who": "Graduate students to senior faculty",
+      "when": "Awarded every year",
+      "cta": "See the grants"
+    },
+    "/v2/special/programs/summer-project": {
+      "audience": "For LSU undergraduates",
+      "figure": "$3,000",
+      "unit": "at most, paid by the hour; two students each summer",
+      "note": "A research or creative project of your own, built on a Hill collection, with an archivist or librarian as your mentor.",
+      "who": "Full time, with a 3.0 GPA or higher",
+      "when": "Apply by February 15; decisions March 30",
+      "cta": "How to apply"
+    }
+  },
+  "year": [
+    { "label": "Class visits", "spans": [[1, 5], [8, 12]], "pins": [], "said": "Class visits run in the spring and fall semesters." },
+    { "label": "Summer Project", "spans": [[6, 8]], "pins": [{ "date": "02-15", "label": "Apply by Feb 15" }, { "date": "03-30", "label": "" }], "said": "Summer Project applications close February 15, decisions come March 30, and projects run June to August." }
+  ],
+  "ask": "Not sure which program fits your work?"
+}

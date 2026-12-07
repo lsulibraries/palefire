@@ -19,6 +19,12 @@
  *   its cover's URL behind the section on hover, or '', and object, the
  *   cover's object label, or NULL).
  * - backdrops: whether any ledger row has a backdrop.
+ * - figures: whether any ledger row has its figure and note from
+ *   data/special-ledger.json (each tile then has figure, unit and thumb).
+ * - programs, year, ask: a ledger whose every row is a program in that
+ *   file: one column each (audience, title, figure, unit, note, who, when,
+ *   cta, url), the program year (months, lanes) and the closing button
+ *   (lead, url, text, external) or NULL.
  * - faqs: layout 'ask' only (includes/ask-special.html.twig).
  * - fellows: layout 'fellows' only (Drupal\palefire\FacultyFellows):
  *   includes/fellows-band.html.twig.
@@ -304,7 +310,7 @@
   {# Scroll-in animation, as on the concept page, once per page load
      (skipped for reduced motion). #}
   {{ attach_library('palefire/tile-reveal') }}
-  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : []) %}
+  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : [])|merge(layout == 'ledger' and programs ? ['pf-tiles--programs'] : []) %}
   <div{{ attributes.addClass(tiles_classes) }} data-toc-skip{% if layout == 'masonry' %} data-pf-view="grid" data-pf-count="{{ tiles|length }}"{% endif %}>
     {% if layout == 'index' %}
       <ol class="pf-tiles__list" role="list">
@@ -326,6 +332,81 @@
           </li>
         {% endfor %}
       </ol>
+    {% elseif layout == 'ledger' and programs %}
+      {# Programs (Time in the Archive, data/special-ledger.json): one column
+         per program, opened by who it is for, its figure (counted up once
+         in view by js/count-up.js; screen readers get the figure as
+         written, the counting copy is aria-hidden), a note, Who and When,
+         and its link. Each <li> keeps the row's old anchor and its place in
+         "On this page". Then the program year: a 12-month rule, a lane per
+         program, drawn aria-hidden, said as sentences. The section's link
+         closes it as a button (the rule shows none). #}
+      {{ attach_library('palefire/count-up') }}
+      <ul class="pf-programs" role="list">
+        {% for program in programs %}
+          <li class="pf-tiles__item pf-programs__item" id="{{ program.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ program.title }}">
+            {% if program.audience %}
+              <p class="pf-programs__for">{{ program.audience }}</p>
+            {% endif %}
+            <h3 class="pf-programs__title">{{ program.title }}</h3>
+            {% if program.figure %}
+              <p class="pf-programs__figure">
+                <span class="pf-programs__number"><span class="visually-hidden">{{ program.figure }}</span><span aria-hidden="true" data-pf-count-up>{{ program.figure }}</span></span>
+                {% if program.unit %}<span class="pf-programs__unit"><span class="visually-hidden"> </span>{{ program.unit }}</span>{% endif %}
+              </p>
+            {% endif %}
+            {% if program.note %}
+              <p class="pf-programs__note">{{ program.note }}</p>
+            {% endif %}
+            {% if program.who or program.when %}
+              <dl class="pf-programs__facts">
+                {% if program.who %}<div><dt>{{ 'Who'|t }}</dt><dd>{{ program.who }}</dd></div>{% endif %}
+                {% if program.when %}<div><dt>{{ 'When'|t }}</dt><dd>{{ program.when }}</dd></div>{% endif %}
+              </dl>
+            {% endif %}
+            <a class="pf-programs__link" href="{{ program.url }}">
+              {{ program.cta ?: 'Read more'|t }}<span class="visually-hidden">: {{ program.title }}</span>
+              <svg class="pf-tile-line__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if year %}
+        <div class="pf-programs__year">
+          <h3 class="pf-programs__year-title">{{ 'The program year'|t }}</h3>
+          <ul class="visually-hidden">
+            {% for lane in year.lanes|filter(lane => lane.said) %}
+              <li>{{ lane.said }}</li>
+            {% endfor %}
+          </ul>
+          <div class="pf-programs__calendar" aria-hidden="true">
+            <div class="pf-programs__months">
+              {% for month in year.months %}
+                <span data-initial="{{ month|first }}">{{ month }}</span>
+              {% endfor %}
+            </div>
+            {% for lane in year.lanes %}
+              <div class="pf-programs__lane">
+                <span class="pf-programs__lane-label">{{ lane.label }}</span>
+                <span class="pf-programs__track">
+                  {% for span in lane.spans %}
+                    <span class="pf-programs__span" style="grid-column: {{ span.start }} / {{ span.end }}"></span>
+                  {% endfor %}
+                  {% for pin in lane.pins %}
+                    <span class="pf-programs__pin" style="grid-column: {{ pin.col }}; --pf-pin-at: {{ pin.at }}%">{% if pin.label %}<span>{{ pin.label }}</span>{% endif %}</span>
+                  {% endfor %}
+                </span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+      {% if ask %}
+        <div class="pf-programs__ask">
+          {% if ask.lead %}<p class="pf-programs__ask-lead">{{ ask.lead }}</p>{% endif %}
+          <a class="pf-button pf-button--primary pf-button--arrow" href="{{ ask.url }}"{% if ask.external %} target="_blank" rel="noopener"{% endif %}>{{ ask.text }}{% if ask.external %}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span>{% endif %}</a>
+        </div>
+      {% endif %}
     {% elseif layout == 'ledger' %}
       {# A group with a label is an <h3>, so its rows step down to <h4>;
          a ledger with no Categories is one group with none. #}
@@ -335,7 +416,11 @@
       {% if backdrops %}
         {{ attach_library('palefire/ledger-photo') }}
       {% endif %}
-      <div class="pf-tiles__groups"{% if backdrops %} data-ledger-photos{% endif %}>
+      {# With figures (data/special-ledger.json): a figure column, a
+         thumbnail per row under lg, and the photos in a plate in the left
+         column that rests on the first (data-ledger-plate), not behind the
+         section. #}
+      <div class="pf-tiles__groups{{ figures ? ' pf-tiles__groups--figures' }}"{% if backdrops %} data-ledger-photos{% endif %}{% if backdrops and figures %} data-ledger-plate{% endif %}>
         {% for group in groups %}
           <div class="pf-tiles__group">
             {% if group.label %}
@@ -349,7 +434,13 @@
                    it finds. #}
                 <li class="pf-tiles__item" id="{{ tile.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
                   <a class="pf-tile-line" href="{{ tile.url }}"{% if tile.backdrop %} data-ledger-photo="{{ tile.backdrop }}"{% endif %}>
+                    {% if figures %}
+                      <span class="pf-tile-line__thumb" aria-hidden="true">{{ tile.thumb }}</span>
+                    {% endif %}
                     <{{ row_heading }} class="pf-tile-line__title">{{ tile.title }}</{{ row_heading }}>
+                    {% if tile.figure %}
+                      <span class="pf-tile-line__figure"><span class="visually-hidden">, </span>{{ tile.figure }}{% if tile.unit %} <span class="pf-tile-line__unit">{{ tile.unit }}</span>{% endif %}</span>
+                    {% endif %}
                     {% if tile.note %}
                       <span class="pf-tile-line__note"><span class="visually-hidden">, </span>{{ tile.note }}</span>
                     {% endif %}

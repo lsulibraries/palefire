@@ -779,6 +779,15 @@ ledger-photo:
     - core/drupal
     - core/once
 
+# Figures that count up once scrolled into view, as Combined Search's
+# counts do: the program columns (paragraph--tile-showcase.html.twig).
+count-up:
+  js:
+    js/count-up.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Biography cards in an exhibition (paragraph--exhibit-entry.html.twig,
 # a biography of 150 words or more): "Read the biography" opens the life
 # in the viewer's side panel. Attached by the entry's template only when

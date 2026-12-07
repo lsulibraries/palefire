@@ -4130,6 +4130,108 @@ function palefire_preprocess_paragraph__staff_contacts(array &$variables): void 
 }
 
 /**
+ * The ledger's figures and programs: data/special-ledger.json, or [].
+ *
+ * rows and programs are keyed by page path (_palefire_ledger_key()); year
+ * is the program year's lanes; ask the line before the closing button.
+ * The file ships with the theme: a change shows after drush cr.
+ */
+function _palefire_ledger_data(): array {
+  static $data = NULL;
+  if ($data === NULL) {
+    $file = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.theme')->getPath('palefire') . '/data/special-ledger.json';
+    $read = is_readable($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+    $data = is_array($read) ? $read : [];
+  }
+  return $data;
+}
+
+/**
+ * A row's key in data/special-ledger.json: its URL's path, no trailing /.
+ */
+function _palefire_ledger_key(string $url): string {
+  $path = (string) parse_url($url, PHP_URL_PATH);
+  return $path === '/' ? $path : rtrim($path, '/');
+}
+
+/**
+ * Whether a tile showcase is drawn as program columns.
+ *
+ * A ledger whose every tile is listed under the data file's programs, as
+ * palefire_preprocess_paragraph__tile_showcase() decides (it skips tiles
+ * the visitor can't view; this counts every one, so an unpublished
+ * program leaves its link on the rule, as the columns then may not show).
+ */
+function _palefire_ledger_programs(ParagraphInterface $paragraph): bool {
+  if (!$paragraph->hasField('field_tile_layout') || $paragraph->get('field_tile_layout')->value !== 'ledger'
+    || !$paragraph->hasField('field_tiles') || $paragraph->get('field_tiles')->isEmpty()) {
+    return FALSE;
+  }
+  $programs = _palefire_ledger_data()['programs'] ?? [];
+  foreach ($paragraph->get('field_tiles')->referencedEntities() as $node) {
+    if (!$node instanceof NodeInterface || !isset($programs[_palefire_ledger_key($node->toUrl()->toString())])) {
+      return FALSE;
+    }
+  }
+  return TRUE;
+}
+
+/**
+ * The program year from the data file's lanes, for the template.
+ *
+ * Each lane: label, said (one sentence for screen readers, as the drawing
+ * is aria-hidden), spans (start and end columns on a 12-month grid, the
+ * end exclusive: [1, 5] is January to May, columns 1 / 6) and pins (col,
+ * the month's column; at, how far through the month, as a percentage;
+ * label). Lanes with nothing to draw are left out.
+ *
+ * @return array
+ *   months (twelve initials) and lanes, or [] with no lanes.
+ */
+function _palefire_ledger_year(array $lanes): array {
+  $out = [];
+  foreach ($lanes as $lane) {
+    if (!is_array($lane)) {
+      continue;
+    }
+    $spans = [];
+    foreach ($lane['spans'] ?? [] as $span) {
+      [$start, $end] = array_map('intval', (array) $span + [0, 0]);
+      if ($start >= 1 && $end >= $start && $end <= 12) {
+        $spans[] = ['start' => $start, 'end' => $end + 1];
+      }
+    }
+    $pins = [];
+    foreach ($lane['pins'] ?? [] as $pin) {
+      if (is_array($pin) && preg_match('/^(\d{2})-(\d{2})$/', (string) ($pin['date'] ?? ''), $m) && (int) $m[1] >= 1 && (int) $m[1] <= 12) {
+        $days = (int) date('t', mktime(0, 0, 0, (int) $m[1], 1, 2027));
+        $pins[] = [
+          'col' => (int) $m[1],
+          'at' => round(100 * (min((int) $m[2], $days) - 1) / $days, 1),
+          'label' => trim((string) ($pin['label'] ?? '')),
+        ];
+      }
+    }
+    if ($spans || $pins) {
+      $out[] = [
+        'label' => trim((string) ($lane['label'] ?? '')),
+        'said' => trim((string) ($lane['said'] ?? '')),
+        'spans' => $spans,
+        'pins' => $pins,
+      ];
+    }
+  }
+  if (!$out) {
+    return [];
+  }
+  $months = [
+    t('Jan'), t('Feb'), t('Mar'), t('Apr'), t('May', [], ['context' => 'Abbreviated month name']), t('Jun'),
+    t('Jul'), t('Aug'), t('Sep'), t('Oct'), t('Nov'), t('Dec'),
+  ];
+  return ['months' => array_map('strval', $months), 'lanes' => $out];
+}
+
+/**
  * Implements hook_preprocess_HOOK() for paragraph--tile-showcase.
  *
  * Tile showcase (scripts/palefire_tile_showcase_setup.php) lists Tile nodes
@@ -4331,6 +4433,70 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
       $variables['tiles'][$i]['object'] = $backdrop ? $objects_all[$i] : NULL;
     }
 
+    // Figures and notes from data/special-ledger.json (_palefire_ledger_data()):
+    // a row listed there gets its figure and unit in a column of their own,
+    // and the file's note, written to fit, in place of the trimmed intro.
+    // Such a ledger rests on its first photo in a plate in the left column
+    // (js/ledger-photo.js, data-ledger-plate), where the others fade in on
+    // hover and focus; under lg each row shows its photo as a thumbnail.
+    $ledger = _palefire_ledger_data();
+    $variables['figures'] = FALSE;
+    foreach ($variables['tiles'] as $i => $tile) {
+      $row = $ledger['rows'][_palefire_ledger_key($tile['url'])] ?? NULL;
+      $variables['tiles'][$i] += ['figure' => '', 'unit' => '', 'thumb' => NULL];
+      if (!is_array($row)) {
+        continue;
+      }
+      $variables['tiles'][$i]['figure'] = trim((string) ($row['figure'] ?? ''));
+      $variables['tiles'][$i]['unit'] = trim((string) ($row['unit'] ?? ''));
+      if (trim((string) ($row['note'] ?? '')) !== '') {
+        $variables['tiles'][$i]['note'] = trim((string) $row['note']);
+      }
+      $variables['figures'] = TRUE;
+    }
+    if ($variables['figures']) {
+      foreach ($variables['tiles'] as $i => $tile) {
+        $variables['tiles'][$i]['thumb'] = $tile['backdrop'] && $covers_all[$i] ? _palefire_responsive_cover($covers_all[$i], 'tile_showcase_portrait', $cache, '3.5rem') : NULL;
+      }
+    }
+
+    // Programs (Time in the Archive): when every row is listed under the
+    // file's programs, the ledger is drawn as one column per program
+    // (who it is for, a figure that counts up, who and when, a link), the
+    // program year under them, and the section's link as the closing
+    // button (palefire_preprocess_field() leaves it off the rule).
+    $variables['programs'] = [];
+    $programs = [];
+    foreach ($variables['tiles'] as $tile) {
+      $program = $ledger['programs'][_palefire_ledger_key($tile['url'])] ?? NULL;
+      if (!is_array($program)) {
+        $programs = [];
+        break;
+      }
+      $programs[] = [
+        'title' => preg_replace('/^Special Collections\s+(?=\S)/iu', '', $tile['title']),
+        'url' => $tile['url'],
+        'key' => _palefire_ledger_key($tile['url']),
+      ] + array_map(static fn ($value): string => trim((string) $value), $program + ['audience' => '', 'figure' => '', 'unit' => '', 'note' => '', 'who' => '', 'when' => '', 'cta' => '']);
+    }
+    if ($programs) {
+      $variables['programs'] = $programs;
+      $variables['year'] = _palefire_ledger_year($ledger['year'] ?? []);
+      $variables['ask'] = NULL;
+      if ($paragraph->hasField('field_tile_link') && !$paragraph->get('field_tile_link')->isEmpty()) {
+        $link_item = $paragraph->get('field_tile_link')->first();
+        $generated = $link_item->getUrl()->toString(TRUE);
+        $cache->addCacheableDependency($generated);
+        $text = trim(preg_replace('/[\s\x{2192}]+$/u', '', (string) $link_item->title));
+        $variables['ask'] = [
+          'lead' => trim((string) ($ledger['ask'] ?? '')),
+          'url' => $generated->getGeneratedUrl(),
+          'text' => $text !== '' ? $text : (string) t('Ask us'),
+          'external' => $link_item->getUrl()->isExternal(),
+        ];
+      }
+    }
+
     // Rows drop a leading "Special Collections" ("Research Grants"): the
     // section already sits on its homepage. The node titles keep it, for
     // their own pages and for search.
@@ -4341,6 +4507,13 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     }
     $loose = $groups[''] ?? [];
     unset($groups['']);
+    // One Category beside rows with none (What Hill Holds: Oral History's
+    // "Webpage", then the rest under "More") reads as two headings that
+    // mean nothing to a visitor: one list with no labels, in field order.
+    if ($loose && count($groups) === 1) {
+      $groups = [];
+      $loose = array_map(static fn (array $tile): array => ['title' => preg_replace('/^Special Collections\s+(?=\S)/iu', '', $tile['title'])] + $tile, $variables['tiles']);
+    }
     if ($loose) {
       $more = $groups ? (string) t('More') : '';
       $groups[$more] = array_merge($groups[$more] ?? [], $loose);
@@ -4837,6 +5010,11 @@ function palefire_preprocess_field(array &$variables): void {
     // heading visually hidden over the fellows' h3 names, no Lede.
     if ($paragraph->bundle() === 'tile_showcase' && $paragraph->hasField('field_tile_layout') && $paragraph->get('field_tile_layout')->value === 'fellows') {
       $item['section']['exhibitions'] = TRUE;
+    }
+    // Program columns (Time in the Archive) close on the section's link as
+    // a button (paragraph--tile-showcase.html.twig), so the rule has none.
+    if ($link && $paragraph->bundle() === 'tile_showcase' && _palefire_ledger_programs($paragraph)) {
+      $link = NULL;
     }
     $lede = $paragraph->hasField('field_tile_lede') ? trim((string) $paragraph->get('field_tile_lede')->value) : '';
     $item['section']['index'] = [
