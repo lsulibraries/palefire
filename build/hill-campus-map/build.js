@@ -79,10 +79,12 @@ const LABELS = [
 // Wide screens (campus-map.scss) show the drawing at a fixed size, Hill
 // pinned in the column, so a bigger column shows more campus rather than a
 // bigger drawing: the sheet is the campus around Hill drawn past the crop
-// (left, up, right, down of Hill, in drawing units; enough for a 2000 x
-// 1250 screen), reach takes in the data that far out. Phones still see
+// (left, up, right, down of Hill, in drawing units; enough for a tall
+// or zoomed-out window, about 1450 x 2500 units of column; past it the
+// column fades the drawing out, campus-map.scss), reach takes in the data
+// that far out. Phones still see
 // only the crop, unchanged.
-const CFG = { D: 330, center: [40, -20], crop: [150, 95, 700, 504], sheet: [500, 870, 620, 1060], reach: 3.6, labels: LABELS.filter((l) => l.key), trees: 'plan', id: '{{ uid }}' };
+const CFG = { D: 330, center: [40, -20], crop: [150, 95, 700, 504], sheet: [700, 1250, 950, 1250], reach: 5, labels: LABELS.filter((l) => l.key), trees: 'plan', id: '{{ uid }}' };
 
 function pip(pt, poly) {
   let inside = false;
@@ -301,8 +303,16 @@ function build(cfg) {
   }
   out.push(`<mask id="${id}-ends" maskUnits="userSpaceOnUse" x="${f(SH[0])}" y="${f(SH[1])}" width="${f(SH[2])}" height="${f(SH[3])}"><rect x="${f(SH[0])}" y="${f(SH[1])}" width="${f(SH[2])}" height="${f(SH[3])}" fill="#fff"/>${ends.map((p) => { const [x, y] = P(p); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(22 * s)}" fill="url(#${id}-endg)"/>`; }).join('')}</mask>`);
   out.push(`<g class="pf-cm-roads" mask="url(#${id}-fade)"><g mask="url(#${id}-ends)">`);
-  for (const r of rd) out.push(`<path class="pf-cm-road" d="${r.d}" stroke-width="${f(r.wd + 2)}"/>`);
-  for (const r of rd) out.push(`<path class="pf-cm-road-in" d="${r.d}" stroke-width="${f(r.wd)}"/>`);
+  // Roads of one width as one path, written once and drawn twice (<use>):
+  // the outline, then the inside. Two elements a width instead of two a
+  // road. The stroke's look is inherited (campus-map.scss, .pf-cm-roads);
+  // non-scaling-stroke is set on the path, as it doesn't inherit.
+  const byW = new Map();
+  for (const r of rd) byW.set(f(r.wd), [...(byW.get(f(r.wd)) || []), r.d]);
+  const widths = [...byW.keys()].sort((a, b) => b - a);
+  out.push(`<defs>${widths.map((w) => `<path id="${id}-road${w}" vector-effect="non-scaling-stroke" d="${byW.get(w).join(' ')}"/>`).join('')}</defs>`);
+  for (const w of widths) out.push(`<use class="pf-cm-road" href="#${id}-road${w}" stroke-width="${w + 2}"/>`);
+  for (const w of widths) out.push(`<use class="pf-cm-road-in" href="#${id}-road${w}" stroke-width="${w}"/>`);
   out.push('</g></g>');
 
   // Campus Mounds: contour rings, each lifted to its height. Mound A (north)
@@ -405,21 +415,23 @@ function build(cfg) {
     }
     walls.sort((x, y) => x.d - y.d);
     const k = Math.round(Math.min(1, Math.hypot(b.c[0] - hill.c[0], b.c[1] - hill.c[1]) / (Rv * 1.5)) * 100) / 100;
+    // Off the crop (wide screens only): the block as two paths and no group,
+    // so the wide sheet costs two elements a building. Its lit walls filled
+    // and outlined as one, then its roof over them, which hides the walls'
+    // lines behind it (a notch's back wall). A curved wall split in two
+    // shows its joint as a faint line; these blocks are simplified and
+    // drawn faint, so it doesn't read.
+    if (!isHill && !inCrop(b.g.flatMap((p) => [P(p, b.base || 0), P(p, b.h)]))) {
+      const quads = walls.map((wl) => `M${pts([P(wl.a, b.base || 0), P(wl.c, b.base || 0), P(wl.c, b.h), P(wl.a, b.h)])} Z`);
+      if (quads.length) out.push(`<path class="pf-cm-b pf-cm-roof" style="--k:${k}" d="${quads.join(' ')}"/>`);
+      out.push(`<path class="pf-cm-b pf-cm-roof" style="--k:${k}" d="M${pts(g.map((p) => P(p, b.h)))} Z"/>`);
+      continue;
+    }
     out.push(`<g class="pf-cm-b${isHill ? ' pf-cm-hill' : ''}" style="--k:${k}">`);
     // Hill's halo: a blurred copy of its block in the ground's color, under
     // it and inside its group so it rises with it. The lines that run up to
     // the gold fade out first; the buildings drawn later (Allen) stay on top.
     if (isHill) out.push(`<use class="pf-cm-halo" href="#${id}-hill" filter="url(#${id}-halo)"/>`, `<g id="${id}-hill">`);
-    // Off the crop (wide screens only): its walls as one path and its edges
-    // as another. Visible walls of these blocks barely overlap, and they are
-    // drawn faint, so the merge doesn't show.
-    if (!isHill && !inCrop(b.g.flatMap((p) => [P(p, b.base || 0), P(p, b.h)]))) {
-      const quads = walls.map((wl) => [P(wl.a, b.base || 0), P(wl.c, b.base || 0), P(wl.c, b.h), P(wl.a, b.h)]);
-      const edges = walls.map((wl, i) => { const q = quads[i]; let e = `M${pts([q[0], q[1]])}`; if (wl.va) e += ` M${pts([q[0], q[3]])}`; if (wl.vc) e += ` M${pts([q[1], q[2]])}`; return e; });
-      if (quads.length) out.push(`<path class="pf-cm-wall" d="${quads.map((q) => `M${pts(q)} Z`).join(' ')}"/>`, `<path class="pf-cm-edge" d="${edges.join(' ')}"/>`);
-      out.push(`<path class="pf-cm-roof" d="M${pts(g.map((p) => P(p, b.h)))} Z"/>`, '</g>');
-      continue;
-    }
     for (const wl of walls) {
       const q = [P(wl.a, b.base || 0), P(wl.c, b.base || 0), P(wl.c, b.h), P(wl.a, b.h)];
       out.push(`<path class="pf-cm-wall" d="M${pts(q)} Z"/>`);

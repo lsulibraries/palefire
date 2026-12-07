@@ -3,11 +3,11 @@
  *
  * Reads an OpenStreetMap XML download of the area around Hill Memorial
  * Library and keeps only what the drawing uses: buildings, parks and lawns,
- * parking lots and roads within ~950 m of Hill (the wide-screen sheet's reach), with the tags the build
+ * parking lots and roads within ~1300 m of Hill (the wide-screen sheet's reach), with the tags the build
  * reads. Writes osm-extract.json next to this file.
  *
  * Refresh (OSM API, no key; the bbox is lon/lat, west,south,east,north):
- *   curl -o map.osm "https://api.openstreetmap.org/api/0.6/map?bbox=-91.1920,30.4055,-91.1705,30.4230"
+ *   curl -o map.osm "https://api.openstreetmap.org/api/0.6/map?bbox=-91.1930,30.4045,-91.1695,30.4250"
  *   node build/hill-campus-map/extract.js map.osm
  *   node build/hill-campus-map/build.js
  *
@@ -31,9 +31,9 @@ for (const m of xml.matchAll(/<node id="(\d+)"[^>]*lat="([-\d.]+)" lon="([-\d.]+
 
 const ROADS = ['primary', 'primary_link', 'tertiary', 'unclassified', 'residential', 'service'];
 const KEEP = ['name', 'building', 'building:levels', 'leisure', 'landuse', 'amenity', 'highway', 'service', 'area', 'junction', 'oneway'];
-// Hill's middle, and ~950 m around it.
+// Hill's middle, and ~1300 m around it (the sheet's far corners).
 const LAT0 = 30.41440, LON0 = -91.18150;
-const near = ([lat, lon]) => Math.hypot((lat - LAT0) * 110574, (lon - LON0) * 111320 * Math.cos(LAT0 * Math.PI / 180)) < 950;
+const near = ([lat, lon]) => Math.hypot((lat - LAT0) * 110574, (lon - LON0) * 111320 * Math.cos(LAT0 * Math.PI / 180)) < 1300;
 
 const ways = [];
 for (const m of xml.matchAll(/<way id="(\d+)"[^>]*>([\s\S]*?)<\/way>/g)) {

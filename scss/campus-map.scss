@@ -69,8 +69,9 @@
 }
 
 // Roads: a wide stroke in the dim line, then a narrower one in the column's
-// color, so crossing roads read as one outline.
-.pf-cm-roads path {
+// color, so crossing roads read as one outline. Set on the group, as the
+// roads are drawn with <use> (build.js), whose copies only inherit.
+.pf-cm-roads {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -228,13 +229,22 @@
     --pf-cm-pin-y: calc(var(--pf-cm-t) - 14.375rem);
     display: block;
     overflow: hidden;
+    // The drawing's own edge (build.js, sheet: 700 left, 950 right, 1250
+    // up and down of Hill) fades out over its last 120 units, so a window bigger
+    // than the sheet sees the campus dissolve rather than stop in a line.
+    --pf-cm-sheet-x: linear-gradient(to right, transparent calc(44% - 700 * var(--pf-cm-u)), #000 calc(44% - 580 * var(--pf-cm-u)), #000 calc(44% + 830 * var(--pf-cm-u)), transparent calc(44% + 950 * var(--pf-cm-u)));
+    --pf-cm-sheet-y: linear-gradient(transparent calc(var(--pf-cm-pin-y) - 1250 * var(--pf-cm-u)), #000 calc(var(--pf-cm-pin-y) - 1130 * var(--pf-cm-u)), #000 calc(var(--pf-cm-pin-y) + 1130 * var(--pf-cm-u)), transparent calc(var(--pf-cm-pin-y) + 1250 * var(--pf-cm-u)));
     -webkit-mask:
       linear-gradient(rgb(0 0 0 / .7), #000 6rem, #000 calc(var(--pf-cm-t) + 2rem), rgb(0 0 0 / .9) calc(var(--pf-cm-t) + 10rem), rgb(0 0 0 / .78)),
-      radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent);
+      radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent),
+      var(--pf-cm-sheet-x),
+      var(--pf-cm-sheet-y);
     -webkit-mask-composite: source-in;
     mask:
       linear-gradient(rgb(0 0 0 / .7), #000 6rem, #000 calc(var(--pf-cm-t) + 2rem), rgb(0 0 0 / .9) calc(var(--pf-cm-t) + 10rem), rgb(0 0 0 / .78)),
-      radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent);
+      radial-gradient(52rem 58rem at 44% var(--pf-cm-pin-y), #000 55%, transparent),
+      var(--pf-cm-sheet-x),
+      var(--pf-cm-sheet-y);
     mask-composite: intersect;
 
     .pf-hero-banner__map--campus {

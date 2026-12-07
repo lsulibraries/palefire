@@ -1676,6 +1676,12 @@ HTML),
 <li>Parking lots have a fine dotted texture inside their dashed outlines, so they read as paved ground. Trees fill the yards and open ground left between the streets and buildings, thinning out toward the edge.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The campus map reaches every edge of a tall window', <<<'HTML'
+<ul>
+<li>In a tall or zoomed-out browser window, the campus drawing beside the Special Collections cover used to stop in straight lines: an empty strip at the top left and buildings cut off on the right. The drawing now covers a much larger part of campus, and past its far edge it fades out softly instead of stopping.</li>
+<li>The drawing is built more simply where only wide screens see it, so the page has fewer parts than before even with more campus in it. Phones see the same map as before, and no new names were added.</li>
+</ul>
+HTML),
   $text('Mon Dec 7: The rest of the campus map filled in', <<<'HTML'
 <ul>
 <li>On wider screens, three more spots on the campus drawing beside the Special Collections cover were bare. The Pete Maravich Assembly Center was missing, because the map data files it as a stadium. It now stands west of Hill like the other buildings.</li>
