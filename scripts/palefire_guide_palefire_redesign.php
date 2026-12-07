@@ -1707,6 +1707,16 @@ HTML),
 <li>The rows still scroll the same ways: swipe, trackpad, dragging with the mouse, the Tab key and the arrows.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: What Hill Holds shows its size, and the programs say who they are for', <<<'HTML'
+<ul>
+<li>What Hill Holds is one list again: the “Webpage” and “More” labels were the site’s own filing words, not headings for visitors.</li>
+<li>Each collection shows a number and what it counts (750+ recorded interviews, about 250,000 photographs, 150,000+ books over five centuries), and its note is written to fit, so nothing is cut off mid-word.</li>
+<li>A photo now sits beside the list from the start, the first collection’s, and changes as you point at another; on phones each row opens with a small picture. University Archives still needs a photo.</li>
+<li>Time in the Archive became three columns, one each for instructors, visiting scholars and LSU undergraduates, each with a large figure that counts up as it comes into view, who can take part and when.</li>
+<li>Under them a program year shows the months for class visits and the Summer Project, with its February 15 deadline marked, and the section ends with an Ask about a program button.</li>
+<li>The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

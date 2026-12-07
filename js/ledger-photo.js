@@ -11,6 +11,13 @@
  * the photo stays while the pointer or focus is in the section (so the
  * citation's link can be reached), lingering a moment after both leave.
  * Two slots crossfade.
+ *
+ * A ledger with figures (data-ledger-plate: What Hill Holds) shows its
+ * photos in a plate in the left column instead, under the lede, and rests
+ * on the first row's photo, fetched once the section comes near the
+ * screen, so the column is never empty. Hover and focus fade the others
+ * in; leaving goes back to the first. A row with no photo leaves the plate
+ * as it is. No veil: the text is beside the photo, not over it.
  * Nothing happens where CSS hides the layer (under lg, more contrast,
  * forced colors) or on touch, where a tap simply follows the link.
  *
@@ -37,6 +44,9 @@
     // guide's band.
     const guide = groups.closest('.pf-quick-guide');
     const section = guide || inner.closest('.pf-section') || inner;
+    const plate = !guide && groups.hasAttribute('data-ledger-plate');
+    const first = lines.find((line) => line.dataset.ledgerPhoto);
+    const idle = plate && first ? first.dataset.ledgerPhoto : null;
 
     const layer = document.createElement('div');
     layer.className = 'pf-ledger-photo';
@@ -47,8 +57,18 @@
       layer.append(slot);
       return slot;
     });
-    section.prepend(layer);
-    section.classList.add('has-ledger-photos');
+    let frame = null;
+    if (plate) {
+      frame = document.createElement('div');
+      frame.className = 'pf-ledger-plate';
+      frame.append(layer);
+      inner.append(frame);
+      section.classList.add('has-ledger-plate');
+    }
+    else {
+      section.prepend(layer);
+      section.classList.add('has-ledger-photos');
+    }
     if (guide) {
       const fit = () => {
         layer.style.left = (document.documentElement.getBoundingClientRect().left - guide.getBoundingClientRect().left) + 'px';
@@ -66,7 +86,7 @@
         labels[label.dataset.ledgerLabel] = label;
       });
       // In a Quick Start, under the panel's notes (absolute, so nothing moves).
-      (guide && groups.closest('.pf-quick-guide__panel')?.querySelector(':scope > .pf-quick-guide__visit') || inner).append(labelBox);
+      (frame || guide && groups.closest('.pf-quick-guide__panel')?.querySelector(':scope > .pf-quick-guide__visit') || inner).append(labelBox);
       labelBox.hidden = false;
     }
     const cite = (url) => {
@@ -94,7 +114,7 @@
       if (!url) {
         slots.forEach((slot) => slot.classList.remove('is-on', 'is-prev'));
         cite(null);
-        section.classList.remove('is-ledger-photo');
+        if (!plate) section.classList.remove('is-ledger-photo');
         shown = null;
         return;
       }
@@ -110,14 +130,14 @@
           old.classList.remove('is-on');
           old.classList.add('is-prev');
         }
-        section.classList.add('is-ledger-photo');
+        if (!plate) section.classList.add('is-ledger-photo');
         cite(url);
         shown = url;
       });
     };
 
     const want = (url) => {
-      let next = url || null;
+      let next = url || idle;
       if (next && getComputedStyle(layer).display === 'none') next = null;
       if (next === wanted) return;
       wanted = next;
@@ -132,10 +152,12 @@
     // anywhere in the section, so its citation's View record link can be
     // reached, and goes when both have left. A row without a cover clears it.
     lines.forEach((line) => {
+      // In a plate, a row with no photo keeps the one showing.
+      const pick = () => (plate && !line.dataset.ledgerPhoto ? null : want(line.dataset.ledgerPhoto));
       line.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'touch') want(line.dataset.ledgerPhoto);
+        if (event.pointerType !== 'touch') pick();
       });
-      line.addEventListener('focus', () => want(line.dataset.ledgerPhoto));
+      line.addEventListener('focus', pick);
     });
     section.addEventListener('pointerleave', (event) => {
       if (event.pointerType !== 'touch' && !section.contains(document.activeElement)) want(null);
@@ -143,6 +165,20 @@
     section.addEventListener('focusout', (event) => {
       if (!section.contains(event.relatedTarget) && !section.matches(':hover')) want(null);
     });
+
+    // The plate's resting photo, once the section is near the screen (and
+    // the plate is drawn: lg and up). Then the others, for a quick hover.
+    if (idle) {
+      const near = new IntersectionObserver((records) => {
+        if (!records.some((record) => record.isIntersecting)) return;
+        near.disconnect();
+        if (getComputedStyle(layer).display === 'none') return;
+        wanted = idle;
+        apply(idle);
+        load(idle).then(warm);
+      }, { rootMargin: '400px 0px' });
+      near.observe(section);
+    }
   }
 
   Drupal.behaviors.palefireLedgerPhoto = {
