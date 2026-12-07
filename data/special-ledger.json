@@ -1,5 +1,5 @@
 {
-  "_about": "Figures and short notes for ledger rows (Yours to Explore), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive; pins are month-day (MM-DD, a line on that day) or a month alone (MM, the whole month outlined, for a date still to be announced). Ships with the theme: a change shows after drush cr.",
+  "_about": "Figures and short notes for ledger rows (Yours to Explore), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path; moved maps a path a row now links to (a guide that took a page's place) to the key its wording is under. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive; pins are month-day (MM-DD, a line on that day) or a month alone (MM, the whole month outlined, for a date still to be announced). Ships with the theme: a change shows after drush cr.",
   "rows": {
     "/v2/oralhistory": {
       "figure": "750+",
@@ -23,7 +23,10 @@
   "moved": {
     "/v2/special/programs/teaching": "/v2/special/guides/teaching",
     "/v2/special/programs/research-grants": "/v2/special/guides/research-grants",
-    "/v2/special/programs/summer-project": "/v2/special/guides/summer-project"
+    "/v2/special/programs/summer-project": "/v2/special/guides/summer-project",
+    "/v2/special/guides/llmvc": "/v2/special/llmvc",
+    "/v2/special/guides/book-collections": "/v2/special/bookcollections",
+    "/v2/special/guides/university-archives": "/v2/special/universityarchives"
   },
   "programs": {
     "/v2/special/guides/teaching": {
