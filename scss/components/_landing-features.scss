@@ -934,7 +934,7 @@ html.pf-a11y-contrast .pf-landing--cover .pf-landing__lead .pf-landing__media::b
 // Chrome's shared :has() list, and every focus or hover change in the hero
 // then restyled every link and button in the section.
 .pf-landing.pf-landing--bar {
-  > :is(.pf-landing__lead, .pf-landing__visit, .pf-landing__directions) :is(a[href], button, input, select, textarea, summary, [tabindex]) {
+  > :is(.pf-landing__lead, .pf-landing__visit, .pf-landing__directions, .pf-landing__visit-row) :is(a[href], button, input, select, textarea, summary, [tabindex]) {
     scroll-margin-top: calc(var(--pf-landing-bar-h) + 1rem);
   }
 

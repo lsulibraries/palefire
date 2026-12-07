@@ -382,3 +382,179 @@
 @media (forced-colors: active) {
   .pf-landing__lead { border-color: CanvasText; }
 }
+
+// --- Visit row (includes/visit-row.html.twig) --------------------------------
+// The landing hero's hours with the map: one row at the foot of Rooms and
+// access, between two hairlines: today's status, "This week" (a wordy
+// secondary button, no line), Directions and Parking & travel. The week,
+// All library hours and the mini map open under it in a drawer: grid rows
+// 0fr to 1fr, the content fading in just behind. Without JS the drawer is
+// open and the button hidden (.is-collapsible comes with visit-hours.js).
+// Its own block, not .pf-visit: the strip's cover grid and the hours band
+// (_landing-features.scss, _sections.scss) leave it alone. Selectors on the
+// row's links carry the row's class twice over, to win over the cover's
+// full-width Visit buttons (_landing-features.scss, imported later).
+$pf-visit-row-ease: cubic-bezier(.33, 1, .68, 1);
+
+.pf-landing__visit-row {
+  position: relative;
+  width: 100%;
+  max-width: var(--pf-col-max, 1280px);
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+  scroll-margin-top: 5rem;
+  outline: 0;
+
+  > .pf-cm-credit {
+    margin-top: .75rem;
+  }
+}
+
+.pf-visit-row {
+  @extend %pf-visit-tokens;
+  border-block: 1px solid var(--pf-visit-rule);
+  color: var(--pf-section-fg, inherit);
+}
+
+.pf-visit-row__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  padding-block: .75rem;
+}
+
+.pf-visit-row__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .625rem;
+  min-height: 2.75rem;
+  margin: 0;
+  scroll-margin-top: calc(var(--pf-landing-bar-h, 2rem) + 1.5rem);
+  outline: 0;
+  transition: opacity .3s ease;
+}
+
+.pf-visit-row__today {
+  color: var(--pf-toc-color, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-visit-row[data-hours-state="open"] .pf-visit__dot { background-color: var(--pf-visit-open); }
+.pf-visit-row[data-hours-state="soon"] .pf-visit__dot { background-color: var(--pf-visit-soon); }
+.pf-visit-row[data-hours-state="closed"] .pf-visit__dot { background-color: var(--pf-visit-closed); }
+.pf-visit-row.is-loading .pf-visit-row__status { opacity: .6; }
+.pf-visit-row.is-failed :is(.pf-visit-row__status, .pf-visit-row__week) { display: none; }
+.pf-visit-row:not(.is-ready) .pf-visit__days { visibility: hidden; }
+
+.pf-visit-row__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+}
+
+.pf-visit-row .pf-visit-row__bar .pf-visit__link {
+  width: auto;
+  margin-top: 0;
+}
+
+.pf-visit-row__chev {
+  flex: none;
+  inline-size: .75rem;
+  block-size: .75rem;
+  margin-inline-start: .125rem;
+  transition: transform .35s $pf-visit-row-ease;
+}
+
+.pf-visit-row__toggle[aria-expanded="true"] .pf-visit-row__chev {
+  transform: rotate(180deg);
+}
+
+// The drawer. A body inside the clipped layer holds the padding, so the
+// layer folds to nothing; its inline padding keeps focus rings unclipped.
+.pf-visit-row__drawer {
+  display: grid;
+  grid-template-rows: 1fr;
+  border-top: 1px solid var(--pf-visit-rule);
+}
+
+.pf-visit-row__inner {
+  min-height: 0;
+  margin-inline: -.375rem;
+  overflow: hidden;
+}
+
+.pf-visit-row__body {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.25rem .375rem 1.5rem;
+}
+
+.pf-visit-row.is-collapsible {
+  .pf-visit-row__drawer {
+    grid-template-rows: 0fr;
+    border-top-color: transparent;
+    transition: grid-template-rows .45s $pf-visit-row-ease, border-color .3s ease;
+  }
+
+  .pf-visit-row__inner {
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  &.is-open {
+    .pf-visit-row__drawer {
+      grid-template-rows: 1fr;
+      border-top-color: var(--pf-visit-rule);
+    }
+
+    .pf-visit-row__inner {
+      opacity: 1;
+      transition: opacity .35s ease .1s;
+    }
+  }
+}
+
+.pf-visit-row__week {
+  margin: 0;
+
+  .pf-visit__all-hours {
+    margin-top: .75rem;
+  }
+}
+
+.pf-visit-row__map {
+  min-height: 14rem;
+}
+
+@include media-breakpoint-up(md) {
+  .pf-visit-row__go {
+    margin-inline-start: auto;
+  }
+
+  .pf-visit-row__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--pf-grid-gutter, 2.5rem);
+  }
+
+  .pf-visit-row__map {
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-visit-row.is-collapsible :is(.pf-visit-row__drawer, .pf-visit-row__inner),
+  .pf-visit-row__chev,
+  .pf-visit-row__status {
+    transition: none !important;
+  }
+}
+
+html.pf-a11y-motion {
+  .pf-visit-row.is-collapsible :is(.pf-visit-row__drawer, .pf-visit-row__inner),
+  .pf-visit-row__chev {
+    transition: none !important;
+  }
+}

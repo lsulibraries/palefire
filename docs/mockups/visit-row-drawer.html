@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Collections: map and hours row mockup</title>
+<style>
+  :root {
+    --bg: #29262c;
+    --fg: #f4f2f5;
+    --muted: #bab5be;
+    --accent: #f0d68c;
+    --hair: rgba(244, 242, 245, .2);
+    --plate: color-mix(in srgb, var(--fg) 9%, transparent);
+    --glass: rgba(52, 48, 56, .7);
+    --open: #2f9e4f;
+    --soon: #fdd023;
+    --closed: #c8102e;
+    --ease: cubic-bezier(.33, 1, .68, 1);
+    color-scheme: dark;
+    interpolate-size: allow-keywords;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.5 Roboto, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 80rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 6rem; }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; }
+  .intro { max-width: 46rem; margin: 0 0 1rem; color: var(--muted); }
+  .mono {
+    font-family: Consolas, Monaco, monospace;
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  a { color: inherit; }
+  a:focus, summary:focus, button:focus { outline: none; }
+  a:focus-visible, summary:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+  }
+
+  /* Plate chrome */
+  .plate { margin-top: 4.5rem; }
+  .plate__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--hair);
+  }
+  .plate__label { margin: 0 0 .375rem; color: var(--accent); }
+  .plate__title { margin: 0; font-size: 1.5rem; font-weight: 500; }
+  .plate__note { max-width: 46rem; margin: .5rem 0 0; color: var(--muted); font-size: .9375rem; }
+  .controls { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .controls span { color: var(--muted); font-size: .8125rem; margin-inline-end: .25rem; }
+  .controls button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--plate);
+    color: var(--fg);
+    font: inherit;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .controls button[aria-pressed="true"] { background: var(--accent); color: #18120d; }
+
+  /* Hero stand-in: the link that has to open the drawer */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .625rem 1rem;
+    border-radius: 2px;
+    background: var(--plate);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* ---------- The index rule (as .pf-index-rule) ---------- */
+  .rule {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--hair);
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .rule__num { color: var(--accent); }
+  .rule__label { color: var(--muted); }
+  .rule__link {
+    grid-column: 4;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .rule__link:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+  /* ---------- Map stand-in ---------- */
+  .map {
+    position: relative;
+    height: clamp(14rem, 45vw, 26rem);
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 30% 20%, rgba(240, 214, 140, .07), transparent 60%),
+      rgba(255, 255, 255, .02);
+  }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map__tag {
+    position: absolute;
+    left: 1rem;
+    bottom: .875rem;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ---------- The visit row ---------- */
+  .visit {
+    margin-top: 1rem;
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(26px);
+    backdrop-filter: blur(26px);
+  }
+  .visit__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding: .875rem 1rem;
+  }
+  .visit__heading { margin: 0; font-size: 1rem; font-weight: 600; }
+  .visit__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    margin: 0;
+    scroll-margin-top: 5rem;
+  }
+  .visit__dot {
+    inline-size: .625rem;
+    block-size: .625rem;
+    border-radius: 50%;
+    background: var(--open);
+    box-shadow: 0 0 0 1px currentColor;
+  }
+  [data-state="soon"] .visit__dot { background: var(--soon); }
+  [data-state="closed"] .visit__dot { background: var(--closed); }
+  .visit__state { font-weight: 600; }
+  .visit__today { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .visit__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    margin: 0 0 0 auto;
+  }
+  .visit__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .visit__link:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .ico { inline-size: .75em; block-size: .75em; margin-inline-start: .35em; flex: none; }
+
+  /* The drawer: a button in the bar and a panel under it. Its height runs
+     on grid rows (0fr to 1fr), so it animates everywhere; closed, the panel
+     is inert. Hours need LibCal, so a page without JS has none to hide. */
+  .visit__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--plate);
+    color: inherit;
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s var(--ease);
+  }
+  .visit__toggle:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+  .visit__chev { inline-size: .75rem; block-size: .75rem; transition: transform .35s var(--ease); }
+  .visit__toggle[aria-expanded="true"] .visit__chev { transform: rotate(180deg); }
+  .visit__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    border-top: 1px solid transparent;
+    transition: grid-template-rows .45s var(--ease), border-color .3s var(--ease);
+  }
+  .visit__panel > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .3s var(--ease); }
+  .visit.is-open .visit__panel { grid-template-rows: 1fr; border-top-color: var(--hair); }
+  .visit.is-open .visit__panel > div { opacity: 1; transition-delay: .1s; }
+
+  .visit__body {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.25rem 1rem 1.25rem;
+  }
+  .visit__body.no-map { grid-template-columns: minmax(0, 32rem); }
+  .week__title { margin: 0; font-size: .875rem; font-weight: 600; }
+  .days {
+    display: grid;
+    gap: .125rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    padding: .25rem 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .day__date, .day.is-closed .day__hours { color: var(--muted); }
+  .day__hours { text-align: end; }
+  .day.is-today { font-weight: 600; border-bottom-color: transparent; box-shadow: inset 0 -2px 0 var(--accent); }
+  .day.is-today .day__date { color: inherit; }
+  .week__all { margin: .75rem 0 0; }
+
+  .mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    width: 100%;
+    min-height: 12rem;
+    padding: 1rem;
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    background: repeating-linear-gradient(135deg, rgba(244, 242, 245, .05) 0 1px, transparent 1px 8px);
+    cursor: pointer;
+  }
+  .mini small { color: var(--muted); font-weight: 400; font-size: .75rem; }
+  .mini svg { inline-size: 1.5rem; block-size: 1.5rem; }
+  .credit { margin: .75rem 0 0; color: var(--muted); font-size: .75rem; }
+
+  @media (min-width: 768px) {
+    .visit__bar { padding: .75rem 1rem .75rem 1.25rem; }
+    .visit__body { grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); gap: 2.5rem; padding: 1.5rem 1.25rem; }
+  }
+  @media (max-width: 599px) {
+    .visit__go { margin-left: 0; width: 100%; }
+  }
+
+  /* ---------- Plate 2: page rhythm ---------- */
+  .rhythm { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+  .rhythm h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; }
+  .stack { display: grid; gap: .375rem; }
+  .blk {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border-radius: 3px;
+    background: var(--plate);
+    font-size: .8125rem;
+  }
+  .blk em { color: var(--muted); font-style: normal; }
+  .blk--hot { background: rgba(240, 214, 140, .16); box-shadow: inset 2px 0 0 var(--accent); }
+  .blk--gone {
+    background: transparent;
+    border: 1px dashed var(--hair);
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  /* ---------- Notes ---------- */
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+  .notes li { padding-top: .75rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: .9375rem; }
+  .notes strong { display: block; color: var(--fg); font-weight: 600; margin-bottom: .25rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .visit__panel, .visit__panel > div, .visit__chev, .visit__toggle { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .day.is-today { border-bottom: 2px solid CanvasText; }
+    .visit__toggle { border: 1px solid ButtonText; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="mono plate__label">Palefire mockup · /v2/special</p>
+  <h1>Map, then hours: one section</h1>
+  <p class="intro">Hours and directions stop being a section of their own. They become one row under the floor map, and the week opens from it as a drawer. The hours are sample data.</p>
+  <p><a class="hero-badge" href="#visit-hours" data-open-hours><span class="visit__dot" aria-hidden="true" style="background:var(--open)"></span>Open now · This week’s hours ↓</a></p>
+  <p class="intro" style="font-size:.875rem">The hero’s hours link above stands in for the real one. It has to open the drawer and move focus to the hours.</p>
+
+  <!-- Plate 1 -->
+  <section class="plate" aria-labelledby="p1">
+    <div class="plate__head">
+      <div>
+        <p class="mono plate__label">01 · Proposed</p>
+        <h2 class="plate__title" id="p1">Rooms and access, with the visit row</h2>
+        <p class="plate__note">Closed, the row is about 70px tall and shows today’s status, directions and parking. “This week” opens the full week, the click-to-load Google map and All library hours.</p>
+      </div>
+      <div class="controls" role="group" aria-label="Mockup controls">
+        <span>Today</span>
+        <button type="button" data-set-state="open" aria-pressed="true">Open</button>
+        <button type="button" data-set-state="soon" aria-pressed="false">Closing soon</button>
+        <button type="button" data-set-state="closed" aria-pressed="false">Closed</button>
+        <span style="margin-left:.75rem">Mini map</span>
+        <button type="button" data-mini aria-pressed="true">In drawer</button>
+      </div>
+    </div>
+
+    <div class="rule">
+      <span class="rule__num mono" aria-hidden="true">04</span>
+      <span class="rule__label mono" aria-hidden="true">Rooms and access</span>
+      <a class="rule__link" href="#rooms">12 spaces <span class="visually-hidden">listed under the map</span>↓</a>
+    </div>
+
+    <div class="map" id="rooms">
+      <svg viewBox="0 0 800 400" fill="none" stroke="rgba(244,242,245,.35)" stroke-width="1.5" aria-hidden="true">
+        <rect x="120" y="70" width="560" height="270" rx="2"/>
+        <path d="M120 170h180M300 70v270M500 70v170M500 240h180M300 240h200M400 240v100"/>
+        <rect x="360" y="40" width="80" height="30"/>
+        <path d="M385 340v30M415 340v30" stroke="rgba(240,214,140,.7)"/>
+        <circle cx="400" cy="200" r="7" fill="rgba(240,214,140,.85)" stroke="none"/>
+        <g fill="rgba(244,242,245,.55)" stroke="none" font-family="Consolas, monospace" font-size="13" letter-spacing="2">
+          <text x="150" y="125">READING ROOM</text>
+          <text x="330" y="125">LOBBY</text>
+          <text x="520" y="125">GALLERY</text>
+          <text x="520" y="295">CLASSROOM</text>
+          <text x="150" y="265">STAFF</text>
+        </g>
+      </svg>
+      <p class="map__tag mono">Floor plan stand-in</p>
+    </div>
+
+    <section class="visit" id="visit" data-state="open" aria-labelledby="visit-heading">
+      <div class="visit__bar">
+        <h2 class="visually-hidden" id="visit-heading">Plan your visit</h2>
+        <p class="visit__status" id="visit-hours" tabindex="-1" aria-live="polite">
+          <span class="visit__dot" aria-hidden="true"></span>
+          <span class="visit__state" data-state-label>Open now</span>
+          <span class="visit__today" data-state-today>until 5 pm</span>
+        </p>
+        <button type="button" class="visit__toggle" aria-expanded="false" aria-controls="visit-week">This week<svg class="visit__chev" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5"/></svg></button>
+        <p class="visit__go">
+          <a class="visit__link" href="#" target="_blank" rel="noopener">Directions<svg class="ico" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="visually-hidden"> to Hill Memorial Library (opens in a new tab)</span></a>
+          <a class="visit__link" href="#">Parking &amp; travel<svg class="ico" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </p>
+      </div>
+
+      <div class="visit__panel" id="visit-week" inert>
+        <div>
+        <div class="visit__body" data-body>
+          <div class="week">
+            <h3 class="week__title">December 7 to 13</h3>
+            <ol class="days">
+              <li class="day is-today"><span>Mon</span><span class="day__date">Dec 7</span><span class="day__hours">9 am – 5 pm</span></li>
+              <li class="day"><span>Tue</span><span class="day__date">Dec 8</span><span class="day__hours">9 am – 5 pm</span></li>
+              <li class="day"><span>Wed</span><span class="day__date">Dec 9</span><span class="day__hours">9 am – 5 pm</span></li>
+              <li class="day"><span>Thu</span><span class="day__date">Dec 10</span><span class="day__hours">9 am – 7 pm</span></li>
+              <li class="day"><span>Fri</span><span class="day__date">Dec 11</span><span class="day__hours">9 am – 5 pm</span></li>
+              <li class="day is-closed"><span>Sat</span><span class="day__date">Dec 12</span><span class="day__hours">Closed</span></li>
+              <li class="day is-closed"><span>Sun</span><span class="day__date">Dec 13</span><span class="day__hours">Closed</span></li>
+            </ol>
+            <p class="week__all"><a class="visit__link" href="#" style="min-height:0">All library hours<svg class="ico" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <div class="place" data-mini-map>
+            <button type="button" class="mini">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              <span>Show map</span>
+              <small>Loads Google Maps</small>
+            </button>
+            <p class="credit">Campus map data © OpenStreetMap contributors</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Plate 2 -->
+  <section class="plate" aria-labelledby="p2">
+    <div class="plate__head">
+      <div>
+        <p class="mono plate__label">02 · Page rhythm</p>
+        <h2 class="plate__title" id="p2">What the scroll loses</h2>
+        <p class="plate__note">Heights are rough, at 1440px. The visit strip goes from a section of about 520px to a 70px row, and the index after it is renumbered.</p>
+      </div>
+    </div>
+    <div class="rhythm">
+      <div>
+        <h3>Now</h3>
+        <div class="stack">
+          <div class="blk" style="height:5rem">03 News and events <em>section</em></div>
+          <div class="blk" style="height:9rem">04 Rooms and access <em>map + rooms</em></div>
+          <div class="blk blk--hot" style="height:7.5rem">05 Hours and directions <em>520px</em></div>
+          <div class="blk" style="height:4rem">06 Next section</div>
+        </div>
+      </div>
+      <div>
+        <h3>Proposed</h3>
+        <div class="stack">
+          <div class="blk" style="height:5rem">03 News and events <em>section</em></div>
+          <div class="blk" style="height:9rem">04 Rooms and access <em>map + rooms</em></div>
+          <div class="blk blk--hot" style="height:2rem">Visit row <em>70px</em></div>
+          <div class="blk" style="height:4rem">05 Next section</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plate 3 -->
+  <section class="plate" aria-labelledby="p3">
+    <div class="plate__head">
+      <div>
+        <p class="mono plate__label">03 · Build notes</p>
+        <h2 class="plate__title" id="p3">What the theme change would cover</h2>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><strong>Hash targets open it</strong>The hero’s hours link and the table of contents point at <code>#…-hours</code>. A small listener in visit-hours.js opens the drawer and moves focus to the status line, the same id as today, so no link changes.</li>
+      <li><strong>Heading stays in the outline</strong>“Plan your visit” becomes a visually hidden h2, so screen readers keep the landmark and the h3 “This week” still nests under it.</li>
+      <li><strong>No layout shift</strong>The seven placeholder rows now sit inside the closed drawer, so LibCal’s answer can’t push anything. The status line holds its single-line height.</li>
+      <li><strong>If LibCal fails</strong>The status and the toggle hide; Directions and Parking stay, and the row stays put.</li>
+      <li><strong>Motion</strong>The drawer opens on grid rows, 0fr to 1fr in .45s, and the week fades in just behind. Closed, it is inert, so tabbing skips it. Reduced motion opens it at once.</li>
+      <li><strong>Unit homepages</strong>They keep the current aside, the non-indexed strip. Only the hero’s indexed version changes.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(() => {
+  const visit = document.getElementById("visit");
+  const toggle = visit.querySelector(".visit__toggle");
+  const panel = document.getElementById("visit-week");
+  const body = visit.querySelector("[data-body]");
+  const setOpen = (open) => {
+    visit.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    panel.inert = !open;
+  };
+  toggle.addEventListener("click", () => setOpen(!visit.classList.contains("is-open")));
+
+  // Hash links open the drawer and focus the status.
+  const openHours = (e) => {
+    e && e.preventDefault();
+    setOpen(true);
+    const status = document.getElementById('visit-hours');
+    status.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    status.focus({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-open-hours]').forEach(a => a.addEventListener('click', openHours));
+  if (location.hash === '#visit-hours') openHours();
+
+  // Mockup controls.
+  const states = {
+    open: ['Open now', 'until 5 pm'],
+    soon: ['Closing soon', 'at 5 pm'],
+    closed: ['Closed', 'opens Tuesday at 9 am'],
+  };
+  document.querySelectorAll('[data-set-state]').forEach(b => b.addEventListener('click', () => {
+    const s = b.dataset.setState;
+    visit.dataset.state = s;
+    visit.querySelector('[data-state-label]').textContent = states[s][0];
+    visit.querySelector('[data-state-today]').textContent = states[s][1];
+    document.querySelectorAll('[data-set-state]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  const miniBtn = document.querySelector('[data-mini]');
+  miniBtn.addEventListener('click', () => {
+    const on = miniBtn.getAttribute('aria-pressed') !== 'true';
+    miniBtn.setAttribute('aria-pressed', String(on));
+    miniBtn.textContent = on ? 'In drawer' : 'Dropped';
+    document.querySelector('[data-mini-map]').hidden = !on;
+    body.classList.toggle('no-map', !on);
+  });
+})();
+</script>
+</body>
+</html>

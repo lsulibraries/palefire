@@ -22,6 +22,11 @@
  *   </div>
  *   <a data-pf-hours-jump href="#id">      smooth jump to a Visit panel's
  *                                          hours, then focus there
+ *
+ * The hero's Visit row (includes/visit-row.html.twig) is a [data-pf-hours]
+ * root too, with its week in a drawer: closed once this script runs (open
+ * without it), opened by its "This week" button and by any link to the
+ * hours or the row (the hero's hours, the Quick Start's, Find us).
  */
 ((Drupal, once) => {
   const ENDPOINT = 'https://lsu.libcal.com/widget/hours/grid';
@@ -235,11 +240,75 @@
     formatTime,
   };
 
+  /* ---------------- Visit row drawer ---------------- */
+
+  // The button shows, the drawer closes (inert, so Tab skips it); the
+  // height runs in CSS (_visit.scss .pf-visit-row).
+  function drawer(row) {
+    const toggle = row.querySelector('[data-pf-visit-toggle]');
+    const panel = row.querySelector('[data-pf-visit-drawer]');
+    if (!toggle || !panel) {
+      return;
+    }
+    row.pfVisitOpen = (open) => {
+      row.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+    };
+    toggle.hidden = false;
+    row.classList.add('is-collapsible');
+    row.pfVisitOpen(false);
+    toggle.addEventListener('click', () => row.pfVisitOpen(!row.classList.contains('is-open')));
+  }
+
+  // Open the row's drawer when a link lands on it or inside it.
+  function openRowAt(target) {
+    const row = target && (target.closest('[data-pf-visit-row]') || target.querySelector('[data-pf-visit-row]'));
+    if (row && row.pfVisitOpen) {
+      row.pfVisitOpen(true);
+    }
+  }
+
+  function targetOf(hash) {
+    if (!hash || hash.length < 2) {
+      return null;
+    }
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    }
+    catch (e) {
+      return null;
+    }
+  }
+
+  // Same-page links (Find us, the contents) and an address that arrives
+  // with the hash. Once per page, not per attach.
+  let rowLinks = false;
+  function watchRowLinks() {
+    if (rowLinks) {
+      return;
+    }
+    rowLinks = true;
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest && event.target.closest('a[href*="#"]');
+      if (link && link.pathname === window.location.pathname && link.hash) {
+        openRowAt(targetOf(link.hash));
+      }
+    });
+    window.addEventListener('hashchange', () => openRowAt(targetOf(window.location.hash)));
+    openRowAt(targetOf(window.location.hash));
+  }
+
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
     || document.documentElement.classList.contains('pf-a11y-motion');
 
   Drupal.behaviors.palefireVisitHours = {
     attach(context) {
+      const rows = once('pf-visit-row', '[data-pf-visit-row]', context);
+      rows.forEach(drawer);
+      if (rows.length) {
+        watchRowLinks();
+      }
       // The links to the week (the hero's hours, the Quick Start's "See
       // hours"): a glide down to the Visit panel's status line (at once with
       // reduced motion), then focus there for keyboard and screen reader
@@ -256,6 +325,7 @@
             return;
           }
           event.preventDefault();
+          openRowAt(target);
           const behavior = reduceMotion() ? 'auto' : 'smooth';
           target.scrollIntoView({ behavior, block: 'start' });
           window.history.pushState(null, '', link.hash);
@@ -300,6 +370,17 @@
         }).catch(() => {
           el.classList.remove('is-loading');
           el.classList.add('is-failed');
+          // The row's drawer without a week: the map alone, or nothing.
+          const label = el.querySelector('[data-pf-visit-toggle-label]');
+          if (label) {
+            if (el.querySelector('[data-pf-visit-map]')) {
+              label.textContent = Drupal.t('Map');
+            }
+            else {
+              el.pfVisitOpen?.(false);
+              label.closest('[data-pf-visit-toggle]').hidden = true;
+            }
+          }
         });
       });
     },

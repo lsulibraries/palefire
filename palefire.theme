@@ -469,14 +469,23 @@ function _palefire_hero_rules(ParagraphInterface $paragraph): array {
 /**
  * The landing hero's index numbers, by rule key (_palefire_hero_rules()).
  *
- * Each is a section of its own, in the order the hero shows them.
+ * Each is a section of its own, in the order the hero shows them. With the
+ * map, Hours and directions is no section of its own: the hours fold into
+ * Rooms and access as one row under the map, the week in a drawer
+ * (includes/visit-row.html.twig), so the rule takes no number and the
+ * sections after it count on from the map. Without the map it keeps its
+ * number and its strip.
  *
  * @return string[]
  *   Rule key => number ('01').
  */
 function _palefire_hero_index(ParagraphInterface $paragraph): array {
+  $rules = _palefire_hero_rules($paragraph);
+  if (in_array('rooms', $rules, TRUE)) {
+    $rules = array_values(array_diff($rules, ['hours']));
+  }
   $index = [];
-  foreach (_palefire_hero_rules($paragraph) as $i => $rule) {
+  foreach ($rules as $i => $rule) {
     $index[$rule] = sprintf('%02d', $i + 1);
   }
   return $index;
@@ -687,12 +696,16 @@ function _palefire_tab_has_paths(ParagraphInterface $tab): bool {
  * With both a map and a Visit strip, the map's key is an index across the
  * map's full width (#pf_key_indexed, read as map.key_indexed), the rooms and
  * the drawing one section; hero_rooms is its count, for the section's rule.
- * The strip follows as a section of its own (includes/landing.html.twig).
+ * The hours follow as one row in that section, the week in a drawer
+ * (includes/visit-row.html.twig); hero_hours says the hero shows them.
  */
 function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
   palefire_preprocess_paragraph__bento_search($variables);
   $variables['hero'] = TRUE;
   $variables['hero_rooms'] = 0;
+  // The hero shows the hours (the Visit strip, or the row under the map when
+  // the index has no number for them, _palefire_hero_index()).
+  $variables['hero_hours'] = FALSE;
   $paragraph = $variables['paragraph'] ?? NULL;
   if ($paragraph instanceof ParagraphInterface) {
     $variables['landing']['input_id'] = 'pf-hero-' . $paragraph->id();
@@ -703,6 +716,7 @@ function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
       || $paragraph->get('field_hero_spotlight')->isEmpty()
       || (bool) $paragraph->get('field_hero_spotlight')->value;
     $variables['hero_index'] = _palefire_hero_index($paragraph);
+    $variables['hero_hours'] = in_array('hours', _palefire_hero_rules($paragraph), TRUE);
     $variables['hero_tiles'] = _palefire_hero_tiles($paragraph, $variables);
     $variables['quick_guide'] = _palefire_quick_guide($paragraph, $variables);
     // The page's Section tabs over the Quick Start (_palefire_hero_tabs()):

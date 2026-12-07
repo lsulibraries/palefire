@@ -1,0 +1,94 @@
+{#
+/**
+ * @file
+ * Visit row: the landing hero's hours and directions as one row under the
+ * map, in the Rooms and access section (includes/landing.html.twig), when
+ * the hero has a map (_palefire_hero_index() gives the hours no number of
+ * their own). Today's status, a "This week" button, Directions and Parking
+ * & travel on the row; the week, All library hours and the mini map in a
+ * drawer under it (_visit.scss .pf-visit-row, js/visit-hours.js).
+ *
+ * Without JS the drawer stays open and the button stays hidden, so nothing
+ * is out of reach. The status line keeps the strip's id
+ * ({{ visit_id }}-hours), so the hero's hours link and the Quick Start's
+ * land here as before; visit-hours.js opens the drawer on the way.
+ *
+ * The section's own name, "Plan your visit", is a hidden h2: the map's
+ * rule names the section on screen, and the week's h3 nests under it.
+ *
+ * Variables:
+ * - visit: ['name', 'lid', 'maps_url', 'embed_url', 'query', 'parking_url']
+ *   (_palefire_landing_visit()).
+ * - visit_id: id prefix, unique on the page.
+ */
+#}
+<section class="pf-visit-row" aria-labelledby="{{ visit_id }}-heading" data-pf-visit-row{% if visit.lid %} data-pf-hours data-lid="{{ visit.lid }}"{% endif %}>
+  <h2 class="visually-hidden" id="{{ visit_id }}-heading">{{ 'Plan your visit'|t }}</h2>
+  <div class="pf-visit-row__bar">
+    {% if visit.lid %}
+      {# aria-live as the strip's: the status changes on its own each minute. #}
+      <p class="pf-visit-row__status" id="{{ visit_id }}-hours" tabindex="-1" aria-live="polite">
+        <span class="pf-visit__dot" aria-hidden="true"></span>
+        <span class="pf-visit__status-label" data-pf-hours-status>{{ 'Hours'|t }}</span>
+        <span class="pf-visit-row__today" data-pf-hours-today></span>
+      </p>
+    {% endif %}
+    {% set drawer = visit.lid or visit.embed_url %}
+    {% if drawer %}
+    <button type="button" class="pf-visit__link pf-visit-row__toggle" aria-expanded="true" aria-controls="{{ visit_id }}-drawer" data-pf-visit-toggle hidden>
+      <span data-pf-visit-toggle-label>{{ visit.lid ? 'This week'|t : 'Map'|t }}</span>
+      <svg class="pf-visit-row__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+    {% endif %}
+    {% if visit.maps_url or visit.parking_url %}
+      <p class="pf-visit-row__go">
+        {% if visit.maps_url %}
+          <a class="pf-visit__link pf-visit__directions" href="{{ visit.maps_url }}" target="_blank" rel="noopener">
+            {{- 'Directions'|t -}}
+            <span class="visually-hidden"> {{ visit.name ? 'to @place (opens in a new tab)'|t({'@place': visit.name}) : '(opens in a new tab)'|t }}</span>
+            <svg class="pf-visit__ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12"/></svg>
+          </a>
+        {% endif %}
+        {% if visit.parking_url %}
+          <a class="pf-visit__link pf-visit__parking" href="{{ visit.parking_url }}">
+            {{- 'Parking & travel'|t -}}
+            {%- if visit.name %}<span class="visually-hidden"> {{ 'to @place'|t({'@place': visit.name}) }}</span>{% endif -%}
+            <svg class="pf-visit__ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        {% endif %}
+      </p>
+    {% endif %}
+  </div>
+
+  {# The drawer: grid rows 0fr to 1fr (_visit.scss), inert while closed. #}
+  {% if drawer %}
+  <div class="pf-visit-row__drawer" id="{{ visit_id }}-drawer" data-pf-visit-drawer>
+    <div class="pf-visit-row__inner">
+      <div class="pf-visit-row__body">
+      {% if visit.lid %}
+        {# Seven blank rows until LibCal answers; closed, they take no room. #}
+        <div class="pf-visit__week pf-visit-row__week">
+          <h3 class="pf-visit__week-title" data-pf-hours-week-label>{{ 'This week'|t }}</h3>
+          <ol class="pf-visit__days" data-pf-hours-week>
+            {% for i in 1..7 %}<li class="pf-visit__day" aria-hidden="true">&nbsp;</li>{% endfor %}
+          </ol>
+          <a class="pf-visit__link pf-visit__all-hours" href="https://lsu.libcal.com/hours">
+            {{- 'All library hours'|t -}}
+            <svg class="pf-visit__ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12"/></svg>
+          </a>
+        </div>
+      {% endif %}
+      {% if visit.embed_url %}
+        <div class="pf-visit__map pf-visit-row__map" data-pf-visit-map data-src="{{ visit.embed_url }}" data-title="{{ 'Map: @place'|t({'@place': visit.name ?: visit.query}) }}">
+          <button type="button" class="pf-visit__map-load" data-pf-visit-map-load>
+            <svg class="pf-visit__map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <span>{{ 'Show map'|t }}</span>
+            <small>{{ 'Loads Google Maps'|t }}</small>
+          </button>
+        </div>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>

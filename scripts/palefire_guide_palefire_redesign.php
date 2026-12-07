@@ -1739,6 +1739,14 @@ HTML),
 <li>The section numbers follow the new order on their own.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Plan your visit folds into the map', <<<'HTML'
+<ul>
+<li>On the Special Collections page, hours and directions are no longer a section of their own. They are one row under the floor map: whether Hill is open now, a This week button, Directions and Parking &amp; travel.</li>
+<li>This week opens a drawer with the week’s hours, a link to all library hours and the Google map, which still loads only when asked.</li>
+<li>Readers kept scrolling past the old section, which repeated the hours already shown at the top of the page. The row takes about a tenth of the room, and the sections after it are numbered one lower.</li>
+<li>The hours link at the top of the page and the Find us card still land on the hours, and open the drawer on the way.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

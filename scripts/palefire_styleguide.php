@@ -534,6 +534,13 @@ HTML),
 }
 
 if (ParagraphsType::load('tile_showcase')) {
+  $gallery('Visit row', 'visit-row', [
+    $text(<<<'HTML'
+<p>Where a landing hero has a building map, its hours sit in one row under the map rather than in a section of their own: whether the building is open now, a This week button, then Directions and Parking &amp; travel. This week opens a drawer under the row with the week’s hours, All library hours and the Google map, which loads only when asked. Links to the hours open the drawer on their way down. Live example: the Special Collections page.</p>
+HTML),
+    $note('<p><strong>Visit row</strong>: nothing to add or set. It comes from the page’s Hours location and Location fields when the hero has a map; a hero without a map keeps Hours and directions as a section of its own.</p>'),
+  ]);
+
   $gallery('Ledger figures and programs', 'ledger-figures', [
     $text(<<<'HTML'
 <p>A Ledger can show scale. Each row gets one figure and what it counts (“750+ recorded interviews”) and a note written to fit, so nothing is cut short. When the rows have photos too, the Ledger becomes a spread: one wide photo across the section with the chosen row’s figure set large on it, and the rows as an index of names under it, each with a hairline and an arrow; the chosen one’s gold rule grows along its hairline. The photo’s first figure counts up once, the first time it is seen. The same photo, faded under the section’s own color, fills the whole section behind it, as in the exhibitions band. A tall photo, such as a book’s plate, is shown whole and centered. Pointing at or tabbing to an entry swaps the photo, its note and the object’s label; on a phone the first tap chooses and the second opens the page. Without photos, the figures sit at the right of each row, light and right-aligned like a price list.</p>
