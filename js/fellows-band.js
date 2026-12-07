@@ -94,7 +94,12 @@
       if (rail && cards[k]) {
         rail.scrollTo({ left: Math.abs(cards[k].offsetLeft - cards[0].offsetLeft) * (getComputedStyle(rail).direction === 'rtl' ? -1 : 1), behavior: 'instant' });
       }
-      if (!reduceMotion() && shown.animate) {
+      // Where js/section-reveal.js hangs the bands, it replays its reveal,
+      // quicker; elsewhere the band fades in.
+      if (shown.classList.contains('pf-sc-reveal')) {
+        shown.dispatchEvent(new CustomEvent('pf-showcase-shown'));
+      }
+      else if (!reduceMotion() && shown.animate) {
         shown.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       }
       return shown;

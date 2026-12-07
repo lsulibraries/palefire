@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="js pf-js mk-reveal" data-pf-theme="twilight" data-bs-theme="dark" data-pf-mode="landing" data-pf-page="landing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Collections: carousel scroll-in motion mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:wght@400;500&display=swap">
+<!-- The theme's own compiled CSS, so the bands look as they do live. Serve
+     the repo root (any static server) and open /docs/mockups/carousel-reveal-motion.html. -->
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  /* ------------------------------------------------------------------
+     Mockup chrome (not proposed for the theme)
+     ------------------------------------------------------------------ */
+  html { background: #29262c; color: #f4f2f5; }
+  body { overflow-x: clip; font-family: Roboto, "Segoe UI", system-ui, sans-serif; }
+  .mk-file { display: none; max-width: 46rem; padding: 1rem; background: #f0d68c; color: #18120d; }
+  .mk-file a { color: inherit; }
+  .mk-intro, .mk-gap {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem clamp(1rem, 4vw, 3rem);
+  }
+  .mk-intro h1 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; }
+  .mk-intro p, .mk-intro li { max-width: 46rem; color: var(--bs-secondary-color, #bab5be); }
+  .mk-intro ol { padding-left: 1.25rem; }
+  .mk-mono {
+    font-family: "Roboto Mono", Consolas, monospace;
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .mk-gap { min-height: 70vh; display: grid; align-content: center; }
+  .mk-gap p { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(244, 242, 245, .2); color: var(--bs-secondary-color, #bab5be); }
+  .mk-dock {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1000;
+    display: grid;
+    gap: .625rem;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 1rem;
+    background: #1f1c22;
+    color: #f4f2f5;
+    box-shadow: 0 .5rem 2rem rgba(24, 18, 13, .5);
+    font-size: .875rem;
+  }
+  .mk-dock summary { cursor: pointer; color: #f0d68c; }
+  .mk-dock[open] summary { margin-bottom: .25rem; }
+  .mk-dock summary:focus-visible { outline: 2px solid #f0d68c; outline-offset: 2px; }
+  .mk-dock:not([open]) { width: auto; }
+  .mk-dock fieldset { margin: 0; padding: 0; border: 0; }
+  .mk-dock legend { float: left; width: 100%; margin-bottom: .375rem; color: #bab5be; }
+  .mk-seg { display: flex; flex-wrap: wrap; gap: .25rem; clear: both; }
+  .mk-seg label { position: relative; }
+  .mk-seg input { position: absolute; opacity: 0; }
+  .mk-seg span, .mk-dock button {
+    display: inline-block;
+    padding: .375rem .625rem;
+    border: 0;
+    background: rgba(244, 242, 245, .09);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .mk-seg input:checked + span { background: #f0d68c; color: #18120d; }
+  .mk-seg input:focus-visible + span, .mk-dock button:focus-visible { outline: 2px solid #f0d68c; outline-offset: 2px; }
+  .mk-dock button { justify-self: start; }
+  .mk-note { margin: 0; color: #bab5be; font-size: .8125rem; }
+
+  /* ------------------------------------------------------------------
+     PROPOSED: "Hanging the wall" (_exhibit-showcase.scss)
+     .pf-sc-reveal is added by script (js/section-reveal.js) and holds the
+     waiting state; .is-revealed plays the sequence once. Text never starts
+     below $pf-reveal-from (.85); only decorative parts (plate, canvases)
+     start from 0. Transforms use the individual translate / rotate / scale
+     properties so they never fight the band's own transform rules, and
+     nothing changes layout.
+     ------------------------------------------------------------------ */
+  :root {
+    --s: 1;                                    /* mockup speed control */
+    --pf-sc-ease: cubic-bezier(.22, 1, .36, 1); /* $pf-showcase-ease */
+  }
+
+  @keyframes pf-sc-plate { from { scale: 1.06; } }
+  @keyframes pf-sc-hang  { from { translate: 5rem 0; rotate: y -28deg; } }
+  @keyframes pf-sc-fade  { from { opacity: 0; } }
+  @keyframes pf-sc-wipe  { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes pf-sc-rise  { from { opacity: .85; translate: 0 1.25rem; } }
+  @keyframes pf-sc-draw  { from { scale: 0 1; } }
+  @keyframes pf-sc-pop   { from { scale: 0; } }
+
+  /* One sequence, every part timed off the band's own --s. */
+  .pf-sc-reveal.is-revealed :is(
+    .pf-showcase__plate,
+    .pf-showcase__plate-img,
+    .pf-showcase__card,
+    .pf-showcase__card > *,
+    .pf-plate > *,
+    .pf-showcase__caption.is-active,
+    .pf-showcase__summary.is-active .pf-showcase__label > *,
+    .pf-showcase__summary.is-active .pf-showcase__fact,
+    .pf-showcase__summary.is-active .pf-showcase__facts::before,
+    .pf-showcase__summary.is-active .pf-showcase__actions,
+    .pf-showcase__browse,
+    .pf-showcase__progress,
+    .pf-showcase__meter-fill
+  ) {
+    animation-duration: calc(var(--d, 900ms) * var(--s));
+    animation-delay: calc(var(--t, 0ms) * var(--s));
+    animation-timing-function: var(--pf-sc-ease);
+    /* backwards, not both: once landed, nothing is held (no lingering
+       layer or stacking context over the plates' type). */
+    animation-fill-mode: backwards;
+  }
+
+  /* 1. The plate behind the band comes up and settles. The zoom is on
+        the pictures, inside the plate's overflow: hidden, so nothing
+        reaches past the page edge. */
+  .pf-sc-reveal.is-revealed .pf-showcase__plate { animation-name: pf-sc-fade; --d: 1800ms; }
+  .pf-sc-reveal.is-revealed .pf-showcase__plate-img { animation-name: pf-sc-plate; --d: 2200ms; }
+
+  /* 2. The canvases slide along the rail and turn to their resting angle,
+        one after another. Opacity goes on the faces and edges, never the
+        card: opacity on a preserve-3d card would flatten its edges. */
+  .pf-sc-reveal.is-revealed .pf-showcase__card { animation-name: pf-sc-hang; --d: 1300ms; --t: calc(150ms + var(--i, 0) * 120ms); }
+  .pf-sc-reveal.is-revealed .pf-showcase__card > * { animation-name: pf-sc-fade; --d: 900ms; --t: calc(150ms + var(--i, 0) * 120ms); }
+
+  /* While they slide, the rail does not snap: a snap container follows a
+     moving snap target, so the rail would scroll after the first canvas and
+     jump back when it lands. Snapping returns once the last one is home. */
+  .pf-sc-reveal.is-hanging .pf-showcase__rail { scroll-snap-type: none; }
+
+  /* Fellows: the cohort's color fills each type plate from the foot up,
+     then the type settles on it. */
+  .pf-sc-reveal.is-revealed .pf-showcase__card--plate > * { animation-name: pf-sc-wipe; --d: 1000ms; }
+  .pf-sc-reveal.is-revealed .pf-plate > * { animation-name: pf-sc-rise; --d: 800ms; --t: calc(550ms + var(--i, 0) * 120ms + var(--j, 0) * 90ms); }
+  .pf-plate > :nth-child(2) { --j: 1; }
+  .pf-plate > :nth-child(3) { --j: 2; }
+
+  /* 3. The wall label: line over the title, title, subtitle, intro. */
+  .pf-sc-reveal.is-revealed .pf-showcase__summary.is-active .pf-showcase__label > * { animation-name: pf-sc-rise; --t: calc(300ms + var(--k, 0) * 90ms); }
+  .pf-showcase__label > :nth-child(2) { --k: 1; }
+  .pf-showcase__label > :nth-child(3) { --k: 2; }
+  .pf-showcase__label > :nth-child(4) { --k: 3; }
+  .pf-showcase__label > :nth-child(5) { --k: 4; }
+
+  /* 4. The facts: a hairline draws across, then each slot rises. */
+  .pf-sc-reveal .pf-showcase__facts { position: relative; }
+  .pf-sc-reveal .pf-showcase__facts::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    border-top: 1px solid var(--pf-showcase-line, rgba(244, 242, 245, .2));
+    transform-origin: left center;
+  }
+  .pf-sc-reveal.is-revealed .pf-showcase__summary.is-active .pf-showcase__facts::before { animation-name: pf-sc-draw; --d: 1100ms; --t: 650ms; }
+  .pf-sc-reveal.is-revealed .pf-showcase__summary.is-active .pf-showcase__fact { animation-name: pf-sc-rise; --d: 800ms; --t: calc(800ms + var(--f, 0) * 70ms); }
+  .pf-showcase__fact:nth-child(2) { --f: 1; }
+  .pf-showcase__fact:nth-child(3) { --f: 2; }
+  .pf-showcase__fact:nth-child(4) { --f: 3; }
+
+  /* 5. The object label under the canvas, last, like a museum caption.
+     6. The button, arrows and count; the progress line fills to its place. */
+  .pf-sc-reveal.is-revealed .pf-showcase__caption.is-active { animation-name: pf-sc-rise; --t: 1100ms; }
+  .pf-sc-reveal.is-revealed .pf-showcase__summary.is-active .pf-showcase__actions { animation-name: pf-sc-rise; --t: 1000ms; }
+  .pf-sc-reveal.is-revealed :is(.pf-showcase__browse, .pf-showcase__progress) { animation-name: pf-sc-rise; --t: 1150ms; }
+  .pf-sc-reveal.is-revealed .pf-showcase__meter-fill { animation-name: pf-sc-draw; --d: 1200ms; --t: 1300ms; }
+
+  /* Waiting state, before the band is a fifth in view: decorative parts
+     out, text at .85 (readable). */
+  .pf-sc-reveal:not(.is-revealed) .pf-showcase__plate,
+  .pf-sc-reveal:not(.is-revealed) .pf-showcase__card > * { opacity: 0; }
+  .pf-sc-reveal:not(.is-revealed) :is(.pf-showcase__label > *, .pf-showcase__fact, .pf-showcase__actions, .pf-showcase__browse, .pf-showcase__progress, .pf-showcase__caption.is-active) { opacity: .85; }
+
+  /* A cohort switch replays a quicker sequence on the band that comes in
+     (no plate: the fellows bands have none). */
+  .pf-fellows__band.is-switch { --s: calc(var(--mk-s, 1) * .6); }
+
+  /* Shown at once: focus, an arrow, a key or a TOC jump before it played. */
+  .pf-sc-reveal.is-instant *,
+  .pf-sc-reveal.is-instant *::before { animation: none !important; }
+
+  /* The cohort scale (fellows-band.scss): the buttons rise in turn and
+     the Current dot lands last. */
+  @keyframes pf-fe-rise { from { opacity: .85; translate: 0 .75rem; } }
+  .pf-fe-reveal.is-revealed .pf-fellows__cohort {
+    animation: pf-fe-rise calc(700ms * var(--s)) var(--pf-sc-ease) backwards;
+    animation-delay: calc(var(--c, 0) * 70ms * var(--s));
+  }
+  .pf-fe-reveal.is-revealed .pf-fellows__dot { animation: pf-sc-pop calc(500ms * var(--s)) cubic-bezier(.34, 1.56, .64, 1) calc(650ms * var(--s)) backwards; }
+  .pf-fellows__cohort:nth-child(2) { --c: 1; }
+  .pf-fellows__cohort:nth-child(3) { --c: 2; }
+  .pf-fellows__cohort:nth-child(4) { --c: 3; }
+
+  /* ------------------------------------------------------------------
+     PROPOSED, optional: scroll-driven drift (Chrome, Edge, Safari 26).
+     The stage drifts in from the right with the scroll itself and the
+     plate eases back from a slight zoom; other browsers get the reveal
+     alone. In the theme the section needs overflow-x: clip.
+     ------------------------------------------------------------------ */
+  @keyframes pf-sc-drift { from { translate: 10vw 0; } }
+  @keyframes pf-sc-drift-plate { from { scale: 1.12; } }
+  @supports (animation-timeline: view()) {
+    .mk-drift .pf-section--exhibitions { overflow-x: clip; }
+    .mk-drift .pf-sc-reveal .pf-showcase__stage {
+      animation: pf-sc-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .mk-drift .pf-sc-reveal .pf-showcase__plate-img {
+      animation: pf-sc-drift-plate linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pf-sc-reveal *, .pf-sc-reveal *::before, .pf-fe-reveal * { animation: none !important; }
+    .pf-sc-reveal:not(.is-revealed) * { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body class="modular--landing path-node page-node-type-modular-page">
+
+<header class="mk-intro">
+  <p class="mk-mono">Mockup · /v2/special · Off the Walls, Online and Faculty Fellows</p>
+  <h1>Carousel scroll-in motion</h1>
+  <p class="mk-file" data-mk-file>This page needs the theme’s CSS and scripts, which don’t load from a file. Serve the repo root and open <a href="http://localhost:8800/docs/mockups/carousel-reveal-motion.html">localhost:8800/docs/mockups/carousel-reveal-motion.html</a>.</p>
+  <script>if (location.protocol === 'file:') document.querySelector('[data-mk-file]').style.display = 'block';</script>
+  <p>Both bands use the theme’s compiled CSS and the real carousel script, with live copy and pictures. Scroll down: each band plays once when a fifth of it is in view, the same trigger the Events carousel uses.</p>
+  <ol>
+    <li>The plate behind the band comes up and settles.</li>
+    <li>The canvases slide along the rail and turn to their resting angle, one after another.</li>
+    <li>The wall label rises line by line.</li>
+    <li>A hairline draws across the facts, then each fact rises.</li>
+    <li>The object label comes in last, under the canvas.</li>
+    <li>The arrows and count come up, and the progress line fills to its place.</li>
+  </ol>
+  <p>Faculty Fellows adds three things. The cohort buttons rise in turn, and the Current dot lands last. Each type plate fills with its cohort color from the foot up. Switching cohorts replays a quicker version.</p>
+  <p>Use the panel at the bottom right to replay, slow down, or compare against today. Tab into a band or press an arrow before it plays, and it shows at once.</p>
+</header>
+
+<main class="pf-main">
+  <div class="pf-sections is-laid">
+    <div class="mk-gap"><p class="mk-mono">Scroll ↓</p></div>
+    <div id="mk-ow"></div>
+    <div class="mk-gap"><p class="mk-mono">Written at Hill, Beyond the Basics …</p></div>
+    <div id="mk-fe"></div>
+    <div class="mk-gap"><p class="mk-mono">End of mockup</p></div>
+  </div>
+</main>
+
+<details class="mk-dock" open>
+  <summary class="mk-mono">Mockup controls</summary>
+  <fieldset>
+    <legend class="mk-mono">Motion</legend>
+    <div class="mk-seg">
+      <label><input type="radio" name="mk-mode" value="off"><span>Today</span></label>
+      <label><input type="radio" name="mk-mode" value="reveal" checked><span>Reveal</span></label>
+      <label><input type="radio" name="mk-mode" value="drift"><span>Reveal + drift</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend class="mk-mono">Speed</legend>
+    <div class="mk-seg">
+      <label><input type="radio" name="mk-speed" value="1" checked><span>1×</span></label>
+      <label><input type="radio" name="mk-speed" value="2"><span>½×</span></label>
+      <label><input type="radio" name="mk-speed" value="4"><span>¼×</span></label>
+    </div>
+  </fieldset>
+  <button type="button" data-mk-replay>Replay bands in view</button>
+  <p class="mk-note" data-mk-note hidden>Reduce motion is on in this browser: everything shows at once, as it will on the site.</p>
+</details>
+
+<script>
+/* ---------------------------------------------------------------------
+   Markup: built here as exhibit-carousel.html.twig prints it, trimmed to
+   a few items. Not proposed for the theme.
+   --------------------------------------------------------------------- */
+(function () {
+  const F = 'https://lib.lsu.edu/sites/default/files/styles/';
+  const arrow = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="${d}"></path></svg>`;
+  const NEXT = arrow('M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5');
+  const PREV = arrow('M21 12H3.5M10 5.5 3.5 12l6.5 6.5');
+  const none = '<span class="pf-showcase__none" aria-hidden="true">—</span><span class="visually-hidden">None</span>';
+  const pad = (n) => String(n).padStart(2, '0');
+
+  function img(i) {
+    return `<img src="${F}exhibit_1280/public/exhibitions/${i.src}" width="${i.w}" height="${i.h}" style="object-position: ${i.pos || '50% 50%'}" alt="" loading="lazy" decoding="async" draggable="false">`;
+  }
+  function card(i, k) {
+    if (i.plate) {
+      return `<div class="pf-showcase__card pf-showcase__card--plate${k ? '' : ' is-active'}" data-pf-showcase-card data-url="" style="--i: ${k}">`
+        + `<span class="pf-showcase__edge pf-showcase__edge--start"></span>`
+        + `<span class="pf-showcase__face pf-plate"><span class="pf-plate__top"><span>${i.plate[0]}</span><span>${i.plate[1]}</span></span>`
+        + `<span class="pf-plate__code"><span>${i.plate[2]}</span><span>${i.plate[3]}</span><small>${i.plate[4]}</small></span>`
+        + `<span class="pf-plate__foot">${i.plate[5]}</span></span>`
+        + `<span class="pf-showcase__edge pf-showcase__edge--end"></span></div>`;
+    }
+    return `<div class="pf-showcase__card${k ? '' : ' is-active'}" data-pf-showcase-card data-url="" data-plate="${F}exhibit_640/public/exhibitions/${i.src}" style="--i: ${k}">`
+      + `<span class="pf-showcase__edge pf-showcase__edge--start">${img(i)}</span>`
+      + `<span class="pf-showcase__face">${img(i)}</span>`
+      + `<span class="pf-showcase__edge pf-showcase__edge--end">${img(i)}</span></div>`;
+  }
+  function caption(i, k) {
+    return `<div class="pf-showcase__caption${k ? '' : ' is-active'}" data-pf-showcase-caption><div class="pf-object-label pf-object-label--compact">`
+      + (i.maker ? `<p class="pf-object-label__maker">${i.maker}</p>` : '')
+      + `<p class="pf-object-label__title">${i.cap}</p>`
+      + (i.date ? `<p class="pf-object-label__line pf-object-label__date">${i.date}</p>` : '')
+      + `</div></div>`;
+  }
+  function summary(i, k) {
+    const facts = i.facts.map(([t, v]) => `<div class="pf-showcase__fact${t === 'Press' ? ' pf-showcase__fact--place' : ''}"><dt>${t}</dt><dd>${v || none}</dd></div>`).join('');
+    return `<div class="pf-showcase__summary${k ? '' : ' is-active'}" data-pf-showcase-summary data-title="${i.title}"><div class="pf-showcase__label">`
+      + (i.kicker ? `<p class="pf-showcase__feature">${i.badge ? `<span class="pf-showcase__badge">${i.badge}</span>` : ''}<span class="pf-showcase__kicker">${i.kicker}</span></p>` : '')
+      + `<h3 class="pf-showcase__title pf-showcase__title--sans">${i.title}</h3>`
+      + (i.sub ? `<p class="pf-showcase__subtitle">${i.sub}</p>` : '')
+      + `<p class="pf-showcase__blurb" data-pf-showcase-blurb style="--pf-showcase-lines: 4;">${i.blurb}</p>`
+      + `<dl class="pf-showcase__facts${i.facts.length === 3 ? ' pf-showcase__facts--3' : ''}">${facts}</dl></div>`
+      + `<div class="pf-showcase__actions">${i.button ? `<a class="pf-exhibit-button pf-exhibit-button--primary" href="#"> ${i.button}<span class="visually-hidden">: ${i.title}</span>${NEXT}</a>` : ''}</div></div>`;
+  }
+  function band(items, o) {
+    const n = items.length;
+    return `<div class="pf-showcase pf-showcase--embed${o.cls || ''}" data-pf-showcase${o.attrs || ''}>`
+      + `<section class="pf-showcase__carousel pf-showcase__carousel--captioned" id="${o.id}" aria-roledescription="carousel" aria-label="${o.label}" data-pf-showcase-carousel data-pf-showcase-start="0"${o.noun ? ` data-pf-showcase-noun="${o.noun}"` : ''}>`
+      + `<div class="pf-showcase__plate" aria-hidden="true"><div class="pf-showcase__plate-img" data-pf-showcase-plate></div><div class="pf-showcase__plate-img" data-pf-showcase-plate></div></div>`
+      + `<div class="pf-showcase__stage pf-showcase__stage--captioned"><div class="pf-showcase__rail" aria-hidden="true" tabindex="-1" data-pf-showcase-scene>${items.map(card).join('')}</div>`
+      + `<div class="pf-showcase__captions">${items.map(caption).join('')}</div></div>`
+      + `<div class="pf-showcase__panel"><div class="pf-showcase__summaries">${items.map(summary).join('')}</div>`
+      + `<div class="pf-showcase__controls" data-pf-showcase-controls><div class="pf-showcase__browse">`
+      + `<button type="button" class="pf-showcase__arrow" data-pf-showcase-prev disabled>${PREV}<span class="visually-hidden">Previous ${o.noun || 'exhibition'}</span></button>`
+      + `<button type="button" class="pf-showcase__arrow" data-pf-showcase-next>${NEXT}<span class="visually-hidden">Next ${o.noun || 'exhibition'}</span></button>`
+      + `<p class="pf-showcase__upnext" aria-hidden="true"><span class="pf-showcase__upnext-label">Next</span><span class="pf-showcase__upnext-title" data-pf-showcase-upnext>${items[1] ? items[1].title : ''}</span></p></div>`
+      + `<div class="pf-showcase__progress" aria-hidden="true"><p class="pf-showcase__count"><span data-pf-showcase-n>01</span> / ${pad(n)}</p>`
+      + `<span class="pf-showcase__meter"><span class="pf-showcase__meter-fill" style="transform: scaleX(${1 / n});" data-pf-showcase-meter></span></span></div></div>`
+      + `<p class="visually-hidden" aria-live="polite" data-pf-showcase-live></p></div></section></div>`;
+  }
+  function section(id, index, title, inner, rule) {
+    return `<section id="${id}" data-section-index="${index}" data-section-theme="light" aria-labelledby="${id}-title" class="pf-section pf-section--tile-showcase pf-section--auto pf-section--theme-light pf-section--indexed pf-section--exhibitions"><div class="pf-section__inner">`
+      + (rule ? `<div class="pf-index-rule"><span class="pf-index-rule__num" aria-hidden="true">${pad(index)}</span><span class="pf-index-rule__label" aria-hidden="true">${rule}</span></div>` : '')
+      + `<h2 id="${id}-title" class="pf-section__title visually-hidden" tabindex="-1">${title}</h2>${inner}</div></section>`;
+  }
+
+  const exhibitions = [
+    { src: 'woven/gladys-clark-with-towels.jpg.webp?itok=yXSA64Yw', w: 1676, h: 2560, cap: 'Gladys Clark with handwoven towels', date: 'c. 1980',
+      title: 'Woven Louisiana History', sub: 'Acadian Textiles', button: 'Enter the exhibition',
+      blurb: 'From 1942 until 1962, LSU’s General Extension Division ran the Acadian Handicraft Project. Its field representative, Louise Olivier, bought handspun and handwoven cotton, palmetto braid and handmade children’s clothes from Acadian women and sold them across Louisiana.',
+      facts: [['Year', '2024'], ['Clips', '2'], ['Listening', '<time datetime="PT19M">19 min</time>'], ['Press', '']] },
+    { src: 'audubon/folio-carolina-parrot.jpg.webp?itok=KgcmFtbB', w: 2735, h: 3840, pos: '37% 23%', maker: 'John James Audubon (1785–1851)', cap: 'Carolina Parrot', date: '1827–1838',
+      title: 'John James Audubon in Louisiana', button: 'Enter the exhibition',
+      blurb: 'Drawings, manuscripts, proofs and prints from LSU Libraries Special Collections. A digital exhibition (2021) of Audubon at Oakley (2008), curated by Elaine Smyth.',
+      facts: [['Year', '2021'], ['Images', '102'], ['Est. reading', '<time datetime="PT1H31M">1 hr 31 min</time>'], ['Press', '']] },
+    { src: 'fpoc/warburg-letter-1852.jpg.webp?itok=6nhP_yCV', w: 1943, h: 2460, maker: 'A. Sampson', cap: 'Letter introducing the sculptor Eugène Warburg', date: '1852',
+      title: 'Free People of Color in Louisiana', sub: 'Revealing an Unknown Past', button: 'Enter the exhibition',
+      blurb: 'An online exhibition from LSU Libraries Special Collections, the Louisiana State Museum, the New Orleans Public Library, The Historic New Orleans Collection and Tulane University’s Louisiana Research Collection.',
+      facts: [['Year', '2015'], ['Images', '15'], ['Est. reading', '<time datetime="PT56M">56 min</time>'], ['Press', '']] },
+    { src: 'blue-and-grey/general-lee-and-santa-claus.jpg.webp?itok=BfDG2jun', w: 2013, h: 2560, maker: 'Louise Clack', cap: 'General Lee and Santa Claus', date: '1867',
+      title: 'Blue and Gray for Boys and Girls', sub: 'Civil War Books for Young People', button: 'Enter the exhibition',
+      blurb: 'An exhibition from LSU Libraries Special Collections, drawn from the Michael Lehman Williamson Collection of Civil War Books for Young People in Hill Memorial Library.',
+      facts: [['Year', '2012'], ['Images', '101'], ['Est. reading', '<time datetime="PT21M">21 min</time>'], ['Press', '']] },
+  ];
+  document.getElementById('mk-ow').outerHTML = section('off-the-walls-online', 5, 'Off the Walls, Online',
+    band(exhibitions, { id: 'pf-carousel-ow', label: 'Exhibitions' }), 'From the Galleries');
+
+  const c2026 = [
+    { plate: ['Program', '2026–27', '24', '', 'Fellows since 2023', 'Special Collections'], maker: 'Faculty Fellows', cap: '24 fellows since 2023',
+      kicker: 'Special Collections · Since 2023', title: 'Faculty Fellows', sub: 'A year-long fellowship for LSU teaching faculty', button: 'Read about the fellowship',
+      blurb: 'Each year, LSU faculty join Special Collections as Faculty Fellows, working with our archivists and curators to build a course around the rare books, manuscripts and archives at Hill Memorial Library.',
+      facts: [['Status', 'Closed'], ['Opens', 'Spring 2027'], ['Contact', 'Special Collections']] },
+    { plate: ['Fellow', '2026–27', 'ARCH', '5000', 'Design Studio', 'School of Architecture'], maker: 'ARCH 5000', cap: 'Design Studio',
+      badge: 'Current cohort', kicker: 'ARCH 5000 · Design Studio', title: 'William Hunter', sub: 'School of Architecture',
+      blurb: 'Project summary coming at the end of the fellowship year.',
+      facts: [['Cohort', '2026–27'], ['Classes', '1'], ['Worked with', '']] },
+  ];
+  const c2025 = [
+    { plate: ['Fellow', '2025–26', 'ELRC', '7601', 'Foundations of Higher Education', 'Education'], maker: 'ELRC 7601', cap: 'Foundations of Higher Education',
+      kicker: 'ELRC 7601 · Foundations of Higher Education', title: 'Joy Blanchard', sub: 'Education',
+      blurb: 'The history of American higher education, from the colonial college to today, told alongside LSU’s own: its campus, its students’ lives, its changing curriculum, and the widening of access to it.',
+      facts: [['Cohort', '2025–26'], ['Classes', '2'], ['Worked with', '']] },
+    { plate: ['Fellow', '2025–26', 'ENGL', '2005', 'LSU Literary Tour', 'English'], maker: 'ENGL 2005', cap: 'LSU Literary Tour',
+      kicker: 'ENGL 2005', title: 'LSU Literary Tour', sub: 'English',
+      blurb: 'Mockup filler: this fellow’s summary is left out here.',
+      facts: [['Cohort', '2025–26'], ['Classes', '—'], ['Worked with', '']] },
+  ];
+  const bar = `<div class="pf-fellows__bar" data-pf-fellows-bar hidden><div class="pf-fellows__cohorts" role="group" aria-label="Cohort">`
+    + `<button type="button" class="pf-fellows__cohort pf-fellows--tone-2" data-cohort="2026" aria-pressed="true"><span class="pf-fellows__year">2026–27</span><span class="pf-fellows__meta"><span class="pf-fellows__dot" aria-hidden="true"></span>Current · 5 fellows</span></button>`
+    + `<button type="button" class="pf-fellows__cohort pf-fellows--tone-1" data-cohort="2025" aria-pressed="false"><span class="pf-fellows__year">2025–26</span><span class="pf-fellows__meta">8 fellows</span></button>`
+    + `</div></div>`;
+  const fellows = `<div class="pf-fellows-section"><div class="pf-fellows" data-pf-fellows data-view="gallery" data-toc-skip>${bar}<div class="pf-fellows__gallery">`
+    + band(c2026, { id: 'pf-fellows-2026', label: 'Faculty Fellows, 2026–27 cohort', noun: 'fellow', cls: ' pf-fellows__band pf-fellows--tone-2', attrs: ' data-pf-fellows-band="2026"' })
+    + band(c2025, { id: 'pf-fellows-2025', label: 'Faculty Fellows, 2025–26 cohort', noun: 'fellow', cls: ' pf-fellows__band pf-fellows--tone-1', attrs: ' data-pf-fellows-band="2025" hidden' })
+    + `</div><p class="visually-hidden" aria-live="polite" data-pf-fellows-live></p></div></div>`;
+  document.getElementById('mk-fe').outerHTML = section('faculty-fellows', 7, 'Faculty Fellows', fellows);
+})();
+
+/* Drupal shim, so the theme's own carousel scripts run unchanged. */
+window.Drupal = {
+  behaviors: {},
+  t: (s, a) => Object.entries(a || {}).reduce((r, [k, v]) => r.split(k).join(v), s),
+  formatPlural: (n, one, many) => (n === 1 ? one : many.split('@count').join(n)),
+  // As palefire.js does: wait until a hidden band is drawn.
+  palefireMeasureShown: (el, cb) => {
+    if (el.clientWidth) return requestAnimationFrame(() => cb());
+    const ro = new ResizeObserver(() => { if (el.clientWidth) { ro.disconnect(); cb(); } });
+    ro.observe(el);
+  },
+};
+window.once = (id, sel, ctx) => Array.from((ctx || document).querySelectorAll(sel)).filter((el) => {
+  const ids = (el.dataset.once || '').split(' ');
+  if (ids.includes(id)) return false;
+  el.dataset.once = (el.dataset.once ? el.dataset.once + ' ' : '') + id;
+  return true;
+});
+</script>
+<script src="../../js/drag-glide.js"></script>
+<script src="../../js/exhibit-showcase.js"></script>
+<script src="../../js/fellows-band.js"></script>
+<script>
+/* ---------------------------------------------------------------------
+   PROPOSED: the reveal's script, as a third kind in js/section-reveal.js.
+   One observer per band; a fifth in view plays it. Focus, a click or an
+   arrow key inside before it plays shows everything at once.
+   --------------------------------------------------------------------- */
+(function () {
+  Object.values(Drupal.behaviors).forEach((b) => b.attach(document));
+
+  const html = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const bands = () => Array.from(document.querySelectorAll('.pf-showcase--embed:not([hidden])'));
+  let observers = [];
+
+  // Snapping off while the canvases slide (see .is-hanging); back on once
+  // the last one lands, or when anything cuts the sequence short.
+  function hang(band) {
+    const cards = band.querySelectorAll('.pf-showcase__card');
+    const last = cards[cards.length - 1];
+    if (!last) return;
+    band.classList.add('is-hanging');
+    const done = (e) => {
+      if (e && (e.target !== last || e.animationName !== 'pf-sc-hang')) return;
+      band.classList.remove('is-hanging');
+      band.removeEventListener('animationend', done);
+      band.removeEventListener('animationcancel', done);
+    };
+    band.addEventListener('animationend', done);
+    band.addEventListener('animationcancel', done);
+    band._pfUnhang = () => done();
+  }
+  function play(band) {
+    hang(band);
+    band.classList.add('is-revealed');
+    const fellows = band.closest('.pf-fellows');
+    if (fellows) fellows.classList.add('is-revealed');
+  }
+  function instant(band) {
+    if (!band.classList.contains('is-revealed')) {
+      band.classList.add('is-instant');
+      band.classList.add('is-revealed');
+      const fellows = band.closest('.pf-fellows');
+      if (fellows) fellows.classList.add('is-revealed');
+    }
+  }
+  function arm() {
+    observers.forEach((o) => o.disconnect());
+    observers = [];
+    document.querySelectorAll('.pf-showcase--embed, .pf-fellows').forEach((el) => {
+      el.classList.remove('is-revealed', 'is-instant', 'is-switch', 'is-hanging');
+      el.classList.toggle(el.matches('.pf-fellows') ? 'pf-fe-reveal' : 'pf-sc-reveal', html.dataset.mkMode !== 'off' && !reduce.matches);
+    });
+    if (html.dataset.mkMode === 'off' || reduce.matches) return;
+    bands().forEach((band) => {
+      const o = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.2) { play(band); o.disconnect(); }
+      }, { threshold: [0, 0.2] });
+      o.observe(band);
+      observers.push(o);
+    });
+  }
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('.pf-sc-reveal'); if (b) instant(b); });
+  document.addEventListener('pointerdown', (e) => { const b = e.target.closest('.pf-sc-reveal'); if (b) instant(b); });
+
+  // A cohort switch: the band that comes in replays a quicker sequence.
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest('.pf-fellows__cohort');
+    if (!button || html.dataset.mkMode === 'off' || reduce.matches) return;
+    requestAnimationFrame(() => {
+      const band = document.querySelector(`[data-pf-fellows-band="${button.dataset.cohort}"]`);
+      if (!band) return;
+      band.classList.remove('is-revealed', 'is-instant');
+      band.classList.add('pf-sc-reveal', 'is-switch');
+      void band.offsetWidth;
+      hang(band);
+      band.classList.add('is-revealed');
+    });
+  });
+
+  // Mockup controls.
+  const setMode = (v) => { html.dataset.mkMode = v; html.classList.toggle('mk-drift', v === 'drift'); arm(); };
+  document.querySelectorAll('[name="mk-mode"]').forEach((r) => r.addEventListener('change', () => setMode(r.value)));
+  document.querySelectorAll('[name="mk-speed"]').forEach((r) => r.addEventListener('change', () => {
+    html.style.setProperty('--s', r.value);
+    html.style.setProperty('--mk-s', r.value);
+  }));
+  document.querySelector('[data-mk-replay]').addEventListener('click', () => {
+    arm();
+    void document.body.offsetWidth;
+  });
+  document.querySelector('[data-mk-note]').hidden = !reduce.matches;
+  document.querySelector('.mk-dock').open = window.innerWidth >= 768;
+  setMode('reveal');
+})();
+</script>
+</body>
+</html>

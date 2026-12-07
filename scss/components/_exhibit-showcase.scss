@@ -1232,6 +1232,232 @@ td .pf-showcase-list__when {
   }
 }
 
+// Reveal --------------------------------------------------------------------
+// A band set into a landing (.pf-showcase--embed: Off the Walls, Online and
+// the Faculty Fellows cohorts on Special Collections) is hung as it scrolls
+// in, once: js/section-reveal.js adds .pf-sc-reveal, then .is-revealed when
+// a fifth of it is in view.
+// 1. The plate fades up.
+// 2. The canvases slide along the rail from its far end and turn to their
+//    resting angle, 120ms apart. Opacity goes on their faces and edges,
+//    never the card: below 1 it would flatten the card's 3D edges.
+// 3. The wall label rises line by line, 90ms apart.
+// 4. A hairline draws across the facts, then each fact rises.
+// 5. The button, then the object label under the canvas.
+// 6. The arrows and count; the progress line fills to its place.
+// Text never starts below $pf-reveal-from, so it is readable before it
+// moves; only the plate and the canvases (decorative) start from 0.
+// Everything moves with the individual translate / rotate / scale
+// properties, so nothing changes layout or fights the band's own
+// transforms, and fills backwards only: once landed, nothing is held.
+// While the canvases slide, .is-hanging turns the rail's snapping off: a
+// snap container follows a snap target that moves, so the rail would
+// scroll after the first canvas and jump back when it landed.
+// .is-quick (a cohort switch, js/fellows-band.js) plays it at .6 speed.
+// .is-instant ends it at once (focus, a click or a key in the band).
+// The plate's slow zoom is tied to the scroll where the browser has
+// scroll-driven animations; elsewhere it settles once with the reveal.
+// Without the script, with reduced motion or on guides and exhibitions,
+// none of these classes is added and nothing waits.
+$pf-showcase-reveal: (
+  ".pf-showcase__plate",
+  ".pf-showcase__card",
+  ".pf-showcase__card > *",
+  ".pf-showcase__caption.is-active",
+  ".pf-showcase__summary.is-active .pf-showcase__label > *",
+  ".pf-showcase__summary.is-active .pf-showcase__fact",
+  ".pf-showcase__summary.is-active .pf-showcase__actions",
+  ".pf-showcase__browse",
+  ".pf-showcase__progress",
+  ".pf-showcase__meter-fill",
+);
+
+@keyframes pf-showcase-hang {
+  from {
+    translate: calc(5rem * var(--pf-showcase-from)) 0;
+    rotate: y calc(-28deg * var(--pf-showcase-from));
+  }
+}
+
+@keyframes pf-showcase-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pf-showcase-rise {
+  from {
+    opacity: $pf-reveal-from;
+    translate: 0 1.25rem;
+  }
+}
+
+@keyframes pf-showcase-draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes pf-showcase-settle {
+  from {
+    scale: 1.06;
+  }
+}
+
+@keyframes pf-showcase-zoom {
+  from {
+    scale: 1.1;
+  }
+}
+
+// The facts' hairline, drawn by the reveal and kept after it.
+.pf-showcase__facts {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    border-top: 1px solid var(--pf-showcase-line);
+    transform-origin: left center;
+  }
+}
+
+[dir="rtl"] .pf-showcase__facts::before {
+  transform-origin: right center;
+}
+
+.pf-showcase.pf-sc-reveal {
+  --pf-showcase-from: 1;
+
+  &.is-hanging .pf-showcase__rail {
+    scroll-snap-type: none;
+  }
+
+  // Waiting, until a fifth of the band is in view.
+  &:not(.is-revealed) {
+    .pf-showcase__plate,
+    .pf-showcase__card > * {
+      opacity: 0;
+    }
+
+    :is(.pf-showcase__label > *, .pf-showcase__fact, .pf-showcase__actions, .pf-showcase__caption.is-active, .pf-showcase__browse, .pf-showcase__progress) {
+      opacity: $pf-reveal-from;
+    }
+  }
+
+  &.is-revealed :is(#{$pf-showcase-reveal}) {
+    animation-duration: calc(var(--pf-sc-d, 900ms) * var(--pf-sc-s, 1));
+    animation-delay: calc(var(--pf-sc-t, 0ms) * var(--pf-sc-s, 1));
+    animation-timing-function: $pf-showcase-ease;
+    animation-fill-mode: backwards;
+  }
+
+  &.is-quick {
+    --pf-sc-s: .6;
+  }
+
+  &.is-revealed {
+    .pf-showcase__plate {
+      animation-name: pf-showcase-show;
+      --pf-sc-d: 1800ms;
+    }
+
+    .pf-showcase__card {
+      animation-name: pf-showcase-hang;
+      --pf-sc-d: 1300ms;
+      --pf-sc-t: calc(150ms + var(--pf-sc-i, 0) * 120ms);
+    }
+
+    .pf-showcase__card > * {
+      animation-name: pf-showcase-show;
+      --pf-sc-t: calc(150ms + var(--pf-sc-i, 0) * 120ms);
+    }
+
+    .pf-showcase__summary.is-active {
+      .pf-showcase__label > * {
+        animation-name: pf-showcase-rise;
+        --pf-sc-t: calc(300ms + var(--pf-sc-k, 0) * 90ms);
+      }
+
+      // A pseudo-element can't sit in :is(), so it is timed here.
+      .pf-showcase__facts::before {
+        animation: pf-showcase-draw calc(1100ms * var(--pf-sc-s, 1)) $pf-showcase-ease calc(650ms * var(--pf-sc-s, 1)) backwards;
+      }
+
+      .pf-showcase__fact {
+        animation-name: pf-showcase-rise;
+        --pf-sc-d: 800ms;
+        --pf-sc-t: calc(800ms + var(--pf-sc-k, 0) * 70ms);
+      }
+
+      .pf-showcase__actions {
+        animation-name: pf-showcase-rise;
+        --pf-sc-t: 1000ms;
+      }
+    }
+
+    .pf-showcase__caption.is-active {
+      animation-name: pf-showcase-rise;
+      --pf-sc-t: 1100ms;
+    }
+
+    :is(.pf-showcase__browse, .pf-showcase__progress) {
+      animation-name: pf-showcase-rise;
+      --pf-sc-t: 1150ms;
+    }
+
+    .pf-showcase__meter-fill {
+      animation-name: pf-showcase-draw;
+      --pf-sc-d: 1200ms;
+      --pf-sc-t: 1300ms;
+    }
+  }
+
+  // The order within each run: canvases (the first six; the rest are off
+  // the rail's end), the label's lines, the facts.
+  @for $i from 2 through 6 {
+    .pf-showcase__card:nth-child(#{$i}) {
+      --pf-sc-i: #{$i - 1};
+    }
+
+    :is(.pf-showcase__label > *, .pf-showcase__fact):nth-child(#{$i}) {
+      --pf-sc-k: #{$i - 1};
+    }
+  }
+
+  &.is-instant :is(#{$pf-showcase-reveal}),
+  &.is-instant .pf-showcase__facts::before {
+    animation: none;
+  }
+}
+
+[dir="rtl"] .pf-showcase.pf-sc-reveal {
+  --pf-showcase-from: -1;
+}
+
+// The plate's slow zoom: tied to the band's pass through the window where
+// the browser runs scroll-driven animations (on the compositor, no script),
+// else once with the reveal. The zoom stays inside the plate's
+// overflow: hidden, so it never reaches past the page's edge.
+@supports (animation-timeline: view()) {
+  .pf-showcase.pf-sc-reveal {
+    view-timeline: --pf-showcase-pass block;
+
+    .pf-showcase__plate-img {
+      animation: pf-showcase-zoom linear both;
+      animation-timeline: --pf-showcase-pass;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .pf-showcase.pf-sc-reveal.is-revealed:not(.is-instant) .pf-showcase__plate-img {
+    animation: pf-showcase-settle 2200ms $pf-showcase-ease backwards;
+  }
+}
+
 // Reduced motion (the OS setting; the Settings drawer's
 // html.pf-a11y-motion stops every transition already): the plate and the
 // canvases change with a short fade (the rail jumps, js/drag-glide.js).
