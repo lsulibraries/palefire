@@ -779,6 +779,15 @@ ledger-photo:
     - core/drupal
     - core/once
 
+# The ledger's spread (What Hill Holds): the chosen row's photo, figure,
+# note and citation (paragraph--tile-showcase.html.twig).
+ledger-spread:
+  js:
+    js/ledger-spread.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Figures that count up once scrolled into view, as Combined Search's
 # counts do: the program columns (paragraph--tile-showcase.html.twig).
 count-up:

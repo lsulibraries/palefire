@@ -4460,14 +4460,14 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     // Figures and notes from data/special-ledger.json (_palefire_ledger_data()):
     // a row listed there gets its figure and unit in a column of their own,
     // and the file's note, written to fit, in place of the trimmed intro.
-    // Such a ledger rests on its first photo in a plate in the left column
-    // (js/ledger-photo.js, data-ledger-plate), where the others fade in on
-    // hover and focus; under lg each row shows its photo as a thumbnail.
+    // With photos too, such a ledger is drawn as a spread (spread: What
+    // Hill Holds): one wide photo with the chosen row's figure on it, the
+    // rows as an index under it (js/ledger-spread.js).
     $ledger = _palefire_ledger_data();
     $variables['figures'] = FALSE;
     foreach ($variables['tiles'] as $i => $tile) {
       $row = $ledger['rows'][_palefire_ledger_key($tile['url'])] ?? NULL;
-      $variables['tiles'][$i] += ['figure' => '', 'unit' => '', 'thumb' => NULL];
+      $variables['tiles'][$i] += ['figure' => '', 'unit' => ''];
       if (!is_array($row)) {
         continue;
       }
@@ -4478,11 +4478,10 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
       }
       $variables['figures'] = TRUE;
     }
-    if ($variables['figures']) {
-      foreach ($variables['tiles'] as $i => $tile) {
-        $variables['tiles'][$i]['thumb'] = $tile['backdrop'] && $covers_all[$i] ? _palefire_responsive_cover($covers_all[$i], 'tile_showcase_portrait', $cache, '3.5rem') : NULL;
-      }
-    }
+    $variables['spread'] = $variables['figures'] && $variables['backdrops'];
+    // The spread's footnote, which an asterisk on the section's heading
+    // points to (off-campus storage: not all of it is at Hill).
+    $variables['footnote'] = $variables['spread'] ? trim((string) ($ledger['footnote'] ?? '')) : '';
 
     // Programs (Time in the Archive): when every row is listed under the
     // file's programs, the ledger is drawn as one column per program

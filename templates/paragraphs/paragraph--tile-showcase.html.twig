@@ -20,7 +20,9 @@
  *   cover's object label, or NULL).
  * - backdrops: whether any ledger row has a backdrop.
  * - figures: whether any ledger row has its figure and note from
- *   data/special-ledger.json (each tile then has figure, unit and thumb).
+ *   data/special-ledger.json (each tile then has figure and unit).
+ * - spread: figures and backdrops both: the ledger as a spread (one wide
+ *   photo with the chosen row's figure, the rows as an index under it).
  * - programs, year, ask: a ledger whose every row is a program in that
  *   file: one column each (audience, title, figure, unit, note, who, when,
  *   cta, url), the program year (months, lanes) and the closing button
@@ -310,7 +312,7 @@
   {# Scroll-in animation, as on the concept page, once per page load
      (skipped for reduced motion). #}
   {{ attach_library('palefire/tile-reveal') }}
-  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : [])|merge(layout == 'ledger' and programs ? ['pf-tiles--programs'] : []) %}
+  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : [])|merge(layout == 'ledger' and programs ? ['pf-tiles--programs'] : [])|merge(layout == 'ledger' and spread and not programs ? ['pf-tiles--spread'] : []) %}
   <div{{ attributes.addClass(tiles_classes) }} data-toc-skip{% if layout == 'masonry' %} data-pf-view="grid" data-pf-count="{{ tiles|length }}"{% endif %}>
     {% if layout == 'index' %}
       <ol class="pf-tiles__list" role="list">
@@ -407,6 +409,72 @@
           <a class="pf-button pf-button--primary pf-button--arrow" href="{{ ask.url }}"{% if ask.external %} target="_blank" rel="noopener"{% endif %}>{{ ask.text }}{% if ask.external %}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span>{% endif %}</a>
         </div>
       {% endif %}
+    {% elseif layout == 'ledger' and spread %}
+      {# The spread (What Hill Holds: rows with figures and photos): one wide
+         photo with the chosen row's figure on it, then the rows as an index
+         of links, then the chosen row's note and its photo's citation.
+         Hover or focus on an entry swaps them (js/ledger-spread.js); on
+         touch the first tap chooses and the second follows the link.
+         Without the script the first row's photo, note and citation show.
+         The stage and notes are aria-hidden: each entry carries its title,
+         figure and note. #}
+      {{ attach_library('palefire/ledger-spread') }}
+      <div class="pf-spread" data-pf-spread>
+        <div class="pf-spread__stage" aria-hidden="true">
+          {% for tile in tiles %}
+            <div class="pf-spread__slide{{ loop.first ? ' is-on' }}{{ tile.backdrop ? '' : ' pf-spread__slide--empty' }}" data-spread-slide>
+              {% if tile.backdrop %}
+                <img class="pf-spread__photo" {{ loop.first ? 'src' : 'data-src' }}="{{ tile.backdrop }}" alt="" decoding="async"{{ loop.first ? ' loading="lazy"' }}>
+              {% endif %}
+              <div class="pf-spread__cap">
+                {% if tile.figure %}
+                  <span class="pf-spread__figure">{{ tile.figure }}</span>
+                  {% if tile.unit %}<span class="pf-spread__unit">{{ tile.unit }}</span>{% endif %}
+                {% else %}
+                  <span class="pf-spread__figure pf-spread__figure--name">{{ tile.title }}</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <ul class="pf-spread__index" role="list">
+          {% for tile in tiles %}
+            {# The old site's tile anchor, as the ledger's rows. #}
+            <li class="pf-spread__entry" id="{{ tile.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
+              <a class="pf-spread__item{{ loop.first ? ' is-active' }}" href="{{ tile.url }}" data-spread-item>
+                <h3 class="pf-spread__name">{{ tile.title }}</h3>
+                {% if tile.figure %}
+                  <span class="pf-spread__count"><span class="visually-hidden">, </span>{{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
+                {% endif %}
+                {% if tile.note %}
+                  <span class="visually-hidden">, {{ tile.note }}</span>
+                {% endif %}
+                <svg class="pf-spread__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="pf-spread__foot">
+          <div class="pf-spread__notes" aria-hidden="true">
+            {% for tile in tiles %}
+              <p class="pf-spread__note{{ loop.first ? ' is-on' }}" data-spread-note>{{ tile.note }}</p>
+            {% endfor %}
+          </div>
+          <div class="pf-spread__cites">
+            {% for tile in tiles %}
+              <div class="pf-spread__cite{{ loop.first ? ' is-on' }}" data-spread-cite>
+                {% if tile.object %}
+                  {% include '@palefire/includes/object-label.html.twig' with tile.object only %}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% if footnote %}
+          {# The asterisk on the section's heading is CSS (decorative). #}
+          <p class="pf-spread__footnote"><span aria-hidden="true">* </span>{{ footnote }}</p>
+        {% endif %}
+      </div>
     {% elseif layout == 'ledger' %}
       {# A group with a label is an <h3>, so its rows step down to <h4>;
          a ledger with no Categories is one group with none. #}
@@ -416,11 +484,9 @@
       {% if backdrops %}
         {{ attach_library('palefire/ledger-photo') }}
       {% endif %}
-      {# With figures (data/special-ledger.json): a figure column, a
-         thumbnail per row under lg, and the photos in a plate in the left
-         column that rests on the first (data-ledger-plate), not behind the
-         section. #}
-      <div class="pf-tiles__groups{{ figures ? ' pf-tiles__groups--figures' }}"{% if backdrops %} data-ledger-photos{% endif %}{% if backdrops and figures %} data-ledger-plate{% endif %}>
+      {# With figures (data/special-ledger.json) and no photos: a figure
+         column. With photos as well, the ledger is the spread above. #}
+      <div class="pf-tiles__groups{{ figures ? ' pf-tiles__groups--figures' }}"{% if backdrops %} data-ledger-photos{% endif %}>
         {% for group in groups %}
           <div class="pf-tiles__group">
             {% if group.label %}
@@ -434,9 +500,6 @@
                    it finds. #}
                 <li class="pf-tiles__item" id="{{ tile.title|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
                   <a class="pf-tile-line" href="{{ tile.url }}"{% if tile.backdrop %} data-ledger-photo="{{ tile.backdrop }}"{% endif %}>
-                    {% if figures %}
-                      <span class="pf-tile-line__thumb" aria-hidden="true">{{ tile.thumb }}</span>
-                    {% endif %}
                     <{{ row_heading }} class="pf-tile-line__title">{{ tile.title }}</{{ row_heading }}>
                     {% if tile.figure %}
                       <span class="pf-tile-line__figure"><span class="visually-hidden">, </span>{{ tile.figure }}{% if tile.unit %} <span class="pf-tile-line__unit">{{ tile.unit }}</span>{% endif %}</span>

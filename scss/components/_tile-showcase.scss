@@ -825,7 +825,7 @@ $pf-ledger-break: 40rem;
 }
 
 @include media-breakpoint-up(lg) {
-  .pf-section__inner:has(> .pf-tiles--ledger:not(.pf-tiles--programs)) {
+  .pf-section__inner:has(> .pf-tiles--ledger:not(.pf-tiles--programs, .pf-tiles--spread)) {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: repeat(3, auto) 1fr;
@@ -874,7 +874,7 @@ $pf-ledger-break: 40rem;
   // content, so the text never sits tight to a photo's edge. From the
   // markup (data-ledger-photos), not the script, so nothing shifts on load.
   // The padding token (_modular.scss), which the inner box reads.
-  .pf-section:has([data-ledger-photos]:not([data-ledger-plate])) {
+  .pf-section:has([data-ledger-photos]) {
     --pf-section-pad-block: clamp(6rem, 8vw, 8.5rem);
   }
 
@@ -971,43 +971,24 @@ html.pf-a11y-contrast :is(.pf-section, .pf-quick-guide).has-ledger-photos :is(.p
 
 html.pf-a11y-motion :is(.pf-ledger-photo__img, .pf-ledger-photo__label) { transition: none !important; }
 
-// Ledger with figures (What Hill Holds, data/special-ledger.json) ---------
+// Ledger with figures, no photos (data/special-ledger.json) ---------------
 // Each row's figure and unit in a column of their own at the right, in
-// light tabular figures, as a price list sets them; under lg a thumbnail
-// of the row's photo opens it (a hairline plate when it has none). From lg
-// the thumbnails give way to the plate in the left column
-// (js/ledger-photo.js: .pf-ledger-plate), which rests on the first photo.
-.pf-tile-line__thumb,
+// light tabular figures, as a price list sets them. A ledger with photos
+// as well is drawn as the spread (below).
 .pf-tile-line__figure { display: none; }
 
 .pf-tiles__groups--figures {
   .pf-tile-line {
     grid-template-areas:
-      "thumb title  arrow"
-      "thumb figure arrow"
-      "thumb note   arrow";
-    grid-template-columns: 3.5rem minmax(0, 1fr) 1.25rem;
+      "title  arrow"
+      "figure arrow"
+      "note   arrow";
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
     column-gap: 1rem;
     align-items: start;
   }
 
   .pf-tile-line__arrow { align-self: center; }
-
-  .pf-tile-line__thumb {
-    grid-area: thumb;
-    display: block;
-    width: 3.5rem;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: color-mix(in srgb, currentColor 9%, transparent);
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
 
   .pf-tile-line__figure {
     grid-area: figure;
@@ -1032,9 +1013,9 @@ html.pf-a11y-motion :is(.pf-ledger-photo__img, .pf-ledger-photo__label) { transi
   .pf-tiles__groups--figures {
     .pf-tile-line {
       grid-template-areas:
-        "thumb title  figure arrow"
-        "thumb note   figure arrow";
-      grid-template-columns: 3.5rem minmax(0, 1fr) auto 1.25rem;
+        "title figure arrow"
+        "note  figure arrow";
+      grid-template-columns: minmax(0, 1fr) auto 1.25rem;
       gap: .375rem 1.5rem;
       align-items: start;
     }
@@ -1053,78 +1034,277 @@ html.pf-a11y-motion :is(.pf-ledger-photo__img, .pf-ledger-photo__label) { transi
   }
 }
 
-@include media-breakpoint-up(lg) {
-  .pf-tiles__groups--figures {
-    .pf-tile-line {
-      grid-template-areas:
-        "title figure arrow"
-        "note  figure arrow";
-      grid-template-columns: minmax(0, 1fr) auto 1.25rem;
-    }
+// The spread (What Hill Holds: a ledger with figures and photos) ----------
+// One wide photo, 2:1 from 48rem of room (4:3 under it), with the chosen
+// row's figure set large on its foot over a dark fade; the rows as an index
+// of four (two under 48rem), the chosen one marked by a 2px accent line on
+// its top; then the chosen row's note and its photo's citation. Slides,
+// notes and citations sit in one cell each and crossfade
+// (js/ledger-spread.js); hidden ones are visibility: hidden, so only the
+// shown citation's link is reached. A row with no photo shows its title on
+// a quiet plate. Under the section, the footnote, which the asterisk on the
+// section's heading points to.
+$pf-spread-break: 48rem;
 
-    .pf-tile-line__thumb { display: none; }
+.pf-tiles--spread {
+  --pf-spread-fade: .7s;
+  --pf-spread-ink: #f8f7f9;
+}
+
+.pf-spread__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.pf-spread__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--pf-spread-fade) cubic-bezier(.4, 0, .2, 1), visibility 0s var(--pf-spread-fade);
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(20 18 22 / .88), rgb(20 18 22 / 0) 62%);
+    content: "";
   }
 
-  // The plate: under the lede, in the last row of the left column, held
-  // in view while the ledger beside it scrolls. A 4:5 frame (a quiet 9%
-  // plate until its photo decodes), then the photo's citation under it.
-  html[data-pf-theme] .has-ledger-plate {
-    --pf-ledger-photo-fade: .7s;
-
-    .pf-ledger-plate {
-      position: sticky;
-      top: calc(var(--pf-header-h, 4rem) + 2rem);
-      grid-column: 1;
-      grid-row: -2;
-      align-self: start;
-      max-width: 26rem;
-      margin-top: clamp(2rem, 3vw, 3rem);
-    }
-
-    .pf-ledger-photo {
-      position: relative;
-      display: block;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: color-mix(in srgb, currentColor 9%, transparent);
-    }
-
-    .pf-ledger-photo__img {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      background: var(--pf-ledger-photo) center / cover no-repeat;
-      transition: opacity var(--pf-ledger-photo-fade) cubic-bezier(.4, 0, .2, 1);
-
-      &.is-on { z-index: 1; opacity: 1; }
-      &.is-prev { transition-delay: var(--pf-ledger-photo-fade); }
-    }
-
-    .pf-ledger-photo__labels {
-      display: grid;
-      margin-top: 1rem;
-    }
-
-    .pf-ledger-photo__label {
-      grid-area: 1 / 1;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity var(--pf-ledger-photo-fade) ease, visibility 0s var(--pf-ledger-photo-fade);
-
-      &.is-on {
-        opacity: 1;
-        visibility: visible;
-        transition: opacity var(--pf-ledger-photo-fade) ease, visibility 0s;
-      }
-    }
+  &.is-on {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--pf-spread-fade) cubic-bezier(.4, 0, .2, 1), visibility 0s;
   }
 }
 
-@media (prefers-contrast: more), (forced-colors: active) {
-  html[data-pf-theme] .has-ledger-plate .pf-ledger-plate { display: none; }
+.pf-spread__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // A little below center: the wide crop keeps a scene's ground (the
+  // steamboat's hull) over its sky.
+  object-position: 50% 62%;
 }
 
-html.pf-a11y-contrast .has-ledger-plate .pf-ledger-plate { display: none !important; }
+.pf-spread__cap {
+  position: absolute;
+  z-index: 1;
+  inset-inline: clamp(1rem, 3cqi, 2rem);
+  bottom: clamp(1rem, 3cqi, 1.75rem);
+  color: var(--pf-spread-ink);
+}
+
+.pf-spread__slide--empty {
+  &::after { display: none; }
+
+  .pf-spread__cap { color: var(--bs-heading-color, var(--pf-section-fg, var(--bs-body-color))); }
+}
+
+.pf-spread__figure {
+  display: block;
+  font-size: clamp(2.5rem, 1.5rem + 5cqi, 5.25rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+
+.pf-spread__figure--name {
+  max-width: 18ch;
+  font-size: clamp(1.75rem, 1.2rem + 2.5cqi, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.pf-spread__unit {
+  display: block;
+  margin-top: .5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.pf-spread__index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid $pf-hairline;
+}
+
+.pf-spread__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
+  gap: .25rem .75rem;
+  height: 100%;
+  padding: 1rem 1rem 1.125rem 0;
+  color: var(--pf-section-fg, var(--bs-body-color));
+  text-decoration: none;
+
+  &::before {
+    position: absolute;
+    inset: 0 1rem auto 0;
+    height: 2px;
+    background: transparent;
+    content: "";
+  }
+
+  &:hover,
+  &:focus {
+    color: var(--pf-section-fg, var(--bs-body-color));
+  }
+
+  &:focus { outline: none; }
+
+  &:focus-visible {
+    outline: 3px solid var(--pf-index-accent);
+    outline-offset: 2px;
+  }
+
+  &.is-active::before { background: var(--pf-index-accent); }
+}
+
+// Four classes to outrank the swatch's heading gold, as the ledger's titles.
+.pf-tiles.pf-tiles--spread .pf-spread__item .pf-spread__name {
+  grid-column: 1;
+  margin: 0;
+  color: var(--bs-heading-color, var(--pf-section-fg, var(--bs-body-color)));
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.pf-tiles.pf-tiles--spread .pf-spread__item:is(.is-active, :hover, :focus-visible) .pf-spread__name {
+  color: var(--pf-index-accent);
+}
+
+.pf-spread__count {
+  grid-column: 1;
+  color: var(--pf-index-muted);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.pf-spread__arrow {
+  grid-row: 1;
+  grid-column: 2;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: .0625rem;
+  color: var(--pf-index-accent);
+  opacity: 0;
+}
+
+.pf-spread__item:is(.is-active, :hover, :focus-visible) .pf-spread__arrow { opacity: 1; }
+
+.pf-spread__foot {
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.pf-spread__notes,
+.pf-spread__cites {
+  display: grid;
+}
+
+.pf-spread__note,
+.pf-spread__cite {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--pf-spread-fade) ease, visibility 0s var(--pf-spread-fade);
+
+  &.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--pf-spread-fade) ease, visibility 0s;
+  }
+}
+
+.pf-spread__note {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pf-spread__footnote {
+  max-width: 40rem;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  color: var(--pf-index-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+// The footnote's mark, after the section's heading (decorative: the
+// footnote reads on its own).
+.pf-section__inner:has(> .pf-tiles--spread .pf-spread__footnote) > .pf-section__title::after {
+  color: var(--pf-ui-gold, var(--pf-g-accent, currentColor));
+  content: "*" / "";
+}
+
+@container pf-tiles (min-width: 30rem) {
+  .pf-spread__index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+// Wide, the photo is 2:1 but never taller than about half the screen, so
+// the heading, photo and index fit in one view.
+@container pf-tiles (min-width: #{$pf-spread-break}) {
+  .pf-spread__stage {
+    height: clamp(20rem, 52svh, 50cqi);
+    aspect-ratio: auto;
+  }
+
+  .pf-spread__index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .pf-spread__foot { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.pf-spread__slide, .pf-spread__note, .pf-spread__cite) { transition: none !important; }
+}
+
+html.pf-a11y-motion :is(.pf-spread__slide, .pf-spread__note, .pf-spread__cite) { transition: none !important; }
+
+// More contrast: the figure on a solid plate, not the fade.
+@media (prefers-contrast: more) {
+  .pf-spread__slide::after { display: none; }
+
+  .pf-spread__cap {
+    padding: .5rem .75rem;
+    background: rgb(20 18 22);
+  }
+}
+
+html.pf-a11y-contrast {
+  .pf-spread__slide::after { display: none; }
+
+  .pf-spread__cap {
+    padding: .5rem .75rem;
+    background: rgb(20 18 22);
+  }
+}
+
+@media (forced-colors: active) {
+  .pf-spread__cap {
+    padding: .5rem .75rem;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .pf-spread__item.is-active::before { background: Highlight; }
+}
 
 // Programs (Time in the Archive, data/special-ledger.json) ---------------
 // One column per program, side by side from 48rem of room, each opened by
@@ -1403,10 +1583,6 @@ html.pf-a11y-contrast .has-ledger-plate .pf-ledger-plate { display: none !import
 @media (prefers-reduced-motion: no-preference) {
   .pf-programs__link .pf-tile-line__arrow { transition: transform .3s ease-out; }
   .pf-programs__link:is(:hover, :focus-visible) .pf-tile-line__arrow { transform: translateX(.25rem); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .has-ledger-plate :is(.pf-ledger-photo__img, .pf-ledger-photo__label) { transition: none !important; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
