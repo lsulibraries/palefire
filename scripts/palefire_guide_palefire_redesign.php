@@ -1664,6 +1664,13 @@ HTML),
 <li>Parking lots have a fine dotted texture inside their dashed outlines, so they read as paved ground. Trees fill the yards and open ground left between the streets and buildings, thinning out toward the edge.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The rest of the campus map filled in', <<<'HTML'
+<ul>
+<li>On wider screens, three more spots on the campus drawing beside the Special Collections cover were bare. The Pete Maravich Assembly Center was missing, because the map data files it as a stadium. It now stands west of Hill like the other buildings.</li>
+<li>The Parade Ground east of Memorial Tower is now drawn as one lawn, the size it really is, with no trees on it, since it is open grass.</li>
+<li>Parking lots read more clearly: their dots are a little stronger, and their driving aisles are drawn as thin lines. No new names were added to the map.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

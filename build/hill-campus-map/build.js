@@ -198,19 +198,31 @@ function build(cfg) {
     const g = l.nd.map(ground);
     if (near(centroid(g), 1.8) && shows(g.map((p) => P(p)))) out.push(`<path d="M${pts(g.map((p) => P(p)))} Z" fill="url(#${id}-lawn)"/>`);
   }
+  // The Parade Ground, east of Memorial Tower: one open lawn inside Parade
+  // Ground Circle, Dalrymple Dr and Highland Rd, but OSM tags only a sliver
+  // of it, so it was bare. Outlined by those streets' OSM centerlines (the
+  // roads drawn over it hide the edge). No seeded trees: it is open grass,
+  // its oaks along the edges.
+  const parade = [[30.4147315, -91.1782782], [30.4150515, -91.1781716], [30.4150823, -91.1781548], [30.415172, -91.1780991], [30.415258, -91.1780322], [30.4153468, -91.1779556], [30.4154348, -91.1778641], [30.4154991, -91.1777855], [30.4155735, -91.1776762], [30.4156764, -91.1775159], [30.4157288, -91.1774478], [30.4157663, -91.1774442], [30.4157663, -91.1774442], [30.4157946, -91.1768835], [30.4157946, -91.1768835], [30.4158106, -91.1767465], [30.4158197, -91.1764959], [30.415813, -91.1763783], [30.4157316, -91.1763769], [30.4150639, -91.1763445], [30.4145829, -91.176313], [30.4133929, -91.1762539], [30.413321, -91.1762503], [30.4133155, -91.1763582], [30.4132937, -91.1767905], [30.4132907, -91.1769755], [30.4132983, -91.1770675], [30.4133112, -91.1771279], [30.4133428, -91.1772518], [30.4133913, -91.1773973], [30.4134306, -91.1775113], [30.4134792, -91.1776065], [30.4135272, -91.1776937], [30.4135918, -91.1777863], [30.413664, -91.1778747], [30.4137473, -91.1779644], [30.4138636, -91.1780656], [30.4139347, -91.1781246], [30.4141275, -91.1782442]].map(ground);
+  out.push(`<path d="M${pts(parade.map((p) => P(p)))} Z" fill="url(#${id}-lawn)"/>`);
   out.push('</g>');
 
   // Parking lots: a dashed outline over a light stipple, all lots' stipple
   // in one path. Without it the lots northwest of Hill (Lot M and its
   // neighbors) were bare column color among the striped lawns and read as
-  // a dark hole in the wide-screen sheet; the stipple is lighter than the
-  // lawns' stripes, so lots still read as paving, not grass.
+  // a dark hole in the wide-screen sheet; dots rather than the lawns'
+  // stripes, so lots read as paving, not grass.
   const lots = ways.filter((w) => w.tags.amenity === 'parking').map((l) => l.nd.map(ground))
     .filter((g) => near(centroid(g), 1.6) && shows(g.map((p) => P(p))))
     .map((g) => `M${pts(g.map((p) => P(p)))} Z`);
   out.push(`<g mask="url(#${id}-fade)">`);
   if (lots.length) out.push(`<path class="pf-cm-lot-ground" d="${lots.join(' ')}" fill="url(#${id}-lot)"/>`);
   for (const d of lots) out.push(`<path class="pf-cm-lot" d="${d}"/>`);
+  // Their driving aisles (OSM parking_aisle, left out of the roads), one
+  // thin line each, so big lots show their rows.
+  const aisles = ways.filter((w) => w.tags.service === 'parking_aisle').map((w) => w.nd.map(ground))
+    .filter((g) => near(centroid(g), 1.6) && shows(g.map((p) => P(p))));
+  if (aisles.length) out.push(`<path class="pf-cm-aisle" fill="none" d="${aisles.map((g) => `M${pts(g.map((p) => P(p)))}`).join(' ')}"/>`);
   out.push('</g>');
 
   // Roads as one union: a wide stroke in the line color, then a narrower one

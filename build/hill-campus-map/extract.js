@@ -44,7 +44,9 @@ for (const m of xml.matchAll(/<way id="(\d+)"[^>]*>([\s\S]*?)<\/way>/g)) {
   const wanted = tags.building
     || (tags.leisure === 'park') || (tags.landuse === 'grass') || (tags.amenity === 'parking')
     || ROADS.includes(tags.highway);
-  if (!wanted || tags.leisure === 'stadium') {
+  // Stadiums that are only grounds (Tiger Stadium, the track) are left out;
+  // a stadium that is a building (the Maravich Assembly Center) is drawn.
+  if (!wanted || tags.leisure === 'stadium' && !tags.building) {
     continue;
   }
   const nd = [...m[2].matchAll(/<nd ref="(\d+)"/g)].map((a) => nodes[a[1]]).filter(Boolean);

@@ -49,11 +49,17 @@
 }
 
 // Parking lots: a staggered stipple of fine dots under the dashed outline
-// (build.js), about as much ink overall as the lawns' stripes, so the
-// paved ground northwest of Hill isn't a dark hole among the lawns, yet
-// reads as paving, not grass.
+// (build.js), a little more ink overall than the lawns' stripes, so big
+// lots read at the wide-screen scale and as paving, not grass. Their
+// driving aisles in the dim line.
 .pf-cm-lot-dot {
-  fill: color-mix(in srgb, var(--pf-cm-ink) 20%, transparent);
+  fill: color-mix(in srgb, var(--pf-cm-ink) 30%, transparent);
+}
+
+.pf-cm-aisle {
+  fill: none;
+  stroke: var(--pf-cm-dim);
+  stroke-width: 1;
 }
 
 .pf-cm-lot {
