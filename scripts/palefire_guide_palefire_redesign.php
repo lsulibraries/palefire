@@ -1756,6 +1756,13 @@ HTML),
 <li>Clicking, tabbing or pressing a key in a band shows everything at once. With Reduce motion on, in the browser or the site’s Settings, nothing moves.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Faculty Fellows in the program year', <<<'HTML'
+<ul>
+<li>The program year in Time in the Archive now has a Faculty Fellows row: applications in May, decisions in June, orientation in August, and the fall meetings from September to December. Like the Summer Project, its dates are outlined until the 2027 dates are announced.</li>
+<li>The months come from the fellowship page’s own history: applications were due May 15 in 2025 and May 14 in 2026, applicants were told by July, and orientation has been four days in mid-August.</li>
+<li>Screen readers hear the row as one sentence, as with the other programs.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
