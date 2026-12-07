@@ -704,7 +704,216 @@
         sortWall(wall, 'plate', false);
         buttons.forEach((button) => button.addEventListener('click', () => sortWall(wall, button.dataset.pfSort, true)));
       }
+      // Readings hang their own way (.pf-exhibit-wall--readings).
+      if (!wall.hasAttribute('data-pf-wall-readings')) {
+        wall.querySelectorAll('.pf-exhibit-wall__list').forEach((list) => {
+          // Marked once here, so phones (not hung) show them whole too.
+          Array.from(list.children).forEach(wallRatio);
+          watchWallRows(list);
+        });
+      }
     });
+  }
+
+  /* ---------------------------------------------------------------------
+   * Wall rows
+   *
+   * From md, a wall's tiles hang in rows of even height that fill the
+   * column, like a line hang in a gallery: each row's frames share a top
+   * and a bottom, and the rows are chosen together (the fewest rows far
+   * from the wall's row height, --pf-wall-row), so no row ends on one
+   * small tile. Each tile gets its width (--pf-w) and its row's height
+   * (--pf-h, which a note stands to), and the list .is-hung;
+   * without the script, or on phones, the flex wrap in _exhibition.scss
+   * hangs them. A row of pictures that can't fill without growing past
+   * half again the row height (one or two alone) stays at that height,
+   * and its last tile's margin (--pf-fill) holds the rest of the row.
+   * Notes (dated events, no picture) stand beside pictures as tall as
+   * their frames, widened where their words need it; notes alone fill
+   * their row as one band (--pf-align).
+   * ------------------------------------------------------------------ */
+
+  // Keep in step with --pf-rl on .pf-exhibit-wall__tile: a picture
+  // narrower or wider than this hangs at the limit, shown whole.
+  const WALL_RATIO_MIN = 0.6;
+  const WALL_RATIO_MAX = 2.2;
+  const wallMd = window.matchMedia('(min-width: 768px)');
+
+  function wallRatio(tile) {
+    const r = parseFloat(tile.style.getPropertyValue('--pf-r')) || 1;
+    // A note is as wide as its words need (palefire.theme): not limited.
+    if (tile.classList.contains('pf-exhibit-wall__tile--note')) {
+      return r;
+    }
+    const held = Math.min(WALL_RATIO_MAX, Math.max(WALL_RATIO_MIN, r));
+    // Shown whole, not cropped, in a frame of the limit's shape.
+    tile.classList.toggle('is-whole', held !== r);
+    return held;
+  }
+
+  // A length custom property (rem or px) in pixels.
+  function cssPx(el, name) {
+    const value = getComputedStyle(el).getPropertyValue(name).trim();
+    const n = parseFloat(value);
+    if (!n) {
+      return 0;
+    }
+    return value.endsWith('rem') ? n * (parseFloat(getComputedStyle(ROOT).fontSize) || 16) : n;
+  }
+
+  function hangWall(list) {
+    const tiles = Array.from(list.children);
+    const width = list.clientWidth;
+    const target = cssPx(list, '--pf-wall-row');
+    const clear = () => {
+      list.classList.remove('is-hung');
+      tiles.forEach((tile) => {
+        tile.style.removeProperty('--pf-w');
+        tile.style.removeProperty('--pf-h');
+        tile.style.removeProperty('--pf-fill');
+        tile.style.removeProperty('--pf-align');
+      });
+    };
+    if (!wallMd.matches || !width || !target || !tiles.length) {
+      clear();
+      return;
+    }
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    const ratios = tiles.map(wallRatio);
+    const note = tiles.map((tile) => tile.classList.contains('pf-exhibit-wall__tile--note'));
+    // A note's width: its ratio (palefire.theme) at the desktop row
+    // height, 15rem, on every screen, so its words wrap as they were set
+    // for. Beside pictures it stands to the row's height, and where its
+    // words would run below the pictures it widens until they fit: their
+    // height at that width (need) times the width is about the area they
+    // take at any width (noteWidth()).
+    const noteRow = 15 * (parseFloat(getComputedStyle(ROOT).fontSize) || 16);
+    const noteW = ratios.map((r, k) => (note[k] ? Math.min(r * noteRow, width) : 0));
+    list.classList.add('is-hung');
+    tiles.forEach((tile, k) => {
+      tile.style.removeProperty('--pf-fill');
+      tile.style.removeProperty('--pf-align');
+      if (note[k]) {
+        tile.style.setProperty('--pf-w', noteW[k].toFixed(2) + 'px');
+        tile.style.setProperty('--pf-h', '0px');
+      }
+    });
+    // A little over the measured area: the padding and rule don't shrink.
+    const area = tiles.map((tile, k) => (note[k] && tile.firstElementChild ? tile.firstElementChild.offsetHeight * noteW[k] * 1.1 : 0));
+    const noteWidth = (k, h) => Math.min(width / 2, Math.max(noteW[k], area[k] / Math.max(h, 1)));
+    const tallest = target * 1.5;
+    // The row from tile i up to j: its height when it fills the column
+    // (half a pixel short, so rounding never wraps a tile), whether it
+    // has a picture, and the height its notes' widths were taken at (at).
+    // The notes widen as the row lowers, so that settles in a few passes,
+    // from above. A row of notes alone shares the width by their own
+    // widths; its "height" is how far they stretch, times the row height,
+    // so it is held and costed as a row of pictures is.
+    const rowFit = (i, j) => {
+      let pictures = false;
+      for (let k = i; k < j; k++) {
+        pictures = pictures || !note[k];
+      }
+      const room = width - 0.5 - gap * (j - i - 1);
+      let sum = 0;
+      for (let k = i; k < j; k++) {
+        sum += note[k] ? (pictures ? 0 : noteW[k] / target) : ratios[k];
+      }
+      if (!pictures) {
+        return { h: room / sum, pictures, at: 0, fits: true };
+      }
+      let h = Infinity;
+      let at = h;
+      for (let pass = 0; pass < 6 && h > 0; pass++) {
+        at = h;
+        let left = room;
+        for (let k = i; k < j; k++) {
+          left -= note[k] ? noteWidth(k, at) : 0;
+        }
+        h = left / sum;
+      }
+      // Each note's words, at its widest, within the row's frames.
+      let fits = true;
+      for (let k = i; k < j; k++) {
+        fits = fits && (!note[k] || area[k] / noteWidth(k, at) <= Math.min(h, tallest) * 1.1);
+      }
+      return { h, pictures, at, fits };
+    };
+    // Each tile's distance from the row height counts, so a crowded row
+    // of small tiles costs as much as it looks. A row of pictures held
+    // short of the column (one or two alone) reads as a gap: it costs
+    // more. Notes alone always fill it, a band of labels across the wall,
+    // which costs less.
+    const cost = (fit, count) => {
+      const d = (Math.min(fit.h, tallest) - target) / target;
+      return count * d * d + (fit.h > tallest ? (fit.pictures ? 1 : 0.5) : 0);
+    };
+    const n = tiles.length;
+    const best = new Array(n + 1).fill(Infinity);
+    const from = new Array(n + 1).fill(0);
+    best[0] = 0;
+    for (let j = 1; j <= n; j++) {
+      for (let i = j - 1; i >= 0; i--) {
+        const fit = rowFit(i, j);
+        // Too many tiles: under 70% of the row height, or past the column.
+        if (!(fit.h >= target * 0.7) && i < j - 1) {
+          break;
+        }
+        // Too low for a note's words: not a row.
+        if (!fit.fits && i < j - 1) {
+          continue;
+        }
+        const total = best[i] + cost(fit, j - i);
+        if (total < best[j]) {
+          best[j] = total;
+          from[j] = i;
+        }
+      }
+    }
+    const rows = [];
+    for (let j = n; j > 0; j = from[j]) {
+      rows.unshift([from[j], j]);
+    }
+    rows.forEach(([i, j]) => {
+      const fit = rowFit(i, j);
+      const h = fit.pictures ? Math.min(fit.h, tallest) : fit.h;
+      let used = gap * (j - i - 1);
+      for (let k = i; k < j; k++) {
+        let w = ratios[k] * h;
+        if (note[k]) {
+          w = fit.pictures ? noteWidth(k, fit.at) : noteW[k] * h / target;
+        }
+        used += w;
+        tiles[k].style.setProperty('--pf-w', w.toFixed(2) + 'px');
+        // Notes alone: as tall as the tallest of them (--pf-align).
+        tiles[k].style.setProperty('--pf-h', (fit.pictures ? h.toFixed(2) : 0) + 'px');
+        if (!fit.pictures) {
+          tiles[k].style.setProperty('--pf-align', 'stretch');
+        }
+      }
+      // A short row keeps the rest of its line, so the next row's first
+      // tile can't climb into it.
+      if (fit.pictures && fit.h > tallest && j < n) {
+        tiles[j - 1].style.setProperty('--pf-fill', Math.max(0, width - used - 1).toFixed(2) + 'px');
+      }
+    });
+  }
+
+  // Hung now, and again when the column's width changes (a resize, a
+  // breakpoint, a page shown) or the tiles are re-sorted (sortWall()).
+  function watchWallRows(list) {
+    hangWall(list);
+    if (!window.ResizeObserver) {
+      window.addEventListener('resize', () => hangWall(list), { passive: true });
+      return;
+    }
+    let last = list.clientWidth;
+    new ResizeObserver(() => {
+      if (list.clientWidth !== last) {
+        last = list.clientWidth;
+        hangWall(list);
+      }
+    }).observe(list);
   }
 
   // How much of a wall's or cover's intro shows folded: about four lines,
@@ -966,7 +1175,10 @@
       ? (a, b) => plate(a) - plate(b) || tiles.indexOf(a) - tiles.indexOf(b)
       : (a, b) => title(a).localeCompare(title(b)));
     wall.querySelectorAll('[data-pf-sort]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pfSort === key ? 'true' : 'false'));
-    const apply = () => list.append(...sorted);
+    const apply = () => {
+      list.append(...sorted);
+      hangWall(list);
+    };
     if (!animate || !canMorph()) {
       apply();
       return;

@@ -7,9 +7,10 @@
 //   (paragraph--exhibit-page.html.twig) hangs as a wall label, read in
 //   place and not a link: a short accent rule, the date in the kicker, the
 //   heading and the words, on the swatch's surface with a hairline. Its
-//   tile is as wide as its words need (--pf-r from the text's length),
-//   as tall as they run, and hangs from the top of its row like a label
-//   beside the pictures.
+//   tile is as wide as its words need (--pf-r from the text's length, at
+//   the wall's row height). Where js/exhibition.js hangs the wall in rows
+//   (from md) it is as tall as its row's frames (--pf-h), so the row
+//   shares one top and one bottom. On phones it takes its words' height.
 //
 // The timeline itself has its own stylesheet (scss/exhibit-timeline.scss).
 
@@ -30,6 +31,11 @@
     max-width: none;
   }
 
+  // Hung in a row of notes alone (js/exhibition.js): as tall as the row.
+  .pf-exhibit-wall__list.is-hung > & {
+    align-self: var(--pf-align, flex-start);
+  }
+
   &:focus-visible .pf-exhibit-note {
     outline: 2px solid var(--pf-exhibit-accent);
     outline-offset: 2px;
@@ -44,6 +50,11 @@
   padding: clamp(1rem, 2.5vw, 1.5rem);
   background: var(--pf-exhibit-surface);
   box-shadow: inset 0 0 0 1px $pf-hairline;
+
+  // Hung (js/exhibition.js): as tall as its row's frames.
+  .pf-exhibit-wall__list.is-hung & {
+    min-height: var(--pf-h);
+  }
 
   // A short accent rule over the date, as on a label.
   &::before {

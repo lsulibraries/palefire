@@ -1612,6 +1612,15 @@ HTML),
 <li>Nothing for editors changes: it is drawn from the dates and galleries the exhibition already has, and a wall’s headings (“The lawsuits, 1946–1953”) name the stretches of time.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Gallery walls hang in even rows', <<<'HTML'
+<ul>
+<li>The pictures on an exhibition wall now hang like a line hang in a gallery: every row is one height and runs the full width, so the tops and bottoms of the frames line up. The rows are chosen together, so a wall no longer ends on one small picture left alone on its row. Integrating LSU shows it best.</li>
+<li>Dated events with no picture (the small labels such as “1951, First Black Graduate”) stand as tall as the pictures beside them, widening a little where their words need it. A few labels in a row together make one band across the wall.</li>
+<li>Very tall or very wide pictures, like a newspaper column, no longer shrink to a sliver with their title a word a line: they hang at a sensible shape and show whole, on a plain plate.</li>
+<li>Every title under a picture takes at most two lines, and a speaker’s name one line, so each row is as deep as the next. The full title and speaker show when the picture is opened.</li>
+<li>Phones keep their layout. Nothing for editors changes.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

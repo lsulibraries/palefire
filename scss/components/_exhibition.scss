@@ -5196,12 +5196,33 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   @include media-breakpoint-up(md) {
     gap: 2.5rem 1.5rem;
   }
+
+  // Hung in rows of even height by js/exhibition.js (hangWall()): each
+  // tile is the width it was given, and a short row's last tile holds the
+  // rest of its line. The last row fills like the others.
+  &.is-hung {
+    &::after {
+      content: none;
+    }
+
+    > .pf-exhibit-wall__tile {
+      flex: 0 0 var(--pf-w);
+      max-width: none;
+      margin-inline-end: var(--pf-fill, 0px);
+    }
+  }
 }
 
+// --pf-rl: the tile's shape on the wall. A picture narrower than 0.6 or
+// wider than 2.2 (a newspaper column, a panorama) hangs at the limit and
+// shows whole on the surface (.pf-exhibit-wall__img below), so it is never
+// a sliver with its label a word a line. Keep in step with WALL_RATIO_MIN
+// and WALL_RATIO_MAX in js/exhibition.js. A note keeps its own ratio.
 .pf-exhibit-wall__tile {
-  flex: var(--pf-r) 1 calc(var(--pf-r) * var(--pf-wall-row));
+  --pf-rl: clamp(0.6, var(--pf-r), 2.2);
+  flex: var(--pf-rl) 1 calc(var(--pf-rl) * var(--pf-wall-row));
   min-width: 0;
-  max-width: calc(var(--pf-r) * var(--pf-wall-row) * 1.75);
+  max-width: calc(var(--pf-rl) * var(--pf-wall-row) * 1.75);
 
   // Phones: a photograph alone on its row fills it (the 1.75 cap left a
   // 1.4 one 20px short of a 353px column). Held to 60% of the screen's
@@ -5211,7 +5232,7 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   // a line; it takes the next row instead.
   @include media-breakpoint-down(md) {
     min-width: min(100%, 7.5rem);
-    max-width: max(min(100%, 7.5rem), calc(var(--pf-r) * 60svh));
+    max-width: max(min(100%, 7.5rem), calc(var(--pf-rl) * 60svh));
   }
 
   @include pf-exhibit-motion {
@@ -5240,7 +5261,7 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
 .pf-exhibit-wall__frame {
   position: relative;
   display: block;
-  aspect-ratio: var(--pf-r);
+  aspect-ratio: var(--pf-rl, var(--pf-r));
   overflow: hidden;
   background: var(--pf-exhibit-surface);
   // Back to full only after a pause, so moving across the gap between two
@@ -5260,6 +5281,14 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   width: 100%;
   height: 100%;
   object-fit: cover;
+
+  // A picture --pf-rl held to the limit (js/exhibition.js marks it):
+  // whole, on the surface. The height again, over .pf-section img's auto,
+  // which elsewhere matches the frame anyway.
+  .pf-exhibit-wall__tile.is-whole & {
+    height: 100%;
+    object-fit: contain;
+  }
 }
 
 // A drawing's proof crossfades in on hover and focus.
@@ -5295,21 +5324,30 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   outline-offset: 4px;
 }
 
+// Every label keeps room for a two-line title and its tag line, so each
+// row of the wall is as deep as the next and the rows keep one rhythm.
 .pf-exhibit-wall__label {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 0.75rem;
   min-width: 0;
+  min-height: calc(0.5rem + 2 * 1.3 * 0.9375rem + 0.25rem + 1.5 * var(--pf-mono-label));
   padding-top: 0.5rem;
   border-top: 1px solid $pf-hairline;
 }
 
 // A long word in a narrow tile hyphenates, or breaks, rather than running
-// past the tile and widening the page.
+// past the tile and widening the page. Two lines at most; the object view
+// has the whole title.
 .pf-exhibit-wall__name {
+  display: -webkit-box;
   min-width: 0;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   font-size: 0.9375rem;
   line-height: 1.3;
   overflow-wrap: break-word;
@@ -5327,13 +5365,15 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   }
 }
 
-// A clip's speaker: its own line under the title, wrapping, so a long name
-// ("Judy Montgomery-Gauthia and Elaine Robinson") never widens the tile.
+// A clip's speaker: its own line under the title, one line, so a long
+// name ("Judy Montgomery-Gauthia and Elaine Robinson") never widens the
+// tile or deepens its row: it ends in an ellipsis (the link still reads
+// it whole, and the object view shows it).
 .pf-exhibit-wall__tag--speaker {
   flex: 1 1 100%;
   min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 // A person's picture is from their own book (tile.book): "from" and the
