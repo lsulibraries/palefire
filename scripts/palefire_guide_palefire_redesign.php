@@ -1671,6 +1671,14 @@ HTML),
 <li>Parking lots read more clearly: their dots are a little stronger, and their driving aisles are drawn as thin lines. No new names were added to the map.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: Marks for sound, pictures and words', <<<'HTML'
+<ul>
+<li>Every label’s band now opens with a small mark for what the tile is: a gold sound wave for an oral history clip, a picture for a photograph or document, and lines of text for a note or text plate. A clip with a photo now shows it is a clip before it is opened. The wave moves once when the tile is pointed at or focused, unless reduced motion is on.</li>
+<li>The fact at the right of the band sits on a small chip. A filled chip says how long something takes: a clip’s listening time or a text’s reading time. A chip with only an outline says when it is from: a year, a span of years or life dates.</li>
+<li>The band keeps only the fine rule beneath it; the picture’s edge closes it above.</li>
+<li>Dated events without a picture keep the same text size however wide they hang, so they never stand taller than the pictures in their row.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

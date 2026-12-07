@@ -289,6 +289,16 @@
         <ul class="pf-exhibit-wall__list">
           {% for tile in group.tiles %}
             {% set image = tile.images|first %}
+            {# Each band opens with its tile's format, drawn small: a clip's
+               sound wave in the accent (it moves once on hover), else a
+               picture or a paragraph, muted. #}
+            {% if tile.audio %}
+              {% set mark %}<svg class="pf-exhibit-wall__mark pf-exhibit-wall__mark--audio" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x="0" y="3.5" width="2" height="4" rx="1"/><rect x="3" y="1" width="2" height="9" rx="1"/><rect x="6" y="0" width="2" height="11" rx="1"/><rect x="9" y="2" width="2" height="7" rx="1"/><rect x="12" y="3.5" width="2" height="4" rx="1"/></svg>{% endset %}
+            {% elseif image %}
+              {% set mark %}<svg class="pf-exhibit-wall__mark" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="12.5" height="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 9 5.5 5.25l2.25 2.5L9.5 6l2 3z" fill="currentColor"/><circle cx="9.75" cy="3.6" r="1.15" fill="currentColor"/></svg>{% endset %}
+            {% else %}
+              {% set mark %}<svg class="pf-exhibit-wall__mark" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><path d="M0 .75h14M0 3.92h14M0 7.08h14M0 10.25h9" stroke="currentColor" stroke-width="1.5"/></svg>{% endset %}
+            {% endif %}
             {% if tile.note %}
               {# A dated event with no picture or clip: its words on a
                  plate set as a text plate's ("Event" over the rule), read
@@ -305,7 +315,7 @@
                   {% endif %}
                 </div>
                 <div class="pf-exhibit-wall__label">
-                  <p class="pf-exhibit-wall__meta"><time class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when" datetime="{{ tile.note.iso }}">{{ tile.note.label }}</time></p>
+                  <p class="pf-exhibit-wall__meta">{{ mark }}<time class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when" datetime="{{ tile.note.iso }}">{{ tile.note.label }}</time></p>
                   <p class="pf-exhibit-wall__name">{{ tile.title }}</p>
                 </div>
               </li>
@@ -332,8 +342,10 @@
                     </span>
                   {% elseif not image %}
                     {# A clip with no picture: an audio plate, set like a
-                       text plate, "Audio" and its year over the rule and
-                       its summary (else its title) large. The reel is the
+                       text plate, "Audio" and its year over the rule (as a
+                       note's "Event") and its summary (else its title)
+                       large; the band's sound wave marks it as a clip, as
+                       on a clip with a picture. The reel is the
                        object view's stage's (js/exhibition.js copies it
                        there); hidden on the wall. #}
                     <span class="pf-exhibit-plate pf-exhibit-plate--text pf-exhibit-plate--audio" aria-hidden="true">
@@ -358,18 +370,22 @@
                 <span class="pf-exhibit-wall__label">
                   {# Every tile's facts in a band between two hairlines,
                      straight under its frame, so the bands of a row share
-                     one line whatever its titles do: who at the left (a
-                     clip's speaker, which gives way with an ellipsis), and
-                     when or how long at the right (a clip's listening
-                     time, a picture's year, a life's dates, a text plate's
-                     reading time, a plate number). A tile with no facts
-                     keeps the empty band. Its title below. #}
+                     one line whatever its titles do: its format mark and
+                     who at the left (a clip's speaker, which gives way with
+                     an ellipsis), and when or how long at the right on a
+                     chip: how long (a clip's listening time, a text
+                     plate's reading time) filled, when (a picture's year,
+                     a life's dates, a plate number) hollow. Its title
+                     below. #}
                   {% set who = tile.audio ? tile.tag %}
                   {% set when = not tile.audio ? tile.tag %}
                   <span class="pf-exhibit-wall__meta">
+                    {{ mark }}
                     {% if who %}<span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--speaker">{{ who }}</span>{% endif %}
                     {% if tile.length %}
-                      <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when"><span class="visually-hidden">{{ 'Listening time'|t }} </span>{{ tile.length }}</span>
+                      <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when pf-exhibit-wall__tag--long"><span class="visually-hidden">{{ 'Audio, listening time'|t }} </span>{{ tile.length }}</span>
+                    {% elseif when and tile.text %}
+                      <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when pf-exhibit-wall__tag--long"><span class="visually-hidden">{{ 'Reading time'|t }} </span>{{ when }}</span>
                     {% elseif when %}
                       <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when">{{ when }}</span>
                     {% elseif tile.plate %}

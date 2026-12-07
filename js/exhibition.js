@@ -832,10 +832,11 @@
         }
         h = left / sum;
       }
-      // Each note's words, at its widest, within the row's frames.
+      // Each note's words, at its widest, within the row's frames, so
+      // its label's band stands on the row's line.
       let fits = true;
       for (let k = i; k < j; k++) {
-        fits = fits && (!note[k] || area[k] / noteWidth(k, at) <= Math.min(h, tallest) * 1.1);
+        fits = fits && (!note[k] || area[k] / noteWidth(k, at) <= Math.min(h, tallest));
       }
       return { h, pictures, at, fits };
     };

@@ -65,7 +65,10 @@
   flex-direction: column;
   gap: .75em;
   width: 100%;
-  padding: min(10%, 3rem) min(9%, 2.75rem);
+  // About a plate's margins at a tile's width, but by the screen, not the
+  // note's own width, so a note widened to fit its row (js/exhibition.js)
+  // gets no deeper margins.
+  padding: clamp(1.25rem, 1.8vw, 1.75rem) clamp(1.125rem, 1.6vw, 1.5rem);
   background: var(--pf-exhibit-surface);
   color: var(--bs-heading-color, var(--bs-body-color));
 
@@ -85,9 +88,11 @@
   line-height: 1.55;
 
   // A sentence or two (palefire.theme, note.short): set large, as a text
-  // plate's words.
+  // plate's words, but by the screen, not the note's width: the wall
+  // (js/exhibition.js) widens a note until its words fit its row, which
+  // only works if wider words don't grow.
   .pf-exhibit-note--short > & {
-    font-size: clamp(.875rem, 7.5cqw, 1.75rem);
+    font-size: clamp(.875rem, .65rem + .3vw, 1.0625rem);
     line-height: 1.25;
     letter-spacing: -0.01em;
     text-wrap: pretty;
