@@ -350,7 +350,15 @@
                 </span>
                 <span class="pf-exhibit-wall__label">
                   <span class="pf-exhibit-wall__name">{{ tile.title }}</span>
-                  {% if tile.tag %}
+                  {% if tile.length %}
+                    {# A clip: its speaker and listening time on one line
+                       under the title; a long speaker ends in an ellipsis,
+                       never the time. #}
+                    <span class="pf-exhibit-wall__meta">
+                      {% if tile.tag %}<span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--speaker">{{ tile.tag }}</span>{% endif %}
+                      <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--length"><span class="visually-hidden">{{ 'Listening time'|t }} </span>{{ tile.length }}</span>
+                    </span>
+                  {% elseif tile.tag %}
                     {# A clip's speaker can be long: it wraps on its own line. #}
                     <span class="pf-exhibit-wall__tag{{ tile.audio ? ' pf-exhibit-wall__tag--speaker' }}">{{ tile.tag }}</span>
                   {% elseif tile.plate %}

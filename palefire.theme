@@ -5878,6 +5878,7 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
     $caption_html = '';
     $speaker = NULL;
     $year = NULL;
+    $length = NULL;
     $pages = 0;
     foreach ($entry->get('field_guide_blocks')->referencedEntities() as $block) {
       if ($speaker === NULL && $block->bundle() === 'exhibit_audio' && $block->isPublished()) {
@@ -5885,6 +5886,7 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
         $speaker = trim((string) preg_replace('/,?\s*interviewed\b.*$/i', '', $credit));
         // "…, interviewed by Doug Mungin, 2015": the year that ends it.
         $year = preg_match('/\b(1[89]\d\d|20\d\d)\W*$/', $credit, $m) ? $m[1] : NULL;
+        $length = _palefire_exhibit_clip_length($block);
       }
     }
     foreach ($entry->get('field_guide_blocks')->referencedEntities() as $block) {
@@ -6021,6 +6023,8 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       // The years a life spans, for a wall of lives' facts.
       'years' => $life ? ($life['life'] ?: trim((string) $entry->get('field_block_title')->value)) : '',
       'year' => $year,
+      // A clip's listening time ("2:14"), from its transcript's timings.
+      'length' => $length,
       'pages' => $pages,
       // A note (a dated event with no picture) is as wide as its words
       // need beside the row's photographs: 1 to 3 rows' heights.
@@ -6139,6 +6143,40 @@ function _palefire_exhibit_summary(ParagraphInterface $entry): string {
     return preg_replace('/[\s,;:]+\S*$/u', '', $cut) . '…';
   }
   return '';
+}
+
+/**
+ * A clip's listening time, as "2:14" (or "1:02:05"), or NULL.
+ *
+ * Read from the end of the WebVTT file beside the clip (the same file
+ * palefire_preprocess_paragraph__exhibit_audio() times the transcript
+ * with): its last cue's end, so a moment of silence at the very end is not
+ * counted. NULL for a clip with no timings. Reads only the file's last 4 KB.
+ */
+function _palefire_exhibit_clip_length(ParagraphInterface $clip): ?string {
+  $file = $clip->hasField('field_audio_file') ? $clip->get('field_audio_file')->entity : NULL;
+  $uri = $file ? preg_replace('/\.[^.\/]+$/', '.vtt', $file->getFileUri()) : NULL;
+  if (!$uri || !file_exists($uri) || !($handle = @fopen($uri, 'rb'))) {
+    return NULL;
+  }
+  $size = (int) @filesize($uri);
+  if ($size > 4096) {
+    fseek($handle, $size - 4096);
+  }
+  $tail = (string) fread($handle, 4096);
+  fclose($handle);
+  if (!preg_match_all('/-->\s*(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d+)/', $tail, $m, PREG_SET_ORDER)) {
+    return NULL;
+  }
+  $last = end($m);
+  // Rounded up: the clip runs on a moment past its last words.
+  $seconds = (int) $last[1] * 3600 + (int) $last[2] * 60 + (int) $last[3] + ((int) $last[4] > 0 ? 1 : 0);
+  if ($seconds < 1) {
+    return NULL;
+  }
+  $hours = intdiv($seconds, 3600);
+  $minutes = intdiv($seconds % 3600, 60);
+  return $hours ? sprintf('%d:%02d:%02d', $hours, $minutes, $seconds % 60) : sprintf('%d:%02d', $minutes, $seconds % 60);
 }
 
 /**

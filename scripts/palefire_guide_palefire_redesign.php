@@ -1629,6 +1629,13 @@ HTML),
 <li>Editors can change what a clip’s plate says with the entry’s Summary field.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: How long each clip runs', <<<'HTML'
+<ul>
+<li>Every oral history clip on an exhibition wall now shows how long it runs, such as 2:14, at the end of the line with the speaker’s name, so visitors can tell a quick listen from a long one before they press play.</li>
+<li>The time comes from the clip’s transcript timings, so nothing extra loads. A clip without a timings file shows its speaker only.</li>
+<li>Photographs and documents don’t get an equivalent: a size or file type means little to a visitor, and the labels already line up.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
