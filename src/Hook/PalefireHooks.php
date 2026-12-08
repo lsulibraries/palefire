@@ -110,6 +110,16 @@ class PalefireHooks {
   public const NOT_FOUND_PREVIEW = '/v2/404';
 
   /**
+   * The exhibition counting rules' version (exhibitionTallies()).
+   *
+   * The counts are kept in the key-value store, which a cache clear does
+   * not empty: raise this number whenever what exhibitionTallies() counts
+   * changes, so every exhibition is counted again. To recount by hand:
+   * drush php:eval "\Drupal::keyValue('palefire.exhibit_tally')->deleteAll();"
+   */
+  private const EXHIBIT_TALLY_VERSION = 1;
+
+  /**
    * LibCal location the mobile dock shows when a page has no
    * field_hours_location: Hill Memorial Library.
    */
@@ -1390,8 +1400,9 @@ class PalefireHooks {
    *
    * Counts the published Exhibition: Audio blocks in its galleries and their
    * entries. Each clip's length comes from its own file (an M4A's movie
-   * header), so nobody types it in. Kept in the cache per node and last
-   * change, so a page of cards reads each file once, until an edit.
+   * header), so nobody types it in. Kept per node and last change
+   * (exhibitionTallies()), so a page of cards reads each file once, until
+   * an edit.
    *
    * @return array{count: int, total: ?array, average: ?array}
    *   The count, and the total and average lengths (text and an ISO 8601
@@ -1438,11 +1449,12 @@ class PalefireHooks {
   }
 
   /**
-   * One walk through an exhibition's published blocks, cached.
+   * One walk through an exhibition's published blocks, kept.
    *
    * Clips (and the lengths read from their files), images and words, kept
-   * in the cache per node and last change, so a page of cards reads each
-   * file once, until an edit, and the card's two calls share one walk.
+   * in the key-value store per node and last change (exhibitionTallies()),
+   * so a page of cards reads each file once, until an edit or a new
+   * EXHIBIT_TALLY_VERSION, and the card's two calls share one walk.
    *
    * @return array{count: int, timed: int, seconds: float, images: int, words: int}
    */
@@ -1483,12 +1495,21 @@ class PalefireHooks {
     if (!$cids) {
       return $result;
     }
-    $bin = \Drupal::cache();
-    $keys = array_keys($cids);
-    foreach ($bin->getMultiple($keys) as $cid => $hit) {
-      $memo[$cid] = $hit->data;
-      $result[$cids[$cid]->id()] = $hit->data;
-      unset($cids[$cid]);
+    // Kept in the key-value store, not the cache, so a drush cr does not
+    // throw them away: recounting every exhibition after each deploy took
+    // the first visitor to a page of cards 1.5 s. One entry per exhibition
+    // (and language), overwritten when its last change or
+    // EXHIBIT_TALLY_VERSION differs, so an edit recounts that one only.
+    $store = \Drupal::keyValue('palefire.exhibit_tally');
+    $key = fn (NodeInterface $node): string => $node->id() . ':' . $node->language()->getId();
+    $stored = $store->getMultiple(array_map($key, array_values($cids)));
+    foreach ($cids as $cid => $node) {
+      $hit = $stored[$key($node)] ?? NULL;
+      if (is_array($hit) && ($hit['version'] ?? NULL) === self::EXHIBIT_TALLY_VERSION && ($hit['changed'] ?? NULL) === (int) $node->getChangedTime() && is_array($hit['tally'] ?? NULL)) {
+        $memo[$cid] = $hit['tally'];
+        $result[$node->id()] = $hit['tally'];
+        unset($cids[$cid]);
+      }
     }
     if (!$cids) {
       return $result;
@@ -1593,11 +1614,17 @@ class PalefireHooks {
         }
       }
     }
+    $save = [];
     foreach ($cids as $cid => $node) {
-      $bin->set($cid, $found[$cid], Cache::PERMANENT, ['node:' . $node->id()]);
+      $save[$key($node)] = [
+        'version' => self::EXHIBIT_TALLY_VERSION,
+        'changed' => (int) $node->getChangedTime(),
+        'tally' => $found[$cid],
+      ];
       $memo[$cid] = $found[$cid];
       $result[$node->id()] = $found[$cid];
     }
+    $store->setMultiple($save);
     return $result;
   }
 

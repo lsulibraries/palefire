@@ -136,6 +136,7 @@ after numbers below.
 | One batch per depth for all exhibitions (`exhibitionTallies()`) | carousel 2.1 s, 3,036 q; build 5.4 s | carousel 1.4 s, 2,046 q; build 4.3 s |
 | Tag checksums preloaded, wrong tag `paragraph:<id>` | carousel 2.1 s, 3,053 q (no change) | carousel 1.5 s, 2,049 q (no change) |
 | Tag checksums preloaded, `paragraph:<id>:revisions` | carousel 1.5 s, 343 q; build 5.6 s | carousel 1.4 s, 351 q; build 3.5 s |
+| Counts in key-value store `palefire.exhibit_tally` (survive `drush cr`) | to measure | to measure |
 
 Why the 3,000 remained: Drupal 11 caches loaded revisions
 (`setPersistentRevisionCache()`), each entry tagged `paragraph:<id>:revisions` (not `paragraph:<id>`: a
@@ -159,10 +160,11 @@ After the fixes, a first build after a cache clear is about 3.5-5.6 s in the
 CLI and 2.8 s for a real visit to /v2/special. Remaining, largest first:
 
 - Exhibitions carousel, ~1.4-1.5 s with only ~350 queries: PHP time to load
-  and cache about 2,700 paragraph revisions for the counts. Two ways to cut
-  it, both needing a decision: keep the counts somewhere a cache clear does
-  not empty (key_value, keyed by node and its changed time), or count with
-  direct SQL on the field tables instead of loading paragraphs.
+  and cache about 2,700 paragraph revisions for the counts. Chosen fix: the
+  counts live in the key-value store `palefire.exhibit_tally`, keyed by node
+  and checked against its changed time and `EXHIBIT_TALLY_VERSION`, so a
+  cache clear no longer recounts them. Direct SQL counting was the
+  alternative (always fresh, but a rewrite tied to table names).
 - Landing hero, ~0.9-1.3 s, 325-430 queries spread over many lines; the
   largest is palefire.theme:2405 (`PathValidator::getUrl()` per link, ~50
   queries).
