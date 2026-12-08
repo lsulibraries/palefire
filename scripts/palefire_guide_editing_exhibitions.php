@@ -187,7 +187,7 @@ $sections[] = ['title' => 'The title page', 'blocks' => [
     ['Title page label', '<p>The small word over the title. Leave it empty for “Exhibition”. A program page might use “Fellowship” or “Research grant”.</p>'],
     ['Exhibition subtitle', '<p>The line under the title.</p>'],
     ['Exhibition title style', '<p>The typeface of the title: <strong>Serif</strong> (Playfair Display, an art-book display face) or <strong>Sans</strong> (the site’s own display type, plain and documentary). Empty means Serif.</p>'],
-    ['Exhibition title image', '<p>The picture the title page opens on. It is also the exhibition’s picture on the Exhibitions page and in cards elsewhere on the site. Choose a picture that still reads when cropped wide. Its alt text comes from the media item, so describe what it shows there.</p>'],
+    ['Title image', '<p>The picture the title page opens on. It is also the exhibition’s picture on the Exhibitions page, and on cards elsewhere on the site unless Card picture (further down the form) has one of its own. Choose a picture that still reads when cropped wide. Its alt text comes from the media item, so describe what it shows there.</p>'],
     ['Frame the cover', '<p>Turn this on when the title image looks soft blown up to fill the screen: it is shown whole, at its own scale, over a blurred wash of itself.</p>'],
     ['Key facts', '<p>One fact per line as “Label: value”, e.g. “Curated by: Special Collections”. They show in a row on the title page. Three or four read best.</p>'],
     ['Main button', '<p>An optional button on the title page, e.g. to an application form on a program page. Most exhibitions leave it empty.</p>'],

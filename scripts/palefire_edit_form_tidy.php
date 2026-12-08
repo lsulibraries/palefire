@@ -127,7 +127,7 @@ $fields = [
     'Sections',
     'The page\'s sections, top to bottom. Drag a row to move it; Edit opens it. Add new ones with the button under the list.',
   ],
-  'field_image_cover' => ['Cover image', NULL],
+  'field_image_cover' => ['Card picture', NULL],
   'field_authorized_editors' => [
     'Authorized editors',
     'Staff who can edit this page.',

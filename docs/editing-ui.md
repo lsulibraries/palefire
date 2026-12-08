@@ -143,7 +143,8 @@ before retiring them.
 | "New exhibition" link that opens the form with Mode set (gin_ui_mods) | idea |
 | Dark Gin screenshots in the guide, chosen from the editor's saved Gin setting | idea |
 | Screenshots for Display and Add Block in the guide | to do |
-| Help text and labels (see below) | planned |
+| Help text and labels on the page form (see below): `scripts/palefire_modular_help_text.php` | script written 2026-12-08; run on production, then retake screenshot 02 |
+| Help text on the exhibition paragraph types | to do |
 
 ## Help text plan
 
@@ -196,6 +197,22 @@ Then the same pass on the exhibition paragraph types (Gallery, Entry,
 Image, Image group, Audio, Reading, Catalogue record), whose help is
 mostly good but long.
 
+### The script
+
+`scripts/palefire_modular_help_text.php` does the page-form rows above in
+one pass (dry run by default, `-- apply=1` saves). It changes labels and
+help text only. Explicit rewrites: Mode (built from the field's own values,
+so Location appears once that mode exists), Intro text, Category, Title
+image, the five cover label fields, Card picture, Map display. General
+rules on every other field: the mode prefixes go ("…only, when Featured:"
+becomes "When Featured:"), "(optional)" leaves labels, straight quotes
+turn typographic in help without HTML. Not in it: hiding
+`field_exhibit_physical` and `field_html_elements`, and the Featured
+dependency rule (UI steps).
+
+`palefire_edit_form_tidy.php` also sets the Card picture label (it
+overwrites labels on re-run), so it now says "Card picture" too.
+
 ### Order and how
 
 1. Exhibition fields, as their groups are built (Title page, Cover label
@@ -226,3 +243,7 @@ screenshot that shows a changed label, and log it here.
   medium, record link). It follows Title page's rule: hidden for every mode
   but Exhibition on a new page; on British Voices it shows, closed, with its
   four filled fields. Help text plan written.
+- **2026-12-08:** Help text script written
+  (`scripts/palefire_modular_help_text.php`); the Editing Exhibitions guide
+  says "Title image" and mentions Card picture. Screenshot 02 still shows
+  "Title page label (optional)": retake it after the script runs.

@@ -1849,6 +1849,7 @@ HTML),
 <ul>
 <li>A new guide, Editing Exhibitions: A Walkthrough, takes new content editors through an online exhibition: how it is put together, creating one, the title page, galleries and what goes in them, the Exhibitions page, accessibility, and what to check before publishing. Screenshots of the editing form, with the parts to look at numbered and outlined, sit beside the steps; select one to see it full screen.</li>
 <li>The exhibition editing form now starts with Mode, Title and Intro, and the title page fields (label, subtitle, title style, title image, key facts, credit line, year and the rest) sit together in one Title page group instead of being spread down the form. The group appears only when Mode is Exhibition, so other kinds of page no longer show those fields. Inside it, the five fields of the title image’s label sit in their own Cover label group, closed until you open it.</li>
+<li>The help under each field on that form was rewritten. Mode now explains all of its choices, the two pictures have clear names (Title image for the title page, Card picture for cards and lists), and notes like “Exhibition pages only” are gone, since the form now shows each kind of page only its own fields.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Shorter phrases in the oral history read-along', <<<'HTML'
