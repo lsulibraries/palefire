@@ -136,7 +136,7 @@ after numbers below.
 | One batch per depth for all exhibitions (`exhibitionTallies()`) | carousel 2.1 s, 3,036 q; build 5.4 s | carousel 1.4 s, 2,046 q; build 4.3 s |
 | Tag checksums preloaded, wrong tag `paragraph:<id>` | carousel 2.1 s, 3,053 q (no change) | carousel 1.5 s, 2,049 q (no change) |
 | Tag checksums preloaded, `paragraph:<id>:revisions` | carousel 1.5 s, 343 q; build 5.6 s | carousel 1.4 s, 351 q; build 3.5 s |
-| Counts in key-value store `palefire.exhibit_tally` (survive `drush cr`) | to measure | to measure |
+| Counts in key-value store `palefire.exhibit_tally` (survive `drush cr`), counts already stored | carousel 0.23 s, 268 q; build 4.5 s | (first count of its exhibitions: 1.3 s) |
 
 Why the 3,000 remained: Drupal 11 caches loaded revisions
 (`setPersistentRevisionCache()`), each entry tagged `paragraph:<id>:revisions` (not `paragraph:<id>`: a
@@ -156,10 +156,10 @@ times were partial.
 
 ## What is left (2026-12-08)
 
-After the fixes, a first build after a cache clear is about 3.5-5.6 s in the
-CLI and 2.8 s for a real visit to /v2/special. Remaining, largest first:
+After the fixes, a real first visit to /v2/special after a cache clear is
+1.7 s (from 8.9 s). Remaining, largest first:
 
-- Exhibitions carousel, ~1.4-1.5 s with only ~350 queries: PHP time to load
+- (Done) Exhibitions carousel, ~1.4-1.5 s with only ~350 queries: PHP time to load
   and cache about 2,700 paragraph revisions for the counts. Chosen fix: the
   counts live in the key-value store `palefire.exhibit_tally`, keyed by node
   and checked against its changed time and `EXHIBIT_TALLY_VERSION`, so a
@@ -204,3 +204,5 @@ saved HTML with Python (`py`).
 | 2026-12-08 10:54 | both | next visit | 0.06-0.08 s | page HIT |
 | 2026-12-08 11:14 | /v2/special | first visit after a cache clear, all fixes live | 2.8 s | MISS/MISS (was 8.9 s) |
 | 2026-12-08 11:14 | /v2/special | next visit | 0.085 s | page HIT |
+| 2026-12-08 11:27 | /v2/special | first visit after a cache clear, counts kept | 1.7 s | MISS/MISS (8.9 s at 10:54) |
+| 2026-12-08 11:27 | /v2/oralhistory | first visit after the profiler had built it with `?pfperf=` | 0.83 s | MISS/MISS, sections partly cached, not a clean cold number |
