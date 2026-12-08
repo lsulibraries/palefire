@@ -80,15 +80,15 @@ $label_bundles = [
 $fields = [
   'field_section_title' => [
     'Heading',
-    'The section\'s heading, also listed under "On this page". A few words.',
+    'The section’s heading, also listed under “On this page”. A few words.',
   ],
   'field_section_anchor' => [
-    'Link name (optional)',
-    'Ends a link straight to this section: "visit" makes /special#visit. Lowercase letters, numbers and hyphens. Blank makes one from the heading.',
+    'Link name',
+    'Ends a link straight to this section: “visit” makes /special#visit. Lowercase letters, numbers and hyphens. Blank makes one from the heading.',
   ],
   'field_section_toc_hide' => [
-    'Leave out of "On this page"',
-    'Tick to keep this section out of the page\'s list of sections.',
+    'Leave out of “On this page”',
+    'Tick to keep this section out of the page’s list of sections.',
   ],
   'field_section_height' => [
     'Height',
@@ -99,8 +99,8 @@ $fields = [
     'The page settles on this section as visitors scroll to it. Best on sections that fill the screen.',
   ],
   'field_section_bg' => [
-    'Background image (optional)',
-    NULL,
+    'Background image',
+    'A picture behind the whole section, filling it. Leave empty for the page color.',
   ],
   'field_bg_videos' => [
     'Background video',
@@ -108,24 +108,36 @@ $fields = [
   ],
   'field_bg_poster' => [
     'Background still image',
-    'Shown while the video loads, and in its place when it can\'t play.',
+    'Shown while the video loads, and in its place when it can’t play.',
   ],
   'field_bento_hide_lead' => [
     'Hide lead panel',
     'Leave out the title and intro panel so the building map opens the section. Only used when a building map is added; the page title stays for screen readers.',
   ],
-  'field_quick_guide_title' => ['Quick guide heading', NULL],
-  'field_quick_guide_intro' => ['Quick guide text', NULL],
-  'field_quick_guide_link' => ['Quick guide link', NULL],
-  'field_hero_banners' => ['Banners', NULL],
+  'field_quick_guide_title' => [
+    'Quick guide heading',
+    'The quick guide’s heading, also its line in the contents. Empty uses the built-in heading.',
+  ],
+  'field_quick_guide_intro' => [
+    'Quick guide text',
+    'The line under the quick guide’s heading. Empty uses the built-in text.',
+  ],
+  'field_quick_guide_link' => [
+    'Quick guide link',
+    'The full guide. Its link text, if any, replaces “Full guide”.',
+  ],
+  'field_hero_banners' => [
+    'Banners',
+    'Up to five pages or tiles shown as tall banners under the search, each with its title, card picture and Category label. Drag to reorder.',
+  ],
   'field_tiles' => [
     'Cards',
-    'Tiles or Modular pages, in the order shown; drag to reorder. Each card uses the item\'s title, cover image and Category terms, and links to it. Unpublished items are left out.',
+    'Tiles or Modular pages, in the order shown; drag to reorder. Each card uses the item’s title, card picture and Category terms, and links to it. Unpublished items are left out.',
     ['paragraph.tile_showcase'],
   ],
   'field_scroll_section' => [
     'Sections',
-    'The page\'s sections, top to bottom. Drag a row to move it; Edit opens it. Add new ones with the button under the list.',
+    'The page’s sections, top to bottom. Drag a row to move it; Edit opens it. Add new ones with the button under the list.',
   ],
   'field_image_cover' => ['Card picture', NULL],
   'field_authorized_editors' => [
@@ -134,15 +146,16 @@ $fields = [
   ],
   'field_tile_eyebrow' => [
     'Kicker',
-    'The small line above the heading, e.g. "Teaching & Research". Optional.',
+    'The small line above the heading, e.g. “Teaching & Research”.',
   ],
   'field_tile_lede' => [
     'Intro',
-    'One or two sentences under the heading. Optional.',
+    'One or two sentences under the heading.',
   ],
   'field_tile_link' => [
     'Link',
-    'An optional link after the cards. Its text should say where it goes, e.g. "Ask about a program".',
+    'An optional link after the cards. Its text should say where it goes, e.g. “Ask about a program”.',
+    ['paragraph.tile_showcase'],
   ],
   'field_hero_tiles' => [
     'Hero tiles',
@@ -150,15 +163,15 @@ $fields = [
   ],
   'field_hero_tile_page' => [
     'Page',
-    'The tile shows this page\'s title, intro and background poster, and links to it.',
+    'The tile shows this page’s title, intro and background poster, and links to it.',
   ],
   'field_hero_tile_label' => [
     'Label',
-    'The small line above the title, e.g. "Exhibition" or "Guide". Optional.',
+    'The small line above the title, e.g. “Exhibition” or “Guide”.',
   ],
   'field_hero_tile_when' => [
     'Dates',
-    'Under the title, e.g. "Sep 1 – Dec 19, 2026" or "On view · Permanent". Optional.',
+    'Under the title, e.g. “Sep 1 – Dec 19, 2026” or “On view · Permanent”.',
   ],
   'field_landing_blog_category' => [
     'Blog categories',
@@ -175,6 +188,8 @@ $layouts = [
   'index' => ['Index (numbered list)', 'Index: numbered rows with each item\'s note, no pictures.'],
   'ledger' => ['Ledger (rows by category)', 'Ledger: rows grouped under their Category labels, beside the heading.'],
   'ask' => ['Ask (FAQs and a question form)', 'Ask: Special Collections FAQs and a question form; Cards is not used.'],
+  'covers' => ['Covers (books, from Publications)', 'Covers: book covers from Publications, in order; Cards is not used.'],
+  'fellows' => ['Faculty Fellows', 'Faculty Fellows: every fellow by cohort, from the theme’s data file; Cards is not used.'],
 ];
 
 // Paragraphs widget settings for a short, re-orderable form.

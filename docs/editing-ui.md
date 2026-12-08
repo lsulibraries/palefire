@@ -84,6 +84,26 @@ each once its field is inside a group with its own rule.
 Every grouped field among these is now redundant: its group hides it. The
 only visible effect left is that Card picture is hidden on guides.
 
+### Section forms (Paragraphs)
+
+Each section type's own form puts its main content first and folds the
+settings into closed Details groups (Manage form display of the paragraph
+type: `/admin/structure/paragraphs_type/<type>/form-display`). No
+dependency rules inside sections yet.
+
+| Section type | Open | Closed groups |
+|---|---|---|
+| Landing hero (`landing_hero`) | Hero tiles, Banners | Background (video, still), Quick guide (heading, text, link), Building map (map, hide lead panel), Blog (categories), Options (spotlight, contents in the column, video) |
+| Content section (`tile_showcase`) | Heading, Layout, Cards | Intro and link (kicker, intro, link), Publications, Section options (height, snap, background image) |
+| News and events (`news_events`) | Heading | Intro and link, Blog, Section options. Cards hidden from the form: no code reads it here |
+| Section tabs (`section_tabs`) | Heading, Tabs | Intro and link, Section options (height, snap) |
+| Guide section (`guide_section`) | Section title, Content | Options (link name, leave out of “On this page”, wide) |
+| Guide: Text (`guide_text`) | Heading, Text | Options (style) |
+
+Opened, on Special Collections: Landing hero 4,170 to 1,402px, News and
+events 1,917 to about 340, Section tabs 1,367 to 709, a Content section
+2,563 to 1,597 (the rest is its cards).
+
 ## How to set things up
 
 ### A group
@@ -168,6 +188,9 @@ before retiring them.
 | Screenshots for Display and Add Block in the guide | to do |
 | Help text and labels on the page form (see below): `scripts/palefire_modular_help_text.php` | done 2026-12-08; screenshots 01 and 02 retaken |
 | Help text on the exhibition paragraph types | to do |
+| Section forms grouped (landing sections, guide section, guide text) | done 2026-12-08 |
+| Help text on the section and guide block types: `scripts/palefire_section_help_text.php`, with the tidy script’s shared wording and Layout list updated | script written 2026-12-08 |
+| Rules inside sections (Publications only for Covers, Cards hidden for Ask, Covers and Fellows) | to do; test with the paragraph widget’s AJAX |
 
 ## Help text plan
 
@@ -285,3 +308,13 @@ screenshot that shows a changed label, and log it here.
   was 5,885) and on the Editing Exhibitions guide. Groups added through
   /form-display/add-group, fields placed by Parent and weight in Manage form
   display, rules added on Manage Dependencies.
+- **2026-12-08:** Section forms grouped in the production UI: Landing hero,
+  Content section, News and events, Section tabs, Guide section and Guide:
+  Text (table above). News and events' Cards field hidden from its form
+  (not read by the theme; data kept). Tested on Special Collections (every
+  section opened), Oral History and the Editing Exhibitions guide. Help
+  text for 29 section and guide block types:
+  `scripts/palefire_section_help_text.php`; `palefire_edit_form_tidy.php` now
+  words its shared fields the same way (typographic quotes, no
+  “(optional)”), limits its Link help to Content sections, and lists the
+  Covers and Faculty Fellows layouts in the Layout help.
