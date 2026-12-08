@@ -203,7 +203,9 @@ mostly good but long.
 one pass (dry run by default, `-- apply=1` saves). It changes labels and
 help text only. Explicit rewrites: Mode (built from the field's own values,
 so Location appears once that mode exists), Intro text, Category, Title
-image, the five cover label fields, Card picture, Map display. General
+image, the five cover label fields, Card picture, Map display, Credit line,
+Exhibition prompt (its old help named a default that no longer exists: empty
+means no line) and the physical exhibition checkbox (says it is not used). General
 rules on every other field: the mode prefixes go ("…only, when Featured:"
 becomes "When Featured:"), "(optional)" leaves labels, straight quotes
 turn typographic in help without HTML. Not in it: hiding

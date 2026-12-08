@@ -55,7 +55,7 @@ $mode_lines = [
   'landing' => 'a front page built from landing sections, such as a department or a library.',
   'location' => 'a library or room: hours, map and the Visit card.',
   'form' => 'a page that mainly collects responses through a form.',
-  'exhibition' => 'a digital exhibition: a title page, then galleries.',
+  'exhibition' => 'a digital exhibition, with a title page and galleries.',
   'showcase' => 'the page that lists exhibitions.',
 ];
 $mode_help = 'Choose this first: it decides how the page is laid out and which fields appear below.<ul>';
@@ -79,6 +79,18 @@ $fields = [
     'The small label on this page’s card, e.g. “Digital Exhibition”. Two or more terms join into one label. Leave empty for no label.',
   ],
   'field_exhibit_kicker' => ['Title page label', NULL],
+  'field_exhibit_credit' => [
+    NULL,
+    'The credit line on the title page, after the intro, e.g. the collection and the funder. On the Exhibitions page it stands in for an empty Intro text.',
+  ],
+  'field_exhibit_prompt' => [
+    NULL,
+    'A line over the Begin and Contents buttons on the title page, e.g. “Choose a gallery from the table of contents to begin.” Leave empty for no line.',
+  ],
+  'field_exhibit_physical' => [
+    NULL,
+    'Not used on the page: the treasure chest tile shows when Physical exhibition note is filled.',
+  ],
   'field_exhibit_cover' => [
     'Title image',
     'The full-screen picture behind the title page. It is also the exhibition’s picture on the Exhibitions page, and on cards when Card picture is empty. Decorative: describe it in the Cover label below.',
