@@ -40,7 +40,8 @@ from palefire_oral_history_vtt import norm, phrases, sentences, stamp  # noqa: E
 
 import palefire_oral_history_vtt as shared  # noqa: E402
 
-# A live caption is read in a glance: shorter phrases than an exhibition's.
+# The blog's written excerpts keep the phrase length they were published
+# with (the exhibitions' read-along now splits at 12).
 shared.MAX_WORDS = 16
 # A Whisper phrase ends at a sentence's end, a pause this long, or this many words.
 PAUSE = 0.7

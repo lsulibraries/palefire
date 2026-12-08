@@ -1851,6 +1851,15 @@ HTML),
 <li>The exhibition editing form now starts with Mode, Title and Intro, and the title page fields (label, subtitle, title style, title image, key facts, credit line, year and the rest) sit together in one Title page group instead of being spread down the form. The group appears only when Mode is Exhibition, so other kinds of page no longer show those fields. Inside it, the five fields of the title image’s label sit in their own Cover label group, closed until you open it.</li>
 </ul>
 HTML),
+  $text('Tue Dec 8: Shorter phrases in the oral history read-along', <<<'HTML'
+<ul>
+<li>As a clip plays, its transcript lights up a phrase at a time. A phrase used to be a whole sentence, up to 26 words, so a long one stayed lit for ten seconds or more and the light no longer showed where the speaker was. Phrases now run about 8 words, 12 at most in almost every case.</li>
+<li>Phrases break where a reader would pause: at a comma, a dash or a trailing-off “. . .”, or before a word like “and,” “but” or “because.” They never break inside a [bracketed note] or right after a word like “the” or “would.”</li>
+<li>Every clip in the twelve oral history exhibitions with audio was timed again against its recording, word by word, so each shorter phrase lights up as it is spoken.</li>
+<li>31 transcripts that were corrected after their timing was made (a word or two each, across eight exhibitions) now light up their corrected words too.</li>
+<li>Browsers that kept the old timing pick up the new one at once.</li>
+</ul>
+HTML),
   $text('Tue Dec 8: Faster first visits after an update', <<<'HTML'
 <ul>
 <li>After every site update, the first visit to the Special Collections and Oral History home pages took 7 to 9 seconds while the server rebuilt them. Most of that time went to one thing: the exhibitions carousel (Off the Walls, Online; Showcase) counting each exhibition’s clips, pictures and reading time, which looked up every block of every exhibition one at a time, some 15,000 lookups.</li>

@@ -6963,12 +6963,13 @@ function palefire_preprocess_paragraph__exhibit_audio(array &$variables): void {
   $file = $paragraph->get('field_audio_file')->entity;
   // A WebVTT file beside the clip under the same name (01-helen-bradley.vtt)
   // times its transcript phrase by phrase (js/exhibition.js lights the
-  // phrase being heard). Uploaded by hand, so a drush cr shows a new one.
+  // phrase being heard). Uploaded by hand, so a drush cr shows a new one;
+  // ?v= its date, so a browser holding the old copy fetches the new one.
   $timings = $file ? preg_replace('/\.[^.\/]+$/', '.vtt', $file->getFileUri()) : NULL;
   $variables['audio'] = $file ? [
     'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
     'type' => $file->getMimeType(),
-    'timings' => $timings && file_exists($timings) ? \Drupal::service('file_url_generator')->generateString($timings) : NULL,
+    'timings' => $timings && file_exists($timings) ? \Drupal::service('file_url_generator')->generateString($timings) . '?v=' . filemtime($timings) : NULL,
   ] : NULL;
   $variables['transcript_id'] = 'pf-audio-transcript-' . $paragraph->id();
 }

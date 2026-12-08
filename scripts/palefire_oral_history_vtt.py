@@ -28,8 +28,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-# A phrase longer than this is split at the comma nearest its middle.
-MAX_WORDS = 26
+# A phrase longer than this is split: a caption is read in a glance.
+MAX_WORDS = 12
+# Neither side of a split is shorter than this.
+MIN_WORDS = 4
+# Words a clause starts with: a phrase may break before one.
+CLAUSE_WORDS = {'and', 'but', 'or', 'so', 'because', 'cause', 'when', 'where', 'which', 'who', 'whose', 'if', 'then', 'until', 'while', 'after', 'before', 'since', 'though', 'although', 'unless', 'whether'}
+# Words that lean on the next one: a phrase never ends on one.
+LEANING_WORDS = {'the', 'a', 'an', 'of', 'to', 'in', 'on', 'at', 'for', 'with', 'from', 'by', 'into', 'about', 'as', 'my', 'his', 'her', 'their', 'our', 'your', 'this', 'these', 'those', 'some', 'any', 'no', 'i', 'we', 'he', 'she', 'they', 'was', 'is', 'were', 'are', 'am', 'be', 'been', 'being', 'do', 'did', 'does', 'would', 'could', 'will', 'can', 'had', 'have', 'has', 'go', 'get', 'going', 'not', 'very', 'just', 'really', 'more', 'most', 'that', 'than', 'like', 'through'} | CLAUSE_WORDS
 ABBREVIATIONS = {'mr', 'mrs', 'ms', 'dr', 'st', 'sr', 'jr', 'mt', 'ft', 'vs', 'no'}
 
 
@@ -75,15 +81,43 @@ def sentences(paragraph):
 
 
 def phrases(sentence):
-    """Split an overlong sentence at commas, as evenly as it allows."""
+    """Split an overlong sentence into phrases of about MAX_WORDS, as evenly
+    as its own breaks allow: at punctuation first, then before a word that
+    starts a clause ("and", "because"), and only past MAX_WORDS + 3 between
+    any two other words. Never inside [brackets] or (parentheses), never after a
+    word that leans on the next ("the", "of", "would")."""
     words = sentence.split(' ')
     if len(words) <= MAX_WORDS:
         return [sentence]
-    commas = [i for i, w in enumerate(words[:-3]) if i >= 3 and re.search(r'[,;:]["”’]?$', w)]
-    if not commas:
-        return [sentence]
+    bare = [re.sub(r'[^a-z]', '', w.lower()) for w in words]
+    depth = [0]
+    for w in words:
+        depth.append(depth[-1] + w.count('[') + w.count('(') - w.count(']') - w.count(')'))
     middle = len(words) / 2
-    cut = min(commas, key=lambda i: abs(i + 1 - middle)) + 1
+    best = None
+    for i in range(MIN_WORDS, len(words) - MIN_WORDS + 1):
+        # A comma, semicolon, colon or dash, or a spaced ellipsis (". . .").
+        if words[i] == '.':
+            continue
+        punctuated = words[i - 1] == '.' or re.search(r'[,;:\u2014\u2013\u2026]["\u201d\u2019)]?$', words[i - 1])
+        if depth[i] > 0 or (bare[i - 1] in LEANING_WORDS and not punctuated):
+            continue
+        if punctuated:
+            cost = 0
+        elif bare[i] in CLAUSE_WORDS:
+            cost = 3
+        elif len(words) > MAX_WORDS + 3 and bare[i] not in ('of', 'to'):
+            cost = 8
+        else:
+            continue
+        # Off the middle costs up to 5: a comma a few words off beats a
+        # clause word in the middle.
+        cost += 10 * abs(i - middle) / len(words)
+        if best is None or cost < best[0]:
+            best = (cost, i)
+    if best is None:
+        return [sentence]
+    cut = best[1]
     return phrases(' '.join(words[:cut])) + phrases(' '.join(words[cut:]))
 
 
