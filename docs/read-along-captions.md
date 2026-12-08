@@ -88,16 +88,26 @@ Each folder's files are copied beside its clips; the `?v=` on the timing URL is 
 | storm-vtt | tempests |
 | woven-vtt | woven |
 
-## Later: What Endures (the podcast)
+## What Endures (the podcast)
 
-State on 2026-12-08: `transcripts/podcast/` has 28 episodes, 7,371 cues, median 10 words, 3% over 8s. Its MP3s are not in the repo: `--download` fetches the missing ones from the saved SoundCloud feed, and `--fixes scripts/data/podcast-vtt-fixes.tsv` reapplies the 498 proofreading fixes on every build.
+State before 2026-12-08: `transcripts/podcast/` had 28 episodes, 7,371 cues, median 10 words, 3% over 8s. The MP3s and their cached words are not in the repo; they are kept in `_reference/podcast/audio/` (`<track>.mp3`, `<track>.words.json`), with the SoundCloud feed saved as `_reference/podcast/sounds.rss` (all 34 items) and `sounds-recent.rss` (the 14 from 2015 on). `--download` fetches missing MP3s from the feed; tracks under 240 seconds (staff intros, which the site hides) are skipped.
 
-To give it the exhibitions' treatment:
+The captions hold 498 proofreading fixes (`scripts/data/podcast-vtt-fixes.tsv`), so they are **re-split, not rebuilt**: `--resplit` reads each episode's VTT from `--out`, keeps its text and its speakers, splits it again (`sentences()`, `phrases()` at 12 words, `slow_phrases()`) and times the pieces on the cached Whisper words. Cues the old build cut at a comma are joined back first, but only where the first held until the next began: automatic captions also end at commas before long silences (music), and joining across those gives a phrase lit for 20 seconds. Each piece then starts within the old cue its first word came from, since those times were right; without that, a word Whisper didn't hear takes a time spread back to the last word it did hear, across any music between (one phrase started 84 seconds early).
 
-1. Written excerpts (`written_cues()`): set `shared.MAX_WORDS = 12` (held at 16 near the top of the script) and add `texts = shared.slow_phrases(texts, words)` before `shared.align(texts, words)`, passing the same stretch of `words` that `align()` gets.
-2. Whisper's own text (`auto_cues()`): a phrase ends at a sentence end, a pause of `PAUSE` (0.7s) or `MAX_AUTO` (14) words. Lower `MAX_AUTO` to 10–12. If its pause test uses word end times, switch it to start-to-start (see above).
-3. Re-run with `--fixes`, then check a fix whose wrong word is now split across two cues (it needs its empty "right" form).
-4. The panel's transcript rebuilds paragraphs from `<v Name>`; check a few episodes in the docked player.
+Always re-split from the captions as committed (`git checkout HEAD -- transcripts/podcast/` first if a run was made), not from already re-split files.
+
+```bash
+# 1. cache the words (skips cached tracks; can be stopped and resumed)
+venv/Scripts/python -u scripts/palefire_podcast_vtt.py --feed _reference/podcast/sounds-recent.rss --audio _reference/podcast/audio --download --transcribe-only
+# 2. re-split the captions that have cached words (others print "skip")
+venv/Scripts/python scripts/palefire_podcast_vtt.py --feed _reference/podcast/sounds-recent.rss --audio _reference/podcast/audio --out transcripts/podcast --resplit
+```
+
+Checks: the words of each file before and after are the same, in order, with the same speaker each; starts never go backward and cues never overlap; the first block (the NOTE title and source) is unchanged; the last cue ends where it did. The files ship with the theme (`git pull` + `drush cr`).
+
+A fresh build (no `--resplit`) now also splits at 12 words (`shared.MAX_WORDS = 12`, `MAX_AUTO = 12`), but it re-transcribes the automatic text and reapplies the fixes, which may miss where a phrase moved; prefer `--resplit` for episodes already proofread.
+
+Done 2026-12-08 for all 28 episodes (`sounds.rss`): 7,371 cues became 9,222, median 8 words, 0.4% lit over 8s (was 3%). Thirteen cues stay lit over 12s; all were already that long, in written excerpts whose wording differs from the tape (the alignment has nothing to hold on to). Fix those by ear in the VTT. Then check a few episodes in the docked player (its transcript rebuilds paragraphs from `<v Name>`).
 
 ## Later: the Full Interviews
 

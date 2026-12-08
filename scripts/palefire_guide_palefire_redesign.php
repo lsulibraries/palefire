@@ -1875,6 +1875,13 @@ HTML),
 <li>How the captions are made, and how to do the same for the What Endures podcast and the Mossville full interviews, is written up for whoever does it next.</li>
 </ul>
 HTML),
+  $text('Tue Dec 8: Shorter phrases in the What Endures podcast', <<<'HTML'
+<ul>
+<li>The podcast’s transcript lights up a phrase at a time too. Every episode now gets the same shorter phrases as the exhibitions: about 8 words, 12 at most in almost every case, split again where a slow speaker pauses.</li>
+<li>Each was timed again against its recording, word by word. The words themselves didn’t change, so every correction made to the captions is kept.</li>
+<li>Phrases lit for more than eight seconds went from about 1 in 30 to 1 in 250. A handful of quoted passages whose written words differ from the recording are still out of step and will be fixed by ear.</li>
+</ul>
+HTML),
   $text('Tue Dec 8: Faster first visits after an update', <<<'HTML'
 <ul>
 <li>After every site update, the first visit to the Special Collections and Oral History home pages took 7 to 9 seconds while the server rebuilt them. Most of that time went to one thing: the exhibitions carousel (Off the Walls, Online; Showcase) counting each exhibition’s clips, pictures and reading time, which looked up every block of every exhibition one at a time, some 15,000 lookups.</li>

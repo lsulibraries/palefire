@@ -40,12 +40,12 @@ from palefire_oral_history_vtt import norm, phrases, sentences, stamp  # noqa: E
 
 import palefire_oral_history_vtt as shared  # noqa: E402
 
-# The blog's written excerpts keep the phrase length they were published
-# with (the exhibitions' read-along now splits at 12).
-shared.MAX_WORDS = 16
+# Phrases split as the exhibitions' read-along does: about 12 words, and
+# again at a pause when one takes over 5 seconds to say (--resplit).
+shared.MAX_WORDS = 12
 # A Whisper phrase ends at a sentence's end, a pause this long, or this many words.
 PAUSE = 0.7
-MAX_AUTO = 14
+MAX_AUTO = 12
 # Episodes shorter than this are the staff introduction clips (PodcastFeed).
 MIN_LENGTH = 240
 
@@ -230,7 +230,13 @@ def build(words, items):
     cues += [(s, e, t, None) for s, e, t in auto_cues(words[at:])]
     # In order, never overlapping; each holds until the next unless a pause
     # follows, so the line clears while no one speaks.
-    cues.sort(key=lambda c: c[0])
+    return spaced(cues), len(placed), len(items or [])
+
+
+def spaced(cues):
+    """Cues in order, never overlapping; each holds until the next unless a
+    pause follows, so the line clears while no one speaks."""
+    cues = sorted(cues, key=lambda c: c[0])
     out = []
     for i, (s, e, t, who) in enumerate(cues):
         nxt = cues[i + 1][0] if i + 1 < len(cues) else e + 1.5
@@ -238,7 +244,73 @@ def build(words, items):
             s = out[-1][1]
         e = max(min(e + 0.6, nxt), s + 0.4) if nxt - e < 1.2 else e + 0.6
         out.append((s, e, t, who))
-    return out, len(placed), len(items or [])
+    return out
+
+
+def read_vtt(text):
+    """(title, source, [(start, end, text, speaker or None)]) from a file
+    vtt() wrote."""
+    notes = re.findall(r'^NOTE (.*)$', text, re.M)
+    seconds = lambda t: sum(float(x) * 60 ** k for k, x in enumerate(reversed(t.strip().split(':'))))
+    cues = []
+    for block in text.split('\n\n'):
+        lines = block.split('\n')
+        at = next((k for k, line in enumerate(lines) if '-->' in line), None)
+        if at is None:
+            continue
+        start, end = (seconds(x) for x in lines[at].split('-->'))
+        body = ' '.join(lines[at + 1:])
+        who = re.match(r'<v ([^>]+)>', body)
+        words = html.unescape(re.sub(r'<[^>]+>', '', body)).strip()
+        cues.append((start, end, words, html.unescape(who.group(1)) if who else None))
+    title = html.unescape(notes[0]) if notes else ''
+    return title, notes[1] if len(notes) > 1 else '', cues
+
+
+def resplit(cues, words):
+    """An episode's captions split again as the exhibitions' are
+    (phrases(), then slow_phrases()) and timed on Whisper's words, keeping
+    their text, which holds the proofreading fixes, and their speakers.
+    Cues cut at a comma for length are joined back first, but only where
+    the first held until the next began (no silence between them)."""
+    units, owners, held = [], [], 0.0
+    for s, e, text, who in cues:
+        if (units and owners[-1] == who and s - held < 0.05
+                and re.search(r'[,;:—–]["”’)]?$', units[-1])):
+            units[-1] += ' ' + text
+        else:
+            units.append(text)
+            owners.append(who)
+        held = e
+    texts, who_of = [], []
+    for unit, who in zip(units, owners):
+        for piece in (p for s in sentences(unit) for p in phrases(s)):
+            texts.append(piece)
+            who_of.append(who)
+    pieces = shared.slow_phrases(texts, words)
+    # slow_phrases() only cuts phrases in two, so its pieces rejoin to them.
+    speakers, k, run = [], 0, ''
+    for piece in pieces:
+        speakers.append(who_of[k])
+        run = f'{run} {piece}'.strip()
+        if run == texts[k]:
+            k, run = k + 1, ''
+    times, owner, _ = shared.word_times(pieces, words)
+    first, last = {}, {}
+    for t, i in zip(times, owner):
+        first.setdefault(i, t[0])
+        last[i] = t[1]
+    # A piece starts within the old cue its first word was in: those times
+    # were right, and a word Whisper didn't hear can otherwise take a time
+    # spread back across a long gap (music) to the last word it did hear.
+    spans = [(s, e) for s, e, text, _who in cues for _ in text.split()]
+    out, floor, at = [], 0.0, 0
+    for i, (piece, who) in enumerate(zip(pieces, speakers)):
+        lo, hi = spans[min(at, len(spans) - 1)]
+        start = max(min(max(first.get(i, lo), lo), hi), floor)
+        out.append((start, max(last.get(i, start), start), piece, who))
+        floor, at = start, at + len(piece.split())
+    return spaced(out)
 
 
 def load_corrections(path):
@@ -297,6 +369,7 @@ def main():
     parser.add_argument('--download', action='store_true', help='Fetch missing MP3s from the feed.')
     parser.add_argument('--transcribe-only', action='store_true', help='Only cache Whisper\'s words.')
     parser.add_argument('--only', help='Only this track ID.')
+    parser.add_argument('--resplit', action='store_true', help='Split and time the captions in --out again, keeping their text (needs cached words).')
     parser.add_argument('--fixes', type=Path, default=Path(__file__).parent / 'data' / 'podcast-vtt-fixes.tsv', help='Proofread corrections (TSV).')
     args = parser.parse_args()
 
@@ -309,6 +382,16 @@ def main():
         if args.only and track != args.only:
             continue
         clip = args.audio / f'{track}.mp3'
+        if args.resplit:
+            cache, caption = clip.with_suffix('.words.json'), args.out / f'{track}.vtt'
+            if not cache.exists() or not caption.exists():
+                print(f'skip  {track}: {"no cached words" if caption.exists() else "no captions"}', file=sys.stderr)
+                continue
+            _title, source, cues = read_vtt(caption.read_text(encoding='utf-8'))
+            new = resplit(cues, json.loads(cache.read_text(encoding='utf-8')))
+            caption.write_text(vtt(new, title, source), encoding='utf-8', newline='\n')
+            print(f'{track}  {len(cues):4d} -> {len(new):4d} cues  {title}', flush=True)
+            continue
         if not clip.exists():
             if not args.download:
                 print(f'skip  {track}: no audio', file=sys.stderr)
