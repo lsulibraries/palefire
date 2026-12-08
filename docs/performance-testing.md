@@ -82,6 +82,9 @@ by own time, query counts and repeated query shapes, outgoing HTTP calls
 (so only run it when a `drush cr` is fine), then times the first build step
 by step: theme registry, route lookup, each section of the page cold, and the
 rest of the page.
+For each step over 0.3 s it also lists its queries by the theme or custom
+module line that led to them (nearest such frame in the backtrace) and by
+table.
 
 The server cannot curl its own public address (`curl` gives `000`), so time
 post-`drush cr` visits from a workstation instead.
@@ -130,7 +133,7 @@ after numbers below.
 | After | /v2/special | /v2/oralhistory |
 | --- | --- | --- |
 | One batch per depth per exhibition (commit 752921f) | carousel 2.4 s, 3,234 q; build 6.6 s | carousel 1.8 s, 2,247 q; build 4.7 s |
-| One batch per depth for all exhibitions (`exhibitionTallies()`) | to measure | to measure |
+| One batch per depth for all exhibitions (`exhibitionTallies()`) | carousel 2.1 s, 3,036 q; build 5.4 s | carousel 1.4 s, 2,046 q; build 4.3 s |
 
 "Build" is the sum of the steps after the cache clear (CLI, no opcache). The
 hero (~0.9-1.25 s, 350-430 queries) and the rest of the page (1.3-1.9 s) are

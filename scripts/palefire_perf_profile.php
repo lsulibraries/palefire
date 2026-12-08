@@ -45,6 +45,7 @@ use Drupal\Core\Cache\CacheableResponseInterface;
 use Drupal\Core\Cache\NullBackend;
 use Drupal\Core\Cache\VariationCache;
 use Drupal\Core\Database\Database;
+use Drupal\Core\Database\Event\StatementExecutionEndEvent;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -86,8 +87,34 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
 
   $container = \Drupal::getContainer();
   $rows = [];
-  $step = function (string $label, callable $work) use (&$rows) {
+  // Each query charged to the theme or custom module line that led to it
+  // (the nearest such frame in its backtrace), and to its table.
+  $origins = [];
+  $tables = [];
+  $details = [];
+  if (class_exists(StatementExecutionEndEvent::class)) {
+    Database::getConnection()->enableEvents([StatementExecutionEndEvent::class]);
+    $container->get('event_dispatcher')->addListener(StatementExecutionEndEvent::class, function ($event) use (&$origins, &$tables) {
+      $where = '(core or contrib only)';
+      foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 80) as $frame) {
+        $file = str_replace('\\', '/', (string) ($frame['file'] ?? ''));
+        if ($file === '' || str_contains($file, 'palefire_perf_profile.php')) {
+          continue;
+        }
+        if (preg_match('#/(?:themes|modules)/custom/(.+)$#', $file, $m) || preg_match('#/php/twig/(.+)$#', $file, $m)) {
+          $where = $m[1] . ':' . ($frame['line'] ?? '?');
+          break;
+        }
+      }
+      $origins[$where] = ($origins[$where] ?? 0) + 1;
+      $table = preg_match('/\bFROM\s+"?([a-z0-9_]+)/i', (string) $event->queryString, $m) ? $m[1] : '(other)';
+      $tables[$table] = ($tables[$table] ?? 0) + 1;
+    });
+  }
+  $step = function (string $label, callable $work) use (&$rows, &$origins, &$tables, &$details) {
     Database::startLog('palefire_perf_profile');
+    $origins = [];
+    $tables = [];
     $start = microtime(TRUE);
     try {
       $result = $work();
@@ -96,7 +123,13 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
       $result = NULL;
       $label .= ' (failed: ' . $e->getMessage() . ')';
     }
-    $rows[] = [$label, microtime(TRUE) - $start, count(Database::getLog('palefire_perf_profile'))];
+    $elapsed = microtime(TRUE) - $start;
+    $rows[] = [$label, $elapsed, count(Database::getLog('palefire_perf_profile'))];
+    if ($elapsed > 0.3) {
+      arsort($origins);
+      arsort($tables);
+      $details[] = [$label, array_slice($origins, 0, 12, TRUE), array_slice($tables, 0, 8, TRUE)];
+    }
     return $result;
   };
 
@@ -146,6 +179,13 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
     printf("  %9s %5d queries  %s\n", $ms($t), $q, $label);
   }
   printf("  %9s total\n", $ms($total));
+  foreach ($details as [$label, $from, $by_table]) {
+    echo PHP_EOL . $label . PHP_EOL . '  Queries by the line that led to them:' . PHP_EOL;
+    foreach ($from as $where => $n) {
+      printf("    %5d  %s\n", $n, $cut((string) $where, 110));
+    }
+    echo '  By table: ' . implode(', ', array_map(fn ($t, $n) => "{$t} {$n}", array_keys($by_table), $by_table)) . PHP_EOL;
+  }
   if ($response) {
     printf("Page: HTTP %d, %s KB\n", $response->getStatusCode(), number_format(strlen((string) $response->getContent()) / 1024, 0));
   }
