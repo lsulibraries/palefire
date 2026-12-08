@@ -19,9 +19,9 @@
  * - The overview, under it: the whole span, every event a tick, with a
  *   window on the stretch the band shows. Drag the window to pan, its ends
  *   to zoom, or click the line to go there.
- * - The band's toolbar: All years, zoom, and Options (one line or each
- *   gallery, the galleries shown, a decade, the folding of empty years,
- *   the list).
+ * - The band's toolbar, in a head with the years shown: All years, zoom,
+ *   and Options (one line or each gallery, the galleries shown, a decade,
+ *   the folding of empty years, the list).
  * - The event shown, as the exhibitions carousel shows an exhibition: its
  *   picture faded behind it (two layers that crossfade), its wall tile's
  *   label band (format mark, speaker, listening time) with its date, its
@@ -694,6 +694,8 @@
         open.href = '#' + e.anchor;
         open.tabIndex = -1;
         open.setAttribute('aria-hidden', 'true');
+        // Opens over the page as it is (js/exhibition.js), as the slab does.
+        open.setAttribute('data-pf-exhibit-stay', '');
         box.append(open);
       }
       if (e.image) {

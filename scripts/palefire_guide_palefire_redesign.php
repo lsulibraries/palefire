@@ -1822,6 +1822,10 @@ HTML),
 <li>The numbered gallery links under the timeline are gone.</li>
 <li>The entry now sits in the same column as the gallery walls below it, while the timeline keeps the full width; the entry’s faded picture spreads behind the whole timeline, out to the edges of the page.</li>
 <li>The slim timeline bar that appears further down lines up with the header: its label starts under the LSU Libraries logo and its Timeline button ends under the header’s last icon.</li>
+<li>The years shown and the timeline’s controls (All years, Zoom, Options) moved into one row above the timeline, so the entry sits right under it.</li>
+<li>Tall pictures in the entry now fit their space instead of being cut off.</li>
+<li>Opening an entry from the timeline no longer scrolls the page down to its gallery: it opens over the timeline, and closing it brings you back to the timeline where you were.</li>
+<li>Pictures scanned with black bars around them, such as the City Park pool group, are cropped to the picture itself; the uncropped originals are kept on the server.</li>
 </ul>
 HTML),
 ]);

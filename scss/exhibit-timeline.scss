@@ -376,9 +376,31 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+// The head: the years shown at the left, the band's toolbar beside them
+// (Options at the far right), on one line above the band; on phones the
+// years take a line of their own over the toolbar.
+.pf-tlb__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  margin-bottom: .75rem;
+
+  > .pf-tlb__tools {
+    flex: 1 1 auto;
+    padding-top: 0;
+  }
+}
+
+@container pf-tl (max-width: 37.5rem) {
+  .pf-tlb__head > .pf-tlb__years {
+    flex: 1 1 100%;
+  }
+}
+
 // The years shown, above the band.
 .pf-tlb__years {
-  margin: 0 0 .25rem;
+  margin: 0;
   padding: 0 .25rem;
   font-size: .9375rem;
   font-weight: 700;
@@ -670,9 +692,9 @@
   cursor: grabbing;
 }
 
-// The band's toolbar: All years and zoom at the left, Options at the
-// right. Stepping through the events is under the stage, as on the
-// exhibitions carousel.
+// The band's toolbar, in the head: All years and zoom, then Options at
+// the far right. Stepping through the events is under the stage, as on
+// the exhibitions carousel.
 .pf-tlb__tools {
   display: flex;
   flex-wrap: wrap;
@@ -753,7 +775,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem 1.75rem;
-  margin-top: .75rem;
+  margin: 0 0 .75rem;
   padding: 1rem .75rem;
   background: color-mix(in srgb, var(--pf-tl-ink) 5%, transparent);
 }
@@ -841,9 +863,9 @@
 .pf-tlb__show {
   display: grid;
   gap: 1.5rem;
-  margin-top: 2.5rem;
+  margin-top: 1.25rem;
   margin-inline: max(0px, (100% - var(--pf-col-max, 1280px)) / 2);
-  padding-block: 2rem 1rem;
+  padding-block: 1.5rem 1rem;
   border-top: 1px solid var(--pf-tl-rule);
 
   :focus-visible {
@@ -879,7 +901,9 @@
   overflow: hidden;
   background: color-mix(in srgb, var(--pf-tl-ink) 6%, var(--pf-tl-bg));
 
-  img {
+  // Two classes, over `.pf-section img { height: auto }` (_sections.scss),
+  // which let a tall picture run past the box and be cut off.
+  .pf-tlb & img {
     position: absolute;
     inset: 0;
     width: 100%;

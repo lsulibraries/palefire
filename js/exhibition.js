@@ -411,6 +411,17 @@
     event.preventDefault();
     event.stopPropagation();
     closeToc();
+    // From the timeline's stage: the entry opens over the page as it is, so
+    // closing it goes back to the timeline, not down to its wall.
+    const entry = link.hasAttribute('data-pf-exhibit-stay') ? wallEntry(target) : null;
+    if (entry && tileFor(entry)) {
+      const box = link.closest('[data-pf-exhibit-from]');
+      const home = box ? box.querySelector('img') : null;
+      wallState.opener = link;
+      wallState.home = home && viewer.inSight(home, headerOffset()) ? home : null;
+      openObject(entry, true, wallState.home);
+      return;
+    }
     go(target);
   }
 
@@ -576,7 +587,11 @@
   // quiet: closing for another route (Back, a TOC jump), which sets the
   // address itself. loose: the view is showing images from the text
   // (openPictures) rather than a wall's entry.
-  const wallState = { view: null, tiles: [], index: 0, tile: null, quiet: false, compare: 'wipe', loose: null };
+  // opener / home: a view opened in place (a link marked
+  // data-pf-exhibit-stay, the timeline's stage) keeps the page where it is;
+  // it grows out of home (the picture in the link's [data-pf-exhibit-from])
+  // and closes back to it, focus on the opener.
+  const wallState = { view: null, tiles: [], index: 0, tile: null, quiet: false, compare: 'wipe', loose: null, opener: null, home: null };
   // The full-screen viewer (js/viewer.js) the object view is shown in.
   const viewer = Drupal.palefireViewer;
 
@@ -2009,8 +2024,23 @@
     }
     const loose = wallState.loose;
     const quiet = wallState.quiet;
+    const opener = wallState.opener;
     wallState.loose = null;
     wallState.quiet = false;
+    wallState.opener = null;
+    wallState.home = null;
+    if (opener && !quiet) {
+      // Opened in place: the address back to the opener's gallery, focus on
+      // the opener.
+      const page = galleryOf(opener);
+      if (page) {
+        history.replaceState(history.state, '', urlFor(page));
+      }
+      if (opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
+      return;
+    }
     if (loose) {
       if (!quiet && loose.opener && loose.opener.isConnected) {
         loose.opener.focus({ preventScroll: true });
@@ -3253,8 +3283,9 @@
     viewer.show(objectHandler, () => fillObject(index), { kind: 'exhibit' });
   }
 
-  // Opens an entry on a wall. animate: grow out of its tile.
-  function openObject(entry, animate) {
+  // Opens an entry on a wall. animate: grow out of its tile, or out of
+  // from (an image elsewhere on the page, a view opened in place).
+  function openObject(entry, animate, from) {
     const tile = tileFor(entry);
     if (!tile) {
       return;
@@ -3265,7 +3296,7 @@
     const index = wallState.tiles.indexOf(tile);
     history.replaceState(history.state, '', location.pathname + location.search + '#' + tile.dataset.pfTile);
     const reel = !!tile.querySelector('.pf-exhibit-reel');
-    viewer.show(reel ? sideHandler : objectHandler, () => fillObject(index), { from: animate && !reel ? tile.querySelector('.pf-exhibit-wall__img') : null, kind: 'exhibit', side: reel });
+    viewer.show(reel ? sideHandler : objectHandler, () => fillObject(index), { from: animate && !reel ? (from || (wallState.opener ? null : tile.querySelector('.pf-exhibit-wall__img'))) : null, kind: 'exhibit', side: reel });
   }
 
   // animate: shrink back into the tile (scrolled into view first), or the
@@ -3292,6 +3323,11 @@
     else if (viewer.isSide()) {
       // A side panel: the reader has gone on down the page; no jump back.
       thumb = null;
+    }
+    else if (wallState.opener) {
+      // Opened in place: back into the picture it came from, if it is still
+      // on screen; the page never moves.
+      thumb = wallState.home && wallState.home.isConnected && viewer.inSight(wallState.home, headerOffset()) ? wallState.home : null;
     }
     else if (animate && thumb && viewer.canMorph()) {
       const r = thumb.getBoundingClientRect();

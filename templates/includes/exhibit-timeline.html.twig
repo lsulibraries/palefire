@@ -20,13 +20,14 @@
  * glance, under its cover. A band on one line, every event the same small
  * square on a shared baseline (a busy stretch a block of squares that opens
  * when clicked, a span a thin bracket), the context gallery's events muted
- * beneath; the years shown above it, an overview of the whole span under
- * it with a window to drag, then its toolbar (All years, zoom, Options),
- * and the event shown, laid out as the exhibitions carousel: its picture
- * faded behind it, its wall label, words and picture, then the progress
- * line, Previous / Next with the next title, and a slab that opens the
- * entry (the picture opens it too). Past the map, a slim strip at the top says where on the timeline the
- * wall being read sits. The band, the overview and the strip are pictures
+ * beneath; above it a head with the years shown and its toolbar (All
+ * years, zoom, Options), under it an overview of the whole span with a
+ * window to drag, and close under that the event shown, laid out as the
+ * exhibitions carousel: its picture faded behind the whole map, its wall
+ * label, words and picture, then the progress line, Previous / Next with
+ * the next title, and a slab that opens the entry (the picture opens it
+ * too). Past the map, a slim strip at the top says where on the timeline
+ * the wall being read sits. The band, the overview and the strip are pictures
  * for the pointer (aria-hidden); the buttons, the stage and the arrow keys
  * carry everything, and Options > Read as a list shows the list below.
  *
@@ -45,31 +46,27 @@
       <div class="pf-showcase__plate-img" data-pf-tl-plate></div>
       <div class="pf-showcase__plate-img" data-pf-tl-plate></div>
     </div>
-    <p class="pf-tlb__years"><span class="visually-hidden">{{ 'Years shown:'|t }} </span><span data-pf-tl-years></span></p>
-    <div class="pf-tlb__band" data-pf-tl-band>
-      <svg aria-hidden="true" focusable="false"></svg>
-      <p class="pf-tlb__wheel" aria-hidden="true" data-pf-tl-wheel data-label-mac="{{ 'Hold ⌘ and scroll to zoom'|t }}">{{ 'Hold Ctrl and scroll to zoom'|t }}</p>
-    </div>
-    <div class="pf-tlb__overview" aria-hidden="true">
-      <span class="pf-tlb__end" data-pf-tl-first></span>
-      <div class="pf-tlb__track" data-pf-tl-track><svg viewBox="0 0 1000 28" preserveAspectRatio="none" focusable="false"></svg><div class="pf-tlb__window" data-pf-tl-window></div></div>
-      <span class="pf-tlb__end" data-pf-tl-last></span>
-    </div>
-    <div class="pf-tlb__tools">
-      <div class="pf-tlb__group" role="group" aria-label="{{ 'Zoom'|t }}">
-        <button type="button" class="pf-tlb__button pf-tlb__all" data-pf-tl-all aria-label="{{ 'Show all years'|t }}">
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1.5 3v10M14.5 3v10M4 8h8M6.5 5.5 4 8l2.5 2.5M9.5 5.5 12 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span class="pf-tlb__label">{{ 'All years'|t }}</span>
+    {# The head: the years shown at the left, the band's toolbar (All years,
+       zoom, Options) at the right, so the event can sit close under the
+       band. Options opens under it. #}
+    <div class="pf-tlb__head">
+      <p class="pf-tlb__years"><span class="visually-hidden">{{ 'Years shown:'|t }} </span><span data-pf-tl-years></span></p>
+      <div class="pf-tlb__tools">
+        <div class="pf-tlb__group" role="group" aria-label="{{ 'Zoom'|t }}">
+          <button type="button" class="pf-tlb__button pf-tlb__all" data-pf-tl-all aria-label="{{ 'Show all years'|t }}">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1.5 3v10M14.5 3v10M4 8h8M6.5 5.5 4 8l2.5 2.5M9.5 5.5 12 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="pf-tlb__label">{{ 'All years'|t }}</span>
+          </button>
+          <button type="button" class="pf-tlb__icon" data-pf-tl-zoom="out" aria-label="{{ 'Zoom out'|t }}"><span aria-hidden="true">−</span></button>
+          <span class="pf-tlb__zoom" aria-hidden="true">{{ 'Zoom'|t }}</span>
+          <button type="button" class="pf-tlb__icon" data-pf-tl-zoom="in" aria-label="{{ 'Zoom in'|t }}"><span aria-hidden="true">+</span></button>
+        </div>
+        <span class="pf-tlb__space"></span>
+        <button type="button" class="pf-tlb__button pf-tlb__more" aria-expanded="false" aria-controls="{{ dom_id }}-tlo" data-pf-tl-more>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1 4h14M1 12h14" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="12" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="pf-tlb__label">{{ 'Options'|t }}</span>
         </button>
-        <button type="button" class="pf-tlb__icon" data-pf-tl-zoom="out" aria-label="{{ 'Zoom out'|t }}"><span aria-hidden="true">−</span></button>
-        <span class="pf-tlb__zoom" aria-hidden="true">{{ 'Zoom'|t }}</span>
-        <button type="button" class="pf-tlb__icon" data-pf-tl-zoom="in" aria-label="{{ 'Zoom in'|t }}"><span aria-hidden="true">+</span></button>
       </div>
-      <span class="pf-tlb__space"></span>
-      <button type="button" class="pf-tlb__button pf-tlb__more" aria-expanded="false" aria-controls="{{ dom_id }}-tlo" data-pf-tl-more>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1 4h14M1 12h14" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="4" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="12" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg>
-        <span class="pf-tlb__label">{{ 'Options'|t }}</span>
-      </button>
     </div>
     <div class="pf-tlb__options" id="{{ dom_id }}-tlo" data-pf-tl-options hidden>
       <div class="pf-tlb__option">
@@ -102,13 +99,22 @@
         <button type="button" class="pf-tlb__choice" aria-controls="{{ dom_id }}-tlb {{ dom_id }}-tll" data-pf-tl-list-view>{{ 'Read as a list'|t }}</button>
       </div>
     </div>
+    <div class="pf-tlb__band" data-pf-tl-band>
+      <svg aria-hidden="true" focusable="false"></svg>
+      <p class="pf-tlb__wheel" aria-hidden="true" data-pf-tl-wheel data-label-mac="{{ 'Hold ⌘ and scroll to zoom'|t }}">{{ 'Hold Ctrl and scroll to zoom'|t }}</p>
+    </div>
+    <div class="pf-tlb__overview" aria-hidden="true">
+      <span class="pf-tlb__end" data-pf-tl-first></span>
+      <div class="pf-tlb__track" data-pf-tl-track><svg viewBox="0 0 1000 28" preserveAspectRatio="none" focusable="false"></svg><div class="pf-tlb__window" data-pf-tl-window></div></div>
+      <span class="pf-tlb__end" data-pf-tl-last></span>
+    </div>
     {# The event shown, as the exhibitions carousel shows an exhibition
        (includes/exhibit-carousel.html.twig, whose parts it borrows), in
        the walls' column: the words at the left and the picture at the
        right, then the progress line with the count, the square Previous /
        Next with the next title, and a slab that opens the entry. The
        progress is decorative: the count and the changes are announced. #}
-    <div class="pf-tlb__show" data-pf-tl-show>
+    <div class="pf-tlb__show" data-pf-tl-show data-pf-exhibit-from>
       <div class="pf-tlb__stage" data-pf-tl-stage></div>
       <div class="pf-tlb__nav">
         <div class="pf-showcase__progress" aria-hidden="true">
@@ -130,7 +136,7 @@
           </p>
         </div>
         <div class="pf-tlb__action">
-          <a class="pf-exhibit-button pf-tlb__open" href="#" data-pf-tl-open hidden></a>
+          <a class="pf-exhibit-button pf-tlb__open" href="#" data-pf-tl-open data-pf-exhibit-stay hidden></a>
         </div>
       </div>
     </div>
