@@ -1839,6 +1839,13 @@ HTML),
 <li>Event tiles on the walls (a date with no picture or clip) are marked with a small calendar instead of the text lines.</li>
 </ul>
 HTML),
+  $text('Tue Dec 8: Faster first visits after an update', <<<'HTML'
+<ul>
+<li>After every site update, the first visit to the Special Collections and Oral History home pages took 7 to 9 seconds while the server rebuilt them. Most of that time went to one thing: the exhibitions carousel (Off the Walls, Online; Showcase) counting each exhibition’s clips, pictures and reading time, which looked up every block of every exhibition one at a time, some 15,000 lookups.</li>
+<li>It now looks them up in a few large batches, so the counts come out the same in a fraction of the time.</li>
+<li>A new performance testing page in the theme’s notes records how to time pages, what the cache headers mean, and the measurements so far, and a new script times a page’s first build section by section on the server.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

@@ -110,6 +110,27 @@ What it means:
   `taxonomy_term_list:glossary`, `search_api_list:bento_search`,
   `palefire_podcast`. A save of that kind costs the page a ~0.2-0.5 s rebuild.
 
+### After a cache clear, section by section (`flush=1`, 2026-12-08)
+
+| Step | /v2/special | /v2/oralhistory |
+| --- | --- | --- |
+| Cache clear itself (not a visit) | 4.1 s | 5.0 s |
+| Theme registry | 0.46 s | 0.49 s |
+| Landing hero | 0.98 s, 376 queries | 0.85 s, 351 queries |
+| **Exhibitions carousel** (Off the Walls, Online / Showcase) | **7.5 s, 15,001 queries** | **6.1 s, 10,291 queries** |
+| Other sections | 0.04-0.18 s each | 0.03-0.14 s each |
+| Rest of the page | 1.06 s | 0.45 s |
+
+Cause: `PalefireHooks::exhibitionTally()` (each card's clips, pictures and
+reading time) walked every exhibition's paragraphs one revision load at a
+time. Its result is cached in `cache_data`, which `drush cr` empties, so every
+deploy paid it again. Fixed 2026-12-08 by loading each depth in one batch;
+re-run `flush=1` to record the after numbers here.
+
+The first `flush=1` run reported "Session has not been set" for the hero and
+tabs sections (the script's request had no session; fixed since), so those two
+times were partial.
+
 ## Where the page weight goes (`/v2/special`, 2026-12-08)
 
 HTML 764 KB raw. Largest parts:

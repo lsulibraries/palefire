@@ -46,6 +46,8 @@ use Drupal\Core\Cache\NullBackend;
 use Drupal\Core\Cache\VariationCache;
 use Drupal\Core\Database\Database;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Twig\Extension\ProfilerExtension;
 use Twig\Profiler\Profile;
 
@@ -106,6 +108,8 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
   });
 
   $request = Request::create($base . $path);
+  // Forms in a section (search, Ask) need a session, as a visit has.
+  $request->setSession(new Session(new MockArraySessionStorage()));
   $node = $step('Route lookup (router, aliases)', function () use ($container, $request) {
     $request->attributes->add($container->get('router')->matchRequest($request));
     $container->get('request_stack')->push($request);

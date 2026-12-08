@@ -1456,54 +1456,82 @@ class PalefireHooks {
         $found['words'] += (int) preg_match_all('/[\p{L}\p{N}]\S*/u', $text);
       }
     };
-    $walk = function (iterable $items) use (&$walk, &$found, $count_words): void {
-      foreach ($items as $item) {
-        $block = $item->entity ?? NULL;
-        if (!$block instanceof ParagraphInterface || !$block->isPublished()) {
-          continue;
+    // Level by level: every block of one depth (sections, then their
+    // galleries' blocks, then entries) loaded in one batch, and their audio
+    // files with them. Loading each through $item->entity took a query
+    // round of its own per block: some 15,000 queries for a page of
+    // exhibition cards after a cache clear.
+    $types = \Drupal::entityTypeManager();
+    $walk = function (iterable $items) use (&$found, $count_words, $types): void {
+      $level = [$items];
+      while ($level) {
+        $revisions = [];
+        foreach ($level as $list) {
+          foreach ($list as $item) {
+            if (!empty($item->target_revision_id)) {
+              $revisions[] = (int) $item->target_revision_id;
+            }
+          }
         }
-        switch ($block->bundle()) {
-          case 'exhibit_audio':
-            $file = $block->hasField('field_audio_file') ? $block->get('field_audio_file')->entity : NULL;
-            if ($file instanceof FileInterface) {
-              $found['count']++;
-              $length = self::mediaSeconds($file->getFileUri());
-              if ($length !== NULL) {
-                $found['timed']++;
-                $found['seconds'] += $length;
+        $level = [];
+        $loaded = $revisions ? $types->getStorage('paragraph')->loadMultipleRevisions(array_unique($revisions)) : [];
+        $fids = [];
+        foreach ($loaded as $block) {
+          if ($block->bundle() === 'exhibit_audio' && $block->hasField('field_audio_file') && !$block->get('field_audio_file')->isEmpty()) {
+            $fids[] = (int) $block->get('field_audio_file')->target_id;
+          }
+        }
+        if ($fids) {
+          $types->getStorage('file')->loadMultiple(array_unique($fids));
+        }
+        foreach ($revisions as $revision) {
+          $block = $loaded[$revision] ?? NULL;
+          if (!$block instanceof ParagraphInterface || !$block->isPublished()) {
+            continue;
+          }
+          switch ($block->bundle()) {
+            case 'exhibit_audio':
+              $file = $block->hasField('field_audio_file') ? $block->get('field_audio_file')->entity : NULL;
+              if ($file instanceof FileInterface) {
+                $found['count']++;
+                $length = self::mediaSeconds($file->getFileUri());
+                if ($length !== NULL) {
+                  $found['timed']++;
+                  $found['seconds'] += $length;
+                }
               }
-            }
-            continue 2;
-
-          case 'exhibit_figure':
-            if ($block->hasField('field_figure_image') && !$block->get('field_figure_image')->isEmpty()) {
-              $found['images']++;
-            }
-            break;
-
-          case 'exhibit_page':
-            // A gallery set to Display “Timeline context” is not on the page
-            // (palefire_preprocess_field()): its pictures, clips and words
-            // are not counted.
-            if ($block->hasField('field_exhibit_display') && $block->get('field_exhibit_display')->value === 'context') {
               continue 2;
-            }
-            if ($block->hasField('field_exhibit_lead') && !$block->get('field_exhibit_lead')->isEmpty()) {
-              $found['images']++;
-            }
-            $count_words($block, 'field_exhibit_lead_caption');
-            break;
 
-          case 'exhibit_citation':
-            // A catalog record is looked up, not read through.
-            continue 2;
-        }
-        foreach (['field_block_body', 'field_entry_bio', 'field_figure_caption'] as $field) {
-          $count_words($block, $field);
-        }
-        foreach (['field_guide_blocks', 'field_gallery_items'] as $field) {
-          if ($block->hasField($field)) {
-            $walk($block->get($field));
+            case 'exhibit_figure':
+              if ($block->hasField('field_figure_image') && !$block->get('field_figure_image')->isEmpty()) {
+                $found['images']++;
+              }
+              break;
+
+            case 'exhibit_page':
+              // A gallery set to Display “Timeline context” is not on the page
+              // (palefire_preprocess_field()): its pictures, clips and words
+              // are not counted.
+              if ($block->hasField('field_exhibit_display') && $block->get('field_exhibit_display')->value === 'context') {
+                continue 2;
+              }
+              if ($block->hasField('field_exhibit_lead') && !$block->get('field_exhibit_lead')->isEmpty()) {
+                $found['images']++;
+              }
+              $count_words($block, 'field_exhibit_lead_caption');
+              break;
+
+            case 'exhibit_citation':
+              // A catalog record is looked up, not read through.
+              continue 2;
+          }
+          foreach (['field_block_body', 'field_entry_bio', 'field_figure_caption'] as $field) {
+            $count_words($block, $field);
+          }
+          foreach (['field_guide_blocks', 'field_gallery_items'] as $field) {
+            if ($block->hasField($field)) {
+              $level[] = $block->get($field);
+            }
           }
         }
       }
