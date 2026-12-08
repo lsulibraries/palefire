@@ -168,7 +168,7 @@ $sections[] = ['title' => 'How an exhibition is put together', 'blocks' => [
 $sections[] = ['title' => 'Create a new exhibition', 'blocks' => [
   $flow(NULL, [
     ['Add a Modular page', 'In the admin menu, Content, then Add content, then Modular.', 'start'],
-    ['Set Mode to Exhibition first', 'Mode is the first field. Pick Exhibition before anything else.', 'step'],
+    ['Set Mode to Exhibition first', 'Mode is the first field. Pick Exhibition before anything else: the Title page group appears once you do.', 'step'],
     ['Title and Intro', 'The title is the exhibition’s name. The intro is one or two sentences that invite visitors in.', 'step'],
     ['Fill in the Title page group', 'See “The title page” below. Only the fields you need: empty ones simply don’t show.', 'step'],
     ['Add a first gallery', 'Under Sections, Add Section, then Exhibition: Gallery. Give it a title and a Display, then add its content.', 'step'],
@@ -181,7 +181,7 @@ $sections[] = ['title' => 'Create a new exhibition', 'blocks' => [
 ]];
 
 $sections[] = ['title' => 'The title page', 'blocks' => [
-  $text(NULL, '<p>The first screen of an exhibition. Its fields are together in the Title page group, under Mode, Title and Intro. Most are optional.</p>'),
+  $text(NULL, '<p>The first screen of an exhibition. Its fields are together in the Title page group, under Mode, Title and Intro, which appears only when Mode is Exhibition. Most are optional.</p>'),
   $shot('02-title-page-light.png', 'The Title page group, open, with its Title page label, Exhibition subtitle and Exhibition title style fields, numbered 1 to 4.', '<ol><li>The Title page group: select its heading to open or close it.</li><li>Title page label.</li><li>Exhibition subtitle.</li><li>Exhibition title style.</li></ol>'),
   $accordion(NULL, [
     ['Title page label', '<p>The small word over the title. Leave it empty for “Exhibition”. A program page might use “Fellowship” or “Research grant”.</p>'],
