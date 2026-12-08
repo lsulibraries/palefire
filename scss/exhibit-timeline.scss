@@ -892,14 +892,15 @@
   }
 }
 
-// The picture never sizes its box, so stepping never moves the page.
+// The picture never sizes its box, so stepping never moves the page. The
+// box has no fill: the picture floats on the faded plate at its own shape,
+// with no bars beside or above it.
 .pf-tlb__pic {
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: color-mix(in srgb, var(--pf-tl-ink) 6%, var(--pf-tl-bg));
 
   // Two classes, over `.pf-section img { height: auto }` (_sections.scss),
   // which let a tall picture run past the box and be cut off.
