@@ -2,7 +2,8 @@
 
 /**
  * @file
- * Times one cold build of a page and says where the time goes. Read only.
+ * Times one cold build of a page and says where the time goes. Read only,
+ * except with flush=1 (below).
  *
  *   drush php:script scripts/palefire_perf_profile.php -- path=/v2/special
  *
@@ -32,6 +33,10 @@
  *   base=<url>      Scheme and host (default https://lib.lsu.edu).
  *   top=<n>         Rows per table (default 25).
  *   entity=1        Also skip the persistent entity cache (as after drush cr).
+ *   flush=1         Clear every cache first, exactly as drush cr does (this
+ *                   one is not read only: run it only where a drush cr is
+ *                   fine), then time the first build step by step: theme
+ *                   registry, route lookup, each section, the rest.
  */
 
 declare(strict_types=1);
@@ -59,6 +64,93 @@ $path = '/' . trim($args['path'] ?? '/v2/special', '/');
 $base = rtrim($args['base'] ?? 'https://lib.lsu.edu', '/');
 $top = max(1, (int) ($args['top'] ?? 25));
 $skip_entity_cache = ($args['entity'] ?? '') === '1';
+
+$cut = fn (string $s, int $n = 110): string => mb_strlen($s) > $n ? mb_substr($s, 0, $n - 1) . '…' : $s;
+$ms = fn (float $s): string => number_format($s * 1000, 0) . ' ms';
+
+/**
+ * flush=1: clears every cache as drush cr does, then times the first build.
+ *
+ * Steps, each timed on its own: the theme registry, the route lookup, each
+ * section of the page's Sections field rendered cold (in page order), then
+ * the whole page through the HTTP kernel, which reuses the sections' fresh
+ * render cache entries, so its time is everything else (header, footer,
+ * blocks, the page template). Also counts the queries of each step.
+ */
+$flush_profile = function (string $path, string $base, callable $ms, callable $cut): void {
+  $start = microtime(TRUE);
+  drupal_flush_all_caches();
+  printf("Cache clear itself (not part of a visit): %s\n\n", $ms(microtime(TRUE) - $start));
+
+  $container = \Drupal::getContainer();
+  $rows = [];
+  $step = function (string $label, callable $work) use (&$rows) {
+    Database::startLog('palefire_perf_profile');
+    $start = microtime(TRUE);
+    try {
+      $result = $work();
+    }
+    catch (\Throwable $e) {
+      $result = NULL;
+      $label .= ' (failed: ' . $e->getMessage() . ')';
+    }
+    $rows[] = [$label, microtime(TRUE) - $start, count(Database::getLog('palefire_perf_profile'))];
+    return $result;
+  };
+
+  $theme_manager = $container->get('theme.manager');
+  $step('Theme registry and palefire theme', function () use ($container, $theme_manager) {
+    $theme_manager->setActiveTheme($container->get('theme.initialization')->initTheme('palefire'));
+    $probe = ['#theme' => 'item_list', '#items' => ['x']];
+    return $container->get('renderer')->renderInIsolation($probe);
+  });
+
+  $request = Request::create($base . $path);
+  $node = $step('Route lookup (router, aliases)', function () use ($container, $request) {
+    $request->attributes->add($container->get('router')->matchRequest($request));
+    $container->get('request_stack')->push($request);
+    return $request->attributes->get('node');
+  });
+
+  $renderer = $container->get('renderer');
+  if ($node instanceof \Drupal\node\NodeInterface) {
+    $node = $step('Load the node', fn () => $container->get('entity_type.manager')->getStorage('node')->load($node->id()));
+    foreach (['field_scroll_section', 'field_sections'] as $field) {
+      if (!$node->hasField($field)) {
+        continue;
+      }
+      foreach ($node->get($field) as $delta => $item) {
+        $section = $item->entity;
+        $title = ($section && $section->hasField('field_section_title')) ? (string) $section->get('field_section_title')->value : '';
+        $label = sprintf('Section %d: %s %s', $delta + 1, $section ? $section->bundle() : '?', $title !== '' ? '“' . $cut($title, 40) . '”' : '');
+        $step($label, function () use ($item, $renderer) {
+          $build = $item->view('full');
+          return $renderer->renderInIsolation($build);
+        });
+      }
+    }
+  }
+  $container->get('request_stack')->pop();
+
+  $response = $step('Whole page (everything not timed above)', function () use ($container, $base, $path) {
+    return $container->get('http_kernel')->handle(Request::create($base . $path . '?pfperf=' . bin2hex(random_bytes(4))));
+  });
+
+  $total = 0.0;
+  foreach ($rows as [$label, $t, $q]) {
+    $total += $t;
+    printf("  %9s %5d queries  %s\n", $ms($t), $q, $label);
+  }
+  printf("  %9s total\n", $ms($total));
+  if ($response) {
+    printf("Page: HTTP %d, %s KB\n", $response->getStatusCode(), number_format(strlen((string) $response->getContent()) / 1024, 0));
+  }
+};
+
+if (($args['flush'] ?? '') === '1') {
+  $flush_profile($path, $base, $ms, $cut);
+  return;
+}
 
 $container = \Drupal::getContainer();
 
@@ -130,8 +222,6 @@ if ($container->has('http_handler_stack')) {
 }
 
 $kernel = $container->get('http_kernel');
-$ms = fn (float $s): string => number_format($s * 1000, 0) . ' ms';
-$cut = fn (string $s, int $n = 110): string => mb_strlen($s) > $n ? mb_substr($s, 0, $n - 1) . '…' : $s;
 
 $response = NULL;
 foreach ([1, 2] as $pass) {

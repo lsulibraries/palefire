@@ -78,6 +78,38 @@ by own time, query counts and repeated query shapes, outgoing HTTP calls
 (LibCal and so on), and the page's cache tags, contexts and max-age. Add
 `entity=1` to also skip the persistent entity cache.
 
+`flush=1` is different: it clears every cache exactly as `drush cr` does
+(so only run it when a `drush cr` is fine), then times the first build step
+by step: theme registry, route lookup, each section of the page cold, and the
+rest of the page.
+
+The server cannot curl its own public address (`curl` gives `000`), so time
+post-`drush cr` visits from a workstation instead.
+
+### First results (2026-12-08)
+
+| Page | Pass 1 | Pass 2 (cold render) | Queries (pass 2) | DB time | Outgoing HTTP |
+| --- | --- | --- | --- | --- | --- |
+| /v2/special | 1,947 ms | 232 ms | 285 (199 `cache_entity` reads) | 55 ms | 0 |
+| /v2/oralhistory | 1,481 ms | 169 ms | 169 (115 `cache_entity` reads) | 53 ms | 0 |
+
+What it means:
+
+- The theme's own rendering is cheap: a cold render of the busiest page is
+  about 0.2 s. No API calls (LibCal, LibAnswers ...) happen during render.
+- `field--node--field-scroll-section--modular-page` has most of the "own"
+  time (131 ms / 92 ms), but that includes the preprocess of every section it
+  prints, so it is the page body as a whole, not one slow template.
+- So multi-second cold times come from what `drush cr` clears site-wide
+  (container, router, plugin discovery, theme registry, compiled Twig, entity
+  and config caches), paid by the first visitor after a deploy. They do not
+  come from the theme's render code or from content saves.
+- Broad tags on /v2/special: `node_list:article`, `node_list:tile`,
+  `taxonomy_term_list:building_space`, `config:block_list`, `libcal_gantt`.
+  /v2/oralhistory adds `taxonomy_term_list` (all vocabularies),
+  `taxonomy_term_list:glossary`, `search_api_list:bento_search`,
+  `palefire_podcast`. A save of that kind costs the page a ~0.2-0.5 s rebuild.
+
 ## Where the page weight goes (`/v2/special`, 2026-12-08)
 
 HTML 764 KB raw. Largest parts:
@@ -105,3 +137,6 @@ saved HTML with Python (`py`).
 | 2026-12-08 | /v2/special?pfperf= | page MISS, dynamic HIT | 0.15-0.20 s | |
 | 2026-12-08 | /v2/oralhistory?pfperf= | page MISS, dynamic HIT | 0.16-0.17 s | |
 | 2026-12-08 | homepage | page HIT | | 183 KB |
+| 2026-12-08 10:54 | /v2/special | first visit after `drush cr` | 8.9 s | MISS/MISS |
+| 2026-12-08 10:54 | /v2/oralhistory | second page after that `drush cr` | 7.0 s | MISS/MISS; the shared rebuild did not make it fast |
+| 2026-12-08 10:54 | both | next visit | 0.06-0.08 s | page HIT |
