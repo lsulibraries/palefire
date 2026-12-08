@@ -91,12 +91,28 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
   // (the nearest such frame in its backtrace), and to its table.
   $origins = [];
   $tables = [];
+  $chains = [];
   $details = [];
   if (class_exists(StatementExecutionEndEvent::class)) {
     Database::getConnection()->enableEvents([StatementExecutionEndEvent::class]);
-    $container->get('event_dispatcher')->addListener(StatementExecutionEndEvent::class, function ($event) use (&$origins, &$tables) {
+    $container->get('event_dispatcher')->addListener(StatementExecutionEndEvent::class, function ($event) use (&$origins, &$tables, &$chains) {
       $where = '(core or contrib only)';
-      foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 80) as $frame) {
+      $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 80);
+      // The core and contrib calls between the database and the theme line:
+      // the first eight above the database layer.
+      $chain = [];
+      foreach ($trace as $frame) {
+        $class = (string) ($frame['class'] ?? '');
+        if (str_starts_with($class, 'Drupal\Core\Database') || str_contains($class, 'Symfony\Component\EventDispatcher') || $class === 'Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher' || ($frame['function'] ?? '') === '{closure}') {
+          continue;
+        }
+        if (str_contains(str_replace('\\', '/', (string) ($frame['file'] ?? '')), '/custom/') || count($chain) >= 8) {
+          break;
+        }
+        $chain[] = ($class !== '' ? substr((string) strrchr('\\' . $class, '\\'), 1) . '::' : '') . ($frame['function'] ?? '?');
+      }
+      $chain = implode(' < ', $chain);
+      foreach ($trace as $frame) {
         $file = str_replace('\\', '/', (string) ($frame['file'] ?? ''));
         if ($file === '' || str_contains($file, 'palefire_perf_profile.php')) {
           continue;
@@ -107,14 +123,16 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
         }
       }
       $origins[$where] = ($origins[$where] ?? 0) + 1;
+      $chains[$where][$chain] = ($chains[$where][$chain] ?? 0) + 1;
       $table = preg_match('/\bFROM\s+"?([a-z0-9_]+)/i', (string) $event->queryString, $m) ? $m[1] : '(other)';
       $tables[$table] = ($tables[$table] ?? 0) + 1;
     });
   }
-  $step = function (string $label, callable $work) use (&$rows, &$origins, &$tables, &$details) {
+  $step = function (string $label, callable $work) use (&$rows, &$origins, &$tables, &$chains, &$details) {
     Database::startLog('palefire_perf_profile');
     $origins = [];
     $tables = [];
+    $chains = [];
     $start = microtime(TRUE);
     try {
       $result = $work();
@@ -128,7 +146,12 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
     if ($elapsed > 0.3) {
       arsort($origins);
       arsort($tables);
-      $details[] = [$label, array_slice($origins, 0, 12, TRUE), array_slice($tables, 0, 8, TRUE)];
+      $top_chains = [];
+      foreach (array_slice(array_keys($origins), 0, 2) as $where) {
+        arsort($chains[$where]);
+        $top_chains[$where] = array_slice($chains[$where], 0, 3, TRUE);
+      }
+      $details[] = [$label, array_slice($origins, 0, 12, TRUE), array_slice($tables, 0, 8, TRUE), $top_chains];
     }
     return $result;
   };
@@ -179,12 +202,18 @@ $flush_profile = function (string $path, string $base, callable $ms, callable $c
     printf("  %9s %5d queries  %s\n", $ms($t), $q, $label);
   }
   printf("  %9s total\n", $ms($total));
-  foreach ($details as [$label, $from, $by_table]) {
+  foreach ($details as [$label, $from, $by_table, $top_chains]) {
     echo PHP_EOL . $label . PHP_EOL . '  Queries by the line that led to them:' . PHP_EOL;
     foreach ($from as $where => $n) {
       printf("    %5d  %s\n", $n, $cut((string) $where, 110));
     }
     echo '  By table: ' . implode(', ', array_map(fn ($t, $n) => "{$t} {$n}", array_keys($by_table), $by_table)) . PHP_EOL;
+    foreach ($top_chains as $where => $list) {
+      echo '  Calls under ' . $where . ':' . PHP_EOL;
+      foreach ($list as $chain => $n) {
+        printf("    %5d  %s\n", $n, $cut((string) $chain, 240));
+      }
+    }
   }
   if ($response) {
     printf("Page: HTTP %d, %s KB\n", $response->getStatusCode(), number_format(strlen((string) $response->getContent()) / 1024, 0));
