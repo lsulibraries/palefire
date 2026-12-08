@@ -285,12 +285,14 @@ $display_values = [
   'story' => 'Story: entries one after another, images beside their text',
   'wall' => 'Wall: every entry\'s image on one wall; each opens full screen with its text',
   'timeline' => 'Timeline: every dated entry in the other galleries, in date order by decade; each opens its entry',
+  // Added 2026-12-07: a gallery folded into the timeline (RPOE’s The Nation).
+  'context' => 'Timeline context: not shown as a gallery; its dated entries are the timeline’s background lane',
 ];
 $storage('paragraph', 'field_exhibit_display', 'list_string', ['allowed_values' => $display_values]);
 $display_storage = FieldStorageConfig::loadByName('paragraph', 'field_exhibit_display');
 if ($display_storage->getSetting('allowed_values') !== $display_values) {
   $display_storage->setSetting('allowed_values', $display_values)->save();
-  echo 'Updated the Display options (Story, Wall, Timeline)' . PHP_EOL;
+  echo 'Updated the Display options (Story, Wall, Timeline, Timeline context)' . PHP_EOL;
 }
 $storage('paragraph', 'field_exhibit_sheet', 'string', ['max_length' => 64]);
 // Added 2026-11-20: a gallery's mark (e.g. a radio station's call-sign logo).

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPOE Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a museum design brief, calm and exact, Swiss
+   IDEA the curator's chronology wall: one long band of time with a lane per gallery, and the object you stand in front of
+   PICTURE the working prototype itself, RPOE's 56 events at true scale above a large stage
+   COLOR Palefire dark, as on the live exhibition: #272429 ground, #f8f7f9 headings and marks, #b7b3ba text, #f2dc9b gold for links, focus and the selected event
+   TYPE Roboto 900/500/400, Roboto Mono for dates (Palefire's kicker)
+   LAYOUT purple band with the verdict and figures; prototype full width; then sections in a 2-column grid that stacks below 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#272429);--ink:light-dark(#18120d,#f8f7f9);--txt:light-dark(#18120d,#b7b3ba);--mut:light-dark(#5c5660,#9c97a1);
+--rule:color-mix(in srgb,var(--ink) 20%,transparent);--tint:light-dark(#f5f2f9,#2f2b32);
+--pu:#461d7c;--pu-ink:light-dark(#461d7c,#f2dc9b);--gold:#fdd023;
+--s0:light-dark(#69635d,#aaa39d);--s1:light-dark(#461d7c,#bda2ea);--s2:light-dark(#a3402b,#f0a08e);--s3:light-dark(#1d5c86,#8cc3ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Roboto,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--pu-ink)}
+:focus-visible{outline:3px solid var(--pu-ink);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.mono{font-family:"Roboto Mono",Consolas,monospace}
+h1,h2,h3{color:var(--ink);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-weight:900;font-size:clamp(32px,4.6vw,52px)}
+h2{font-weight:700;font-size:clamp(26px,3vw,36px);margin-bottom:.6em}
+h3{font-weight:700;font-size:20px;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:68ch}
+.hero{background:var(--pu);color:#fff}.hero h1,.hero h2{color:#fff}
+.hero a{color:#fff}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin-top:.7em;color:#f1eafb}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 28px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.28)}
+.figs b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;color:var(--gold);line-height:1.1}
+.figs span{font-size:14px;color:#e6dbf7}
+nav.scroll{display:flex;gap:4px 22px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 0}
+nav.scroll a:hover{color:var(--pu-ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.note{font-size:14px;color:var(--mut)}
+/* prototype */
+.proto{border:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--rule)}
+.bar .sp{flex:1}
+.zm{display:flex;align-items:center;gap:2px}.zl{font-size:13px;color:var(--mut);padding:0 6px}
+.ico{box-shadow:inset 0 0 0 1px var(--mut);background:none}.ico:disabled{opacity:.4;cursor:default}
+.wh{position:absolute;inset:0;margin:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg,#fff) 82%,transparent);font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}.wh.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.wh{transition:none}}
+/* Map and rooms sketch */
+.mr-grid{display:grid;gap:24px;align-items:start}
+@media(min-width:1000px){.mr-grid{grid-template-columns:minmax(0,1fr) 300px}}
+.mr{position:relative;height:min(760px,80vh);overflow:auto;border:1px solid var(--rule);background:var(--bg);overscroll-behavior:contain;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){.mr{scroll-behavior:auto}}
+.mr-sticky{position:sticky;top:0;height:0;z-index:3}
+.mr-strip{display:flex;align-items:center;gap:10px;padding:6px 12px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px);opacity:0;transform:translateY(-100%);transition:opacity .25s,transform .25s;pointer-events:none}
+.mr-strip.on{opacity:1;transform:none;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.mr-strip{transition:none}}
+.mr-strip svg{flex:1;height:26px;display:block}
+.mr-strip .here{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.mr-strip button{min-height:32px;font-size:13px;padding:0 10px}
+.mr-cover{min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:radial-gradient(circle at 75% 30%,color-mix(in srgb,var(--ink) 16%,transparent),transparent 55%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 5%,transparent) 0 2px,transparent 2px 10px)}
+.mr-k{font:12px "Roboto Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.mr-cover h3{font-size:clamp(26px,4vw,40px);font-weight:900;margin:0;max-width:16ch}
+.mr-map{padding:24px 20px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.mr-map h3{font-size:22px;margin:4px 0 4px}
+.mr-map p{margin:0 0 10px;font-size:15px}
+.mr-map svg{display:block;width:100%;height:96px}
+.mr-stage{display:grid;gap:4px;padding:12px 0 4px;min-height:110px}
+.mr-stage .dt{font:13px "Roboto Mono",Consolas,monospace;color:var(--pu-ink)}
+.mr-stage b{font-size:19px;color:var(--ink)}
+.mr-stage span{font-size:14px}
+.mr-stage button{justify-self:start;margin-top:6px;min-height:36px;font-size:14px}
+.mr-ch{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:14px}
+.mr-ch button{background:none;min-height:32px;padding:0;color:var(--pu-ink);text-decoration:underline;text-underline-offset:3px}
+.mr-wall{padding:40px 20px 24px}
+.mr-wall>h3{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin:4px 0 6px}
+.mr-wall>p{margin:0 0 18px;font-size:15px;max-width:60ch}
+.mr-per{font-size:17px;font-weight:700;color:var(--ink);margin:22px 0 8px;padding-top:10px;border-top:1px solid var(--rule)}
+.mr-e{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:10px 8px;margin-inline:-8px;scroll-margin-top:44px;transition:background .4s}
+.mr-e.hit{background:color-mix(in srgb,var(--pu-ink) 14%,transparent)}
+.mr-e .mrp{position:relative;aspect-ratio:4/3;--c:var(--ink);background:var(--tint)}
+.mr-e .mrp.none{background:none;border:1px solid var(--rule)}
+.mr-e .dt{font:12px "Roboto Mono",Consolas,monospace;color:var(--mut)}
+.mr-e b{display:block;color:var(--ink);font-size:16px;line-height:1.25}
+.mr-e span{font-size:14px;display:block}
+.mr-e .mrl{font-size:12px;color:var(--pu-ink);margin-top:2px}
+.mr-about{padding:32px 20px 48px;border-top:1px solid var(--rule)}
+.mr-notes{margin:0;padding-left:22px;display:grid;gap:12px;font-size:15px}
+.mr-notes b{color:var(--ink)}
+svg .mq{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}svg .mq.m{fill:var(--ink)}
+svg .mq.cx{stroke:var(--mut)}svg .mq.cx.m{fill:var(--mut)}
+svg .mq.on{fill:var(--pu-ink);stroke:var(--pu-ink)}
+svg .mq.dim{opacity:.35}
+svg .mb{stroke:var(--txt);stroke-width:1.2;fill:none}svg .mb.cx{stroke:var(--mut)}
+svg .mh{fill:transparent;cursor:pointer}
+svg .mt{fill:var(--mut);font:11px "Roboto Mono",monospace;text-anchor:middle}
+
+@media(max-width:600px){.zl{display:none}}
+button{font:inherit;font-size:15px;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);border:0;border-radius:2px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+button[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 1px var(--rule);color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+button[aria-pressed=false] .chip i{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.ico{width:44px;padding:0;font-size:20px;line-height:1}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bandw{height:262px}
+#band{touch-action:pan-y}
+svg text{font:13px Roboto,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .lane{font-weight:700;fill:var(--mut)}
+svg .tk{fill:var(--mut);font-family:"Roboto Mono",monospace}
+svg .tk.yb{fill:var(--ink);font-weight:700}
+svg .rl.yb{stroke:var(--txt)}
+svg .yl{stroke:var(--txt);stroke-opacity:.35;stroke-width:1;stroke-dasharray:4 4}
+svg .rl{stroke:var(--rule);fill:none}
+svg [data-i],svg [data-z]{cursor:pointer}
+svg .cnt{fill:#fff;stroke:none;font-weight:700;text-anchor:middle}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--rule);min-height:300px}
+.pic{position:relative;background:var(--tint);display:grid;place-items:center;overflow:hidden;min-height:220px}
+.ph{position:absolute;inset:0;background:radial-gradient(circle at 30% 35%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,transparent) 0 2px,transparent 2px 9px)}
+.pic small{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut);background:var(--bg);padding:2px 8px}
+.plate{font-weight:900;font-size:clamp(56px,8vw,104px);color:var(--c);letter-spacing:-.04em;line-height:1}
+.txt{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:10px}
+.txt .dt{font-size:15px;color:var(--c);font-weight:500}
+.txt h3{font-size:clamp(26px,3vw,36px);font-weight:900;margin:0}
+.txt .meta{font-size:14px;color:var(--mut)}
+.txt p{font-size:17px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;align-items:center}
+.clip{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:44px;padding:0 14px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-top:1px solid var(--rule)}
+.foot .ct{font-variant-numeric:tabular-nums;color:var(--mut);margin-inline:8px;white-space:nowrap}
+.fade{animation:fd .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.stage{grid-template-columns:1fr}.pic{min-height:180px;aspect-ratio:16/9}#bandw{height:236px}}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+#whyw{height:300px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.opt{border-top:2px solid var(--rule);padding-top:14px}
+.opt.rec{border-top-color:var(--pu-ink)}
+.opt svg{width:100%;height:auto;display:block;background:var(--tint);margin-bottom:12px}
+.opt .tag{font-size:14px;color:var(--pu-ink);font-weight:700}
+.opt p{font-size:15px}
+.sk{fill:none;stroke:var(--mut);stroke-width:1.5}
+.skf{fill:color-mix(in srgb,var(--ink) 12%,transparent)}
+.ska{fill:var(--pu-ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700}
+td.r{color:var(--pu-ink);font-weight:700}
+ul,ol{padding-left:1.2em;margin:0 0 1em}
+li{margin-bottom:.45em;max-width:70ch}
+code{font:14px "Roboto Mono",monospace;overflow-wrap:anywhere;background:var(--tint);padding:1px 5px}
+.phase{border-top:1px solid var(--rule);padding-top:16px}
+.size{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:400}}
+footer{border-top:1px solid var(--rule)}
+.bar.top{gap:8px 12px}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:15px}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"›";color:var(--mut);margin:0 6px}
+.crumbs button{background:none;padding:0 4px;color:var(--pu-ink);text-decoration:underline;text-underline-offset:3px}
+.crumbs button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.crumbs [aria-current]{font-weight:700;padding:0 4px}
+button.quiet{background:none;color:var(--mut)}
+#more::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+#more[aria-expanded=true]::after{transform:translateY(3px) rotate(-135deg)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 28px;padding:14px 12px;border-bottom:1px solid var(--rule);background:var(--tint)}
+.opts[hidden]{display:none}
+.og .ol{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chk{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:#461d7c;margin:0}
+.opts .chip i{background:var(--ink);border-radius:0}
+.opts button[aria-pressed=false] .chip i{background:none;box-shadow:inset 0 0 0 2px var(--mut)}
+#filters button[aria-pressed=false]{text-decoration:line-through}
+svg .lane.cx,svg .lb.cx{fill:var(--mut);font-weight:400}
+svg .dot.cx{stroke:var(--mut)}
+svg .dot.cx.m{fill:var(--mut)}
+svg .br.cx{stroke:var(--mut)}
+svg .cl.cx{fill:var(--mut)}
+svg .sub{fill:var(--mut);text-anchor:middle}
+svg .per{fill:color-mix(in srgb,var(--ink) 5%,transparent);transition:fill .2s}
+svg [data-z]:hover .per{fill:color-mix(in srgb,var(--ink) 11%,transparent)}
+svg .pern{fill:var(--mut)}
+svg .dot{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+svg .dot.m{fill:var(--ink)}
+svg .dot.on{stroke:var(--pu-ink);fill:var(--pu-ink)}
+svg .dot.on.m{fill:var(--pu-ink)}
+svg .br{fill:none;stroke:var(--txt);stroke-width:1.5;stroke-linecap:butt}
+svg .br.on{stroke:var(--pu-ink);stroke-width:2.5}
+svg .cl{fill:var(--ink);transition:fill .15s}svg .cl.on{fill:var(--pu-ink)}
+svg [data-z]:hover .dot{stroke:var(--pu-ink)}svg [data-z]:hover .dot.m{fill:var(--pu-ink)}
+svg .cnt{fill:var(--bg);stroke:none;font-weight:700;text-anchor:middle}
+svg .halo{fill:none;stroke:var(--pu-ink);stroke-width:2}
+svg .hit{fill:transparent}
+svg .gapl{stroke:var(--rule);stroke-dasharray:2 4}
+svg .brk{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .lb.on{font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+svg text{pointer-events:none}
+#band{cursor:grab}
+.plink{background:none;padding:0;min-height:0;font-size:14px;color:var(--pu-ink);text-decoration:underline;text-underline-offset:3px}
+.plink:hover{background:none;color:var(--ink)}
+@media(max-width:600px){.hint{display:none}}
+</style>
+<style>
+/* Prototype page: the exhibition as it would ship, no notes */
+.ph-top{display:flex;align-items:center;gap:28px;padding:0 max(3vw,16px);height:56px;border-bottom:1px solid var(--rule);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ph-top b{font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:900}
+.ph-top span{color:var(--mut)}
+@media(max-width:760px){.ph-top span{display:none}}
+.crumb{font:12px "Roboto Mono",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:14px max(3vw,16px)}
+.crumb b{color:var(--ink);font-weight:500}
+.k{font:12px "Roboto Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cover{display:grid;min-height:min(78vh,720px);border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.cover{grid-template-columns:1fr 1fr}}
+.cover .tx{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:clamp(24px,5vw,72px)}
+.cover h1{font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:-.03em}
+.cover p{font-size:clamp(18px,2vw,24px);margin:0;max-width:24ch}
+.cover .im{min-height:280px;background:radial-gradient(circle at 60% 35%,color-mix(in srgb,var(--ink) 22%,transparent),transparent 60%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 2px,transparent 2px 11px)}
+.map{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.map .hd{display:grid;gap:10px;margin-bottom:20px}
+.map h2{font-size:clamp(30px,4vw,48px);font-weight:900;margin:6px 0 0}
+.map .hd p{margin:0;max-width:44ch}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.rooms a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.rooms a:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.rooms a i{font:normal 12px "Roboto Mono",monospace;color:var(--mut)}
+.wall{padding-block:clamp(56px,8vw,112px) clamp(32px,4vw,56px);padding-inline:max(5vw,16px);border-top:1px solid var(--rule);scroll-margin-top:48px}
+.wall>.in>h2{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.03em;margin:8px 0 10px}
+.wall .sum{color:var(--mut);margin:0 0 28px;font-size:15px}
+.grp{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin:40px 0 16px;padding-top:14px;border-top:1px solid var(--rule);scroll-margin-top:56px}
+.ents{display:grid;gap:28px 32px}
+@media(min-width:700px){.ents{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.ents{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ent{display:flex;flex-direction:column;gap:8px;scroll-margin-top:64px;padding:10px;margin:-10px;transition:background .6s}
+.ent.hit{background:color-mix(in srgb,var(--pu-ink) 14%,transparent)}
+.ent .im{position:relative;aspect-ratio:4/3;background:var(--tint)}
+.ent .im.none{background:none;border:1px solid var(--rule);display:grid;place-items:center;font:900 40px Roboto,sans-serif;color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ent .dt{font:13px "Roboto Mono",Consolas,monospace;color:var(--pu-ink)}
+.ent h3{font-size:20px;margin:0}
+.ent p{margin:0;font-size:15px}
+.ent .ls{align-self:start;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;font-size:14px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.next{display:flex;justify-content:flex-end;margin-top:48px}
+.next a{color:var(--ink);text-decoration:none;text-align:right}
+.next a b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:900}
+.about{padding:clamp(56px,8vw,112px) max(5vw,16px);border-top:1px solid var(--rule)}
+.about h2{font-size:clamp(32px,4vw,52px);font-weight:900}
+footer.pf{padding:24px max(5vw,16px);border-top:1px solid var(--rule);font-size:13px;color:var(--mut)}
+.here{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:14px;height:44px;padding:0 max(3vw,12px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);transform:translateY(-100%);transition:transform .3s}
+.here.on{transform:none}
+@media(prefers-reduced-motion:reduce){.here,.ent{transition:none}}
+.here .lb{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:min(32%,320px);flex:none}
+.here .lb b{color:var(--ink);font-weight:500}
+.here svg{flex:1;min-width:0;height:30px;display:block}
+.here button{min-height:36px;font-size:13px;padding:0 12px;flex:none}
+@media(max-width:600px){.here .lb{display:none}}
+.map .proto{border:0}
+svg .mq{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}svg .mq.m{fill:var(--ink)}
+svg .mq.cx{stroke:var(--mut)}svg .mq.cx.m{fill:var(--mut)}
+svg .mq.on{fill:var(--pu-ink);stroke:var(--pu-ink)}
+svg .mb{stroke:var(--mut);stroke-width:1.2;fill:none}
+svg .mh{fill:transparent;cursor:pointer}
+.bar.top{border-bottom:0;padding-bottom:0}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0 0;border:0}
+.ctl .sp{flex:1;width:auto;min-width:0}
+.grp-b{display:flex;align-items:center;gap:2px}
+.grp-b .ct,.grp-b .zl{font:13px "Roboto Mono",Consolas,monospace;color:var(--mut);padding:0 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp-b .ct{color:var(--txt);min-width:9ch;text-align:center}
+.ctl .ico{box-shadow:none;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.ctl .ico:not(:disabled):hover,#more:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.ctl+.opts{border-top:0}
+.map .stage{margin-top:40px;border-top:1px solid var(--rule)}
+.ctl+.opts{margin-top:12px;border:0}
+@media(max-width:600px){.ctl .zl{display:none}.ctl{gap:8px}}
+#more{display:inline-flex;align-items:center;gap:8px}
+#more .sl{flex:none}
+#more[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 0 -2px 0 var(--pu-ink)}
+@media(max-width:600px){#more{width:44px;padding:0;justify-content:center}#more .ml{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#more::after{display:none}.grp-b .ct{min-width:0;padding:0 6px}}
+@media(max-width:360px){.ctl .ico,#more{width:40px}.ctl{gap:4px}.grp-b .ct{padding:0 3px}.grp-b{gap:1px}.ctl .sp{display:none}.ctl>.grp-b:nth-child(3){margin-left:auto}}
+.ov{display:flex;align-items:center;gap:10px;margin-top:6px;font:11px "Roboto Mono",Consolas,monospace;color:var(--mut);user-select:none}
+.ov-t{position:relative;flex:1;height:28px;touch-action:pan-y;cursor:pointer}
+.ov-t svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ov-s line{vector-effect:non-scaling-stroke;stroke-width:1}
+#ov-s .ob{stroke:var(--rule)}
+#ov-s .ot{stroke:var(--txt);opacity:.6}
+#ov-s .oc{stroke:var(--mut);opacity:.45}
+#ov-s .on{stroke:var(--pu-ink);opacity:1;stroke-width:2}
+.ov-w{position:absolute;top:5px;height:18px;box-sizing:border-box;border:1.5px solid var(--pu-ink);border-radius:1px;background:color-mix(in srgb,var(--pu-ink) 12%,transparent);cursor:grab;transition:background-color .2s}
+.ov-w::before,.ov-w::after{content:"";position:absolute;top:4px;bottom:4px;width:1.5px;background:var(--pu-ink);opacity:.8}
+.ov-w::before{left:3px}.ov-w::after{right:3px}
+.ov-w.sm::before,.ov-w.sm::after{display:none}
+.ov-w.all{background:transparent;border-color:color-mix(in srgb,var(--pu-ink) 55%,transparent)}
+.ov-t:hover .ov-w,.ov-t.drag .ov-w{background:color-mix(in srgb,var(--pu-ink) 20%,transparent)}
+.ov-t.drag,.ov-t.drag .ov-w{cursor:grabbing}
+@media(max-width:600px){.ov{gap:6px;font-size:10px}}
+/* Controls and drawings are clicked and dragged, not read: no stray text selection. The stage and the walls stay selectable. */
+#pt .bar,#bandw,.ov,.ctl,.rooms,.here,.crumbs{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.yrs{margin:0;font-size:15px;font-weight:700;color:var(--ink);padding:0 4px;-webkit-user-select:none;user-select:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ctl #rs{width:auto;padding:0 14px;margin-right:8px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.grp-b .of2{display:none}
+@media(max-width:600px){.ctl #rs{width:44px;padding:0;margin-right:4px;justify-content:center}.ctl #rs .ml{display:none}}
+@media(max-width:360px){.ctl .ico,.ctl #rs,#more{width:36px}.grp-b .of{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.grp-b .of2{display:inline}}
+</style>
+</head>
+<body>
+<header class="ph-top"><b>LSU Libraries</b><span>Help with</span><span>Visit</span><span>Libraries &amp; Collections</span><span>About</span></header>
+<nav class="crumb" aria-label="Breadcrumb">Home / Oral History / <b>The Relentless Pursuit of “Equal”: Integrating LSU</b></nav>
+<main>
+<section class="cover"><div class="tx"><span class="k">Exhibition</span><h1>The Relentless Pursuit of “Equal”: Integrating LSU</h1><p>Oral histories of civil rights at LSU and in Baton Rouge</p></div><div class="im" role="img" aria-label="Exhibition photograph"></div></section>
+<section class="map" id="map" aria-labelledby="map-h"><div class="in">
+<div class="hd"><div><span class="k">The whole story at a glance</span><h2 id="map-h">1896 to 1990</h2></div><p>Every square is a moment in the exhibition. Open a block to see its years, or step through with the arrows below it.</p></div>
+<div class="proto" id="pt">
+<div class="bar top">
+<p class="yrs"><span class="visually-hidden">Years shown: </span><span id="crumbs"></span></p>
+</div>
+<div class="fig" id="bandw"><svg id="band" aria-hidden="true"></svg><p class="wh" id="wh" aria-hidden="true">Hold Ctrl and scroll to zoom</p></div>
+<div class="ov" aria-hidden="true"><span class="oy" id="ov-a"></span><div class="ov-t" id="ov-t"><svg id="ov-s" viewBox="0 0 1000 28" preserveAspectRatio="none"></svg><div class="ov-w" id="ov-w"></div></div><span class="oy" id="ov-b"></span></div>
+<div class="ctl">
+<div class="grp-b" role="group" aria-label="Step through the events"><button class="ico" id="pv" aria-label="Previous event">←</button><span class="ct" id="ct"></span><button class="ico" id="nx" aria-label="Next event">→</button></div>
+<span class="sp"></span>
+<div class="grp-b" role="group" aria-label="Zoom"><button type="button" class="ico" id="rs" aria-label="Show all years"><svg class="rsi" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 3v10M14.5 3v10M4 8h8M6.5 5.5 4 8l2.5 2.5M9.5 5.5 12 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="ml">All years</span></button><button class="ico" id="zo" aria-label="Zoom out">−</button><span class="zl" aria-hidden="true">Zoom</span><button class="ico" id="zi" aria-label="Zoom in">+</button></div>
+<button id="more" aria-expanded="false" aria-controls="opts"><svg class="sl" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 4h14M1 12h14" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="4" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="12" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/></svg><span class="ml">Options</span></button>
+</div>
+<div class="opts" id="opts" hidden>
+<div class="og"><span class="ol" id="ol-v">Show</span><div class="row" role="group" aria-labelledby="ol-v" id="view"><button aria-pressed="true" data-v="one">All together</button><button aria-pressed="false" data-v="split">Each gallery</button></div></div>
+<div class="og"><span class="ol" id="ol-g">Galleries</span><div class="row" role="group" aria-labelledby="ol-g" id="filters"></div></div>
+<div class="og"><span class="ol" id="ol-d">Jump to</span><div class="row" role="group" aria-labelledby="ol-d" id="decades"></div></div>
+<div class="og"><span class="ol">Scale</span><label class="chk"><input type="checkbox" id="fold" checked> Fold years with no events</label></div>
+</div>
+<div class="stage" id="stage"></div>
+<p class="sr" aria-live="polite" id="live"></p>
+</div>
+<span id="folded" hidden></span>
+<nav class="rooms" aria-label="Galleries" id="rooms"></nav>
+</div></section>
+<div id="walls"></div>
+<section class="about" id="about"><div class="in"><span class="k" id="about-k"></span><h2>About the Exhibition</h2><p>Credits, sources and the oral history collection.</p></div></section>
+</main>
+<footer class="pf">Prototype of the exhibition page. Pictures are stand-ins; clips and the object view are not wired here.</footer>
+<div class="here" id="here" aria-hidden="true"><span class="lb" id="here-lb"></span><svg id="here-sq"></svg><button type="button" id="here-map" tabindex="-1">Timeline ↑</button></div>
+<script>
+{
+const EV=[{"d":"1946","t":"Hatfield Sues LSU Law","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":0,"s":"Army veteran Charles J. Hatfield, III, files suit to attend LSU Law School."},{"d":"1947","t":"Southern University Law School Opens","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":1,"s":"Southern University Law School opens and Hatfield’s case is dismissed as a result."},{"d":"1950","t":"Wilson Sues LSU Law","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":1,"s":"Roy Samuel Wilson successfully sues to attend LSU Law School. He does not complete the program. He was represented by attorney A. P. Tureaud, Sr. Here, A. P."},{"d":"1951","t":"LSU Law Admits Collins and Morial","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":1,"s":"Robert Collins and Ernest “Dutch” Morial enroll in LSU Law School."},{"d":"1951","t":"Payne Sues LSU Graduate School","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":1,"s":"Lutrill Payne successfully files suit to attend LSU Graduate School."},{"d":"1951","t":"First Black Graduate","g":1,"p":"The lawsuits, 1946–1953","img":false,"aud":0,"s":"Charles E. Harrington graduates from LSU with a master’s degree in education."},{"d":"1952","t":"Foister Sues LSU Medical School","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":0,"s":"Former army nurse Daryle E. Foister successfully sues to enroll in LSU Medical School’s Nursing Program."},{"d":"1953","t":"Tureaud Jr. Sues LSU","g":1,"p":"The lawsuits, 1946–1953","img":true,"aud":1,"s":"A. P. Tureaud, Jr., successfully sues to enroll at LSU as an undergraduate. He later transfers to Xavier University."},{"d":"1958","t":"First Black SLIS Graduate","g":1,"p":"Segregation reaffirmed, 1958","img":true,"aud":0,"s":"Ollie H. Burns graduates from the School of Library and Information Science (SLIS)."},{"d":"1958","t":"LSU Stands on Segregation","g":1,"p":"Segregation reaffirmed, 1958","img":true,"aud":0,"s":"The LSU Board of Supervisors reaffirms its formal policy of segregation."},{"d":"1964","t":"Undergraduates Sue to Integrate LSU","g":1,"p":"Undergraduates on campus, 1964–1972","img":false,"aud":1,"s":"Freya Anderson Rivers, Oliver Ferlon Mack, Jr., Clifford Ray Smith, et al., successfully sue to attend LSU as undergraduates."},{"d":"1964/1968","t":"First African American Dorm Resident","g":1,"p":"Undergraduates on campus, 1964–1972","img":true,"aud":1,"s":"Maxine Crump becomes the first African American to live in an LSU dormitory."},{"d":"1972","t":"Kerry Pourciau Elected SGA President","g":1,"p":"Undergraduates on campus, 1964–1972","img":true,"aud":1,"s":"Kerry Louis Pourciau was the first African American to be elected president of the LSU Student Government Association (SGA). He later held positions with U.S."},{"d":"1972/1973","t":"Alpha Kappa Alpha Established at LSU","g":1,"p":"Undergraduates on campus, 1964–1972","img":true,"aud":1,"s":"With help from the Gamma Eta Omega chapter of Alpha Kappa Alpha Sorority, Black women at LSU establish a chapter of their own."},{"d":"1990","t":"LSU Names a Building for A. P. Tureaud, Sr.","g":1,"p":"Recognition, 1990","img":true,"aud":0,"s":"The former Classroom Building, at South Stadium Drive and Forestry Lane, is named for civil rights lawyer A. P. Tureaud, Sr.: the first building on LSU’s campus named for a Black person."},{"d":"1953-02-11","t":"Jemison Files Complaint","g":2,"p":"February: Ordinance 222","img":true,"aud":2,"s":"The city raised bus fares from ten cents to fifteen cents. At that time, 80 percent of bus riders are African American. Reverend T. J."},{"d":"1953-02-25","t":"Ordinance 222","g":2,"p":"February: Ordinance 222","img":false,"aud":1,"s":"The City-Parish Council approved Ordinance 222, stating that blacks could fill the bus from the back to the front and whites could fill the bus from front to back on a first-come, first-served…"},{"d":"1953-06","t":"Compliance Ordered","g":2,"p":"June: The strike and the boycott","img":true,"aud":1,"s":"Bus drivers are ordered to comply with Ordinance 222. A bus driver manhandled a black woman sitting in a front seat of one bus."},{"d":"1953-06-13","t":"Law Tested","g":2,"p":"June: The strike and the boycott","img":false,"aud":0,"s":"Reverend Jemison tests the law by sitting in the front seat of a bus. He carries a copy of Ordinance 222 in his shirt pocket."},{"d":"1953-06-14","t":"Drivers Suspended","g":2,"p":"June: The strike and the boycott","img":false,"aud":0,"s":"Two bus drivers are suspended for not complying with Ordinance 222."},{"d":"1953-06-15","t":"Drivers Strike","g":2,"p":"June: The strike and the boycott","img":true,"aud":0,"s":"Bus drivers strike for four days in response to the enforcement of Ordinance 222."},{"d":"1953-06-18","t":"Boycott Announced","g":2,"p":"June: The strike and the boycott","img":false,"aud":0,"s":"Raymond Scott announces the bus boycott on radio station WLCS. More than 200 African Americans meet and form the United Defense League (UDL)."},{"d":"1953-06-19","t":"Strike Ends, Boycott Begins","g":2,"p":"June: The strike and the boycott","img":true,"aud":2,"s":"Bus drivers end their strike, while African Americans begin a boycott of city buses. The Free Ride System goes into effect."},{"d":"1953-06-20/1953-06-22","t":"Mass Meetings","g":2,"p":"June: The strike and the boycott","img":false,"aud":2,"s":"June 20: First mass meeting was held at Mt. Zion Baptist Church. Segregationists burned crosses at the church and at Reverend Jemison’s home."},{"d":"1953-06-24","t":"Ordinance 251","g":2,"p":"The compromise and after","img":false,"aud":0,"s":"Ordinance 251 is passed. This reserved the first two bus seats for white people and the last two for black people. Blacks would fill the bus from back to front and whites from front to back."},{"d":"1953-06-26","t":"Boycott Ends","g":2,"p":"The compromise and after","img":false,"aud":1,"s":"Jemison and other black leaders negotiate a compromise (Ordinance 251) with the City-Parish Council thus ending boycott."},{"d":"1953-07","t":"Struggle Continues","g":2,"p":"The compromise and after","img":false,"aud":1,"s":"Many objected to the June compromise (including Johnnie Jones, Willis Reed, Dupuy Anderson, Joe Howard and others) and wanted the boycott to continue."},{"d":"1920","t":"NAACP Branch Founded","g":3,"p":"Before 1960","img":false,"aud":0,"s":"African Americans organize the Baton Rouge branch of the National Association for the Advancement of Colored People (NAACP)."},{"d":"1927","t":"McKinley Opens","g":3,"p":"Before 1960","img":true,"aud":1,"s":"McKinley High School opens, attracting students from around the state. In 1928, the first class of McKinley students graduated."},{"d":"1941/1945","t":"Discrimination in World War II","g":3,"p":"Before 1960","img":false,"aud":2,"s":"Veteran Dupuy Anderson describes his first day on assignment at Ryan Field in Baton Rouge. Reginald Brown recounts his mother’s return from the service."},{"d":"1946-08-02","t":"Integrating Recreation","g":3,"p":"Before 1960","img":true,"aud":1,"s":"After several Boy Scouts drowned in the Mississippi River, the Reverend W. K. Brooks launched a fund-raising drive to build a swimming pool for African American children."},{"d":"1953-09-18","t":"White-Only Golf Courses","g":3,"p":"Before 1960","img":false,"aud":1,"s":"Park officials denied use of the city’s golf courses to six African Americans: Malcolm Lagarde, Willie Major, Wesley Nicholas, Allen White, Roosevelt Spencer and Alvin Scott."},{"d":"1960-03-28","t":"Kress Sit-In","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":1,"s":"Nearly two months after lunch counter sit-ins in Greensboro, North Carolina, eight Southern University students staged a sit-in at Kress Department Store."},{"d":"1960-03-29","t":"Capitol March","g":3,"p":"Sit-ins and marches, 1960–1962","img":true,"aud":0,"s":"Thousands of students marched from Southern University to the State Capitol in support of their jailed comrades."},{"d":"1961","t":"CORE Sit-Ins","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":1,"s":"Students at Southern University organized a Congress of Racial Equality (CORE) chapter. In December, members of the Baton Rouge chapter of CORE staged a series of sit-ins."},{"d":"1961-10/1961-12","t":"Garner v. Louisiana","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":0,"s":"A state court convicted sit-in participants of disturbing the peace and sentenced them to four-month jail terms. In December 1961, the U.S. Supreme Court issued a ruling in their case (Garner v."},{"d":"1961-12-13","t":"25 CORE Arrests","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":0,"s":"Police arrested twenty-five members of CORE, all Southern University students, for picketing downtown stores. All refused bail."},{"d":"1961-12-15","t":"Cox v. Louisiana","g":3,"p":"Sit-ins and marches, 1960–1962","img":true,"aud":0,"s":"Nearly 4,000 students marched to the parish prison in support of the 25 jailed CORE members. National CORE representative, Reverend B."},{"d":"1962-01","t":"SU Students Expelled","g":3,"p":"Sit-ins and marches, 1960–1962","img":false,"aud":0,"s":"Southern University expelled seven student activists. Fearing mass demonstrations, SU President Felton Clark closed campus."},{"d":"1963-07-24","t":"City Park Pool Integration","g":3,"p":"Pools, stores and backlash, 1963–1964","img":true,"aud":1,"s":"NAACP Youth Director Pearl George led a group of African Americans to swim in the white-only City Park pool."},{"d":"1963-08","t":"Backlashes Against Activists","g":3,"p":"Pools, stores and backlash, 1963–1964","img":false,"aud":1,"s":"Inez Anderson, wife of Dupuy Anderson, describes persistent and personal attacks against their family’s home during her husband’s multi-pronged fight for equality."},{"d":"1963-09-06","t":"Department Store Integration","g":3,"p":"Pools, stores and backlash, 1963–1964","img":false,"aud":0,"s":"Twelve downtown Baton Rouge department stores integrated their lunch counters after negotiations with the Biracial Committee, created by Mayor Jack Christian the previous May."},{"d":"1964-05-07","t":"Pool Closed","g":3,"p":"Pools, stores and backlash, 1963–1964","img":false,"aud":0,"s":"Fearing court-ordered integration, the Parks Commission closed City Park swimming pool."},{"d":"1968-04-04","t":"King Assassinated","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":0,"s":"A sniper assassinated Martin Luther King, Jr. in Memphis, Tennessee."},{"d":"1968-04-05","t":"Mourning King’s Murder","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":0,"s":"Students marched from Southern University to the State Capitol mourning King’s murder. SU President Felton Clark closed campus to prevent further protests."},{"d":"1968-04-07","t":"Firebombing","g":3,"p":"Grief and violence, 1968–1972","img":false,"aud":0,"s":"African Americans firebombed several white-owned businesses in Baton Rouge."},{"d":"1968-04-08","t":"Voluntary Curfew","g":3,"p":"Grief and violence, 1968–1972","img":false,"aud":0,"s":"Fearing black citizens were planning a riot, Baton Rouge Mayor Woody Dumas ordered a voluntary curfew to begin at dusk."},{"d":"1969","t":"Police Shoot Youth","g":3,"p":"Grief and violence, 1968–1972","img":false,"aud":1,"s":"Police officers shot and killed two African Americans within a matter of days. Their deaths led to marches, pickets, and small-scale rioting."},{"d":"1972-01-10","t":"Shootout Leaves Four Dead","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":0,"s":"Black Muslims and the police engaged in a deadly confrontation in downtown Baton Rouge. The conflict ended with the deaths of two police officers, two Black Muslims, and injury to thirty-nine others."},{"d":"1972-11-16","t":"SU Students Killed","g":3,"p":"Grief and violence, 1968–1972","img":true,"aud":1,"s":"Sheriff’s deputies killed two Southern University students taking part in a rally to protest conditions at the school."},{"d":"1896-05-18","t":"Plessy v. Ferguson","g":4,"p":"","img":true,"aud":0,"s":"The U.S. Supreme Court legitimized the principle of “separate but equal” in its Plessy v. Ferguson decision, beginning the Jim Crow era."},{"d":"1941/1945","t":"World War II","g":4,"p":"","img":false,"aud":0,"s":"World War II (1939–1945) saw more than 100 million people serving in military units with either the Allied or Axis powers."},{"d":"1950-06-25/1953-07-27","t":"Korean War","g":4,"p":"","img":false,"aud":0,"s":"The Korean War (1950–1953) began nearly five years after Japan’s World War II surrender in September 1945."},{"d":"1956/1975","t":"Vietnam War","g":4,"p":"","img":false,"aud":0,"s":"The Vietnam War (1956–1975) was fought between communist North Vietnam (supported by China and its allies) and the government of South Vietnam (supported by the United States and its allies)."},{"d":"1964","t":"Civil Rights Act","g":4,"p":"","img":false,"aud":0,"s":"The Civil Rights Act of 1964, the nation’s benchmark civil rights legislation, prohibits discrimination on the basis of race, skin color, religion, sex or national origin."},{"d":"1965","t":"Voting Rights Act","g":4,"p":"","img":false,"aud":0,"s":"The Voting Rights Act of 1965, signed into law by President Lyndon B. Johnson, bans racial discrimination in voting practices by the federal government as well as by state and local governments."}];
+const S=['Integrating LSU','The 1953 Bus Boycott','East Baton Rouge','The Nation'];
+const ROW={1:0,2:1,3:2,4:3};
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MO.map(m=>m.slice(0,3));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const pt=(s,end)=>{const[y,m,d]=s.split('-').map(Number);if(!m)return end?y+1:y;if(!d)return end?y+m/12:y+(m-1)/12;const v=y+(m-1)/12+(d-1)/365.25;return end?v+1/365.25:v};
+const one=s=>{const[y,m,d]=s.split('-');if(!m)return y;if(!d)return MO[m-1]+' '+y;return MO[m-1]+' '+(+d)+', '+y};
+const fmt=e=>{const[a,b]=e.d.split('/');if(!b)return one(a);const A=a.split('-'),B=b.split('-');
+ if(A.length===3&&B.length===3&&A[0]===B[0]&&A[1]===B[1])return MO[A[1]-1]+' '+(+A[2])+'–'+(+B[2])+', '+A[0];
+ if(A.length===2&&B.length===2&&A[0]===B[0])return MO[A[1]-1]+'–'+MO[B[1]-1]+' '+A[0];return one(a)+'–'+one(b)};
+EV.forEach((e,i)=>{const[a,b]=e.d.split('/');e.a=pt(a);e.b=b?pt(b,true):pt(a,true);e.rg=!!b&&(e.b-e.a)>.2;e.m=e.rg?e.a:(e.a+e.b)/2;e.l=ROW[e.g];e.o=i;e.lab=fmt(e)});
+EV.sort((p,q)=>p.a-q.a||p.o-q.o);EV.forEach((e,i)=>e.i=i);
+const tracks=S.map(()=>[]);EV.forEach(e=>{if(!e.rg)return;const t=tracks[e.l];let k=t.findIndex(end=>end<=e.a);if(k<0){k=t.length;t.push(0)}t[k]=e.b;e.tr=k});
+const PER=[];EV.forEach(e=>{if(!e.p)return;let r=PER.find(x=>x.l===e.l&&x.n===e.p);if(!r)PER.push(r={l:e.l,n:e.p,a:e.a,b:e.b});r.a=Math.min(r.a,e.a);r.b=Math.max(r.b,e.b)});
+const D={a:Math.floor(EV[0].a)-1,b:Math.ceil(Math.max(...EV.map(e=>e.b)))+1};
+const yr=v=>Math.floor(v+1e-6);
+const ROOT='All years, '+yr(EV[0].a)+'–'+yr(Math.max(...EV.map(e=>e.b))-.01);
+const on=new Set([0,1,2,3]);
+let fold=true,gaps=[],win={...D},sel=0,hov=-1,raf=0,path=[{label:ROOT,a:D.a,b:D.b}];
+const vis=()=>EV.filter(e=>on.has(e.l));
+function computeGaps(){const iv=vis().map(e=>[e.a,e.b]).sort((p,q)=>p[0]-q[0]);gaps=[];let end=iv[0][1];for(const[a,b]of iv.slice(1)){if(a-end>10)gaps.push([end+.5,a-.5]);end=Math.max(end,b)}}
+const C=1.2;
+const f=v=>{if(!fold)return v;let d=v;for(const[a,b]of gaps){if(v>=b)d-=(b-a)-C;else if(v>a)d-=(v-a)*(1-C/(b-a))}return d};
+const finv=d=>{let lo=D.a-200,hi=D.b+200;for(let k=0;k<50;k++){const m=(lo+hi)/2;if(f(m)<d)lo=m;else hi=m}return(lo+hi)/2};
+function rangeLabel(a,b){if(b-a>=1.5)return Math.round(a)+'–'+Math.round(b);const ya=yr(a),yb=yr(b-.001),ma=Math.max(0,Math.min(11,Math.floor((a-ya)*12))),mb=Math.max(0,Math.min(11,Math.floor((b-.001-yb)*12)));
+ if(ya!==yb)return MS[ma]+' '+ya+' – '+MS[mb]+' '+yb;return ma===mb?MO[ma]+' '+ya:MO[ma]+'–'+MO[mb]+' '+ya}
+const band=$('#band'),bandw=$('#bandw'),stage=$('#stage'),live=$('#live');
+const ctx=document.createElement('canvas').getContext('2d');
+const measure=(t,w)=>{ctx.font=(w||400)+' 13px Roboto, system-ui, sans-serif';return ctx.measureText(t).width};
+const fit=(t,room,w)=>{if(measure(t,w)<=room)return t;let s=t;while(s.length>6){s=s.slice(0,-1).trimEnd();if(measure(s+'…',w)<=room)return s+'…'}return''};
+const say=t=>{live.textContent=t};
+function clamp(a,b){const s=Math.min(Math.max(b-a,1/12),D.b-D.a);a=Math.max(D.a,Math.min(a,D.b-s));return{a,b:a+s}}
+function go(a,b){const t=clamp(a,b),fa=f(win.a),fb=f(win.b),ta=f(t.a),tb=f(t.b);cancelAnimationFrame(raf);
+ if(RM.matches){win=t;drawBand();return}const t0=performance.now();
+ const k=now=>{let p=Math.min(1,(now-t0)/420);p=1-(1-p)**3;win={a:finv(fa+(ta-fa)*p),b:finv(fb+(tb-fb)*p)};drawBand();if(p<1)raf=requestAnimationFrame(k);else{win=t;drawBand()}};raf=requestAnimationFrame(k)}
+function crumbs(){$('#crumbs').textContent=path.length>1?path[path.length-1].label:ROOT.replace(/^All years, /,'')}
+function drill(label,a,b,from,lane){const pad=Math.max(1/24,(b-a)*.08);path=from===undefined?[...path,{label,a:a-pad,b:b+pad}]:[...path.slice(0,from+1),{label,a:a-pad,b:b+pad}];crumbs();go(a-pad,b+pad);say('Showing '+label);
+ const e=EV[sel];if(!(on.has(e.l)&&e.m>=a-pad&&e.m<=b+pad)){const all=vis().filter(o=>o.m>=a-pad&&o.m<=b+pad),own=all.filter(o=>o.l===lane&&o.m>=a&&o.m<=b),there=own.length?own:all;const p=there.find(o=>o.img||o.aud)||there[0];if(p)show(p.i,{})}}
+const Y0=yr(EV[0].a),Y1=yr(Math.max(...EV.map(e=>e.b))-.01);
+function viewLabel(a,b){const l=rangeLabel(Math.max(a,D.a),Math.min(b,D.b)),m=l.match(/^(\d{4})–(\d{4})$/);if(!m)return l;const p=Math.min(Math.max(+m[1],Y0),Y1),q=Math.min(Math.max(+m[2],Y0),Y1);return p===q?String(p):p+'–'+q}
+function around(a,b){path=Math.abs(a-D.a)<.01&&Math.abs(b-D.b)<.01?[path[0]]:[path[0],{label:viewLabel(a,b),a,b}];crumbs()}
+$('#rs').onclick=()=>{path=[path[0]];crumbs();go(D.a,D.b);say('Showing all years')};
+let split=false;
+const tracksAll=[],tracksCtx=[];
+EV.forEach(e=>{if(!e.rg)return;const t=e.l===3?tracksCtx:tracksAll;let k=t.findIndex(end=>end<=e.a);if(k<0){k=t.length;t.push(0)}t[k]=e.b;e.tc=k});
+function lanesNow(){
+ if(split)return S.map((n,l)=>({n,l,evs:EV.filter(e=>e.l===l),per:PER.filter(p=>p.l===l),tc:tracks[l].length,trk:e=>e.tr})).filter(x=>on.has(x.l));
+ const out=[],loc=EV.filter(e=>e.l!==3&&on.has(e.l));
+ if(loc.length)out.push({n:'',l:-1,evs:loc,per:[],tc:tracksAll.length,trk:e=>e.tc,big:true});
+ if(on.has(3))out.push({n:'In the nation',l:3,evs:EV.filter(e=>e.l===3),per:[],tc:tracksCtx.length,trk:e=>e.tc,ctx:true});
+ return out}
+function drawBand(){
+ const W=band.clientWidth;if(!W)return;
+ $("#zo").disabled=$("#rs").disabled=win.b-win.a>=D.b-D.a-.01;$("#zi").disabled=win.b-win.a<=1/12+.001;
+ const L=10,R=10,fa=f(win.a),fb=f(win.b),x=v=>L+(f(v)-fa)/(fb-fa)*(W-L-R),TR=16;
+ const lanes=lanesNow();let y=0;
+ lanes.forEach(ln=>{ln.NAME=ln.n?24:6;ln.BODY=ln.big?78:ln.ctx?30:36;ln.y=y;ln.h=ln.NAME+ln.BODY+ln.tc*TR+6;y+=ln.h});
+ const H=y+30;bandw.style.height=H+'px';
+ let back='',marks='',text='',lhits='';
+ lanes.forEach(ln=>{
+  const top=ln.y+ln.NAME,dotY=top+(ln.big?30:ln.BODY/2),cx=ln.ctx?' cx':'';
+  back+=`<line class="rl" x1="0" x2="${W}" y1="${ln.y+ln.h}" y2="${ln.y+ln.h}"/>`;
+  let nameEnd=L;
+  if(ln.n){text+=`<text class="lane${cx}" x="${L}" y="${ln.y+16}">${esc(ln.n)}</text>`;nameEnd=L+measure(ln.n,700)+14}
+  ln.per.forEach(p=>{const x0=Math.max(0,x(p.a)-5),x1=Math.min(W,x(p.b)+5);if(x1-x0<2)return;
+   back+=`<g data-z="${p.a},${p.b}" data-n="${esc(p.n)}" data-l="${p.l}"><title>${esc(p.n)}</title><rect class="per" x="${x0}" y="${top-2}" width="${x1-x0}" height="${ln.h-ln.NAME-4}"/></g>`;
+   const tx=Math.max(x0+4,nameEnd),room=Math.min(x1,W-R)-4-tx;if(room<44)return;const short=p.n.split(/,\s|:\s/)[0];const t=measure(p.n)<=room?p.n:fit(short,room);if(!t)return;
+   text+=`<text class="pern" x="${tx}" y="${ln.y+16}">${esc(t)}</text>`;nameEnd=tx+measure(t)+12});
+  const labels=[],taken={sub:[]};
+  ln.evs.filter(e=>e.rg&&x(e.b)>-20&&x(e.a)<W+20).forEach((e,_,bars)=>{const k=ln.trk(e),by=top+ln.BODY+k*TR+2,x0=x(e.a),w=Math.max(4,x(e.b)-x0),c=e.i===sel;
+   marks+=`<g data-i="${e.i}"><title>${esc(e.t+', '+e.lab)}</title><rect class="hit" x="${x0-6}" y="${by-14}" width="${w+12}" height="28"/><path class="br${cx}${c?' on':''}" d="M${x0} ${by-3.5}v7M${x0} ${by}H${x0+w}M${x0+w} ${by-3.5}v7"/></g>`;
+   const nx=bars.filter(o=>ln.trk(o)===k&&o.a>=e.b).map(o=>x(o.a));if(ln.ctx||ln.l===3){const nb=bars.filter(o=>o.a>e.a).map(o=>x(o.a));labels.push({e,x:Math.max(L,x0),y:dotY,lim:nb.length?Math.min(...nb)-8:W-R,k:'d'})}else labels.push({e,x:x0+w+6,y:by,lim:nx.length?Math.min(...nx)-6:W-R,k:'t'+k})});
+  const pts=ln.evs.filter(e=>!e.rg).map(e=>({e,x:x(e.m)})).filter(p=>p.x>-20&&p.x<W+20),grp=[];
+  // One shape throughout: every event is a square on a shared baseline; a busy stretch is a block of them.
+  const tight=win.b-win.a<=1/12+.002,S=ln.big?6:5,GP=1.5,RW=ln.big?4:2,gw=n=>Math.ceil(n/RW)*(S+GP)-GP,mid=g=>(g[0].x+g[g.length-1].x)/2,HM=RW*(S+GP)-GP,base=dotY+HM/2,sy=base-S/2;
+  // An event is settled once the view is no wider than a few of its own date span (a bare year, a month): it then stands alone.
+  const settled=p=>tight||win.b-win.a<=3*(p.e.b-p.e.a)+1/12;
+  pts.forEach(p=>{const g=grp[grp.length-1],q=g&&g[g.length-1];if(g&&!settled(p)&&!settled(q)&&p.x-q.x<(ln.big?30:ln.ctx?10:20))g.push(p);else grp.push([p])});
+  const ext=g=>g.length>1?[mid(g)-gw(g.length)/2,mid(g)+gw(g.length)/2]:[g[0].x-8,g[0].x+8],loose=g=>g.length>1||!settled(g[0]);
+  for(let k=0;k<grp.length-1;)if(!ln.ctx&&loose(grp[k])&&loose(grp[k+1])&&(grp[k].length>1||grp[k+1].length>1)&&ext(grp[k+1])[0]-ext(grp[k])[1]<12){grp.splice(k,2,grp[k].concat(grp[k+1]));k=Math.max(0,k-1)}else k++;
+  let last=-Infinity;grp.forEach(g=>{const hw=g.length>1?gw(g.length)/2:S/2;g.c=Math.max(g.length>1?mid(g):g[0].x,last+6+hw);last=g.c+hw});
+  const sq=(p,x,y,s)=>{const m=p.e.img||p.e.aud,on=p.e.i===sel;return `<rect class="dot${m?' m':''}${cx}${on?' on':''}" x="${x+.75}" y="${y+.75}" width="${s-1.5}" height="${s-1.5}"/>`};
+  const items=[];
+  grp.forEach(g=>{if(g.length>1){const n=g.length,cxp=g.c,a=g[0].e.a,b=Math.max(...g.map(p=>p.e.b)),has=g.some(p=>p.e.i===sel),lab=rangeLabel(a,b),rows=Math.min(RW,n),w=gw(n),h=rows*(S+GP)-GP,gx=cxp-w/2,gy=base-h,r=HM/2;
+    marks+=`<g data-z="${a},${b}" data-n="${esc(lab)}" data-l="${ln.l}"><title>${n} events, ${esc(lab)}</title><rect class="hit" x="${cxp-Math.max(14,w/2+6)}" y="${base-HM/2-Math.max(14,HM/2+6)}" width="${Math.max(28,w+12)}" height="${Math.max(28,HM+12)}"/>${has?`<rect class="halo" x="${gx-3}" y="${gy-3}" width="${w+6}" height="${h+6}"/>`:''}${g.map((p,j)=>sq(p,gx+Math.floor(j/RW)*(S+GP),base-S-(j%RW)*(S+GP),S)).join('')}</g>`;
+    if(ln.big){const ya=Math.floor(a),yb=Math.floor(b-1e-6),yl=win.b-win.a<8?lab.replace(/^January–December /,''):ya===yb?String(ya):ya+'–'+yb,sw=measure(yl),sx=cxp-sw/2;if(sx>=0&&sx+sw<=W&&!taken.sub.some(([p,q])=>sx<q&&sx+sw>p)){taken.sub.push([sx-8,sx+sw+8]);text+=`<text class="sub" x="${cxp}" y="${base+15}">${esc(yl)}</text>`}}
+    items.push({x:cxp,r:w/2+6});return}
+   const p=g[0],c=p.e.i===sel,X=g.c;
+   marks+=`<g data-i="${p.e.i}"><rect class="hit" x="${X-16}" y="${sy-20}" width="32" height="40"/>${c?`<rect class="halo" x="${X-S/2-3}" y="${sy-S/2-3}" width="${S+6}" height="${S+6}"/>`:''}${sq(p,X-S/2,sy-S/2,S)}</g>`;items.push({x:X,r:S/2+5,e:p.e})});
+  items.sort((p,q)=>p.x-q.x);
+  items.forEach((it,k)=>{if(it.e)labels.push({e:it.e,x:it.x+S/2+7,y:sy,lim:k+1<items.length?items[k+1].x-items[k+1].r-6:W-R,k:'d',back:it.x-S/2-7})});
+  const rank=l=>(l.e.i===sel?2:0)+(l.e.i===hov?1:0);labels.sort((p,q)=>rank(q)-rank(p));
+  labels.forEach(l=>{const strong=rank(l)>0,w=measure(l.e.t,strong?700:400);let x0=l.x,ly=l.y;
+   if(x0+w>l.lim){if(!strong)return;if(l.back!==undefined){x0=Math.max(L,Math.min(l.back+7+S/2-w/2,W-R-w));ly=base-HM-8}else x0=Math.min(x0,W-R-w)}
+   const row=taken[l.k]||(taken[l.k]=[]);if(!strong&&(x0<0||row.some(([a,b])=>x0<b&&x0+w>a)))return;
+   if(strong&&l.e.i!==sel&&row.some(([a,b])=>x0<b&&x0+w>a))return;
+   row.push([x0-6,x0+w+6]);lhits+=`<g data-i="${l.e.i}"><rect class="hit" x="${x0-4}" y="${ly-12}" width="${w+8}" height="24"/></g>`;text+=`<text class="lb${cx}${strong?' on':''}" x="${x0}" y="${ly+4.5}">${esc(l.e.t)}</text>`})});
+ const ay=H-24;back+=`<line class="rl" x1="0" x2="${W}" y1="${ay}" y2="${ay}"/>`;
+ if(fold)gaps.forEach(([a,b])=>{const xa=x(a),xb=x(b);if(xb<0||xa>W)return;const mx=(xa+xb)/2;
+  back+=`<line class="gapl" x1="${mx}" x2="${mx}" y1="0" y2="${ay}"/><path class="brk" d="M${mx-5} ${ay+5}l4 -10M${mx+1} ${ay+5}l4 -10"/>`});
+ const per=(W-L-R)/(fb-fa),step=[1/12,1/4,1,2,5,10,20,50].find(s=>s*per>=46)||50;let last=-99,stEnd=-99;
+ /* Month view: the year in view stays pinned at the left; the next year boundary pushes it out. */
+ if(step<1){const sy0=yr(Math.max(win.a,D.a)+1e-4),sw=measure(String(sy0),700)+4,nb=x(sy0+1),sx=Math.min(6,nb-sw/2-sw-14);
+  if(sx+sw>0){text+=`<text class="tk yb st" x="${sx}" y="${H-5}">${sy0}</text>`;stEnd=sx+sw+10}}
+ for(let v=Math.ceil(win.a/step-1e-9)*step;v<=win.b+1e-9;v+=step){if(fold&&gaps.some(([a,b])=>v>a&&v<b))continue;const X=x(v);if(X<14||X>W-14||X-last<44)continue;
+  const hide=X-22<stEnd&&!(step<1&&Math.round((v-yr(v))*12)%12===0);last=X;
+  const y0=yr(v),mo=Math.round((v-y0)*12)%12,yb=step<1&&!mo;back+=(yb?`<line class="yl" x1="${X}" x2="${X}" y1="0" y2="${ay}"/>`:'')+`<line class="rl${yb?' yb':''}" x1="${X}" x2="${X}" y1="${ay}" y2="${ay+(yb?8:5)}"/>`;if(!hide)text+=`<text class="tk${yb?' yb':''}" x="${X}" y="${H-5}" text-anchor="middle">${step<1&&mo?MS[mo]:y0}</text>`}
+ band.innerHTML=back+lhits+marks+text}
+// Stepping into a grid opens it, so the selected event moves along the axis rather than up a column.
+let unT=0;function unpack(n){const g=band.querySelector('[data-z] .dot.on');if(!g||!n)return;let[a,b]=g.parentNode.dataset.z.split(',').map(Number);const pad=Math.max(1/24,(b-a)*.08),s=win.b-win.a;a-=pad;b+=pad;if(b-a>.7*s){const e=EV[sel],m=e.m,h=Math.max(s/6,1.5*(e.b-e.a));if(2*h>=.9*s)return;a=m-h;b=m+h}around(a,b);go(a,b);unT=setTimeout(()=>unpack(n-1),RM.matches?0:440)}
+function show(i,{move=false,announce=false}={}){
+ sel=i;const e=EV[i],v=vis(),n=v.indexOf(e);
+ clearTimeout(unT);if(move&&(e.m<win.a||e.m>win.b)){const s=Math.min(D.b-D.a,(win.b-win.a)*3);around(e.m-s/2,e.m+s/2);go(e.m-s/2,e.m+s/2);unT=setTimeout(()=>unpack(5),RM.matches?0:440)}else{drawBand();if(move)unpack(5)}
+ const pic=(e.img)?`<div class="ph" style="--c:var(--pu-ink)"></div><small>Photograph from the gallery</small>`:`<span class="plate" style="--c:var(--pu-ink)" aria-hidden="true">${esc(e.d.slice(0,4))}</span>`;
+ const per=e.p?` · <button class="plink" data-per>${esc(e.p)}</button>`:'';
+ const act=e.aud?`Listen in the gallery · ${e.aud} ${e.aud>1?'clips':'clip'}`:'Open in the gallery';
+ stage.innerHTML=`<div class="pic fade">${pic}</div><div class="txt fade" style="--c:var(--pu-ink)"><span class="dt mono">${esc(e.lab)}</span><h3>${esc(e.t)}</h3><span class="meta">${esc(S[e.l])}${per}</span><p>${esc(e.s)}</p><div class="acts">${e.l===3?`<span class="meta">In the nation: context for the galleries</span>`:`<a href="#e${e.i}">${e.aud?`Read and listen on the wall`:`Read it on the wall`}: ${esc(S[e.l])} ↓</a>`}</div></div>`;
+ $('#ct').innerHTML=(n+1)+'<span class="of"> of </span><span class="of2" aria-hidden="true">/</span>'+v.length;$('#pv').disabled=n<=0;$('#nx').disabled=n>=v.length-1;
+ if(announce)say(e.t+', '+e.lab+'. '+(n+1)+' of '+v.length+'.')}
+function step(d){const v=vis();let n=v.indexOf(EV[sel]);n=Math.max(0,Math.min(v.length-1,n+d));show(v[n].i,{move:true,announce:true})}
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+stage.addEventListener('click',ev=>{if(!ev.target.closest('[data-per]'))return;const e=EV[sel],p=PER.find(q=>q.l===e.l&&q.n===e.p);if(p)drill(p.n,p.a,p.b,0,p.l)});
+$('#pt').addEventListener('keydown',ev=>{if(ev.target.closest('input'))return;const k=ev.key,v=vis();
+ if(k==='ArrowRight'||k==='ArrowLeft'){step(k==='ArrowRight'?1:-1);ev.preventDefault()}
+ else if((k==='+'||k==='='||k==='-')&&!ev.ctrlKey&&!ev.metaKey){const b=$(k==='-'?'#zo':'#zi');if(!b.disabled)b.click();ev.preventDefault()}
+ else if(k==='Home'||k==='End'){show((k==='Home'?v[0]:v[v.length-1]).i,{move:true,announce:true});ev.preventDefault()}});
+const more=$('#more'),opts=$('#opts');
+more.onclick=()=>{const o=opts.hidden;opts.hidden=!o;more.setAttribute('aria-expanded',o);0};
+$('#filters').innerHTML=S.map((s,l)=>`<button aria-pressed="true" data-l="${l}"><span class="chip"><i></i>${esc(s)}</span></button>`).join('');
+$('#filters').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;
+ if(on.has(l)){if(on.size===1)return;on.delete(l)}else on.add(l);b.setAttribute('aria-pressed',on.has(l));computeGaps();
+ if(!on.has(EV[sel].l)){const h=EV[sel].a;const near=vis().reduce((p,e)=>Math.abs(e.a-h)<Math.abs(p.a-h)?e:p);show(near.i,{move:true,announce:true})}else show(sel)});
+const decs=[...new Set(EV.map(e=>Math.floor(e.m/10)*10))];
+$('#decades').innerHTML=decs.map(d=>`<button data-d="${d}">${d}s</button>`).join('');
+$('#decades').addEventListener('click',ev=>{const b=ev.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;drill(d+'s',d,d+10,0)});
+$('#zi').onclick=()=>{const e=EV[sel],inside=e.m>=win.a&&e.m<=win.b,fm=inside?f(e.m):(f(win.a)+f(win.b))/2,s=(f(win.b)-f(win.a))/4,a=finv(fm-s),b=finv(fm+s);around(a,b);go(a,b)};
+$('#zo').onclick=()=>{const fm=(f(win.a)+f(win.b))/2,s=f(win.b)-f(win.a);let a=finv(fm-s),b=finv(fm+s);const t=clamp(a,b);around(t.a,t.b);go(t.a,t.b)};
+$('#view').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b)return;split=b.dataset.v==='split';document.querySelectorAll('#view [data-v]').forEach(o=>o.setAttribute('aria-pressed',o===b));drawBand();say(split?'Each gallery in its own row':'All stories on one line')});
+$('#fold').onchange=ev=>{fold=ev.target.checked;drawBand();say(fold?'Years with no events folded':'True scale')};
+let pan=null;
+band.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;pan={id:ev.pointerId,x:ev.clientX,fa:f(win.a),fb:f(win.b),t:ev.target,moved:false}});
+band.addEventListener('pointermove',ev=>{
+ if(!pan){const g=ev.target.closest&&ev.target.closest('[data-i]'),h=g?+g.dataset.i:-1;if(h!==hov){hov=h;drawBand()}return}
+ const dx=ev.clientX-pan.x;if(!pan.moved&&Math.abs(dx)<5)return;if(!pan.moved){pan.moved=true;band.setPointerCapture(ev.pointerId);cancelAnimationFrame(raf)}
+ const dd=dx/Math.max(1,band.clientWidth-20)*(pan.fb-pan.fa),t=clamp(finv(pan.fa-dd),finv(pan.fb-dd));win=t;drawBand()});
+const endPan=ev=>{if(!pan)return;const{moved,t}=pan;pan=null;if(moved){around(win.a,win.b);return}if(ev.type==='pointercancel')return;
+ const g=t.closest&&t.closest('[data-i],[data-z]');if(!g)return;
+ if(g.dataset.z){const[a,b]=g.dataset.z.split(',').map(Number);drill(g.dataset.n,a,b,undefined,+g.dataset.l)}else show(+g.dataset.i,{announce:true})};
+let whT=0;const wh=$("#wh");if(/Mac|iP/.test(navigator.platform))wh.textContent="Hold ⌘ and scroll to zoom";
+band.addEventListener("wheel",ev=>{const W=band.clientWidth,fa=f(win.a),fb=f(win.b),u=Math.min(1,Math.max(0,(ev.clientX-band.getBoundingClientRect().left-10)/(W-20)));
+ if(ev.ctrlKey||ev.metaKey){ev.preventDefault();cancelAnimationFrame(raf);const k=Math.exp(Math.max(-1,Math.min(1,ev.deltaY/(ev.deltaMode?3:100)))*.25),fm=fa+u*(fb-fa),t=clamp(finv(fm-(fm-fa)*k),finv(fm+(fb-fm)*k));win=t;drawBand();clearTimeout(whT);whT=setTimeout(()=>around(win.a,win.b),250);return}
+ if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)||ev.shiftKey){ev.preventDefault();cancelAnimationFrame(raf);const d=(ev.shiftKey?ev.deltaY:ev.deltaX)/(W-20)*(fb-fa),t=clamp(finv(fa+d),finv(fb+d));win=t;drawBand();clearTimeout(whT);whT=setTimeout(()=>around(win.a,win.b),250);return}
+ wh.classList.add("on");clearTimeout(wh.t);wh.t=setTimeout(()=>wh.classList.remove("on"),1100)},{passive:false});
+band.addEventListener('pointerup',endPan);band.addEventListener('pointercancel',endPan);
+band.addEventListener('pointerleave',()=>{if(hov!==-1&&!pan){hov=-1;drawBand()}});
+let sx=null;stage.addEventListener('pointerdown',ev=>{sx=ev.pointerType==='touch'?ev.clientX:null});stage.addEventListener('pointerup',ev=>{if(sx!==null&&Math.abs(ev.clientX-sx)>50)step(ev.clientX<sx?1:-1);sx=null});
+computeGaps();
+{let all=EV.map(e=>[e.a,e.b]).sort((p,q)=>p[0]-q[0]),end=all[0][1],t=0;for(const[a,b]of all.slice(1)){if(a-end>10)t+=a-end;end=Math.max(end,b)}$('#folded').textContent=Math.round(t)+' yrs'}
+crumbs();
+let lastW=0;const roBand=new ResizeObserver(()=>{if(band.clientWidth!==lastW){lastW=band.clientWidth;drawBand()}});roBand.observe(bandw);
+show(EV.findIndex(e=>e.l===0));
+const WC={1:'var(--s1)',2:'var(--s2)',3:'var(--s3)',4:'var(--s0)'};
+// Walls, the rooms
+const WALLS=[0,1,2],N=WALLS.length+1,pad2=n=>String(n).padStart(2,'0');
+$('#rooms').innerHTML=WALLS.map((l,k)=>`<a href="#w${l}"><i>${pad2(k+1)}</i>${esc(S[l])}</a>`).join('')+`<a href="#about"><i>${pad2(N)}</i>About</a>`;
+$('#about-k').textContent=pad2(N)+' / '+pad2(N);
+$('#walls').innerHTML=WALLS.map((l,k)=>{const evs=EV.filter(e=>e.l===l),clips=evs.reduce((s,e)=>s+e.aud,0),ys=evs.map(e=>Math.floor(e.a));let h=`<section class="wall" id="w${l}" aria-labelledby="w${l}-h"><div class="in"><span class="k">${pad2(k+1)} / ${pad2(N)}</span><h2 id="w${l}-h">${esc(S[l])}</h2><p class="sum">${evs.length} moments, ${Math.min(...ys)} to ${Math.max(...ys)} · ${clips} clips</p>`,per=null,open=false;
+ evs.forEach(e=>{if(e.p!==per){if(open)h+='</div>';per=e.p;if(per)h+=`<h3 class="grp">${esc(per)}</h3>`;h+='<div class="ents">';open=true}
+  h+=`<article class="ent" id="e${e.i}"><div class="im${e.img?'':' none'}" ${e.img?'role="img" aria-label="Photograph"':'aria-hidden="true"'}>${e.img?'<div class="ph" style="--c:var(--ink)"></div>':esc(e.d.slice(0,4))}</div><span class="dt">${esc(e.lab)}</span><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p>${e.aud?`<button type="button" class="ls">▶ Listen · ${e.aud} ${e.aud>1?'clips':'clip'}</button>`:''}</article>`});
+ if(open)h+='</div>';const nx=k+1<WALLS.length?S[WALLS[k+1]]:'About the Exhibition',nh=k+1<WALLS.length?'#w'+WALLS[k+1]:'#about';
+ return h+`<nav class="next" aria-label="Next gallery"><a href="${nh}"><span class="k">Next ${pad2(k+2)} / ${pad2(N)}</span><b>${esc(nx)} →</b></a></nav></div></section>`}).join('');
+// Stage links land on the wall entry and mark it
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#e"]');if(!a)return;const el=document.querySelector(a.getAttribute('href'));if(!el)return;ev.preventDefault();el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1800)});
+// You are here
+const hereEl=$('#here'),hsq=$('#here-sq'),mapSec=$('#map');let cur=-1;
+function strip(){const W=hsq.clientWidth;if(!W)return;const H=30,s=5,gp=1.2,rows=4,base=24,L=6,R=6,fa=f(D.a),fb=f(D.b),X=v=>L+(f(v)-fa)/(fb-fa)*(W-L-R);let o='';const cols=[];
+ EV.filter(e=>!e.rg&&e.l!==3).forEach(e=>{const x=X(e.m),c=cols[cols.length-1];if(c&&c.list.length<rows&&x-c.x0<s+gp)c.list.push(e);else cols.push({x0:x,x:Math.max(x,c?c.x+s+gp:-1e9),list:[e]})});
+ cols.forEach(c=>c.list.forEach((e,j)=>{const m=e.img||e.aud;o+=`<rect class="mq${m?' m':''}${e.i===cur?' on':''}" x="${c.x+.6}" y="${base-s-j*(s+gp)+.6}" width="${s-1.2}" height="${s-1.2}"/><rect class="mh" data-e="${e.i}" x="${c.x-1.5}" y="0" width="${s+3}" height="${H}"><title>${esc(e.t+', '+e.lab)}</title></rect>`}));
+ hsq.setAttribute('viewBox',`0 0 ${W} ${H}`);hsq.innerHTML=o}
+/* Overview strip: the whole span, with the stretch the band shows. */
+const ovT=$('#ov-t'),ovW=$('#ov-w'),ovS=$('#ov-s');let ovK='',ovSel=-1,od=null;
+$('#ov-a').textContent=yr(EV[0].a);$('#ov-b').textContent=yr(Math.max(...EV.map(e=>e.b))-.01);
+const oF=()=>{const A=f(D.a),B=f(D.b);return{A,T:B-A}};
+function ov(){const{A,T}=oF(),k=fold+'|'+gaps.map(g=>g.join()).join();
+ if(k!==ovK){ovK=k;ovSel=-1;ovS.innerHTML='<line class="ob" x1="0" x2="1000" y1="14" y2="14"/>'+EV.map((e,i)=>{const x=((f(e.m)-A)/T*1000).toFixed(1);return '<line data-o="'+i+'" class="ot'+(e.l===3?' oc':'')+'" x1="'+x+'" x2="'+x+'" y1="10" y2="18"/>'}).join('')}
+ if(ovSel!==sel){const p=ovS.querySelector('.on');if(p)p.classList.remove('on');const n=ovS.querySelector('[data-o="'+sel+'"]');if(n)n.classList.add('on');ovSel=sel}
+ const l=(f(win.a)-A)/T*100,w=(f(win.b)-f(win.a))/T*100;
+ ovW.style.left='min('+l.toFixed(3)+'%, calc(100% - 8px))';ovW.style.width='max('+w.toFixed(3)+'%, 8px)';
+ ovW.classList.toggle('sm',ovW.offsetWidth<28);ovW.classList.toggle('all',w>99.5)}
+const _drawBand=drawBand;drawBand=function(){_drawBand();ov()};
+const ovMode=x=>{const wr=ovW.getBoundingClientRect();if(wr.width>=28&&Math.abs(x-wr.left)<=8)return 'a';if(wr.width>=28&&Math.abs(x-wr.right)<=8)return 'b';if(x>=wr.left-4&&x<=wr.right+4)return 'm';return ''};
+ovT.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;const rc=ovT.getBoundingClientRect(),{A,T}=oF();let mode=ovMode(ev.clientX),fa=f(win.a),fb=f(win.b);
+ if(!mode){const c=A+(ev.clientX-rc.left)/rc.width*T,h=(fb-fa)/2,t=clamp(finv(c-h),finv(c+h));go(t.a,t.b);around(t.a,t.b);fa=f(t.a);fb=f(t.b);mode='m'}
+ od={mode,x:ev.clientX,fa,fb,moved:false};ovT.setPointerCapture(ev.pointerId);ovT.classList.add('drag');ev.preventDefault()});
+ovT.addEventListener('pointermove',ev=>{
+ if(!od){const m=ovMode(ev.clientX);ovT.style.cursor=m==='a'||m==='b'?'ew-resize':m?'grab':'pointer';return}
+ if(!od.moved&&Math.abs(ev.clientX-od.x)<3)return;if(!od.moved){od.moved=true;cancelAnimationFrame(raf)}
+ const rc=ovT.getBoundingClientRect(),{A,T}=oF(),d=(ev.clientX-od.x)/rc.width*T,mn=f(D.a+1/12)-A;
+ if(od.mode==='m')win=clamp(finv(od.fa+d),finv(od.fb+d));
+ else if(od.mode==='a'){const a=Math.max(A,Math.min(od.fa+d,od.fb-mn));win=clamp(finv(a),finv(od.fb))}
+ else{const b=Math.min(A+T,Math.max(od.fb+d,od.fa+mn));win=clamp(finv(od.fa),finv(b))}
+ drawBand()});
+const ovEnd=()=>{if(!od)return;const m=od.moved;od=null;ovT.classList.remove('drag');if(m)around(win.a,win.b)};
+ovT.addEventListener('pointerup',ovEnd);ovT.addEventListener('pointercancel',ovEnd);
+ov();
+let tick=0;addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const past=mapSec.getBoundingClientRect().bottom<0;hereEl.classList.toggle('on',past);hereEl.setAttribute('aria-hidden',!past);$('#here-map').tabIndex=past?0:-1;
+ let c=-1;for(const el of document.querySelectorAll('.ent')){if(el.getBoundingClientRect().top<=innerHeight*.4)c=+el.id.slice(1);else break}
+ if(c!==cur){cur=c;const e=EV[c];$('#here-lb').innerHTML=e?`<b>${esc(S[e.l])}</b>${e.p?' · '+esc(e.p):''}`:'';strip()}})},{passive:true});
+hsq.addEventListener('click',ev=>{const r=ev.target.closest('[data-e]');if(!r)return;const el=$('#e'+r.dataset.e);if(el)el.scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+$('#here-map').onclick=()=>mapSec.scrollIntoView({behavior:RM.matches?'auto':'smooth'});
+new ResizeObserver(strip).observe(hereEl);
+}
+</script>
+</body>
+</html>

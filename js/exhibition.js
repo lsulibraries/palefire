@@ -326,12 +326,21 @@
     });
   }
 
+  // The galleries that are rooms: all but the timeline (the map).
+  function chapters() {
+    return state.pages.filter((page) => !page.querySelector('[data-pf-timeline]'));
+  }
+
   // The placard at a gallery's foot (.pf-exhibit-next, _exhibition.scss):
   // "Next · 03 / 07", the next gallery's title and an arrow pointing down,
   // since scrolling on is the way there; the link glides there too (onClick).
   // After the section's content box, so it sits on the page color past any
-  // pinned image. None after the last gallery.
+  // pinned image. None after the last gallery, and none under the map,
+  // which links to every room itself.
   function addNext(page) {
+    if (page.querySelector('[data-pf-timeline]')) {
+      return;
+    }
     const index = state.pages.indexOf(page);
     const to = state.pages[index + 1];
     if (!to || !to.id) {
@@ -349,7 +358,8 @@
     kicker.append(Drupal.t('Next'));
     const number = document.createElement('span');
     number.className = 'pf-exhibit-next__number';
-    number.textContent = String(index + 2).padStart(2, '0') + ' / ' + String(state.pages.length).padStart(2, '0');
+    const rooms = chapters();
+    number.textContent = String(rooms.indexOf(to) + 1).padStart(2, '0') + ' / ' + String(rooms.length).padStart(2, '0');
     kicker.append(' ', number);
     const title = document.createElement('span');
     title.className = 'pf-exhibit-next__title';
@@ -498,10 +508,12 @@
     if (!state.pages.length) {
       return;
     }
-    // "06 / 19" above each gallery's heading (_exhibition.scss).
-    state.pages.forEach((page, i) => {
+    // "06 / 19" above each gallery's heading (_exhibition.scss). The
+    // timeline is the exhibition's map, not a room: it takes no number.
+    const rooms = chapters();
+    rooms.forEach((page, i) => {
       page.style.setProperty('--pf-gallery-index', String(i + 1));
-      page.style.setProperty('--pf-gallery-total', String(state.pages.length));
+      page.style.setProperty('--pf-gallery-total', String(rooms.length));
     });
     initWalls();
     initCovers();

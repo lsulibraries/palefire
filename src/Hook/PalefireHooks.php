@@ -1482,6 +1482,12 @@ class PalefireHooks {
             break;
 
           case 'exhibit_page':
+            // A gallery set to Display “Timeline context” is not on the page
+            // (palefire_preprocess_field()): its pictures, clips and words
+            // are not counted.
+            if ($block->hasField('field_exhibit_display') && $block->get('field_exhibit_display')->value === 'context') {
+              continue 2;
+            }
             if ($block->hasField('field_exhibit_lead') && !$block->get('field_exhibit_lead')->isEmpty()) {
               $found['images']++;
             }

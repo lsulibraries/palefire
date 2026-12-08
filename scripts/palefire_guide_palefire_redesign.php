@@ -1802,6 +1802,17 @@ HTML),
 <li>Research Grants and Faculty Fellows now have bars from January to April too, each with a notch at its start to show it carries on from the year before: last year’s grants run until the end of June, and last year’s fellows teach their courses in the spring. With the arrowheads at December, each row reads as one year running into the next.</li>
 </ul>
 HTML),
+  $text('Mon Dec 7: The RPOE timeline becomes the exhibition’s map', <<<'HTML'
+<ul>
+<li>The Relentless Pursuit of “Equal” timeline is now the exhibition’s map: a band of time under the cover with every dated entry, and below it one entry at a time with a link that opens it in its gallery.</li>
+<li>One row of controls under the band: Previous and Next, All years to see the whole span again, Zoom out and Zoom in, and Options (show the galleries as one line or one each, turn galleries on and off, jump to a decade, fold the empty decades, read it as a list).</li>
+<li>A slim overview under the band shows the whole span; drag its window to move, or its edges to zoom.</li>
+<li>Bigger targets for every square and label, and the year stays at the left edge when zoomed in.</li>
+<li>Buttons and the drawing no longer get highlighted by accident when clicking or dragging; the text of an entry can still be selected.</li>
+<li>Further down, a slim bar under the breadcrumbs shows where the wall you are reading sits in time. Click a square to open that entry, or Timeline to go back up to the map.</li>
+<li>The Nation gallery can fold into the map as its background: a new Display choice, Timeline context, takes a gallery off the page and draws its dates as a quiet lane behind the others.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

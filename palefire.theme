@@ -5024,6 +5024,14 @@ function palefire_preprocess_field(array &$variables): void {
       $hide[] = $key;
       continue;
     }
+    // An exhibition gallery set to Display “Timeline context” is not a
+    // room: its entries are the timeline’s background lane
+    // (src/ExhibitTimeline.php), and the gallery itself leaves the page,
+    // its contents and the chapter count.
+    if (_palefire_exhibit_context($paragraph)) {
+      $hide[] = $key;
+      continue;
+    }
     if (!is_array($item['section'] ?? NULL)) {
       continue;
     }
@@ -5819,6 +5827,20 @@ function _palefire_focal_point(FileInterface $file, ?int $width, ?int $height, C
 }
 
 /**
+ * Whether an exhibition gallery is the timeline’s context, not a room.
+ *
+ * Display “Timeline context” (field_exhibit_display “context”): the
+ * gallery’s dated entries are the timeline’s muted background lane (“In
+ * the nation”), and the gallery is not drawn on the page
+ * (palefire_preprocess_field()) or counted among the exhibition’s figures.
+ */
+function _palefire_exhibit_context(ParagraphInterface $paragraph): bool {
+  return $paragraph->bundle() === 'exhibit_page'
+    && $paragraph->hasField('field_exhibit_display')
+    && $paragraph->get('field_exhibit_display')->value === 'context';
+}
+
+/**
  * Whether a gallery's lead is shown whole, uncropped.
  *
  * Whole (centered on a compact opening; framed over a blurred copy of
@@ -5940,6 +5962,13 @@ function palefire_preprocess_paragraph__exhibit_page(array &$variables): void {
   $variables['timeline'] = $display === 'timeline' ? ExhibitTimeline::build($paragraph, $cache) : NULL;
   if ($variables['timeline']) {
     $variables['#attached']['library'][] = 'palefire/exhibit-timeline';
+    // The timeline is the exhibition’s map, not a room: it opens straight on
+    // its band, under the exhibition’s cover, with no picture of its own
+    // (the lead stays in the field, for a return to another Display).
+    $variables['lead'] = NULL;
+    $variables['lead_caption'] = NULL;
+    $variables['lead_label'] = '';
+    $variables['opener'] = 'compact';
   }
   $variables['wall'] = $display === 'wall' ? _palefire_exhibit_wall($paragraph, $cache) : NULL;
   $variables['wall_lead'] = NULL;

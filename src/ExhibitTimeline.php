@@ -131,6 +131,12 @@ final class ExhibitTimeline {
    *     picture, clip or card: its biography and text blocks as a render
    *     array, shown in place; it has no link), 'index'].
    *   - decades: ['label' ("1950s"), 'events'].
+   *   - rooms: the galleries a visitor walks through (every sibling but a
+   *     Display “Timeline context” one), ['title', 'anchor', 'number'],
+   *     for the links under the map.
+   *   A strand and its events from a “Timeline context” gallery carry
+   *   'context': the muted background lane, with no link (the gallery is
+   *   not on the page) and its words shown in place.
    *   - json: the browse view's data (see browse()), as a JSON string
    *     safe inside <script type="application/json">.
    */
@@ -142,9 +148,19 @@ final class ExhibitTimeline {
     $cache->addCacheableDependency($node);
     $strands = [];
     $events = [];
+    $rooms = [];
     foreach ($node->get('field_scroll_section')->referencedEntities() as $gallery) {
       if ($gallery->id() === $page->id() || $gallery->bundle() !== 'exhibit_page' || !$gallery->isPublished() || !$gallery->hasField('field_guide_blocks')) {
         continue;
+      }
+      // Display “Timeline context”: not a room, its entries the muted
+      // background lane (_palefire_exhibit_context()).
+      $context = _palefire_exhibit_context($gallery);
+      if (!$context) {
+        $rooms[] = [
+          'title' => trim((string) $gallery->get('field_section_title')->value),
+          'anchor' => $gallery->hasField('field_section_anchor') ? trim((string) $gallery->get('field_section_anchor')->value) : '',
+        ];
       }
       $row = NULL;
       // The period an event falls in: the last sub-gallery heading above it
@@ -165,7 +181,7 @@ final class ExhibitTimeline {
           $title = trim((string) $gallery->get('field_section_title')->value);
           $anchor = $gallery->hasField('field_section_anchor') ? trim((string) $gallery->get('field_section_anchor')->value) : '';
           $row = count($strands);
-          $strands[] = ['title' => $title, 'anchor' => $anchor];
+          $strands[] = ['title' => $title, 'anchor' => $anchor, 'context' => $context];
         }
         [$media, $audio, $thumb, $text, $picture] = self::media($entry, $cache);
         $title = trim((string) $entry->get('field_block_title')->value);
@@ -175,7 +191,9 @@ final class ExhibitTimeline {
         $events[] = [
           'anchor' => _palefire_exhibit_entry_anchor($entry),
           'title' => $card ? $card['name'] : $title,
-          'link' => $media || $card,
+          // A context entry is not on the page: nothing to open.
+          'link' => !$context && ($media || $card),
+          'context' => $context,
           'summary' => $card ? ($card['summary'] ?: $card['opening']) : '',
           'label' => $date['label'],
           'iso' => $date['iso'],
@@ -191,7 +209,7 @@ final class ExhibitTimeline {
           'audio' => $audio,
           'thumb' => $thumb,
           // Text only: read on the timeline itself, not opened.
-          'text' => $media || $card ? NULL : $text,
+          'text' => !$context && ($media || $card) ? NULL : $text,
         ];
       }
     }
@@ -218,12 +236,20 @@ final class ExhibitTimeline {
       $decades[array_key_last($decades)]['events'][] = $e;
     }
 
+    // The rooms, numbered as js/exhibition.js numbers the galleries (the
+    // timeline, the map, takes no number).
+    foreach ($rooms as $k => &$room) {
+      $room['number'] = sprintf('%02d', $k + 1);
+    }
+    unset($room);
+
     return [
       'strands' => $strands,
       'events' => $out,
       'decades' => $decades,
+      'rooms' => array_values(array_filter($rooms, fn ($room) => $room['anchor'] !== '' && $room['title'] !== '')),
       'json' => json_encode([
-        'strands' => array_column($strands, 'title'),
+        'strands' => array_map(fn ($s) => ['title' => $s['title'], 'context' => $s['context']], $strands),
         'events' => $browse,
       ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION),
     ];
@@ -244,6 +270,8 @@ final class ExhibitTimeline {
       'label' => $e['label'],
       'iso' => $e['iso'],
       'row' => $e['row'],
+      'context' => $e['context'],
+      'link' => $e['link'],
       'a' => round($e['start'], 5),
       'b' => round($e['end'], 5),
       'range' => $e['range'],
