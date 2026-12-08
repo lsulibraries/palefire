@@ -28,16 +28,27 @@ theme is Gin.
 1. Mode (`field_modular_type`): `page`, `guide`, `landing`, `form`,
    `exhibition`, `showcase`.
 2. Title, Intro text.
-3. **Title page** group (below).
-4. Everything else, ungrouped, in the old order. Sections
-   (`field_scroll_section`) near the end.
+3. **Title page** group, closed.
+4. Sections (`field_scroll_section`), so an existing page's sections start
+   inside the first screen (New from Old Natchez: 787px down, was 5,885).
+5. The mode groups, all closed: Physical exhibition, Exhibitions page,
+   Showcase, Guide, Location, Images. Then Drupal's own URL alias, author
+   and publishing fields (Gin puts them in the sidebar).
+6. **Listing and access** in the sidebar (Details Sidebar, weight 20).
 
 ### Groups
 
 | Group | Type | ID | Open | Fields | Shown for Mode |
 |---|---|---|---|---|---|
-| Title page (`group_title_page`) | Details | `pf-group-title-page` | yes | kicker, subtitle, title style, title image (`field_exhibit_cover`), frame the cover, **Cover label group**, key facts, main button, credit line, year, prompt, open biographies | exhibition |
+| Title page (`group_title_page`) | Details | `pf-group-title-page` | no (open until 2026-12-08) | kicker, subtitle, title style, title image (`field_exhibit_cover`), frame the cover, **Cover label group**, key facts, main button, credit line, year, prompt, open biographies | exhibition |
 | Cover label (`group_cover_label`), inside Title page after the title image | Details | `pf-group-cover-label` | no | title, maker, date, medium, record link (`field_exhibit_cover_*`) | exhibition (through its parent; no rule of its own) |
+| Physical exhibition (`group_physical_exhibition`) | Details | `pf-group-physical` | no | accompanied (checkbox), note, post | exhibition |
+| Exhibitions page (`group_exhibitions_page`) | Details | `pf-group-exhibitions-page` | no | Exhibitions showcase, Why it is featured | exhibition |
+| Showcase (`group_showcase`) | Details | `pf-group-showcase` | no | Exhibition posts category | showcase |
+| Guide (`group_guide`) | Details | `pf-group-guide` | no | owner, editors, subjects, Original LibGuide | guide |
+| Location (`group_location`) | Details | `pf-group-location` | no | hours, location name, Map search, Map display | page, landing, location |
+| Images (`group_images`) | Details | `pf-group-images` | no | Card picture, Background image | all (no rule) |
+| Listing and access (`group_listing_access`) | Details Sidebar | `pf-group-listing-access` | no | Category, Authorized editors, HTML Section | all (no rule) |
 
 ### Dependency rules
 
@@ -46,6 +57,14 @@ Group rules (the ones to keep):
 | Target | Controlled by | Condition | Values | State |
 |---|---|---|---|---|
 | `group_title_page` | `field_modular_type` | Value, Any of these values (OR) | `exhibition` | Visible |
+| `group_physical_exhibition` | `field_modular_type` | Value, Any of these values (OR) | `exhibition` | Visible |
+| `group_exhibitions_page` | `field_modular_type` | Value, Any of these values (OR) | `exhibition` | Visible |
+| `group_showcase` | `field_modular_type` | Value, Any of these values (OR) | `showcase` | Visible |
+| `group_guide` | `field_modular_type` | Value, Any of these values (OR) | `guide` | Visible |
+| `group_location` | `field_modular_type` | Value, Any of these values (OR) | `page`, `landing`, `location` | Visible |
+
+A page with no Mode set shows only Images and Listing and access; Location
+fields on such a page are kept but hidden until Mode is Page or Landing.
 
 Older field rules, all controlled by Mode. They predate the groups; remove
 each once its field is inside a group with its own rule.
@@ -62,7 +81,8 @@ each once its field is inside a group with its own rule.
   `field_location_name`, `field_exhibit_feature_note`,
   `content_translation_outdated`, `content_translation_source`, `uuid`.
 
-The Title page fields among these are now redundant (the group hides them).
+Every grouped field among these is now redundant: its group hides it. The
+only visible effect left is that Card picture is hidden on guides.
 
 ## How to set things up
 
@@ -130,13 +150,16 @@ before retiring them.
 | Title page group, Mode first | done 2026-12-08 |
 | Rule: Title page shows for exhibition | done 2026-12-08 |
 | Cover label group (closed), nested in Title page after the title image | done 2026-12-08 |
-| Physical exhibition group (closed): accompanied, note, post; exhibition | to do |
-| Showcase listing group (closed): exhibitions showcase, why it is featured; exhibition | to do |
-| Showcase group: exhibition posts category; showcase | to do |
-| Guide group: owner, editors, subjects, original LibGuide; guide | to do |
-| Location group (closed): hours, location name, map search, map display; page, landing (and location, if that mode is added) | to do |
-| Images group (closed): cover image, background image; all | to do |
-| Listing & access in the sidebar (Details Sidebar): category, authorized editors, HTML Section | to do |
+| Physical exhibition group (closed): accompanied, note, post; exhibition | done 2026-12-08 |
+| Exhibitions page group (closed): exhibitions showcase, why it is featured; exhibition | done 2026-12-08 |
+| Showcase group: exhibition posts category; showcase | done 2026-12-08 (closed) |
+| Guide group: owner, editors, subjects, original LibGuide; guide | done 2026-12-08 (closed) |
+| Location group (closed): hours, location name, map search, map display; page, landing, location | done 2026-12-08 |
+| Images group (closed): card picture, background image; all | done 2026-12-08 |
+| Listing and access in the sidebar (Details Sidebar): category, authorized editors, HTML Section | done 2026-12-08 |
+| Title page closed by default; Sections right after it | done 2026-12-08 |
+| Open Title page on a new page only (a form alter in gin_ui_mods) | idea |
+| Keep the layout as a re-runnable drush script (form display groups and dependency rules) | idea |
 | Delete the old field rules each group replaces | to do |
 | Gallery form (`exhibit_page`): Lead image group, Wall options group (sheet size, mark), rules on Display | to do; test with the paragraph widget's AJAX |
 | Retire unused fields (hide first, delete after checking data) | to do |
@@ -252,3 +275,13 @@ screenshot that shows a changed label, and log it here.
 - **2026-12-08:** Help text script applied on production (33 fields).
   Screenshots 01 (Mode now lists all six modes) and 02 (Title page label
   without “(optional)”) retaken from British Voices.
+- **2026-12-08:** Shorter form. Title page now starts closed and Sections
+  follow it. Six new groups, all closed: Physical exhibition, Exhibitions
+  page, Showcase, Guide, Location, Images; and Listing and access in the
+  sidebar (Details Sidebar). Mode rules (Visible, OR) on Physical
+  exhibition and Exhibitions page (`exhibition`), Showcase (`showcase`),
+  Guide (`guide`), Location (`page`, `landing`, `location`). Tested on a
+  new page through every mode, on New from Old Natchez (Sections at 787px,
+  was 5,885) and on the Editing Exhibitions guide. Groups added through
+  /form-display/add-group, fields placed by Parent and weight in Manage form
+  display, rules added on Manage Dependencies.

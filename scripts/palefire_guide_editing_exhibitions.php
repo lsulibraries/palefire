@@ -168,7 +168,7 @@ $sections[] = ['title' => 'How an exhibition is put together', 'blocks' => [
 $sections[] = ['title' => 'Create a new exhibition', 'blocks' => [
   $flow(NULL, [
     ['Add a Modular page', 'In the admin menu, Content, then Add content, then Modular.', 'start'],
-    ['Set Mode to Exhibition first', 'Mode is the first field. Pick Exhibition before anything else: the Title page group appears once you do.', 'step'],
+    ['Set Mode to Exhibition first', 'Mode is the first field. Pick Exhibition before anything else: the groups an exhibition uses appear once you do, each closed until you select its heading.', 'step'],
     ['Title and Intro', 'The title is the exhibition’s name. The intro is one or two sentences that invite visitors in.', 'step'],
     ['Fill in the Title page group', 'See “The title page” below. Only the fields you need: empty ones simply don’t show.', 'step'],
     ['Add a first gallery', 'Under Sections, Add Section, then Exhibition: Gallery. Give it a title and a Display, then add its content.', 'step'],
@@ -181,13 +181,13 @@ $sections[] = ['title' => 'Create a new exhibition', 'blocks' => [
 ]];
 
 $sections[] = ['title' => 'The title page', 'blocks' => [
-  $text(NULL, '<p>The first screen of an exhibition. Its fields are together in the Title page group, under Mode, Title and Intro, which appears only when Mode is Exhibition. Most are optional.</p>'),
+  $text(NULL, '<p>The first screen of an exhibition. Its fields are together in the Title page group, under Mode, Title and Intro, which appears only when Mode is Exhibition. It starts closed: select its heading to open it. Sections come right after it, and the rest of the form below them: the Physical exhibition, Exhibitions page and Images groups, each closed. Category and Authorized editors are in Listing and access, in the right-hand column. Most fields are optional.</p>'),
   $shot('02-title-page-light.png', 'The Title page group, open, with its Title page label, Exhibition subtitle and Exhibition title style fields, numbered 1 to 4.', '<ol><li>The Title page group: select its heading to open or close it.</li><li>Title page label.</li><li>Exhibition subtitle.</li><li>Exhibition title style.</li></ol>'),
   $accordion(NULL, [
     ['Title page label', '<p>The small word over the title. Leave it empty for “Exhibition”. A program page might use “Fellowship” or “Research grant”.</p>'],
     ['Exhibition subtitle', '<p>The line under the title.</p>'],
     ['Exhibition title style', '<p>The typeface of the title: <strong>Serif</strong> (Playfair Display, an art-book display face) or <strong>Sans</strong> (the site’s own display type, plain and documentary). Empty means Serif.</p>'],
-    ['Title image', '<p>The picture the title page opens on. It is also the exhibition’s picture on the Exhibitions page, and on cards elsewhere on the site unless Card picture (further down the form) has one of its own. Choose a picture that still reads when cropped wide. Its alt text comes from the media item, so describe what it shows there.</p>'],
+    ['Title image', '<p>The picture the title page opens on. It is also the exhibition’s picture on the Exhibitions page, and on cards elsewhere on the site unless Card picture (in the Images group, below Sections) has one of its own. Choose a picture that still reads when cropped wide. Its alt text comes from the media item, so describe what it shows there.</p>'],
     ['Frame the cover', '<p>Turn this on when the title image looks soft blown up to fill the screen: it is shown whole, at its own scale, over a blurred wash of itself.</p>'],
     ['Key facts', '<p>One fact per line as “Label: value”, e.g. “Curated by: Special Collections”. They show in a row on the title page. Three or four read best.</p>'],
     ['Main button', '<p>An optional button on the title page, e.g. to an application form on a program page. Most exhibitions leave it empty.</p>'],
@@ -229,7 +229,7 @@ $sections[] = ['title' => 'What goes in a gallery', 'blocks' => [
 ]];
 
 $sections[] = ['title' => 'On the Exhibitions page', 'blocks' => [
-  $text(NULL, '<p>The Exhibitions page lists every exhibition with its title image, title and subtitle. A few fields on the exhibition decide how it appears there.</p>'),
+  $text(NULL, '<p>The Exhibitions page lists every exhibition with its title image, title and subtitle. A few fields on the exhibition decide how it appears there. They are in two groups below Sections: Exhibitions page and Physical exhibition.</p>'),
   $accordion(NULL, [
     ['Exhibitions showcase', '<p><strong>Featured</strong> comes first, with a label, e.g. while a related physical exhibition is on. Empty means <strong>Listed</strong>. <strong>Not listed</strong> keeps it off the page.</p>'],
     ['Why it is featured', '<p>One short line shown with the Featured label, e.g. “On view in Hill Memorial Library through March 6”.</p>'],

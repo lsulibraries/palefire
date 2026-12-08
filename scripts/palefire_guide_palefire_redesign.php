@@ -1850,6 +1850,7 @@ HTML),
 <li>A new guide, Editing Exhibitions: A Walkthrough, takes new content editors through an online exhibition: how it is put together, creating one, the title page, galleries and what goes in them, the Exhibitions page, accessibility, and what to check before publishing. Screenshots of the editing form, with the parts to look at numbered and outlined, sit beside the steps; select one to see it full screen.</li>
 <li>The exhibition editing form now starts with Mode, Title and Intro, and the title page fields (label, subtitle, title style, title image, key facts, credit line, year and the rest) sit together in one Title page group instead of being spread down the form. The group appears only when Mode is Exhibition, so other kinds of page no longer show those fields. Inside it, the five fields of the title image’s label sit in their own Cover label group, closed until you open it.</li>
 <li>The help under each field on that form was rewritten. Mode now explains all of its choices, the two pictures have clear names (Title image for the title page, Card picture for cards and lists), and notes like “Exhibition pages only” are gone, since the form now shows each kind of page only its own fields.</li>
+<li>The form is much shorter to get through. The Title page group starts closed and the Sections come right after it, so an exhibition’s sections are on the first screen instead of six screens down. Everything else sits in closed groups below the Sections, and each kind of page sees only its own: Physical exhibition and Exhibitions page for exhibitions, Guide for guides, Location for page and landing pages, Images for all. Category and Authorized editors moved to the right-hand column.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Shorter phrases in the oral history read-along', <<<'HTML'
@@ -1859,6 +1860,13 @@ HTML),
 <li>Every clip in the twelve oral history exhibitions with audio was timed again against its recording, word by word, so each shorter phrase lights up as it is spoken.</li>
 <li>31 transcripts that were corrected after their timing was made (a word or two each, across eight exhibitions) now light up their corrected words too.</li>
 <li>Browsers that kept the old timing pick up the new one at once.</li>
+</ul>
+HTML),
+  $text('Tue Dec 8: The read-along keeps up with slow speakers', <<<'HTML'
+<ul>
+<li>Some narrators take their time: a 12-word sentence could still stay lit for ten seconds. Any phrase that takes more than five seconds to say is now split where the speaker pauses, so the light moves on when they do.</li>
+<li>Fewer than 1 phrase in 150 now stays lit longer than eight seconds, down from about 1 in 7 this morning.</li>
+<li>How the captions are made, and how to do the same for the What Endures podcast and the Mossville full interviews, is written up for whoever does it next.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Faster first visits after an update', <<<'HTML'
