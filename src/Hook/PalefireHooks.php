@@ -1516,12 +1516,20 @@ class PalefireHooks {
       foreach ($level as [$cid, $list]) {
         foreach ($list as $item) {
           if (!empty($item->target_revision_id)) {
-            $refs[] = [$cid, (int) $item->target_revision_id];
+            $refs[] = [$cid, (int) $item->target_revision_id, (int) $item->target_id];
           }
         }
       }
       $level = [];
       $revisions = array_unique(array_column($refs, 1));
+      // Drupal 11 keeps loaded revisions in the entity cache, each entry
+      // tagged with its paragraph, and checks each new tag on its own: one
+      // cachetags query per block, 2,700 for Off the Walls, Online after a
+      // cache clear. Looking all the tags up first makes it one query.
+      if ($revisions && \Drupal::hasService('cache_tags.invalidator.checksum')) {
+        $tags = array_map(fn (int $id): string => 'paragraph:' . $id, array_unique(array_filter(array_column($refs, 2))));
+        \Drupal::service('cache_tags.invalidator.checksum')->getCurrentChecksum($tags);
+      }
       $loaded = $revisions ? $types->getStorage('paragraph')->loadMultipleRevisions($revisions) : [];
       $fids = [];
       foreach ($loaded as $block) {

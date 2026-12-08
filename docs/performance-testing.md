@@ -134,6 +134,14 @@ after numbers below.
 | --- | --- | --- |
 | One batch per depth per exhibition (commit 752921f) | carousel 2.4 s, 3,234 q; build 6.6 s | carousel 1.8 s, 2,247 q; build 4.7 s |
 | One batch per depth for all exhibitions (`exhibitionTallies()`) | carousel 2.1 s, 3,036 q; build 5.4 s | carousel 1.4 s, 2,046 q; build 4.3 s |
+| Tag checksums looked up in one query before the batch load | to measure | to measure |
+
+Why the 3,000 remained: Drupal 11 caches loaded revisions
+(`setPersistentRevisionCache()`), each entry tagged `paragraph:<id>`, and
+`DatabaseCacheTagsChecksum` reads each unseen tag with its own query (2,710 of
+3,049 on /v2/special, found with the script’s call chains). Any code that loads
+thousands of entities right after a cache clear pays this; looking the tags
+up first with `getCurrentChecksum()` makes it one query.
 
 "Build" is the sum of the steps after the cache clear (CLI, no opcache). The
 hero (~0.9-1.25 s, 350-430 queries) and the rest of the page (1.3-1.9 s) are
