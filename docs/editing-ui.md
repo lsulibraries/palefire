@@ -143,7 +143,7 @@ before retiring them.
 | "New exhibition" link that opens the form with Mode set (gin_ui_mods) | idea |
 | Dark Gin screenshots in the guide, chosen from the editor's saved Gin setting | idea |
 | Screenshots for Display and Add Block in the guide | to do |
-| Help text and labels on the page form (see below): `scripts/palefire_modular_help_text.php` | script written 2026-12-08; run on production, then retake screenshot 02 |
+| Help text and labels on the page form (see below): `scripts/palefire_modular_help_text.php` | done 2026-12-08; screenshots 01 and 02 retaken |
 | Help text on the exhibition paragraph types | to do |
 
 ## Help text plan
@@ -249,3 +249,6 @@ screenshot that shows a changed label, and log it here.
   (`scripts/palefire_modular_help_text.php`); the Editing Exhibitions guide
   says "Title image" and mentions Card picture. Screenshot 02 still shows
   "Title page label (optional)": retake it after the script runs.
+- **2026-12-08:** Help text script applied on production (33 fields).
+  Screenshots 01 (Mode now lists all six modes) and 02 (Title page label
+  without “(optional)”) retaken from British Voices.
