@@ -8,6 +8,9 @@
  *   width, slow parallax) or group (inside an image group).
  * - align: "k rot tx ty" laying this drawing over the proof after it in a
  *   wall's compare view, or ''.
+ * - focus: custom properties placing the picture on a whole page around it
+ *   (_palefire_exhibit_focus()), or ''. The rest of the page is faded
+ *   (.pf-exhibit-focus); js/exhibition.js carries it to the object view.
  * - can_edit: a figure without an image shows only to people who can edit
  *   it, as a dashed reminder to add one; visitors don't see it.
  *
@@ -62,9 +65,11 @@
     {% elseif image %}
       <a class="pf-exhibit-figure__link" href="{{ image.full }}" data-pf-lightbox
          {% if image.width %}data-width="{{ image.width }}" data-height="{{ image.height }}"{% endif %}
-         {% if align %}data-pf-align="{{ align }}"{% endif %}>
+         {% if align %}data-pf-align="{{ align }}"{% endif %}
+         {% if focus %}data-pf-focus="{{ focus }}"{% endif %}>
         <span class="pf-exhibit-figure__frame">
-          <img class="pf-exhibit-figure__img" src="{{ image.src }}"
+          <img class="pf-exhibit-figure__img{{ focus ? ' pf-exhibit-focus' }}" src="{{ image.src }}"
+               {% if focus %}style="{{ focus }}"{% endif %}
                {% if image.srcset %}srcset="{{ image.srcset }}" sizes="{{ image.sizes }}"{% endif %}
                {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
                alt="{{ image.alt }}" loading="{{ image.loading }}" decoding="async">

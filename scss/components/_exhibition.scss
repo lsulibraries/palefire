@@ -2188,6 +2188,50 @@ html[data-pf-mode="exhibition"] .pf-guide-prose a {
   scale: 1.03;
 }
 
+// A whole page around its picture (field_figure_focus: a yearbook page and
+// its photo): the picture at full strength, the rest of the page at 60%,
+// so the stage shows a little through it. Two mask layers: the box, opaque,
+// over the whole image at --pf-focus-fade. The page comes in whole and
+// then settles back around the picture; zoomed in (the object view, the
+// lightbox), the fade lifts and the whole page can be read. The custom
+// property is registered so the fade can ease; where it can't, it is set
+// at once.
+@property --pf-focus-fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes pf-exhibit-focus {
+  from {
+    --pf-focus-fade: 1;
+  }
+}
+
+.pf-exhibit-focus {
+  --pf-focus-fade: .6;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(rgb(0 0 0 / var(--pf-focus-fade)) 0 0);
+  mask-size: calc(var(--pf-focus-w) * 1%) calc(var(--pf-focus-h) * 1%), 100% 100%;
+  mask-position: var(--pf-focus-px) var(--pf-focus-py), 0 0;
+  mask-repeat: no-repeat;
+
+  @include pf-exhibit-motion {
+    animation: pf-exhibit-focus 1.2s $pf-exhibit-ease .6s backwards;
+    transition: --pf-focus-fade .6s $pf-exhibit-ease, scale .9s $pf-exhibit-ease;
+  }
+
+  .is-zoomed & {
+    --pf-focus-fade: 1;
+  }
+}
+
+// On the viewer's stage the image already eases its opacity and its zoom.
+.pf-viewer__frame .pf-viewer__img.pf-exhibit-focus {
+  @include pf-exhibit-motion {
+    transition: opacity .5s ease, transform .5s $pf-viewer-ease, --pf-focus-fade .6s $pf-exhibit-ease;
+  }
+}
+
 // The enlarge mark, in a corner, shown on hover and focus.
 .pf-exhibit-figure__zoom {
   position: absolute;
@@ -3577,12 +3621,17 @@ html[data-pf-mode="exhibition"] .pf-guide-prose a {
     }
   }
 
-  // Heard, and being heard: the accent, so the gold fills the transcript
-  // as the voice goes, showing how far it has come; what's still to come
-  // stays muted. A seek back unlights what comes after (js/exhibition.js).
-  .pf-phrase.is-past,
-  .pf-phrase.is-current {
+  // Heard: the accent, so the gold fills the transcript as the voice goes,
+  // showing how far it has come; what's still to come stays muted. Being
+  // heard: a lighter gold, halfway to the heading color, so the eye finds
+  // the voice's place in what's already lit. A seek back unlights what
+  // comes after (js/exhibition.js).
+  .pf-phrase.is-past {
     color: var(--pf-exhibit-accent);
+  }
+
+  .pf-phrase.is-current {
+    color: color-mix(in srgb, var(--pf-exhibit-accent), var(--pf-g-heading, var(--bs-emphasis-color)));
   }
 }
 
@@ -5291,6 +5340,19 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   }
 }
 
+// A whole page around its picture (field_figure_focus): the tile is the
+// picture's shape and the page is placed so only the picture shows; the
+// object view opens on the whole page. Held to the limit, it is whole on
+// the surface like any picture.
+.pf-exhibit-wall__tile:not(.is-whole) .pf-exhibit-wall__img--focus {
+  top: calc(var(--pf-focus-y) / var(--pf-focus-h) * -100%);
+  left: calc(var(--pf-focus-x) / var(--pf-focus-w) * -100%);
+  width: calc(100% / var(--pf-focus-w) * 100);
+  height: calc(100% / var(--pf-focus-h) * 100);
+  max-width: none;
+  object-fit: fill;
+}
+
 // A drawing's proof crossfades in on hover and focus.
 .pf-exhibit-wall__img--second {
   opacity: 0;
@@ -5676,7 +5738,17 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
       justify-items: start;
       gap: .875rem;
 
-      // Its shadow shows; zoomed, the frame crops again.
+      // Its shadow shows. Zoomed, the picture's box grows to the whole
+      // stage, its margins and the corner under the tools too (over the
+      // caption, which steps aside), and crops there, so the zoomed photo
+      // runs to the stage's edges, not the photo's own.
+      position: relative;
+
+      &:has(> .pf-viewer__frame.is-zoomed) {
+        position: absolute;
+        inset: 0;
+      }
+
       > .pf-viewer__frame {
         width: auto;
         height: auto;
@@ -5684,6 +5756,28 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
         &:not(.is-zoomed) {
           overflow: visible;
         }
+
+        &.is-zoomed {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+
+          .pf-viewer__img {
+            position: absolute;
+            inset: 0;
+            max-width: 100%;
+            max-height: 100%;
+            margin: auto;
+          }
+        }
+      }
+
+      > .pf-viewer__under {
+        transition: opacity .3s ease;
+      }
+
+      &:has(> .pf-viewer__frame.is-zoomed) > .pf-viewer__under {
+        opacity: 0;
       }
 
       .pf-viewer__img {

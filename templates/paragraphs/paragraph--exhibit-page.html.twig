@@ -291,11 +291,13 @@
             {% set image = tile.images|first %}
             {# Each band opens with its tile's format, drawn small: a clip's
                sound wave in the accent (it moves once on hover), else a
-               picture or a paragraph, muted. #}
+               picture, a calendar (a dated event) or a paragraph, muted. #}
             {% if tile.audio %}
               {% set mark %}<svg class="pf-exhibit-wall__mark pf-exhibit-wall__mark--audio" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x="0" y="3.5" width="2" height="4" rx="1"/><rect x="3" y="1" width="2" height="9" rx="1"/><rect x="6" y="0" width="2" height="11" rx="1"/><rect x="9" y="2" width="2" height="7" rx="1"/><rect x="12" y="3.5" width="2" height="4" rx="1"/></svg>{% endset %}
             {% elseif image %}
               {% set mark %}<svg class="pf-exhibit-wall__mark" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="12.5" height="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 9 5.5 5.25l2.25 2.5L9.5 6l2 3z" fill="currentColor"/><circle cx="9.75" cy="3.6" r="1.15" fill="currentColor"/></svg>{% endset %}
+            {% elseif tile.note %}
+              {% set mark %}<svg class="pf-exhibit-wall__mark" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x=".75" y="1.75" width="12.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 3.75h12" stroke="currentColor" stroke-width="2.5"/><path d="M4 0v2.5M10 0v2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 7h1.5M6.25 7h1.5M9.5 7h1.5" stroke="currentColor" stroke-width="1.5"/></svg>{% endset %}
             {% else %}
               {% set mark %}<svg class="pf-exhibit-wall__mark" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><path d="M0 .75h14M0 3.92h14M0 7.08h14M0 10.25h9" stroke="currentColor" stroke-width="1.5"/></svg>{% endset %}
             {% endif %}
@@ -354,7 +356,9 @@
                     </span>
                     {% include '@palefire/includes/exhibit-reel.html.twig' with { title: tile.title, year: tile.year, deck: file_url(directory) ~ '/images/exhibit-deck.svg' } only %}
                   {% else %}
-                    <img class="pf-exhibit-wall__img" src="{{ image.src }}"
+                    {# A whole page around its picture: only the picture (image.focus). #}
+                    <img class="pf-exhibit-wall__img{{ image.focus ? ' pf-exhibit-wall__img--focus' }}" src="{{ image.src }}"
+                         {% if image.focus %}style="{{ image.focus.style }}"{% endif %}
                          {% if image.srcset %}srcset="{{ image.srcset }}" sizes="{{ image.sizes }}"{% endif %}
                          {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
                          alt="{{ image.alt }}" loading="lazy" decoding="async">

@@ -1828,6 +1828,17 @@ HTML),
 <li>Pictures scanned with black bars around them, such as the City Park pool group, are cropped to the picture itself; the uncropped originals are kept on the server.</li>
 </ul>
 HTML),
+  $text('Tue Dec 8: Whole yearbook pages, full screen and a calendar for events', <<<'HTML'
+<ul>
+<li>Three RPOE photos (Kerry Pourciau, Harambe and Alpha Kappa Alpha) now show their whole page from the 1973 <em>Gumbo</em>, LSU’s yearbook, scanned large. The photo stays bright and the rest of the page is faded until you zoom in; on the wall, the tile still shows just the photo.</li>
+<li>Their captions credit the yearbook, link to it, and for Harambe and Alpha Kappa Alpha name everyone the yearbook names.</li>
+<li>Any exhibition picture can now do this: an Image’s new “Focus on part of the image” field takes the part to keep bright.</li>
+<li>Zooming in fills the whole picture area of the object view, out to its edges and under the buttons, instead of stopping at the picture’s own box.</li>
+<li>A new button beside Zoom shows the picture full screen, at its largest size. The arrow keys still step through the gallery; Esc or the button comes back.</li>
+<li>While a transcript plays, the phrase being spoken is a lighter shade than the ones already read.</li>
+<li>Event tiles on the walls (a date with no picture or clip) are marked with a small calendar instead of the text lines.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

@@ -2093,6 +2093,12 @@
     }
     img.src = shown && shown.currentSrc ? shown.currentSrc : (thumb ? thumb.getAttribute('src') : link.href);
     img.decoding = 'async';
+    // A whole page around its picture (data-pf-focus): the rest of the
+    // page faded, as on the figure, until it is zoomed (.pf-exhibit-focus).
+    if (link.dataset.pfFocus) {
+      img.classList.add('pf-exhibit-focus');
+      img.style.cssText += ';' + link.dataset.pfFocus;
+    }
     if (thumb && thumb.getAttribute('srcset')) {
       const large = new Image();
       large.decoding = 'async';

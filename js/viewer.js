@@ -67,6 +67,7 @@
     panel: '<path d="M2.5 3.5h11v9h-11z"/><path class="pf-viewer__side" d="M9.5 3.5v9"/><path class="pf-viewer__foot" d="M2.5 9.5h11"/>',
     hide: '<path d="M2.5 3.5h11v9h-11z"/><path d="M9.5 3.5v9M4.5 8h3M6 6.5 7.5 8 6 9.5"/>',
     image: '<path d="M3.5 3.5h9v9h-9z"/>',
+    screen: '<path class="pf-viewer__grow" d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/><path class="pf-viewer__shrink" d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/>',
   };
 
   function icon(name) {
@@ -104,6 +105,7 @@
       + '<div class="pf-viewer__tools">'
       + '<button type="button" class="pf-viewer__tool pf-viewer__hide" hidden>' + icon('hide') + '<span>' + Drupal.t('Hide image') + '</span></button>'
       + '<button type="button" class="pf-viewer__tool pf-viewer__zoom" aria-pressed="false">' + icon('zoom') + '<span class="visually-hidden">' + Drupal.t('Zoom') + '</span></button>'
+      + '<button type="button" class="pf-viewer__tool pf-viewer__screen" aria-pressed="false" hidden>' + icon('screen') + '<span class="visually-hidden">' + Drupal.t('Full screen') + '</span></button>'
       + '<button type="button" class="pf-viewer__tool pf-viewer__info" aria-controls="pf-viewer-panel">' + icon('panel') + '<span class="visually-hidden">' + Drupal.t('Text beside the image') + '</span></button>'
       + '<button type="button" class="pf-viewer__tool pf-viewer__shut">' + icon('close') + '<span class="visually-hidden">' + Drupal.t('Close') + '</span></button>'
       + '</div>'
@@ -135,6 +137,7 @@
       body: dialog.querySelector('.pf-viewer__body'),
       panel: dialog.querySelector('.pf-viewer__panel'),
       zoom: dialog.querySelector('.pf-viewer__zoom'),
+      screen: dialog.querySelector('.pf-viewer__screen'),
       info: dialog.querySelector('.pf-viewer__info'),
       hide: dialog.querySelector('.pf-viewer__hide'),
       unhide: dialog.querySelector('.pf-viewer__unhide'),
@@ -170,6 +173,24 @@
     parts.info.addEventListener('click', () => setFull(!dialog.classList.contains('is-full'), true));
     parts.hide.addEventListener('click', () => setSide(true));
     parts.unhide.addEventListener('click', () => setSide(false));
+    // Full screen: the stage alone (the picture and its tools) fills the
+    // screen; the arrow keys still step, and Esc or the button comes back.
+    parts.screen.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      else {
+        sharpen();
+        parts.stage.requestFullscreen().catch(() => {});
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const full = document.fullscreenElement === parts.stage;
+      parts.screen.setAttribute('aria-pressed', String(full));
+      if (!full && !parts.media.querySelector('img')) {
+        parts.screen.hidden = true;
+      }
+    });
     parts.zoom.addEventListener('click', () => {
       if (handler.zoom) {
         handler.zoom();
@@ -278,6 +299,9 @@
     if (!shown) {
       return;
     }
+    if (view && document.fullscreenElement === view.stage) {
+      document.exitFullscreen().catch(() => {});
+    }
     shown = false;
     ROOT.classList.remove('pf-viewer-open');
     const done = handler.closed;
@@ -290,6 +314,16 @@
   function get() {
     view = view || build();
     return view;
+  }
+
+  // Full screen: the pictures at their largest size (data-full), as a zoom
+  // swaps them in.
+  function sharpen() {
+    view.media.querySelectorAll('img[data-full]').forEach((el) => {
+      el.srcset = '';
+      el.src = el.dataset.full;
+      delete el.dataset.full;
+    });
   }
 
   function aim(target, event) {
@@ -394,6 +428,12 @@
     });
     view.zoom.hidden = zoomable === undefined ? !view.media.querySelector('.pf-viewer__zoomable') : !zoomable;
     view.zoom.setAttribute('aria-pressed', 'false');
+    // Full screen where the browser allows it, for a picture (kept while
+    // full screen, so there is a way back from a thing with none).
+    view.screen.hidden = !document.fullscreenEnabled || (!view.media.querySelector('img') && document.fullscreenElement !== view.stage);
+    if (document.fullscreenElement === view.stage) {
+      sharpen();
+    }
     // On the stage the text is a column of its own, not a fold.
     const staged = view.dialog.classList.contains('is-staged');
     view.info.hidden = bare || text || staged;

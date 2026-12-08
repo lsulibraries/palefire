@@ -6205,6 +6205,9 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       $item = _palefire_media_image_item($figure->get('field_figure_image')->first(), $cache);
       $image = $item ? _palefire_exhibit_image($item, $sizes, $cache) : NULL;
       if ($image) {
+        // A whole page around its picture (field_figure_focus): the tile
+        // shows only the picture (exhibit-page.html.twig), never a pair's.
+        $image['focus'] = count($figures) === 1 ? _palefire_exhibit_focus($figure) : NULL;
         $images[] = $image;
       }
     }
@@ -6331,7 +6334,7 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       // need beside the row's photographs: 1 to 3 rows' heights.
       // A name tile, a text plate or a clip with no picture (an audio
       // plate) is a portrait plate's 3:4.
-      'ratio' => $first ? ($first['width'] && $first['height'] ? round($first['width'] / $first['height'], 4) : 1) : ($card ? round(max(1, min(3, $words / 170)), 2) : 0.75),
+      'ratio' => $first ? ($first['width'] && $first['height'] ? round($first['width'] / $first['height'] * (empty($first['focus']) ? 1 : $first['focus']['w'] / $first['focus']['h']), 4) : 1) : ($card ? round(max(1, min(3, $words / 170)), 2) : 0.75),
       // A clip with no picture hangs as an audio plate, set like a text
       // plate: its Summary, else its opening words (exhibit-page.html.twig).
       'clip' => $speaker !== NULL && !$images ? ($own !== '' ? $own : _palefire_exhibit_summary($entry)) : '',
@@ -6820,6 +6823,8 @@ function palefire_preprocess_paragraph__exhibit_figure(array &$variables): void 
   // "k rot tx ty": four numbers, else nothing.
   $align = $paragraph->hasField('field_figure_align') ? trim((string) $paragraph->get('field_figure_align')->value) : '';
   $variables['align'] = preg_match('/^-?[\d.]+(\s+-?[\d.]+){3}$/', $align) ? preg_replace('/\s+/', ' ', $align) : '';
+  // A whole page around its picture: the rest of the page faded.
+  $variables['focus'] = _palefire_exhibit_focus($paragraph)['style'] ?? '';
   // A loose picture on a wall (_palefire_exhibit_loose()): ['anchor',
   // 'title'], so the template wraps it as an entry the wall's tile opens.
   $variables['loose'] = NULL;
@@ -6831,6 +6836,39 @@ function palefire_preprocess_paragraph__exhibit_figure(array &$variables): void 
   $access = $paragraph->access('update', NULL, TRUE);
   $variables['can_edit'] = $access->isAllowed();
   $cache->addCacheableDependency($access)->applyTo($variables);
+}
+
+/**
+ * The focus box of a figure (field_figure_focus), or NULL.
+ *
+ * "x y w h": the picture's left and top edges, width and height in percent
+ * of a whole page around it (a yearbook page and its photo). Returns the
+ * four numbers and 'style', the custom properties that place it: the box
+ * (--pf-focus-x, -y, -w, -h, unitless) and the mask's position for a layer
+ * that size (--pf-focus-px, -py: a percentage of the room left over, as
+ * mask-position counts). A box that is not four numbers inside the image
+ * is ignored.
+ */
+function _palefire_exhibit_focus(ParagraphInterface $figure): ?array {
+  if (!$figure->hasField('field_figure_focus') || $figure->get('field_figure_focus')->isEmpty()) {
+    return NULL;
+  }
+  $parts = preg_split('/[\s,]+/', trim((string) $figure->get('field_figure_focus')->value));
+  if (count($parts) !== 4 || array_filter($parts, fn ($part) => !is_numeric($part))) {
+    return NULL;
+  }
+  [$x, $y, $w, $h] = array_map('floatval', $parts);
+  if ($x < 0 || $y < 0 || $w <= 0 || $h <= 0 || $x + $w > 100.01 || $y + $h > 100.01) {
+    return NULL;
+  }
+  $at = fn (float $start, float $size) => $size < 100 ? round($start / (100 - $size) * 100, 3) : 0;
+  return [
+    'x' => $x,
+    'y' => $y,
+    'w' => $w,
+    'h' => $h,
+    'style' => sprintf('--pf-focus-x: %s; --pf-focus-y: %s; --pf-focus-w: %s; --pf-focus-h: %s; --pf-focus-px: %s%%; --pf-focus-py: %s%%', $x, $y, $w, $h, $at($x, $w), $at($y, $h)),
+  ];
 }
 
 /**

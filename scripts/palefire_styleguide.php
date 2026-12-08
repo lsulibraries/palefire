@@ -551,6 +551,17 @@ HTML),
   ]);
 }
 
+if (ParagraphsType::load('exhibit_figure')) {
+  $gallery('Picture tools', 'picture-tools', [
+    $text(<<<'HTML'
+<p>A picture in an exhibition can keep one part bright: a yearbook page shows whole, its photo at full strength and the rest of the page faded, which eases in a moment after the picture appears. On the wall, the tile shows just that part. Zooming lifts the fade so the whole page can be read.</p>
+<p>In the object view, the tools at the picture’s corner are Zoom and Full screen. Zoom fills the whole picture area, out to its edges and under the buttons. Full screen shows the picture alone on the screen at its largest size; the arrow keys still step through the gallery, and Esc or the button comes back. The button shows only where the browser allows full screen.</p>
+<p>While a transcript plays along with a clip, the phrases already heard turn gold and the one being spoken is a lighter gold, so the place in the clip is easy to find. On a wall, an event (a date with no picture or clip) is marked with a small calendar.</p>
+HTML),
+    $note('<p><strong>Image, Focus on part of the image</strong>: four numbers, in percent of the image, for the part’s left edge, top edge, width and height, e.g. <code>4.7 0 81.25 67.45</code>. Leave it empty to show the image as it is. Live example: Harambe Established at LSU, in The Relentless Pursuit of “Equal.”</p>'),
+  ]);
+}
+
 // The page. ------------------------------------------------------------------
 
 $values = [

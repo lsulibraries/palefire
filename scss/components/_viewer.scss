@@ -372,6 +372,31 @@ html.pf-viewer-open {
   display: none;
 }
 
+// Full screen (js/viewer.js): the corners point out, and once pressed,
+// back in.
+.pf-viewer__screen {
+  .pf-viewer__shrink {
+    display: none;
+  }
+
+  &[aria-pressed="true"] {
+    .pf-viewer__grow {
+      display: none;
+    }
+
+    .pf-viewer__shrink {
+      display: inline;
+    }
+  }
+}
+
+// The stage full screen: the picture and its tools alone, on the page's
+// color, to the screen's edges (the tools sit over the picture's corner).
+.pf-viewer .pf-viewer__stage:fullscreen {
+  padding: 0;
+  background: var(--bs-body-bg);
+}
+
 // The fold's icon draws the panel where it is: below the stage on phones,
 // beside it from lg.
 .pf-viewer__side {
