@@ -677,6 +677,20 @@ pr-timeline:
     - core/once
     - palefire/public-notes
 
+# Changes by week: stacked bars by kind of work, with a Count / Share switch
+# (includes/change-chart.html.twig, Drupal\palefire\ChangeChart). Attached by
+# that template. Styles: its own entry (scss/change-chart.scss).
+change-chart:
+  version: 1.0.0
+  css:
+    component:
+      css/change-chart.css: {}
+  js:
+    js/change-chart.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Review mode: notes and thumbs on any /v2 page opened with ?review, and the
 # hub that gathers them (includes/page-review.html.twig,
 # page-review-hub.html.twig, Drupal\palefire\PageReview). Attached by those

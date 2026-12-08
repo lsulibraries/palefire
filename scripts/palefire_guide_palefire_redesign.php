@@ -25,6 +25,9 @@
  * migration, the style guide) are linked, not copied: their detail stays on
  * their own pages. Status changes go in "Status at a glance" and
  * "Workstreams", and each working day's work goes in "Day by day" at the end.
+ * Each Day by day bullet starts with its kind of work, such as
+ * "<li>[design] …" (the keys in $kinds below); the build counts them into
+ * "Changes by week" and takes the tags out of the page.
  * This page may be published, so security findings and server details stay
  * out of it.
  */
@@ -291,1608 +294,1721 @@ $section('Day by day', [
 HTML),
   $text('Sun Sep 27: The theme starts', <<<'HTML'
 <ul>
-<li>Started the Palefire theme for Drupal 11, with Font Awesome icons and the current page in the breadcrumb.</li>
+<li>[feature] Started the Palefire theme for Drupal 11, with Font Awesome icons and the current page in the breadcrumb.</li>
 </ul>
 HTML),
   $text('Tue Oct 13 to Wed Oct 14: Modular pages', <<<'HTML'
 <ul>
-<li>Added Modular pages: full-width scroll sections with a table of contents beside them, and video in sections.</li>
+<li>[feature] Added Modular pages: full-width scroll sections with a table of contents beside them, and video in sections.</li>
 </ul>
 HTML),
   $text('Thu Oct 15: Sections, sidebar and the first building map', <<<'HTML'
 <ul>
-<li>Sections got full-page backgrounds under a frosted header and sidebar, and dark sections got dark chrome.</li>
-<li>Drew the Hill Memorial building map: pick a room in the legend and it lights up on the drawing.</li>
-<li>Started the Special Collections landing, with a Visit card showing hours and directions.</li>
+<li>[design] Sections got full-page backgrounds under a frosted header and sidebar, and dark sections got dark chrome.</li>
+<li>[feature] Drew the Hill Memorial building map: pick a room in the legend and it lights up on the drawing.</li>
+<li>[feature] Started the Special Collections landing, with a Visit card showing hours and directions.</li>
 </ul>
 HTML),
   $text('Fri Oct 16: Header, guides and reading colors', <<<'HTML'
 <ul>
-<li>New header, logo and drawers for Hours, Search and Settings, and Swiss styling for the events carousel and hero.</li>
-<li>Started guide pages, using LibGuides' content model so guides can move across.</li>
-<li>Added reading colors and a reader font setting, and versioned the theme's files so updates reach visitors at once.</li>
+<li>[feature] New header, logo and drawers for Hours, Search and Settings, and Swiss styling for the events carousel and hero.</li>
+<li>[feature] Started guide pages, using LibGuides' content model so guides can move across.</li>
+<li>[feature] Added reading colors and a reader font setting, and versioned the theme's files so updates reach visitors at once.</li>
 </ul>
 HTML),
   $text('Sat Oct 17 to Sun Oct 18: Phones and Twilight', <<<'HTML'
 <ul>
-<li>Built the phone header and full-screen menu, with drawers that open over it.</li>
-<li>Twilight became the default reading color, and every hover uses the same timing.</li>
-<li>Soft hairlines replaced solid lines, the landing hero got its first lead panel, and the tile showcase arrived.</li>
+<li>[feature] Built the phone header and full-screen menu, with drawers that open over it.</li>
+<li>[design] Twilight became the default reading color, and every hover uses the same timing.</li>
+<li>[design] Soft hairlines replaced solid lines, the landing hero got its first lead panel, and the tile showcase arrived.</li>
 </ul>
 HTML),
   $text('Mon Oct 19 to Tue Oct 20: The landing hero', <<<'HTML'
 <ul>
-<li>The Special Collections hero filled the first screen and drew back like a curtain to reveal the map.</li>
-<li>Built the first draft of How to Use Special Collections, with request paths drawn as subway lines, and switched guides to the WYSIWYG text format.</li>
-<li>Added the Quick Guide to the landing.</li>
+<li>[feature] The Special Collections hero filled the first screen and drew back like a curtain to reveal the map.</li>
+<li>[feature] Built the first draft of How to Use Special Collections, with request paths drawn as subway lines, and switched guides to the WYSIWYG text format.</li>
+<li>[feature] Added the Quick Guide to the landing.</li>
 </ul>
 HTML),
   $text('Wed Oct 21: Exhibitions and Louisiana Newspapers', <<<'HTML'
 <ul>
-<li>Built exhibition pages, and rebuilt AVES, Occult Science and Audubon as the first three.</li>
-<li>Built the Louisiana Newspapers guide with a clickable parish map and family trees.</li>
-<li>Reorganized the README as a reference with a short changelog.</li>
+<li>[feature] Built exhibition pages, and rebuilt AVES, Occult Science and Audubon as the first three.</li>
+<li>[feature] Built the Louisiana Newspapers guide with a clickable parish map and family trees.</li>
+<li>[staff] Reorganized the README as a reference with a short changelog.</li>
 </ul>
 HTML),
   $text('Thu Oct 22 to Fri Oct 23: A Swiss homepage', <<<'HTML'
 <ul>
-<li>The Special Collections footer appears on Special Collections pages, and the Main Library footer elsewhere.</li>
-<li>Reworked the hero on a sixteen-column grid with hero banners, this week's hours and the Quick Start as a timetable.</li>
-<li>One full-screen viewer for exhibition images and family trees, From the stacks, and the A New Look for LSU Libraries exhibition with before and after pairs.</li>
+<li>[feature] The Special Collections footer appears on Special Collections pages, and the Main Library footer elsewhere.</li>
+<li>[design] Reworked the hero on a sixteen-column grid with hero banners, this week's hours and the Quick Start as a timetable.</li>
+<li>[feature] One full-screen viewer for exhibition images and family trees, From the stacks, and the A New Look for LSU Libraries exhibition with before and after pairs.</li>
 </ul>
 HTML),
   $text('Mon Oct 26: Parking, glossary and Mossville', <<<'HTML'
 <ul>
-<li>Added parking guides and the Special Collections Glossary, and calmer page transitions.</li>
-<li>Built the Mossville History Project exhibition, with clips that play with transcripts.</li>
+<li>[feature] Added parking guides and the Special Collections Glossary, and calmer page transitions.</li>
+<li>[feature] Built the Mossville History Project exhibition, with clips that play with transcripts.</li>
 </ul>
 HTML),
   $text('Wed Oct 28 to Thu Oct 29: Gallery openings', <<<'HTML'
 <ul>
-<li>Audubon's manuscripts as whole pages with transcriptions, exhibition titles in Playfair Display, and the reading rail for the table of contents.</li>
+<li>[feature] Audubon's manuscripts as whole pages with transcriptions, exhibition titles in Playfair Display, and the reading rail for the table of contents.</li>
 </ul>
 HTML),
   $text('Fri Oct 30: Ask us and program pages', <<<'HTML'
 <ul>
-<li>Added the Ask Special Collections form with its FAQs, sending questions through LibAnswers.</li>
-<li>Added program pages for research grants and fellowships, and exhibition readings drawn as book covers.</li>
-<li>Switched theme copy to American spelling, and tidied the edit forms for editors.</li>
+<li>[feature] Added the Ask Special Collections form with its FAQs, sending questions through LibAnswers.</li>
+<li>[feature] Added program pages for research grants and fellowships, and exhibition readings drawn as book covers.</li>
+<li>[staff] Switched theme copy to American spelling, and tidied the edit forms for editors.</li>
 </ul>
 HTML),
   $text('Sat Oct 31: Staff directory, style guide and location pages', <<<'HTML'
 <ul>
-<li>Built the staff directory at /v2/staff and Who to ask.</li>
-<li>Started the Palefire style guide.</li>
-<li>Built the first location page, the Lecture Hall, and the Exhibitions page.</li>
-<li>Room photos in the building map's tooltips, Written at Hill as a shelf of books, oral history transcripts that light up with the audio, and the 404 page as an empty display case.</li>
+<li>[feature] Built the staff directory at /v2/staff and Who to ask.</li>
+<li>[staff] Started the Palefire style guide.</li>
+<li>[feature] Built the first location page, the Lecture Hall, and the Exhibitions page.</li>
+<li>[feature] Room photos in the building map's tooltips, Written at Hill as a shelf of books, oral history transcripts that light up with the audio, and the 404 page as an empty display case.</li>
 </ul>
 HTML),
   $text('Sun Nov 1 to Mon Nov 2: Mobile dock and Quiet Study', <<<'HTML'
 <ul>
-<li>Added the mobile dock on Special Collections pages: hours, the next step and Contents at the bottom of the screen.</li>
-<li>Built the Quiet Study page as the second location page, and one button system for the whole site.</li>
-<li>Agreed a design for a desktop booking dock, on hold until the location pages are done.</li>
+<li>[feature] Added the mobile dock on Special Collections pages: hours, the next step and Contents at the bottom of the screen.</li>
+<li>[feature] Built the Quiet Study page as the second location page, and one button system for the whole site.</li>
+<li>[staff] Agreed a design for a desktop booking dock, on hold until the location pages are done.</li>
 </ul>
 HTML),
   $text('Tue Nov 3 to Wed Nov 4: Section tabs and a new hero', <<<'HTML'
 <ul>
-<li>Section tabs (Research, Study, Ask us) head the Quick Start, and glossary terms can be tapped for a definition in guide text.</li>
-<li>Rebuilt the Special Collections hero as a split cover with Highlights, and gave the landing a numbered contents index.</li>
+<li>[feature] Section tabs (Research, Study, Ask us) head the Quick Start, and glossary terms can be tapped for a definition in guide text.</li>
+<li>[feature] Rebuilt the Special Collections hero as a split cover with Highlights, and gave the landing a numbered contents index.</li>
 </ul>
 HTML),
   $text('Thu Nov 5: Project guides and Combined Search', <<<'HTML'
 <ul>
-<li>Added guide blocks for flow charts, status boards, figures and code, and built the LDL Quartex Migration guide with them.</li>
-<li>Put the first build of the new search page on production. Its daily log continues in the <a href="/node/133022">Combined Search Project</a> guide.</li>
+<li>[feature] Added guide blocks for flow charts, status boards, figures and code, and built the LDL Quartex Migration guide with them.</li>
+<li>[feature] Put the first build of the new search page on production. Its daily log continues in the <a href="/node/133022">Combined Search Project</a> guide.</li>
 </ul>
 HTML),
   $text('Fri Nov 6: Search on the landing', <<<'HTML'
 <ul>
-<li>The Special Collections hero search opens the new search page, its first link from the site.</li>
-<li>Started the Combined Search guide's status board and Day by day log.</li>
+<li>[feature] The Special Collections hero search opens the new search page, its first link from the site.</li>
+<li>[staff] Started the Combined Search guide's status board and Day by day log.</li>
 </ul>
 HTML),
   $text('Mon Nov 9: Header search and the Union Art Gallery', <<<'HTML'
 <ul>
-<li>The header's Search drawer searches the new page, and the phone menu got search and described sections.</li>
-<li>Built the LSU Union Art Gallery exhibition, and reworked the Cream and Lavender reading colors.</li>
+<li>[feature] The header's Search drawer searches the new page, and the phone menu got search and described sections.</li>
+<li>[feature] Built the LSU Union Art Gallery exhibition, and reworked the Cream and Lavender reading colors.</li>
 </ul>
 HTML),
   $text('Tue Nov 10: Combined Search and print', <<<'HTML'
 <ul>
-<li>The search page took its name, Combined Search.</li>
-<li>Printing now gives clean black-on-white pages across the site, and copy prices are shown per item.</li>
+<li>[design] The search page took its name, Combined Search.</li>
+<li>[design] Printing now gives clean black-on-white pages across the site, and copy prices are shown per item.</li>
 </ul>
 HTML),
   $text('Wed Nov 11: Crosswalk guide and analytics', <<<'HTML'
 <ul>
-<li>Built the MODS Field Crosswalk guide, with a wide section option for guides.</li>
-<li>Combined Search: About this item, oral history series, and Oral histories as its own source.</li>
-<li>Added the analytics labels and events: page section and kind on every page, page views between pages and Combined Search searches.</li>
+<li>[feature] Built the MODS Field Crosswalk guide, with a wide section option for guides.</li>
+<li>[feature] Combined Search: About this item, oral history series, and Oral histories as its own source.</li>
+<li>[staff] Added the analytics labels and events: page section and kind on every page, page views between pages and Combined Search searches.</li>
 </ul>
 HTML),
   $text('Thu Nov 12: Analytics live, feedback and a staff report', <<<'HTML'
 <ul>
-<li>Analytics went live: GTM version 10 added the Palefire tags, GA4's own history page views were turned off, and version 11 counts the old site's pop-up pages.</li>
-<li>Merged Ordering Copies into How to Use Special Collections.</li>
-<li>The Ask us form became a carved sheet with a Send key, and the search buttons were restyled on both searches.</li>
-<li>The style guide now explains the palette, and started this project guide.</li>
-<li>New favicons: the official LSU letters, gold in dark mode.</li>
-<li>Combined Search: a Show more list can be shared or reloaded without losing its results, with a Copy link button, and the first result shows without scrolling. The Search drawer can send the typed words to Discovery or the Catalog.</li>
-<li>Combined Search asks "Did you find what you needed?" under the results. An answer opens a feedback form in a drawer, with the search filled in, so visitors keep their results.</li>
-<li>Smoother scrolling: the page restyles about half as much while scrolling, and the Written at Hill shelf can be dragged with the mouse.</li>
-<li>Analytics now also count controls used, searches that found nothing, results opened and feedback, and a staff-only Website Analytics page shows the last 28 days, updated each night.</li>
+<li>[staff] Analytics went live: GTM version 10 added the Palefire tags, GA4's own history page views were turned off, and version 11 counts the old site's pop-up pages.</li>
+<li>[content] Merged Ordering Copies into How to Use Special Collections.</li>
+<li>[design] The Ask us form became a carved sheet with a Send key, and the search buttons were restyled on both searches.</li>
+<li>[staff] The style guide now explains the palette, and started this project guide.</li>
+<li>[design] New favicons: the official LSU letters, gold in dark mode.</li>
+<li>[feature] Combined Search: a Show more list can be shared or reloaded without losing its results, with a Copy link button, and the first result shows without scrolling. The Search drawer can send the typed words to Discovery or the Catalog.</li>
+<li>[feature] Combined Search asks "Did you find what you needed?" under the results. An answer opens a feedback form in a drawer, with the search filled in, so visitors keep their results.</li>
+<li>[performance] Smoother scrolling: the page restyles about half as much while scrolling, and the Written at Hill shelf can be dragged with the mouse.</li>
+<li>[staff] Analytics now also count controls used, searches that found nothing, results opened and feedback, and a staff-only Website Analytics page shows the last 28 days, updated each night.</li>
 </ul>
 HTML),
   $text('Fri Nov 13: Analytics catch-up', <<<'HTML'
 <ul>
-<li>This guide caught up with the afternoon of Nov 12, and the Website Analytics figures now refresh every night.</li>
-<li>The Website Analytics page shows the mode of each search (All, Research, Special Collections or Website) beside its words, and Combined Search now sends each filter chosen, for a Filters chosen table on the same page.</li>
-<li>Combined Search: each section now ends in a full-width row leading to its full list (Show all Discovery results, with the total and a gold arrow) on the same gray slab as the Open online buttons, easier to find than the small link at the far right it replaces.</li>
-<li>Buttons: the gray buttons site-wide (Quick Start Guide and Visit links, account buttons, FAQ buttons, Combined Search's row buttons) now answer hover and focus with a slightly deeper gray and a thin accent line drawn along the bottom, instead of turning fully white or black with the words reversed. Main actions such as Search and Plan a research visit keep the full fill.</li>
-<li>Newsletter review page: the round Comment buttons on narrow screens now show the same feedback icon as /v2/search, instead of a blank circle; the close buttons show an X again.</li>
-<li>Newsletter review page: the feedback form now says a name is optional, so reviewers can leave notes anonymously.</li>
-<li>Newsletter review page: the past issues are now a plain catalog grid, with small flat front pages and no movement, so the draft stays the focus. Review pages now live at /v2/internal/newsletter-review/.</li>
-<li>Newsletter review page: the past issues now sit below the draft and the feedback form, the same grid as the newsletters page, so reviewers can compare the new issue with earlier ones. It reads the newsletters page’s list, so there’s only one list to keep up to date.</li>
-<li>Newsletters page: on wide screens the list of years now sits under the introduction and stays in view, marking the year you’re looking at. The newest issue in the before-and-after slider now always shows its latest draft. On the newsletter review page the feedback form now stays beside the email on more screens, including 1440-pixel laptops, where it had dropped to a button at the bottom.</li>
-<li>Newsletter archive: past issues are now a grid, a row for each year with the year beside it and a list of years at the top to jump to one, instead of a shelf to scroll sideways. On wide screens the page’s title and introduction stay in view in a column of their own.</li>
-<li>Newsletter archive now reaches back to February 2018: all 35 newsletters sent since then, each with its front page and send date. The 2013 to 2017 issues can’t be included, because Constant Contact no longer offers a public view of them.</li>
-<li>Newsletter archive: past issues now sit on a shelf like Written at Hill, each shown as the front page of the email (masthead, date and lead story) with its issue number and the day it was sent. Drag it or use the arrows; choosing an issue still opens it on the page.</li>
-<li>Newsletter archive, LSU Libraries Newsletter (/v2/newsletters, unpublished until Fall 2026 is sent): the five issues sent since August 2025 as a gallery of covers, each opening on the page, and a slider that wipes between the July 2026 issue and the new Fall 2026 look. Editors add an issue by adding a link to its list.</li>
-<li>Newsletter review page: an unlisted page per issue (first, Fall 2026) that shows the Constant Contact draft as it is now, with a Comment button beside each story and a feedback form that follows the reader down the page (a sheet on phones). A link ending in ?for= and a name or headline words takes each featured person straight to their own story, marked "Your story". Comments are saved with the draft's version.</li>
-<li>Drafted an unpublished page, LSU Research, by the Numbers, that introduces the Libraries’ OpenAlex research dashboard and links to it. Its figures and charts (works each year, open access, top journals, funders and topics, the most cited works) refresh from OpenAlex each night. It is now a dashboard on first load: four headline figures, then one grid of panels with every chart and list, and a short About the data section.</li>
-<li>On plain pages the page title now lines up with the sections below it on wide screens.</li>
-<li>LSU Research, by the Numbers: the most cited works are now cards set like a journal offprint, with the journal, title, first authors and year, the citation count and the DOI.</li>
-<li>LSU Research, by the Numbers now carries what the old dashboard showed: total and average citations, open access and the top publishers year by year, the most published LSU authors, the latest works, and the 20 most cited.</li>
-<li>On the same page, pointing at or tapping a band in the open access bars shows its count, and highlights that kind of access everywhere on the page, so nobody has to match shades of color. The most cited works also say whether each is open access.</li>
-<li>LSU Research, by the Numbers also estimates the open access publishing fees (APCs) on works led by LSU authors each year, about $9.8 million since 2020, with a note on what the estimate can’t know. The publishers table no longer needs a scroll bar.</li>
-<li>Faculty Fellowship page brought up to date from the program's own files: the five 2026 fellows, earlier cohorts with the classes they have taught, and the four-day orientation.</li>
-<li>Exhibitions: people with a biography and no images, such as the fellows and grant recipients, now sit side by side in two or three columns on wider screens.</li>
-<li>Newsletter review pages no longer show a table of contents: each is one draft to read from top to bottom.</li>
+<li>[staff] This guide caught up with the afternoon of Nov 12, and the Website Analytics figures now refresh every night.</li>
+<li>[staff] The Website Analytics page shows the mode of each search (All, Research, Special Collections or Website) beside its words, and Combined Search now sends each filter chosen, for a Filters chosen table on the same page.</li>
+<li>[design] Combined Search: each section now ends in a full-width row leading to its full list (Show all Discovery results, with the total and a gold arrow) on the same gray slab as the Open online buttons, easier to find than the small link at the far right it replaces.</li>
+<li>[design] Buttons: the gray buttons site-wide (Quick Start Guide and Visit links, account buttons, FAQ buttons, Combined Search's row buttons) now answer hover and focus with a slightly deeper gray and a thin accent line drawn along the bottom, instead of turning fully white or black with the words reversed. Main actions such as Search and Plan a research visit keep the full fill.</li>
+<li>[fix] Newsletter review page: the round Comment buttons on narrow screens now show the same feedback icon as /v2/search, instead of a blank circle; the close buttons show an X again.</li>
+<li>[design] Newsletter review page: the feedback form now says a name is optional, so reviewers can leave notes anonymously.</li>
+<li>[design] Newsletter review page: the past issues are now a plain catalog grid, with small flat front pages and no movement, so the draft stays the focus. Review pages now live at /v2/internal/newsletter-review/.</li>
+<li>[design] Newsletter review page: the past issues now sit below the draft and the feedback form, the same grid as the newsletters page, so reviewers can compare the new issue with earlier ones. It reads the newsletters page’s list, so there’s only one list to keep up to date.</li>
+<li>[design] Newsletters page: on wide screens the list of years now sits under the introduction and stays in view, marking the year you’re looking at. The newest issue in the before-and-after slider now always shows its latest draft. On the newsletter review page the feedback form now stays beside the email on more screens, including 1440-pixel laptops, where it had dropped to a button at the bottom.</li>
+<li>[design] Newsletter archive: past issues are now a grid, a row for each year with the year beside it and a list of years at the top to jump to one, instead of a shelf to scroll sideways. On wide screens the page’s title and introduction stay in view in a column of their own.</li>
+<li>[content] Newsletter archive now reaches back to February 2018: all 35 newsletters sent since then, each with its front page and send date. The 2013 to 2017 issues can’t be included, because Constant Contact no longer offers a public view of them.</li>
+<li>[design] Newsletter archive: past issues now sit on a shelf like Written at Hill, each shown as the front page of the email (masthead, date and lead story) with its issue number and the day it was sent. Drag it or use the arrows; choosing an issue still opens it on the page.</li>
+<li>[feature] Newsletter archive, LSU Libraries Newsletter (/v2/newsletters, unpublished until Fall 2026 is sent): the five issues sent since August 2025 as a gallery of covers, each opening on the page, and a slider that wipes between the July 2026 issue and the new Fall 2026 look. Editors add an issue by adding a link to its list.</li>
+<li>[feature] Newsletter review page: an unlisted page per issue (first, Fall 2026) that shows the Constant Contact draft as it is now, with a Comment button beside each story and a feedback form that follows the reader down the page (a sheet on phones). A link ending in ?for= and a name or headline words takes each featured person straight to their own story, marked "Your story". Comments are saved with the draft's version.</li>
+<li>[feature] Drafted an unpublished page, LSU Research, by the Numbers, that introduces the Libraries’ OpenAlex research dashboard and links to it. Its figures and charts (works each year, open access, top journals, funders and topics, the most cited works) refresh from OpenAlex each night. It is now a dashboard on first load: four headline figures, then one grid of panels with every chart and list, and a short About the data section.</li>
+<li>[design] On plain pages the page title now lines up with the sections below it on wide screens.</li>
+<li>[design] LSU Research, by the Numbers: the most cited works are now cards set like a journal offprint, with the journal, title, first authors and year, the citation count and the DOI.</li>
+<li>[content] LSU Research, by the Numbers now carries what the old dashboard showed: total and average citations, open access and the top publishers year by year, the most published LSU authors, the latest works, and the 20 most cited.</li>
+<li>[accessibility] On the same page, pointing at or tapping a band in the open access bars shows its count, and highlights that kind of access everywhere on the page, so nobody has to match shades of color. The most cited works also say whether each is open access.</li>
+<li>[feature] LSU Research, by the Numbers also estimates the open access publishing fees (APCs) on works led by LSU authors each year, about $9.8 million since 2020, with a note on what the estimate can’t know. The publishers table no longer needs a scroll bar.</li>
+<li>[content] Faculty Fellowship page brought up to date from the program's own files: the five 2026 fellows, earlier cohorts with the classes they have taught, and the four-day orientation.</li>
+<li>[design] Exhibitions: people with a biography and no images, such as the fellows and grant recipients, now sit side by side in two or three columns on wider screens.</li>
+<li>[design] Newsletter review pages no longer show a table of contents: each is one draft to read from top to bottom.</li>
 </ul>
 HTML),
   $text('Mon Nov 16: Smaller map labels, Ask Us drawer, room pages', <<<'HTML'
 <ul>
-<li>Building map: the label that opens over a room (floor, access, name, a line about the room and its link) is about half its old size, narrower and with smaller type, so it no longer covers neighboring rooms and the map is easier to keep exploring.</li>
-<li>Building map: the room label no longer repeats the room's link (the room itself is the link), and the floor now sits beside the access on one line (Floor 2 | Walk in), so the label is shorter again.</li>
-<li>Building map: a small stacked-floors mark before the floor in each room label, the room’s floor lit in gold, like a building directory. It draws one layer for each floor of the building, so a five-floor Middleton map will get five layers without new work.</li>
-<li>Building map: the floors mark’s outlines now use the same faint line as the hatch swatches beside them, and the McIlhenny Room’s label text is down to two short sentences, so it no longer covers half the map.</li>
-<li>Ask Us drawer: a Main Library | Special Collections switch at the top, starting on the section you are in. Main Library offers Live Chat and email as before. Special Collections now shows the same question slip as the Ask us section, in place of the old AskUs widget, so a question sent from any page reaches Special Collections the same way. The form loads only when that side is shown.</li>
-<li>Ask Us drawer: the Main Library's email form is now the same question slip, in place of the plain white AskUs form. It asks what you need help with, and for research help, whether it's for a course and which one, as the old form did.</li>
-<li>Room pages now read alike: every section is numbered, and the Reading Room shows its full rules in a House rules section, with just the essentials at the top, so its facts and photos are no longer pushed down. Photos no longer show file names as captions, and a section without a title gets a default heading.</li>
-<li>The McIlhenny Room is now marked For classes, not Book online: it isn’t booked by the public, it’s where faculty hold classes with Special Collections. The building map lists it under its own heading.</li>
-<li>Building map on room pages: the room you are looking at now has its name in a clean band across the room, instead of a cut-out that looked torn against the room's stripes.</li>
-<li>The Lecture Hall page no longer has a Reserve button at the top, like the McIlhenny Room: the request form and the person to ask are in its Book section, after the house rules.</li>
-<li>On the Lecture Hall page, the line with the person to ask now sits at the end of House rules, instead of at the top or beside the Reserve button.</li>
-<li>Building map on room pages: the room's name now sits on a short plate shaped to the room's floor, instead of a band running the room's whole length.</li>
-<li>Building map on room pages: back to the box around the room's name, which now also hides the walls and room edges it overlaps, so no line runs through the name.</li>
-<li>Lecture Hall and McIlhenny Room pages: no more opening hours under the title, since neither room is open to walk into. The same spot now says By request, with a link down to how to request it (Request a date, Plan a class). The Reading Room and Quiet Study keep their hours.</li>
-<li>Quiet Study page: a Need to know at the top, like the other rooms. It has no requirements, so it lists what isn’t allowed (No food or drink).</li>
-<li>New internal PR timeline page: the main public relations events in a vertical timeline. Anyone with the link can leave a note on an item without signing in; notes show on the page only after staff approve them, and readers turn them on with Show notes.</li>
-<li>Drafted two unpublished collection pages: the Louisiana and Lower Mississippi Valley Collections (manuscripts, books, photographs, political papers, newspapers and giving) and the Book Collections (every named collection, from the Rare Book Collection to the Bowlus comic books, with links to the Rare Books guide’s subject checklists). The text comes from the fuller 2023 pages, and ten pictures from the Louisiana Digital Library. Once they’re published, a short Collections section, What Hill Holds, lists them on the Special Collections homepage with University Archives and Oral History, and old links to the LLMVC tile land on its row.</li>
-<li>Collection pages: every gallery now opens on a full-width picture, as Manuscripts did, with a caption: an early map of Louisiana, the Capitol from the air, Huey Long’s inauguration, a 1909 Baton Rouge newspaper and Natchez’s Main Street on the LLMVC page, and pages from the medieval manuscript facsimiles on Book Collections.</li>
-<li>Collection pages no longer link to the old site’s Special Collections pages (Manuscript Subject Guides, Tips for Finding Books, Audubon Day); Combined Search and the new guides cover them.</li>
-<li>Exhibition transcripts (Mossville and the other oral history clips): as a clip plays, everything already heard stays gold, not only the phrase being spoken, so the gold fills the transcript like a progress bar. What’s still to come stays gray, and going back in the clip turns the later text gray again.</li>
-<li>Drafted an Oral History homepage at /v2/oralhistory, built like the Special Collections one. Its right-hand column opens on the Hill building map with the Oral History room lit; its search looks in the oral histories only; its Quick Start gives three ways in (listen online, order a copy, meet with the Center’s staff); and a new Browse by series lists every series with how many interviews it holds, each opening that series in Combined Search. The videos already chosen for the old draft play as a faint background behind the whole intro, rather than in the right-hand column, which keeps the map. Below come the collection, the Center’s services, the digital exhibitions and the podcast, and who to ask.</li>
-<li>Thumbs up and down on the PR timeline’s items and on the newsletter review page’s stories, counted right away; the review page now also shows the notes the team approves, under the draft, behind the same Show notes switch. Sample notes show what it looks like.</li>
-<li>A thumb can now be changed: choose the other one to switch, or the same one again to take it back.</li>
-<li>Exhibition titles are now in the site’s plain sans type by default, on the title page and in the Exhibitions list. An exhibition keeps the elegant serif only when its editor picks Serif under Exhibition title style.</li>
-<li>Drafted nine more oral history exhibitions from the old Oral History site, as unpublished pages like Mossville’s: History of Graphic Design in South Louisiana, Georgetown 272, History of KLSU, Tempests, the New Orleans Jazz &amp; Heritage Festival, Cooperative Extension at LSU, A Lady in the South, Integrating LSU and Saturday Night in Tiger Stadium. Every clip was evened out the same way, in one channel and at one comfortable loudness, so no interview is much quieter or louder than the next.</li>
-<li>All exhibition audio, Mossville’s included, is now a little louder (-16 LUFS, the level podcasts use), so it doesn’t sound quiet next to other sites.</li>
-<li>The oral history exhibitions, Mossville and the ten new ones, now live under Oral History rather than Special Collections, at addresses named like the old site’s folders: /v2/oralhistory/exhibitions/jf for the Jazz Fest exhibition, gu272 for Georgetown 272, storm for Tempests, and so on. Old addresses forward to the new ones.</li>
-<li>On the Oral History homepage, the map now marks the room the way the location pages do, with the gold arrow and a clear plate behind the name; the exhibition cards show their whole picture; and they link to the new exhibition pages. In Combined Search, chosen filters no longer sit over a scrollbar: they wrap, and long series names are shortened.</li>
-<li>On the Oral History homepage, the exhibition cards open the new exhibitions and show their whole pictures, and the small map at the top is drawn as on a location page, every room named, with the Oral History room in gold stripes, a clear label and a bobbing arrow. Landing heroes have a new Spotlight box for the warm light beside the film; Oral History has it off.</li>
-<li>The oral history exhibition cards use the same pictures as the old Oral History page’s Showcase, so they’re recognizable at a glance. The exhibitions’ own title pages keep their large covers.</li>
-<li>The Oral History homepage has tabs under its intro, Listen, Record and Explore, like the old page’s three parts, and its series are shown as tape reels in their boxes, each rolling out when you point at it. Explore shows the online exhibitions across the full width as film stills, each with its title underneath.</li>
-<li>On Special Collections and Oral History, the Quick Start’s diamonds light up in gold again, one after another, every time you come back to their tab, not only the first time.</li>
-<li>Oral History’s Ask us tab has the same speech-bubbles icon as Special Collections’.</li>
-<li>The sliding key on the tab bars now covers the other icons as it moves, like a real key on top of its track.</li>
-<li>The tab you choose now lights up just as the key lands on it, like a switch clicking into place.</li>
-<li>The Oral History homepage loads faster: the tape recorder drawing behind the Record tab now loads only when you open that tab, and it’s about half as complex as before, with no visible difference.</li>
-<li>On Oral History’s Record tab, Workshops, Seminars, Create your own, Collaborate and Consultations now open their details right on the page, like the Special Collections Quick Start, instead of sending you to the old site.</li>
-<li>The tab bars on Special Collections and Oral History are in place as soon as the page appears, instead of popping in a moment later.</li>
-<li>Pages do less work as they load: a stylesheet pattern that made the browser recheck the whole page after small changes is gone, and the What Endures episode list no longer triggers it. The Oral History homepage’s podcast setup went from about a second of work to a quarter of that on a slow computer.</li>
-<li>The faded film behind the Oral History intro now sinks into the dark page like ink, its light parts the page’s own color and its dark parts soft shadows, instead of sitting on top as a gray panel.</li>
-<li>The Oral History homepage has a podcast section, What Endures, with the newest episode and the five before it, played in the same small player at the foot of the screen as the exhibitions’ clips. The episodes come from the Center’s SoundCloud each night, so a new one appears the next morning with nothing for staff to do, and the podcast picture in the top column is now the newest episode with its own Play button.</li>
-<li>The Oral History homepage no longer repeats the whole Hill map and its rooms; its Find us map in the top right now jumps to the hours and directions.</li>
-<li>What Endures: the hand-drawn cassette is now the podcast’s title (screen readers still hear “What Endures”), and the episodes line up with the exhibition cards above: the newest episode’s picture in the first column, its text in the next two, the earlier episodes in the last two. The short summaries no longer stop at “Dr.”, and the small Play buttons in the list are easier to see.</li>
-<li>What Endures has its own mark: a hand-drawn cassette beside the heading, with the title written on its label in gold marker. It draws itself when you scroll to it, and its reels turn while an episode plays. The tape deck that replaced the episode picture is gone.</li>
-<li>Oral History’s exhibition cards: every picture now fills its card, with no empty band above and below.</li>
-<li>Oral History’s pages have their own footer, in the same style as the Main Library and Special Collections footers: the Williams Center’s hours at Hill, phone, Ask, and links to listen online, the FAQs and the podcast.</li>
-<li>Oral History’s exhibitions are shown in the site’s usual five-across grid of cards again, like every other showcase.</li>
-<li>What Endures: while an episode plays, the newest episode’s picture turns into the exhibitions’ reel-to-reel tape deck, labeled What Endures, its reels turning; the picture comes back when the player closes.</li>
-<li>Quick Start buttons are plain again (no underline); What Hill Holds’ picture now meets the top of the page’s first screen with no dark band; What Endures has one link to every episode instead of two.</li>
-<li>The Pause button for a page’s background film works wherever you click it, icon included.</li>
-<li>Oral History’s map: the room’s gold outline no longer runs through its name.</li>
-<li>Oral History’s Pause button for the background film works again.</li>
-<li>Oral History’s page title is now set as type, without a frame, so it reads as the page’s name rather than as a logo.</li>
-<li>Oral History’s map: the room’s name sits on a clean plate inside the room, without cutting into the room next door. “Read the FAQs” now opens the page’s own Ask us tab instead of another website.</li>
-<li>The Center’s mark has more room inside its frame and sits in an even field of space, like a picture in a mat.</li>
-<li>The Center’s mark on the Oral History homepage now has equal, roomier space above and below it, more on wide screens.</li>
-<li>The Oral History homepage opens with the T. Harry Williams Center’s own mark, the name in a white frame as on the Center’s earlier site, in place of the plain page title.</li>
-<li>Oral History’s series: after “Show all”, a “Show less” button folds them back to two rows, keeping your place on the page.</li>
-<li>Oral History’s series start with two rows and a “Show all 39 series” button, so the exhibitions below aren’t pushed far down the page.</li>
-<li>Oral History’s series can be shown as a grid of tape reels, five across like the other sections, or as a plain list of names and counts, with the same Grid / List switch as the rest of the page.</li>
-<li>The Oral History homepage’s tabs are now Research, Record and Ask us. Ask us has Oral History’s common questions and a question form that goes straight to the Williams Center’s Director by email. The exhibitions have their own Showcase section under the series, in wide 21:9 frames.</li>
-<li>The Oral History exhibitions are listed like a gallery catalog: each picture in a wide frame with its title underneath, instead of dark gradient cards.</li>
-<li>Second try: the Oral History film is back to a plain faded film that melts into the page at its foot, with no edge, and the series reels are larger, at most four to a row.</li>
-<li>Oral History’s Browse by series is now a grid of tape reels in their boxes, like the audio-only clips in the exhibitions: each box names a series and how many interviews it holds, and the reel rolls out when you point at it.</li>
-<li>Exhibition title pages: the Contents button now sits right under the title, before the introduction, so it’s always on the first screen. Where the Scroll cue shows, the Begin button is gone, since the cue does the same job.</li>
-<li>Exhibition walls: the Audio only boxes for clips without a picture are now as tall as the photographs beside them.</li>
-<li>All the Oral History exhibitions are now labeled Digital Exhibition like Mossville, their cards show each exhibition’s own title photo instead of the poster, and the posters now appear at the end of each exhibition’s last section.</li>
-<li>The end of each exhibition now shows all the other exhibitions as a full-width grid of photos, starting with the next one, so you can pick any of them; the links back to Oral History or Special Collections stay underneath.</li>
-<li>Moving between exhibitions: the exhibition’s name in the breadcrumb now opens a list of the other exhibitions in its group (Oral History’s, or Special Collections’), and after the last section a Next exhibition panel shows the next one with its picture, then a link back to Oral History or Special Collections (and, for Special Collections, to all exhibitions). Every section also has a Contents button by its title, so you can jump to another section without scrolling back to the top.</li>
-<li>All ten new oral history exhibitions now have read-along transcripts like Mossville’s: as a clip plays, the words light up phrase by phrase, and clicking a phrase plays from there.</li>
-<li>The last section of an exhibition, when it opens with a large photo (like Mossville’s About the Project), now keeps that photo behind its text all the way down to the footer, instead of fading it out above a plain band.</li>
-<li>Mossville’s About the Project now opens with a large photo of the project’s “Come Tell Your Story” sign on an interview table.</li>
-<li>Special Collections’ exhibitions section is back to its usual picture cards; the gallery-style list with titles under the pictures is only on the Oral History pages.</li>
-<li>On a computer screen, an exhibition section with no introduction keeps its photo full screen, with a softer shadow at the bottom behind the title. The title and the clips now scroll up together, with no pause, and the top of the first row of clips shows under the title from the start.</li>
-<li>In an exhibition clip’s panel, Keep listening, Show image and Close are now small icons, like a window’s minimize, maximize and close buttons; point at one (or tab to it) to see its name.</li>
-<li>Exhibition clips with a photo now have a Hide image button on the photo: the photo goes away, the clip’s transcript stays open beside the exhibition, and it keeps playing while you scroll. Show image brings the photo back. The little minimize icon is now a Keep listening button next to Close.</li>
-<li>Oral history clips keep playing while you browse. A clip without a photo opens as a panel beside the exhibition (a sheet at the bottom on phones), so you can keep scrolling while you listen. Any clip can be minimized to a small player bar at the bottom of the screen; its title opens the clip again right where it is, with the transcript still following along.</li>
-<li>Review mode: add ?review to the end of any Palefire page’s address to leave notes and thumbs on it, section by section, with a pin beside each heading. No sign-in. Approved notes show on the page and on a hub at /v2/internal/page-review. The panel also points out that text size and colors can be changed in Settings.</li>
-<li>Approved notes now show right away on the PR timeline, the newsletter review and in review mode. Show notes is on to start; turn it off to hide them.</li>
-<li>Newsletter review: each story’s notes and thumbs open from a small chip under its Comment button, with Show more when there are more than fit before the next story.</li>
-<li>Reviewers who have opened a review link now see a small Review this page button on every Palefire page, so they never need to remember ?review. Nobody else sees it.</li>
-<li>Past newsletters on the site no longer have working links, so nobody is sent to outdated pages. The draft under review keeps its links for checking.</li>
-<li>The Reading Room page no longer has a booking button at the top: it is a walk-in room.</li>
-<li>Room pages: the photos of a room open full screen, the same way exhibition pictures do, with arrows to step through them.</li>
-<li>Exhibitions can now have a Timeline gallery: every dated event from the other galleries in one list, in date order and grouped by decade, read top to bottom on phones and computers alike. Each event says which gallery it belongs to and opens it. Entries can carry a date, shown under their heading, and on a wall an event with no picture hangs as a card with its date. Integrating LSU opens with one, like the old listening station’s timeline.</li>
-<li>Exhibition timelines: events with only text are no longer clickable. Their few lines are shown right on the timeline, so nothing opens just to show a sentence; events with a picture or clip still open them.</li>
-<li>Exhibition walls: the same events now hang beside the pictures as wall labels, with their date, heading and text, instead of date cards that opened a nearly empty window. A link to one scrolls to its label.</li>
-<li>Newsletter reviewers now get answers: staff can reply to an approved note and mark it Open, Changed, Kept as is or Waiting on someone. The reply, the status and the drafts it went through show under the note, and resolved notes gather under Resolved, shown open.</li>
-<li>Staff have one Feedback list of every note from the newsletter, page and timeline reviews, with filters for type, status and whether it shows publicly, and can show or hide several notes at once with one click.</li>
-<li>Staff can reply to a newsletter note right from the review page: a Reply button under each note, seen only by staff, opens the reply form and brings them back to the note.</li>
-<li>Newsletter review notes show at a glance on computers: each story’s notes sit open in a margin beside the email, two at a time before Show more, with the feedback form still beside them on a laptop-size screen or larger. Replies are signed Kyle.</li>
+<li>[design] Building map: the label that opens over a room (floor, access, name, a line about the room and its link) is about half its old size, narrower and with smaller type, so it no longer covers neighboring rooms and the map is easier to keep exploring.</li>
+<li>[design] Building map: the room label no longer repeats the room's link (the room itself is the link), and the floor now sits beside the access on one line (Floor 2 | Walk in), so the label is shorter again.</li>
+<li>[design] Building map: a small stacked-floors mark before the floor in each room label, the room’s floor lit in gold, like a building directory. It draws one layer for each floor of the building, so a five-floor Middleton map will get five layers without new work.</li>
+<li>[design] Building map: the floors mark’s outlines now use the same faint line as the hatch swatches beside them, and the McIlhenny Room’s label text is down to two short sentences, so it no longer covers half the map.</li>
+<li>[feature] Ask Us drawer: a Main Library | Special Collections switch at the top, starting on the section you are in. Main Library offers Live Chat and email as before. Special Collections now shows the same question slip as the Ask us section, in place of the old AskUs widget, so a question sent from any page reaches Special Collections the same way. The form loads only when that side is shown.</li>
+<li>[design] Ask Us drawer: the Main Library's email form is now the same question slip, in place of the plain white AskUs form. It asks what you need help with, and for research help, whether it's for a course and which one, as the old form did.</li>
+<li>[design] Room pages now read alike: every section is numbered, and the Reading Room shows its full rules in a House rules section, with just the essentials at the top, so its facts and photos are no longer pushed down. Photos no longer show file names as captions, and a section without a title gets a default heading.</li>
+<li>[content] The McIlhenny Room is now marked For classes, not Book online: it isn’t booked by the public, it’s where faculty hold classes with Special Collections. The building map lists it under its own heading.</li>
+<li>[design] Building map on room pages: the room you are looking at now has its name in a clean band across the room, instead of a cut-out that looked torn against the room's stripes.</li>
+<li>[design] The Lecture Hall page no longer has a Reserve button at the top, like the McIlhenny Room: the request form and the person to ask are in its Book section, after the house rules.</li>
+<li>[design] On the Lecture Hall page, the line with the person to ask now sits at the end of House rules, instead of at the top or beside the Reserve button.</li>
+<li>[design] Building map on room pages: the room's name now sits on a short plate shaped to the room's floor, instead of a band running the room's whole length.</li>
+<li>[design] Building map on room pages: back to the box around the room's name, which now also hides the walls and room edges it overlaps, so no line runs through the name.</li>
+<li>[content] Lecture Hall and McIlhenny Room pages: no more opening hours under the title, since neither room is open to walk into. The same spot now says By request, with a link down to how to request it (Request a date, Plan a class). The Reading Room and Quiet Study keep their hours.</li>
+<li>[content] Quiet Study page: a Need to know at the top, like the other rooms. It has no requirements, so it lists what isn’t allowed (No food or drink).</li>
+<li>[feature] New internal PR timeline page: the main public relations events in a vertical timeline. Anyone with the link can leave a note on an item without signing in; notes show on the page only after staff approve them, and readers turn them on with Show notes.</li>
+<li>[feature] Drafted two unpublished collection pages: the Louisiana and Lower Mississippi Valley Collections (manuscripts, books, photographs, political papers, newspapers and giving) and the Book Collections (every named collection, from the Rare Book Collection to the Bowlus comic books, with links to the Rare Books guide’s subject checklists). The text comes from the fuller 2023 pages, and ten pictures from the Louisiana Digital Library. Once they’re published, a short Collections section, What Hill Holds, lists them on the Special Collections homepage with University Archives and Oral History, and old links to the LLMVC tile land on its row.</li>
+<li>[content] Collection pages: every gallery now opens on a full-width picture, as Manuscripts did, with a caption: an early map of Louisiana, the Capitol from the air, Huey Long’s inauguration, a 1909 Baton Rouge newspaper and Natchez’s Main Street on the LLMVC page, and pages from the medieval manuscript facsimiles on Book Collections.</li>
+<li>[content] Collection pages no longer link to the old site’s Special Collections pages (Manuscript Subject Guides, Tips for Finding Books, Audubon Day); Combined Search and the new guides cover them.</li>
+<li>[design] Exhibition transcripts (Mossville and the other oral history clips): as a clip plays, everything already heard stays gold, not only the phrase being spoken, so the gold fills the transcript like a progress bar. What’s still to come stays gray, and going back in the clip turns the later text gray again.</li>
+<li>[feature] Drafted an Oral History homepage at /v2/oralhistory, built like the Special Collections one. Its right-hand column opens on the Hill building map with the Oral History room lit; its search looks in the oral histories only; its Quick Start gives three ways in (listen online, order a copy, meet with the Center’s staff); and a new Browse by series lists every series with how many interviews it holds, each opening that series in Combined Search. The videos already chosen for the old draft play as a faint background behind the whole intro, rather than in the right-hand column, which keeps the map. Below come the collection, the Center’s services, the digital exhibitions and the podcast, and who to ask.</li>
+<li>[feature] Thumbs up and down on the PR timeline’s items and on the newsletter review page’s stories, counted right away; the review page now also shows the notes the team approves, under the draft, behind the same Show notes switch. Sample notes show what it looks like.</li>
+<li>[feature] A thumb can now be changed: choose the other one to switch, or the same one again to take it back.</li>
+<li>[design] Exhibition titles are now in the site’s plain sans type by default, on the title page and in the Exhibitions list. An exhibition keeps the elegant serif only when its editor picks Serif under Exhibition title style.</li>
+<li>[feature] Drafted nine more oral history exhibitions from the old Oral History site, as unpublished pages like Mossville’s: History of Graphic Design in South Louisiana, Georgetown 272, History of KLSU, Tempests, the New Orleans Jazz &amp; Heritage Festival, Cooperative Extension at LSU, A Lady in the South, Integrating LSU and Saturday Night in Tiger Stadium. Every clip was evened out the same way, in one channel and at one comfortable loudness, so no interview is much quieter or louder than the next.</li>
+<li>[content] All exhibition audio, Mossville’s included, is now a little louder (-16 LUFS, the level podcasts use), so it doesn’t sound quiet next to other sites.</li>
+<li>[content] The oral history exhibitions, Mossville and the ten new ones, now live under Oral History rather than Special Collections, at addresses named like the old site’s folders: /v2/oralhistory/exhibitions/jf for the Jazz Fest exhibition, gu272 for Georgetown 272, storm for Tempests, and so on. Old addresses forward to the new ones.</li>
+<li>[design] On the Oral History homepage, the map now marks the room the way the location pages do, with the gold arrow and a clear plate behind the name; the exhibition cards show their whole picture; and they link to the new exhibition pages. In Combined Search, chosen filters no longer sit over a scrollbar: they wrap, and long series names are shortened.</li>
+<li>[design] On the Oral History homepage, the exhibition cards open the new exhibitions and show their whole pictures, and the small map at the top is drawn as on a location page, every room named, with the Oral History room in gold stripes, a clear label and a bobbing arrow. Landing heroes have a new Spotlight box for the warm light beside the film; Oral History has it off.</li>
+<li>[content] The oral history exhibition cards use the same pictures as the old Oral History page’s Showcase, so they’re recognizable at a glance. The exhibitions’ own title pages keep their large covers.</li>
+<li>[feature] The Oral History homepage has tabs under its intro, Listen, Record and Explore, like the old page’s three parts, and its series are shown as tape reels in their boxes, each rolling out when you point at it. Explore shows the online exhibitions across the full width as film stills, each with its title underneath.</li>
+<li>[fix] On Special Collections and Oral History, the Quick Start’s diamonds light up in gold again, one after another, every time you come back to their tab, not only the first time.</li>
+<li>[design] Oral History’s Ask us tab has the same speech-bubbles icon as Special Collections’.</li>
+<li>[design] The sliding key on the tab bars now covers the other icons as it moves, like a real key on top of its track.</li>
+<li>[design] The tab you choose now lights up just as the key lands on it, like a switch clicking into place.</li>
+<li>[performance] The Oral History homepage loads faster: the tape recorder drawing behind the Record tab now loads only when you open that tab, and it’s about half as complex as before, with no visible difference.</li>
+<li>[feature] On Oral History’s Record tab, Workshops, Seminars, Create your own, Collaborate and Consultations now open their details right on the page, like the Special Collections Quick Start, instead of sending you to the old site.</li>
+<li>[fix] The tab bars on Special Collections and Oral History are in place as soon as the page appears, instead of popping in a moment later.</li>
+<li>[performance] Pages do less work as they load: a stylesheet pattern that made the browser recheck the whole page after small changes is gone, and the What Endures episode list no longer triggers it. The Oral History homepage’s podcast setup went from about a second of work to a quarter of that on a slow computer.</li>
+<li>[design] The faded film behind the Oral History intro now sinks into the dark page like ink, its light parts the page’s own color and its dark parts soft shadows, instead of sitting on top as a gray panel.</li>
+<li>[feature] The Oral History homepage has a podcast section, What Endures, with the newest episode and the five before it, played in the same small player at the foot of the screen as the exhibitions’ clips. The episodes come from the Center’s SoundCloud each night, so a new one appears the next morning with nothing for staff to do, and the podcast picture in the top column is now the newest episode with its own Play button.</li>
+<li>[design] The Oral History homepage no longer repeats the whole Hill map and its rooms; its Find us map in the top right now jumps to the hours and directions.</li>
+<li>[design] What Endures: the hand-drawn cassette is now the podcast’s title (screen readers still hear “What Endures”), and the episodes line up with the exhibition cards above: the newest episode’s picture in the first column, its text in the next two, the earlier episodes in the last two. The short summaries no longer stop at “Dr.”, and the small Play buttons in the list are easier to see.</li>
+<li>[feature] What Endures has its own mark: a hand-drawn cassette beside the heading, with the title written on its label in gold marker. It draws itself when you scroll to it, and its reels turn while an episode plays. The tape deck that replaced the episode picture is gone.</li>
+<li>[fix] Oral History’s exhibition cards: every picture now fills its card, with no empty band above and below.</li>
+<li>[feature] Oral History’s pages have their own footer, in the same style as the Main Library and Special Collections footers: the Williams Center’s hours at Hill, phone, Ask, and links to listen online, the FAQs and the podcast.</li>
+<li>[design] Oral History’s exhibitions are shown in the site’s usual five-across grid of cards again, like every other showcase.</li>
+<li>[feature] What Endures: while an episode plays, the newest episode’s picture turns into the exhibitions’ reel-to-reel tape deck, labeled What Endures, its reels turning; the picture comes back when the player closes.</li>
+<li>[fix] Quick Start buttons are plain again (no underline); What Hill Holds’ picture now meets the top of the page’s first screen with no dark band; What Endures has one link to every episode instead of two.</li>
+<li>[fix] The Pause button for a page’s background film works wherever you click it, icon included.</li>
+<li>[fix] Oral History’s map: the room’s gold outline no longer runs through its name.</li>
+<li>[fix] Oral History’s Pause button for the background film works again.</li>
+<li>[design] Oral History’s page title is now set as type, without a frame, so it reads as the page’s name rather than as a logo.</li>
+<li>[fix] Oral History’s map: the room’s name sits on a clean plate inside the room, without cutting into the room next door. “Read the FAQs” now opens the page’s own Ask us tab instead of another website.</li>
+<li>[design] The Center’s mark has more room inside its frame and sits in an even field of space, like a picture in a mat.</li>
+<li>[design] The Center’s mark on the Oral History homepage now has equal, roomier space above and below it, more on wide screens.</li>
+<li>[design] The Oral History homepage opens with the T. Harry Williams Center’s own mark, the name in a white frame as on the Center’s earlier site, in place of the plain page title.</li>
+<li>[feature] Oral History’s series: after “Show all”, a “Show less” button folds them back to two rows, keeping your place on the page.</li>
+<li>[feature] Oral History’s series start with two rows and a “Show all 39 series” button, so the exhibitions below aren’t pushed far down the page.</li>
+<li>[feature] Oral History’s series can be shown as a grid of tape reels, five across like the other sections, or as a plain list of names and counts, with the same Grid / List switch as the rest of the page.</li>
+<li>[feature] The Oral History homepage’s tabs are now Research, Record and Ask us. Ask us has Oral History’s common questions and a question form that goes straight to the Williams Center’s Director by email. The exhibitions have their own Showcase section under the series, in wide 21:9 frames.</li>
+<li>[design] The Oral History exhibitions are listed like a gallery catalog: each picture in a wide frame with its title underneath, instead of dark gradient cards.</li>
+<li>[design] Second try: the Oral History film is back to a plain faded film that melts into the page at its foot, with no edge, and the series reels are larger, at most four to a row.</li>
+<li>[design] Oral History’s Browse by series is now a grid of tape reels in their boxes, like the audio-only clips in the exhibitions: each box names a series and how many interviews it holds, and the reel rolls out when you point at it.</li>
+<li>[design] Exhibition title pages: the Contents button now sits right under the title, before the introduction, so it’s always on the first screen. Where the Scroll cue shows, the Begin button is gone, since the cue does the same job.</li>
+<li>[fix] Exhibition walls: the Audio only boxes for clips without a picture are now as tall as the photographs beside them.</li>
+<li>[content] All the Oral History exhibitions are now labeled Digital Exhibition like Mossville, their cards show each exhibition’s own title photo instead of the poster, and the posters now appear at the end of each exhibition’s last section.</li>
+<li>[feature] The end of each exhibition now shows all the other exhibitions as a full-width grid of photos, starting with the next one, so you can pick any of them; the links back to Oral History or Special Collections stay underneath.</li>
+<li>[feature] Moving between exhibitions: the exhibition’s name in the breadcrumb now opens a list of the other exhibitions in its group (Oral History’s, or Special Collections’), and after the last section a Next exhibition panel shows the next one with its picture, then a link back to Oral History or Special Collections (and, for Special Collections, to all exhibitions). Every section also has a Contents button by its title, so you can jump to another section without scrolling back to the top.</li>
+<li>[accessibility] All ten new oral history exhibitions now have read-along transcripts like Mossville’s: as a clip plays, the words light up phrase by phrase, and clicking a phrase plays from there.</li>
+<li>[design] The last section of an exhibition, when it opens with a large photo (like Mossville’s About the Project), now keeps that photo behind its text all the way down to the footer, instead of fading it out above a plain band.</li>
+<li>[content] Mossville’s About the Project now opens with a large photo of the project’s “Come Tell Your Story” sign on an interview table.</li>
+<li>[fix] Special Collections’ exhibitions section is back to its usual picture cards; the gallery-style list with titles under the pictures is only on the Oral History pages.</li>
+<li>[design] On a computer screen, an exhibition section with no introduction keeps its photo full screen, with a softer shadow at the bottom behind the title. The title and the clips now scroll up together, with no pause, and the top of the first row of clips shows under the title from the start.</li>
+<li>[design] In an exhibition clip’s panel, Keep listening, Show image and Close are now small icons, like a window’s minimize, maximize and close buttons; point at one (or tab to it) to see its name.</li>
+<li>[feature] Exhibition clips with a photo now have a Hide image button on the photo: the photo goes away, the clip’s transcript stays open beside the exhibition, and it keeps playing while you scroll. Show image brings the photo back. The little minimize icon is now a Keep listening button next to Close.</li>
+<li>[feature] Oral history clips keep playing while you browse. A clip without a photo opens as a panel beside the exhibition (a sheet at the bottom on phones), so you can keep scrolling while you listen. Any clip can be minimized to a small player bar at the bottom of the screen; its title opens the clip again right where it is, with the transcript still following along.</li>
+<li>[feature] Review mode: add ?review to the end of any Palefire page’s address to leave notes and thumbs on it, section by section, with a pin beside each heading. No sign-in. Approved notes show on the page and on a hub at /v2/internal/page-review. The panel also points out that text size and colors can be changed in Settings.</li>
+<li>[fix] Approved notes now show right away on the PR timeline, the newsletter review and in review mode. Show notes is on to start; turn it off to hide them.</li>
+<li>[design] Newsletter review: each story’s notes and thumbs open from a small chip under its Comment button, with Show more when there are more than fit before the next story.</li>
+<li>[feature] Reviewers who have opened a review link now see a small Review this page button on every Palefire page, so they never need to remember ?review. Nobody else sees it.</li>
+<li>[content] Past newsletters on the site no longer have working links, so nobody is sent to outdated pages. The draft under review keeps its links for checking.</li>
+<li>[content] The Reading Room page no longer has a booking button at the top: it is a walk-in room.</li>
+<li>[feature] Room pages: the photos of a room open full screen, the same way exhibition pictures do, with arrows to step through them.</li>
+<li>[feature] Exhibitions can now have a Timeline gallery: every dated event from the other galleries in one list, in date order and grouped by decade, read top to bottom on phones and computers alike. Each event says which gallery it belongs to and opens it. Entries can carry a date, shown under their heading, and on a wall an event with no picture hangs as a card with its date. Integrating LSU opens with one, like the old listening station’s timeline.</li>
+<li>[design] Exhibition timelines: events with only text are no longer clickable. Their few lines are shown right on the timeline, so nothing opens just to show a sentence; events with a picture or clip still open them.</li>
+<li>[design] Exhibition walls: the same events now hang beside the pictures as wall labels, with their date, heading and text, instead of date cards that opened a nearly empty window. A link to one scrolls to its label.</li>
+<li>[feature] Newsletter reviewers now get answers: staff can reply to an approved note and mark it Open, Changed, Kept as is or Waiting on someone. The reply, the status and the drafts it went through show under the note, and resolved notes gather under Resolved, shown open.</li>
+<li>[staff] Staff have one Feedback list of every note from the newsletter, page and timeline reviews, with filters for type, status and whether it shows publicly, and can show or hide several notes at once with one click.</li>
+<li>[staff] Staff can reply to a newsletter note right from the review page: a Reply button under each note, seen only by staff, opens the reply form and brings them back to the note.</li>
+<li>[design] Newsletter review notes show at a glance on computers: each story’s notes sit open in a margin beside the email, two at a time before Show more, with the feedback form still beside them on a laptop-size screen or larger. Replies are signed Kyle.</li>
 </ul>
 HTML),
   $text('Tue Nov 17: Live Chat and What are these?', <<<'HTML'
 <ul>
-<li>Ask Us drawer: Live Chat’s form can be read again. The chat service draws white labels for a dark page, but the drawer showed it on white, so only empty boxes and the Start Chat button could be seen. It now sits on the drawer’s own dark glass, or on a dark panel when a light reading color is chosen.</li>
-<li>Combined Search: What are these? works again. It had started opening an empty box. Now it shows a short line under each source saying what it searches, and hides them again; the page remembers the choice. Long filter names in the bar above the results are shortened with an ellipsis, and the filters wrap onto a second line instead of scrolling sideways.</li>
-<li>Combined Search: those lines first showed up all together at the top of the Source list, apart from their sources. Each now sits under its own source.</li>
-<li>Ask Us drawer: Live Chat now looks like the email forms beside it, with the same gold rule, place and date, cells with fine lines, small capital labels, fields drawn as a single line and a gold Send bar. The forms in the drawer no longer have the words Question slip at the top.</li>
-<li>Live Chat also follows light reading colors such as Cream: dark ink on the page’s own paper, instead of a black box.</li>
-<li>Combined Search: Databases searches the A–Z Databases list, so subjects count: nutrition finds 18 databases instead of 2. Show all for Research Guides and Databases now stays on the page, filtered to that source, like the other sections.</li>
-<li>Combined Search: Place hold opens the catalog in a new tab, so someone placing holds on several items keeps their results open behind it.</li>
-<li>Special Collections: in What Hill Holds, pointing at a collection (or tabbing to it) now shows a picture from that collection behind the heading on the left, faded under the page color so the words stay easy to read, the way the map shows a room’s photo.</li>
-<li>Special Collections: that picture now fills the whole section, and a short credit for the item (who made it, what it is, when) appears at the bottom left while it shows. Time in the Archive works the same way once its program pages have pictures.</li>
-<li>Special Collections: the picture now covers the section from edge to edge on wide screens too. Time in the Archive does the same, with a picture from the collections for each program: Byrne’s colorful Euclid for Teaching, Kircher’s book on music for the Faculty Fellowship, an 1850 map of Louisiana’s roads and steamboat routes for Research Grants, and Viela Spell’s photograph of two young women on a tractor for the Summer Project.</li>
-<li>Louisiana and Lower Mississippi Valley Collections: the three photographs in Photographs now hang on a wall, one for each studio (Lytle, Mugnier, Donn Young), whole instead of cropped, each opening full screen.</li>
-<li>Special Collections: What Hill Holds and Time in the Archive have more room above and below the words, and the picture now stays while you move around the section, so you can click View record under its credit to see the item on the Louisiana Digital Library.</li>
-<li>Special Collections Quick Start Guide: “sign in or register” under Before you visit now opens the request sign-in page in a new tab, where visitors can register as a Guest.</li>
-<li>Special Collections, Study tab: the placeholder about the Quiet Study room’s hours is gone. The room keeps the building’s hours, and visitors are asked to pack up 15 minutes before closing.</li>
-<li>Special Collections, Written at Hill: each book now takes one column of the same grid as the guide cards above it, five across on a wide screen, so the covers line up under the cards. Next and Previous, and a flick of the shelf, stop with the books back on those columns. The fade at the shelf’s edge is narrower, so it only softens the outer edge of the end books.</li>
-<li>Special Collections, Study tab: the facts under the Quiet Study photo now come from the room’s own entry in Building spaces, the same as the room’s page, so both always agree. Seats, Wi-Fi, outlets and lighting show as soon as they are filled in there; until then nothing is shown in their place.</li>
-<li>Special Collections, Ask tab: the note about reply times now says we usually reply within two business days.</li>
-<li>Special Collections: the search at the top of the page now types out searches to try, like the Special Collections search on the search page, and Ctrl+K (⌘K on a Mac) jumps to it from anywhere on the page.</li>
+<li>[fix] Ask Us drawer: Live Chat’s form can be read again. The chat service draws white labels for a dark page, but the drawer showed it on white, so only empty boxes and the Start Chat button could be seen. It now sits on the drawer’s own dark glass, or on a dark panel when a light reading color is chosen.</li>
+<li>[fix] Combined Search: What are these? works again. It had started opening an empty box. Now it shows a short line under each source saying what it searches, and hides them again; the page remembers the choice. Long filter names in the bar above the results are shortened with an ellipsis, and the filters wrap onto a second line instead of scrolling sideways.</li>
+<li>[fix] Combined Search: those lines first showed up all together at the top of the Source list, apart from their sources. Each now sits under its own source.</li>
+<li>[design] Ask Us drawer: Live Chat now looks like the email forms beside it, with the same gold rule, place and date, cells with fine lines, small capital labels, fields drawn as a single line and a gold Send bar. The forms in the drawer no longer have the words Question slip at the top.</li>
+<li>[design] Live Chat also follows light reading colors such as Cream: dark ink on the page’s own paper, instead of a black box.</li>
+<li>[fix] Combined Search: Databases searches the A–Z Databases list, so subjects count: nutrition finds 18 databases instead of 2. Show all for Research Guides and Databases now stays on the page, filtered to that source, like the other sections.</li>
+<li>[design] Combined Search: Place hold opens the catalog in a new tab, so someone placing holds on several items keeps their results open behind it.</li>
+<li>[feature] Special Collections: in What Hill Holds, pointing at a collection (or tabbing to it) now shows a picture from that collection behind the heading on the left, faded under the page color so the words stay easy to read, the way the map shows a room’s photo.</li>
+<li>[design] Special Collections: that picture now fills the whole section, and a short credit for the item (who made it, what it is, when) appears at the bottom left while it shows. Time in the Archive works the same way once its program pages have pictures.</li>
+<li>[design] Special Collections: the picture now covers the section from edge to edge on wide screens too. Time in the Archive does the same, with a picture from the collections for each program: Byrne’s colorful Euclid for Teaching, Kircher’s book on music for the Faculty Fellowship, an 1850 map of Louisiana’s roads and steamboat routes for Research Grants, and Viela Spell’s photograph of two young women on a tractor for the Summer Project.</li>
+<li>[content] Louisiana and Lower Mississippi Valley Collections: the three photographs in Photographs now hang on a wall, one for each studio (Lytle, Mugnier, Donn Young), whole instead of cropped, each opening full screen.</li>
+<li>[design] Special Collections: What Hill Holds and Time in the Archive have more room above and below the words, and the picture now stays while you move around the section, so you can click View record under its credit to see the item on the Louisiana Digital Library.</li>
+<li>[content] Special Collections Quick Start Guide: “sign in or register” under Before you visit now opens the request sign-in page in a new tab, where visitors can register as a Guest.</li>
+<li>[content] Special Collections, Study tab: the placeholder about the Quiet Study room’s hours is gone. The room keeps the building’s hours, and visitors are asked to pack up 15 minutes before closing.</li>
+<li>[design] Special Collections, Written at Hill: each book now takes one column of the same grid as the guide cards above it, five across on a wide screen, so the covers line up under the cards. Next and Previous, and a flick of the shelf, stop with the books back on those columns. The fade at the shelf’s edge is narrower, so it only softens the outer edge of the end books.</li>
+<li>[staff] Special Collections, Study tab: the facts under the Quiet Study photo now come from the room’s own entry in Building spaces, the same as the room’s page, so both always agree. Seats, Wi-Fi, outlets and lighting show as soon as they are filled in there; until then nothing is shown in their place.</li>
+<li>[content] Special Collections, Ask tab: the note about reply times now says we usually reply within two business days.</li>
+<li>[feature] Special Collections: the search at the top of the page now types out searches to try, like the Special Collections search on the search page, and Ctrl+K (⌘K on a Mac) jumps to it from anywhere on the page.</li>
 </ul>
 HTML),
   $text('Wed Nov 18: Room page photo filters', <<<'HTML'
 <ul>
-<li>Room pages: each page can choose how the room’s photo behind the top looks, with a new Photo filter on its Location section. Faded (the default, how every room page looks now) shows it in color, darkened. Black and white darkens it and takes the color out, as room pages looked before Nov 9. No filter shows the photo as it is on dark reading colors, for a photo already picked to be dark enough for white text over it; light reading colors still fade it.</li>
-<li>Special Collections: its video now plays behind the title and search, faded under the page color, the way Oral History’s does, and the right-hand column shows the highlights from the start. Any landing page can choose this with a new Video setting: beside in the column (as before), or in the main column faded, in black and white, or with no filter.</li>
-<li>Landing pages: the faint gold light on the title side, which stood for light from the video beside it, now turns off by itself when the video plays in the main column.</li>
-<li>Phones: when a landing page’s video plays in the main column (Special Collections, Oral History), it now fills the whole screen like a poster, with the title, hours and search at the bottom of the screen. The hours bar at the bottom stays out of the way while the search is on screen, comes up once you scroll past it, and tucks away again when you scroll back to the top.</li>
-<li>Phones: tapping Contents at the top of Special Collections or Oral History now opens the list of sections right there; before, the list stayed hidden and the page could jump far down. On every screen, the Log in or register and Contents buttons over the video now blur the picture behind them, so their labels are easier to read.</li>
-<li>Phones: on Special Collections and Oral History the highlights are back right under the full-screen video, before the Quick Start Guide.</li>
-<li>Phones: those highlights are now a numbered list, like the Quick Start Guide’s steps. Each row shows its number, its category, its title and a small picture, so all five items get a picture and none is hidden. Each row draws in gently as it scrolls into view.</li>
-<li>Phones: in that list the blog post now fades back with the others when another item is pointed at or focused, and the Research / Study / Ask Us tabs follow the list more closely.</li>
-<li>What Endures has a new cassette for its title: a smoked plastic one with the title printed on it in gold, seen a little from the side so you can see its thickness, its window, screws and the engraved A in relief. It sits centered between two thin lines that fade out to the edges, a little smaller than before, with more room before the episodes. The lines draw outward and the title writes itself when you scroll to it; the reels turn while an episode plays.</li>
-<li>The tape deck that appears when an oral history clip has no picture is drawn more accurately. The block in the middle with the counter and the name plate is now a real three-dimensional shape measured from photos of the Tascam machine, so its corners meet and its sides line up with the angle of the deck. Buttons, feet and the meter frames show only the sides you would actually see, and lines where two surfaces meet are no longer drawn twice as bright.</li>
-<li>Service lists in a landing page’s Quick Start: when you point at a service with a photo, the photo now fills the whole band behind the list, from edge to edge. Before, it went behind the band instead, so it only peeked out above the tabs and below the panel.</li>
-<li>A new drawing joins the cassette and the tape deck: the Sony PCM-D10 field recorder we use for oral histories, drawn as a solid object lying on a table, seen from the end with its two microphone sockets, so its face, side and end all show with their buttons, switches and sockets standing out or set in, its body with sides rolled nearly half round and the screen flat in the middle, the low fins on either side that shelter its two microphone sockets, its two-ring level dial with its numbers sitting in the smooth molded guard that swells out of the side, and its two microphones angled toward each other. It is shown recording, with its level meters moving, its red record light pulsing and its counter ticking, over and over. There is also a plain line version with no shading, drawn like the tape deck, where only the outlines and edges show. The line version now sits on the Oral History page, in the Record your own tab, rising faintly from the bottom of the band behind the services.</li>
-<li>Oral History, Record your own tab: rebuilt like the Research tab’s Quick Start Guide. The Williams Center’s services are three ways in the order a newcomer goes, lettered on from Research’s A, B and C: D Learn how (workshops and seminars), E Start a project (create your own or collaborate), F Get help (reach out or book a consultation). A short “Before you record” list now fills the left column, and the recorder drawing rises from the bottom of the band behind them.</li>
-<li>The recorder drawing’s screen: the lines across it (the dividers, the level meters, the REC badge) used to break or jump where the screen curves. They now run unbroken over the curve.</li>
-<li>Oral History, Record your own tab: the Hours button and the other buttons in that column now frost the drawing behind them, like glass, so they stay easy to read. They do this only where there’s a drawing or photo behind them; over a plain background the effect would look the same but slow scrolling.</li>
-<li>What Endures has a new layout. The title is now a normal heading like the other sections, with a short line under it, and the cassette sits tilted at the right, running off the edge. On phones the cassette is centered under the title. The episodes are one numbered list, newest first, with the date, length and a Play button on each line; the newest is in gold and marked Latest.</li>
-<li>What Endures: point at an episode and the section fades to that episode’s own photo, in gray behind the text. The cassette’s tape now shows how long the episode is (the longest one fills the reel), and winds from one reel to the other while it plays. The cassette looks like smoked plastic with the photo blurred behind it.</li>
-<li>Oral History’s series now sit beside the tape deck on wide screens. The heading, its short introduction and the deck stay in place on the left while you scroll the series on the right, with a thin line running the full height between them. Point at or tab to a series and it goes on the deck: its name, a short description and how many interviews it holds appear under “On the deck” and the reels turn for a moment. Each series card is now a reel seen through a lightly frosted case, fuller for bigger series, with the number of interviews on a faint band across the top; the frost clears when you point at it. On phones and tablets the series stay as they were, without the deck. Eleven series still need a description.</li>
-<li>Oral History’s series and their tape deck, a second pass. The deck now winds its tape to the series you point at: a big series fills the right-hand reel, a small one leaves most of the tape on the left. The deck’s column now fits on the screen, so it stays fully in view while you scroll the series, and the thin line between them runs the full length of the series. Instead of showing all 39 at once, the button now says Show more and adds a few rows each time, then Show less.</li>
-<li>The tape deck beside Oral History’s series no longer grows and shrinks as you move between series: the caption under it now keeps the same height for every series.</li>
-<li>What Endures: point at an episode and the heading area now tells it, with its date, its opening paragraph and who made it, and the photo’s credit appears under the cassette. Every episode is listed now, in a list that scrolls in place under the heading, so the heading stays in view. The cassette blurs the photo behind it more strongly.</li>
-<li>Under the tape deck, a series’ description now follows its name closely even when the name fits on one line. The reading rail at the left edge of the page now reads straight down on Oral History: the Series part no longer makes the next part of the rail look already read.</li>
-<li>What Endures: the cassette is see-through again, with the photo showing through its smoked plastic and a lighter tape window.</li>
-<li>Under Oral History’s series, the Show more button now says how many you are seeing, for example “Showing 12 of 39”. Under the tape deck, the link now says what it opens, for example “View 60 interviews”, instead of “Open series”.</li>
-<li>What Endures: the episode list is shorter (about five rows, fewer on a small screen) so the heading and its description stay on screen while you browse. Rows are a little tighter, the photo credit sits under the episode length, and the date column shows just the month.</li>
-<li>Ask us forms on Special Collections and Oral History: the words Question slip are gone from the top of the form, as in the Ask Us drawer. The place and today’s date stay.</li>
-<li>On the tape deck beside Oral History’s series, only the left reel (the tape being loaded) now changes with the series you point at; the right reel, the deck’s own, stays as it is.</li>
-<li>On large screens, the tape deck beside Oral History’s series now stays fully in view until the last row of series has scrolled past, instead of sliding off the top early.</li>
-<li>Pointing at a series card now pulls focus to its reel: as the frosted case clears, the name and the number of interviews go soft and faint, like a camera focusing on the reel. Tabbing to a card with the keyboard keeps its name sharp.</li>
-<li>Hill Memorial map: when the map shows a room on Floor 2 highlighted (Oral History’s page, a room’s own page), the words Floor 2 are now in the same highlight color, so you can tell at a glance which floor the room is on.</li>
-<li>The soft-focus effect on series cards now happens only on wide screens, where the tape deck names the series; on smaller screens, where the card is the only place to read its name, the name stays sharp.</li>
-<li>Oral History series cards: the thin line around each reel stays the same soft gray when you point at it; only the frosted case clears.</li>
-<li>The tape deck beside Oral History’s series now runs like a real one: when you point at a series it fast-winds (forward or back) to that series’ amount of tape, then plays at normal speed for as long as you stay on the series, and winds down to a stop when you leave.</li>
-<li>The tape deck no longer rewinds: pointing at a bigger series, the reels pause while the fuller reel settles in, and winding forward to a smaller one is gentler, keeping the page calm.</li>
-<li>Beside the series, the Series heading and its intro now scroll away, so the tape deck and its caption alone stay in view, larger, with the drawing centered in its column.</li>
-<li>On a series card, the reel now waits a moment before it turns, so the name softening out of focus comes first and the two don’t happen at once.</li>
-<li>What Endures: the cassette’s window is lighter and shows its works: the tape running from each reel round the guide rollers, the wound tape on the reels, a printed scale and a glint on the plastic.</li>
-<li>Every series now has a description (the fuller ones from the old series page, and new short and fuller lines for the eleven that had none). The caption under the tape deck shows one when it fits (Insurance reads in full), screen readers hear it on every card, the series’ name lights gold while you’re on it, and the deck’s darkest slots are left clear so they no longer stand out.</li>
-<li>Hill Memorial map: a small north arrow now lies on the drawing, in the empty space at the lower right, so you can match the building to campus. North is toward the Reading Room end; the entrance faces east.</li>
-<li>Oral History’s series: Show more is now a full-width button across the grid, with how many are showing at its end, and View interviews under the tape deck is a matching button, both in the same style as the site’s other buttons.</li>
-<li>What Endures: the heading area is shorter (a slightly smaller cassette, a little less room kept for episode descriptions), so the episode list starts higher, and small laptop screens show more of it.</li>
-<li>Oral History’s series: after Show more, a Show less button now sits right beside it, so you can fold the list back at any point, not only once every series is showing.</li>
-<li>Oral History’s series: the list view now shows more at a time (twelve beside the tape deck) with a tiny reel at the start of each row, and the Show more and Show less buttons line up with the columns of the cards above them.</li>
-<li>What Endures: a longer introduction under the heading (more than 6,000 hours of interviews, Louisiana’s hidden stories), and a Listen on SoundCloud button under the episode list.</li>
-<li>Oral History’s series: the thin line between the tape deck and the cards is gone, so the space between them does the separating, and the cards line up with the map below.</li>
-<li>What Endures: fixed the few gold dots that showed on the cassette before its handwritten title began to draw.</li>
-<li>What Endures: the reels inside the cassette sit a little deeper behind the window, and the episodes are numbered from the first, so the newest has the highest number.</li>
-<li>Oral History’s homepage: the Plan your visit section is gone; the Find us highlight and today’s hours under the title already say where and when. Pointing at Find us now shows Hill Memorial’s front under the floor plan, the floors frosted over the photo as on the room pages.</li>
-<li>Oral History’s series: the tape deck now fills its column; on shorter screens its bottom fades to a faint trace behind the series name and description instead of the whole drawing shrinking.</li>
-<li>Oral History’s series: the tape deck no longer fast-forwards when you move to a smaller series; the tape simply settles to its new amount while the reels keep their calm playing speed.</li>
-<li>Oral History: the empty band under the footer is gone. Hidden text in the podcast’s episode list was spilling out of its scrolling box and making the page longer than its content.</li>
-<li>What Endures: the tape inside the cassette now has depth: each run of tape is a ribbon seen at the cassette’s angle, and the reels show their sides, so they read as discs of tape.</li>
-<li>What Endures: the tape now curves smoothly onto each reel and fades into the reel’s color as it winds on, following the reels as they fill and empty.</li>
-<li>What Endures: the cassette and recorder drawings no longer use pure black; their darkest shades are a warm near-black, and the cassette’s two holes are now open.</li>
-<li>What Endures: the cassette’s two holes now go right through it, and its reels turn as the tape winds on or off for each episode you point at.</li>
-<li>What Endures: while an episode plays, the cassette stays on it; pointing at other episodes no longer changes the tape.</li>
-<li>What Endures: the cassette is now drawn like a real one, in real proportions: one tape runs from reel to reel along the bottom past the felt pad, the spools and tape packs are full size and show faintly through the smoked plastic beyond the window, the circles around the reels are gone, and all four holes in the foot now go right through.</li>
-<li>What Endures: the cassette’s window is now clear glass: the episode photo shows sharp through it, while the plastic around it stays frosted.</li>
-<li>Oral History’s series: the tape deck’s two level meters now light up softly and their needles drift gently while a series plays, then settle back when you move away.</li>
-<li>Oral History’s series: the tape deck’s level meters now glow softly from a hidden bulb at the bottom of each window instead of being tinted all over.</li>
-<li>The tape deck’s level meters: the needles no longer poke out below their windows, and the round caps they pivot from are quieter.</li>
-<li>What Endures: the highlight on a pointed-at episode now starts a little before its number, and the episode photos behind the section show their own color, faded under the page color like the location pages’ photos.</li>
-<li>The tape deck now threads the tape properly: it passes over the capstan, and the rubber pinch roller closes on it when a series plays. The series name under the deck is always gold.</li>
-<li>Oral History’s series: a small surprise on the tape deck. Its PLAY, PAUSE and STOP keys can be clicked, and PLAY keeps the reels turning after you move away.</li>
-<li>What Endures: the episodes now come five to a page instead of in a small scrolling box. Arrows under the list step through the pages, and the episode you point at still shows at the top of the section.</li>
-<li>The tape deck is now set up the way archives digitize: the LINE and REPRO switches are pressed in with softly lit lamps, and the record switches are off. Its small labels are also straighter.</li>
-<li>The tape deck’s lit lamps no longer show a dark square around them.</li>
-<li>The tape deck’s switch lamps now turn off with the meters when it stops.</li>
-<li>What Endures: three episodes to a page now, so the list stays short enough to see together with the cassette and the episode’s description.</li>
-<li>Oral History’s series no longer repeat a “Series” heading and intro (kept for screen readers); the tape deck moves up level with the first cards.</li>
-<li>The Grid / List switch now lines up with the last column of cards under it, on every page that has one.</li>
-<li>Double-click the Oral History tape deck to see it large across the page; Restore, Escape or another double-click puts it back.</li>
-<li>The tape deck’s double-click enlargement is now a true secret: no magnifier cursor hints at it.</li>
-<li>Double-clicked, the tape deck now fills the whole width of the section.</li>
-<li>The series cards’ hover is smooth on phones now: the frosted glass fades instead of un-blurring, and the reel turns only where there is a pointer.</li>
+<li>[feature] Room pages: each page can choose how the room’s photo behind the top looks, with a new Photo filter on its Location section. Faded (the default, how every room page looks now) shows it in color, darkened. Black and white darkens it and takes the color out, as room pages looked before Nov 9. No filter shows the photo as it is on dark reading colors, for a photo already picked to be dark enough for white text over it; light reading colors still fade it.</li>
+<li>[feature] Special Collections: its video now plays behind the title and search, faded under the page color, the way Oral History’s does, and the right-hand column shows the highlights from the start. Any landing page can choose this with a new Video setting: beside in the column (as before), or in the main column faded, in black and white, or with no filter.</li>
+<li>[design] Landing pages: the faint gold light on the title side, which stood for light from the video beside it, now turns off by itself when the video plays in the main column.</li>
+<li>[design] Phones: when a landing page’s video plays in the main column (Special Collections, Oral History), it now fills the whole screen like a poster, with the title, hours and search at the bottom of the screen. The hours bar at the bottom stays out of the way while the search is on screen, comes up once you scroll past it, and tucks away again when you scroll back to the top.</li>
+<li>[fix] Phones: tapping Contents at the top of Special Collections or Oral History now opens the list of sections right there; before, the list stayed hidden and the page could jump far down. On every screen, the Log in or register and Contents buttons over the video now blur the picture behind them, so their labels are easier to read.</li>
+<li>[fix] Phones: on Special Collections and Oral History the highlights are back right under the full-screen video, before the Quick Start Guide.</li>
+<li>[design] Phones: those highlights are now a numbered list, like the Quick Start Guide’s steps. Each row shows its number, its category, its title and a small picture, so all five items get a picture and none is hidden. Each row draws in gently as it scrolls into view.</li>
+<li>[fix] Phones: in that list the blog post now fades back with the others when another item is pointed at or focused, and the Research / Study / Ask Us tabs follow the list more closely.</li>
+<li>[design] What Endures has a new cassette for its title: a smoked plastic one with the title printed on it in gold, seen a little from the side so you can see its thickness, its window, screws and the engraved A in relief. It sits centered between two thin lines that fade out to the edges, a little smaller than before, with more room before the episodes. The lines draw outward and the title writes itself when you scroll to it; the reels turn while an episode plays.</li>
+<li>[design] The tape deck that appears when an oral history clip has no picture is drawn more accurately. The block in the middle with the counter and the name plate is now a real three-dimensional shape measured from photos of the Tascam machine, so its corners meet and its sides line up with the angle of the deck. Buttons, feet and the meter frames show only the sides you would actually see, and lines where two surfaces meet are no longer drawn twice as bright.</li>
+<li>[fix] Service lists in a landing page’s Quick Start: when you point at a service with a photo, the photo now fills the whole band behind the list, from edge to edge. Before, it went behind the band instead, so it only peeked out above the tabs and below the panel.</li>
+<li>[feature] A new drawing joins the cassette and the tape deck: the Sony PCM-D10 field recorder we use for oral histories, drawn as a solid object lying on a table, seen from the end with its two microphone sockets, so its face, side and end all show with their buttons, switches and sockets standing out or set in, its body with sides rolled nearly half round and the screen flat in the middle, the low fins on either side that shelter its two microphone sockets, its two-ring level dial with its numbers sitting in the smooth molded guard that swells out of the side, and its two microphones angled toward each other. It is shown recording, with its level meters moving, its red record light pulsing and its counter ticking, over and over. There is also a plain line version with no shading, drawn like the tape deck, where only the outlines and edges show. The line version now sits on the Oral History page, in the Record your own tab, rising faintly from the bottom of the band behind the services.</li>
+<li>[feature] Oral History, Record your own tab: rebuilt like the Research tab’s Quick Start Guide. The Williams Center’s services are three ways in the order a newcomer goes, lettered on from Research’s A, B and C: D Learn how (workshops and seminars), E Start a project (create your own or collaborate), F Get help (reach out or book a consultation). A short “Before you record” list now fills the left column, and the recorder drawing rises from the bottom of the band behind them.</li>
+<li>[fix] The recorder drawing’s screen: the lines across it (the dividers, the level meters, the REC badge) used to break or jump where the screen curves. They now run unbroken over the curve.</li>
+<li>[design] Oral History, Record your own tab: the Hours button and the other buttons in that column now frost the drawing behind them, like glass, so they stay easy to read. They do this only where there’s a drawing or photo behind them; over a plain background the effect would look the same but slow scrolling.</li>
+<li>[design] What Endures has a new layout. The title is now a normal heading like the other sections, with a short line under it, and the cassette sits tilted at the right, running off the edge. On phones the cassette is centered under the title. The episodes are one numbered list, newest first, with the date, length and a Play button on each line; the newest is in gold and marked Latest.</li>
+<li>[design] What Endures: point at an episode and the section fades to that episode’s own photo, in gray behind the text. The cassette’s tape now shows how long the episode is (the longest one fills the reel), and winds from one reel to the other while it plays. The cassette looks like smoked plastic with the photo blurred behind it.</li>
+<li>[feature] Oral History’s series now sit beside the tape deck on wide screens. The heading, its short introduction and the deck stay in place on the left while you scroll the series on the right, with a thin line running the full height between them. Point at or tab to a series and it goes on the deck: its name, a short description and how many interviews it holds appear under “On the deck” and the reels turn for a moment. Each series card is now a reel seen through a lightly frosted case, fuller for bigger series, with the number of interviews on a faint band across the top; the frost clears when you point at it. On phones and tablets the series stay as they were, without the deck. Eleven series still need a description.</li>
+<li>[design] Oral History’s series and their tape deck, a second pass. The deck now winds its tape to the series you point at: a big series fills the right-hand reel, a small one leaves most of the tape on the left. The deck’s column now fits on the screen, so it stays fully in view while you scroll the series, and the thin line between them runs the full length of the series. Instead of showing all 39 at once, the button now says Show more and adds a few rows each time, then Show less.</li>
+<li>[fix] The tape deck beside Oral History’s series no longer grows and shrinks as you move between series: the caption under it now keeps the same height for every series.</li>
+<li>[design] What Endures: point at an episode and the heading area now tells it, with its date, its opening paragraph and who made it, and the photo’s credit appears under the cassette. Every episode is listed now, in a list that scrolls in place under the heading, so the heading stays in view. The cassette blurs the photo behind it more strongly.</li>
+<li>[fix] Under the tape deck, a series’ description now follows its name closely even when the name fits on one line. The reading rail at the left edge of the page now reads straight down on Oral History: the Series part no longer makes the next part of the rail look already read.</li>
+<li>[design] What Endures: the cassette is see-through again, with the photo showing through its smoked plastic and a lighter tape window.</li>
+<li>[design] Under Oral History’s series, the Show more button now says how many you are seeing, for example “Showing 12 of 39”. Under the tape deck, the link now says what it opens, for example “View 60 interviews”, instead of “Open series”.</li>
+<li>[design] What Endures: the episode list is shorter (about five rows, fewer on a small screen) so the heading and its description stay on screen while you browse. Rows are a little tighter, the photo credit sits under the episode length, and the date column shows just the month.</li>
+<li>[design] Ask us forms on Special Collections and Oral History: the words Question slip are gone from the top of the form, as in the Ask Us drawer. The place and today’s date stay.</li>
+<li>[design] On the tape deck beside Oral History’s series, only the left reel (the tape being loaded) now changes with the series you point at; the right reel, the deck’s own, stays as it is.</li>
+<li>[fix] On large screens, the tape deck beside Oral History’s series now stays fully in view until the last row of series has scrolled past, instead of sliding off the top early.</li>
+<li>[design] Pointing at a series card now pulls focus to its reel: as the frosted case clears, the name and the number of interviews go soft and faint, like a camera focusing on the reel. Tabbing to a card with the keyboard keeps its name sharp.</li>
+<li>[design] Hill Memorial map: when the map shows a room on Floor 2 highlighted (Oral History’s page, a room’s own page), the words Floor 2 are now in the same highlight color, so you can tell at a glance which floor the room is on.</li>
+<li>[design] The soft-focus effect on series cards now happens only on wide screens, where the tape deck names the series; on smaller screens, where the card is the only place to read its name, the name stays sharp.</li>
+<li>[design] Oral History series cards: the thin line around each reel stays the same soft gray when you point at it; only the frosted case clears.</li>
+<li>[design] The tape deck beside Oral History’s series now runs like a real one: when you point at a series it fast-winds (forward or back) to that series’ amount of tape, then plays at normal speed for as long as you stay on the series, and winds down to a stop when you leave.</li>
+<li>[design] The tape deck no longer rewinds: pointing at a bigger series, the reels pause while the fuller reel settles in, and winding forward to a smaller one is gentler, keeping the page calm.</li>
+<li>[design] Beside the series, the Series heading and its intro now scroll away, so the tape deck and its caption alone stay in view, larger, with the drawing centered in its column.</li>
+<li>[design] On a series card, the reel now waits a moment before it turns, so the name softening out of focus comes first and the two don’t happen at once.</li>
+<li>[design] What Endures: the cassette’s window is lighter and shows its works: the tape running from each reel round the guide rollers, the wound tape on the reels, a printed scale and a glint on the plastic.</li>
+<li>[content] Every series now has a description (the fuller ones from the old series page, and new short and fuller lines for the eleven that had none). The caption under the tape deck shows one when it fits (Insurance reads in full), screen readers hear it on every card, the series’ name lights gold while you’re on it, and the deck’s darkest slots are left clear so they no longer stand out.</li>
+<li>[feature] Hill Memorial map: a small north arrow now lies on the drawing, in the empty space at the lower right, so you can match the building to campus. North is toward the Reading Room end; the entrance faces east.</li>
+<li>[design] Oral History’s series: Show more is now a full-width button across the grid, with how many are showing at its end, and View interviews under the tape deck is a matching button, both in the same style as the site’s other buttons.</li>
+<li>[design] What Endures: the heading area is shorter (a slightly smaller cassette, a little less room kept for episode descriptions), so the episode list starts higher, and small laptop screens show more of it.</li>
+<li>[feature] Oral History’s series: after Show more, a Show less button now sits right beside it, so you can fold the list back at any point, not only once every series is showing.</li>
+<li>[design] Oral History’s series: the list view now shows more at a time (twelve beside the tape deck) with a tiny reel at the start of each row, and the Show more and Show less buttons line up with the columns of the cards above them.</li>
+<li>[content] What Endures: a longer introduction under the heading (more than 6,000 hours of interviews, Louisiana’s hidden stories), and a Listen on SoundCloud button under the episode list.</li>
+<li>[design] Oral History’s series: the thin line between the tape deck and the cards is gone, so the space between them does the separating, and the cards line up with the map below.</li>
+<li>[fix] What Endures: fixed the few gold dots that showed on the cassette before its handwritten title began to draw.</li>
+<li>[design] What Endures: the reels inside the cassette sit a little deeper behind the window, and the episodes are numbered from the first, so the newest has the highest number.</li>
+<li>[design] Oral History’s homepage: the Plan your visit section is gone; the Find us highlight and today’s hours under the title already say where and when. Pointing at Find us now shows Hill Memorial’s front under the floor plan, the floors frosted over the photo as on the room pages.</li>
+<li>[design] Oral History’s series: the tape deck now fills its column; on shorter screens its bottom fades to a faint trace behind the series name and description instead of the whole drawing shrinking.</li>
+<li>[design] Oral History’s series: the tape deck no longer fast-forwards when you move to a smaller series; the tape simply settles to its new amount while the reels keep their calm playing speed.</li>
+<li>[fix] Oral History: the empty band under the footer is gone. Hidden text in the podcast’s episode list was spilling out of its scrolling box and making the page longer than its content.</li>
+<li>[design] What Endures: the tape inside the cassette now has depth: each run of tape is a ribbon seen at the cassette’s angle, and the reels show their sides, so they read as discs of tape.</li>
+<li>[design] What Endures: the tape now curves smoothly onto each reel and fades into the reel’s color as it winds on, following the reels as they fill and empty.</li>
+<li>[design] What Endures: the cassette and recorder drawings no longer use pure black; their darkest shades are a warm near-black, and the cassette’s two holes are now open.</li>
+<li>[fix] What Endures: the cassette’s two holes now go right through it, and its reels turn as the tape winds on or off for each episode you point at.</li>
+<li>[fix] What Endures: while an episode plays, the cassette stays on it; pointing at other episodes no longer changes the tape.</li>
+<li>[design] What Endures: the cassette is now drawn like a real one, in real proportions: one tape runs from reel to reel along the bottom past the felt pad, the spools and tape packs are full size and show faintly through the smoked plastic beyond the window, the circles around the reels are gone, and all four holes in the foot now go right through.</li>
+<li>[design] What Endures: the cassette’s window is now clear glass: the episode photo shows sharp through it, while the plastic around it stays frosted.</li>
+<li>[design] Oral History’s series: the tape deck’s two level meters now light up softly and their needles drift gently while a series plays, then settle back when you move away.</li>
+<li>[design] Oral History’s series: the tape deck’s level meters now glow softly from a hidden bulb at the bottom of each window instead of being tinted all over.</li>
+<li>[fix] The tape deck’s level meters: the needles no longer poke out below their windows, and the round caps they pivot from are quieter.</li>
+<li>[design] What Endures: the highlight on a pointed-at episode now starts a little before its number, and the episode photos behind the section show their own color, faded under the page color like the location pages’ photos.</li>
+<li>[design] The tape deck now threads the tape properly: it passes over the capstan, and the rubber pinch roller closes on it when a series plays. The series name under the deck is always gold.</li>
+<li>[feature] Oral History’s series: a small surprise on the tape deck. Its PLAY, PAUSE and STOP keys can be clicked, and PLAY keeps the reels turning after you move away.</li>
+<li>[design] What Endures: the episodes now come five to a page instead of in a small scrolling box. Arrows under the list step through the pages, and the episode you point at still shows at the top of the section.</li>
+<li>[design] The tape deck is now set up the way archives digitize: the LINE and REPRO switches are pressed in with softly lit lamps, and the record switches are off. Its small labels are also straighter.</li>
+<li>[fix] The tape deck’s lit lamps no longer show a dark square around them.</li>
+<li>[fix] The tape deck’s switch lamps now turn off with the meters when it stops.</li>
+<li>[design] What Endures: three episodes to a page now, so the list stays short enough to see together with the cassette and the episode’s description.</li>
+<li>[design] Oral History’s series no longer repeat a “Series” heading and intro (kept for screen readers); the tape deck moves up level with the first cards.</li>
+<li>[fix] The Grid / List switch now lines up with the last column of cards under it, on every page that has one.</li>
+<li>[feature] Double-click the Oral History tape deck to see it large across the page; Restore, Escape or another double-click puts it back.</li>
+<li>[design] The tape deck’s double-click enlargement is now a true secret: no magnifier cursor hints at it.</li>
+<li>[design] Double-clicked, the tape deck now fills the whole width of the section.</li>
+<li>[fix] The series cards’ hover is smooth on phones now: the frosted glass fades instead of un-blurring, and the reel turns only where there is a pointer.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Scholarly Repository full text', <<<'HTML'
 <ul>
-<li>Combined Search: the Scholarly Repository is searched through the full text of each document again, now that the repository lets our website through its firewall. The site’s own copy of its records still adds abstracts and stands in if the repository doesn’t answer.</li>
+<li>[fix] Combined Search: the Scholarly Repository is searched through the full text of each document again, now that the repository lets our website through its firewall. The site’s own copy of its records still adds abstracts and stands in if the repository doesn’t answer.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Oral history locations', <<<'HTML'
 <ul>
-<li>Combined Search: oral histories searched on their own keep their Show location panels. When the catalog is slow to answer on a first search, the page asks again for the rows it missed instead of leaving them without one.</li>
+<li>[fix] Combined Search: oral histories searched on their own keep their Show location panels. When the catalog is slow to answer on a first search, the page asks again for the rows it missed instead of leaving them without one.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: News and Notes newest first', <<<'HTML'
 <ul>
-<li>Combined Search: News and Notes results start with the newest story, in its own list and in its section under All. Relevance and Oldest first are still in the Sort menu.</li>
+<li>[design] Combined Search: News and Notes results start with the newest story, in its own list and in its section under All. Relevance and Oldest first are still in the Sort menu.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Recording formats behind the Quick Start', <<<'HTML'
 <ul>
-<li>Oral History’s Quick Start: a faint hairline drawing of the formats the interviews were recorded on (a tape reel, a cassette, two clear MiniDiscs and the memory cards) now lies behind the foot of the Research panel, under options A, B and C, as the recorder lies behind the Record tab. It has no labels, since the recordings are digitized and not handed out, and it rises gently into place as it scrolls into view unless motion is reduced.</li>
-<li>Oral History’s Quick Start: the formats drawing now stands on a corner of a table instead of in a row, on a tidy grid at the table’s angle (the cassette and MiniDiscs side by side, the reel behind them, the cards in front, one even gap between all), larger, rising out of the panel’s bottom right corner and cropped by the band’s edges, so it reads as a background and not as another row of content.</li>
+<li>[feature] Oral History’s Quick Start: a faint hairline drawing of the formats the interviews were recorded on (a tape reel, a cassette, two clear MiniDiscs and the memory cards) now lies behind the foot of the Research panel, under options A, B and C, as the recorder lies behind the Record tab. It has no labels, since the recordings are digitized and not handed out, and it rises gently into place as it scrolls into view unless motion is reduced.</li>
+<li>[design] Oral History’s Quick Start: the formats drawing now stands on a corner of a table instead of in a row, on a tidy grid at the table’s angle (the cassette and MiniDiscs side by side, the reel behind them, the cards in front, one even gap between all), larger, rising out of the panel’s bottom right corner and cropped by the band’s edges, so it reads as a background and not as another row of content.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Series descriptions editable in Drupal', <<<'HTML'
 <ul>
-<li>Oral History’s series descriptions (the short line on each card and in the tape deck’s caption, and the fuller one) can now be edited by content editors in Drupal, as terms in an Oral history series vocabulary, one per series, seeded with the current text. Until a term is edited, or if it is cleared, the site keeps showing the text built into the theme. Editors can be assigned to series so they show in My Content.</li>
+<li>[staff] Oral History’s series descriptions (the short line on each card and in the tape deck’s caption, and the fuller one) can now be edited by content editors in Drupal, as terms in an Oral history series vocabulary, one per series, seeded with the current text. Until a term is edited, or if it is cleared, the site keeps showing the text built into the theme. Editors can be assigned to series so they show in My Content.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Background video saves battery and data', <<<'HTML'
 <ul>
-<li>The opening video on landing pages now also pauses while you’re on another browser tab and picks up again when you come back, and the next clip in a playlist only starts downloading once the video has been on screen. It already paused when scrolled out of view.</li>
+<li>[performance] The opening video on landing pages now also pauses while you’re on another browser tab and picks up again when you come back, and the next clip in a playlist only starts downloading once the video has been on screen. It already paused when scrolled out of view.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Oral History hero column lists the page', <<<'HTML'
 <ul>
-<li>The column beside the title on Oral History’s homepage now works as the page’s contents: under the Find us map, numbered rows for the Quick Start, the Series, the exhibitions and What Endures (with the newest episode and its Play button), each jumping down to its section with the same number its heading carries. The map stays up while you move down the list; only the podcast row brings up a picture of its own. Find us now opens directions, since it used to link back to the page itself. A new box on the Landing hero, Contents in the column, switches any hero between this and the usual highlights; Oral History has it ticked.</li>
-<li>The page’s Contents menu (in the breadcrumb and beside the search) now lists Browse by series as 02, between the Quick Start and the exhibitions; it used to skip from 01 to 03.</li>
-<li>The table of contents on the left no longer has an “Oral History” link that went nowhere (it pointed at the tabs the Quick Start already shows).</li>
+<li>[feature] The column beside the title on Oral History’s homepage now works as the page’s contents: under the Find us map, numbered rows for the Quick Start, the Series, the exhibitions and What Endures (with the newest episode and its Play button), each jumping down to its section with the same number its heading carries. The map stays up while you move down the list; only the podcast row brings up a picture of its own. Find us now opens directions, since it used to link back to the page itself. A new box on the Landing hero, Contents in the column, switches any hero between this and the usual highlights; Oral History has it ticked.</li>
+<li>[fix] The page’s Contents menu (in the breadcrumb and beside the search) now lists Browse by series as 02, between the Quick Start and the exhibitions; it used to skip from 01 to 03.</li>
+<li>[fix] The table of contents on the left no longer has an “Oral History” link that went nowhere (it pointed at the tabs the Quick Start already shows).</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Tape deck lamps restored', <<<'HTML'
 <ul>
-<li>Oral History’s tape deck: the lit LINE and REPRO lamps and the sharper small print are back. Two changes saved seconds apart had left them out of the site’s stylesheet.</li>
+<li>[fix] Oral History’s tape deck: the lit LINE and REPRO lamps and the sharper small print are back. Two changes saved seconds apart had left them out of the site’s stylesheet.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Oral History opening screen on phones', <<<'HTML'
 <ul>
-<li>On a phone, the dark shading behind the Center’s name is lighter and starts more gradually, so the film shows through instead of sitting behind a gray slab. The small labels above the name (LSU Libraries, Hill Memorial Library) are now full white so they stay easy to read.</li>
-<li>The Center’s name no longer runs from edge to edge of the screen; it has room on the right.</li>
+<li>[design] On a phone, the dark shading behind the Center’s name is lighter and starts more gradually, so the film shows through instead of sitting behind a gray slab. The small labels above the name (LSU Libraries, Hill Memorial Library) are now full white so they stay easy to read.</li>
+<li>[design] The Center’s name no longer runs from edge to edge of the screen; it has room on the right.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Exhibition Migration Review guide', <<<'HTML'
 <ul>
-<li>A new guide page, Exhibition Migration Review, lists every change made to the online exhibitions when they moved to the new site: each correction to the old text (old → new), the questions that still need a curator’s answer, the wording written new such as alt text and captions, and how the audio and images were prepared (mono, leveled to −16 LUFS, AAC). One section per exhibition. It starts unpublished.</li>
+<li>[staff] A new guide page, Exhibition Migration Review, lists every change made to the online exhibitions when they moved to the new site: each correction to the old text (old → new), the questions that still need a curator’s answer, the wording written new such as alt text and captions, and how the audio and images were prepared (mono, leveled to −16 LUFS, AAC). One section per exhibition. It starts unpublished.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Mossville and KLSU fixes', <<<'HTML'
 <ul>
-<li>Mossville History Project: 21 photo captions no longer read “Photo. Photo by…”, a slip from the move. The Family & Community photo of Vera Payne is now captioned with her name instead of Lenoria Ambrose’s, and two photos in Work now name who is in them.</li>
-<li>History of KLSU: a missing space in one transcript (“gone, or the station?”).</li>
+<li>[content] Mossville History Project: 21 photo captions no longer read “Photo. Photo by…”, a slip from the move. The Family & Community photo of Vera Payne is now captioned with her name instead of Lenoria Ambrose’s, and two photos in Work now name who is in them.</li>
+<li>[content] History of KLSU: a missing space in one transcript (“gone, or the station?”).</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Opening screen on phones, tidied', <<<'HTML'
 <ul>
-<li>Oral History and Special Collections on a phone: the dark band at the top is gone. The shading under the menu and breadcrumb now matches the wider screens, and the Pause button sits at the end of the breadcrumb line instead of on a row of its own.</li>
-<li>More space above and below the page’s title.</li>
-<li>The film now stays in place behind the list of highlights (or the page’s sections) as you scroll, and the page closes over it after the last one.</li>
-<li>Oral History’s Find us map is shown full width instead of as a small thumbnail, drawn straight on the film with its floors frosted, as on the room pages.</li>
-<li>The latest episode’s play button is now a small, quiet icon in the corner of its picture.</li>
+<li>[design] Oral History and Special Collections on a phone: the dark band at the top is gone. The shading under the menu and breadcrumb now matches the wider screens, and the Pause button sits at the end of the breadcrumb line instead of on a row of its own.</li>
+<li>[design] More space above and below the page’s title.</li>
+<li>[design] The film now stays in place behind the list of highlights (or the page’s sections) as you scroll, and the page closes over it after the last one.</li>
+<li>[design] Oral History’s Find us map is shown full width instead of as a small thumbnail, drawn straight on the film with its floors frosted, as on the room pages.</li>
+<li>[design] The latest episode’s play button is now a small, quiet icon in the corner of its picture.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Exhibition Migration Review as tables', <<<'HTML'
 <ul>
-<li>The Exhibition Migration Review now shows each correction as a row of a table: where it is, the old text (grayed and struck through) and the new text side by side, so the changes are easy to scan. On a phone each correction is a short card labeled Before and After.</li>
-<li>The review now covers only the eleven oral history exhibitions.</li>
-<li>Long web addresses in guide text now wrap on a phone instead of pushing the page sideways.</li>
+<li>[staff] The Exhibition Migration Review now shows each correction as a row of a table: where it is, the old text (grayed and struck through) and the new text side by side, so the changes are easy to scan. On a phone each correction is a short card labeled Before and After.</li>
+<li>[staff] The review now covers only the eleven oral history exhibitions.</li>
+<li>[fix] Long web addresses in guide text now wrap on a phone instead of pushing the page sideways.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Transcripts back to the speakers’ words', <<<'HTML'
 <ul>
-<li>In seven oral history exhibitions, 41 transcript passages that had been tidied during the move are back to what the speaker actually said, such as “It’s as almost as if” and “ya know”. Spelling and punctuation fixes stay.</li>
-<li>Thirteen likely typing slips keep their fix but are marked on the Exhibition Migration Review for checking against the recordings.</li>
+<li>[content] In seven oral history exhibitions, 41 transcript passages that had been tidied during the move are back to what the speaker actually said, such as “It’s as almost as if” and “ya know”. Spelling and punctuation fixes stay.</li>
+<li>[staff] Thirteen likely typing slips keep their fix but are marked on the Exhibition Migration Review for checking against the recordings.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Ask form asks you to confirm', <<<'HTML'
 <ul>
-<li>Pressing Send on an Ask form now opens a short confirmation first: please ask in your own words, then three quick points, each with a two-tone icon and starting in bold: AI tools invent sources, check every number (call, collection, box and folder numbers) in our catalog, and we may call or meet with you to confirm what you need. The question is sent only after you choose Agree and send; Cancel or Escape goes back to the form.</li>
-<li>The two buttons run across the bottom of the box like the form’s Send bar, and Agree and send has the same paper plane as Send.</li>
-<li>The closing line uses the name typed in the form: “I, (your name), confirm my question is accurate to the best of my knowledge.”</li>
+<li>[feature] Pressing Send on an Ask form now opens a short confirmation first: please ask in your own words, then three quick points, each with a two-tone icon and starting in bold: AI tools invent sources, check every number (call, collection, box and folder numbers) in our catalog, and we may call or meet with you to confirm what you need. The question is sent only after you choose Agree and send; Cancel or Escape goes back to the form.</li>
+<li>[design] The two buttons run across the bottom of the box like the form’s Send bar, and Agree and send has the same paper plane as Send.</li>
+<li>[design] The closing line uses the name typed in the form: “I, (your name), confirm my question is accurate to the best of my knowledge.”</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Exhibition Migration Review shows whole passages', <<<'HTML'
 <ul>
-<li>On the Exhibition Migration Review, the After column now shows the full new wording instead of “…” shorthand, which had made small spelling fixes look like cut words. Text that was taken out says “Removed”.</li>
+<li>[staff] On the Exhibition Migration Review, the After column now shows the full new wording instead of “…” shorthand, which had made small spelling fixes look like cut words. Text that was taken out says “Removed”.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Reels turning behind the Quick Start', <<<'HTML'
 <ul>
-<li>Oral History’s Quick Start now has a film of a reel-to-reel deck turning behind it, across the full width, kept dark so all the text reads as clearly as before. It only loads and plays while the guide is on screen, a Pause button sits at its bottom right, and it starts paused for anyone who has asked for less motion.</li>
-<li>The drawing of recording formats moved from the Research tab to the Ask us tab.</li>
+<li>[feature] Oral History’s Quick Start now has a film of a reel-to-reel deck turning behind it, across the full width, kept dark so all the text reads as clearly as before. It only loads and plays while the guide is on screen, a Pause button sits at its bottom right, and it starts paused for anyone who has asked for less motion.</li>
+<li>[design] The drawing of recording formats moved from the Research tab to the Ask us tab.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Exhibitions as canvases on a gallery wall', <<<'HTML'
 <ul>
-<li>The Exhibitions page and Oral History’s Showcase now show exhibitions the same way: as canvases with real depth, their edges wrapped like a printed canvas, on a row you can drag and fling. The shown exhibition’s picture fades in behind the whole band.</li>
-<li>Each exhibition’s year is a small framed tag above its description, and one that also had a show in the building says so.</li>
-<li>On Oral History the exhibitions keep the order editors give them in the Showcase section.</li>
+<li>[design] The Exhibitions page and Oral History’s Showcase now show exhibitions the same way: as canvases with real depth, their edges wrapped like a printed canvas, on a row you can drag and fling. The shown exhibition’s picture fades in behind the whole band.</li>
+<li>[design] Each exhibition’s year is a small framed tag above its description, and one that also had a show in the building says so.</li>
+<li>[design] On Oral History the exhibitions keep the order editors give them in the Showcase section.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Exhibitions that were also in the building', <<<'HTML'
 <ul>
-<li>Eight online exhibitions that also had a show in Hill Memorial Library now say so, and link to the news post about that show: Occult Science, AVES, Saturday Night in Tiger Stadium, Integrating LSU, A Lady in the South, Cooperative Extension, Tempests and Georgetown 272.</li>
+<li>[content] Eight online exhibitions that also had a show in Hill Memorial Library now say so, and link to the news post about that show: Occult Science, AVES, Saturday Night in Tiger Stadium, Integrating LSU, A Lady in the South, Cooperative Extension, Tempests and Georgetown 272.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Reels now load for everyone', <<<'HTML'
 <ul>
-<li>The film behind Oral History’s Quick Start, and the recorder drawing in its Record tab, weren’t loading for visitors because of a wrong file address. Both load now.</li>
+<li>[fix] The film behind Oral History’s Quick Start, and the recorder drawing in its Record tab, weren’t loading for visitors because of a wrong file address. Both load now.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Showcase heading back in front', <<<'HTML'
 <ul>
-<li>On Oral History, the picture behind the exhibitions had slipped in front of the Showcase heading and its line of text, so they looked faded. They’re back on top.</li>
-<li>The picture now changes with the exhibition being described, right away, instead of a second or two later.</li>
+<li>[fix] On Oral History, the picture behind the exhibitions had slipped in front of the Showcase heading and its line of text, so they looked faded. They’re back on top.</li>
+<li>[fix] The picture now changes with the exhibition being described, right away, instead of a second or two later.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: How much there is to hear', <<<'HTML'
 <ul>
-<li>Each exhibition with oral history clips now says how many it has, how long they run in all, and how long one runs on average, in small tags beside its year. The lengths come from the audio files themselves, so a new or replaced clip counts without anyone typing a number.</li>
+<li>[feature] Each exhibition with oral history clips now says how many it has, how long they run in all, and how long one runs on average, in small tags beside its year. The lengths come from the audio files themselves, so a new or replaced clip counts without anyone typing a number.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Captions for What Endures', <<<'HTML'
 <ul>
-<li>The podcast player now shows live captions: the words being said, and who says them, on top of the player, with the line before just above so a sentence reads whole, and a CC button to turn them off. A Transcript button opens the whole episode as text, following along as it plays; click any line to jump there. The interview excerpts use the transcriptions the Center published on its old blog, word for word; the rest was transcribed by computer, and the transcript says so.</li>
-<li>The player itself: Play is now at the far left, there is a volume control (on computers; phones use their own buttons), and the player and captions sit on frosted glass over the page.</li>
+<li>[accessibility] The podcast player now shows live captions: the words being said, and who says them, on top of the player, with the line before just above so a sentence reads whole, and a CC button to turn them off. A Transcript button opens the whole episode as text, following along as it plays; click any line to jump there. The interview excerpts use the transcriptions the Center published on its old blog, word for word; the rest was transcribed by computer, and the transcript says so.</li>
+<li>[design] The player itself: Play is now at the far left, there is a volume control (on computers; phones use their own buttons), and the player and captions sit on frosted glass over the page.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: The treasure chest, and facts at the foot', <<<'HTML'
 <ul>
-<li>An exhibition that also had a show in the building now shows the same treasure chest its title page uses, instead of the words.</li>
-<li>The small facts (year, the chest, clips and how long they run) now sit under the description, just above Enter the exhibition, like the line at the foot of a museum label.</li>
+<li>[design] An exhibition that also had a show in the building now shows the same treasure chest its title page uses, instead of the words.</li>
+<li>[design] The small facts (year, the chest, clips and how long they run) now sit under the description, just above Enter the exhibition, like the line at the foot of a museum label.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: The full Mossville interviews', <<<'HTML'
 <ul>
-<li>The Mossville History Project exhibition has a new gallery before About the Project, The Full Interviews: every interview the project recorded, in full. Each narrator has a portrait, who interviewed them and the accession number, then each tape with its length, a player and its summary and transcript.</li>
-<li>It takes the place of the separate directory page made in 2017. Many of that page’s links played the wrong person’s recording; each tape now plays its own. Three interviews that were on the server but missing from the page are included.</li>
+<li>[content] The Mossville History Project exhibition has a new gallery before About the Project, The Full Interviews: every interview the project recorded, in full. Each narrator has a portrait, who interviewed them and the accession number, then each tape with its length, a player and its summary and transcript.</li>
+<li>[content] It takes the place of the separate directory page made in 2017. Many of that page’s links played the wrong person’s recording; each tape now plays its own. Three interviews that were on the server but missing from the page are included.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: A facts row, and pictures shown whole', <<<'HTML'
 <ul>
-<li>Each exhibition in the band now ends with four facts in the same places every time: the year, how many clips, how long they run, and whether it was also shown in the building, with a link to the post about it. A dash means there is none.</li>
-<li>The description is now the start of the exhibition’s own introduction, with the credit line under it in smaller type.</li>
-<li>Enter the exhibition no longer moves: it sits level with the arrows whichever exhibition is shown, and the facts sit level with the foot of the picture.</li>
-<li>A thin line under the arrows shows how far along the band you are, in place of the dots.</li>
-<li>Every picture is now shown whole, all at one height, so a wide picture makes a wider canvas.</li>
-<li>Where an exhibition’s cover has its label filled in (maker, title, date), it shows under the picture as a small museum caption. Only Audubon’s is filled in so far.</li>
-<li>Off the Walls, Online on the Special Collections homepage is now the same band, and the band’s section title and line of text are gone on it and on Oral History: the numbered rule already names the section.</li>
+<li>[feature] Each exhibition in the band now ends with four facts in the same places every time: the year, how many clips, how long they run, and whether it was also shown in the building, with a link to the post about it. A dash means there is none.</li>
+<li>[design] The description is now the start of the exhibition’s own introduction, with the credit line under it in smaller type.</li>
+<li>[design] Enter the exhibition no longer moves: it sits level with the arrows whichever exhibition is shown, and the facts sit level with the foot of the picture.</li>
+<li>[design] A thin line under the arrows shows how far along the band you are, in place of the dots.</li>
+<li>[design] Every picture is now shown whole, all at one height, so a wide picture makes a wider canvas.</li>
+<li>[feature] Where an exhibition’s cover has its label filled in (maker, title, date), it shows under the picture as a small museum caption. Only Audubon’s is filled in so far.</li>
+<li>[design] Off the Walls, Online on the Special Collections homepage is now the same band, and the band’s section title and line of text are gone on it and on Oral History: the numbered rule already names the section.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Portrait canvases again, and the title level with the picture', <<<'HTML'
 <ul>
-<li>The pictures in the band are portrait again, all the same shape, like a row of works on a wall. A wide picture is cropped around its focus; the whole picture is on the exhibition’s own page.</li>
-<li>The credit line under each description is gone (it is on every exhibition’s title page), and the description is a little shorter, so the title lines up with the top of the picture again.</li>
+<li>[design] The pictures in the band are portrait again, all the same shape, like a row of works on a wall. A wide picture is cropped around its focus; the whole picture is on the exhibition’s own page.</li>
+<li>[design] The credit line under each description is gone (it is on every exhibition’s title page), and the description is a little shorter, so the title lines up with the top of the picture again.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Reels only on Research, smoother scrolling', <<<'HTML'
 <ul>
-<li>The film behind Oral History’s Quick Start now shows only on the Research tab and stops on the others.</li>
-<li>Scrolling past it is smooth again: a blending effect on the film was making the browser work much harder than it needed to, and it made no visible difference.</li>
+<li>[design] The film behind Oral History’s Quick Start now shows only on the Research tab and stops on the others.</li>
+<li>[performance] Scrolling past it is smooth again: a blending effect on the film was making the browser work much harder than it needed to, and it made no visible difference.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Reel edges match the page', <<<'HTML'
 <ul>
-<li>The film behind Oral History’s Quick Start now fades into the page color above and below it, so there is no lighter strip where it ends.</li>
+<li>[design] The film behind Oral History’s Quick Start now fades into the page color above and below it, so there is no lighter strip where it ends.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: More of the transcript on phones', <<<'HTML'
 <ul>
-<li>On phones and tablets, an oral history clip now opens with its transcript on the whole screen, over a soft blur of its photo. The photo is a small thumbnail beside the title: tap it to see it whole, and Transcript to go back. The arrows to the next clip sit beside the count at the top. Computers look as they did.</li>
-<li>The full Mossville interviews open the same way as the clips, instead of a player on every card. Each card opens its interview a tape at a time, and the arrows step through every tape.</li>
-<li>Their typed transcripts, until now only PDFs, are the text beside the recording, word for word and in the same order, and light up line by line as it plays, as the clips do. The timing comes from speech recognition lined up with the transcript; the transcript’s own words always win. Recognition is still working through the 82 hours, and the tapes it hasn’t reached are timed from the transcribers’ own time marks for now.</li>
+<li>[design] On phones and tablets, an oral history clip now opens with its transcript on the whole screen, over a soft blur of its photo. The photo is a small thumbnail beside the title: tap it to see it whole, and Transcript to go back. The arrows to the next clip sit beside the count at the top. Computers look as they did.</li>
+<li>[design] The full Mossville interviews open the same way as the clips, instead of a player on every card. Each card opens its interview a tape at a time, and the arrows step through every tape.</li>
+<li>[accessibility] Their typed transcripts, until now only PDFs, are the text beside the recording, word for word and in the same order, and light up line by line as it plays, as the clips do. The timing comes from speech recognition lined up with the transcript; the transcript’s own words always win. Recognition is still working through the 82 hours, and the tapes it hasn’t reached are timed from the transcribers’ own time marks for now.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Still life back on Research, drawings reach the edge', <<<'HTML'
 <ul>
-<li>The film behind Oral History’s Quick Start is gone; the line drawing of recording formats is back on the Research tab.</li>
-<li>That drawing and the Record tab’s recorder now run right to the bottom edge of the band, where a thin strip of plain color used to show under them.</li>
+<li>[design] The film behind Oral History’s Quick Start is gone; the line drawing of recording formats is back on the Research tab.</li>
+<li>[fix] That drawing and the Record tab’s recorder now run right to the bottom edge of the band, where a thin strip of plain color used to show under them.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: One line under the pictures', <<<'HTML'
 <ul>
-<li>Under the exhibition pictures there is now a single line, across the full width, that fills in as you move through the exhibitions, with the count at its end. The extra lines above the facts and the arrows are gone.</li>
-<li>Enter the exhibition fills the width of the description, and the arrows are the same height as it.</li>
-<li>Each picture is now exactly as tall as the description beside it, from the title down to the facts. On the Exhibitions page, a picture’s caption sits just below it.</li>
+<li>[design] Under the exhibition pictures there is now a single line, across the full width, that fills in as you move through the exhibitions, with the count at its end. The extra lines above the facts and the arrows are gone.</li>
+<li>[design] Enter the exhibition fills the width of the description, and the arrows are the same height as it.</li>
+<li>[design] Each picture is now exactly as tall as the description beside it, from the title down to the facts. On the Exhibitions page, a picture’s caption sits just below it.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: News and events on Special Collections', <<<'HTML'
 <ul>
-<li>A new News and events section, “Happening at Hill,” right under the Special Collections opening screen. The next event shows large with its date and, when it is 16 days away or less, the day’s forecast; the next few are listed beside it, and the event’s photo fills the section behind a soft wash. Pointing at or tabbing to an event brings it forward; on a phone the event stays pinned while the list scrolls.</li>
-<li>Under the events: the newest blog post beside the latest Instagram post, so the section stays fresh between blog posts.</li>
-<li>The events come from LibCal: those tagged with a new “Special Collections” category, or, until staff start tagging, everything at Hill Memorial. The LibCal Gantt module now also pulls the latest Instagram post every hour and keeps a local copy of its picture; its key lives on the server only.</li>
-<li>The opening screen’s column can now be a table of contents, as on Oral History: the News and events row names the next event and its forecast.</li>
+<li>[feature] A new News and events section, “Happening at Hill,” right under the Special Collections opening screen. The next event shows large with its date and, when it is 16 days away or less, the day’s forecast; the next few are listed beside it, and the event’s photo fills the section behind a soft wash. Pointing at or tabbing to an event brings it forward; on a phone the event stays pinned while the list scrolls.</li>
+<li>[feature] Under the events: the newest blog post beside the latest Instagram post, so the section stays fresh between blog posts.</li>
+<li>[staff] The events come from LibCal: those tagged with a new “Special Collections” category, or, until staff start tagging, everything at Hill Memorial. The LibCal Gantt module now also pulls the latest Instagram post every hour and keeps a local copy of its picture; its key lives on the server only.</li>
+<li>[feature] The opening screen’s column can now be a table of contents, as on Oral History: the News and events row names the next event and its forecast.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: News and events when nothing is scheduled', <<<'HTML'
 <ul>
-<li>With no event coming up, News and events now leads with something else instead of looking empty: a blog post from the last 30 days, or else the exhibition on view at Hill, set large with its picture behind the section, and a line saying no talks or events are scheduled, with the calendar link.</li>
-<li>To be picked, the exhibition’s post needs its On view dates filled in, and Where set to Hill Memorial Library (or left empty).</li>
-<li>With neither, the blog and Instagram posts sit side by side on their own.</li>
+<li>[feature] With no event coming up, News and events now leads with something else instead of looking empty: a blog post from the last 30 days, or else the exhibition on view at Hill, set large with its picture behind the section, and a line saying no talks or events are scheduled, with the calendar link.</li>
+<li>[staff] To be picked, the exhibition’s post needs its On view dates filled in, and Where set to Hill Memorial Library (or left empty).</li>
+<li>[design] With neither, the blog and Instagram posts sit side by side on their own.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: News and events moves up to 02', <<<'HTML'
 <ul>
-<li>On Special Collections, News and events is now part 02 of the opening screen, right after the Quick Start and before the map: Rooms and access is 03, Hours and directions 04.</li>
-<li>Nothing to edit: the section stays where it is in the page’s sections, and the opening screen draws it in its new place. Its title, Eyebrow, Lede and calendar link work as before.</li>
-<li>The contents list beside the opening screen and the page’s side contents show it in the same place.</li>
+<li>[design] On Special Collections, News and events is now part 02 of the opening screen, right after the Quick Start and before the map: Rooms and access is 03, Hours and directions 04.</li>
+<li>[staff] Nothing to edit: the section stays where it is in the page’s sections, and the opening screen draws it in its new place. Its title, Eyebrow, Lede and calendar link work as before.</li>
+<li>[design] The contents list beside the opening screen and the page’s side contents show it in the same place.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: A background picture of your choosing', <<<'HTML'
 <ul>
-<li>Articles and pages have a new optional field, Background image, under the page’s own picture on the edit form.</li>
-<li>Where pointing at a link fills the screen with the page’s picture (News and events, the highlights beside the opening screen, lists of pages, From the stacks), this picture is used instead. Pick a wide picture, at least 1920 pixels across.</li>
-<li>Left empty, nothing changes: the page’s cover or Image is used as before. Cards and small pictures always keep the cover.</li>
+<li>[staff] Articles and pages have a new optional field, Background image, under the page’s own picture on the edit form.</li>
+<li>[staff] Where pointing at a link fills the screen with the page’s picture (News and events, the highlights beside the opening screen, lists of pages, From the stacks), this picture is used instead. Pick a wide picture, at least 1920 pixels across.</li>
+<li>[staff] Left empty, nothing changes: the page’s cover or Image is used as before. Cards and small pictures always keep the cover.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Longer descriptions, and a sideways step', <<<'HTML'
 <ul>
-<li>Each exhibition’s description in the band now uses whatever room is left beside the picture, so a short title shows more of its introduction, ending in “…” on a whole line. The pictures keep their height.</li>
-<li>Moving between exhibitions, the text now slides sideways in the direction you’re going, the way the Oral History tabs do, instead of bobbing up and down.</li>
+<li>[design] Each exhibition’s description in the band now uses whatever room is left beside the picture, so a short title shows more of its introduction, ending in “…” on a whole line. The pictures keep their height.</li>
+<li>[design] Moving between exhibitions, the text now slides sideways in the direction you’re going, the way the Oral History tabs do, instead of bobbing up and down.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Broken links, sorted the Siteimprove way', <<<'HTML'
 <ul>
-<li>271 old news articles copied over from the previous site showed their HTML as text. Their body had no text format, so Drupal printed the code; they now use the site’s normal format.</li>
-<li>Broken links are sorted the way Siteimprove sorts them: confirmed broken (the page or site is gone, two checks in a row), to review (may be temporary, or only fail for the checker), and dismissed. Of nearly 11,000 rows in the old report, 45 are confirmed broken; most of the rest were working links or false alarms.</li>
-<li>A triage page lists each broken address once, with the pages it’s on and edit links, the links that affect the most pages first, and lets editors recheck, dismiss or restore links. A new staff page, Broken Links, shows the live figures and explains the lists.</li>
-<li>108 pages had links to www.lib.lsu.edu, the staging site, plain http, or Outlook’s Safe Links wrappers; they now point straight at lib.lsu.edu or the real address.</li>
+<li>[fix] 271 old news articles copied over from the previous site showed their HTML as text. Their body had no text format, so Drupal printed the code; they now use the site’s normal format.</li>
+<li>[staff] Broken links are sorted the way Siteimprove sorts them: confirmed broken (the page or site is gone, two checks in a row), to review (may be temporary, or only fail for the checker), and dismissed. Of nearly 11,000 rows in the old report, 45 are confirmed broken; most of the rest were working links or false alarms.</li>
+<li>[staff] A triage page lists each broken address once, with the pages it’s on and edit links, the links that affect the most pages first, and lets editors recheck, dismiss or restore links. A new staff page, Broken Links, shows the live figures and explains the lists.</li>
+<li>[content] 108 pages had links to www.lib.lsu.edu, the staging site, plain http, or Outlook’s Safe Links wrappers; they now point straight at lib.lsu.edu or the real address.</li>
 </ul>
 HTML),
   $text('Thu Nov 19: Teaching & Research is a list again', <<<'HTML'
 <ul>
-<li>Teaching &amp; Research on the Special Collections homepage is back to its list of rows, like What Hill Holds. It had picked up the exhibitions’ picture carousel by mistake, because its pages are built the same way as exhibitions.</li>
+<li>[fix] Teaching &amp; Research on the Special Collections homepage is back to its list of rows, like What Hill Holds. It had picked up the exhibitions’ picture carousel by mistake, because its pages are built the same way as exhibitions.</li>
 </ul>
 HTML),
   $text('Wed Nov 25: Room above the play button', <<<'HTML'
 <ul>
-<li>In an exhibition’s item view on a wide screen, a clip’s play button sat on top of the “Interviewed by” line above it. The player now sits clear of it, with the same space as everywhere else.</li>
+<li>[fix] In an exhibition’s item view on a wide screen, a clip’s play button sat on top of the “Interviewed by” line above it. The player now sits clear of it, with the same space as everywhere else.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: Mossville ends where it should; darker object view', <<<'HTML'
 <ul>
-<li>Mossville’s Full Interviews now shows all 49 interviews at once instead of folding them under “Read more”, and the page no longer runs on into several screens of blank space below the footer.</li>
-<li>An opened exhibition item now sits on the same darker glass as the menu bar, so the page behind is quieter and the text reads more easily.</li>
+<li>[fix] Mossville’s Full Interviews now shows all 49 interviews at once instead of folding them under “Read more”, and the page no longer runs on into several screens of blank space below the footer.</li>
+<li>[design] An opened exhibition item now sits on the same darker glass as the menu bar, so the page behind is quieter and the text reads more easily.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: A Lady in the South gets its own About', <<<'HTML'
 <ul>
-<li>About the Exhibition on A Lady in the South is now a wall like the other sections: the two narrators as portrait tiles, the exhibition’s poster with the acknowledgments, and the narrators’ own words as a text plate. It opens on the 1933 Home Economics Club page, so it no longer looks like the end of the section before it.</li>
+<li>[content] About the Exhibition on A Lady in the South is now a wall like the other sections: the two narrators as portrait tiles, the exhibition’s poster with the acknowledgments, and the narrators’ own words as a text plate. It opens on the 1933 Home Economics Club page, so it no longer looks like the end of the section before it.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: No more double posters', <<<'HTML'
 <ul>
-<li>When a section of an exhibition has no opening picture chosen, it borrows its first picture. That picture is no longer shown a second time further down: it stays framed at the top, with its caption and a View link.</li>
-<li>This tidies the “About the Exhibition” sections of six oral history exhibitions, which showed the poster twice.</li>
+<li>[fix] When a section of an exhibition has no opening picture chosen, it borrows its first picture. That picture is no longer shown a second time further down: it stays framed at the top, with its caption and a View link.</li>
+<li>[content] This tidies the “About the Exhibition” sections of six oral history exhibitions, which showed the poster twice.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: The player follows you down a transcript', <<<'HTML'
 <ul>
-<li>In an exhibition’s object view on a computer, an interview’s player no longer sits fixed over the transcript on a solid band. It scrolls away with the text.</li>
-<li>Once it has gone, a slim player appears at the foot beside the arrows: play or pause, the time and the clip’s title. Scroll back up and the full player is there again.</li>
-<li>Phones and side panels keep the fixed player.</li>
+<li>[design] In an exhibition’s object view on a computer, an interview’s player no longer sits fixed over the transcript on a solid band. It scrolls away with the text.</li>
+<li>[feature] Once it has gone, a slim player appears at the foot beside the arrows: play or pause, the time and the clip’s title. Scroll back up and the full player is there again.</li>
+<li>[design] Phones and side panels keep the fixed player.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: The exhibitions at the end keep their order', <<<'HTML'
 <ul>
-<li>The row of exhibitions at the end of each exhibition now always lists them in the same order. It opens on the exhibition you just finished, so you can see where it sits and step back or forward to its neighbors.</li>
+<li>[fix] The row of exhibitions at the end of each exhibition now always lists them in the same order. It opens on the exhibition you just finished, so you can see where it sits and step back or forward to its neighbors.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: Biographies on the glass', <<<'HTML'
 <ul>
-<li>In oral history exhibitions, a speaker’s biography beside the transcript no longer sits on a solid gray panel. It shares the soft blurred background of the rest of the view.</li>
+<li>[design] In oral history exhibitions, a speaker’s biography beside the transcript no longer sits on a solid gray panel. It shares the soft blurred background of the rest of the view.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: A clear end to every exhibition', <<<'HTML'
 <ul>
-<li>When you step through an exhibition’s items, the last one now ends the exhibition instead of jumping back to the first. Scrolling on, or pressing the right arrow, shows “End of the exhibition” with its title and two choices: Back to the gallery, or Start again. The arrow buttons dim at the first and last items.</li>
-<li>The “keep scrolling” message now sits on the same soft blurred backdrop as the rest of the view, and the scroll bar sits at the right edge of the screen instead of next to the words.</li>
-<li>The bar of tools above each wall of pictures has a single line above it, not one above and one below.</li>
+<li>[feature] When you step through an exhibition’s items, the last one now ends the exhibition instead of jumping back to the first. Scrolling on, or pressing the right arrow, shows “End of the exhibition” with its title and two choices: Back to the gallery, or Start again. The arrow buttons dim at the first and last items.</li>
+<li>[design] The “keep scrolling” message now sits on the same soft blurred backdrop as the rest of the view, and the scroll bar sits at the right edge of the screen instead of next to the words.</li>
+<li>[design] The bar of tools above each wall of pictures has a single line above it, not one above and one below.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: Every wall shows its whole picture', <<<'HTML'
 <ul>
-<li>Exhibition sections laid out as a wall of pictures now always open on their whole picture in a frame, the first section too. Only a first section that reads as a story keeps the full-screen picture.</li>
+<li>[design] Exhibition sections laid out as a wall of pictures now always open on their whole picture in a frame, the first section too. Only a first section that reads as a story keeps the full-screen picture.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: Exhibition walls keep to the page column', <<<'HTML'
 <ul>
-<li>On wide screens, the pictures on an exhibition wall now sit in the same centered column as the sections on the Special Collections homepage, instead of running to the edge of the window. Rows are shorter and easier to scan. Laptops and phones look the same as before.</li>
+<li>[design] On wide screens, the pictures on an exhibition wall now sit in the same centered column as the sections on the Special Collections homepage, instead of running to the edge of the window. Rows are shorter and easier to scan. Laptops and phones look the same as before.</li>
 </ul>
 HTML),
   $text('Mon Nov 23: Exhibition sections show their whole picture', <<<'HTML'
 <ul>
-<li>Every section of a digital exhibition after the first now shows its opening picture whole, uncropped, over a soft blurred copy of itself. Before, most were cropped to fill the screen. The first section keeps its full-screen picture as the exhibition’s cover.</li>
-<li>Editors no longer need the “Show whole image” box; it can be removed from the form.</li>
+<li>[design] Every section of a digital exhibition after the first now shows its opening picture whole, uncropped, over a soft blurred copy of itself. Before, most were cropped to fill the screen. The first section keeps its full-screen picture as the exhibition’s cover.</li>
+<li>[staff] Editors no longer need the “Show whole image” box; it can be removed from the form.</li>
 </ul>
 HTML),
   $text('Sat Nov 21: Picture details in rows', <<<'HTML'
 <ul>
-<li>When you open a picture in an exhibition, the details under its description (which collection it comes from, its call number and the catalog link) now sit in their own labeled rows, Source, Call no. and View, like the details on a museum wall label.</li>
+<li>[design] When you open a picture in an exhibition, the details under its description (which collection it comes from, its call number and the catalog link) now sit in their own labeled rows, Source, Call no. and View, like the details on a museum wall label.</li>
 </ul>
 HTML),
   $text('Sat Nov 21: Every phrase lights up as you listen', <<<'HTML'
 <ul>
-<li>In oral history clips, the transcript now lights up every phrase in gold as it is spoken. Before, a phrase was skipped wherever the speaker’s words differed slightly from the typed transcript, such as “can” for “could”.</li>
+<li>[fix] In oral history clips, the transcript now lights up every phrase in gold as it is spoken. Before, a phrase was skipped wherever the speaker’s words differed slightly from the typed transcript, such as “can” for “could”.</li>
 </ul>
 HTML),
   $text('Sat Nov 21: A new way to look at exhibition items', <<<'HTML'
 <ul>
-<li>Opening an item in an exhibition now blurs the page behind it and shows the item in a centered frame, like a museum label beside the work: the picture on the left, its text on the right, with the gallery’s name and Close across the top.</li>
-<li>Previous and Next sit at the foot of the text, and the arrow keys step too. Each step fades the text out and draws it back in, with fine lines that draw across the frame.</li>
-<li>Text-only items open as one centered column of text in the same frame, so the page behind no longer moves while you read on.</li>
-<li>On phones the picture sits above the text, with Previous and Next always at the bottom.</li>
+<li>[feature] Opening an item in an exhibition now blurs the page behind it and shows the item in a centered frame, like a museum label beside the work: the picture on the left, its text on the right, with the gallery’s name and Close across the top.</li>
+<li>[design] Previous and Next sit at the foot of the text, and the arrow keys step too. Each step fades the text out and draws it back in, with fine lines that draw across the frame.</li>
+<li>[design] Text-only items open as one centered column of text in the same frame, so the page behind no longer moves while you read on.</li>
+<li>[design] On phones the picture sits above the text, with Previous and Next always at the bottom.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Scrolling through text items no longer moves the page', <<<'HTML'
 <ul>
-<li>When you keep scrolling through an exhibition’s items and reach a text-only item, the page behind it no longer scrolls. Scrolling over the page itself, beside the text panel, still scrolls the page.</li>
+<li>[fix] When you keep scrolling through an exhibition’s items and reach a text-only item, the page behind it no longer scrolls. Scrolling over the page itself, beside the text panel, still scrolls the page.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Captions beside tall pictures', <<<'HTML'
 <ul>
-<li>A tall framed picture now has its caption beside it, lined up with the bottom of the picture, like a label on a gallery wall, so the picture can be larger and the caption shows in full.</li>
-<li>Captions no longer underline when you point at them; they change color.</li>
+<li>[design] A tall framed picture now has its caption beside it, lined up with the bottom of the picture, like a label on a gallery wall, so the picture can be larger and the caption shows in full.</li>
+<li>[design] Captions no longer underline when you point at them; they change color.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: No blank space under text items, Close no longer looks selected', <<<'HTML'
 <ul>
-<li>Text-only items no longer end with a stretch of empty space you can scroll into (it grew after moving on from a picture item).</li>
-<li>After scrolling on to the next item, the Close button no longer shows its focus outline as if it had been selected.</li>
+<li>[fix] Text-only items no longer end with a stretch of empty space you can scroll into (it grew after moving on from a picture item).</li>
+<li>[fix] After scrolling on to the next item, the Close button no longer shows its focus outline as if it had been selected.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Dates on their own line, and framed pictures on every gallery', <<<'HTML'
 <ul>
-<li>A gallery title’s dates now sit on their own small line under the subtitle, like the date line on a museum label.</li>
-<li>Galleries that open on their entries (such as Golden Age) now show a framed picture with its full caption beside the title, the same as galleries with an introduction.</li>
+<li>[design] A gallery title’s dates now sit on their own small line under the subtitle, like the date line on a museum label.</li>
+<li>[design] Galleries that open on their entries (such as Golden Age) now show a framed picture with its full caption beside the title, the same as galleries with an introduction.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Keep-scrolling works on touchpads', <<<'HTML'
 <ul>
-<li>The keep-scrolling prompt now works with laptop touchpads and smooth-scrolling mice: once you reach the end, keep scrolling and the prompt fills, then moves on. Before, it waited for a pause those devices never make, so nothing happened.</li>
-<li>A quick flick that runs into the end still won’t move you on by itself; it takes a deliberate scroll.</li>
+<li>[fix] The keep-scrolling prompt now works with laptop touchpads and smooth-scrolling mice: once you reach the end, keep scrolling and the prompt fills, then moves on. Before, it waited for a pause those devices never make, so nothing happened.</li>
+<li>[design] A quick flick that runs into the end still won’t move you on by itself; it takes a deliberate scroll.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A fuller keep-scrolling cue, and a smooth step', <<<'HTML'
 <ul>
-<li>The keep-scrolling prompt (and its scroll-up twin) now fills the whole sidebar, centered, with a larger title, and it takes a little more scrolling to move on.</li>
-<li>Moving on with it is now a smooth fade: the sidebar stays in place while its text fades to the next item’s, and the picture fades in or out behind it. Going from a picture item to a text-only item (which shows only the sidebar) no longer jumps or slides the panel in again.</li>
+<li>[design] The keep-scrolling prompt (and its scroll-up twin) now fills the whole sidebar, centered, with a larger title, and it takes a little more scrolling to move on.</li>
+<li>[design] Moving on with it is now a smooth fade: the sidebar stays in place while its text fades to the next item’s, and the picture fades in or out behind it. Going from a picture item to a text-only item (which shows only the sidebar) no longer jumps or slides the panel in again.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Steadier arrow buttons', <<<'HTML'
 <ul>
-<li>The arrow buttons on the exhibitions showcase, the podcast and the events calendar keep the same outline when you point at them; only the fill changes.</li>
+<li>[design] The arrow buttons on the exhibitions showcase, the podcast and the events calendar keep the same outline when you point at them; only the fill changes.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Full captions under framed pictures', <<<'HTML'
 <ul>
-<li>The label under a framed opening picture now shows the whole caption, including the collection and credit, instead of a shortened first sentence.</li>
+<li>[fix] The label under a framed opening picture now shows the whole caption, including the collection and credit, instead of a shortened first sentence.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Titles and subtitles in exhibitions', <<<'HTML'
 <ul>
-<li>A gallery title with a colon now shows the part before the colon large and the rest underneath as a subtitle, for example “Contexts” over “Free People of Color in the Americas, 1492–1830.” A title ending in a year or range, such as “Decline and Civil War, 1830–1865,” puts the dates underneath. Editors keep typing the title as one line.</li>
+<li>[design] A gallery title with a colon now shows the part before the colon large and the rest underneath as a subtitle, for example “Contexts” over “Free People of Color in the Americas, 1492–1830.” A title ending in a year or range, such as “Decline and Civil War, 1830–1865,” puts the dates underneath. Editors keep typing the title as one line.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: The keep-scrolling cue as an overlay', <<<'HTML'
 <ul>
-<li>At the end of an item, the “Keep scrolling for the next page” prompt no longer adds empty space below the text, so the scroll bar ends where the text does. Keep scrolling once you are at the end and the prompt fades in over the bottom of the panel, with the next item’s title; keep going to move on, or stop and it fades away. It works just like the scroll-up prompt at the top.</li>
-<li>One scroll now moves one item. A fast scroll could carry on through a short item and skip ahead (first item straight to the third); now you have to pause at the end and scroll again, in either direction.</li>
+<li>[design] At the end of an item, the “Keep scrolling for the next page” prompt no longer adds empty space below the text, so the scroll bar ends where the text does. Keep scrolling once you are at the end and the prompt fades in over the bottom of the panel, with the next item’s title; keep going to move on, or stop and it fades away. It works just like the scroll-up prompt at the top.</li>
+<li>[fix] One scroll now moves one item. A fast scroll could carry on through a short item and skip ahead (first item straight to the third); now you have to pause at the end and scroll again, in either direction.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Just the caption under framed pictures', <<<'HTML'
 <ul>
-<li>The label under a framed picture is now just its caption; clicking the caption or the picture opens it full screen.</li>
+<li>[design] The label under a framed picture is now just its caption; clicking the caption or the picture opens it full screen.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Labels under framed pictures', <<<'HTML'
 <ul>
-<li>On larger screens a gallery’s framed opening picture now has its label underneath, like a museum wall label, and clicking the picture opens it full screen.</li>
+<li>[design] On larger screens a gallery’s framed opening picture now has its label underneath, like a museum wall label, and clicking the picture opens it full screen.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Scroll on between sections, and back', <<<'HTML'
 <ul>
-<li>At the last item of a section, keep scrolling (or use the arrow) to go on to the first item of the next section; the prompt says “Keep scrolling for the next section”.</li>
-<li>Scrolling up when you are already at the top of the panel now goes back: a prompt fades in under the top bar, “Keep scrolling up for the previous page”, with the previous item’s title, and keep scrolling up to go back to it. It only starts from a fresh scroll at the top, so scrolling quickly back up the text will not jump by accident, and it fades away if you stop.</li>
+<li>[feature] At the last item of a section, keep scrolling (or use the arrow) to go on to the first item of the next section; the prompt says “Keep scrolling for the next section”.</li>
+<li>[feature] Scrolling up when you are already at the top of the panel now goes back: a prompt fades in under the top bar, “Keep scrolling up for the previous page”, with the previous item’s title, and keep scrolling up to go back to it. It only starts from a fresh scroll at the top, so scrolling quickly back up the text will not jump by accident, and it fades away if you stop.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A cleaner Find us map on phones', <<<'HTML'
 <ul>
-<li>On phones the Find us map on Oral History’s homepage stays a plain drawing; the building’s photo no longer appears behind it when tapped.</li>
+<li>[fix] On phones the Find us map on Oral History’s homepage stays a plain drawing; the building’s photo no longer appears behind it when tapped.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Easier reading over title pictures on phones', <<<'HTML'
 <ul>
-<li>On phones and tablets an exhibition still opens on its clear picture; as the introduction scrolls up, the picture softens and darkens behind it so the text stays easy to read.</li>
+<li>[design] On phones and tablets an exhibition still opens on its clear picture; as the introduction scrolls up, the picture softens and darkens behind it so the text stays easy to read.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A lighter backdrop for framed pictures', <<<'HTML'
 <ul>
-<li>Behind a framed opening picture, the faint backdrop now only softens and draws in as the text arrives; it darkens only behind the text.</li>
+<li>[design] Behind a framed opening picture, the faint backdrop now only softens and draws in as the text arrives; it darkens only behind the text.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Framed pictures stay in focus', <<<'HTML'
 <ul>
-<li>When a gallery shows its opening picture whole, in a frame, the picture now stays sharp and bright as the text comes in; only the faint copy behind it is veiled, softened and drawn in.</li>
+<li>[design] When a gallery shows its opening picture whole, in a frame, the picture now stays sharp and bright as the text comes in; only the faint copy behind it is veiled, softened and drawn in.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Keep scrolling shows it is working', <<<'HTML'
 <ul>
-<li>At the end of a gallery item, the “Keep scrolling” prompt now stays in the middle of the panel as you scroll, and its line fills in gold to show how far you have to go. The next item’s title brightens and rises as you get closer.</li>
-<li>Just before the end the prompt changes to “Opening the next page”. At the end there is a short pause, and the next item fades in; scrolling back up during the pause cancels it. With reduced motion turned on, the line and the words still change but nothing moves.</li>
+<li>[design] At the end of a gallery item, the “Keep scrolling” prompt now stays in the middle of the panel as you scroll, and its line fills in gold to show how far you have to go. The next item’s title brightens and rises as you get closer.</li>
+<li>[design] Just before the end the prompt changes to “Opening the next page”. At the end there is a short pause, and the next item fades in; scrolling back up during the pause cancels it. With reduced motion turned on, the line and the words still change but nothing moves.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Serif gallery titles with the Reader font', <<<'HTML'
 <ul>
-<li>With the Reader font setting on, an exhibition’s large gallery titles change to Times New Roman as well, to match the book-style text under them.</li>
+<li>[design] With the Reader font setting on, an exhibition’s large gallery titles change to Times New Roman as well, to match the book-style text under them.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Reader font on exhibitions', <<<'HTML'
 <ul>
-<li>The Reader font setting now works on exhibitions too: their longer writing (gallery introductions, essays, captions and biographies) switches to a book-style serif. It is off unless a visitor turns it on in Settings.</li>
+<li>[feature] The Reader font setting now works on exhibitions too: their longer writing (gallery introductions, essays, captions and biographies) switches to a book-style serif. It is off unless a visitor turns it on in Settings.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Keep scrolling on every gallery item', <<<'HTML'
 <ul>
-<li>The “Keep scrolling for the next page” prompt at the end of a text panel now ends every item opened from an exhibition gallery: pictures and clips too. Keep scrolling past it, or select it, to go on to the next item.</li>
+<li>[feature] The “Keep scrolling for the next page” prompt at the end of a text panel now ends every item opened from an exhibition gallery: pictures and clips too. Keep scrolling past it, or select it, to go on to the next item.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A focus pull', <<<'HTML'
 <ul>
-<li>As the veil and blur come over a gallery’s opening picture on a large screen, the picture also moves in very slightly, as a camera does when its focus is pulled. It stays still for anyone who has asked for less motion.</li>
+<li>[design] As the veil and blur come over a gallery’s opening picture on a large screen, the picture also moves in very slightly, as a camera does when its focus is pulled. It stays still for anyone who has asked for less motion.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Show less, and a softer veil over the picture', <<<'HTML'
 <ul>
-<li>On a gallery’s opening, Show less now takes you back to where you were when you clicked Read more, with a short fade, instead of sweeping the page back up through the opening.</li>
-<li>On a large screen the picture behind a gallery’s opening text is now veiled and softly blurred across its whole width, deepening as the text comes in, in place of the darker corner at its lower left.</li>
-<li>The bar under the header with the breadcrumb is the taller one on exhibitions too.</li>
+<li>[design] On a gallery’s opening, Show less now takes you back to where you were when you clicked Read more, with a short fade, instead of sweeping the page back up through the opening.</li>
+<li>[design] On a large screen the picture behind a gallery’s opening text is now veiled and softly blurred across its whole width, deepening as the text comes in, in place of the darker corner at its lower left.</li>
+<li>[design] The bar under the header with the breadcrumb is the taller one on exhibitions too.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Text panels open beside the page', <<<'HTML'
 <ul>
-<li>A text panel in an exhibition (one with no picture) now opens as a sidebar over the page instead of in the full viewer. The exhibition beside it stays clear, not blurred, and you can keep scrolling and clicking it with the panel open.</li>
-<li>The panel has its own previous and next arrows and the count at the top. Stepping to an item with a picture opens the full viewer, and stepping back to text returns to the sidebar. On phones it is a sheet at the bottom of the screen.</li>
+<li>[feature] A text panel in an exhibition (one with no picture) now opens as a sidebar over the page instead of in the full viewer. The exhibition beside it stays clear, not blurred, and you can keep scrolling and clicking it with the panel open.</li>
+<li>[feature] The panel has its own previous and next arrows and the count at the top. Stepping to an item with a picture opens the full viewer, and stepping back to text returns to the sidebar. On phones it is a sheet at the bottom of the screen.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Opened items over frosted glass', <<<'HTML'
 <ul>
-<li>When you open a picture, a clip or a text panel in an exhibition, the exhibition now shows through behind it, blurred and dimmed like frosted glass, as it does behind the search and hours panels. The text beside it is on a darker glass, like the breadcrumb bar.</li>
-<li>A text panel opens as the text alone, in the usual narrow column, with no empty picture area. At its end, “Keep scrolling for the next page” names what comes next: keep scrolling, or select it, to go on.</li>
-<li>On phones a clip’s transcript is on the same glass instead of a blurred copy of the photo, and the player at the foot of the screen is glass too, with a lighter play button and a plainer expand button.</li>
+<li>[design] When you open a picture, a clip or a text panel in an exhibition, the exhibition now shows through behind it, blurred and dimmed like frosted glass, as it does behind the search and hours panels. The text beside it is on a darker glass, like the breadcrumb bar.</li>
+<li>[design] A text panel opens as the text alone, in the usual narrow column, with no empty picture area. At its end, “Keep scrolling for the next page” names what comes next: keep scrolling, or select it, to go on.</li>
+<li>[design] On phones a clip’s transcript is on the same glass instead of a blurred copy of the photo, and the player at the foot of the screen is glass too, with a lighter play button and a plainer expand button.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A roomier breadcrumb bar', <<<'HTML'
 <ul>
-<li>The thin bar under the header with the breadcrumb is a little taller, so its small capitals no longer crowd its edges.</li>
+<li>[design] The thin bar under the header with the breadcrumb is a little taller, so its small capitals no longer crowd its edges.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Framed pictures over a faint backdrop', <<<'HTML'
 <ul>
-<li>Behind a framed cover or a gallery picture shown whole, the copy of the picture that fills the screen is now faint and fades out at the top and bottom, as the picture behind the exhibitions carousel does, instead of a heavy blur.</li>
+<li>[design] Behind a framed cover or a gallery picture shown whole, the copy of the picture that fills the screen is now faint and fades out at the top and bottom, as the picture behind the exhibitions carousel does, instead of a heavy blur.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Gallery picture labels end where they should', <<<'HTML'
 <ul>
-<li>The small label on a gallery’s opening picture shows the caption’s first sentence. Where a caption had a line break after that sentence, the label ran on into the next line with no space (“1817.David Hunt Letters…”), and “No.” was taken for the end of a sentence (“Special Order No”). Both are fixed; the full captions were always right.</li>
+<li>[fix] The small label on a gallery’s opening picture shows the caption’s first sentence. Where a caption had a line break after that sentence, the label ran on into the next line with no space (“1817.David Hunt Letters…”), and “No.” was taken for the end of a sentence (“Special Order No”). Both are fixed; the full captions were always right.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Every exhibition in the Special Collections carousel', <<<'HTML'
 <ul>
-<li>The exhibitions carousel on the Special Collections page now shows every Special Collections exhibition on the new site, newest first, from Made in America (2026) back to Sugar at LSU (1995). Woven Louisiana History, shown in Hill Memorial Library, is the one Oral History exhibition in it.</li>
+<li>[content] The exhibitions carousel on the Special Collections page now shows every Special Collections exhibition on the new site, newest first, from Made in America (2026) back to Sugar at LSU (1995). Woven Louisiana History, shown in Hill Memorial Library, is the one Oral History exhibition in it.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: The cover’s View label', <<<'HTML'
 <ul>
-<li>An exhibition’s opening picture now has the same small “View” label in its top right corner that the gallery pictures have. It replaces the square enlarge button at the end of the breadcrumb bar, and opens the picture full screen.</li>
+<li>[design] An exhibition’s opening picture now has the same small “View” label in its top right corner that the gallery pictures have. It replaces the square enlarge button at the end of the breadcrumb bar, and opens the picture full screen.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: British Voices from South Asia comes to v2', <<<'HTML'
 <ul>
-<li>The 1996 Hill Memorial Library exhibition British Voices from South Asia, about British life in India before Independence, is rebuilt as a v2 exhibition, not published yet: thirteen galleries, every one a wall with a picture to open it.</li>
-<li>Each of the six history sections hangs its essay as a text plate beside its postcards, prints and photographs, then gives way to its own interview excerpts, which the old site kept as six pages at the end. The excerpts, from Frank de Caro and Rosan Augusta Jordan’s interviews for the T. Harry Williams Center, hang as 42 plates of a few voices each, under the old pages’ topics.</li>
-<li>The old pages had two pictures’ captions swapped and one interview page that repeated another; both are fixed. No sharper scans of the 1996 pictures turned up, so they keep their original size.</li>
+<li>[content] The 1996 Hill Memorial Library exhibition British Voices from South Asia, about British life in India before Independence, is rebuilt as a v2 exhibition, not published yet: thirteen galleries, every one a wall with a picture to open it.</li>
+<li>[content] Each of the six history sections hangs its essay as a text plate beside its postcards, prints and photographs, then gives way to its own interview excerpts, which the old site kept as six pages at the end. The excerpts, from Frank de Caro and Rosan Augusta Jordan’s interviews for the T. Harry Williams Center, hang as 42 plates of a few voices each, under the old pages’ topics.</li>
+<li>[content] The old pages had two pictures’ captions swapped and one interview page that repeated another; both are fixed. No sharper scans of the 1996 pictures turned up, so they keep their original size.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: The Baton Rouge Bus Boycott comes to v2', <<<'HTML'
 <ul>
-<li>The 1998 oral history exhibition on the 1953 Baton Rouge bus boycott, made by McKinley High School students and an LSU class, is rebuilt as a v2 exhibition with the other oral history exhibitions, not published yet: four galleries, every one a wall with a picture to open it.</li>
-<li>The chronology hangs as dated wall labels; Mary Price’s history hangs as text plates between the photographs of the free ride system; the people who made the boycott work each have their portrait, their recorded words with a transcript that lights up as they speak, and their story.</li>
-<li>No sharper copies of the photographs turned up on the R: drive or in the Louisiana Digital Library, which holds the full interviews instead, so six biographies now link to them.</li>
+<li>[content] The 1998 oral history exhibition on the 1953 Baton Rouge bus boycott, made by McKinley High School students and an LSU class, is rebuilt as a v2 exhibition with the other oral history exhibitions, not published yet: four galleries, every one a wall with a picture to open it.</li>
+<li>[content] The chronology hangs as dated wall labels; Mary Price’s history hangs as text plates between the photographs of the free ride system; the people who made the boycott work each have their portrait, their recorded words with a transcript that lights up as they speak, and their story.</li>
+<li>[content] No sharper copies of the photographs turned up on the R: drive or in the Louisiana Digital Library, which holds the full interviews instead, so six biographies now link to them.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Framed gallery pictures beside the title', <<<'HTML'
 <ul>
-<li>On wider screens a framed gallery picture now sits to the right of the gallery’s title and text instead of in the middle of the screen, so the two no longer overlap.</li>
+<li>[fix] On wider screens a framed gallery picture now sits to the right of the gallery’s title and text instead of in the middle of the screen, so the two no longer overlap.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Small gallery pictures framed like the cover', <<<'HTML'
 <ul>
-<li>When a gallery’s opening picture is too small to fill the screen, “Show whole image” now shows it whole, set in from the edges with a soft shadow over a blurred copy of itself, the way “Frame the cover” shows a small cover. Before, a gallery shown as a wall ignored the box and enlarged the picture.</li>
-<li>Free People of Color in Louisiana had the box ticked on every gallery by default; it is unticked there, so its full-size pictures still fill the screen.</li>
+<li>[design] When a gallery’s opening picture is too small to fill the screen, “Show whole image” now shows it whole, set in from the edges with a soft shadow over a blurred copy of itself, the way “Frame the cover” shows a small cover. Before, a gallery shown as a wall ignored the box and enlarged the picture.</li>
+<li>[content] Free People of Color in Louisiana had the box ticked on every gallery by default; it is unticked there, so its full-size pictures still fill the screen.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Gallery pictures open from their label', <<<'HTML'
 <ul>
-<li>The big picture that opens a gallery no longer opens full screen wherever you click it, which happened by accident while reading. A small label in its top corner names the picture, and its View button opens it.</li>
+<li>[fix] The big picture that opens a gallery no longer opens full screen wherever you click it, which happened by accident while reading. A small label in its top corner names the picture, and its View button opens it.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: No sideways scroll on exhibition walls on phones', <<<'HTML'
 <ul>
-<li>On a narrow phone a very tall picture beside a wide one could shrink to a sliver, and a word in its label pushed the page sideways (Georgetown 272’s clipping about James Farmer). Such a picture now takes its own row, and long words in labels wrap.</li>
+<li>[fix] On a narrow phone a very tall picture beside a wide one could shrink to a sliver, and a word in its label pushed the page sideways (Georgetown 272’s clipping about James Farmer). Such a picture now takes its own row, and long words in labels wrap.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A reading column for oral history transcripts', <<<'HTML'
 <ul>
-<li>Oral history clips and full interviews open with a wider transcript panel on larger screens, so the words run about 55 characters to the line instead of 42, with the photo beside it.</li>
-<li>On tablets and phones, where the transcript fills the screen, its lines stop at a comfortable reading width.</li>
+<li>[design] Oral history clips and full interviews open with a wider transcript panel on larger screens, so the words run about 55 characters to the line instead of 42, with the photo beside it.</li>
+<li>[design] On tablets and phones, where the transcript fills the screen, its lines stop at a comfortable reading width.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Woven Louisiana History, two Acadian makers in their own words', <<<'HTML'
 <ul>
-<li>The old two-page exhibition Woven Louisiana History: Acadian Textiles is rebuilt as a v2 exhibition with the other oral history exhibitions, not published yet: the weaver Gladys Clark and the seamstress Laura Mae Romero, who made work for LSU’s Acadian Handicraft Project, each a picture on one wall with their recording, transcript and a short biography.</li>
-<li>Two text plates hang beside them: the story of the project, from its records in Special Collections, and where the interviews come from.</li>
-<li>Gladys Clark’s portrait is a new, sharper scan from the 2024 Hill exhibition’s files, and a basket of the brown cotton she spun opens the gallery.</li>
-<li>Its 2024 press release turned up: the page now names the Hill Memorial Library exhibition it belonged to and the people who organized it, quotes them, and opens on the release’s photograph of Gladys Clark weaving in costume, with a second of an Acadian Handicraft display in New York.</li>
+<li>[content] The old two-page exhibition Woven Louisiana History: Acadian Textiles is rebuilt as a v2 exhibition with the other oral history exhibitions, not published yet: the weaver Gladys Clark and the seamstress Laura Mae Romero, who made work for LSU’s Acadian Handicraft Project, each a picture on one wall with their recording, transcript and a short biography.</li>
+<li>[content] Two text plates hang beside them: the story of the project, from its records in Special Collections, and where the interviews come from.</li>
+<li>[content] Gladys Clark’s portrait is a new, sharper scan from the 2024 Hill exhibition’s files, and a basket of the brown cotton she spun opens the gallery.</li>
+<li>[content] Its 2024 press release turned up: the page now names the Hill Memorial Library exhibition it belonged to and the people who organized it, quotes them, and opens on the release’s photograph of Gladys Clark weaving in costume, with a second of an Acadian Handicraft display in New York.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Creole Echoes, the French-speaking city in seventeen galleries', <<<'HTML'
 <ul>
-<li>The 2001 exhibition Creole Echoes, on the French-language music and literature of nineteenth-century New Orleans, is rebuilt as a v2 exhibition, not published yet: seventeen galleries, each a wall that opens with a short text plate and hangs the case’s books, sheet music, newspapers and photographs beside it.</li>
-<li>The writers and composers (Alfred Mercier, Adrien Rouquette, Placide Canonge, Armand Lanusse, Léona Queyrouze, Sidonie de la Houssaye, Louis Moreau Gottschalk and Basile Barès) each have a plate of their own.</li>
-<li>Four George François Mugnier stereographs of French Quarter houses and four de la Houssaye papers are new, sharper copies from the Louisiana Digital Library; the stereographs now show the whole card.</li>
-<li>The lesson plans for teachers come along as their own gallery, with dead links taken out and the section names brought up to date.</li>
+<li>[content] The 2001 exhibition Creole Echoes, on the French-language music and literature of nineteenth-century New Orleans, is rebuilt as a v2 exhibition, not published yet: seventeen galleries, each a wall that opens with a short text plate and hangs the case’s books, sheet music, newspapers and photographs beside it.</li>
+<li>[content] The writers and composers (Alfred Mercier, Adrien Rouquette, Placide Canonge, Armand Lanusse, Léona Queyrouze, Sidonie de la Houssaye, Louis Moreau Gottschalk and Basile Barès) each have a plate of their own.</li>
+<li>[content] Four George François Mugnier stereographs of French Quarter houses and four de la Houssaye papers are new, sharper copies from the Louisiana Digital Library; the stereographs now show the whole card.</li>
+<li>[content] The lesson plans for teachers come along as their own gallery, with dead links taken out and the section names brought up to date.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Free People of Color’s history chapters hang as walls', <<<'HTML'
 <ul>
-<li>Golden Age and Decline and Civil War are walls now: each chapter is cut into four text plates at the turns in Michael Taylor’s argument, with its documents hung between them. Open the first plate and press next to read the chapter in order, documents and all.</li>
-<li>Resources is a wall of four plates, one for each list: the bibliography, online records, subject guides and organizations.</li>
-<li>Taylor’s text is unchanged; only where it divides and the plate titles are new.</li>
+<li>[design] Golden Age and Decline and Civil War are walls now: each chapter is cut into four text plates at the turns in Michael Taylor’s argument, with its documents hung between them. Open the first plate and press next to read the chapter in order, documents and all.</li>
+<li>[design] Resources is a wall of four plates, one for each list: the bibliography, online records, subject guides and organizations.</li>
+<li>[design] Taylor’s text is unchanged; only where it divides and the plate titles are new.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Seven more faces among the Tiger Stadium narrators', <<<'HTML'
 <ul>
-<li>On Saturday Night in Tiger Stadium, The Narrators now shows portraits of David Browndyke, John Hunter, Margaret Jameson, Roger Ogden, Thomas Ruffin and Cecil Taylor. They were on the old biography pages but had been left out, so these narrators showed only their names.</li>
-<li>No photo of Jesse Coates turned up in the old exhibition or the Louisiana Digital Library, so his entry shows the Chemical Engineering Building, now Jesse Coates Hall, from the University Archives, with a caption that says so.</li>
-<li>Nine narrators still have no picture. The old exhibition showed a tiger in their place; the Gumbo yearbooks are the likeliest place to find them.</li>
+<li>[content] On Saturday Night in Tiger Stadium, The Narrators now shows portraits of David Browndyke, John Hunter, Margaret Jameson, Roger Ogden, Thomas Ruffin and Cecil Taylor. They were on the old biography pages but had been left out, so these narrators showed only their names.</li>
+<li>[content] No photo of Jesse Coates turned up in the old exhibition or the Louisiana Digital Library, so his entry shows the Chemical Engineering Building, now Jesse Coates Hall, from the University Archives, with a caption that says so.</li>
+<li>[content] Nine narrators still have no picture. The old exhibition showed a tiger in their place; the Gumbo yearbooks are the likeliest place to find them.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A Lady in the South’s history, in six chapters', <<<'HTML'
 <ul>
-<li>The History gallery of A Lady in the South was one long essay with 21 photographs between its paragraphs. It is now a wall: six chapters, from Vocational education and the home to Living in the houses, each a text plate with a one-line summary, followed by its photographs.</li>
-<li>Open a chapter to read it, then step on through its photographs and into the next chapter, so the whole essay still reads in order. The photographs have short titles of their own, such as Pressure canning or Huey Long at Homecoming, 1933.</li>
-<li>About the Exhibition is a wall too: the two women interviewed, Dorothy Colvin Howell and A.B. Clark, as portraits that open their biographies, then In their words and Acknowledgments as text plates. It used to open on a small yearbook portrait blown up behind all of its text, which made the text hard to read.</li>
+<li>[design] The History gallery of A Lady in the South was one long essay with 21 photographs between its paragraphs. It is now a wall: six chapters, from Vocational education and the home to Living in the houses, each a text plate with a one-line summary, followed by its photographs.</li>
+<li>[design] Open a chapter to read it, then step on through its photographs and into the next chapter, so the whole essay still reads in order. The photographs have short titles of their own, such as Pressure canning or Huey Long at Homecoming, 1933.</li>
+<li>[design] About the Exhibition is a wall too: the two women interviewed, Dorothy Colvin Howell and A.B. Clark, as portraits that open their biographies, then In their words and Acknowledgments as text plates. It used to open on a small yearbook portrait blown up behind all of its text, which made the text hard to read.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: More walls, and a picture for every gallery', <<<'HTML'
 <ul>
-<li>Every exhibition gallery now opens on a picture. Where none was chosen, the first picture inside the gallery opens it; the eight galleries with no picture of their own, such as AVES’s Sources and Occult’s Index, were given one from their exhibition.</li>
-<li>More galleries hang as walls you can browse at a glance: six of AVES’s, Cooperative Extension’s Narrators, Integrating LSU’s The Nation, Lady in the South’s scrapbook and Tiger Stadium’s Lagniappe. Pictures that stand on their own in a gallery now hang on the wall too, each opening full screen.</li>
-<li>Tiger Stadium’s 33 narrators, one long page of text, are now a wall of portraits; each opens their life story. Narrators without a portrait hang as their name.</li>
-<li>Georgetown 272 and Cooperative Extension now open each speaker’s biography beside the clip, as Graphic Design does.</li>
+<li>[design] Every exhibition gallery now opens on a picture. Where none was chosen, the first picture inside the gallery opens it; the eight galleries with no picture of their own, such as AVES’s Sources and Occult’s Index, were given one from their exhibition.</li>
+<li>[design] More galleries hang as walls you can browse at a glance: six of AVES’s, Cooperative Extension’s Narrators, Integrating LSU’s The Nation, Lady in the South’s scrapbook and Tiger Stadium’s Lagniappe. Pictures that stand on their own in a gallery now hang on the wall too, each opening full screen.</li>
+<li>[design] Tiger Stadium’s 33 narrators, one long page of text, are now a wall of portraits; each opens their life story. Narrators without a portrait hang as their name.</li>
+<li>[design] Georgetown 272 and Cooperative Extension now open each speaker’s biography beside the clip, as Graphic Design does.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Free People of Color links back to its collections', <<<'HTML'
 <ul>
-<li>Each of the 60 collections in The Collections had a “View the collection online” link in 2015, lost when the old digital collection host shut down. 58 now have “In the Louisiana Digital Library”, which finds that collection’s scans in the project’s LDL collection; two items were never put online.</li>
-<li>Terminology ends again with its pointer to the encyclopedia entry on Creoles, now in 64 Parishes, the encyclopedia once called KnowLA.</li>
+<li>[content] Each of the 60 collections in The Collections had a “View the collection online” link in 2015, lost when the old digital collection host shut down. 58 now have “In the Louisiana Digital Library”, which finds that collection’s scans in the project’s LDL collection; two items were never put online.</li>
+<li>[content] Terminology ends again with its pointer to the encyclopedia entry on Creoles, now in 64 Parishes, the encyclopedia once called KnowLA.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Text plates and a reading view for exhibitions', <<<'HTML'
 <ul>
-<li>Exhibition walls can now hang text plates: a number and a short summary set large, like a pull quote, the same height as the pictures beside them, with the title and a reading time underneath. Free People of Color in Louisiana’s The Collections (one plate per partner library) and Terminology are the first, as walls of plates only.</li>
-<li>Entries with no picture open in a reading view: the plate fades back and the text gets a wide column in larger type, for reading at length.</li>
+<li>[feature] Exhibition walls can now hang text plates: a number and a short summary set large, like a pull quote, the same height as the pictures beside them, with the title and a reading time underneath. Free People of Color in Louisiana’s The Collections (one plate per partner library) and Terminology are the first, as walls of plates only.</li>
+<li>[feature] Entries with no picture open in a reading view: the plate fades back and the text gets a wide column in larger type, for reading at length.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Every Free People of Color gallery opens on a picture', <<<'HTML'
 <ul>
-<li>The Collections, Terminology and Resources had no lead picture. The Collections now opens on the sculptor Eugène Warburg’s 1851 sketch of a marble floor for St. Louis Cathedral, kin to his letter on the cover; Terminology on the page of the register, whose color column is what the glossary explains; Resources on the cover of Basile Barès’s carnival music of 1875, one of the old exhibition’s own pictures, now from Tulane’s copy.</li>
+<li>[content] The Collections, Terminology and Resources had no lead picture. The Collections now opens on the sculptor Eugène Warburg’s 1851 sketch of a marble floor for St. Louis Cathedral, kin to his letter on the cover; Terminology on the page of the register, whose color column is what the glossary explains; Resources on the cover of Basile Barès’s carnival music of 1875, one of the old exhibition’s own pictures, now from Tulane’s copy.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Free People of Color in Louisiana comes to v2', <<<'HTML'
 <ul>
-<li>The 2015 exhibition from the NEH project with the Louisiana State Museum, the New Orleans Public Library, The Historic New Orleans Collection and Tulane is built as a new exhibition page, not published yet: Michael Taylor’s history in seven chapters, the 60 collections by partner, Terminology, Resources and About the Project.</li>
-<li>The old pages had four small pictures. The new page has twelve, all from the project’s own collection in the Louisiana Digital Library, at full size: a receipt to Rose signed by Andrew Jackson, a mother’s petition to free her daughter, the register free people of color had to sign to stay in the state, a sheriff’s sale, the sculptor Eugène Warburg’s letter to Paris and more. Each caption links its record.</li>
-<li>Eight typos fixed and dead partner links replaced; curators can check every change in the Special Collections Exhibitions guide.</li>
+<li>[content] The 2015 exhibition from the NEH project with the Louisiana State Museum, the New Orleans Public Library, The Historic New Orleans Collection and Tulane is built as a new exhibition page, not published yet: Michael Taylor’s history in seven chapters, the 60 collections by partner, Terminology, Resources and About the Project.</li>
+<li>[content] The old pages had four small pictures. The new page has twelve, all from the project’s own collection in the Louisiana Digital Library, at full size: a receipt to Rose signed by Andrew Jackson, a mother’s petition to free her daughter, the register free people of color had to sign to stay in the state, a sheriff’s sale, the sculptor Eugène Warburg’s letter to Paris and more. Each caption links its record.</li>
+<li>[content] Eight typos fixed and dead partner links replaced; curators can check every change in the Special Collections Exhibitions guide.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: News and events steps aside when there is no news', <<<'HTML'
 <ul>
-<li>When nothing is scheduled at Hill, no blog post is from the last 30 days and no exhibition is on view, News and events now disappears from Special Collections instead of showing one lonely card. The opening screen’s numbers close up behind it.</li>
-<li>It comes back by itself within an hour of an event appearing in LibCal, a new blog post, or an exhibition’s On view dates starting. Nothing to switch on or off.</li>
+<li>[design] When nothing is scheduled at Hill, no blog post is from the last 30 days and no exhibition is on view, News and events now disappears from Special Collections instead of showing one lonely card. The opening screen’s numbers close up behind it.</li>
+<li>[design] It comes back by itself within an hour of an event appearing in LibCal, a new blog post, or an exhibition’s On view dates starting. Nothing to switch on or off.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Past newsletters kept on our own site', <<<'HTML'
 <ul>
-<li>The newsletter archive now keeps its own copy of every sent issue, pictures included, so past issues stay readable even if we stop using Constant Contact or a picture is deleted there. Drafts under review still come straight from Constant Contact.</li>
-<li>Newsletter review: notes no longer go missing when the section they name doesn’t match a headline exactly. A note finds its story despite differences in capitals or punctuation, or by the small label above it (“Oral history”) when only one story has that label; any other note stays in the Notes and thumbs list under the draft.</li>
-<li>Newsletter review: a note marked Changed now shows a check on a gold chip, so finished notes stand out at a glance. Kept as is shows an equals sign.</li>
+<li>[feature] The newsletter archive now keeps its own copy of every sent issue, pictures included, so past issues stay readable even if we stop using Constant Contact or a picture is deleted there. Drafts under review still come straight from Constant Contact.</li>
+<li>[fix] Newsletter review: notes no longer go missing when the section they name doesn’t match a headline exactly. A note finds its story despite differences in capitals or punctuation, or by the small label above it (“Oral history”) when only one story has that label; any other note stays in the Notes and thumbs list under the draft.</li>
+<li>[staff] Newsletter review: a note marked Changed now shows a check on a gold chip, so finished notes stand out at a glance. Kept as is shows an equals sign.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Special Collections exhibitions get their own guide and facts', <<<'HTML'
 <ul>
-<li>A new guide, <a href="/v2/guides/special-collections-exhibitions">Special Collections Exhibitions</a>, records how AVES, Audubon, Occult and the Union Art Gallery moved to the new site: what changed, what was corrected, and what curators still need to check. It also sets out proposals for AVES’s 43 biographies.</li>
-<li>In the exhibitions band, an exhibition without oral history clips now shows how many images it has and about how long it takes to read, instead of empty Clips and Listening.</li>
+<li>[staff] A new guide, <a href="/v2/guides/special-collections-exhibitions">Special Collections Exhibitions</a>, records how AVES, Audubon, Occult and the Union Art Gallery moved to the new site: what changed, what was corrected, and what curators still need to check. It also sets out proposals for AVES’s 43 biographies.</li>
+<li>[design] In the exhibitions band, an exhibition without oral history clips now shows how many images it has and about how long it takes to read, instead of empty Clips and Listening.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Press, in place of In the building', <<<'HTML'
 <ul>
-<li>The last fact in the exhibitions band is now Press: a Read the release link to the news post about the exhibition’s show at Hill. The treasure chest icon and the vague About the show link are gone.</li>
-<li>Occult, AVES, Integrating LSU and Georgetown 272 have their show dates on their posts, taken from the posts’ own text. Four others still need theirs confirmed.</li>
-<li>The facts row is tidier: every fact is now one small label over one value, all set the same way, with no smaller line underneath. Reading is labeled Est. reading, and Listening shows only the total.</li>
+<li>[content] The last fact in the exhibitions band is now Press: a Read the release link to the news post about the exhibition’s show at Hill. The treasure chest icon and the vague About the show link are gone.</li>
+<li>[content] Occult, AVES, Integrating LSU and Georgetown 272 have their show dates on their posts, taken from the posts’ own text. Four others still need theirs confirmed.</li>
+<li>[design] The facts row is tidier: every fact is now one small label over one value, all set the same way, with no smaller line underneath. Reading is labeled Est. reading, and Listening shows only the total.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Every exhibition cover gets its label', <<<'HTML'
 <ul>
-<li>Fourteen more exhibition covers now have the small museum-style label under their picture in the exhibitions band: who made it, what it is, when, and where it is held, taken from each exhibition’s own captions.</li>
-<li>Audubon’s label named the wrong plate. It now reads Carolina Parrot, plate 26, which is the picture actually shown.</li>
+<li>[content] Fourteen more exhibition covers now have the small museum-style label under their picture in the exhibitions band: who made it, what it is, when, and where it is held, taken from each exhibition’s own captions.</li>
+<li>[fix] Audubon’s label named the wrong plate. It now reads Carolina Parrot, plate 26, which is the picture actually shown.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Occult Science as one wall of books', <<<'HTML'
 <ul>
-<li>Occult Science’s eight short themed galleries are now one wall, The Objects: all 22 books side by side, grouped under their themes. Each opens full screen with its catalog record and commentary.</li>
-<li>Books shown with two pictures, such as a title page and a plate, now turn like pages instead of being laid over each other, and each page keeps its own caption.</li>
+<li>[design] Occult Science’s eight short themed galleries are now one wall, The Objects: all 22 books side by side, grouped under their themes. Each opens full screen with its catalog record and commentary.</li>
+<li>[design] Books shown with two pictures, such as a title page and a plate, now turn like pages instead of being laid over each other, and each page keeps its own caption.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Captions on the minimized player', <<<'HTML'
 <ul>
-<li>When an oral history clip is minimized with Keep listening, the player at the foot of the screen now shows captions, as the podcast player does: the words being heard, with the line before them above. A CC button beside Close turns them off and on, and the choice is remembered for the podcast too.</li>
-<li>The words being heard are in gold, as in the transcript. On large screens the captions show the two lines before them as well; phones and tablets show one, so the captions never cover much of the page.</li>
-<li>The Hide image button is gone from the clips, since Keep listening already lets you put the picture away and go on through the exhibition.</li>
+<li>[accessibility] When an oral history clip is minimized with Keep listening, the player at the foot of the screen now shows captions, as the podcast player does: the words being heard, with the line before them above. A CC button beside Close turns them off and on, and the choice is remembered for the podcast too.</li>
+<li>[accessibility] The words being heard are in gold, as in the transcript. On large screens the captions show the two lines before them as well; phones and tablets show one, so the captions never cover much of the page.</li>
+<li>[design] The Hide image button is gone from the clips, since Keep listening already lets you put the picture away and go on through the exhibition.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: The Showcase holds its shape on big screens', <<<'HTML'
 <ul>
-<li>On very wide screens, or zoomed far out, the exhibitions band on the Oral History page squeezed into a thin strip. It now keeps the same width as the rest of the page at any size, and lines up with the sections below it.</li>
+<li>[fix] On very wide screens, or zoomed far out, the exhibitions band on the Oral History page squeezed into a thin strip. It now keeps the same width as the rest of the page at any size, and lines up with the sections below it.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: The Showcase, newest first', <<<'HTML'
 <ul>
-<li>The exhibitions on the Oral History page now run from the newest, History of Graphic Design in South Louisiana (2019), to the oldest, Do Not Tear Up My Earth (2001).</li>
-<li>History of KLSU and History of Graphic Design now show their years, and the Mossville History Project links to the news post from when it went online.</li>
-<li>History of Graphic Design is now pictured by its poster, the designer Don Smith painting at a window, and the label under the picture says so: Don Smith in his studio, about 1961.</li>
+<li>[content] The exhibitions on the Oral History page now run from the newest, History of Graphic Design in South Louisiana (2019), to the oldest, Do Not Tear Up My Earth (2001).</li>
+<li>[content] History of KLSU and History of Graphic Design now show their years, and the Mossville History Project links to the news post from when it went online.</li>
+<li>[content] History of Graphic Design is now pictured by its poster, the designer Don Smith painting at a window, and the label under the picture says so: Don Smith in his studio, about 1961.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Biographies open beside the gallery', <<<'HTML'
 <ul>
-<li>In exhibitions, a long biography is now a short card: when the person lived, their role, two sentences on who they were, and a Read the biography button that says how long it is. Their books and plates now sit right under the card instead of below a long page of text.</li>
-<li>Read the biography opens the whole life in a panel beside the gallery (a sheet from the bottom on phones), so the exhibition stays in view. Previous and Next move through the gallery’s people, and a citation shows its source right there under the paragraph.</li>
-<li>Each entry has two new optional fields, Summary and Role. Until a summary is written, the card shows the biography’s first sentence in italics, which marks the cards that still need one.</li>
-<li>All 42 people in AVES now have their two-sentence summary and role on their card, drafted from their own biographies for curators to review. A missing space in Hernández’s biography is fixed.</li>
+<li>[feature] In exhibitions, a long biography is now a short card: when the person lived, their role, two sentences on who they were, and a Read the biography button that says how long it is. Their books and plates now sit right under the card instead of below a long page of text.</li>
+<li>[feature] Read the biography opens the whole life in a panel beside the gallery (a sheet from the bottom on phones), so the exhibition stays in view. Previous and Next move through the gallery’s people, and a citation shows its source right there under the paragraph.</li>
+<li>[staff] Each entry has two new optional fields, Summary and Role. Until a summary is written, the card shows the biography’s first sentence in italics, which marks the cards that still need one.</li>
+<li>[content] All 42 people in AVES now have their two-sentence summary and role on their card, drafted from their own biographies for curators to review. A missing space in Hernández’s biography is fixed.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: AVES hung as walls, long texts folded', <<<'HTML'
 <ul>
-<li>AVES was one very long scroll, every essay and biography open. Its four chapters of people (Collecting by Individuals, Museum Men, Collecting by Museums and Life Histories) are now walls: the chapter’s essay at the top, folded with Read more, then a tile for each person that opens their life full screen. People and Places and Modern Fieldwork are walls of their photographs, each with a short title.</li>
-<li>A person with no portrait gets a name tile: their name set large on a plain plate, with when they lived and their role, so every person has a place on the wall.</li>
-<li>In every exhibition, a long opening essay now folds at the foot of its first screen with Read more, and so does any long text in a gallery. Sources shows its first twelve, with Show all 177 sources; a citation still takes you straight to its source.</li>
-<li>Biographies, a typed list of names, is now a timeline of the lives in the order they were born, each name opening its biography. Life dates move out of the headings into each entry’s Date, so links to the old addresses still work.</li>
-<li>Most people in AVES are shown by a plate from their own book, which read like a portrait of them. Each of those tiles now says which book it comes from (“from Birds of Jamaica”) under the person’s name, taken from the picture’s caption. Alt text in AVES now spells color the American way.</li>
-<li>A wall’s line of facts (“10 entries”) no longer ends in a Contents button, which read as the contents of those entries. The exhibition’s contents are still a click away in the rail.</li>
+<li>[design] AVES was one very long scroll, every essay and biography open. Its four chapters of people (Collecting by Individuals, Museum Men, Collecting by Museums and Life Histories) are now walls: the chapter’s essay at the top, folded with Read more, then a tile for each person that opens their life full screen. People and Places and Modern Fieldwork are walls of their photographs, each with a short title.</li>
+<li>[design] A person with no portrait gets a name tile: their name set large on a plain plate, with when they lived and their role, so every person has a place on the wall.</li>
+<li>[feature] In every exhibition, a long opening essay now folds at the foot of its first screen with Read more, and so does any long text in a gallery. Sources shows its first twelve, with Show all 177 sources; a citation still takes you straight to its source.</li>
+<li>[design] Biographies, a typed list of names, is now a timeline of the lives in the order they were born, each name opening its biography. Life dates move out of the headings into each entry’s Date, so links to the old addresses still work.</li>
+<li>[design] Most people in AVES are shown by a plate from their own book, which read like a portrait of them. Each of those tiles now says which book it comes from (“from Birds of Jamaica”) under the person’s name, taken from the picture’s caption. Alt text in AVES now spells color the American way.</li>
+<li>[design] A wall’s line of facts (“10 entries”) no longer ends in a Contents button, which read as the contents of those entries. The exhibition’s contents are still a click away in the rail.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: The podcast captions, proofread', <<<'HTML'
 <ul>
-<li>We read every What Endures caption against what was being said and fixed nearly 500 words the computer misheard: names like Tureaud, Pitchenik and the Houma, places like the Atchafalaya Basin and West Feliciana, and words that sounded alike but made no sense in the sentence.</li>
+<li>[accessibility] We read every What Endures caption against what was being said and fixed nearly 500 words the computer misheard: names like Tureaud, Pitchenik and the Houma, places like the Atchafalaya Basin and West Feliciana, and words that sounded alike but made no sense in the sentence.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: A clip’s biography behind a button', <<<'HTML'
 <ul>
-<li>When an oral history clip opens, the speaker’s biography no longer fills the space above the recording and its transcript. The minimized player now starts with Play, then the speaker’s name over the clip’s title, then the controls, with the button that opens the clip again right above Close; the volume slider is left to the full view. The speaker’s name now heads the recording, over who interviewed them; click the name (it has a + after it) for their biography, and the + turns to × while it’s open. The panel has fewer lines, and the caption sits right under the title.</li>
-<li>On computers, the biography opens in a second panel beside the transcript, so you can read about the speaker while the clip plays. On phones and tablets it takes the screen, with Back to the clip to return. Moving to the next clip shows its speaker’s biography.</li>
+<li>[design] When an oral history clip opens, the speaker’s biography no longer fills the space above the recording and its transcript. The minimized player now starts with Play, then the speaker’s name over the clip’s title, then the controls, with the button that opens the clip again right above Close; the volume slider is left to the full view. The speaker’s name now heads the recording, over who interviewed them; click the name (it has a + after it) for their biography, and the + turns to × while it’s open. The panel has fewer lines, and the caption sits right under the title.</li>
+<li>[design] On computers, the biography opens in a second panel beside the transcript, so you can read about the speaker while the clip plays. On phones and tablets it takes the screen, with Back to the clip to return. Moving to the next clip shows its speaker’s biography.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: No sideways scrolling on exhibition pages', <<<'HTML'
 <ul>
-<li>On phones, the AVES exhibition could be pushed sideways, and the bottom bar seemed to run off the screen. Two things caused it: web addresses typed out in full in the citations, and the word “Acknowledgments” at the big title size. Long addresses now wrap onto the next line, and a very long word in a gallery title breaks with a hyphen when it doesn’t fit, so on computers it no longer runs off its band onto the picture either.</li>
+<li>[fix] On phones, the AVES exhibition could be pushed sideways, and the bottom bar seemed to run off the screen. Two things caused it: web addresses typed out in full in the citations, and the word “Acknowledgments” at the big title size. Long addresses now wrap onto the next line, and a very long word in a gallery title breaks with a hyphen when it doesn’t fit, so on computers it no longer runs off its band onto the picture either.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Graphic Design says what each clip is', <<<'HTML'
 <ul>
-<li>At the end of every exhibition, the exhibitions now appear the way they do on the Oral History page: one at a time with its summary, the next ones beside it, and arrows to browse. It opens on the exhibition you just read, so Next takes you to the next one. Its button says “Back to the start” and takes you up to the cover. The “← Oral History” link under the band is now a quiet link with more room above it, so it reads as the way out rather than another button. Under them, a “← Oral History” button goes back.</li>
-<li>The list of exhibitions under an exhibition’s title in the breadcrumb now looks like the table of contents: small capitals in the typewriter face, each with its year in gold, the one you are on in bold. A long title that wraps to two lines now keeps its room instead of crowding the row below.</li>
-<li>On History of Graphic Design in South Louisiana, every tile on the wall showed the speaker’s name twice. Each now reads like Mossville’s: what the clip is about (“Failing every subject except art”) over who is speaking (Kenny Harrison).</li>
-<li>Each clip opens with the short summary the old site had in its menu, and the wall opens with two sentences on who the ten speakers are, in place of a blown-up, mostly blank letterhead.</li>
-<li>The Biography button now carries the speaker’s name, and About the Project gets a picture: the cover of a 1968 brochure of New Orleans graphic artists, shown whole at its own size.</li>
-<li>The cover photo, Don Smith painting by a window, is small, and blown up to fill the screen it looked blurry. A new “Frame the cover” checkbox on exhibitions shows the photo whole, at its own size, over a soft blurred wash of itself. It is off unless ticked, so it only changes Graphic Design for now.</li>
-<li>Most of these clips run a minute or two, so each one now opens with its speaker’s biography beside the transcript. A new “Open biographies with each clip” checkbox on exhibitions turns this on. It only happens on a computer screen; on a phone the biography would cover the clip, so it stays behind the speaker’s name. Close it once and it stays closed.</li>
-<li>About the Project now opens on the 1968 brochure cover as a full-screen background behind its heading, and the poster at the end of the page is gone, since it is already the exhibition’s cover. With a biography open, the clip’s picture now moves aside to sit whole beside it instead of under it; the speaker’s name in the biography lines up with the clip’s title beside it, in the same type; and the opening text over the wall of interviews lines up with the wall’s right edge on wide screens.</li>
+<li>[feature] At the end of every exhibition, the exhibitions now appear the way they do on the Oral History page: one at a time with its summary, the next ones beside it, and arrows to browse. It opens on the exhibition you just read, so Next takes you to the next one. Its button says “Back to the start” and takes you up to the cover. The “← Oral History” link under the band is now a quiet link with more room above it, so it reads as the way out rather than another button. Under them, a “← Oral History” button goes back.</li>
+<li>[design] The list of exhibitions under an exhibition’s title in the breadcrumb now looks like the table of contents: small capitals in the typewriter face, each with its year in gold, the one you are on in bold. A long title that wraps to two lines now keeps its room instead of crowding the row below.</li>
+<li>[fix] On History of Graphic Design in South Louisiana, every tile on the wall showed the speaker’s name twice. Each now reads like Mossville’s: what the clip is about (“Failing every subject except art”) over who is speaking (Kenny Harrison).</li>
+<li>[content] Each clip opens with the short summary the old site had in its menu, and the wall opens with two sentences on who the ten speakers are, in place of a blown-up, mostly blank letterhead.</li>
+<li>[content] The Biography button now carries the speaker’s name, and About the Project gets a picture: the cover of a 1968 brochure of New Orleans graphic artists, shown whole at its own size.</li>
+<li>[feature] The cover photo, Don Smith painting by a window, is small, and blown up to fill the screen it looked blurry. A new “Frame the cover” checkbox on exhibitions shows the photo whole, at its own size, over a soft blurred wash of itself. It is off unless ticked, so it only changes Graphic Design for now.</li>
+<li>[feature] Most of these clips run a minute or two, so each one now opens with its speaker’s biography beside the transcript. A new “Open biographies with each clip” checkbox on exhibitions turns this on. It only happens on a computer screen; on a phone the biography would cover the clip, so it stays behind the speaker’s name. Close it once and it stays closed.</li>
+<li>[design] About the Project now opens on the 1968 brochure cover as a full-screen background behind its heading, and the poster at the end of the page is gone, since it is already the exhibition’s cover. With a biography open, the clip’s picture now moves aside to sit whole beside it instead of under it; the speaker’s name in the biography lines up with the clip’s title beside it, in the same type; and the opening text over the wall of interviews lines up with the wall’s right edge on wide screens.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: History of KLSU, a logo for each call sign', <<<'HTML'
 <ul>
-<li>On History of KLSU, each of the five galleries now opens with its station’s logo over its title, as the old exhibition did: KFGC’s typewriter letters, WJBO, the dot-matrix WLSU, WPRG’s “fm 107 stereo” and the boxed 91.1 KLSU. Each was redrawn from the old site’s small images, without the dates printed on them, so it stays sharp at any size and takes the page’s colors.</li>
-<li>The gallery titles now use the years on those logos: KFGC, 1915–1926; WJBO, 1936–1947; WLSU, 1947–1957, 1965–1979; WPRG, 1979–1983; KLSU, 1983–present.</li>
-<li>Any exhibition can do the same: galleries have a new optional Mark field for a one-color logo, shown where a gallery opens on its picture.</li>
+<li>[design] On History of KLSU, each of the five galleries now opens with its station’s logo over its title, as the old exhibition did: KFGC’s typewriter letters, WJBO, the dot-matrix WLSU, WPRG’s “fm 107 stereo” and the boxed 91.1 KLSU. Each was redrawn from the old site’s small images, without the dates printed on them, so it stays sharp at any size and takes the page’s colors.</li>
+<li>[content] The gallery titles now use the years on those logos: KFGC, 1915–1926; WJBO, 1936–1947; WLSU, 1947–1957, 1965–1979; WPRG, 1979–1983; KLSU, 1983–present.</li>
+<li>[feature] Any exhibition can do the same: galleries have a new optional Mark field for a one-color logo, shown where a gallery opens on its picture.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Audubon’s Suggested Reading hangs as a wall', <<<'HTML'
 <ul>
-<li>Suggested Reading on the Audubon exhibition now opens like the other walls: the white ibis full screen with the title, “20 books · 5 articles” and the note on the catalog, then the covers hung on the page color under Selected works and Fiction, each with its citation under it.</li>
-<li>Before, the covers sat over the ibis picture, where the citations faded into it. Any gallery made only of reading lists can be a wall the same way, by setting its Display to Wall.</li>
+<li>[design] Suggested Reading on the Audubon exhibition now opens like the other walls: the white ibis full screen with the title, “20 books · 5 articles” and the note on the catalog, then the covers hung on the page color under Selected works and Fiction, each with its citation under it.</li>
+<li>[feature] Before, the covers sat over the ibis picture, where the citations faded into it. Any gallery made only of reading lists can be a wall the same way, by setting its Display to Wall.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Sugar at LSU comes to v2', <<<'HTML'
 <ul>
-<li>Sugar at LSU: A Chronology, the 1995 exhibition for two hundred years of Louisiana sugar, is drafted as an unpublished v2 exhibition: seven galleries from the Introduction to Today and Tomorrow, Also on Display and About the Exhibition, every one a wall with a lead picture.</li>
-<li>Each of the thirteen cases’ essays hangs as a text plate with a short summary and a list of the case’s other items, followed by its pictures.</li>
-<li>Ten pictures are new or sharper copies from the Louisiana Digital Library and the Special Collections drive, among them the 1905 photograph of the first sugar kettle on the cover, the Audubon Sugar Factory in 1926 and a Mugnier glass negative of the New Orleans levee and refinery.</li>
+<li>[content] Sugar at LSU: A Chronology, the 1995 exhibition for two hundred years of Louisiana sugar, is drafted as an unpublished v2 exhibition: seven galleries from the Introduction to Today and Tomorrow, Also on Display and About the Exhibition, every one a wall with a lead picture.</li>
+<li>[content] Each of the thirteen cases’ essays hangs as a text plate with a short summary and a list of the case’s other items, followed by its pictures.</li>
+<li>[content] Ten pictures are new or sharper copies from the Louisiana Digital Library and the Special Collections drive, among them the 1905 photograph of the first sugar kettle on the cover, the Audubon Sugar Factory in 1926 and a Mugnier glass negative of the New Orleans levee and refinery.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: New from Old Natchez comes to v2', <<<'HTML'
 <ul>
-<li>New from Old Natchez, the 2002 exhibition of manuscripts about Natchez that Special Collections had just acquired, is drafted as an unpublished v2 exhibition: an Introduction, a gallery for each of the eight collections and About the Exhibition, every one a wall with a lead picture.</li>
-<li>Each letter or ledger hangs as one tile you can page through, with its note and, where the old site had one, a typed transcription. Each collection opens with short text plates on the family and the papers.</li>
-<li>The pictures are the exhibition’s own 2002 scans, found on the Special Collections drive at about twice the old size, and two letters come whole from the Louisiana Digital Library. The cover is a 1913 photograph of a river baptism at Natchez from a family scrapbook.</li>
+<li>[content] New from Old Natchez, the 2002 exhibition of manuscripts about Natchez that Special Collections had just acquired, is drafted as an unpublished v2 exhibition: an Introduction, a gallery for each of the eight collections and About the Exhibition, every one a wall with a lead picture.</li>
+<li>[content] Each letter or ledger hangs as one tile you can page through, with its note and, where the old site had one, a typed transcription. Each collection opens with short text plates on the family and the papers.</li>
+<li>[content] The pictures are the exhibition’s own 2002 scans, found on the Special Collections drive at about twice the old size, and two letters come whole from the Louisiana Digital Library. The cover is a 1913 photograph of a river baptism at Natchez from a family scrapbook.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Made in America, the fall 2026 exhibition, comes to v2', <<<'HTML'
 <ul>
-<li>Made in America: Selected Imprints from 1776–1826, the exhibition in Hill Memorial Library this fall for the nation’s 250th anniversary, is built as a v2 exhibition, not published yet. Its old page was only an announcement; the new one carries the exhibition’s own panels: the introduction, Thomas Paine, Benjamin Franklin, and the printers Isaiah Thomas, Mathew Carey and Benjamin Levy.</li>
-<li>Four galleries, each a wall that opens on a picture: Introduction, Printing and Printers, Louisiana, and Natural History and Science. The panel text hangs as text plates between the books, maps, prints and newspapers on display.</li>
-<li>All 28 pictures are the Digitization Lab’s new scans made for the exhibition, from Darby’s 1816 map of Louisiana to Wilson’s blue jay and Franklin’s chart of the Gulf Stream.</li>
+<li>[content] Made in America: Selected Imprints from 1776–1826, the exhibition in Hill Memorial Library this fall for the nation’s 250th anniversary, is built as a v2 exhibition, not published yet. Its old page was only an announcement; the new one carries the exhibition’s own panels: the introduction, Thomas Paine, Benjamin Franklin, and the printers Isaiah Thomas, Mathew Carey and Benjamin Levy.</li>
+<li>[content] Four galleries, each a wall that opens on a picture: Introduction, Printing and Printers, Louisiana, and Natural History and Science. The panel text hangs as text plates between the books, maps, prints and newspapers on display.</li>
+<li>[content] All 28 pictures are the Digitization Lab’s new scans made for the exhibition, from Darby’s 1816 map of Louisiana to Wilson’s blue jay and Franklin’s chart of the Gulf Stream.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: From Red Stick to River Capital comes to v2', <<<'HTML'
 <ul>
-<li>The 1999 Hill Memorial Library exhibition on three centuries of Baton Rouge history has a v2 page at /v2/special/exhibitions/brhistory, not published yet: fourteen galleries, each a wall that opens on a full-screen photograph.</li>
-<li>The long texts are cut into short plates between the pictures, and each case ends with a plate listing everything that was in it in 1999.</li>
-<li>Most pictures are now the Louisiana Digital Library’s full-size scans (Andrew D. Lytle’s photographs, postcards, University Archives) in place of the old 300-pixel images. The corrections and each picture’s source are in the Special Collections Exhibitions guide.</li>
+<li>[content] The 1999 Hill Memorial Library exhibition on three centuries of Baton Rouge history has a v2 page at /v2/special/exhibitions/brhistory, not published yet: fourteen galleries, each a wall that opens on a full-screen photograph.</li>
+<li>[content] The long texts are cut into short plates between the pictures, and each case ends with a plate listing everything that was in it in 1999.</li>
+<li>[content] Most pictures are now the Louisiana Digital Library’s full-size scans (Andrew D. Lytle’s photographs, postcards, University Archives) in place of the old 300-pixel images. The corrections and each picture’s source are in the Special Collections Exhibitions guide.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Blue and Gray for Boys and Girls comes to v2', <<<'HTML'
 <ul>
-<li>Blue and Gray for Boys and Girls, Special Collections’ exhibition of Civil War books for young people from the Michael Lehman Williamson Collection, is rebuilt as a v2 exhibition, not published yet: an introduction, twelve cases from 1860 to 2001, author profiles and links, every one a wall with a picture to open it.</li>
-<li>Each case hangs its essay as a text plate beside the covers and illustrations of its books, with the photograph of the case as it was shown. A third of the old pages no longer opened, so their text was recovered from the exhibition’s own label files.</li>
-<li>The pictures are new: the exhibition’s 2012 scans of the books, far sharper than the old pages’ small photographs.</li>
+<li>[content] Blue and Gray for Boys and Girls, Special Collections’ exhibition of Civil War books for young people from the Michael Lehman Williamson Collection, is rebuilt as a v2 exhibition, not published yet: an introduction, twelve cases from 1860 to 2001, author profiles and links, every one a wall with a picture to open it.</li>
+<li>[content] Each case hangs its essay as a text plate beside the covers and illustrations of its books, with the photograph of the case as it was shown. A third of the old pages no longer opened, so their text was recovered from the exhibition’s own label files.</li>
+<li>[content] The pictures are new: the exhibition’s 2012 scans of the books, far sharper than the old pages’ small photographs.</li>
 </ul>
 HTML),
   $text('Fri Nov 20: Louisiana for Bibliophiles comes to v2', <<<'HTML'
 <ul>
-<li>Louisiana for Bibliophiles, the 2011 Hill Memorial Library exhibition on the history of reading in Louisiana, is rebuilt as a v2 exhibition, not published yet: seven galleries from early libraries to Camp Claiborne, and About the Exhibition with its index, every one a wall with a picture to open it.</li>
-<li>The essays are cut into short text plates hung before the books, letters and photographs they describe; books shown in several pages page through in one tile, and the index links to the galleries.</li>
-<li>Most pictures are new copies from the exhibition’s 2011 scans, two and a half times the old pages’ size. The corrections and each picture’s source are in the Special Collections Exhibitions guide.</li>
+<li>[content] Louisiana for Bibliophiles, the 2011 Hill Memorial Library exhibition on the history of reading in Louisiana, is rebuilt as a v2 exhibition, not published yet: seven galleries from early libraries to Camp Claiborne, and About the Exhibition with its index, every one a wall with a picture to open it.</li>
+<li>[content] The essays are cut into short text plates hung before the books, letters and photographs they describe; books shown in several pages page through in one tile, and the index links to the galleries.</li>
+<li>[content] Most pictures are new copies from the exhibition’s 2011 scans, two and a half times the old pages’ size. The corrections and each picture’s source are in the Special Collections Exhibitions guide.</li>
 </ul>
 HTML),
   $text('Tue Dec 1: Combined Search feedback', <<<'HTML'
 <ul>
-<li>Combined Search acted on the first staff feedback: quoted phrases now find their exact words in finding aids, oral histories and library pages; Request to view opens in a new tab; and Vault copies can no longer be requested.</li>
-<li>Results found by a phrase now highlight the phrase itself and show the passage where it appears.</li>
-<li>Special Collections Guides now includes every guide filed under Special Collections on the guides site, so the Book Arts Collection guide comes up without needing a tag.</li>
+<li>[fix] Combined Search acted on the first staff feedback: quoted phrases now find their exact words in finding aids, oral histories and library pages; Request to view opens in a new tab; and Vault copies can no longer be requested.</li>
+<li>[design] Results found by a phrase now highlight the phrase itself and show the passage where it appears.</li>
+<li>[content] Special Collections Guides now includes every guide filed under Special Collections on the guides site, so the Book Arts Collection guide comes up without needing a tag.</li>
 </ul>
 HTML),
   $text('Mon Dec 1: Reach out stays on the page', <<<'HTML'
 <ul>
-<li>On the Oral History homepage, “Reach out” in the Quick Start now opens the Ask us tab and highlights the question form, as it does on Special Collections, instead of sending you to the AskUs site.</li>
-<li>“Listen at Hill” now says Reading Room instead of Room 201.</li>
+<li>[design] On the Oral History homepage, “Reach out” in the Quick Start now opens the Ask us tab and highlights the question form, as it does on Special Collections, instead of sending you to the AskUs site.</li>
+<li>[content] “Listen at Hill” now says Reading Room instead of Room 201.</li>
 </ul>
 HTML),
   $text('Mon Dec 1: Reading Room throughout', <<<'HTML'
 <ul>
-<li>The Oral History homepage now says the Reading Room at Hill everywhere it mentions where to listen or meet for a consultation (it said Room 201 in two places).</li>
+<li>[content] The Oral History homepage now says the Reading Room at Hill everywhere it mentions where to listen or meet for a consultation (it said Room 201 in two places).</li>
 </ul>
 HTML),
   $text('Tue Dec 1: Hill on the campus map', <<<'HTML'
 <ul>
-<li>The Special Collections homepage now opens its right-hand column with a small campus map, “Find us: Hill Memorial”: Hill drawn from the outside in gold among Allen, Peabody, Main Library, the Quad and the Campus Mounds, in the same style as the Oral History floor map. It links down to Hours and directions.</li>
-<li>The map is made from OpenStreetMap data, credited under Hours and directions.</li>
+<li>[feature] The Special Collections homepage now opens its right-hand column with a small campus map, “Find us: Hill Memorial”: Hill drawn from the outside in gold among Allen, Peabody, Main Library, the Quad and the Campus Mounds, in the same style as the Oral History floor map. It links down to Hours and directions.</li>
+<li>[content] The map is made from OpenStreetMap data, credited under Hours and directions.</li>
 </ul>
 HTML),
   $text('Mon Dec 1: Special Collections in the Oral History footer', <<<'HTML'
 <ul>
-<li>The footer on Oral History pages now lists Special Collections under “Also at LSU Libraries,” above the Main Library, each with today’s hours.</li>
+<li>[feature] The footer on Oral History pages now lists Special Collections under “Also at LSU Libraries,” above the Main Library, each with today’s hours.</li>
 </ul>
 HTML),
   $text('Mon Dec 1: Oral History and University Archives in the Special Collections footer', <<<'HTML'
 <ul>
-<li>The footer on Special Collections pages now lists the Williams Center for Oral History beside the Main Library, and links to University Archives and the Quiet Study room in place of the reading room policies, all library hours and the Audubon exhibition.</li>
+<li>[feature] The footer on Special Collections pages now lists the Williams Center for Oral History beside the Main Library, and links to University Archives and the Quiet Study room in place of the reading room policies, all library hours and the Audubon exhibition.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: What Endures episodes on phones', <<<'HTML'
 <ul>
-<li>On phones, the What Endures episode list on the Oral History home page squeezed each title into a narrow strip with the play button over it. The episode numbers are back, so each row reads number, title and date, then play, as it does on larger screens.</li>
-<li>The podcast player’s captions show the words being spoken in gold. In the transcript, everything heard so far turns gold as the voice goes and the rest stays gray, as in the exhibition oral history clips.</li>
-<li>In an oral history’s full view, the photo’s caption now sits under the photo on larger screens, so the title leads straight into the recording. On phones, where the transcript covers the photo, it stays under the title.</li>
-<li>Woven Louisiana History’s two interviews now light up their transcripts in gold as they play, like the other oral history exhibitions. They had no timing files.</li>
-<li>In the Keep listening bar for oral history clips, the Expand button sat on top of Close while captions showed, so the two looked like one broken button. Expand now sits in the corner of the captions, just above Close.</li>
+<li>[fix] On phones, the What Endures episode list on the Oral History home page squeezed each title into a narrow strip with the play button over it. The episode numbers are back, so each row reads number, title and date, then play, as it does on larger screens.</li>
+<li>[design] The podcast player’s captions show the words being spoken in gold. In the transcript, everything heard so far turns gold as the voice goes and the rest stays gray, as in the exhibition oral history clips.</li>
+<li>[design] In an oral history’s full view, the photo’s caption now sits under the photo on larger screens, so the title leads straight into the recording. On phones, where the transcript covers the photo, it stays under the title.</li>
+<li>[accessibility] Woven Louisiana History’s two interviews now light up their transcripts in gold as they play, like the other oral history exhibitions. They had no timing files.</li>
+<li>[fix] In the Keep listening bar for oral history clips, the Expand button sat on top of Close while captions showed, so the two looked like one broken button. Expand now sits in the corner of the captions, just above Close.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Clearer headings on Special Collections', <<<'HTML'
 <ul>
-<li>On the Special Collections homepage, two headings that only screen readers use skipped a level: the search box’s heading came straight after the page title one level too deep, and “This week” in Hours and directions was two levels under its section. Both now sit one level down, so the page reads as a clean outline. Nothing changes on screen.</li>
+<li>[accessibility] On the Special Collections homepage, two headings that only screen readers use skipped a level: the search box’s heading came straight after the page title one level too deep, and “This week” in Hours and directions was two levels under its section. Both now sit one level down, so the page reads as a clean outline. Nothing changes on screen.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Exhibition pictures load when you reach them', <<<'HTML'
 <ul>
-<li>The exhibitions carousel near the foot of the Special Collections and Oral History homepages now loads its pictures as you scroll to it, instead of with the top of the page, so the page’s first picture loads sooner. The carousel looks the same. The Exhibitions page, where the carousel is the first thing you see, still loads its first picture right away.</li>
+<li>[performance] The exhibitions carousel near the foot of the Special Collections and Oral History homepages now loads its pictures as you scroll to it, instead of with the top of the page, so the page’s first picture loads sooner. The carousel looks the same. The Exhibitions page, where the carousel is the first thing you see, still loads its first picture right away.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Special Collections “Find us” map on phones', <<<'HTML'
 <ul>
-<li>On phones, the Special Collections homepage’s campus map sat on top of the building photo, so the photo’s windows and railings ran through the map’s lines. The photo now ends at the search box, and the map sits on a solid band the full width of the screen, with Hill Memorial in gold and the street names larger. The photo fades gently into the band, with no line where it ends, and the map’s title sits on the solid band with room above it.</li>
-<li>The four “On this page” links under the map are gone on phones. The Contents button and the Contents menu at the top of the page already lead to the same places. The Research, Study and Ask us tabs now come right after the map, about a third of a screen sooner. Tablets and computers keep the links.</li>
+<li>[fix] On phones, the Special Collections homepage’s campus map sat on top of the building photo, so the photo’s windows and railings ran through the map’s lines. The photo now ends at the search box, and the map sits on a solid band the full width of the screen, with Hill Memorial in gold and the street names larger. The photo fades gently into the band, with no line where it ends, and the map’s title sits on the solid band with room above it.</li>
+<li>[design] The four “On this page” links under the map are gone on phones. The Contents button and the Contents menu at the top of the page already lead to the same places. The Research, Study and Ask us tabs now come right after the map, about a third of a screen sooner. Tablets and computers keep the links.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Matching arrows in the exhibitions carousel', <<<'HTML'
 <ul>
-<li>In the exhibitions carousel, the arrow on the Enter button was smaller and heavier than the Previous and Next arrows beside it. All three now use the same drawing at the same size, so the row reads as one set. This shows on the Exhibitions page, at the foot of the Special Collections and Oral History homepages, and at the end of each exhibition.</li>
+<li>[design] In the exhibitions carousel, the arrow on the Enter button was smaller and heavier than the Previous and Next arrows beside it. All three now use the same drawing at the same size, so the row reads as one set. This shows on the Exhibitions page, at the foot of the Special Collections and Oral History homepages, and at the end of each exhibition.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faculty Fellows on Special Collections', <<<'HTML'
 <ul>
-<li>The Special Collections homepage has a new Faculty Fellows section, after Written at Hill. It works like the exhibitions carousel: each fellow is a card in their cohort’s color showing their course, and beside it their name, department, project, the number of classes taught, and the archivists and curators they worked with. Where the students’ work or the collection is online, a button goes to it.</li>
-<li>A row of years above it starts on the current cohort and shows earlier ones with one click. A Gallery / List switch, like the grid and list buttons on the homepage, lists every fellow in one table, where a year narrows the list and a name opens that fellow’s card.</li>
-<li>Fellows are kept in one file in the theme, so a new cohort needs no page editing. The style guide shows the section too.</li>
+<li>[feature] The Special Collections homepage has a new Faculty Fellows section, after Written at Hill. It works like the exhibitions carousel: each fellow is a card in their cohort’s color showing their course, and beside it their name, department, project, the number of classes taught, and the archivists and curators they worked with. Where the students’ work or the collection is online, a button goes to it.</li>
+<li>[feature] A row of years above it starts on the current cohort and shows earlier ones with one click. A Gallery / List switch, like the grid and list buttons on the homepage, lists every fellow in one table, where a year narrows the list and a name opens that fellow’s card.</li>
+<li>[staff] Fellows are kept in one file in the theme, so a new cohort needs no page editing. The style guide shows the section too.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faculty Fellows, in order and introduced', <<<'HTML'
 <ul>
-<li>Within each cohort, fellows are now listed by last name, then first name, in the cards and in the list.</li>
-<li>The Previous and Next arrows now sit under the fellow’s name and stay in the same place as you browse, whether or not a fellow has a button. The button, when there is one, sits under the cards on the right.</li>
-<li>A short introduction above the cohorts says what the Faculty Fellows program is. It is the section’s Lede, so it can be edited on the page like any other section’s.</li>
+<li>[design] Within each cohort, fellows are now listed by last name, then first name, in the cards and in the list.</li>
+<li>[design] The Previous and Next arrows now sit under the fellow’s name and stay in the same place as you browse, whether or not a fellow has a button. The button, when there is one, sits under the cards on the right.</li>
+<li>[content] A short introduction above the cohorts says what the Faculty Fellows program is. It is the section’s Lede, so it can be edited on the page like any other section’s.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: The Faculty Fellows program’s own card', <<<'HTML'
 <ul>
-<li>The Faculty Fellows section now opens on a card for the program itself, before the current fellows: what the fellowship is and who it is for, whether applications are open, when they open next (or the deadline while open), and whom to contact. Its card shows how many fellows there have been since 2023.</li>
-<li>While applications are open, its button is Apply; while closed, it links to the full description of the fellowship. Right now applications are closed and reopen in spring 2027, as the Special Collections page says.</li>
-<li>The introduction that sat above the years moved into this card, in a shorter version that fits.</li>
+<li>[feature] The Faculty Fellows section now opens on a card for the program itself, before the current fellows: what the fellowship is and who it is for, whether applications are open, when they open next (or the deadline while open), and whom to contact. Its card shows how many fellows there have been since 2023.</li>
+<li>[feature] While applications are open, its button is Apply; while closed, it links to the full description of the fellowship. Right now applications are closed and reopen in spring 2027, as the Special Collections page says.</li>
+<li>[content] The introduction that sat above the years moved into this card, in a shorter version that fits.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: A Faculty Fellowship guide', <<<'HTML'
 <ul>
-<li>The Faculty Fellowship has a new guide page, ready for review: what the fellowship is, how the year goes from applying in spring to teaching the course, what fellows receive, how to apply, every past fellow by cohort, and common questions.</li>
-<li>Whether applications are open, when they reopen, whom to contact, and the fellows themselves come from the same file as the Special Collections homepage, so the guide never falls out of date.</li>
-<li>Once it is published, “Read about the fellowship” on the homepage goes to it, and the older program page is retired: its address opens the guide instead.</li>
+<li>[feature] The Faculty Fellowship has a new guide page, ready for review: what the fellowship is, how the year goes from applying in spring to teaching the course, what fellows receive, how to apply, every past fellow by cohort, and common questions.</li>
+<li>[staff] Whether applications are open, when they reopen, whom to contact, and the fellows themselves come from the same file as the Special Collections homepage, so the guide never falls out of date.</li>
+<li>[design] Once it is published, “Read about the fellowship” on the homepage goes to it, and the older program page is retired: its address opens the guide instead.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faculty Fellowship guide, tidied', <<<'HTML'
 <ul>
-<li>On the Faculty Fellowship guide, whom to contact is now set at reading size beside Status and Opens, rather than as a large figure that broke onto two lines.</li>
-<li>The fellows section is now called “Fellows by cohort”, since it opens on the current fellows, not only past ones.</li>
+<li>[design] On the Faculty Fellowship guide, whom to contact is now set at reading size beside Status and Opens, rather than as a large figure that broke onto two lines.</li>
+<li>[design] The fellows section is now called “Fellows by cohort”, since it opens on the current fellows, not only past ones.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faculty Fellows years and views, lined up', <<<'HTML'
 <ul>
-<li>In the Faculty Fellows section, the row of years and the Gallery / List switch now hang from one thin line: on the Special Collections homepage, the section’s own rule under “Faculty Fellows”. The chosen year and the chosen view are each marked the same way, with a heavier stretch of that line, and Gallery and List sit level with the fellow counts under the years.</li>
-<li>On phones and narrow screens, Gallery and List move to their own row under the years, on their own line.</li>
-<li>On the Faculty Fellowship guide, the application status figures are a little smaller, so “Spring 2027” stays on one line.</li>
+<li>[design] In the Faculty Fellows section, the row of years and the Gallery / List switch now hang from one thin line: on the Special Collections homepage, the section’s own rule under “Faculty Fellows”. The chosen year and the chosen view are each marked the same way, with a heavier stretch of that line, and Gallery and List sit level with the fellow counts under the years.</li>
+<li>[design] On phones and narrow screens, Gallery and List move to their own row under the years, on their own line.</li>
+<li>[design] On the Faculty Fellowship guide, the application status figures are a little smaller, so “Spring 2027” stays on one line.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faculty Fellows canvases and switch, as in the proposal', <<<'HTML'
 <ul>
-<li>In the Faculty Fellows section, Gallery and List now stand on the line, level with the section’s name, and the years hang below it. Choosing a year no longer makes the line flicker.</li>
-<li>Each fellow’s canvas is drawn as a box, with its top and right side showing, and the canvases beside the one shown sit a step back.</li>
-<li>“Current cohort” is a pale gold tab over the top of the canvas, and the same gold on the label beside it, so it no longer covers the word Fellow.</li>
+<li>[design] In the Faculty Fellows section, Gallery and List now stand on the line, level with the section’s name, and the years hang below it. Choosing a year no longer makes the line flicker.</li>
+<li>[design] Each fellow’s canvas is drawn as a box, with its top and right side showing, and the canvases beside the one shown sit a step back.</li>
+<li>[design] “Current cohort” is a pale gold tab over the top of the canvas, and the same gold on the label beside it, so it no longer covers the word Fellow.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Summaries for the 2025–26 Faculty Fellows', <<<'HTML'
 <ul>
-<li>Each of the eight 2025–26 Faculty Fellows now has a short description of the course they built, taken from this year’s Impact Report, in place of “Project summary coming at the end of the fellowship year.”</li>
+<li>[content] Each of the eight 2025–26 Faculty Fellows now has a short description of the course they built, taken from this year’s Impact Report, in place of “Project summary coming at the end of the fellowship year.”</li>
 </ul>
 HTML),
   $text('Wed Dec 2: “Current cohort” moves onto the canvas', <<<'HTML'
 <ul>
-<li>On the Faculty Fellows canvases, “Current cohort” is now a gold strip running in from the canvas’s left edge, just under the word Fellow, instead of a tab over the top edge.</li>
+<li>[design] On the Faculty Fellows canvases, “Current cohort” is now a gold strip running in from the canvas’s left edge, just under the word Fellow, instead of a tab over the top edge.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: The campus map fills the column on computers', <<<'HTML'
 <ul>
-<li>On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
-<li>The map stays the same size on every screen. A wider or taller screen shows more of the campus around Hill instead of a bigger drawing, and the buildings and trees toward the edges are kept sparse so the column stays calm.</li>
-<li>Phones, and tablets held upright, are unchanged.</li>
-<li>The names of the other buildings (Allen, Peabody, Main Library) are now a soft gray, like the street and the Quad, instead of bright white, so only Hill Memorial’s gold stands out and none of them looks like a link.</li>
-<li>The map now reaches the bottom of the column, behind the four links, instead of stopping just under the “Find us” title with a hard edge. It fades more gently there, to about half strength, and on computers the other buildings’ names are a size smaller.</li>
-<li>A large area northeast of Hill was being shaded like a lawn, which drew a stray diagonal band across the top of the map. That shading is gone.</li>
-<li>On Special Collections and Oral History, the right-hand column no longer has a panel sliding across it as the page opens, so the map draws itself in where you can see it. A soft shadow now runs down the column’s left edge, as if the main side lies on top of it. It is barely there where the words start, so they are just as easy to read.</li>
-<li>That shadow is now longer and fainter, so it melts into the column instead of showing as a dark stripe, and it fades out toward the bottom instead of ending in a straight line. The map itself is also less faded: it stays at full strength down past the “Find us” title and is lighter near the top.</li>
-<li>On computers the street name on the map, Field House Drive, is smaller and a quieter gray, so it reads as the road’s name instead of crowding Hill Memorial’s label. It stays on the map because it is the street people use to drive up or be dropped off.</li>
-<li>The Field House Drive name now sits on the street itself, running along it, instead of slightly off it near the roundabout.</li>
-<li>Hill Memorial and its gold name now sit in a soft clearing: the street, contour lines and lawn shading around them fade out just before they reach the gold, instead of running right up to it, so Hill reads first among the map’s lines. The neighboring buildings are untouched.</li>
+<li>[design] On computers, the Special Collections homepage’s “Find us” campus map no longer sits as a small picture at the top of the right-hand column. It now fills the whole column, from under the header icons to the foot of the screen, with Hill Memorial in gold just above “Find us: Hill Memorial”. Under the links to the page’s sections the map fades to a faint outline, so the links stay easy to read.</li>
+<li>[design] The map stays the same size on every screen. A wider or taller screen shows more of the campus around Hill instead of a bigger drawing, and the buildings and trees toward the edges are kept sparse so the column stays calm.</li>
+<li>[design] Phones, and tablets held upright, are unchanged.</li>
+<li>[design] The names of the other buildings (Allen, Peabody, Main Library) are now a soft gray, like the street and the Quad, instead of bright white, so only Hill Memorial’s gold stands out and none of them looks like a link.</li>
+<li>[design] The map now reaches the bottom of the column, behind the four links, instead of stopping just under the “Find us” title with a hard edge. It fades more gently there, to about half strength, and on computers the other buildings’ names are a size smaller.</li>
+<li>[fix] A large area northeast of Hill was being shaded like a lawn, which drew a stray diagonal band across the top of the map. That shading is gone.</li>
+<li>[design] On Special Collections and Oral History, the right-hand column no longer has a panel sliding across it as the page opens, so the map draws itself in where you can see it. A soft shadow now runs down the column’s left edge, as if the main side lies on top of it. It is barely there where the words start, so they are just as easy to read.</li>
+<li>[design] That shadow is now longer and fainter, so it melts into the column instead of showing as a dark stripe, and it fades out toward the bottom instead of ending in a straight line. The map itself is also less faded: it stays at full strength down past the “Find us” title and is lighter near the top.</li>
+<li>[design] On computers the street name on the map, Field House Drive, is smaller and a quieter gray, so it reads as the road’s name instead of crowding Hill Memorial’s label. It stays on the map because it is the street people use to drive up or be dropped off.</li>
+<li>[fix] The Field House Drive name now sits on the street itself, running along it, instead of slightly off it near the roundabout.</li>
+<li>[design] Hill Memorial and its gold name now sit in a soft clearing: the street, contour lines and lawn shading around them fade out just before they reach the gold, instead of running right up to it, so Hill reads first among the map’s lines. The neighboring buildings are untouched.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Faster moves between big pages', <<<'HTML'
 <ul>
-<li>Going from the Special Collections homepage to Oral History took close to 4 seconds on a slower computer, with the screen frozen for 2 of them. The new page’s moving parts (table of contents, tabs, tiles, the podcast player) each measured the page and changed it in turn, so the browser worked the whole page out about 14 times. They now measure together and then make their changes together, so it is worked out once or twice.</li>
-<li>Parts of the page further down wait until they are near the screen before they measure, so the browser can keep skipping them.</li>
-<li>Files a page needs that the previous page didn’t now load all at once, and start loading when the pointer rests on a link.</li>
-<li>Big pages fade in instead of using the browser’s page-turn effect, which held the screen still until the new page was ready.</li>
-<li>On the same slower computer, the move now takes about 2 seconds after a click (it took 3.8) and 2.5 after resting the pointer on the link (it took 5.5). Nothing looks different.</li>
+<li>[performance] Going from the Special Collections homepage to Oral History took close to 4 seconds on a slower computer, with the screen frozen for 2 of them. The new page’s moving parts (table of contents, tabs, tiles, the podcast player) each measured the page and changed it in turn, so the browser worked the whole page out about 14 times. They now measure together and then make their changes together, so it is worked out once or twice.</li>
+<li>[performance] Parts of the page further down wait until they are near the screen before they measure, so the browser can keep skipping them.</li>
+<li>[performance] Files a page needs that the previous page didn’t now load all at once, and start loading when the pointer rests on a link.</li>
+<li>[performance] Big pages fade in instead of using the browser’s page-turn effect, which held the screen still until the new page was ready.</li>
+<li>[performance] On the same slower computer, the move now takes about 2 seconds after a click (it took 3.8) and 2.5 after resting the pointer on the link (it took 5.5). Nothing looks different.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Every change checked before it reaches the site', <<<'HTML'
 <ul>
-<li>Each change to the theme is now checked on GitHub as soon as it is pushed: every PHP file and every template is read for mistakes that would stop a page from loading, and files saved with the wrong line endings are caught. A red mark on the change means it doesn’t go to the live site until it is fixed.</li>
-<li>Two exhibition setup scripts left a name out of their notes when they skipped something; they now name it.</li>
+<li>[staff] Each change to the theme is now checked on GitHub as soon as it is pushed: every PHP file and every template is read for mistakes that would stop a page from loading, and files saved with the wrong line endings are caught. A red mark on the change means it doesn’t go to the live site until it is fixed.</li>
+<li>[staff] Two exhibition setup scripts left a name out of their notes when they skipped something; they now name it.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Quicker keyboard moves on the homepages', <<<'HTML'
 <ul>
-<li>On the Special Collections and Oral History homepages, moving with the Tab key onto or off the video’s Pause button, the hero cards, the Contents button or the tiles further down made the browser recheck the look of most of the page, up to about a quarter of a second each time on a slow phone. A handful of style rules were written so the browser could not tell which part of the page they affected. They now name their part of the page directly, so a move in the top of the page rechecks only that part (about a fifteenth as many items), and a move among the tiles only a few dozen. Nothing looks or behaves differently.</li>
+<li>[performance] On the Special Collections and Oral History homepages, moving with the Tab key onto or off the video’s Pause button, the hero cards, the Contents button or the tiles further down made the browser recheck the look of most of the page, up to about a quarter of a second each time on a slow phone. A handful of style rules were written so the browser could not tell which part of the page they affected. They now name their part of the page directly, so a move in the top of the page rechecks only that part (about a fifteenth as many items), and a move among the tiles only a few dozen. Nothing looks or behaves differently.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Site quality on the Website Analytics page', <<<'HTML'
 <ul>
-<li>The Website Analytics page has a new Site quality section: each night five of the main pages (Special Collections, Exhibitions, Oral History, Combined Search and LSU Research) are measured with Google’s PageSpeed Insights, on a phone and on a computer, for speed, accessibility, good practice and search. Each score shows its change since about a week before.</li>
-<li>Below the scores, the checks that fail on the most pages, each with a link to Google’s explanation of the fix, and how long the main content takes to show on a phone.</li>
-<li>It also shows the latest GitHub check of the theme, which now says how many PHP files and templates it read, so a pass can no longer mean nothing was checked.</li>
+<li>[staff] The Website Analytics page has a new Site quality section: each night five of the main pages (Special Collections, Exhibitions, Oral History, Combined Search and LSU Research) are measured with Google’s PageSpeed Insights, on a phone and on a computer, for speed, accessibility, good practice and search. Each score shows its change since about a week before.</li>
+<li>[staff] Below the scores, the checks that fail on the most pages, each with a link to Google’s explanation of the fix, and how long the main content takes to show on a phone.</li>
+<li>[staff] It also shows the latest GitHub check of the theme, which now says how many PHP files and templates it read, so a pass can no longer mean nothing was checked.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: A photo behind Rooms and access', <<<'HTML'
 <ul>
-<li>On the Special Collections homepage, the Rooms and access map now rests on a photo of the McIlhenny Room instead of a plain background. Pointing at a room still brings up that room’s photo, and the map returns to the McIlhenny Room when you move away.</li>
-<li>The photo now fills the whole Rooms and access section, from the end of the section above to the start of Hours and directions. Before, it faded out well short of both, leaving a dark band at the top and the foot.</li>
-<li>The resting photo is the Photo on the Hill Memorial term in Building spaces, so it can be changed there without any code. It loads only once the page has finished loading and the map is close, so it does not slow the page down.</li>
+<li>[feature] On the Special Collections homepage, the Rooms and access map now rests on a photo of the McIlhenny Room instead of a plain background. Pointing at a room still brings up that room’s photo, and the map returns to the McIlhenny Room when you move away.</li>
+<li>[fix] The photo now fills the whole Rooms and access section, from the end of the section above to the start of Hours and directions. Before, it faded out well short of both, leaving a dark band at the top and the foot.</li>
+<li>[staff] The resting photo is the Photo on the Hill Memorial term in Building spaces, so it can be changed there without any code. It loads only once the page has finished loading and the map is close, so it does not slow the page down.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Fewer clashes when work is combined', <<<'HTML'
 <ul>
-<li>When two pieces of work on the theme are made side by side and then combined, their notes in the change history and the style guide are now kept together automatically, instead of stopping to ask which to keep.</li>
-<li>The site’s stylesheets are rebuilt from their sources each time work is combined, so the live site never gets a half-merged stylesheet.</li>
+<li>[staff] When two pieces of work on the theme are made side by side and then combined, their notes in the change history and the style guide are now kept together automatically, instead of stopping to ask which to keep.</li>
+<li>[staff] The site’s stylesheets are rebuilt from their sources each time work is combined, so the live site never gets a half-merged stylesheet.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Oral History on phones, no Latest episode row', <<<'HTML'
 <ul>
-<li>On phones, the Oral History homepage’s opening no longer shows the Latest episode row under the “Find us” map. The opening now goes straight from the map to the research paths.</li>
-<li>Every episode, the newest first, is still in the What Endures section further down the page. Tablets and larger screens keep the row.</li>
+<li>[design] On phones, the Oral History homepage’s opening no longer shows the Latest episode row under the “Find us” map. The opening now goes straight from the map to the research paths.</li>
+<li>[design] Every episode, the newest first, is still in the What Endures section further down the page. Tablets and larger screens keep the row.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: What Endures episodes play right on the page', <<<'HTML'
 <ul>
-<li>Clicking anywhere on an episode in the What Endures list now plays it in the small player at the foot of the screen. Before, the title opened the episode on SoundCloud.</li>
-<li>The round Play buttons at the end of each row are gone, since the whole row now plays. While an episode plays, its title turns gold with three small moving bars beside it.</li>
-<li>Listen on SoundCloud, under the list, still goes to every episode on SoundCloud.</li>
+<li>[feature] Clicking anywhere on an episode in the What Endures list now plays it in the small player at the foot of the screen. Before, the title opened the episode on SoundCloud.</li>
+<li>[design] The round Play buttons at the end of each row are gone, since the whole row now plays. While an episode plays, its title turns gold with three small moving bars beside it.</li>
+<li>[design] Listen on SoundCloud, under the list, still goes to every episode on SoundCloud.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Oral History FAQs stay on the site', <<<'HTML'
 <ul>
-<li>The Oral History FAQs link in the Oral History footer now opens the Ask Us tab on the Oral History homepage, instead of sending people to a separate FAQ website.</li>
-<li>The Oral History footer no longer has an All library hours link. The hours for Hill and the Main Library already show right beside it.</li>
+<li>[fix] The Oral History FAQs link in the Oral History footer now opens the Ask Us tab on the Oral History homepage, instead of sending people to a separate FAQ website.</li>
+<li>[design] The Oral History footer no longer has an All library hours link. The hours for Hill and the Main Library already show right beside it.</li>
 </ul>
 HTML),
   $text('Wed Dec 2: Better examples on the donating guide', <<<'HTML'
 <ul>
-<li>The Examples from our collections gallery on Donating Materials to Special Collections now shows the kinds of things people actually give: a family letter from 1857, a Baton Rouge photograph from the Andrew D. Lytle Collection, a 1932 student scrapbook, a University Archives photo of the 1926 campus dedication, a soldier’s papers from Camp Claiborne, and an Audubon plate.</li>
-<li>Each one comes from a donated collection and links to the exhibition where it is shown. The two empty spaces left for editors to fill are gone.</li>
+<li>[content] The Examples from our collections gallery on Donating Materials to Special Collections now shows the kinds of things people actually give: a family letter from 1857, a Baton Rouge photograph from the Andrew D. Lytle Collection, a 1932 student scrapbook, a University Archives photo of the 1926 campus dedication, a soldier’s papers from Camp Claiborne, and an Audubon plate.</li>
+<li>[content] Each one comes from a donated collection and links to the exhibition where it is shown. The two empty spaces left for editors to fill are gone.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Mossville interviews at an even volume', <<<'HTML'
 <ul>
-<li>The 72 full interviews in the Mossville exhibition now play leveled copies, made the same way as the exhibition’s short clips: one even volume from tape to tape, so listeners no longer have to turn the sound up and down between narrators.</li>
-<li>The copies are about a quarter of the size of the 2017 recordings (2.3 GB instead of 8 GB), so they start sooner on phones. Each one is the same length as its original, so the transcripts still follow along word for word.</li>
-<li>The 2017 recordings are unchanged and stay on the server.</li>
+<li>[content] The 72 full interviews in the Mossville exhibition now play leveled copies, made the same way as the exhibition’s short clips: one even volume from tape to tape, so listeners no longer have to turn the sound up and down between narrators.</li>
+<li>[performance] The copies are about a quarter of the size of the 2017 recordings (2.3 GB instead of 8 GB), so they start sooner on phones. Each one is the same length as its original, so the transcripts still follow along word for word.</li>
+<li>[content] The 2017 recordings are unchanged and stay on the server.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Exhibition timelines you can browse', <<<'HTML'
 <ul>
-<li>An exhibition’s Timeline gallery now opens as a band of time with a row for each gallery, so the events sit at their true dates and the stories run side by side. In Integrating LSU, the 1953 bus boycott shows as the burst it was, beside the lawsuits at LSU and the sit-ins in East Baton Rouge.</li>
-<li>Under the band, one event at a time: its picture, date, a few lines, and a link that opens it in its gallery, where its clips play. Previous and Next, the arrow keys or a swipe move through the events, and the band follows.</li>
-<li>Buttons jump to a decade, show the whole span, zoom, or hide a gallery. Dragging the band, or the small strip of the whole span under it, moves through time. Where events crowd together a numbered circle shows how many; clicking it zooms in.</li>
-<li>“Read as a list” shows the timeline as before, top to bottom by decade, and the page remembers which one a reader chose. Screen readers hear each event’s name, date and place in the list as they move.</li>
-<li>Nothing for editors changes: it is drawn from the dates and galleries the exhibition already has, and a wall’s headings (“The lawsuits, 1946–1953”) name the stretches of time.</li>
+<li>[feature] An exhibition’s Timeline gallery now opens as a band of time with a row for each gallery, so the events sit at their true dates and the stories run side by side. In Integrating LSU, the 1953 bus boycott shows as the burst it was, beside the lawsuits at LSU and the sit-ins in East Baton Rouge.</li>
+<li>[feature] Under the band, one event at a time: its picture, date, a few lines, and a link that opens it in its gallery, where its clips play. Previous and Next, the arrow keys or a swipe move through the events, and the band follows.</li>
+<li>[feature] Buttons jump to a decade, show the whole span, zoom, or hide a gallery. Dragging the band, or the small strip of the whole span under it, moves through time. Where events crowd together a numbered circle shows how many; clicking it zooms in.</li>
+<li>[accessibility] “Read as a list” shows the timeline as before, top to bottom by decade, and the page remembers which one a reader chose. Screen readers hear each event’s name, date and place in the list as they move.</li>
+<li>[staff] Nothing for editors changes: it is drawn from the dates and galleries the exhibition already has, and a wall’s headings (“The lawsuits, 1946–1953”) name the stretches of time.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Previewing changes no longer needs a pass key', <<<'HTML'
 <ul>
-<li>The tool that shows unpublished design changes on the live pages before they go out now works without the special pass key it used to need to get past the site’s firewall. The firewall now lets the development computer through on its own.</li>
-<li>Nothing changes on the website itself.</li>
+<li>[staff] The tool that shows unpublished design changes on the live pages before they go out now works without the special pass key it used to need to get past the site’s firewall. The firewall now lets the development computer through on its own.</li>
+<li>[staff] Nothing changes on the website itself.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Gallery walls hang in even rows', <<<'HTML'
 <ul>
-<li>The pictures on an exhibition wall now hang like a line hang in a gallery: every row is one height and runs the full width, so the tops and bottoms of the frames line up. The rows are chosen together, so a wall no longer ends on one small picture left alone on its row. Integrating LSU shows it best.</li>
-<li>Dated events with no picture (the small labels such as “1951, First Black Graduate”) stand as tall as the pictures beside them, widening a little where their words need it. A few labels in a row together make one band across the wall.</li>
-<li>Very tall or very wide pictures, like a newspaper column, no longer shrink to a sliver with their title a word a line: they hang at a sensible shape and show whole, on a plain plate.</li>
-<li>Every title under a picture takes at most two lines, and a speaker’s name one line, so each row is as deep as the next. The full title and speaker show when the picture is opened.</li>
-<li>Phones keep their layout. Nothing for editors changes.</li>
+<li>[design] The pictures on an exhibition wall now hang like a line hang in a gallery: every row is one height and runs the full width, so the tops and bottoms of the frames line up. The rows are chosen together, so a wall no longer ends on one small picture left alone on its row. Integrating LSU shows it best.</li>
+<li>[design] Dated events with no picture (the small labels such as “1951, First Black Graduate”) stand as tall as the pictures beside them, widening a little where their words need it. A few labels in a row together make one band across the wall.</li>
+<li>[design] Very tall or very wide pictures, like a newspaper column, no longer shrink to a sliver with their title a word a line: they hang at a sensible shape and show whole, on a plain plate.</li>
+<li>[design] Every title under a picture takes at most two lines, and a speaker’s name one line, so each row is as deep as the next. The full title and speaker show when the picture is opened.</li>
+<li>[design] Phones keep their layout. Nothing for editors changes.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Audio clips on walls look like text plates', <<<'HTML'
 <ul>
-<li>A clip with no picture no longer shows as a drawn tape reel on an exhibition wall. It hangs like the wall’s text plates: “Audio” and the year over a short gold rule, then the clip’s Summary, or the first sentences of its text, set large. The title and speaker stay under it, as under every picture.</li>
-<li>Opening one still plays it in the panel beside the page, with the tape deck on the stage.</li>
-<li>Summaries no longer stop after a person’s initials (“A. P.”) or a title such as “Sr.”, on text plates too.</li>
-<li>Editors can change what a clip’s plate says with the entry’s Summary field.</li>
+<li>[design] A clip with no picture no longer shows as a drawn tape reel on an exhibition wall. It hangs like the wall’s text plates: “Audio” and the year over a short gold rule, then the clip’s Summary, or the first sentences of its text, set large. The title and speaker stay under it, as under every picture.</li>
+<li>[design] Opening one still plays it in the panel beside the page, with the tape deck on the stage.</li>
+<li>[fix] Summaries no longer stop after a person’s initials (“A. P.”) or a title such as “Sr.”, on text plates too.</li>
+<li>[staff] Editors can change what a clip’s plate says with the entry’s Summary field.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: How long each clip runs', <<<'HTML'
 <ul>
-<li>Every oral history clip on an exhibition wall now shows how long it runs, such as 2:14, at the end of the line with the speaker’s name, so visitors can tell a quick listen from a long one before they press play.</li>
-<li>The time comes from the clip’s transcript timings, so nothing extra loads. A clip without a timings file shows its speaker only.</li>
-<li>Photographs and documents don’t get an equivalent: a size or file type means little to a visitor, and the labels already line up.</li>
+<li>[feature] Every oral history clip on an exhibition wall now shows how long it runs, such as 2:14, at the end of the line with the speaker’s name, so visitors can tell a quick listen from a long one before they press play.</li>
+<li>[performance] The time comes from the clip’s transcript timings, so nothing extra loads. A clip without a timings file shows its speaker only.</li>
+<li>[design] Photographs and documents don’t get an equivalent: a size or file type means little to a visitor, and the labels already line up.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The year beside each picture', <<<'HTML'
 <ul>
-<li>A photograph or document on an exhibition wall now shows its year beside its title, as a museum’s object label does: 1953, or 1941–1945 for a span. A manuscript shows the year and its pages, such as 1953 · 4 pages.</li>
-<li>The year comes from the entry’s Date, the same one that places it on the exhibition’s Timeline, so adding a Date to an entry adds both. Pictures without a Date show their title alone.</li>
-<li>Clips keep their speaker and listening time, and people their life dates.</li>
+<li>[feature] A photograph or document on an exhibition wall now shows its year beside its title, as a museum’s object label does: 1953, or 1941–1945 for a span. A manuscript shows the year and its pages, such as 1953 · 4 pages.</li>
+<li>[staff] The year comes from the entry’s Date, the same one that places it on the exhibition’s Timeline, so adding a Date to an entry adds both. Pictures without a Date show their title alone.</li>
+<li>[design] Clips keep their speaker and listening time, and people their life dates.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: One label for every tile', <<<'HTML'
 <ul>
-<li>Every tile on an exhibition wall now has the same label under it: the title, then one line with who at the left and when or how long at the right. A year no longer drops to the left under a two-line title, and the dates and times of a row stand in one column.</li>
-<li>The left side names the speaker of a clip, and a long name gives way first. The right side holds the listening time, the year, life dates, pages, reading time or plate number.</li>
-<li>Dated notes with no picture keep their words on the plate with its gold rule. Their title and date now sit on the label below it, like every other tile, so a row of notes and pictures lines up.</li>
+<li>[design] Every tile on an exhibition wall now has the same label under it: the title, then one line with who at the left and when or how long at the right. A year no longer drops to the left under a two-line title, and the dates and times of a row stand in one column.</li>
+<li>[design] The left side names the speaker of a clip, and a long name gives way first. The right side holds the listening time, the year, life dates, pages, reading time or plate number.</li>
+<li>[design] Dated notes with no picture keep their words on the plate with its gold rule. Their title and date now sit on the label below it, like every other tile, so a row of notes and pictures lines up.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: A band of facts under every tile', <<<'HTML'
 <ul>
-<li>Each tile’s facts now sit in a thin band between two fine rules, straight under the picture, with the title below. Because the band is always one line tall and always in the same place, every band in a row lines up, however long the titles are.</li>
-<li>Speakers are shown by name alone, such as A. P. Tureaud, Jr.; their role is still in the clip’s credit when the clip is opened.</li>
-<li>Dated events without a picture now look like the audio and text plates beside them: the same plain surface, “Event” over the gold rule, and short ones set in the same large type.</li>
+<li>[design] Each tile’s facts now sit in a thin band between two fine rules, straight under the picture, with the title below. Because the band is always one line tall and always in the same place, every band in a row lines up, however long the titles are.</li>
+<li>[design] Speakers are shown by name alone, such as A. P. Tureaud, Jr.; their role is still in the clip’s credit when the clip is opened.</li>
+<li>[design] Dated events without a picture now look like the audio and text plates beside them: the same plain surface, “Event” over the gold rule, and short ones set in the same large type.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The campus map, true to the ground north of Hill', <<<'HTML'
 <ul>
-<li>On wide screens, the campus drawing beside the Special Collections cover had a large dark patch at its top, north of Hill. Checked against satellite photos, the drawing was missing what is really there: the Ion Baton Rouge apartments, a five-story block on Alaska Street, and the small streets of the Northgate neighborhood.</li>
-<li>Both are drawn now. The apartment block’s outline was traced from satellite photos, because the open map data the drawing comes from has only a dot for it. No new names were added to the map.</li>
-<li>Parking lots have a fine dotted texture inside their dashed outlines, so they read as paved ground. Trees fill the yards and open ground left between the streets and buildings, thinning out toward the edge.</li>
+<li>[fix] On wide screens, the campus drawing beside the Special Collections cover had a large dark patch at its top, north of Hill. Checked against satellite photos, the drawing was missing what is really there: the Ion Baton Rouge apartments, a five-story block on Alaska Street, and the small streets of the Northgate neighborhood.</li>
+<li>[content] Both are drawn now. The apartment block’s outline was traced from satellite photos, because the open map data the drawing comes from has only a dot for it. No new names were added to the map.</li>
+<li>[design] Parking lots have a fine dotted texture inside their dashed outlines, so they read as paved ground. Trees fill the yards and open ground left between the streets and buildings, thinning out toward the edge.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The campus map reaches every edge of a tall window', <<<'HTML'
 <ul>
-<li>In a tall or zoomed-out browser window, the campus drawing beside the Special Collections cover used to stop in straight lines: an empty strip at the top left and buildings cut off on the right. The drawing now covers a much larger part of campus, and past its far edge it fades out softly instead of stopping.</li>
-<li>The drawing is built more simply where only wide screens see it, so the page has fewer parts than before even with more campus in it. Phones see the same map as before, and no new names were added.</li>
+<li>[fix] In a tall or zoomed-out browser window, the campus drawing beside the Special Collections cover used to stop in straight lines: an empty strip at the top left and buildings cut off on the right. The drawing now covers a much larger part of campus, and past its far edge it fades out softly instead of stopping.</li>
+<li>[performance] The drawing is built more simply where only wide screens see it, so the page has fewer parts than before even with more campus in it. Phones see the same map as before, and no new names were added.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The rest of the campus map filled in', <<<'HTML'
 <ul>
-<li>On wider screens, three more spots on the campus drawing beside the Special Collections cover were bare. The Pete Maravich Assembly Center was missing, because the map data files it as a stadium. It now stands west of Hill like the other buildings.</li>
-<li>The Parade Ground east of Memorial Tower is now drawn as one lawn, the size it really is, with no trees on it, since it is open grass.</li>
-<li>Parking lots read more clearly: their dots are a little stronger, and their driving aisles are drawn as thin lines. No new names were added to the map.</li>
+<li>[fix] On wider screens, three more spots on the campus drawing beside the Special Collections cover were bare. The Pete Maravich Assembly Center was missing, because the map data files it as a stadium. It now stands west of Hill like the other buildings.</li>
+<li>[fix] The Parade Ground east of Memorial Tower is now drawn as one lawn, the size it really is, with no trees on it, since it is open grass.</li>
+<li>[design] Parking lots read more clearly: their dots are a little stronger, and their driving aisles are drawn as thin lines. No new names were added to the map.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Marks for sound, pictures and words', <<<'HTML'
 <ul>
-<li>Every label’s band now opens with a small mark for what the tile is: a gold sound wave for an oral history clip, a picture for a photograph or document, and lines of text for a note or text plate. A clip with a photo now shows it is a clip before it is opened. The wave moves once when the tile is pointed at or focused, unless reduced motion is on.</li>
-<li>The fact at the right of the band sits on a small chip. A filled chip says how long something takes: a clip’s listening time or a text’s reading time. A chip with only an outline says when it is from: a year, a span of years or life dates.</li>
-<li>The band keeps only the fine rule beneath it; the picture’s edge closes it above.</li>
-<li>Dated events without a picture keep the same text size however wide they hang, so they never stand taller than the pictures in their row.</li>
+<li>[feature] Every label’s band now opens with a small mark for what the tile is: a gold sound wave for an oral history clip, a picture for a photograph or document, and lines of text for a note or text plate. A clip with a photo now shows it is a clip before it is opened. The wave moves once when the tile is pointed at or focused, unless reduced motion is on.</li>
+<li>[design] The fact at the right of the band sits on a small chip. A filled chip says how long something takes: a clip’s listening time or a text’s reading time. A chip with only an outline says when it is from: a year, a span of years or life dates.</li>
+<li>[design] The band keeps only the fine rule beneath it; the picture’s edge closes it above.</li>
+<li>[design] Dated events without a picture keep the same text size however wide they hang, so they never stand taller than the pictures in their row.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Every carousel on the Special Collections page works the same way', <<<'HTML'
 <ul>
-<li>Beyond the Basics, Faculty Fellows, Written at Hill and Off the Walls, Online now share one set of controls under each row: how many are in view, such as “1–4 / 33”, over a thin line that fills as you go, then the previous and next arrows. Before, each section put its arrows somewhere else.</li>
-<li>Beyond the Basics is now a row you scroll sideways too, like the others, instead of a tall grid. Any default Tile showcase on the site does the same; one with five cards or fewer still shows them all at once on a wide screen.</li>
-<li>The Gallery and List buttons sit at the right of each section’s top line, as on Faculty Fellows. Written at Hill and Off the Walls, Online gain a List: every book with its year, author and publisher, or every exhibition with its year and summary.</li>
-<li>A list longer than 12 shows its first 10 with a “Show all” button, so the page does not grow all at once; “Show fewer” folds it again. The Faculty Fellows list does the same.</li>
-<li>Links such as “All publications” and “See all” now sit under the carousel. The Explore guides link in Beyond the Basics went to a page that does not exist and is removed (a content change, run on the server).</li>
-<li>The background pictures and the look of Faculty Fellows and Off the Walls, Online are unchanged.</li>
+<li>[design] Beyond the Basics, Faculty Fellows, Written at Hill and Off the Walls, Online now share one set of controls under each row: how many are in view, such as “1–4 / 33”, over a thin line that fills as you go, then the previous and next arrows. Before, each section put its arrows somewhere else.</li>
+<li>[design] Beyond the Basics is now a row you scroll sideways too, like the others, instead of a tall grid. Any default Tile showcase on the site does the same; one with five cards or fewer still shows them all at once on a wide screen.</li>
+<li>[feature] The Gallery and List buttons sit at the right of each section’s top line, as on Faculty Fellows. Written at Hill and Off the Walls, Online gain a List: every book with its year, author and publisher, or every exhibition with its year and summary.</li>
+<li>[feature] A list longer than 12 shows its first 10 with a “Show all” button, so the page does not grow all at once; “Show fewer” folds it again. The Faculty Fellows list does the same.</li>
+<li>[fix] Links such as “All publications” and “See all” now sit under the carousel. The Explore guides link in Beyond the Basics went to a page that does not exist and is removed (a content change, run on the server).</li>
+<li>[design] The background pictures and the look of Faculty Fellows and Off the Walls, Online are unchanged.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: No second line under the book shelf', <<<'HTML'
 <ul>
-<li>The rows of books and cards on the Special Collections page no longer show a small gray scrollbar under them. The progress line under each row already shows how far along it you are, so the two said the same thing.</li>
-<li>The rows still scroll the same ways: swipe, trackpad, dragging with the mouse, the Tab key and the arrows.</li>
+<li>[design] The rows of books and cards on the Special Collections page no longer show a small gray scrollbar under them. The progress line under each row already shows how far along it you are, so the two said the same thing.</li>
+<li>[design] The rows still scroll the same ways: swipe, trackpad, dragging with the mouse, the Tab key and the arrows.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: What Hill Holds shows its size, and the programs say who they are for', <<<'HTML'
 <ul>
-<li>What Hill Holds is one list again: the “Webpage” and “More” labels were the site’s own filing words, not headings for visitors.</li>
-<li>Each collection shows a number and what it counts (750+ recorded interviews, 250,000+ photographs, 150,000+ books over five centuries), and its note is written to fit, so nothing is cut off mid-word.</li>
-<li>Later the same day the section was rebuilt as a spread: one wide photo across the section with the collection’s number set large on it (250,000+ photographs), and the four collections in a row of links under it. Pointing at one, or tapping it on a phone, changes the photo, so all four can be browsed before choosing. University Archives still needs a photo, and Book Collections a wide one.</li>
-<li>For a few hours an asterisk on “What Hill Holds” led to a note that parts of the collections are kept in off-campus storage. It read as fine print, so it came off, and the section is now called “Yours to Explore”: a heading about what visitors can use, true wherever a box is kept. Old links to the section still land on it.</li>
-<li>Time in the Archive became three columns, one each for instructors, visiting scholars and LSU undergraduates, each with a large figure that counts up as it comes into view, who can take part and when.</li>
-<li>Under them a program year shows the months for class visits and the Summer Project, with its application and decision months outlined until the 2027 dates are announced, and the section ends with an Ask about a program button.</li>
-<li>The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
-<li>Signed-in editors now see the same three columns as visitors; a draft page in the section’s list had switched it back to the plain list for anyone who could see drafts.</li>
-<li>Yours to Explore now has the chosen collection’s photo faded behind the whole section, as Off the Walls, Online does with its exhibitions, changing as you choose another collection.</li>
-<li>Its photos now fill their frame from the middle; on a short window they had been cut off from the top, so the Book Collections flamingo showed only blank paper. A tall photo, like that Audubon plate, is shown whole and centered.</li>
-<li>Links to Ask us on the Special Collections page (“Ask Special Collections”) now stop with the question form’s top in view, below the breadcrumb bar.</li>
-<li>In Faculty Fellows, the section’s label (“07 Faculty Fellows”) no longer fades out and back each time a year is chosen.</li>
-<li>Three collections in Yours to Explore get guides of their own, drafted for review: the Louisiana and Lower Mississippi Valley Collections, the Book Collections and University Archives. Each says what is in the collection, how to find something in it, and how to see it at Hill or get a copy; University Archives’ also tells campus offices how to transfer records. Once they are published they take the collection pages’ place in the section, with the same photos and figures. The exhibition pages of highlights stay, and each guide ends with a link to its own. Oral History keeps its own home page.</li>
-<li>Links and motion in both sections now match the rest of the page. In Time in the Archive each program ends with its link as a full-width row with a thin line over it; pointing at it draws a gold line across. The first program is titled Class Visits here, and the Who and When lines are shorter, so the three titles, figures and links line up across the columns. The program year’s bars grow in from January when they come into view. In Yours to Explore the photo’s number counts up the first time it is seen, the row of collections under it shows names only, each with an arrow, and Oral History is listed by its full name, the T. Harry Williams Center for Oral History. Old links to each row and column still land on it.</li>
-<li>Teaching with Special Collections, Research Grants and the Summer Project are being rebuilt as guides, as the Faculty Fellowship was: each with its figures, a step-by-step of how it works, who can apply and how. They start unpublished; once each is published, its old page and the link in Time in the Archive both lead to it.</li>
+<li>[design] What Hill Holds is one list again: the “Webpage” and “More” labels were the site’s own filing words, not headings for visitors.</li>
+<li>[content] Each collection shows a number and what it counts (750+ recorded interviews, 250,000+ photographs, 150,000+ books over five centuries), and its note is written to fit, so nothing is cut off mid-word.</li>
+<li>[design] Later the same day the section was rebuilt as a spread: one wide photo across the section with the collection’s number set large on it (250,000+ photographs), and the four collections in a row of links under it. Pointing at one, or tapping it on a phone, changes the photo, so all four can be browsed before choosing. University Archives still needs a photo, and Book Collections a wide one.</li>
+<li>[content] For a few hours an asterisk on “What Hill Holds” led to a note that parts of the collections are kept in off-campus storage. It read as fine print, so it came off, and the section is now called “Yours to Explore”: a heading about what visitors can use, true wherever a box is kept. Old links to the section still land on it.</li>
+<li>[feature] Time in the Archive became three columns, one each for instructors, visiting scholars and LSU undergraduates, each with a large figure that counts up as it comes into view, who can take part and when.</li>
+<li>[feature] Under them a program year shows the months for class visits and the Summer Project, with its application and decision months outlined until the 2027 dates are announced, and the section ends with an Ask about a program button.</li>
+<li>[staff] The figures and wording live in one file in the theme, so they can be updated without touching the pages.</li>
+<li>[fix] Signed-in editors now see the same three columns as visitors; a draft page in the section’s list had switched it back to the plain list for anyone who could see drafts.</li>
+<li>[feature] Yours to Explore now has the chosen collection’s photo faded behind the whole section, as Off the Walls, Online does with its exhibitions, changing as you choose another collection.</li>
+<li>[fix] Its photos now fill their frame from the middle; on a short window they had been cut off from the top, so the Book Collections flamingo showed only blank paper. A tall photo, like that Audubon plate, is shown whole and centered.</li>
+<li>[fix] Links to Ask us on the Special Collections page (“Ask Special Collections”) now stop with the question form’s top in view, below the breadcrumb bar.</li>
+<li>[fix] In Faculty Fellows, the section’s label (“07 Faculty Fellows”) no longer fades out and back each time a year is chosen.</li>
+<li>[content] Three collections in Yours to Explore get guides of their own, drafted for review: the Louisiana and Lower Mississippi Valley Collections, the Book Collections and University Archives. Each says what is in the collection, how to find something in it, and how to see it at Hill or get a copy; University Archives’ also tells campus offices how to transfer records. Once they are published they take the collection pages’ place in the section, with the same photos and figures. The exhibition pages of highlights stay, and each guide ends with a link to its own. Oral History keeps its own home page.</li>
+<li>[design] Links and motion in both sections now match the rest of the page. In Time in the Archive each program ends with its link as a full-width row with a thin line over it; pointing at it draws a gold line across. The first program is titled Class Visits here, and the Who and When lines are shorter, so the three titles, figures and links line up across the columns. The program year’s bars grow in from January when they come into view. In Yours to Explore the photo’s number counts up the first time it is seen, the row of collections under it shows names only, each with an arrow, and Oral History is listed by its full name, the T. Harry Williams Center for Oral History. Old links to each row and column still land on it.</li>
+<li>[content] Teaching with Special Collections, Research Grants and the Summer Project are being rebuilt as guides, as the Faculty Fellowship was: each with its figures, a step-by-step of how it works, who can apply and how. They start unpublished; once each is published, its old page and the link in Time in the Archive both lead to it.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The Special Collections page in a new order', <<<'HTML'
 <ul>
-<li>After the visit sections, the page now runs: the collections, then the exhibitions that show them, then the teaching and research programs, the Faculty Fellows they fund, the books written at Hill, and the guides last.</li>
-<li>The guides (how to use Special Collections, parking, the glossary, donating, newspapers) had sat in the middle of the page, between the collections and the exhibitions. They are reference, so they close the page.</li>
-<li>The section numbers follow the new order on their own.</li>
+<li>[design] After the visit sections, the page now runs: the collections, then the exhibitions that show them, then the teaching and research programs, the Faculty Fellows they fund, the books written at Hill, and the guides last.</li>
+<li>[design] The guides (how to use Special Collections, parking, the glossary, donating, newspapers) had sat in the middle of the page, between the collections and the exhibitions. They are reference, so they close the page.</li>
+<li>[design] The section numbers follow the new order on their own.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Plan your visit folds into the map', <<<'HTML'
 <ul>
-<li>On the Special Collections page, hours and directions are no longer a section of their own. They are one row under the floor map: whether Hill is open now, a This week button, Directions and Parking &amp; travel.</li>
-<li>This week opens a drawer with the week’s hours, a link to all library hours and the Google map, which still loads only when asked.</li>
-<li>Readers kept scrolling past the old section, which repeated the hours already shown at the top of the page. The row takes about a tenth of the room, and the sections after it are numbered one lower.</li>
-<li>The hours link at the top of the page and the Find us card still land on the hours, and open the drawer on the way.</li>
+<li>[design] On the Special Collections page, hours and directions are no longer a section of their own. They are one row under the floor map: whether Hill is open now, a This week button, Directions and Parking &amp; travel.</li>
+<li>[design] This week opens a drawer with the week’s hours, a link to all library hours and the Google map, which still loads only when asked.</li>
+<li>[design] Readers kept scrolling past the old section, which repeated the hours already shown at the top of the page. The row takes about a tenth of the room, and the sections after it are numbered one lower.</li>
+<li>[design] The hours link at the top of the page and the Find us card still land on the hours, and open the drawer on the way.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The exhibitions bands come in as you scroll', <<<'HTML'
 <ul>
-<li>Off the Walls, Online and Faculty Fellows were the only sections on the Special Collections page that did not move as they came into view. Now each is hung once, like a wall in a gallery: the faded picture behind it comes up, the canvases slide along the rail and turn into place one after another, then the title, the text, the facts, the button and the arrows follow.</li>
-<li>Faculty Fellows also brings in its row of years one by one, and each colored plate slides in and fills from the bottom up before its writing appears; its top edge and the Current cohort tab follow once it is full, so nothing floats above an empty plate, and its shadow on the wall deepens as it fills rather than appearing at the end. Choosing another year plays a quicker version.</li>
-<li>The picture behind each band slowly settles as you scroll past it, in browsers that can tie motion to scrolling; in the others it settles once as the band comes in.</li>
-<li>A thin line now sits over the facts (year, clips and so on) in every exhibitions band.</li>
-<li>Clicking, tabbing or pressing a key in a band shows everything at once. With Reduce motion on, in the browser or the site’s Settings, nothing moves.</li>
+<li>[design] Off the Walls, Online and Faculty Fellows were the only sections on the Special Collections page that did not move as they came into view. Now each is hung once, like a wall in a gallery: the faded picture behind it comes up, the canvases slide along the rail and turn into place one after another, then the title, the text, the facts, the button and the arrows follow.</li>
+<li>[design] Faculty Fellows also brings in its row of years one by one, and each colored plate slides in and fills from the bottom up before its writing appears; its top edge and the Current cohort tab follow once it is full, so nothing floats above an empty plate, and its shadow on the wall deepens as it fills rather than appearing at the end. Choosing another year plays a quicker version.</li>
+<li>[design] The picture behind each band slowly settles as you scroll past it, in browsers that can tie motion to scrolling; in the others it settles once as the band comes in.</li>
+<li>[design] A thin line now sits over the facts (year, clips and so on) in every exhibitions band.</li>
+<li>[accessibility] Clicking, tabbing or pressing a key in a band shows everything at once. With Reduce motion on, in the browser or the site’s Settings, nothing moves.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Click outside an exhibition item to close it', <<<'HTML'
 <ul>
-<li>On a large screen, an exhibition item opens in a frame over the blurred page. Clicking the blurred area around the frame now closes it, as Close and the Esc key do.</li>
-<li>Selecting text in the item and letting go outside the frame does not close it.</li>
+<li>[feature] On a large screen, an exhibition item opens in a frame over the blurred page. Clicking the blurred area around the frame now closes it, as Close and the Esc key do.</li>
+<li>[fix] Selecting text in the item and letting go outside the frame does not close it.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Faculty Fellows in the program year', <<<'HTML'
 <ul>
-<li>The program year in Time in the Archive now has a Faculty Fellows row: applications in May, decisions in June, orientation in August, and the fall meetings from September to December. Like the Summer Project, its dates are outlined until the 2027 dates are announced.</li>
-<li>The months come from the fellowship page’s own history: applications were due May 15 in 2025 and May 14 in 2026, applicants were told by July, and orientation has been four days in mid-August.</li>
-<li>Screen readers hear the row as one sentence, as with the other programs.</li>
+<li>[content] The program year in Time in the Archive now has a Faculty Fellows row: applications in May, decisions in June, orientation in August, and the fall meetings from September to December. Like the Summer Project, its dates are outlined until the 2027 dates are announced.</li>
+<li>[content] The months come from the fellowship page’s own history: applications were due May 15 in 2025 and May 14 in 2026, applicants were told by July, and orientation has been four days in mid-August.</li>
+<li>[accessibility] Screen readers hear the row as one sentence, as with the other programs.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Research Grants in the program year', <<<'HTML'
 <ul>
-<li>The program year also has a Research Grants row, above Faculty Fellows: applications in May, awards in June, and the grant year from July. Its dates are outlined until the 2027 dates are announced.</li>
-<li>From the grants page’s own history: the cycle opens in March, applications were due May 1 in 2025 (extended to May 15) and in 2026, awards were announced June 9, 2025, and the research runs July 1 to the following June 30.</li>
+<li>[content] The program year also has a Research Grants row, above Faculty Fellows: applications in May, awards in June, and the grant year from July. Its dates are outlined until the 2027 dates are announced.</li>
+<li>[content] From the grants page’s own history: the cycle opens in March, applications were due May 1 in 2025 (extended to May 15) and in 2026, awards were announced June 9, 2025, and the research runs July 1 to the following June 30.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Faculty Fellows, dates and wording', <<<'HTML'
 <ul>
-<li>The program’s card in the Faculty Fellows section now says when applications are due as well as when they open: Opens Spring 2027, Due Mid-May.</li>
-<li>Its introduction adds the $2,500 stipend and how the year goes (orientation in August, meetings through the fall, then the course), and names librarians beside archivists and curators, as the guide does.</li>
-<li>The five 2026–27 fellows each show their project, from the June all-staff notes, in place of “Project summary coming at the end of the fellowship year.” Who each works with is still to be filled in.</li>
-<li>On the Faculty Fellowship guide, the first step is now Apply by mid-May, with decisions by July, How to apply says applications close in mid-May, and an editor’s note that was showing on the page under “Can two of us apply together?” is gone.</li>
+<li>[content] The program’s card in the Faculty Fellows section now says when applications are due as well as when they open: Opens Spring 2027, Due Mid-May.</li>
+<li>[content] Its introduction adds the $2,500 stipend and how the year goes (orientation in August, meetings through the fall, then the course), and names librarians beside archivists and curators, as the guide does.</li>
+<li>[content] The five 2026–27 fellows each show their project, from the June all-staff notes, in place of “Project summary coming at the end of the fellowship year.” Who each works with is still to be filled in.</li>
+<li>[content] On the Faculty Fellowship guide, the first step is now Apply by mid-May, with decisions by July, How to apply says applications close in mid-May, and an editor’s note that was showing on the page under “Can two of us apply together?” is gone.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: Written at Hill without the fade', <<<'HTML'
 <ul>
-<li>The book shelf in Written at Hill no longer fades out at its ends. Once Next moved the shelf, the fade covered part of the first book’s title, author and publisher. The books are now simply cut off at the shelf’s edge, as rows of cards are.</li>
+<li>[fix] The book shelf in Written at Hill no longer fades out at its ends. Once Next moved the shelf, the fade covered part of the first book’s title, author and publisher. The books are now simply cut off at the shelf’s edge, as rows of cards are.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: All publications moves into the introduction', <<<'HTML'
 <ul>
-<li>In Written at Hill, the All publications link is now the last words of the introduction under the heading, underlined with an arrow after it, instead of a separate line under the shelf.</li>
+<li>[design] In Written at Hill, the All publications link is now the last words of the introduction under the heading, underlined with an arrow after it, instead of a separate line under the shelf.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The program year shows what runs into the next year', <<<'HTML'
 <ul>
-<li>In the program year, the Research Grants and Faculty Fellows bars now end in an arrowhead at December, as both carry on into the next year: a grant runs from July to the following June, and each fellow teaches the course in the spring or fall after the fellowship’s fall meetings.</li>
+<li>[design] In the program year, the Research Grants and Faculty Fellows bars now end in an arrowhead at December, as both carry on into the next year: a grant runs from July to the following June, and each fellow teaches the course in the spring or fall after the fellowship’s fall meetings.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: A proposal for class requests', <<<'HTML'
 <ul>
-<li>A new guide, Class Requests: A Proposal, sets out how Special Collections class requests could move onto the website: one request form, a record for each class that the instruction team can assign and follow, and a calendar the team controls. It starts unpublished, for the team to discuss.</li>
+<li>[content] A new guide, Class Requests: A Proposal, sets out how Special Collections class requests could move onto the website: one request form, a record for each class that the instruction team can assign and follow, and a calendar the team controls. It starts unpublished, for the team to discuss.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The program year starts with last year’s grants and fellows', <<<'HTML'
 <ul>
-<li>Research Grants and Faculty Fellows now have bars from January to April too, each with a notch at its start to show it carries on from the year before: last year’s grants run until the end of June, and last year’s fellows teach their courses in the spring. With the arrowheads at December, each row reads as one year running into the next.</li>
+<li>[design] Research Grants and Faculty Fellows now have bars from January to April too, each with a notch at its start to show it carries on from the year before: last year’s grants run until the end of June, and last year’s fellows teach their courses in the spring. With the arrowheads at December, each row reads as one year running into the next.</li>
 </ul>
 HTML),
   $text('Mon Dec 7: The RPOE timeline becomes the exhibition’s map', <<<'HTML'
 <ul>
-<li>The Relentless Pursuit of “Equal” timeline is now the exhibition’s map: a band of time under the cover with every dated entry, and below it one entry at a time with a link that opens it in its gallery.</li>
-<li>One row of controls under the band: Previous and Next, All years to see the whole span again, Zoom out and Zoom in, and Options (show the galleries as one line or one each, turn galleries on and off, jump to a decade, fold the empty decades, read it as a list).</li>
-<li>A slim overview under the band shows the whole span; drag its window to move, or its edges to zoom.</li>
-<li>Bigger targets for every square and label, and the year stays at the left edge when zoomed in.</li>
-<li>Buttons and the drawing no longer get highlighted by accident when clicking or dragging; the text of an entry can still be selected.</li>
-<li>Further down, a slim bar under the breadcrumbs shows where the wall you are reading sits in time. Click a square to open that entry, or Timeline to go back up to the map.</li>
-<li>The Nation gallery can fold into the map as its background: a new Display choice, Timeline context, takes a gallery off the page and draws its dates as a quiet lane behind the others.</li>
+<li>[feature] The Relentless Pursuit of “Equal” timeline is now the exhibition’s map: a band of time under the cover with every dated entry, and below it one entry at a time with a link that opens it in its gallery.</li>
+<li>[feature] One row of controls under the band: Previous and Next, All years to see the whole span again, Zoom out and Zoom in, and Options (show the galleries as one line or one each, turn galleries on and off, jump to a decade, fold the empty decades, read it as a list).</li>
+<li>[feature] A slim overview under the band shows the whole span; drag its window to move, or its edges to zoom.</li>
+<li>[design] Bigger targets for every square and label, and the year stays at the left edge when zoomed in.</li>
+<li>[fix] Buttons and the drawing no longer get highlighted by accident when clicking or dragging; the text of an entry can still be selected.</li>
+<li>[feature] Further down, a slim bar under the breadcrumbs shows where the wall you are reading sits in time. Click a square to open that entry, or Timeline to go back up to the map.</li>
+<li>[feature] The Nation gallery can fold into the map as its background: a new Display choice, Timeline context, takes a gallery off the page and draws its dates as a quiet lane behind the others.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: The timeline’s entry looks like the exhibitions carousel', <<<'HTML'
 <ul>
-<li>The entry shown under the RPOE timeline is now laid out like the exhibitions carousel on the Oral History and Special Collections pages: its picture faded behind it, the words at the left and the picture at the right, and the arrows, the next entry’s title and the progress line underneath.</li>
-<li>A slab at the bottom right, where the carousel has Enter the exhibition, opens the entry in its gallery, with an expand icon. Clicking the picture opens it too.</li>
-<li>Each entry carries the same label as its tile on the wall: the sound wave for a clip, with the speaker and listening time, or the picture or text mark, plus the date.</li>
-<li>The previous and next arrows moved down beside the entry; the row under the timeline keeps All years, Zoom and Options.</li>
-<li>The numbered gallery links under the timeline are gone.</li>
-<li>The entry now sits in the same column as the gallery walls below it, while the timeline keeps the full width; the entry’s faded picture spreads behind the whole timeline, out to the edges of the page.</li>
-<li>The slim timeline bar that appears further down lines up with the header: its label starts under the LSU Libraries logo and its Timeline button ends under the header’s last icon.</li>
-<li>The years shown and the timeline’s controls (All years, Zoom, Options) moved into one row above the timeline, so the entry sits right under it.</li>
-<li>Tall pictures in the entry now fit their space instead of being cut off.</li>
-<li>The entry’s photo floats on the faded background at its own shape, without the gray bars beside it.</li>
-<li>Opening an entry from the timeline no longer scrolls the page down to its gallery: it opens over the timeline, and closing it brings you back to the timeline where you were.</li>
-<li>Pictures scanned with black bars around them, such as the City Park pool group, are cropped to the picture itself; the uncropped originals are kept on the server.</li>
+<li>[design] The entry shown under the RPOE timeline is now laid out like the exhibitions carousel on the Oral History and Special Collections pages: its picture faded behind it, the words at the left and the picture at the right, and the arrows, the next entry’s title and the progress line underneath.</li>
+<li>[feature] A slab at the bottom right, where the carousel has Enter the exhibition, opens the entry in its gallery, with an expand icon. Clicking the picture opens it too.</li>
+<li>[design] Each entry carries the same label as its tile on the wall: the sound wave for a clip, with the speaker and listening time, or the picture or text mark, plus the date.</li>
+<li>[design] The previous and next arrows moved down beside the entry; the row under the timeline keeps All years, Zoom and Options.</li>
+<li>[design] The numbered gallery links under the timeline are gone.</li>
+<li>[design] The entry now sits in the same column as the gallery walls below it, while the timeline keeps the full width; the entry’s faded picture spreads behind the whole timeline, out to the edges of the page.</li>
+<li>[design] The slim timeline bar that appears further down lines up with the header: its label starts under the LSU Libraries logo and its Timeline button ends under the header’s last icon.</li>
+<li>[design] The years shown and the timeline’s controls (All years, Zoom, Options) moved into one row above the timeline, so the entry sits right under it.</li>
+<li>[fix] Tall pictures in the entry now fit their space instead of being cut off.</li>
+<li>[design] The entry’s photo floats on the faded background at its own shape, without the gray bars beside it.</li>
+<li>[fix] Opening an entry from the timeline no longer scrolls the page down to its gallery: it opens over the timeline, and closing it brings you back to the timeline where you were.</li>
+<li>[content] Pictures scanned with black bars around them, such as the City Park pool group, are cropped to the picture itself; the uncropped originals are kept on the server.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Whole yearbook pages, full screen and a calendar for events', <<<'HTML'
 <ul>
-<li>Three RPOE photos (Kerry Pourciau, Harambe and Alpha Kappa Alpha) now show their whole page from the 1973 <em>Gumbo</em>, LSU’s yearbook, scanned large. The photo stays bright and the rest of the page is faded until you zoom in; on the wall, the tile still shows just the photo.</li>
-<li>Their captions credit the yearbook, link to it, and for Harambe and Alpha Kappa Alpha name everyone the yearbook names.</li>
-<li>Any exhibition picture can now do this: an Image’s new “Focus on part of the image” field takes the part to keep bright.</li>
-<li>Zooming in fills the whole picture area of the object view, out to its edges and under the buttons, instead of stopping at the picture’s own box.</li>
-<li>A new button beside Zoom shows the picture full screen, at its largest size. The arrow keys still step through the gallery; Esc or the button comes back.</li>
-<li>While a transcript plays, the phrase being spoken is a lighter shade than the ones already read.</li>
-<li>Event tiles on the walls (a date with no picture or clip) are marked with a small calendar instead of the text lines.</li>
-<li>A clip that opens in the side panel now plays like the others: its player scrolls away with the transcript, and a slim player with Play, the time and the title stays at the foot of the panel.</li>
-<li>A long caption under a picture, such as Harambe’s list of 31 names, no longer runs over the photo: it shows three lines and Show more, and opening it makes the photo smaller so the whole caption fits. The caption is hidden while the photo is zoomed or full screen.</li>
-<li>Maxine Crump’s RPOE portrait now shows its whole page from the 1965 <em>Gumbo</em> (page 418, the Junior Division), with her portrait kept bright and the caption crediting and linking the yearbook.</li>
-<li>“SU Students Killed” adds <em>The Daily Reveille</em>’s front page for November 17, 1972, from the Louisiana Digital Library, beside the <em>Morning Advocate</em>’s.</li>
-<li>Whole pages for the four <em>Morning Advocate</em> clippings are ready and wait for the paper’s permission. The other clippings come from the afternoon <em>State-Times</em>, which the library’s newspaper database doesn’t have for those days, so they stay as they are.</li>
+<li>[content] Three RPOE photos (Kerry Pourciau, Harambe and Alpha Kappa Alpha) now show their whole page from the 1973 <em>Gumbo</em>, LSU’s yearbook, scanned large. The photo stays bright and the rest of the page is faded until you zoom in; on the wall, the tile still shows just the photo.</li>
+<li>[content] Their captions credit the yearbook, link to it, and for Harambe and Alpha Kappa Alpha name everyone the yearbook names.</li>
+<li>[staff] Any exhibition picture can now do this: an Image’s new “Focus on part of the image” field takes the part to keep bright.</li>
+<li>[design] Zooming in fills the whole picture area of the object view, out to its edges and under the buttons, instead of stopping at the picture’s own box.</li>
+<li>[feature] A new button beside Zoom shows the picture full screen, at its largest size. The arrow keys still step through the gallery; Esc or the button comes back.</li>
+<li>[design] While a transcript plays, the phrase being spoken is a lighter shade than the ones already read.</li>
+<li>[design] Event tiles on the walls (a date with no picture or clip) are marked with a small calendar instead of the text lines.</li>
+<li>[fix] A clip that opens in the side panel now plays like the others: its player scrolls away with the transcript, and a slim player with Play, the time and the title stays at the foot of the panel.</li>
+<li>[fix] A long caption under a picture, such as Harambe’s list of 31 names, no longer runs over the photo: it shows three lines and Show more, and opening it makes the photo smaller so the whole caption fits. The caption is hidden while the photo is zoomed or full screen.</li>
+<li>[content] Maxine Crump’s RPOE portrait now shows its whole page from the 1965 <em>Gumbo</em> (page 418, the Junior Division), with her portrait kept bright and the caption crediting and linking the yearbook.</li>
+<li>[content] “SU Students Killed” adds <em>The Daily Reveille</em>’s front page for November 17, 1972, from the Louisiana Digital Library, beside the <em>Morning Advocate</em>’s.</li>
+<li>[content] Whole pages for the four <em>Morning Advocate</em> clippings are ready and wait for the paper’s permission. The other clippings come from the afternoon <em>State-Times</em>, which the library’s newspaper database doesn’t have for those days, so they stay as they are.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: A walkthrough for exhibition editors', <<<'HTML'
 <ul>
-<li>A new guide, Editing Exhibitions: A Walkthrough, takes new content editors through an online exhibition: how it is put together, creating one, the title page, galleries and what goes in them, the Exhibitions page, accessibility, and what to check before publishing. Screenshots of the editing form, with the parts to look at numbered and outlined, sit beside the steps; select one to see it full screen.</li>
-<li>The exhibition editing form now starts with Mode, Title and Intro, and the title page fields (label, subtitle, title style, title image, key facts, credit line, year and the rest) sit together in one Title page group instead of being spread down the form. The group appears only when Mode is Exhibition, so other kinds of page no longer show those fields. Inside it, the five fields of the title image’s label sit in their own Cover label group, closed until you open it.</li>
-<li>The help under each field on that form was rewritten. Mode now explains all of its choices, the two pictures have clear names (Title image for the title page, Card picture for cards and lists), and notes like “Exhibition pages only” are gone, since the form now shows each kind of page only its own fields.</li>
-<li>The form is much shorter to get through. The Title page group starts closed and the Sections come right after it, so an exhibition’s sections are on the first screen instead of six screens down. Everything else sits in closed groups below the Sections, and each kind of page sees only its own: Physical exhibition and Exhibitions page for exhibitions, Guide for guides, Location for page and landing pages, Images for all. Category and Authorized editors moved to the right-hand column.</li>
-<li>The same for the sections inside landing pages and guides. Opening a section now shows what you edit most (the heading, the cards, the tabs, the text) and folds its settings into closed groups such as Intro and link, Quick guide and Section options. On Special Collections the hero section went from about four screens to one, and News and events to a few lines. The help under these fields was rewritten too, and covers the guides’ newer blocks.</li>
+<li>[staff] A new guide, Editing Exhibitions: A Walkthrough, takes new content editors through an online exhibition: how it is put together, creating one, the title page, galleries and what goes in them, the Exhibitions page, accessibility, and what to check before publishing. Screenshots of the editing form, with the parts to look at numbered and outlined, sit beside the steps; select one to see it full screen.</li>
+<li>[staff] The exhibition editing form now starts with Mode, Title and Intro, and the title page fields (label, subtitle, title style, title image, key facts, credit line, year and the rest) sit together in one Title page group instead of being spread down the form. The group appears only when Mode is Exhibition, so other kinds of page no longer show those fields. Inside it, the five fields of the title image’s label sit in their own Cover label group, closed until you open it.</li>
+<li>[staff] The help under each field on that form was rewritten. Mode now explains all of its choices, the two pictures have clear names (Title image for the title page, Card picture for cards and lists), and notes like “Exhibition pages only” are gone, since the form now shows each kind of page only its own fields.</li>
+<li>[staff] The form is much shorter to get through. The Title page group starts closed and the Sections come right after it, so an exhibition’s sections are on the first screen instead of six screens down. Everything else sits in closed groups below the Sections, and each kind of page sees only its own: Physical exhibition and Exhibitions page for exhibitions, Guide for guides, Location for page and landing pages, Images for all. Category and Authorized editors moved to the right-hand column.</li>
+<li>[staff] The same for the sections inside landing pages and guides. Opening a section now shows what you edit most (the heading, the cards, the tabs, the text) and folds its settings into closed groups such as Intro and link, Quick guide and Section options. On Special Collections the hero section went from about four screens to one, and News and events to a few lines. The help under these fields was rewritten too, and covers the guides’ newer blocks.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Shorter phrases in the oral history read-along', <<<'HTML'
 <ul>
-<li>As a clip plays, its transcript lights up a phrase at a time. A phrase used to be a whole sentence, up to 26 words, so a long one stayed lit for ten seconds or more and the light no longer showed where the speaker was. Phrases now run about 8 words, 12 at most in almost every case.</li>
-<li>Phrases break where a reader would pause: at a comma, a dash or a trailing-off “. . .”, or before a word like “and,” “but” or “because.” They never break inside a [bracketed note] or right after a word like “the” or “would.”</li>
-<li>Every clip in the twelve oral history exhibitions with audio was timed again against its recording, word by word, so each shorter phrase lights up as it is spoken.</li>
-<li>31 transcripts that were corrected after their timing was made (a word or two each, across eight exhibitions) now light up their corrected words too.</li>
-<li>Browsers that kept the old timing pick up the new one at once.</li>
+<li>[design] As a clip plays, its transcript lights up a phrase at a time. A phrase used to be a whole sentence, up to 26 words, so a long one stayed lit for ten seconds or more and the light no longer showed where the speaker was. Phrases now run about 8 words, 12 at most in almost every case.</li>
+<li>[design] Phrases break where a reader would pause: at a comma, a dash or a trailing-off “. . .”, or before a word like “and,” “but” or “because.” They never break inside a [bracketed note] or right after a word like “the” or “would.”</li>
+<li>[accessibility] Every clip in the twelve oral history exhibitions with audio was timed again against its recording, word by word, so each shorter phrase lights up as it is spoken.</li>
+<li>[fix] 31 transcripts that were corrected after their timing was made (a word or two each, across eight exhibitions) now light up their corrected words too.</li>
+<li>[performance] Browsers that kept the old timing pick up the new one at once.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: The read-along keeps up with slow speakers', <<<'HTML'
 <ul>
-<li>Some narrators take their time: a 12-word sentence could still stay lit for ten seconds. Any phrase that takes more than five seconds to say is now split where the speaker pauses, so the light moves on when they do.</li>
-<li>Fewer than 1 phrase in 150 now stays lit longer than eight seconds, down from about 1 in 7 this morning.</li>
-<li>How the captions are made, and how to do the same for the What Endures podcast and the Mossville full interviews, is written up for whoever does it next.</li>
+<li>[design] Some narrators take their time: a 12-word sentence could still stay lit for ten seconds. Any phrase that takes more than five seconds to say is now split where the speaker pauses, so the light moves on when they do.</li>
+<li>[design] Fewer than 1 phrase in 150 now stays lit longer than eight seconds, down from about 1 in 7 this morning.</li>
+<li>[staff] How the captions are made, and how to do the same for the What Endures podcast and the Mossville full interviews, is written up for whoever does it next.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Shorter phrases in the What Endures podcast', <<<'HTML'
 <ul>
-<li>The podcast’s transcript lights up a phrase at a time too. Every episode now gets the same shorter phrases as the exhibitions: about 8 words, 12 at most in almost every case, split again where a slow speaker pauses.</li>
-<li>Each was timed again against its recording, word by word. The words themselves didn’t change, so every correction made to the captions is kept.</li>
-<li>Phrases lit for more than eight seconds went from about 1 in 30 to 1 in 250. A handful of quoted passages whose written words differ from the recording are still out of step and will be fixed by ear.</li>
+<li>[design] The podcast’s transcript lights up a phrase at a time too. Every episode now gets the same shorter phrases as the exhibitions: about 8 words, 12 at most in almost every case, split again where a slow speaker pauses.</li>
+<li>[accessibility] Each was timed again against its recording, word by word. The words themselves didn’t change, so every correction made to the captions is kept.</li>
+<li>[fix] Phrases lit for more than eight seconds went from about 1 in 30 to 1 in 250. A handful of quoted passages whose written words differ from the recording are still out of step and will be fixed by ear.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: Faster first visits after an update', <<<'HTML'
 <ul>
-<li>After every site update, the first visit to the Special Collections and Oral History home pages took 7 to 9 seconds while the server rebuilt them. Most of that time went to one thing: the exhibitions carousel (Off the Walls, Online; Showcase) counting each exhibition’s clips, pictures and reading time, which looked up every block of every exhibition one at a time, some 15,000 lookups.</li>
-<li>It now looks them up in a few large batches, for all the exhibitions in the carousel at once, so the counts come out the same in a fraction of the time. The same goes for the Exhibitions page and the cards at the end of each exhibition.</li>
-<li>The last big delay was Drupal checking each of those blocks against its cache one at a time, some 2,700 checks; they are now done in one go.</li>
-<li>The counts are now kept between site updates, so they are only redone for an exhibition after it is edited. The first visit to Special Collections after an update went from about 9 seconds this morning to under 3.</li>
-<li>A new performance testing page in the theme’s notes records how to time pages, what the cache headers mean, and the measurements so far, and a new script times a page’s first build section by section on the server.</li>
+<li>[performance] After every site update, the first visit to the Special Collections and Oral History home pages took 7 to 9 seconds while the server rebuilt them. Most of that time went to one thing: the exhibitions carousel (Off the Walls, Online; Showcase) counting each exhibition’s clips, pictures and reading time, which looked up every block of every exhibition one at a time, some 15,000 lookups.</li>
+<li>[performance] It now looks them up in a few large batches, for all the exhibitions in the carousel at once, so the counts come out the same in a fraction of the time. The same goes for the Exhibitions page and the cards at the end of each exhibition.</li>
+<li>[performance] The last big delay was Drupal checking each of those blocks against its cache one at a time, some 2,700 checks; they are now done in one go.</li>
+<li>[performance] The counts are now kept between site updates, so they are only redone for an exhibition after it is edited. The first visit to Special Collections after an update went from about 9 seconds this morning to under 3.</li>
+<li>[staff] A new performance testing page in the theme’s notes records how to time pages, what the cache headers mean, and the measurements so far, and a new script times a page’s first build section by section on the server.</li>
+</ul>
+HTML),
+  $text('Tue Dec 8: Changes by week', <<<'HTML'
+<ul>
+<li>[feature] This guide has a new section, Changes by week: a bar for each week, split by the kind of work done (new features, design, fixes, speed, accessibility, content, and staff tools and records). A switch shows each week’s count or its share, pointing at a week gives its numbers, and the whole table opens under the chart.</li>
+<li>[staff] Every change listed in Day by day, 746 so far, is now marked with its kind of work, and the counts are made each time this guide is rebuilt, so the chart keeps up with the log.</li>
 </ul>
 HTML),
 ]);
+
+// Changes by week. ---------------------------------------------------------
+// Every bullet in Day by day starts with its kind of work, such as
+// "<li>[design] …", one of the keys below. The build counts them by week
+// (Monday to Sunday, from each entry's first date), takes the tags out of
+// the text, and puts the counts in a table under "[change-chart]" in a
+// section before Day by day; the theme draws that table as stacked bars
+// (Drupal\palefire\ChangeChart). Keep the kinds in this order: a kind's place
+// is its color. An unknown tag stops the build; a bullet with no tag is
+// listed and left out of the counts.
+
+$kinds = [
+  'feature' => ['New features', 'Something new to use: a page, a block, a control or a mode.'],
+  'design' => ['Design', 'How something that already exists looks, moves or reads.'],
+  'fix' => ['Fixes', 'Something broken, misplaced or wrong that now works.'],
+  'performance' => ['Speed', 'Faster pages: caching, lighter pages, fewer requests.'],
+  'accessibility' => ['Accessibility', 'Screen readers, keyboards, contrast, motion, captions and labels.'],
+  'content' => ['Content', 'Words, pictures, records and people added to or corrected on pages.'],
+  'staff' => ['Staff tools and records', 'Editing forms, staff pages, analytics, guides like this one and the scripts behind them.'],
+];
+$days_index = NULL;
+foreach ($sections as $i => $item) {
+  if ($item['title'] === 'Day by day') {
+    $days_index = $i;
+  }
+}
+if ($days_index === NULL) {
+  throw new \RuntimeException('No "Day by day" section to count.');
+}
+$week_counts = [];
+$untagged = [];
+$year = 2026;
+$last_month = 0;
+foreach ($sections[$days_index]['blocks'] as $b => $block) {
+  if ($block['kind'] !== 'text' || !preg_match('/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2})\b/', (string) $block['heading'], $m)) {
+    continue;
+  }
+  // Headings carry no year: a month earlier than the last one is next year.
+  $month = (int) date('n', strtotime("1 {$m[1]} 2000"));
+  if ($month < $last_month) {
+    $year++;
+  }
+  $last_month = $month;
+  $day = new \DateTimeImmutable(sprintf('%d-%02d-%02d', $year, $month, (int) $m[2]));
+  $monday = $day->modify('-' . ((int) $day->format('N') - 1) . ' days')->format('Y-m-d');
+  $week_counts[$monday] ??= array_fill_keys(array_keys($kinds), 0);
+  $sections[$days_index]['blocks'][$b]['body'] = preg_replace_callback('#<li>(?:\[([a-z]+)\] )?#', function (array $t) use ($kinds, $monday, $block, &$week_counts, &$untagged): string {
+    $kind = $t[1] ?? '';
+    if ($kind === '') {
+      $untagged[] = $block['heading'];
+      return '<li>';
+    }
+    if (!isset($kinds[$kind])) {
+      throw new \RuntimeException("Unknown kind of work [$kind] in Day by day, “{$block['heading']}”. Use one of: " . implode(', ', array_keys($kinds)) . '.');
+    }
+    $week_counts[$monday][$kind]++;
+    return '<li>';
+  }, (string) $block['body']);
+}
+if (!$week_counts) {
+  throw new \RuntimeException('No dated entries in Day by day.');
+}
+// Every week from the first to the last, quiet ones included.
+ksort($week_counts);
+$first = new \DateTimeImmutable((string) array_key_first($week_counts));
+$last = new \DateTimeImmutable((string) array_key_last($week_counts));
+$rows = '';
+$all_kinds = array_fill_keys(array_keys($kinds), 0);
+for ($w = $first; $w <= $last; $w = $w->modify('+7 days')) {
+  $counts = $week_counts[$w->format('Y-m-d')] ?? array_fill_keys(array_keys($kinds), 0);
+  $cells = '';
+  foreach ($counts as $kind => $n) {
+    $cells .= "<td>$n</td>";
+    $all_kinds[$kind] += $n;
+  }
+  $rows .= '<tr><th>' . $w->format('M j') . "</th>{$cells}<td>" . array_sum($counts) . "</td></tr>\n";
+}
+$head = '';
+$key = '';
+foreach ($kinds as $kind => [$label, $about]) {
+  $head .= "<th>$label</th>";
+  $key .= "<li><strong>$label</strong> ({$all_kinds[$kind]}): $about</li>\n";
+}
+$week_total = array_sum($all_kinds);
+$chart = [
+  'title' => 'Changes by week',
+  'blocks' => [
+    $text(NULL, <<<HTML
+<p>Each change listed in Day by day, sorted by the kind of work it was and counted by week, Monday to Sunday. Count shows how much was done each week; Share shows each week’s mix, so the weeks can be compared however busy they were. Point at a week for its numbers, or open The numbers for the whole table.</p>
+<p>[change-chart]</p>
+<table>
+<thead><tr><th>Week of</th>{$head}<th>All</th></tr></thead>
+<tbody>
+{$rows}</tbody>
+</table>
+HTML),
+    $text('Kinds of work', <<<HTML
+<p>Each change counts once, under the kind of work it mostly was. {$week_total} changes so far.</p>
+<ul>
+{$key}</ul>
+HTML),
+  ],
+];
+array_splice($sections, $days_index, 0, [$chart]);
+if ($untagged) {
+  echo 'Changes by week: ' . count($untagged) . ' Day by day bullets have no kind of work and are not counted, under: ' . implode('; ', array_unique($untagged)) . PHP_EOL;
+}
 
 // End of sections. ---------------------------------------------------------
 

@@ -25,6 +25,7 @@ use Drupal\taxonomy\TermInterface;
 use Drupal\palefire\AnalyticsReport;
 use Drupal\palefire\AskAnswer;
 use Drupal\palefire\BrokenLinksReport;
+use Drupal\palefire\ChangeChart;
 use Drupal\palefire\ExhibitFieldGuide;
 use Drupal\palefire\ExhibitInterviews;
 use Drupal\palefire\ExhibitSources;
@@ -3607,7 +3608,7 @@ function palefire_preprocess_paragraph__accordion_item(array &$variables): void 
  *
  * Add new ones at the end, so existing plates keep their numbers.
  */
-const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spacing', 'lines', 'motion', 'buttons', 'steps', 'labels'];
+const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spacing', 'lines', 'motion', 'buttons', 'steps', 'labels', 'charts'];
 
 /**
  * Implements hook_preprocess_HOOK() for paragraph--guide-text.
@@ -3690,6 +3691,12 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * notes staff approved (includes/pr-timeline.html.twig,
  * Drupal\palefire\PrTimeline). The list leaves the text. NULL without a
  * marker.
+ *
+ * change_chart: a paragraph that is only "[change-chart]" turns the first
+ * table after it in the block into stacked bars by week, one color per kind
+ * of work, with a Count / Share switch (includes/change-chart.html.twig,
+ * Drupal\palefire\ChangeChart). The table leaves the text; the chart keeps
+ * the numbers under it. NULL without a marker.
  */
 function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['request_paths'] = FALSE;
@@ -3708,6 +3715,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['newsletter_compare'] = NULL;
   $variables['pr_timeline'] = NULL;
   $variables['page_review_hub'] = NULL;
+  $variables['change_chart'] = NULL;
   $variables['transcription'] = (bool) preg_match('#^\s*<h4[^>]*>\s*Transcription\s*</h4>#i', (string) $variables['paragraph']->get('field_block_body')->value);
   if (empty($variables['content']['field_block_body'])) {
     return;
@@ -3854,6 +3862,14 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
       $item['#text'] = preg_replace(PrTimeline::MARKER, '', $before . $after);
       $variables['pr_timeline'] = $pr_items;
     }
+    // Guarded, so this file never needs src/ChangeChart.php deployed with it.
+    if (class_exists(ChangeChart::class) && isset($item['#text']) && preg_match(ChangeChart::MARKER, (string) $item['#text'])) {
+      // Only a table after the marker is the chart's.
+      [$before, $after] = explode('<!--pf-change-chart-->', preg_replace(ChangeChart::MARKER, '<!--pf-change-chart-->', (string) $item['#text'], 1), 2);
+      [$chart, $after] = ChangeChart::parse($after);
+      $item['#text'] = $before . $after;
+      $variables['change_chart'] = $chart ? ChangeChart::view($chart) : NULL;
+    }
     if (class_exists(PageReview::class) && isset($item['#text']) && preg_match(PageReview::HUB_MARKER, (string) $item['#text'])) {
       // Only a list after the marker is the hub's.
       [$before, $after] = explode('<!--pf-page-review-->', preg_replace(PageReview::HUB_MARKER, '<!--pf-page-review-->', (string) $item['#text'], 1), 2);
@@ -3871,7 +3887,12 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
         if ($number === FALSE) {
           return $m[0];
         }
-        $variables['plates'][] = ['plate' => PALEFIRE_STYLEGUIDE_PLATES[$number], 'number' => sprintf('%02d', $number + 1)];
+        $plate = ['plate' => PALEFIRE_STYLEGUIDE_PLATES[$number], 'number' => sprintf('%02d', $number + 1)];
+        // Charts draws the live Changes by week component from sample weeks.
+        if ($plate['plate'] === 'charts' && class_exists(ChangeChart::class)) {
+          $plate['chart'] = ChangeChart::sample();
+        }
+        $variables['plates'][] = $plate;
         return '';
       }, (string) $item['#text']);
     }

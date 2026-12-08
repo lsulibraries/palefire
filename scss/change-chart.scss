@@ -1,0 +1,449 @@
+// Palefire — Changes by week (includes/change-chart.html.twig,
+// js/change-chart.js, Drupal\palefire\ChangeChart). Its own entry point
+// (css/change-chart.css, library palefire/change-chart), so only a page with
+// the chart loads it.
+//
+// A stacked bar per week on a hairline baseline, one color per kind of work,
+// stacked from the bottom in the legend's order with a 2px page-colored gap
+// between them. Count: each bar's height is its week against the busiest.
+// Share: every bar is full height, so each week's mix reads as a ratio.
+//
+// The seven colors are a muted set, checked as a categorical palette (lightness
+// band, chroma, color-blind separation of neighbors, normal-vision floor):
+// the light steps on Cream, Lavender, Sepia and Sage, the dark steps on every
+// dark reading color. A few light steps sit under 3:1 on the page, so color
+// never carries meaning alone: the legend names every kind, the hover card
+// names each segment, each week is written out for screen readers and the
+// table under the chart has every number. Text stays in the reading color's
+// own inks.
+
+@import "variables";
+
+$pf-cc-plot: 13rem;
+$pf-cc-plot-wide: 17rem;
+$pf-cc-ease: $pf-swup-ease-in;
+
+.pf-change-chart {
+  --pf-cc-1: #4a78b0; // New features: dusty blue
+  --pf-cc-2: #c4683c; // Design: terracotta
+  --pf-cc-3: #2f9a83; // Fixes: teal
+  --pf-cc-4: #c99a2e; // Speed: ochre
+  --pf-cc-5: #c66f93; // Accessibility: rose
+  --pf-cc-6: #5f8a3a; // Content: olive
+  --pf-cc-7: #7b62b8; // Staff tools and records: plum
+  --pf-cc-ink: var(--bs-body-color);
+  --pf-cc-muted: var(--pf-guide-muted, var(--bs-secondary-color));
+  --pf-cc-rule: #{$pf-hairline};
+  --pf-cc-page: var(--bs-body-bg);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 1.5rem;
+  align-items: end;
+  max-width: 54rem;
+  margin: 1.5rem 0 0;
+  container: pf-change-chart / inline-size;
+}
+
+html.pf-reading-dark .pf-change-chart {
+  --pf-cc-1: #5b91df;
+  --pf-cc-2: #d27a4c;
+  --pf-cc-3: #3fae95;
+  --pf-cc-4: #c29530;
+  --pf-cc-5: #cf7199;
+  --pf-cc-6: #7fa85a;
+  --pf-cc-7: #9a86d6;
+}
+
+.pf-change-chart__title {
+  margin: 0;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-cc-ink);
+}
+
+.pf-change-chart__sum {
+  display: block;
+  font-weight: 400;
+  color: var(--pf-cc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+// Count / Share: a text switch, the shown one underlined, as the Faculty
+// Fellows years. Words, so no box around it.
+.pf-change-chart__switch {
+  display: flex;
+  gap: 1.25rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pf-change-chart__mode {
+  position: relative;
+  min-height: 2.75rem;
+  padding: .5rem 0;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-cc-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color $pf-hover-out ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 .35rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s $pf-cc-ease;
+  }
+
+  &:hover {
+    color: var(--pf-cc-ink);
+    transition-duration: $pf-hover-in;
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--pf-cc-ink);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+// Legend: every kind by name, with its total.
+.pf-change-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: .375rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--pf-cc-ink);
+  list-style: none;
+}
+
+.pf-change-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: .4375rem;
+}
+
+.pf-change-chart__key-total {
+  color: var(--pf-cc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-change-chart__swatch {
+  flex: none;
+  width: .625rem;
+  height: .625rem;
+  border-radius: 2px;
+  background: var(--pf-cc-swatch);
+}
+
+@for $i from 1 through 7 {
+  .pf-change-chart__swatch--#{$i},
+  .pf-change-chart__seg--#{$i} {
+    --pf-cc-swatch: var(--pf-cc-#{$i});
+  }
+}
+
+// Plot ------------------------------------------------------------------------
+
+.pf-change-chart__plot {
+  grid-column: 1 / -1;
+}
+
+.pf-change-chart__weeks {
+  display: grid;
+  grid-template-columns: repeat(var(--pf-cc-weeks, 1), minmax(0, 1fr));
+  gap: 0 clamp(2px, 1cqi, .5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-change-chart__week {
+  position: relative;
+  display: grid;
+  grid-template-rows: $pf-cc-plot auto;
+  min-width: 0;
+
+  @container pf-change-chart (min-width: 40rem) {
+    grid-template-rows: $pf-cc-plot-wide auto;
+  }
+}
+
+// The total's line sits over the bar, so a full bar (Share, or the busiest
+// week) still has room for it.
+.pf-change-chart__column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: 1.25rem;
+  border-bottom: 1px solid var(--pf-cc-rule);
+}
+
+.pf-change-chart__total {
+  margin-bottom: .25rem;
+  font-size: .6875rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--pf-cc-muted);
+  font-variant-numeric: tabular-nums;
+  transition: opacity .3s ease;
+}
+
+.pf-change-chart__bar {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  height: var(--pf-cc-h, 0%);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+}
+
+.pf-change-chart__seg {
+  flex: var(--pf-cc-n, 1) 1 0;
+  min-height: 1px;
+  background: var(--pf-cc-swatch);
+}
+
+// A short bar in Count drops its gaps, which would outweigh its colors.
+.pf-change-chart[data-mode="count"] .is-tight .pf-change-chart__bar {
+  gap: 0;
+}
+
+.pf-change-chart[data-mode="share"] {
+  .pf-change-chart__bar {
+    height: 100%;
+  }
+
+  .pf-change-chart__total {
+    opacity: 0;
+  }
+}
+
+// Week labels: the month over the day, the month only where it changes.
+.pf-change-chart__label {
+  display: grid;
+  padding-top: .375rem;
+  font-size: .6875rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--pf-cc-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pf-change-chart__month {
+  min-height: 1.25em;
+  font-family: var(--pf-guide-mono, monospace);
+  font-size: .625rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pf-cc-ink);
+}
+
+// Many weeks on a narrow chart: only each month's first is labeled.
+@container pf-change-chart (max-width: 40rem) {
+  .pf-change-chart--many .pf-change-chart__week:not(.is-month-start) .pf-change-chart__day {
+    visibility: hidden;
+  }
+
+  .pf-change-chart--many .pf-change-chart__total {
+    visibility: hidden;
+  }
+}
+
+// Hover: the other weeks step back and a card names each segment. Pointer
+// only: the same words are in each week's list item and in the table.
+.pf-change-chart__card {
+  position: absolute;
+  bottom: calc(100% - 1rem);
+  left: 50%;
+  z-index: 2;
+  display: none;
+  gap: .25rem;
+  min-width: 12.5rem;
+  padding: .75rem .875rem;
+  font-size: .8125rem;
+  line-height: 1.35;
+  color: var(--pf-cc-ink);
+  background: var(--pf-cc-page);
+  border: 1px solid var(--pf-cc-rule);
+  border-radius: 4px;
+  box-shadow: 0 .75rem 2rem -1rem rgb(24 18 13 / .45);
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  strong {
+    margin-bottom: .125rem;
+  }
+}
+
+.pf-change-chart__week:nth-child(-n + 3) .pf-change-chart__card {
+  left: 0;
+  transform: none;
+}
+
+.pf-change-chart__week:nth-last-child(-n + 3) .pf-change-chart__card {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.pf-change-chart__card-row {
+  display: grid;
+  grid-template-columns: .625rem minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: center;
+}
+
+.pf-change-chart__card-row--all {
+  margin-top: .125rem;
+  padding-top: .25rem;
+  border-top: 1px solid var(--pf-cc-rule);
+}
+
+.pf-change-chart__card-n {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-change-chart__card-pct {
+  color: var(--pf-cc-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf-change-chart__bar {
+    transition: opacity .3s ease;
+  }
+
+  .pf-change-chart__weeks:hover .pf-change-chart__week:not(:hover) .pf-change-chart__bar {
+    opacity: .4;
+  }
+
+  .pf-change-chart:not(.is-quiet) .pf-change-chart__week:hover .pf-change-chart__card {
+    display: grid;
+  }
+}
+
+// Motion: bars change height between Count and Share, and rise from the
+// baseline the first time the chart comes into view (js/change-chart.js
+// adds is-waiting, then takes it away).
+@media (prefers-reduced-motion: no-preference) {
+  .pf-change-chart__bar {
+    transition: height .6s $pf-cc-ease, opacity .3s ease, transform .8s $pf-cc-ease calc(var(--pf-cc-i, 0) * 40ms);
+  }
+
+  .pf-change-chart.is-waiting .pf-change-chart__bar {
+    transform: scaleY(0);
+  }
+}
+
+// The numbers ---------------------------------------------------------------
+
+// A hairline row with a plus that turns to a minus (the site's own details
+// box would draw a full border).
+.pf-change-chart__numbers {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  font-size: .875rem;
+  border: 0;
+  border-top: 1px solid var(--pf-cc-rule);
+  border-radius: 0;
+
+  summary {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pf-cc-ink);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      margin-inline-start: auto;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--pf-cc-muted);
+    }
+  }
+
+  &[open] summary::after {
+    content: "\2212";
+  }
+}
+
+.pf-change-chart__table-wrap {
+  overflow-x: auto;
+}
+
+.pf-change-chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: .375rem .625rem;
+    text-align: end;
+    border-bottom: 1px solid var(--pf-cc-rule);
+  }
+
+  th:first-child {
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  thead th {
+    font-weight: 600;
+    vertical-align: bottom;
+  }
+
+  tfoot {
+    font-weight: 600;
+  }
+}
+
+// Forced colors: one ink, so the gaps and the legend's order carry the
+// kinds, and the table the numbers.
+@media (forced-colors: active) {
+  .pf-change-chart__seg,
+  .pf-change-chart__swatch {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .pf-change-chart__bar {
+    gap: 3px;
+    background: Canvas;
+  }
+}

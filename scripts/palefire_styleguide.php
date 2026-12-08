@@ -274,6 +274,16 @@ HTML),
 HTML),
 ]);
 
+$gallery('Charts', 'charts', [
+  $text(<<<'HTML'
+<p>Counts drawn as bars, for staff pages and project records. Changes by week stacks a bar for each week from its baseline, one muted color for each kind of work, in a fixed order so a kind keeps its color. Count compares how much each week held; Share fills every bar so the mix of each week can be compared. Pointing at a week opens a card with its numbers, and the whole table folds under the chart, so color never carries meaning alone.</p>
+<p>[styleguide:charts]</p>
+HTML),
+  $note(<<<'HTML'
+<p>In a text block, a paragraph that is only [change-chart] turns the table after it into the chart. The table’s first row names the kinds after a first cell for the week, with an optional last column headed All; each row after it is a week: its label (“Nov 16”), then a count for each kind. Keep the kinds in the same order every time. The Palefire Redesign Project guide writes its table from its Day by day log.</p>
+HTML),
+]);
+
 $gallery('Exhibition blocks', 'blocks', [
   $text(<<<'HTML'
 <p>The blocks an exhibition gallery is made of, each as it appears on a page. The notes say where to find them under "Add Block".</p>
@@ -575,7 +585,7 @@ $values = [
   'field_exhibit_title_style' => 'sans',
   'field_exhibit_subtitle' => 'Color, type, grid, motion and the blocks exhibitions are built from',
   'field_exhibit_credit' => $html('<p>Palefire, the LSU Libraries theme for Drupal. Maintained with the theme.</p>'),
-  'field_exhibit_keyfacts' => ['Plates: 10', 'Standard: WCAG 2.2 AA', 'Updated: ' . date('F j, Y')],
+  'field_exhibit_keyfacts' => ['Plates: 11', 'Standard: WCAG 2.2 AA', 'Updated: ' . date('F j, Y')],
   'field_exhibit_prompt' => 'Read it in order, or choose a plate from the table of contents.',
   'field_exhibit_cover' => $image ? ['target_id' => $image->id()] : NULL,
   'field_exhibit_showcase' => 'hidden',

@@ -1,0 +1,113 @@
+{#
+/**
+ * @file
+ * Changes by week (Drupal\palefire\ChangeChart): a stacked bar per week, one
+ * color per kind of work, with a switch between counts and each week's share.
+ *
+ * - kinds: label, slot (color, 1 to 7) and total.
+ * - weeks: label, month, day, month_start, total, height (percent of the
+ *   busiest week), tight (no gaps between segments in Count), segments (slot, label, count) and words ("Design 12").
+ * - total: changes in all.
+ * - many: more than 16 weeks, so narrow charts label only each month's first.
+ * - uid: unique to the paragraph (the figure's id).
+ *
+ * The bars and their labels are hidden from screen readers: each week's list
+ * item says the same in words, and the table under the chart has every
+ * number. Without JavaScript the switch stays hidden and the chart shows
+ * counts.
+ */
+#}
+{{ attach_library('palefire/change-chart') }}
+<figure class="pf-change-chart{{ many ? ' pf-change-chart--many' }}" id="{{ uid }}" data-pf-change-chart data-mode="count">
+  <figcaption class="pf-change-chart__title">{{ 'Changes by week, by kind of work'|t }} <span class="pf-change-chart__sum">{{ '@count changes in all'|t({ '@count': total|number_format }) }}</span></figcaption>
+  <div class="pf-change-chart__switch" role="group" aria-label="{{ 'Show bars as'|t }}" hidden>
+    <button type="button" class="pf-change-chart__mode" data-mode="count" aria-pressed="true">{{ 'Count'|t }}</button>
+    <button type="button" class="pf-change-chart__mode" data-mode="share" aria-pressed="false">{{ 'Share'|t }}</button>
+  </div>
+  <ul class="pf-change-chart__legend">
+    {% for kind in kinds %}
+      <li class="pf-change-chart__key">
+        <span class="pf-change-chart__swatch pf-change-chart__swatch--{{ kind.slot }}" aria-hidden="true"></span>
+        {{ kind.label }} <span class="pf-change-chart__key-total">{{ kind.total|number_format }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="pf-change-chart__plot">
+    <ol class="pf-change-chart__weeks" style="--pf-cc-weeks: {{ weeks|length }}">
+      {% for week in weeks %}
+        <li class="pf-change-chart__week{{ week.month_start ? ' is-month-start' }}{{ week.tight ? ' is-tight' }}" style="--pf-cc-i: {{ loop.index0 }}">
+          <span class="visually-hidden">{{ 'Week of @week: @count changes.'|t({ '@week': week.label, '@count': week.total }) }} {{ week.words|join(', ') }}.</span>
+          <span class="pf-change-chart__column" aria-hidden="true">
+            <span class="pf-change-chart__total">{{ week.total }}</span>
+            <span class="pf-change-chart__bar" style="--pf-cc-h: {{ week.height }}%">
+              {% for segment in week.segments %}
+                <span class="pf-change-chart__seg pf-change-chart__seg--{{ segment.slot }}" style="--pf-cc-n: {{ segment.count }}"></span>
+              {% endfor %}
+            </span>
+          </span>
+          <span class="pf-change-chart__label" aria-hidden="true">
+            <span class="pf-change-chart__month">{{ week.month_start ? week.month : '' }}</span>
+            <span class="pf-change-chart__day">{{ week.day }}</span>
+          </span>
+          {% if week.total %}
+            <span class="pf-change-chart__card" aria-hidden="true">
+              <strong>{{ 'Week of @week'|t({ '@week': week.label }) }}</strong>
+              {% for segment in week.segments|reverse %}
+                <span class="pf-change-chart__card-row">
+                  <span class="pf-change-chart__swatch pf-change-chart__swatch--{{ segment.slot }}"></span>
+                  <span>{{ segment.label }}</span>
+                  <span class="pf-change-chart__card-n">{{ segment.count }}<span class="pf-change-chart__card-pct"> · {{ (segment.count / week.total * 100)|round }}%</span></span>
+                </span>
+              {% endfor %}
+              <span class="pf-change-chart__card-row pf-change-chart__card-row--all">
+                <span></span>
+                <span>{{ 'All'|t }}</span>
+                <span class="pf-change-chart__card-n">{{ week.total }}</span>
+              </span>
+            </span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <details class="pf-change-chart__numbers">
+    <summary>{{ 'The numbers'|t }}</summary>
+    <div class="pf-change-chart__table-wrap" tabindex="0" role="region" aria-label="{{ 'Changes by week, as a table'|t }}">
+      <table class="pf-change-chart__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Week of'|t }}</th>
+            {% for kind in kinds %}
+              <th scope="col">{{ kind.label }}</th>
+            {% endfor %}
+            <th scope="col">{{ 'All'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for week in weeks %}
+            <tr>
+              <th scope="row">{{ week.label }}</th>
+              {% for kind in kinds %}
+                {% set n = 0 %}
+                {% for segment in week.segments %}
+                  {% if segment.slot == kind.slot %}{% set n = segment.count %}{% endif %}
+                {% endfor %}
+                <td>{{ n }}</td>
+              {% endfor %}
+              <td>{{ week.total }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">{{ 'All weeks'|t }}</th>
+            {% for kind in kinds %}
+              <td>{{ kind.total }}</td>
+            {% endfor %}
+            <td>{{ total }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </details>
+</figure>

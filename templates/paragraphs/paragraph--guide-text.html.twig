@@ -111,6 +111,9 @@
   {% if page_review_hub %}
     {% include '@palefire/includes/page-review-hub.html.twig' with page_review_hub|merge({ uid: 'prh-' ~ paragraph.id() }) only %}
   {% endif %}
+  {% if change_chart %}
+    {% include '@palefire/includes/change-chart.html.twig' with change_chart|merge({ uid: 'pf-cc-' ~ paragraph.id() }) only %}
+  {% endif %}
   {% if pr_timeline %}
     {% include '@palefire/includes/pr-timeline.html.twig' with pr_timeline|merge({ uid: 'prt-' ~ paragraph.id() }) only %}
   {% endif %}
