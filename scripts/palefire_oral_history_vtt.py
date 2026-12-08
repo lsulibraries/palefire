@@ -32,6 +32,13 @@ from pathlib import Path
 MAX_WORDS = 12
 # Neither side of a split is shorter than this.
 MIN_WORDS = 4
+# A phrase heard over more than this many seconds is split again at its
+# longest pause (slow_phrases()), leaving MIN_SLOW_WORDS words a side.
+MAX_SECONDS = 5.0
+MIN_PAUSE = 0.4
+MIN_SLOW_WORDS = 3
+SECONDS_PER_LETTER = 0.07
+LONG_PAUSE = 1.5
 # Words a clause starts with: a phrase may break before one.
 CLAUSE_WORDS = {'and', 'but', 'or', 'so', 'because', 'cause', 'when', 'where', 'which', 'who', 'whose', 'if', 'then', 'until', 'while', 'after', 'before', 'since', 'though', 'although', 'unless', 'whether'}
 # Words that lean on the next one: a phrase never ends on one.
@@ -80,33 +87,48 @@ def sentences(paragraph):
     return [s for s in out if s]
 
 
-def phrases(sentence):
-    """Split an overlong sentence into phrases of about MAX_WORDS, as evenly
-    as its own breaks allow: at punctuation first, then before a word that
-    starts a clause ("and", "because"), and only past MAX_WORDS + 3 between
-    any two other words. Never inside [brackets] or (parentheses), never after a
-    word that leans on the next ("the", "of", "would")."""
-    words = sentence.split(' ')
-    if len(words) <= MAX_WORDS:
-        return [sentence]
+def _breaks(words, leaning=False):
+    """Where a list of words may break: [(index of the word after the break,
+    'punctuation' | 'clause' | 'any' | 'leaning')]. Never inside [brackets]
+    or (parentheses) or a spaced ellipsis, and after a word that leans on
+    the next ("the", "of", "would") only with punctuation after it, or as
+    'leaning' when asked for."""
     bare = [re.sub(r'[^a-z]', '', w.lower()) for w in words]
     depth = [0]
     for w in words:
         depth.append(depth[-1] + w.count('[') + w.count('(') - w.count(']') - w.count(')'))
+    out = []
+    for i in range(1, len(words)):
+        if words[i] == '.' or depth[i] > 0:
+            continue
+        # A comma, semicolon, colon or dash, or a spaced ellipsis (". . .").
+        if words[i - 1] == '.' or re.search(r'[,;:\u2014\u2013\u2026]["\u201d\u2019)]?$', words[i - 1]):
+            out.append((i, 'punctuation'))
+        elif bare[i - 1] not in LEANING_WORDS:
+            out.append((i, 'clause' if bare[i] in CLAUSE_WORDS else 'any'))
+        elif leaning:
+            out.append((i, 'leaning'))
+    return out
+
+
+def phrases(sentence):
+    """Split an overlong sentence into phrases of about MAX_WORDS, as evenly
+    as its own breaks allow: at punctuation first, then before a word that
+    starts a clause ("and", "because"), and only past MAX_WORDS + 3 between
+    any two other words (_breaks())."""
+    words = sentence.split(' ')
+    if len(words) <= MAX_WORDS:
+        return [sentence]
     middle = len(words) / 2
     best = None
-    for i in range(MIN_WORDS, len(words) - MIN_WORDS + 1):
-        # A comma, semicolon, colon or dash, or a spaced ellipsis (". . .").
-        if words[i] == '.':
+    for i, kind in _breaks(words):
+        if i < MIN_WORDS or i > len(words) - MIN_WORDS:
             continue
-        punctuated = words[i - 1] == '.' or re.search(r'[,;:\u2014\u2013\u2026]["\u201d\u2019)]?$', words[i - 1])
-        if depth[i] > 0 or (bare[i - 1] in LEANING_WORDS and not punctuated):
-            continue
-        if punctuated:
+        if kind == 'punctuation':
             cost = 0
-        elif bare[i] in CLAUSE_WORDS:
+        elif kind == 'clause':
             cost = 3
-        elif len(words) > MAX_WORDS + 3 and bare[i] not in ('of', 'to'):
+        elif len(words) > MAX_WORDS + 3 and re.sub(r'[^a-z]', '', words[i].lower()) not in ('of', 'to'):
             cost = 8
         else:
             continue
@@ -138,8 +160,11 @@ def transcribe(model, clip):
     return words
 
 
-def align(cue_texts, words):
-    """Return [(start, end)] per cue, and the share of words matched."""
+def word_times(cue_texts, words):
+    """Time every word of the cues: ([(start, end)] per word that has
+    letters or digits, [its cue's index], share of words matched).
+    Whisper's words are lined up with the cues'; unheard words take times
+    spread evenly between their heard neighbors."""
     tokens, owner = [], []
     for i, text in enumerate(cue_texts):
         for w in text.split(' '):
@@ -154,7 +179,7 @@ def align(cue_texts, words):
         for k in range(size):
             times[a + k] = (words[b + k]['s'], words[b + k]['e'])
             matched += 1
-    # Unheard words take times spread evenly between their heard neighbours.
+    # Unheard words take times spread evenly between their heard neighbors.
     end_of_audio = words[-1]['e'] if words else 0.0
     known = [i for i, t in enumerate(times) if t]
     for i, t in enumerate(times):
@@ -168,6 +193,12 @@ def align(cue_texts, words):
         step = (hi - lo) / span
         at = lo + step * (i - (prev if prev is not None else -1))
         times[i] = (at - step, at)
+    return times, owner, matched / max(len(tokens), 1)
+
+
+def align(cue_texts, words):
+    """Return [(start, end)] per cue, and the share of words matched."""
+    times, owner, share = word_times(cue_texts, words)
     starts, ends = {}, {}
     for t, i in zip(times, owner):
         starts.setdefault(i, t[0])
@@ -180,7 +211,64 @@ def align(cue_texts, words):
     # A phrase holds until the next one starts, so the light never blinks off mid-pause.
     for i in range(len(out) - 1):
         out[i][1] = max(out[i + 1][0], out[i][0] + 0.2)
-    return out, matched / max(len(tokens), 1)
+    return out, share
+
+
+def slow_phrases(cue_texts, words):
+    """Split each phrase heard over more than MAX_SECONDS (a slow speaker,
+    long pauses) where _breaks() allows it and MIN_SLOW_WORDS stay a side:
+    at the longest pause of MIN_PAUSE seconds or more after punctuation or
+    before a clause word, else at the longest pause of twice that anywhere
+    (not before "of" or "to"), or of LONG_PAUSE even after a leaning word
+    (the speaker stopped there), else at the punctuation or clause break
+    nearest its middle in time. Repeats until none is left.
+
+    Whisper stretches a word's end over the silence after it, so a pause is
+    measured from word start to word start, less SECONDS_PER_LETTER for each
+    letter of the word before it."""
+    for _ in range(4):
+        times, owner, _ = word_times(cue_texts, words)
+        out, changed, t = [], False, 0
+        for text in cue_texts:
+            ws = text.split(' ')
+            spans = []
+            for w in ws:
+                spans.append(times[t] if norm(w) else None)
+                t += 1 if norm(w) else 0
+            heard = [(k, s) for k, s in enumerate(spans) if s]
+            best = None
+            if heard and heard[-1][1][1] - heard[0][1][0] > MAX_SECONDS:
+                middle = (heard[0][1][0] + heard[-1][1][1]) / 2
+                for i, kind in _breaks(ws, leaning=True):
+                    if i < MIN_SLOW_WORDS or i > len(ws) - MIN_SLOW_WORDS:
+                        continue
+                    before = [(k, s) for k, s in heard if k < i]
+                    after = [(k, s) for k, s in heard if k >= i]
+                    if not before or not after:
+                        continue
+                    k, last = before[-1]
+                    pause = after[0][1][0] - last[0] - SECONDS_PER_LETTER * len(norm(ws[k]))
+                    if kind in ('punctuation', 'clause') and pause >= MIN_PAUSE:
+                        rank = (0, -pause)
+                    elif kind == 'any' and pause >= 2 * MIN_PAUSE and norm(ws[i]) not in ('of', 'to'):
+                        rank = (1, -pause)
+                    elif pause >= LONG_PAUSE:
+                        rank = (1, -pause)
+                    elif kind in ('punctuation', 'clause'):
+                        rank = (2, abs(after[0][1][0] - middle))
+                    else:
+                        continue
+                    if best is None or rank < best[0]:
+                        best = (rank, i)
+            if best:
+                out += [' '.join(ws[:best[1]]), ' '.join(ws[best[1]:])]
+                changed = True
+            else:
+                out.append(text)
+        cue_texts = out
+        if not changed:
+            break
+    return cue_texts
 
 
 def stamp(seconds):
@@ -217,7 +305,9 @@ def main():
             print(f'skip  {name}: {"no audio" if paragraphs else "no transcript"}', file=sys.stderr)
             continue
         cue_texts = [p for para in paragraphs for s in sentences(spoken(para)) for p in phrases(s)]
-        timings, share = align(cue_texts, transcribe(model, clip))
+        words = transcribe(model, clip)
+        cue_texts = slow_phrases(cue_texts, words)
+        timings, share = align(cue_texts, words)
         (args.out / clip.with_suffix('.vtt').name).write_text(vtt(cue_texts, timings), encoding='utf-8', newline='\n')
         flag = '' if share >= 0.6 else '  <- check by ear'
         print(f'{share:5.0%}  {len(cue_texts):3d} phrases  {name}{flag}', flush=True)
