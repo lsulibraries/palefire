@@ -1028,6 +1028,10 @@ class PalefireHooks {
     $family = self::exhibitFamily($node, $cache);
     $count = count($family['items']);
     $others = [];
+    if ($count > 1) {
+      // All the cards’ counts in one walk (exhibitionTallies()).
+      self::exhibitionTallies(array_column($family['items'], 'node'));
+    }
     foreach ($count > 1 ? $family['items'] : [] as $i => $item) {
       $card = self::exhibitionCard($item['node'], $cache);
       if ($i === $family['index']) {
@@ -1150,7 +1154,10 @@ class PalefireHooks {
       ->accessCheck(TRUE)
       ->condition('type', self::MODULAR_BUNDLE)
       ->condition('field_modular_type', 'exhibition');
-    foreach ($nodes->loadMultiple($query->execute()) as $node) {
+    $online = $nodes->loadMultiple($query->execute());
+    // All the cards’ counts in one walk (exhibitionTallies()).
+    self::exhibitionTallies(array_filter($online, fn ($node) => $node instanceof NodeInterface && $visible($node)));
+    foreach ($online as $node) {
       if (!$node instanceof NodeInterface || !$visible($node)) {
         continue;
       }
@@ -1440,108 +1447,148 @@ class PalefireHooks {
    * @return array{count: int, timed: int, seconds: float, images: int, words: int}
    */
   private static function exhibitionTally(NodeInterface $node): array {
+    return self::exhibitionTallies([$node])[$node->id()];
+  }
+
+  /**
+   * exhibitionTally() for several exhibitions at once, keyed by node ID.
+   *
+   * A band of cards calls this first with all its exhibitions, so the ones
+   * not in the cache are walked together: each depth of blocks (sections,
+   * then their galleries' blocks, then entries) of every exhibition is one
+   * batch load, and their audio files another. Loading each block through
+   * $item->entity took some 15,000 queries for Off the Walls, Online after a
+   * cache clear; one batch per exhibition still took 3,000, as each batch
+   * reads every paragraph field's table.
+   *
+   * @param \Drupal\node\NodeInterface[] $nodes
+   *   The exhibitions.
+   *
+   * @return array<int|string, array{count: int, timed: int, seconds: float, images: int, words: int}>
+   *   Each one's tally, keyed by node ID.
+   */
+  public static function exhibitionTallies(array $nodes): array {
     static $memo = [];
-    $cid = 'palefire:exhibit_tally:' . $node->id() . ':' . $node->getChangedTime();
-    if (isset($memo[$cid])) {
-      return $memo[$cid];
+    $result = [];
+    $cids = [];
+    foreach ($nodes as $node) {
+      $cid = 'palefire:exhibit_tally:' . $node->id() . ':' . $node->getChangedTime();
+      if (isset($memo[$cid])) {
+        $result[$node->id()] = $memo[$cid];
+      }
+      else {
+        $cids[$cid] = $node;
+      }
+    }
+    if (!$cids) {
+      return $result;
     }
     $bin = \Drupal::cache();
-    if ($hit = $bin->get($cid)) {
-      return $memo[$cid] = $hit->data;
+    $keys = array_keys($cids);
+    foreach ($bin->getMultiple($keys) as $cid => $hit) {
+      $memo[$cid] = $hit->data;
+      $result[$cids[$cid]->id()] = $hit->data;
+      unset($cids[$cid]);
     }
-    $found = ['count' => 0, 'timed' => 0, 'seconds' => 0.0, 'images' => 0, 'words' => 0];
-    $count_words = function (FieldableEntityInterface $entity, string $field) use (&$found): void {
+    if (!$cids) {
+      return $result;
+    }
+
+    $found = [];
+    $count_words = function (string $cid, FieldableEntityInterface $entity, string $field) use (&$found): void {
       if ($entity->hasField($field) && !$entity->get($field)->isEmpty()) {
         $text = Html::decodeEntities(strip_tags(preg_replace('#<br\s*/?>|</(p|li|h[1-6]|td|th)>#i', ' ', (string) $entity->get($field)->value)));
-        $found['words'] += (int) preg_match_all('/[\p{L}\p{N}]\S*/u', $text);
+        $found[$cid]['words'] += (int) preg_match_all('/[\p{L}\p{N}]\S*/u', $text);
       }
     };
-    // Level by level: every block of one depth (sections, then their
-    // galleries' blocks, then entries) loaded in one batch, and their audio
-    // files with them. Loading each through $item->entity took a query
-    // round of its own per block: some 15,000 queries for a page of
-    // exhibition cards after a cache clear.
-    $types = \Drupal::entityTypeManager();
-    $walk = function (iterable $items) use (&$found, $count_words, $types): void {
-      $level = [$items];
-      while ($level) {
-        $revisions = [];
-        foreach ($level as $list) {
-          foreach ($list as $item) {
-            if (!empty($item->target_revision_id)) {
-              $revisions[] = (int) $item->target_revision_id;
-            }
-          }
-        }
-        $level = [];
-        $loaded = $revisions ? $types->getStorage('paragraph')->loadMultipleRevisions(array_unique($revisions)) : [];
-        $fids = [];
-        foreach ($loaded as $block) {
-          if ($block->bundle() === 'exhibit_audio' && $block->hasField('field_audio_file') && !$block->get('field_audio_file')->isEmpty()) {
-            $fids[] = (int) $block->get('field_audio_file')->target_id;
-          }
-        }
-        if ($fids) {
-          $types->getStorage('file')->loadMultiple(array_unique($fids));
-        }
-        foreach ($revisions as $revision) {
-          $block = $loaded[$revision] ?? NULL;
-          if (!$block instanceof ParagraphInterface || !$block->isPublished()) {
-            continue;
-          }
-          switch ($block->bundle()) {
-            case 'exhibit_audio':
-              $file = $block->hasField('field_audio_file') ? $block->get('field_audio_file')->entity : NULL;
-              if ($file instanceof FileInterface) {
-                $found['count']++;
-                $length = self::mediaSeconds($file->getFileUri());
-                if ($length !== NULL) {
-                  $found['timed']++;
-                  $found['seconds'] += $length;
-                }
-              }
-              continue 2;
-
-            case 'exhibit_figure':
-              if ($block->hasField('field_figure_image') && !$block->get('field_figure_image')->isEmpty()) {
-                $found['images']++;
-              }
-              break;
-
-            case 'exhibit_page':
-              // A gallery set to Display “Timeline context” is not on the page
-              // (palefire_preprocess_field()): its pictures, clips and words
-              // are not counted.
-              if ($block->hasField('field_exhibit_display') && $block->get('field_exhibit_display')->value === 'context') {
-                continue 2;
-              }
-              if ($block->hasField('field_exhibit_lead') && !$block->get('field_exhibit_lead')->isEmpty()) {
-                $found['images']++;
-              }
-              $count_words($block, 'field_exhibit_lead_caption');
-              break;
-
-            case 'exhibit_citation':
-              // A catalog record is looked up, not read through.
-              continue 2;
-          }
-          foreach (['field_block_body', 'field_entry_bio', 'field_figure_caption'] as $field) {
-            $count_words($block, $field);
-          }
-          foreach (['field_guide_blocks', 'field_gallery_items'] as $field) {
-            if ($block->hasField($field)) {
-              $level[] = $block->get($field);
-            }
-          }
-        }
+    // Each pending list of blocks, with the exhibition it counts toward.
+    $level = [];
+    foreach ($cids as $cid => $node) {
+      $found[$cid] = ['count' => 0, 'timed' => 0, 'seconds' => 0.0, 'images' => 0, 'words' => 0];
+      $count_words($cid, $node, 'field_intro');
+      if ($node->hasField('field_scroll_section')) {
+        $level[] = [$cid, $node->get('field_scroll_section')];
       }
-    };
-    $count_words($node, 'field_intro');
-    if ($node->hasField('field_scroll_section')) {
-      $walk($node->get('field_scroll_section'));
     }
-    $bin->set($cid, $found, Cache::PERMANENT, ['node:' . $node->id()]);
-    return $memo[$cid] = $found;
+    $types = \Drupal::entityTypeManager();
+    while ($level) {
+      $refs = [];
+      foreach ($level as [$cid, $list]) {
+        foreach ($list as $item) {
+          if (!empty($item->target_revision_id)) {
+            $refs[] = [$cid, (int) $item->target_revision_id];
+          }
+        }
+      }
+      $level = [];
+      $revisions = array_unique(array_column($refs, 1));
+      $loaded = $revisions ? $types->getStorage('paragraph')->loadMultipleRevisions($revisions) : [];
+      $fids = [];
+      foreach ($loaded as $block) {
+        if ($block->bundle() === 'exhibit_audio' && $block->hasField('field_audio_file') && !$block->get('field_audio_file')->isEmpty()) {
+          $fids[] = (int) $block->get('field_audio_file')->target_id;
+        }
+      }
+      if ($fids) {
+        $types->getStorage('file')->loadMultiple(array_unique($fids));
+      }
+      foreach ($refs as [$cid, $revision]) {
+        $block = $loaded[$revision] ?? NULL;
+        if (!$block instanceof ParagraphInterface || !$block->isPublished()) {
+          continue;
+        }
+        switch ($block->bundle()) {
+          case 'exhibit_audio':
+            $file = $block->hasField('field_audio_file') ? $block->get('field_audio_file')->entity : NULL;
+            if ($file instanceof FileInterface) {
+              $found[$cid]['count']++;
+              $length = self::mediaSeconds($file->getFileUri());
+              if ($length !== NULL) {
+                $found[$cid]['timed']++;
+                $found[$cid]['seconds'] += $length;
+              }
+            }
+            continue 2;
+
+          case 'exhibit_figure':
+            if ($block->hasField('field_figure_image') && !$block->get('field_figure_image')->isEmpty()) {
+              $found[$cid]['images']++;
+            }
+            break;
+
+          case 'exhibit_page':
+            // A gallery set to Display “Timeline context” is not on the page
+            // (palefire_preprocess_field()): its pictures, clips and words
+            // are not counted.
+            if ($block->hasField('field_exhibit_display') && $block->get('field_exhibit_display')->value === 'context') {
+              continue 2;
+            }
+            if ($block->hasField('field_exhibit_lead') && !$block->get('field_exhibit_lead')->isEmpty()) {
+              $found[$cid]['images']++;
+            }
+            $count_words($cid, $block, 'field_exhibit_lead_caption');
+            break;
+
+          case 'exhibit_citation':
+            // A catalog record is looked up, not read through.
+            continue 2;
+        }
+        foreach (['field_block_body', 'field_entry_bio', 'field_figure_caption'] as $field) {
+          $count_words($cid, $block, $field);
+        }
+        foreach (['field_guide_blocks', 'field_gallery_items'] as $field) {
+          if ($block->hasField($field)) {
+            $level[] = [$cid, $block->get($field)];
+          }
+        }
+      }
+    }
+    foreach ($cids as $cid => $node) {
+      $bin->set($cid, $found[$cid], Cache::PERMANENT, ['node:' . $node->id()]);
+      $memo[$cid] = $found[$cid];
+      $result[$node->id()] = $found[$cid];
+    }
+    return $result;
   }
 
   /**

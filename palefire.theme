@@ -4406,6 +4406,13 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
   // same canvases, plate and summaries. Any other item keeps the layout.
   $exhibitions = [];
   if (_palefire_exhibition_tiles($paragraph)) {
+    // Every card's clips, pictures and reading time counted in one walk
+    // (PalefireHooks::exhibitionTallies()), not one walk per card: after a
+    // cache clear that was seconds of queries.
+    PalefireHooks::exhibitionTallies(array_filter(
+      $paragraph->get('field_tiles')->referencedEntities(),
+      fn ($node) => $node instanceof NodeInterface && $node->isPublished(),
+    ));
     foreach ($paragraph->get('field_tiles') as $item) {
       $node = $item->entity;
       $access = $node->access('view', NULL, TRUE);

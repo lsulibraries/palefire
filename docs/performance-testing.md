@@ -125,7 +125,16 @@ Cause: `PalefireHooks::exhibitionTally()` (each card's clips, pictures and
 reading time) walked every exhibition's paragraphs one revision load at a
 time. Its result is cached in `cache_data`, which `drush cr` empties, so every
 deploy paid it again. Fixed 2026-12-08 by loading each depth in one batch;
-re-run `flush=1` to record the after numbers here.
+after numbers below.
+
+| After | /v2/special | /v2/oralhistory |
+| --- | --- | --- |
+| One batch per depth per exhibition (commit 752921f) | carousel 2.4 s, 3,234 q; build 6.6 s | carousel 1.8 s, 2,247 q; build 4.7 s |
+| One batch per depth for all exhibitions (`exhibitionTallies()`) | to measure | to measure |
+
+"Build" is the sum of the steps after the cache clear (CLI, no opcache). The
+hero (~0.9-1.25 s, 350-430 queries) and the rest of the page (1.3-1.9 s) are
+the next largest steps.
 
 The first `flush=1` run reported "Session has not been set" for the hero and
 tabs sections (the script's request had no session; fixed since), so those two
