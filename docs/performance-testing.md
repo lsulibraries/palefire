@@ -134,10 +134,12 @@ after numbers below.
 | --- | --- | --- |
 | One batch per depth per exhibition (commit 752921f) | carousel 2.4 s, 3,234 q; build 6.6 s | carousel 1.8 s, 2,247 q; build 4.7 s |
 | One batch per depth for all exhibitions (`exhibitionTallies()`) | carousel 2.1 s, 3,036 q; build 5.4 s | carousel 1.4 s, 2,046 q; build 4.3 s |
-| Tag checksums looked up in one query before the batch load | to measure | to measure |
+| Tag checksums preloaded, wrong tag `paragraph:<id>` | carousel 2.1 s, 3,053 q (no change) | carousel 1.5 s, 2,049 q (no change) |
+| Tag checksums preloaded, `paragraph:<id>:revisions` | to measure | to measure |
 
 Why the 3,000 remained: Drupal 11 caches loaded revisions
-(`setPersistentRevisionCache()`), each entry tagged `paragraph:<id>`, and
+(`setPersistentRevisionCache()`), each entry tagged `paragraph:<id>:revisions` (not `paragraph:<id>`: a
+preload of that tag changed nothing, measured 2026-12-08), and
 `DatabaseCacheTagsChecksum` reads each unseen tag with its own query (2,710 of
 3,049 on /v2/special, found with the script’s call chains). Any code that loads
 thousands of entities right after a cache clear pays this; looking the tags
