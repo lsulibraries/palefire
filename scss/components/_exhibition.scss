@@ -6678,12 +6678,143 @@ html.pf-a11y-motion .pf-exhibit-object__body :is(.pf-audio, .pf-audio__now) {
   }
 }
 
+// A clip's side panel (.is-side) from lg, as the stage: the player is not
+// pinned but scrolls away with the transcript, and once it has, the slim
+// player (above) shows in a bar under the panel, a row of its own (the
+// panel gives it the room, so nothing shows through and the scrollbar
+// keeps its length), on the panel's glass over a hairline. The arrows and
+// the keys' hint stay out of it. Below lg the side panel is a sheet whose
+// player pins, as before.
+@include media-breakpoint-up(lg) {
+  .pf-viewer--exhibit.is-side {
+    &[open] {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    > .pf-viewer__panel {
+      grid-row: 1;
+    }
+
+    .pf-exhibit-object__body {
+      .pf-audio {
+        position: relative;
+        top: auto;
+        animation: none;
+        background-color: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      .pf-audio__now {
+        display: none;
+      }
+    }
+
+    .pf-viewer__steps:has(> .pf-viewer__mini:not([hidden])) {
+      grid-row: 2;
+      grid-column: 1;
+      align-items: center;
+      padding: 1rem 2.5rem max(1rem, env(safe-area-inset-bottom, 0px));
+      background-color: var(--pf-sidebar-bg, var(--bs-body-bg));
+      border-top: 1px solid $pf-hairline;
+
+      .pf-viewer__pair {
+        display: none;
+      }
+    }
+  }
+}
+
 @include pf-solid-chrome {
   .pf-viewer--exhibit {
     --pf-viewer-glass: var(--bs-body-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+// The slim player in the foot (js/exhibition.js footPlayer()): from lg,
+// once the panel's player has scrolled away, Play, the time and the
+// title, in the hint's place, the arrows staying where they are. Shared by
+// the stage and a clip's side panel.
+@mixin pf-exhibit-mini {
+  .pf-viewer__mini {
+    display: none;
+  }
+
+  @include media-breakpoint-up(lg) {
+    .pf-viewer__mini:not([hidden]) {
+      display: flex;
+      flex: 1 1 auto;
+      gap: .875rem;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .pf-viewer__steps:has(> .pf-viewer__mini:not([hidden])) {
+      display: flex;
+
+      .pf-viewer__hint {
+        display: none;
+      }
+    }
+  }
+
+  .pf-viewer__mini-play {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+
+    svg {
+      width: .95rem;
+      height: .95rem;
+    }
+  }
+
+  .pf-viewer__mini.is-playing {
+    .pf-audio__icon-play {
+      display: none;
+    }
+
+    .pf-audio__icon-pause {
+      display: inline;
+    }
+  }
+
+  .pf-viewer__mini-now {
+    display: flex;
+    gap: .875rem;
+    align-items: baseline;
+    min-width: 0;
+    margin: 0;
+    font: var(--pf-mono-label)/1.5 var(--pf-viewer-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pf-viewer-muted);
+  }
+
+  .pf-viewer__mini-time {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--bs-body-color);
+  }
+
+  .pf-viewer__mini-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @include pf-viewer-motion {
+    .pf-viewer__mini:not([hidden]) {
+      animation: pf-viewer-mini-in .35s $pf-viewer-ease both;
+    }
+  }
+}
+
+// A clip's side panel takes it too (its bar: above).
+.pf-viewer--exhibit.is-side {
+  @include pf-exhibit-mini;
 }
 
 // The stage (.is-staged, js/viewer.js place()): an exhibition's entry, its
@@ -7044,81 +7175,8 @@ html.pf-a11y-motion .pf-exhibit-object__body :is(.pf-audio, .pf-audio__now) {
     }
   }
 
-  // The slim player in the foot (js/exhibition.js footPlayer()): from lg,
-  // once the panel's player has scrolled away, Play, the time and the
-  // title, in the hint's place, the arrows staying where they are.
-  .pf-viewer__mini {
-    display: none;
-  }
-
-  @include media-breakpoint-up(lg) {
-    .pf-viewer__mini:not([hidden]) {
-      display: flex;
-      flex: 1 1 auto;
-      gap: .875rem;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .pf-viewer__steps:has(> .pf-viewer__mini:not([hidden])) {
-      display: flex;
-
-      .pf-viewer__hint {
-        display: none;
-      }
-    }
-  }
-
-  .pf-viewer__mini-play {
-    flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
-
-    svg {
-      width: .95rem;
-      height: .95rem;
-    }
-  }
-
-  .pf-viewer__mini.is-playing {
-    .pf-audio__icon-play {
-      display: none;
-    }
-
-    .pf-audio__icon-pause {
-      display: inline;
-    }
-  }
-
-  .pf-viewer__mini-now {
-    display: flex;
-    gap: .875rem;
-    align-items: baseline;
-    min-width: 0;
-    margin: 0;
-    font: var(--pf-mono-label)/1.5 var(--pf-viewer-mono);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--pf-viewer-muted);
-  }
-
-  .pf-viewer__mini-time {
-    flex: none;
-    font-variant-numeric: tabular-nums;
-    color: var(--bs-body-color);
-  }
-
-  .pf-viewer__mini-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  @include pf-viewer-motion {
-    .pf-viewer__mini:not([hidden]) {
-      animation: pf-viewer-mini-in .35s $pf-viewer-ease both;
-    }
-  }
+  // The slim player in the foot (pf-exhibit-mini, above).
+  @include pf-exhibit-mini;
 
   // The text's entrance: out (and the rules drawn back) until .is-in.
   .pf-viewer__panel > :is(.pf-exhibit-thumb, .pf-viewer__title, .pf-viewer__label, .pf-viewer__body, .pf-exhibit-object__scale),

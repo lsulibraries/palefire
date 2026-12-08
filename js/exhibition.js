@@ -1375,12 +1375,13 @@
     footPlayer(view);
   }
 
-  // On the stage from lg the panel's player is not pinned: it scrolls away
-  // with the transcript (_exhibition.scss). Once it has, a slim one in the
-  // foot, where the keys' hint was, plays and pauses the same clip (its
-  // own Play, so one clip at a time still holds), with the time and the
-  // title. Shown by the stylesheet from lg only; below it the player pins
-  // and never leaves the panel. Reset with every entry.
+  // On the stage and in a clip's side panel from lg the panel's player is
+  // not pinned: it scrolls away with the transcript (_exhibition.scss).
+  // Once it has, a slim one in the foot (on the stage where the keys' hint
+  // was; in the side panel a bar across its foot) plays and pauses the same
+  // clip (its own Play, so one clip at a time still holds), with the time
+  // and the title. Shown by the stylesheet from lg only; below it the
+  // player pins and never leaves the panel. Reset with every entry.
   function footPlayer(view) {
     let mini = view.mini;
     if (!view.foot) {
@@ -1427,7 +1428,7 @@
     hide();
     const player = mini.wrap;
     const audio = player && player.querySelector('audio');
-    if (!audio || !view.dialog.classList.contains('is-staged') || !('IntersectionObserver' in window)) {
+    if (!audio || !view.dialog.matches('.is-staged, .is-side') || !('IntersectionObserver' in window)) {
       mini.wrap = null;
       return;
     }
