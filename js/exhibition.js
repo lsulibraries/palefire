@@ -3069,18 +3069,56 @@
   // (.pf-viewer__under). An oral history's panel is its transcript, so from
   // lg the caption shows there, under the photo, instead of between the
   // title and the player (_exhibition.scss); anywhere else it stays hidden
-  // and the panel's label is the one read.
+  // and the panel's label is the one read. A caption longer than three
+  // lines shows those three and Show more, which opens the rest; the photo
+  // leaves the caption its height (--pf-under-h), so it shrinks to make
+  // room rather than the caption running over it.
   function underLabel(view) {
     view.media.querySelectorAll(':scope > .pf-viewer__under').forEach((el) => el.remove());
+    if (view.underSize) {
+      view.underSize.disconnect();
+      view.underSize = null;
+    }
+    view.media.style.removeProperty('--pf-under-h');
     const frame = view.media.querySelector(':scope > .pf-viewer__frame:not(.pf-exhibit-compare)');
     if (view.label.hidden || !frame || frame.querySelectorAll('.pf-viewer__img').length !== 1) {
       return;
     }
     const under = document.createElement('div');
-    under.className = 'pf-viewer__under pf-guide-prose';
-    under.append(...Array.from(view.label.cloneNode(true).childNodes));
-    under.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    under.className = 'pf-viewer__under';
+    const text = document.createElement('div');
+    text.className = 'pf-viewer__under-text pf-guide-prose';
+    text.append(...Array.from(view.label.cloneNode(true).childNodes));
+    text.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    text.id = 'pf-viewer-under-text';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'pf-viewer__more';
+    more.hidden = true;
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-controls', text.id);
+    more.textContent = Drupal.t('Show more');
+    // Open, the caption keeps the width it had (the photo's), or the photo
+    // shrinking would narrow it, making it taller, shrinking the photo again.
+    more.addEventListener('click', () => {
+      const open = !under.classList.contains('is-open');
+      under.style.width = open ? under.getBoundingClientRect().width + 'px' : '';
+      under.classList.toggle('is-open', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? Drupal.t('Show less') : Drupal.t('Show more');
+    });
+    under.append(text, more);
     view.media.append(under);
+    if ('ResizeObserver' in window) {
+      view.underSize = new ResizeObserver(() => {
+        view.media.style.setProperty('--pf-under-h', under.offsetHeight + 'px');
+        if (!under.classList.contains('is-open')) {
+          more.hidden = text.scrollHeight <= text.clientHeight + 1;
+        }
+      });
+      view.underSize.observe(under);
+      view.underSize.observe(text);
+    }
   }
 
   function fillLabel(view, caption) {

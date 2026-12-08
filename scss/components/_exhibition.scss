@@ -5729,9 +5729,54 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   font-size: .875rem;
   line-height: 1.5;
   color: var(--pf-exhibit-muted);
+}
 
-  > :last-child {
-    margin-bottom: 0;
+.pf-viewer__under-text > :last-child {
+  margin-bottom: 0;
+}
+
+// A caption longer than three lines (js/exhibition.js underLabel()): its
+// first three, the third fading out, then Show more. Open, the rest shows
+// (scrolling past 60% of the stage) and the photo shrinks to make room.
+.pf-viewer__under:not(.is-open) > .pf-viewer__under-text {
+  max-height: 3lh;
+  overflow: hidden;
+}
+
+.pf-viewer__under:has(> .pf-viewer__more:not([hidden])):not(.is-open) > .pf-viewer__under-text {
+  mask-image: linear-gradient(#000 calc(100% - 1lh), transparent);
+}
+
+.pf-viewer__under.is-open > .pf-viewer__under-text {
+  max-height: 60cqh;
+  overflow-y: auto;
+  @include pf-thin-scrollbar;
+}
+
+.pf-viewer__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0;
+  font: var(--pf-mono-ui)/1.5 var(--pf-viewer-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bs-body-color);
+  background: none;
+  border: 0;
+  transition: color .3s ease;
+
+  &:hover {
+    color: var(--pf-exhibit-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-exhibit-accent);
+    outline-offset: 2px;
+  }
+
+  &[hidden] {
+    display: none;
   }
 }
 
@@ -5739,6 +5784,12 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   .pf-viewer--exhibit.is-transcript {
     .pf-viewer__under {
       display: block;
+    }
+
+    // Full screen is the picture alone: no caption, and the photo takes
+    // its room (--pf-under-h goes to 0).
+    .pf-viewer__stage:fullscreen .pf-viewer__under {
+      display: none;
     }
 
     &:has(.pf-viewer__under) .pf-viewer__panel > .pf-viewer__label {
@@ -5793,14 +5844,21 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
       }
 
       &:has(> .pf-viewer__frame.is-zoomed) > .pf-viewer__under {
+        visibility: hidden;
         opacity: 0;
+        transition: opacity .3s ease, visibility 0s .3s;
+      }
+
+      // The caption opened: the photo, smaller, centered over it.
+      &:has(> .pf-viewer__under.is-open) > .pf-viewer__frame:not(.is-zoomed) {
+        justify-self: center;
       }
 
       .pf-viewer__img {
         position: static;
         display: block;
         max-width: 100cqw;
-        max-height: calc(100cqh - 7rem);
+        max-height: calc(100cqh - var(--pf-under-h, 6.125rem) - .875rem);
       }
     }
   }
