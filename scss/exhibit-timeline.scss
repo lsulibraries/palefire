@@ -814,12 +814,12 @@
   }
 }
 
-// The event shown, set apart from the band, laid out as the exhibitions
-// carousel (_exhibit-showcase.scss, whose plate, arrows, Next, count,
-// progress line and slab it borrows by class; these set their colors).
-// Its picture faded behind it (.pf-showcase__plate), words and picture,
-// then the progress line over the arrows and the slab.
-.pf-tlb__show {
+// The map borrows the exhibitions carousel's parts by class
+// (_exhibit-showcase.scss: plate, arrows, Next, count, progress line,
+// slab); these set their colors. The shown event's picture is faded
+// behind the whole map (.pf-showcase__plate), out to the page's edges
+// past the section's padding.
+.pf-tlb {
   --pf-showcase-fg: var(--pf-tl-ink);
   --pf-showcase-bg: var(--pf-tl-bg);
   --pf-showcase-muted: var(--pf-exhibit-muted, var(--bs-secondary-color));
@@ -827,9 +827,22 @@
   --pf-showcase-control: 3.5rem;
   position: relative;
   isolation: isolate;
+}
+
+.pf-showcase__plate.pf-tlb__backdrop {
+  inset: 0 calc(-1 * var(--pf-section-pad-inline, 0px));
+}
+
+// The event shown, set apart from the band, laid out as the exhibitions
+// carousel: words and picture, then the progress line over the arrows and
+// the slab. In the walls' column (html[data-pf-mode="exhibition"]
+// .pf-exhibit-wall, _exhibition.scss: at most --pf-col-max, centered),
+// while the band above runs the gallery's full width.
+.pf-tlb__show {
   display: grid;
   gap: 1.5rem;
   margin-top: 2.5rem;
+  margin-inline: max(0px, (100% - var(--pf-col-max, 1280px)) / 2);
   padding-block: 2rem 1rem;
   border-top: 1px solid var(--pf-tl-rule);
 
@@ -837,12 +850,6 @@
     outline: 2px solid var(--pf-tl-ink);
     outline-offset: 3px;
   }
-}
-
-// The plate fades out at the column's ends too, so it never stops on a
-// hard edge.
-.pf-tlb__backdrop {
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
 // Words over picture on phones; from 40rem the words at the left and the
@@ -1181,7 +1188,10 @@
   align-items: center;
   gap: 1rem;
   height: 2.75rem;
-  padding: 0 max(3vw, 1rem);
+  // The header's side padding (published on :root, _header.scss), so the
+  // label starts under the logo and the breadcrumb, and Timeline ends
+  // where the header's icons do.
+  padding: 0 var(--pf-header-gutter, 1rem);
   border-bottom: 1px solid var(--pf-tl-rule);
   background: color-mix(in srgb, var(--pf-tl-bg) 94%, transparent);
   backdrop-filter: blur(8px);

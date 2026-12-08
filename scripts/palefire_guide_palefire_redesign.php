@@ -1820,6 +1820,8 @@ HTML),
 <li>Each entry carries the same label as its tile on the wall: the sound wave for a clip, with the speaker and listening time, or the picture or text mark, plus the date.</li>
 <li>The previous and next arrows moved down beside the entry; the row under the timeline keeps All years, Zoom and Options.</li>
 <li>The numbered gallery links under the timeline are gone.</li>
+<li>The entry now sits in the same column as the gallery walls below it, while the timeline keeps the full width; the entry’s faded picture spreads behind the whole timeline, out to the edges of the page.</li>
+<li>The slim timeline bar that appears further down lines up with the header: its label starts under the LSU Libraries logo and its Timeline button ends under the header’s last icon.</li>
 </ul>
 HTML),
 ]);

@@ -38,6 +38,13 @@
     <button type="button" class="pf-tl__switch-button" aria-controls="{{ dom_id }}-tlb {{ dom_id }}-tll" data-pf-tl-toggle>{{ 'Browse by time'|t }}</button>
   </div>
   <div class="pf-tlb" id="{{ dom_id }}-tlb" role="group" aria-label="{{ 'The exhibition at a glance'|t }}" data-pf-tl-browse hidden>
+    {# The shown event's picture, faded behind the whole map (band, toolbar
+       and event) and out to the page's edges, as the exhibitions carousel's
+       plate; two layers crossfade (js/exhibit-timeline.js). Decorative. #}
+    <div class="pf-showcase__plate pf-tlb__backdrop" aria-hidden="true">
+      <div class="pf-showcase__plate-img" data-pf-tl-plate></div>
+      <div class="pf-showcase__plate-img" data-pf-tl-plate></div>
+    </div>
     <p class="pf-tlb__years"><span class="visually-hidden">{{ 'Years shown:'|t }} </span><span data-pf-tl-years></span></p>
     <div class="pf-tlb__band" data-pf-tl-band>
       <svg aria-hidden="true" focusable="false"></svg>
@@ -96,17 +103,12 @@
       </div>
     </div>
     {# The event shown, as the exhibitions carousel shows an exhibition
-       (includes/exhibit-carousel.html.twig, whose parts it borrows): its
-       picture faded behind it, the words at the left and the picture at
-       the right, then the progress line with the count, the square
-       Previous / Next with the next title, and a slab that opens the
-       entry. The plate and progress are decorative: the count and the
-       changes are announced. #}
+       (includes/exhibit-carousel.html.twig, whose parts it borrows), in
+       the walls' column: the words at the left and the picture at the
+       right, then the progress line with the count, the square Previous /
+       Next with the next title, and a slab that opens the entry. The
+       progress is decorative: the count and the changes are announced. #}
     <div class="pf-tlb__show" data-pf-tl-show>
-      <div class="pf-showcase__plate pf-tlb__backdrop" aria-hidden="true">
-        <div class="pf-showcase__plate-img" data-pf-tl-plate></div>
-        <div class="pf-showcase__plate-img" data-pf-tl-plate></div>
-      </div>
       <div class="pf-tlb__stage" data-pf-tl-stage></div>
       <div class="pf-tlb__nav">
         <div class="pf-showcase__progress" aria-hidden="true">
