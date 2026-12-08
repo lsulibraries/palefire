@@ -197,7 +197,7 @@ $sections[] = ['title' => 'The title page', 'blocks' => [
     ['Open biographies with each clip', '<p>For exhibitions of short clips: on a computer, a speaker’s biography opens beside the transcript when the clip opens. On phones it stays a button.</p>'],
   ]),
   $accordion('Cover label', [
-    ['What it is', '<p>A small museum-style label for the title image: what the picture is, who made it, when, its medium, and a link to its record. The label shows only when Cover label: title is filled.</p>'],
+    ['What it is', '<p>A small museum-style label for the title image: what the picture is, who made it, when, its medium, and a link to its record. Its fields are in the Cover label group inside the Title page group, just after the title image; select Cover label to open it. The label shows only when its title is filled.</p>'],
     ['The five fields', '<ul><li><strong>Title:</strong> the picture’s title.</li><li><strong>Maker:</strong> who made it, with their dates, e.g. John James Audubon (1785–1851).</li><li><strong>Date:</strong> when it was made, e.g. 1827–1838.</li><li><strong>Medium:</strong> its medium or edition, e.g. Folio edition, plate 21.</li><li><strong>Record link:</strong> the picture’s own page online, e.g. its Louisiana Digital Library record.</li></ul>'],
   ]),
 ]];

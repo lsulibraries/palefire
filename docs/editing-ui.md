@@ -36,7 +36,8 @@ theme is Gin.
 
 | Group | Type | ID | Open | Fields | Shown for Mode |
 |---|---|---|---|---|---|
-| Title page (`group_title_page`) | Details | `pf-group-title-page` | yes | kicker, subtitle, title style, title image (`field_exhibit_cover`), frame the cover, key facts, main button, credit line, year, prompt, open biographies | exhibition |
+| Title page (`group_title_page`) | Details | `pf-group-title-page` | yes | kicker, subtitle, title style, title image (`field_exhibit_cover`), frame the cover, **Cover label group**, key facts, main button, credit line, year, prompt, open biographies | exhibition |
+| Cover label (`group_cover_label`), inside Title page after the title image | Details | `pf-group-cover-label` | no | title, maker, date, medium, record link (`field_exhibit_cover_*`) | exhibition (through its parent; no rule of its own) |
 
 ### Dependency rules
 
@@ -73,6 +74,11 @@ The Title page fields among these are now redundant (the group hides them).
    editor fills first, closed otherwise, and an **ID** (`pf-group-<name>`).
 3. Drag the fields into it (or Show row weights and set each field's
    Parent), then Save.
+
+### A group inside a group
+
+Set the child group's Parent to the outer group. It follows the outer
+group's rule, so it needs none of its own (Cover label inside Title page).
 
 ### A rule that shows a group for some modes
 
@@ -123,7 +129,7 @@ before retiring them.
 |---|---|
 | Title page group, Mode first | done 2026-12-08 |
 | Rule: Title page shows for exhibition | done 2026-12-08 |
-| Cover label group (closed): the five cover label fields; exhibition | to do |
+| Cover label group (closed), nested in Title page after the title image | done 2026-12-08 |
 | Physical exhibition group (closed): accompanied, note, post; exhibition | to do |
 | Showcase listing group (closed): exhibitions showcase, why it is featured; exhibition | to do |
 | Showcase group: exhibition posts category; showcase | to do |
@@ -137,6 +143,72 @@ before retiring them.
 | "New exhibition" link that opens the form with Mode set (gin_ui_mods) | idea |
 | Dark Gin screenshots in the guide, chosen from the editor's saved Gin setting | idea |
 | Screenshots for Display and Add Block in the guide | to do |
+| Help text and labels (see below) | planned |
+
+## Help text plan
+
+The field help was written field by field as the form grew. It now has
+three problems: scoping prefixes the groups make unnecessary ("Exhibition
+pages only:"), labels that confuse two pictures ("Cover image" is the card
+picture; "Exhibition title image" is the title page; "Cover label" describes
+the title image), and gaps (Mode lists three of its six values; Category
+and HTML Section have none; Intro says "above the search form" on every
+page).
+
+### Rules for every description
+
+1. What it is, where it shows, an example, what empty does. One or two
+   sentences; three at most.
+2. No mode prefix once the field sits in a mode's group: the form does the
+   scoping.
+3. Plain text: typographic quotes (“ ”, ’), American spelling, no HTML
+   except Mode's list. Examples in quotes, e.g. “Fellowship”.
+4. Say what a visitor sees, not how it is built. Accessibility notes stay
+   (alt text, transcripts).
+5. Labels: drop “(optional)” (nothing on this form is required, and Drupal
+   marks what is). Inside a group, drop the group's name from the label.
+
+### Field by field
+
+| Field | Now | Change |
+|---|---|---|
+| `field_modular_type` Mode | Lists Page, Guide, Form only, in `<b>` | List all six: Page, Guide, Landing, Form, Exhibition, Exhibitions showcase, one line each, and say it decides which fields appear below |
+| `field_intro` Intro text | “…above the search form” | Check where Intro shows for each mode, then say so |
+| `field_category` Category | empty | Check what it drives in `palefire.theme`, then describe it |
+| `field_exhibit_kicker` Title page label (optional) | “Exhibition pages only: …” | Label “Title page label”; drop the prefix |
+| `field_exhibit_subtitle`, `_title_style`, `_keyfacts`, `_action`, `_credit`, `_year`, `_prompt` | “Exhibition pages only: …” | Drop the prefix; keep the rest |
+| `field_exhibit_cover` Exhibition title image | “Exhibition pages only: full-screen image behind the title page. Decorative.” | Label “Title image”. Say it is also the exhibition's picture on the Exhibitions page and on cards, and that the Cover label describes it |
+| `field_exhibit_cover_title`, `_maker`, `_date`, `_medium`, `_url` | Labels “Cover label: …” | Labels “Title”, “Maker”, “Date”, “Medium”, “Record link” (the group names them); keep the examples |
+| `field_image_cover` Cover image | “…shown when this page appears in search results…” | Label “Card picture”. Where it shows (cards and lists of pages) and what empty uses (an exhibition's title image, else the first landing picture) |
+| `field_backdrop_image` Background image (optional) | Good | Label “Background image” |
+| `field_exhibit_physical` Accompanied a physical exhibition | Duplicates the note's help | No theme code reads it: hide, then retire if empty |
+| `field_exhibit_physical_note`, `_physical_post`, `field_exhibit_showcase` | “Exhibition pages only: …” | Drop the prefix |
+| `field_exhibit_feature_note` Why it is featured (optional) | “…only, when Featured: …” | Drop the prefix; show it only when Exhibitions showcase is Featured (a dependency rule) |
+| `field_showcase_category` | “Showcase pages only: …” | Drop the prefix |
+| `field_guide_subjects` | “Guide pages only: …” | Drop the prefix |
+| `field_guide_editors` | “Optional. Staff who…” | Drop “Optional.” |
+| `field_guide_source` Original LibGuide (optional) | Good | Label without “(optional)”; no theme code reads it, keep for redirects |
+| `field_location_display` Map display | “A link only, or a link plus a small map…” | Add that it needs Map search |
+| `field_html_elements` HTML Section | empty | No theme code reads it: hide, then retire if empty |
+| `field_hours_location`, `field_location_name`, `field_location_query`, `field_exhibit_bios_open`, `field_exhibit_cover_framed`, `field_authorized_editors`, `field_scroll_section` | Good | Keep; style only (quotes) |
+
+Then the same pass on the exhibition paragraph types (Gallery, Entry,
+Image, Image group, Audio, Reading, Catalogue record), whose help is
+mostly good but long.
+
+### Order and how
+
+1. Exhibition fields, as their groups are built (Title page, Cover label
+   first).
+2. Mode, Intro, Category, Card picture: shared by every mode, so check what
+   each does before rewording.
+3. Guide, Location and Showcase fields with their groups.
+4. Retire the unused fields.
+5. Paragraph types.
+
+Each step: change the labels and help, update the Editing Exhibitions
+guide where it quotes them (the guide uses the labels), retake any
+screenshot that shows a changed label, and log it here.
 
 ## Log
 
@@ -148,3 +220,9 @@ before retiring them.
   `exhibition`) works: hidden for every other mode on a new page, shown on
   British Voices. Editing Exhibitions guide added with five screenshots of
   the form (`scripts/data/editing-exhibitions/`).
+- **2026-12-08:** Cover label group (`group_cover_label`, Details, closed,
+  ID `pf-group-cover-label`) inside Title page, after the title image and
+  Frame the cover, holding the five cover label fields (title, maker, date,
+  medium, record link). It follows Title page's rule: hidden for every mode
+  but Exhibition on a new page; on British Voices it shows, closed, with its
+  four filled fields. Help text plan written.
