@@ -708,14 +708,31 @@ $pf-fellows-ink: #f8f6f1;
 // card: a clip would flatten its 3D edges), then its three lines of type
 // settle on it. A cohort switch replays it quicker (.is-quick).
 // Both ends stated: an inset() doesn't blend with the plate's own "none",
-// so without "to" it would cut instead of wipe.
+// so without "to" it would cut instead of wipe. The sides and foot reach
+// 4rem out, past the face's shadow (_exhibit-showcase.scss), so the clip
+// never cuts the shadow off and then lets it appear whole at the end.
 @keyframes pf-fellows-wipe {
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% -4rem -4rem);
   }
 
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-4rem);
+  }
+}
+
+// The face's shadow on the wall gathers as the plate fills: none for the
+// first third, then evenly up to the face's own (same offset, blur and
+// spread), landing just after the plate is full: linear here, as the
+// band's ease-out would bring it in almost at once.
+@keyframes pf-fellows-shadow {
+  0% {
+    box-shadow: 1rem 1.75rem 2rem -.75rem rgba($pf-black, 0);
+  }
+
+  30% {
+    box-shadow: 1rem 1.75rem 2rem -.75rem rgba($pf-black, 0);
+    animation-timing-function: linear;
   }
 }
 
@@ -771,6 +788,10 @@ $pf-fellows-ink: #f8f6f1;
     .pf-showcase__card--plate > * {
       animation-name: pf-fellows-wipe;
       --pf-sc-d: 1000ms;
+    }
+
+    .pf-showcase__card--plate > .pf-showcase__face {
+      animation-name: pf-fellows-wipe, pf-fellows-shadow;
     }
 
     // The top lands as the fill reaches it, and the Current cohort tab

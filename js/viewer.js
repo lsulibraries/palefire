@@ -205,6 +205,32 @@
       event.preventDefault();
       shut();
     });
+    // An exhibition's stage is a frame inside the dialog's own padding, the
+    // blurred page around it. Pressed and let go out there (not a text
+    // selection dragged out of the frame), a click closes, as Close does.
+    // The panel reaches through the right margin for its scrollbar, so its
+    // own empty edge counts as outside too.
+    const outside = (event) => {
+      if (!dialog.classList.contains('is-staged') || (event.target !== dialog && event.target !== parts.panel)) {
+        return false;
+      }
+      const box = dialog.getBoundingClientRect();
+      const style = getComputedStyle(dialog);
+      return event.clientX < box.left + parseFloat(style.paddingLeft)
+        || event.clientX > box.right - parseFloat(style.paddingRight)
+        || event.clientY < box.top + parseFloat(style.paddingTop)
+        || event.clientY > box.bottom - parseFloat(style.paddingBottom);
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (event) => {
+      pressedOutside = event.button === 0 && outside(event);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (pressedOutside && outside(event)) {
+        shut();
+      }
+      pressedOutside = false;
+    });
     dialog.addEventListener('keydown', (event) => {
       // A side panel is no modal, so no "cancel": Esc closes it here.
       if (event.key === 'Escape' && parts.side) {
