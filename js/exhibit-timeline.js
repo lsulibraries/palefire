@@ -19,14 +19,18 @@
  * - The overview, under it: the whole span, every event a tick, with a
  *   window on the stretch the band shows. Drag the window to pan, its ends
  *   to zoom, or click the line to go there.
- * - One toolbar: Previous and Next with the count, All years, zoom, and
- *   Options (one line or each gallery, the galleries shown, a decade, the
- *   folding of empty years, the list).
- * - The stage: one event at a time, its picture (or its year set large),
- *   date, title, gallery and period, its opening words and a link into its
- *   gallery (js/exhibition.js opens it, in the object view on a wall).
- *   Previous and Next, the arrow keys, Home and End, and a swipe on the
- *   stage step through the events in date order; stepping into a block
+ * - The band's toolbar: All years, zoom, and Options (one line or each
+ *   gallery, the galleries shown, a decade, the folding of empty years,
+ *   the list).
+ * - The event shown, as the exhibitions carousel shows an exhibition: its
+ *   picture faded behind it (two layers that crossfade), its wall tile's
+ *   label band (format mark, speaker, listening time) with its date, its
+ *   title, gallery and period, its opening words, and its picture (or its
+ *   year set large) at the right; under it the count and progress line,
+ *   Previous / Next with the next title, and a slab into its gallery
+ *   (js/exhibition.js opens it, in the object view on a wall); a click on
+ *   the picture does the same. Previous and Next, the arrow keys, Home and
+ *   End, and a swipe on the stage step through the events in date order; stepping into a block
  *   opens it, so the chosen event moves along the axis.
  * - The strip ("you are here"): past the map, a slim bar at the top with
  *   the band's squares, the entry being read in the accent, its gallery
@@ -115,7 +119,16 @@
     const trackSvg = track.querySelector('svg');
     const windowEl = q('[data-pf-tl-window]');
     const stage = q('[data-pf-tl-stage]');
+    // The expand mark after "Open in…", from the server's icon set; none if
+    // the file is missing.
+    const openIcon = q('[data-pf-tl-open-icon]');
     const count = q('[data-pf-tl-count]');
+    const meter = q('[data-pf-tl-meter]');
+    const upnext = q('[data-pf-tl-upnext]');
+    const upnextTitle = q('[data-pf-tl-upnext-title]');
+    const openSlab = q('[data-pf-tl-open]');
+    const plates = Array.from(browse.querySelectorAll('[data-pf-tl-plate]'));
+    let plateSrc = null;
     const live = q('[data-pf-tl-live]');
     const yearsEl = q('[data-pf-tl-years]');
     const steps = browse.querySelectorAll('[data-pf-tl-step]');
@@ -673,6 +686,16 @@
 
     function picture(e) {
       const box = el('div', 'pf-tlb__pic');
+      // A tap on the picture opens the entry too. The words' link is the
+      // one screen readers and the Tab key meet, so this one stays out of
+      // both, and the picture's alt text stays outside it.
+      if (entryOf(e)) {
+        const open = el('a', 'pf-tlb__pic-link');
+        open.href = '#' + e.anchor;
+        open.tabIndex = -1;
+        open.setAttribute('aria-hidden', 'true');
+        box.append(open);
+      }
       if (e.image) {
         const img = el('img');
         img.src = e.image.src;
@@ -694,6 +717,60 @@
         box.append(plate);
       }
       return box;
+    }
+
+    // The slab under the words, where the carousel has Enter: it opens the
+    // entry in its gallery, as the picture does. A context event has no
+    // entry: the slab is hidden, its row kept.
+    function slab(e, gallery) {
+      if (!entryOf(e)) {
+        openSlab.hidden = true;
+        return;
+      }
+      const words = e.clips
+        ? Drupal.formatPlural(e.clips, 'Listen in @gallery · 1 clip', 'Listen in @gallery · @count clips', { '@gallery': gallery })
+        : Drupal.t('Open in @gallery', { '@gallery': gallery });
+      const name = el('span', 'visually-hidden', ': ' + e.title);
+      const parts = [words, name];
+      const mark = openIcon && openIcon.content.querySelector('svg');
+      if (mark) {
+        const svg = mark.cloneNode(true);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        parts.push(svg);
+      }
+      openSlab.replaceChildren(...parts);
+      openSlab.href = '#' + e.anchor;
+      openSlab.hidden = false;
+    }
+
+    // The plate: the event's picture faded behind the stage, crossfading
+    // between two layers as it changes; its smallest size, as the
+    // carousel's plate uses its 640px one.
+    function plate(e) {
+      let src = null;
+      if (e.image) {
+        src = e.image.src;
+        if (e.image.srcset) {
+          const sizes = e.image.srcset.split(',').map((c) => c.trim().split(/\s+/)).map(([u, w]) => [u, parseInt(w, 10) || 0]).filter(([u, w]) => u && w >= 480).sort((a, b) => a[1] - b[1]);
+          if (sizes.length) {
+            src = sizes[0][0];
+          }
+        }
+      }
+      if (src === plateSrc) {
+        return;
+      }
+      plateSrc = src;
+      const on = plates.find((layer) => layer.classList.contains('is-on'));
+      const next = plates.find((layer) => layer !== on) || plates[0];
+      if (on) {
+        on.classList.remove('is-on');
+      }
+      if (src && next) {
+        next.style.backgroundImage = 'url("' + src.replace(/["\\]/g, '\\$&') + '")';
+        next.classList.add('is-on');
+      }
     }
 
     // Fetches the neighbors' pictures, so stepping shows them at once.
@@ -746,8 +823,22 @@
 
       const gallery = strands[e.row] ? strands[e.row].title : '';
       const text = el('div', 'pf-tlb__text');
-      const date = el('time', 'pf-tlb__date', e.label);
+      // The label band, as on the event's wall tile: its format mark, a
+      // clip's speaker and listening time (the tile's own, cloned), and the
+      // event's date on the hollow chip, where the tile has its year.
+      const band = el('p', 'pf-exhibit-wall__meta');
+      const spot = spotOf(e);
+      const tileBand = spot && spot.matches('[data-pf-tile], [data-pf-note]') ? spot.querySelector('.pf-exhibit-wall__meta') : null;
+      if (tileBand) {
+        tileBand.querySelectorAll(':scope > .pf-exhibit-wall__mark, :scope > .pf-exhibit-wall__tag--speaker').forEach((node) => band.append(node.cloneNode(true)));
+      }
+      const date = el('time', 'pf-exhibit-wall__tag pf-exhibit-wall__tag--when pf-tlb__date', e.label);
       date.dateTime = e.iso;
+      band.append(date);
+      const long = tileBand && tileBand.querySelector(':scope > .pf-exhibit-wall__tag--long');
+      if (long) {
+        band.append(long.cloneNode(true));
+      }
       const meta = el('p', 'pf-tlb__meta', gallery);
       if (e.period) {
         const period = el('button', 'pf-tlb__period-link', e.period);
@@ -755,25 +846,16 @@
         period.dataset.pfTlPeriod = '';
         meta.append(' · ', period);
       }
-      text.append(date, el('h3', 'pf-tlb__title', e.title), meta);
+      text.append(band, el('h3', 'pf-tlb__title', e.title), meta);
       if (e.text) {
         text.append(el('p', 'pf-tlb__words', e.text));
       }
-      const acts = el('p', 'pf-tlb__acts');
-      if (entryOf(e)) {
-        const link = el('a', 'pf-tlb__open', e.clips
-          ? Drupal.formatPlural(e.clips, 'Listen in @gallery · 1 clip', 'Listen in @gallery · @count clips', { '@gallery': gallery })
-          : Drupal.t('Open in @gallery', { '@gallery': gallery }));
-        link.href = '#' + e.anchor;
-        acts.append(link);
-      }
-      else if (e.cx) {
-        acts.append(el('span', 'pf-tlb__note', Drupal.t('Background to the galleries')));
-      }
-      if (acts.childNodes.length) {
-        text.append(acts);
+      if (e.cx) {
+        text.append(el('p', 'pf-tlb__note', Drupal.t('Background to the galleries')));
       }
       stage.replaceChildren(picture(e), text);
+      slab(e, gallery);
+      plate(e);
       if (!reduceMotion()) {
         stage.classList.remove('is-turning');
         // Restarts the fade.
@@ -781,14 +863,24 @@
         stage.classList.add('is-turning');
       }
 
-      // "6 of 56", or "6/56" where the toolbar is narrow (the "of" stays
-      // for screen readers).
-      const of = el('span', 'pf-tlb__of', ' ' + Drupal.t('of') + ' ');
-      const slash = el('span', 'pf-tlb__slash', '/');
-      slash.setAttribute('aria-hidden', 'true');
-      count.replaceChildren(String(n + 1), of, slash, String(v.length));
+      // "06 / 56", the progress line, and what Next brings, as on the
+      // exhibitions carousel.
+      const pad = (k) => String(k).padStart(2, '0');
+      const now = el('span', '', pad(n + 1));
+      count.replaceChildren(now, ' / ' + pad(v.length));
+      meter.style.transform = 'scaleX(' + ((n + 1) / v.length) + ')';
+      const after = v[n + 1];
+      upnextTitle.textContent = after ? after.title : '';
+      upnext.classList.toggle('is-last', !after);
       steps[0].disabled = n <= 0;
       steps[1].disabled = n >= v.length - 1;
+      // An end reached from its own arrow: focus moves to the other one
+      // rather than falling to the page.
+      steps.forEach((button, k) => {
+        if (button.disabled && document.activeElement === button) {
+          steps[1 - k].focus();
+        }
+      });
       if (announce) {
         say(Drupal.t('@title, @date. @n of @count.', { '@title': e.title, '@date': e.label, '@n': n + 1, '@count': v.length }));
       }

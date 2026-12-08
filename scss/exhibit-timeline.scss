@@ -370,7 +370,6 @@
 .pf-tlb__band,
 .pf-tlb__overview,
 .pf-tlb__tools,
-.pf-tl__rooms,
 .pf-tl__here {
   -webkit-user-select: none;
   user-select: none;
@@ -671,8 +670,9 @@
   cursor: grabbing;
 }
 
-// One toolbar: stepping at the left; All years, zoom and Options at the
-// right. It belongs to the band, so no rule parts them.
+// The band's toolbar: All years and zoom at the left, Options at the
+// right. Stepping through the events is under the stage, as on the
+// exhibitions carousel.
 .pf-tlb__tools {
   display: flex;
   flex-wrap: wrap;
@@ -691,23 +691,12 @@
   gap: 2px;
 }
 
-.pf-tlb__count,
 .pf-tlb__zoom {
   padding: 0 .625rem;
   font: 13px/1 var(--pf-exhibit-mono, monospace);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--pf-tl-ring);
-}
-
-.pf-tlb__count {
-  min-width: 9ch;
-  text-align: center;
-  color: var(--pf-tl-ink);
-}
-
-.pf-tlb__slash {
-  display: none;
 }
 
 .pf-tlb__button,
@@ -825,13 +814,43 @@
   }
 }
 
-// The stage, set apart from the controls: picture over words on phones,
-// beside them from 40rem.
+// The event shown, set apart from the band, laid out as the exhibitions
+// carousel (_exhibit-showcase.scss, whose plate, arrows, Next, count,
+// progress line and slab it borrows by class; these set their colors).
+// Its picture faded behind it (.pf-showcase__plate), words and picture,
+// then the progress line over the arrows and the slab.
+.pf-tlb__show {
+  --pf-showcase-fg: var(--pf-tl-ink);
+  --pf-showcase-bg: var(--pf-tl-bg);
+  --pf-showcase-muted: var(--pf-exhibit-muted, var(--bs-secondary-color));
+  --pf-showcase-line: var(--pf-tl-rule);
+  --pf-showcase-control: 3.5rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-block: 2rem 1rem;
+  border-top: 1px solid var(--pf-tl-rule);
+
+  :focus-visible {
+    outline: 2px solid var(--pf-tl-ink);
+    outline-offset: 3px;
+  }
+}
+
+// The plate fades out at the column's ends too, so it never stops on a
+// hard edge.
+.pf-tlb__backdrop {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+// Words over picture on phones; from 40rem the words at the left and the
+// picture at the right (the picture comes first in the source, so its
+// hover can reach the words).
 .pf-tlb__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--pf-tl-rule);
 
   &.is-turning > * {
     @include pf-tl-motion {
@@ -860,6 +879,29 @@
     height: 100%;
     object-fit: contain;
   }
+
+  img,
+  .pf-tlb__plate {
+    @include pf-tl-motion {
+      transition: transform .5s var(--pf-tl-ease);
+    }
+  }
+}
+
+// The picture's own way in: it covers the picture and, on hover, eases the
+// picture up a touch.
+.pf-tlb__pic-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: zoom-in;
+
+  &:hover ~ img,
+  &:hover ~ .pf-tlb__plate {
+    @include pf-tl-motion {
+      transform: scale(1.03);
+    }
+  }
 }
 
 .pf-tlb__plate {
@@ -878,9 +920,37 @@
   padding: 1.5rem 0;
 }
 
+// The stage's label band is the wall tile's (.pf-exhibit-wall__meta in
+// _exhibition.scss): its format mark, speaker and listening time, with the
+// event's date on the hollow chip, in the accent. A second chip (date,
+// then listening time) sits beside the first rather than across the band.
 .pf-tlb__date {
-  @include pf-tl-kicker;
   color: var(--pf-tl-accent);
+}
+
+.pf-tlb__text > .pf-exhibit-wall__meta {
+  flex: none;
+
+  .pf-exhibit-wall__tag--when + .pf-exhibit-wall__tag--when {
+    margin-inline-start: 0;
+  }
+}
+
+// A clip's wave falls and rises once as the picture is hovered, as on the
+// wall.
+.pf-tlb__pic:hover + .pf-tlb__text .pf-exhibit-wall__mark--audio rect {
+  @include pf-tl-motion {
+    animation: pf-exhibit-wave .7s var(--pf-tl-ease);
+
+    &:nth-child(2),
+    &:nth-child(4) {
+      animation-delay: .08s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: .16s;
+    }
+  }
 }
 
 .pf-tlb__title {
@@ -922,9 +992,78 @@
   line-height: 1.55;
 }
 
-.pf-tlb__acts {
-  margin: auto 0 0;
-  padding-top: .75rem;
+// Under the stage: the progress line, then the arrows with Next at the
+// left and the slab at the right (under each other on phones).
+.pf-tlb__nav {
+  display: grid;
+  gap: 1.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pf-tlb__show .pf-showcase__arrow:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.pf-tlb__show .pf-showcase__arrow:disabled:hover {
+  color: var(--pf-showcase-fg);
+  background: transparent;
+
+  svg {
+    translate: none;
+  }
+}
+
+.pf-tlb__show .pf-showcase__arrow:not(:disabled):hover svg {
+  translate: .1875rem 0;
+}
+
+.pf-tlb__show [data-pf-tl-step="-1"]:not(:disabled):hover svg {
+  translate: -.1875rem 0;
+}
+
+.pf-tlb__show .pf-showcase__upnext-title {
+  color: var(--pf-showcase-fg);
+}
+
+// The slab: where the carousel has Enter, hollow (the hairline of every
+// secondary button), its words at the start and the expand mark at the
+// end, which leans out on hover.
+.pf-tlb__action {
+  display: flex;
+  min-width: 0;
+}
+
+.pf-tlb__open.pf-exhibit-button {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--pf-showcase-control);
+  padding-inline: 1.5rem;
+  color: var(--pf-tl-ink);
+
+  svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  &:is(:hover, :focus-visible) svg {
+    translate: .1875rem -.1875rem;
+  }
+
+  &[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+}
+
+@container pf-tl (max-width: 37.5rem) {
+  .pf-tlb__open.pf-exhibit-button {
+    padding-inline: 1rem;
+    letter-spacing: .06em;
+  }
 }
 
 .pf-tlb__note {
@@ -934,16 +1073,28 @@
 
 @container pf-tl (min-width: 40rem) {
   .pf-tlb__stage {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(1.5rem, 4cqi, 4rem);
     min-height: 24rem;
   }
 
   .pf-tlb__pic {
+    grid-area: 1 / 2;
     aspect-ratio: auto;
   }
 
   .pf-tlb__text {
-    padding: 2rem 0 2rem clamp(1.5rem, 4cqi, 3rem);
+    grid-area: 1 / 1;
+    padding: 1rem 0;
+  }
+
+  .pf-tlb__nav {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, auto);
+    align-items: end;
+  }
+
+  .pf-showcase__progress {
+    grid-column: 1 / -1;
   }
 }
 
@@ -980,18 +1131,13 @@
     display: none;
   }
 
-  .pf-tlb__count {
-    min-width: 0;
-    padding: 0 .375rem;
-  }
-
   .pf-tlb__overview {
     gap: .375rem;
     font-size: 10px;
   }
 }
 
-// The narrowest phones: "6/56", and 40px buttons.
+// The narrowest phones: 40px buttons.
 @container pf-tl (max-width: 22.5rem) {
   .pf-tlb__tools {
     gap: .25rem;
@@ -1005,30 +1151,6 @@
     width: 2.5rem;
   }
 
-  .pf-tlb__space {
-    display: none;
-  }
-
-  .pf-tlb__group + .pf-tlb__space + .pf-tlb__group {
-    margin-inline-start: auto;
-  }
-
-  .pf-tlb__count {
-    padding: 0 .1875rem;
-  }
-
-  .pf-tlb__of {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .pf-tlb__slash {
-    display: inline;
-  }
 }
 
 // A 320px phone, inside the gallery's padding: the buttons narrow to 2rem
@@ -1044,24 +1166,6 @@
     opacity: 0;
     translate: 0 .5rem;
   }
-}
-
-// The rooms, under the map, numbered as the galleries are.
-.pf-tl__rooms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin-top: 1.5rem;
-}
-
-.pf-tl__room {
-  @include pf-tl-button;
-  text-decoration: none;
-}
-
-.pf-tl__room-number {
-  font: 12px/1 var(--pf-exhibit-mono, monospace);
-  color: var(--pf-tl-ring);
 }
 
 // "You are here": past the map, a slim strip at the top with the band's

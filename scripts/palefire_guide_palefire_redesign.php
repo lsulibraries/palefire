@@ -1813,6 +1813,15 @@ HTML),
 <li>The Nation gallery can fold into the map as its background: a new Display choice, Timeline context, takes a gallery off the page and draws its dates as a quiet lane behind the others.</li>
 </ul>
 HTML),
+  $text('Tue Dec 8: The timeline’s entry looks like the exhibitions carousel', <<<'HTML'
+<ul>
+<li>The entry shown under the RPOE timeline is now laid out like the exhibitions carousel on the Oral History and Special Collections pages: its picture faded behind it, the words at the left and the picture at the right, and the arrows, the next entry’s title and the progress line underneath.</li>
+<li>A slab at the bottom right, where the carousel has Enter the exhibition, opens the entry in its gallery, with an expand icon. Clicking the picture opens it too.</li>
+<li>Each entry carries the same label as its tile on the wall: the sound wave for a clip, with the speaker and listening time, or the picture or text mark, plus the date.</li>
+<li>The previous and next arrows moved down beside the entry; the row under the timeline keeps All years, Zoom and Options.</li>
+<li>The numbered gallery links under the timeline are gone.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
