@@ -1845,6 +1845,9 @@ HTML),
 <li>Event tiles on the walls (a date with no picture or clip) are marked with a small calendar instead of the text lines.</li>
 <li>A clip that opens in the side panel now plays like the others: its player scrolls away with the transcript, and a slim player with Play, the time and the title stays at the foot of the panel.</li>
 <li>A long caption under a picture, such as Harambe’s list of 31 names, no longer runs over the photo: it shows three lines and Show more, and opening it makes the photo smaller so the whole caption fits. The caption is hidden while the photo is zoomed or full screen.</li>
+<li>Maxine Crump’s RPOE portrait now shows its whole page from the 1965 <em>Gumbo</em> (page 418, the Junior Division), with her portrait kept bright and the caption crediting and linking the yearbook.</li>
+<li>“SU Students Killed” adds <em>The Daily Reveille</em>’s front page for November 17, 1972, from the Louisiana Digital Library, beside the <em>Morning Advocate</em>’s.</li>
+<li>Whole pages for the four <em>Morning Advocate</em> clippings are ready and wait for the paper’s permission. The other clippings come from the afternoon <em>State-Times</em>, which the library’s newspaper database doesn’t have for those days, so they stay as they are.</li>
 </ul>
 HTML),
   $text('Tue Dec 8: A walkthrough for exhibition editors', <<<'HTML'
