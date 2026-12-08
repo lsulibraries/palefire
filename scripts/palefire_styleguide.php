@@ -350,6 +350,7 @@ HTML),
   ]),
   $readings ? $note('<p><strong>' . $label('exhibit_gallery') . '</strong> holding <strong>' . $label('exhibit_reading') . '</strong> items: books and articles typeset as covers, with a Grid / List switch.</p>') : NULL,
   $readings,
+  $note('<p><strong>' . $label('exhibit_gallery') . '</strong> in a guide, holding one image: the picture runs the full width, uncropped, on a hairline, and opens full screen. Use it for a screenshot with numbered highlights, and list the numbers in its caption.</p>'),
   $note('<p><strong>' . $label('guide_text') . '</strong>, Style: Sources. A bibliography: each item becomes a link target (#src-surname).</p>'),
   $text(<<<'HTML'
 <ul>

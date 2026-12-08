@@ -1839,6 +1839,12 @@ HTML),
 <li>Event tiles on the walls (a date with no picture or clip) are marked with a small calendar instead of the text lines.</li>
 </ul>
 HTML),
+  $text('Tue Dec 8: A walkthrough for exhibition editors', <<<'HTML'
+<ul>
+<li>A new guide, Editing Exhibitions: A Walkthrough, takes new content editors through an online exhibition: how it is put together, creating one, the title page, galleries and what goes in them, the Exhibitions page, accessibility, and what to check before publishing. Screenshots of the editing form, with the parts to look at numbered and outlined, sit beside the steps; select one to see it full screen.</li>
+<li>The exhibition editing form now starts with Mode, Title and Intro, and the title page fields (label, subtitle, title style, title image, key facts, credit line, year and the rest) sit together in one Title page group instead of being spread down the form.</li>
+</ul>
+HTML),
   $text('Tue Dec 8: Faster first visits after an update', <<<'HTML'
 <ul>
 <li>After every site update, the first visit to the Special Collections and Oral History home pages took 7 to 9 seconds while the server rebuilt them. Most of that time went to one thing: the exhibitions carousel (Off the Walls, Online; Showcase) counting each exhibition’s clips, pictures and reading time, which looked up every block of every exhibition one at a time, some 15,000 lookups.</li>

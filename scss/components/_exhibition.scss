@@ -2344,6 +2344,22 @@ html[data-pf-mode="exhibition"] .pf-guide-prose a {
   --pf-exhibit-prose: 42rem;
 }
 
+// One figure in a guide (a screenshot of the editing form): full width and
+// uncropped, so its numbered highlights stay readable, on a hairline.
+.pf-exhibit-group--single .pf-exhibit-group__grid {
+  grid-template-columns: minmax(0, 1fr);
+
+  .pf-exhibit-figure__frame {
+    aspect-ratio: auto;
+    border: 1px solid $pf-hairline;
+  }
+
+  .pf-exhibit-figure__img {
+    height: auto;
+    object-fit: initial;
+  }
+}
+
 .pf-exhibit-group__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
