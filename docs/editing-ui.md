@@ -277,7 +277,7 @@ screenshot that shows a changed label, and log it here.
 
 ## Log
 
-- **2026-12-09:** Planned: `field_hide_toc` “Hide the table of contents”
+- **2026-12-09:** `field_hide_toc`, made by `scripts/palefire_hide_toc.php` (no hand steps): “Hide the table of contents”
   (Boolean, default off) in the Guide group, last. Read by
   `PalefireHooks::hidesToc()` on guides only; hidden on Manage display.
   Ticked on Instagram Statistics and the MODS crosswalk by
