@@ -1925,6 +1925,7 @@ HTML),
 <li>[design] Instagram Statistics draws its bars in the page’s own accent, softened, with the picked month in the whole accent, so the chart takes the reader’s chosen colors, gold on the default dark page and plum on Cream, instead of a blue of its own.</li>
 <li>[fix] The picked month’s bar keeps its width: its figure, set in bold, had widened the bar into the next one.</li>
 <li>[fix] The first nightly read counted two days as one and dated new followers a day early; both now match Business Suite’s history exactly. Link clicks stay with Business Suite’s exports, because Meta’s API counts them differently and would have shown a jump that never happened.</li>
+<li>[fix] The nightly read asks Meta for the current version of its API, v27.0, so it won’t stop working when Meta retires the older one it used to ask for.</li>
 </ul>
 HTML),
 ]);

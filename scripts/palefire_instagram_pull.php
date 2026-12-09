@@ -30,7 +30,7 @@
  *   from=, to=       a range of days instead (Y-m-d; at most 90 days).
  *   post_days=60     read the counts of posts from this many days back.
  *   account=<id>     the Instagram account's ID, if it can't be found.
- *   version=v24.0    the Graph API version.
+ *   version=v27.0    the Graph API version.
  */
 
 declare(strict_types=1);
@@ -55,7 +55,7 @@ $token = trim((string) Settings::get('palefire_instagram_token', ''));
 if ($token === '') {
   throw new \RuntimeException('No token: add $settings[‘palefire_instagram_token’] to settings.php.');
 }
-$version = preg_match('/^v\d+\.\d+$/', $args['version'] ?? '') ? $args['version'] : 'v24.0';
+$version = preg_match('/^v\d+\.\d+$/', $args['version'] ?? '') ? $args['version'] : 'v27.0';
 $base = "https://graph.facebook.com/$version/";
 
 // Meta's insight days run midnight to midnight Pacific time, and Business
