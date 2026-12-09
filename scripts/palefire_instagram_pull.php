@@ -31,10 +31,21 @@
  *   post_days=60     read the counts of posts from this many days back.
  *   account=<id>     the Instagram account's ID, if it can't be found.
  *   version=v27.0    the Graph API version.
+ *   thumbs=60        post pictures to fetch at most (0 to skip).
+ *
+ * Post pictures: the report shows a small square picture beside each of a
+ * period's most viewed posts when InstagramStats::thumbUri() names a file
+ * that exists. Each run saves the missing ones, recent posts first, then
+ * older posts already kept, newest first, up to thumbs=. Meta's picture
+ * links are signed and expire, so only the 160 by 160 JPEG is kept, never
+ * the link. A post Meta can no longer show is skipped for 30 days. A rate
+ * limit from Meta stops the step and leaves the rest for the next night.
  */
 
 declare(strict_types=1);
 
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Site\Settings;
 use Drupal\palefire\InstagramStats;
 
@@ -65,7 +76,8 @@ $meta_tz = new \DateTimeZone('America/Los_Angeles');
 $local_tz = $meta_tz;
 
 /**
- * One Graph API call: the decoded answer, or an exception with Meta's words.
+ * One Graph API call: the decoded answer, or an exception with Meta's words
+ * and Meta's error code as the exception's code.
  */
 $get = function (string $path, array $query = []) use ($base, $token): array {
   $response = \Drupal::httpClient()->get($base . ltrim($path, '/'), [
@@ -78,7 +90,7 @@ $get = function (string $path, array $query = []) use ($base, $token): array {
   if ($response->getStatusCode() !== 200 || !is_array($body) || isset($body['error'])) {
     $message = is_array($body) ? (string) ($body['error']['message'] ?? '') : '';
     $message = str_replace($token, '[token]', $message !== '' ? $message : 'HTTP ' . $response->getStatusCode());
-    throw new \RuntimeException("$path: $message");
+    throw new \RuntimeException("$path: $message", is_array($body) ? (int) ($body['error']['code'] ?? 0) : 0);
   }
   return $body;
 };
@@ -203,7 +215,10 @@ $post_days = max(1, min(400, (int) ($args['post_days'] ?? 60)));
 $oldest = (new \DateTimeImmutable('now', $local_tz))->modify("-$post_days days");
 $types = ['CAROUSEL_ALBUM' => 'carousel', 'VIDEO' => 'reel', 'IMAGE' => 'image'];
 $counts = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'follows'];
-$query = ['fields' => 'id,timestamp,media_type,caption,permalink', 'limit' => 50];
+$query = ['fields' => 'id,timestamp,media_type,caption,permalink,media_url,thumbnail_url', 'limit' => 50];
+// Picture links for this run's posts, by ID: a reel's cover, or the photo
+// or a carousel's first picture.
+$pictures = [];
 $path = $account['id'] . '/media';
 $pages = 0;
 while ($path !== '' && $pages++ < 20) {
@@ -214,6 +229,7 @@ while ($path !== '' && $pages++ < 20) {
       $path = '';
       break;
     }
+    $pictures[(string) $media['id']] = (string) ((($media['media_type'] ?? '') === 'VIDEO' ? ($media['thumbnail_url'] ?? '') : ($media['media_url'] ?? '')) ?: '');
     $values = [];
     try {
       $rows = $get($media['id'] . '/insights', ['metric' => implode(',', $counts)])['data'] ?? [];
@@ -256,6 +272,26 @@ while ($path !== '' && $pages++ < 20) {
   }
 }
 
+// Post pictures still to save: this run's posts, then older kept posts,
+// newest first, leaving out any skipped in the last 30 days.
+$thumb_uri = fn (string $id): string => method_exists(InstagramStats::class, 'thumbUri')
+  ? InstagramStats::thumbUri($id)
+  : 'public://instagram/' . preg_replace('/\D/', '', $id) . '.jpg';
+$thumb_limit = max(0, min(500, (int) ($args['thumbs'] ?? 60)));
+$skip_key = 'palefire.instagram_thumb_skip';
+$skipped = \Drupal::state()->get($skip_key, []);
+$skipped = is_array($skipped) ? array_filter($skipped, fn ($time): bool => (int) $time > time() - 30 * 86400) : [];
+$known = $kept['posts'] ?? [];
+uasort($known, fn (array $a, array $b): int => strcmp((string) ($b['published'] ?? ''), (string) ($a['published'] ?? '')));
+$missing = [];
+foreach (array_merge(array_column($incoming['posts'], 'id'), array_map('strval', array_keys($known))) as $id) {
+  $id = (string) $id;
+  if ($id !== '' && !isset($missing[$id]) && !isset($skipped[$id]) && !file_exists($thumb_uri($id))) {
+    $missing[$id] = TRUE;
+  }
+}
+$missing = array_map('strval', array_keys($missing));
+
 // What was read, beside what is kept.
 $lines = [sprintf('Account @%s (%s). Days %s to %s, Pacific time.', $account['username'], $account['id'], $from->format('Y-m-d'), $to->format('Y-m-d'))];
 $lines[] = '';
@@ -283,6 +319,8 @@ foreach (array_slice($incoming['posts'], 0, 8) as $post) {
     $was ? sprintf(' (kept: %s, %d views)', $was['published'], $was['views']) : '',
     mb_substr(preg_replace('/\s+/', ' ', $post['caption']), 0, 40));
 }
+$lines[] = '';
+$lines[] = sprintf('Post pictures: %d missing, %d to fetch this run (thumbs=%d), %d skipped for now.', count($missing), min(count($missing), $thumb_limit), $thumb_limit, count($skipped));
 foreach (array_unique($errors) as $error) {
   $lines[] = "Not read: $error";
 }
@@ -297,3 +335,56 @@ $data['account'] = $account;
 $data['source'] = 'Meta Business Suite exports and the Instagram API';
 InstagramStats::save($data);
 print "Instagram figures updated: {$data['changed']['days']} days and {$data['changed']['posts']} posts added or replaced.\n$summary\n";
+
+// Post pictures: a 160 by 160 JPEG for each, cropped from the middle.
+if (!$thumb_limit || !$missing) {
+  return;
+}
+$fs = \Drupal::service('file_system');
+$dir = dirname($thumb_uri('0'));
+if (!$fs->prepareDirectory($dir, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS)) {
+  print "Post pictures: can’t write to $dir.\n";
+  return;
+}
+$saved = 0;
+$failed = 0;
+$stopped = '';
+foreach (array_slice($missing, 0, $thumb_limit) as $id) {
+  $tmp = '';
+  try {
+    $url = $pictures[$id] ?? NULL;
+    if ($url === NULL) {
+      $media = $get($id, ['fields' => 'media_type,media_url,thumbnail_url']);
+      $url = (string) ((($media['media_type'] ?? '') === 'VIDEO' ? ($media['thumbnail_url'] ?? '') : ($media['media_url'] ?? '')) ?: '');
+    }
+    if ($url === '') {
+      throw new \RuntimeException("$id: Meta gives no picture");
+    }
+    // Meta's picture host needs no token, so none is sent.
+    $tmp = (string) $fs->tempnam('temporary://', 'igthumb');
+    \Drupal::httpClient()->get($url, ['sink' => $fs->realpath($tmp), 'timeout' => 30]);
+    $image = \Drupal::service('image.factory')->get($tmp);
+    if (!$image->isValid() || !$image->scaleAndCrop(160, 160) || !$image->convert('jpg') || !$image->save($thumb_uri($id))) {
+      throw new \RuntimeException("$id: the picture could not be read or saved");
+    }
+    $saved++;
+  }
+  catch (\RuntimeException $e) {
+    if (in_array($e->getCode(), [4, 17, 32, 613], TRUE)) {
+      $stopped = $e->getMessage();
+      break;
+    }
+    $skipped[$id] = time();
+    $failed++;
+  }
+  finally {
+    if ($tmp !== '' && ($real = $fs->realpath($tmp)) && is_file($real)) {
+      unlink($real);
+    }
+  }
+}
+\Drupal::state()->set($skip_key, $skipped);
+if ($saved) {
+  Cache::invalidateTags([InstagramStats::CACHE_TAG]);
+}
+printf("Post pictures: %d saved, %d skipped for 30 days, %d still missing.%s\n", $saved, $failed, count($missing) - $saved - $failed, $stopped !== '' ? " Stopped at Meta’s rate limit: $stopped" : '');
