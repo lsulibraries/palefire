@@ -6868,16 +6868,32 @@ function _palefire_exhibit_book(string $html): string {
  * wrapped in .pf-viewer-only, hidden on the page while JavaScript runs and
  * shown in the picture viewer’s View row (fillLabel() in
  * js/exhibition.js). Only on a figure that opens the viewer: one with a
- * picture and no link of its own (field_figure_link). The stored caption
- * is left as written, so the editor shows the links where they are.
+ * picture and no link of its own (field_figure_link), or an image group
+ * with such a figure, whose caption the viewer shows for its pictures
+ * without one. The stored caption is left as written, so the editor shows
+ * the links where they are.
  */
 function _palefire_caption_viewer_links(array &$variables): void {
-  $figure = $variables['element']['#object'] ?? NULL;
-  if (!$figure instanceof ParagraphInterface
-    || $figure->bundle() !== 'exhibit_figure'
-    || $figure->get('field_figure_image')->isEmpty()
-    || ($figure->hasField('field_figure_link') && !$figure->get('field_figure_link')->isEmpty())
-    || empty($variables['items'])) {
+  $block = $variables['element']['#object'] ?? NULL;
+  // A figure that opens the viewer: a picture and no link of its own.
+  $opens = fn ($p): bool => $p instanceof ParagraphInterface
+    && $p->bundle() === 'exhibit_figure'
+    && !$p->get('field_figure_image')->isEmpty()
+    && !($p->hasField('field_figure_link') && !$p->get('field_figure_link')->isEmpty());
+  // An image group’s caption is the viewer’s only for its pictures without
+  // one of their own (openPictures() in js/exhibition.js), so it counts
+  // when such a picture opens the viewer. Where every picture has its own
+  // caption, the group’s links stay on the page: hidden, they would show
+  // nowhere.
+  $uncaptioned = fn ($p): bool => $opens($p)
+    && trim(strip_tags((string) ($p->get('field_figure_caption')->value ?? ''))) === '';
+  $shown = $block instanceof ParagraphInterface && match ($block->bundle()) {
+    'exhibit_figure' => $opens($block),
+    'exhibit_gallery' => $block->hasField('field_gallery_items')
+      && (bool) array_filter($block->get('field_gallery_items')->referencedEntities(), $uncaptioned),
+    default => FALSE,
+  };
+  if (!$shown || empty($variables['items'])) {
     return;
   }
   $renderer = \Drupal::service('renderer');

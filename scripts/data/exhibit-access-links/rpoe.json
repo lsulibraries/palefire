@@ -1,0 +1,74 @@
+{
+  "path": "/v2/oralhistory/exhibitions/rpoe",
+  "figures": [
+    {
+      "item": "Ernest “Dutch” Morial, later mayor of New Orleans.",
+      "image": "morial.jpg.webp",
+      "credit": "Donn Young Photographs, LSU Libraries Special Collections.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-dyp:79"
+        }
+      ]
+    },
+    {
+      "item": "Telegram from L. A. Payne to Pearl Payne, June 14, 1951: “Registration completed all is well.”",
+      "image": "telegram.jpg.webp",
+      "credit": "Lutrill Amos Payne Sr. Scrapbook, LSU Libraries Special Collections.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-payne:19"
+        }
+      ]
+    },
+    {
+      "item": "The Daily Reveille front page, November 17, 1972, from the Louisiana Digital Library.",
+      "image": "reveille-1972-11-17-page-1.jpg.webp",
+      "lead": "<em>The Daily Reveille</em> front page, November 17, 1972.",
+      "credit": "<em>The Daily Reveille</em>, Vol. 77 No. 45.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-reveille:20323"
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "credit": "A. P. Tureaud, Jr., LSU alumnus, interviewed by Rachel Emanuel-Wallace",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:21"
+        }
+      ]
+    },
+    {
+      "credit": "Freya Anderson Rivers, interviewed by Maxine Crump",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:1"
+        }
+      ]
+    },
+    {
+      "credit": "Maxine Crump, interviewed by Pamela Dean",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:13"
+        }
+      ]
+    }
+  ]
+}

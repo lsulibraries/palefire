@@ -1,0 +1,32 @@
+{
+  "path": "/v2/oralhistory/exhibitions/woven",
+  "figures": [
+    {
+      "item": "Gladys Clark with handwoven towels, c. 1980. Gladys Clark Papers, Mss. 4953, Louisiana and Lower Mississippi Valley Collections.",
+      "image": "gladys-clark-with-towels.jpg.webp",
+      "lead": "Gladys Clark with handwoven towels, c. 1980.",
+      "credit": "Gladys Clark Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 4953]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4953.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Mrs. Elmer Stewart, Louise “LuLu” Olivier and Congressman Henry Larcade at an Acadian Handicraft display in New York, c. 1949. Acadian Handicraft Project Records, Mss. 1880, Louisiana and Lower Mississippi Valley Collections.",
+      "image": "acadian-handicraft-display-new-york.jpg.webp",
+      "lead": "Mrs. Elmer Stewart, Louise “LuLu” Olivier and Congressman Henry Larcade at an Acadian Handicraft display in New York, c. 1949.",
+      "credit": "Acadian Handicraft Project Records, Louisiana and Lower Mississippi Valley Collections [Mss. 1880]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1880.pdf"
+        }
+      ]
+    }
+  ],
+  "clips": []
+}

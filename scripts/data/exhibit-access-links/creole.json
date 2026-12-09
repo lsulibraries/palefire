@@ -1,0 +1,1213 @@
+{
+  "path": "/v2/special/exhibitions/creole",
+  "figures": [
+    {
+      "item": "Engraving. Creole ladies with fans in The Grandissimes. George Washington Cable. (New York: C. Scribner’s Sons, 1899).",
+      "image": "case1-cable_creole_ladies.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS%201244%20G6%201899"
+        }
+      ]
+    },
+    {
+      "item": "Photo Etching. “La Belle Creole Cigar and Tobacco Factory” in Groenevelt, Carl E. New Orleans Illustrated in Photo Etching (New Orleans: F.F. Hansell and Bro, 1892.)",
+      "image": "case1-creole_cigar.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20379%20N543%20G76"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “La Belle Créole. Polka de Salon” by H. E. Lehmann. (New Orleans, H.E. Lehmann, nd.) in Music Collection of New Orleans Imprints.",
+      "image": "case1-lehmann.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22M1%20.M86%22"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. Discours de l’Honorable F.P. Poché...Sur Les Créoles de la Louisiane prononcé le 7 Février, 1886, jour des Créoles à l’exposition Américaine...Traduction de l’anglais. Félix Pierre Poché. (New Orleans: Imprimerie du Croissant, 1886).",
+      "image": "case1-poche.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20380%20C9%20P63"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. W.C.C. Claiborne. in A History of Louisiana. Vol.3. Alcée Fortier. (New York: Goupil & co. of Paris, Manzi, Joyant & co., successors, 1904).",
+      "image": "case2-claiborne.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20369%20F74%201904a"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. La Louisiane. Ses Grands Avantages Attractifs Pour Les Émigrants. (New Orleans: Imprimerie de la “Renaissance Louisianaise,” 1886).",
+      "image": "case2-la_emigrant.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20375%20L868"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. Louisiana Purchase in A History of Louisiana.Vol.3. Alcée Fortier. (New York: Goupil & co. of Paris, Manzi, Joyant & co., successors, 1904).",
+      "image": "case2-la_transfer.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20369%20F74%201904a"
+        }
+      ]
+    },
+    {
+      "item": "Broadside. “Slave Sale Notice” in Facsimile Collection.",
+      "image": "case2-slave_sale.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Facsimile%20collection"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “La Polka Des Chats.” by J. Monna (New Orleans: P. Werlein, 1894) in Music Collection of New Orleans Imprints.",
+      "image": "case3-chats_polka_cvr.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22M1%20.M86%22"
+        }
+      ]
+    },
+    {
+      "item": "Drama. La famille créole. Auguste Lussan. (New Orleans: Fremaux et Alfred Moret, 1837).",
+      "image": "case3-lussan_famille.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20L87%20F3"
+        }
+      ]
+    },
+    {
+      "item": "Stereograph. “No. 420. Old Houses; St. Peters & Chartres.” George François Mugnier, about 1880–1910. Albumen prints.",
+      "image": "mugnier-420-st-peter-chartres.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-gfm:37"
+        }
+      ]
+    },
+    {
+      "item": "Photographs. New Orleans French Quarter. Mugnier Collection.",
+      "image": "case3-mugnier_2.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=George%20Fran%C3%A7ois%20Mugnier%20stereographs%20and%20photographs"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1785mugnier.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Stereograph. “No. 418. Old Houses; Toulouse & Dauphine.” George François Mugnier, about 1880–1910. Albumen prints.",
+      "image": "mugnier-418-toulouse-dauphine.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-gfm:36"
+        }
+      ]
+    },
+    {
+      "item": "Stereograph. “No. 375; Old House, French Quarters.” George François Mugnier, about 1880–1910. Albumen prints.",
+      "image": "mugnier-375-old-house-french-quarter.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-gfm:32"
+        }
+      ]
+    },
+    {
+      "item": "Stereograph. “No. 374; Old Spanish House Royal St.” George François Mugnier, about 1880–1910. Albumen prints.",
+      "image": "mugnier-374-old-spanish-house-royal.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-gfm:31"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Vue d’une fenêtre d’hôtel, le dimanche matin.” in Almanach de la Louisiane (New Orleans: Francis Bouvain, 1866).",
+      "image": "case3-newspaper.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=AY%2072%20N4%20A54"
+        }
+      ]
+    },
+    {
+      "item": "Travel Guide. Historical Sketch Book and Guide to New Orleans. William Head Coleman. (New York: W.H. Coleman, 1885).",
+      "image": "case3-sketch.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20379%20N5%20C7"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. The Battle of New Orleans in A History of Louisiana. Vol.3. Alcée Fortier. (New York: Goupil & co. of Paris, Manzi, Joyant & co., successors, 1904).",
+      "image": "case4-battleofneworleans.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20369%20F74%201904a"
+        }
+      ]
+    },
+    {
+      "item": "Drama. France et Espagne, ou La Louisiane en 1768 et 1769. Louis Placide Canonge. (New Orleans: 1850).",
+      "image": "case4-fecan.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%202203%20C47%20F7"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. Andrew Jackson in A History of Louisiana. Vol.2. Alcée Fortier. (New York: Goupil & co. of Paris, Manzi, Joyant & co., successors, 1904).",
+      "image": "case4-jacksonsword.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20369%20F74%201904a"
+        }
+      ]
+    },
+    {
+      "item": "Memoir. Réflexions sur la campagne du Général André Jackson en Louisiane, en 1814 et 1815. Bernard Marigny. (New Orleans, Sollée, 1848).",
+      "image": "case4-marigny.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E%20355.6%20M37"
+        }
+      ]
+    },
+    {
+      "item": "Drama. Les Martyrs de la Louisiane. Auguste Lussan (Donaldsonville, La.: E. Martin & F. Prou, 1839).",
+      "image": "case4-martyrsdelalou.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20L87%20M3"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “O’Reilley.” in A History of Louisiana. Vol.2. Alcée Fortier. (New York: Goupil & co. of Paris, Manzi, Joyant & co., successors, 1904).",
+      "image": "case4-oreilly.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20369%20F74%201904a"
+        }
+      ]
+    },
+    {
+      "item": "Poetry. Mil huit cent quatorze et mil huit cent quinze. Tullius Saint-Céran. (New Orleans: Gaux, 1839).",
+      "image": "case4-tullius.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E%20356%20N5%20S2"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. A Critical Dialogue Between Aboo and Caboo on a New Book, or A Grandissime Ascension. Adrien Rouquette. (Mingo City [New Orleans]: Great publishing house of Sam Slick Allspice, 1880).",
+      "image": "case5-aboo.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS%201244%20G7%20R6"
+        }
+      ]
+    },
+    {
+      "item": "MS Letter, George Washington Cable to M. Savini, 1875. in George Washington Cable Miscellany.",
+      "image": "case5-cable_letter.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=George%20Washington%20Cable%20miscellany"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. George Washington Cable, in Titcomb Collection.",
+      "image": "case5-cable_portrait.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Titcomb%20papers%20and%20picture%20collection"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. Chita: a memory of Last Island. Lafcadio Hearn. (New York, Harper & Brothers, 1889).",
+      "image": "case5-chita.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1917%20.C5%20LARA"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. The Grandissimes. A Story of Creole life. George Washington Cable. (New York: C. Scribner’s Sons, 1880).",
+      "image": "case5-grandissimes.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS%201244%20G6%201880"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. Old Creole Days. George Washington Cable. (New York: C. Scribner’s Sons, 1879).",
+      "image": "case5-old_creole_days.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1244%20.O6%20LARA"
+        }
+      ]
+    },
+    {
+      "item": "Poetry. Meschacébéennes, poésies. Dominique Rouquette (Paris: Librairie de Sauvaugnat, 1839).",
+      "image": "case6-d_rouquette.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20R62%20M4"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. La Nouvelle Atala. Chahta Ima [Adrien Rouquette]. (New Orleans, Imprimerie du Propagateur Catholique, 1879).",
+      "image": "case6-n_atala.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20R6%20A65"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music.”La Savane. Ballade Créole.”in Gottschalk, “Miscellaneous selections for Piano.” (New York, Boston, 1853–1893).",
+      "image": "case6-savane_gottschalk.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=M%2020%20G687%20M5"
+        }
+      ]
+    },
+    {
+      "item": "History. Nos Hommes et Notre Histoire. Rodolphe Lucien Desdunes. (Montréal: Arbour & Dupont, 1911).",
+      "image": "case7-desdunes.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20380%20C9%20D47"
+        }
+      ]
+    },
+    {
+      "item": "Drama. The Octoroon, or Life in Louisiana. Dion Boucicault. (New York: Samuel French, 1859).",
+      "image": "case7-octoroon.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PR%204161%20B2%20O3"
+        }
+      ]
+    },
+    {
+      "item": "Drama. Richard III, Drame en Cinq Actes, En Prose. Victor Séjour. (Paris: D. Giraud et J Dagneau, 1852).",
+      "image": "case7-sejour.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20S3%20R5"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. Charles Gayarré. The Crescent City Illustrated, Prospectus. Jewell & Prescott.",
+      "image": "case8-gaya.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Crescent%20City%20illustrated%20prospectus"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music “La Marseillaise” (New Orleans: W.H. Leeson, nd.) in Hart-Bonnecaze-Duncan Family Papers.",
+      "image": "case8-marseillaise.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Hart-Bonnecaze-Duncan%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/3371m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. Du Panlatinisme: nécessité d’une alliance entre la France et la Confédération du Sud. Alfred Mercier. (Paris, Librairie Centrale, 186?).in Pecquet du Bellet de Verton and Kariouk Family Papers.",
+      "image": "case8-panlatinisme.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Pecquet%20du%20Bellet%20de%20Verton%20and%20Kariouk%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4702.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. Les Yankees, Fondateurs d’Esclavage Aux États-Unis. Charles Deléry. (Paris: Librairie Centrale, 1864). in Pecquet du Bellet de Verton and Kariouk Family Papers.",
+      "image": "case8-yank.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Pecquet%20du%20Bellet%20de%20Verton%20and%20Kariouk%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4702.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. “Etrenne offerte aux abonnés de l’Athénée”, Alfred Mercier, (1888) in Pamphlets, Alfred Mercier.",
+      "image": "case9-etrenne.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20M5%20A6"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. “La fièvre jaune, sa manière d’être à l’égard des étrangers à la Nouvelle-Orléans et dans les campagnes”. Alfred Mercier. (Paris, Delahaye, 1860). in Pamphlets, Alfred Mercier.",
+      "image": "case9-fievre.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20M5%20A6"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. “Alfred Mercier”. in A History of Louisiana.Vol.3. Alcée Fortier. (New York: Goupil & co. of Paris, Manzi, Joyant & co., successors, 1904).",
+      "image": "case9-mercier.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20369%20F74%201904a"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. Le vieux Salomon, ou une famille d’esclaves au XIXème siecle. Charles Testut. (New Orleans, 1872).",
+      "image": "case9-salomon.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20T4%20V5"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. L’Habitation Saint-Ybars ou Maîtres et Esclaves en Louisiane. Récit Social. Alfred Mercier (New Orleans: Imprimerie franco-américaine (E. Antoine), 1881).",
+      "image": "case9-ybars_saint.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20M5%20H3"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript Poem.”À la Louisiane.” Adrien Rouquette. in Rouquette (Adrien) Papers.",
+      "image": "case10-alaloums.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Adrien%20Rouquette%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/0750.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Choctaw Indian Squaws” in New Orleans Characters. Léon Joseph Frémaux. (New Orleans: Peychaud & Garcia, 1876).",
+      "image": "case10-choctaw.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=N%206435%20N65%20F75"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. “Bayou Lacombe” in Titcomb Collection",
+      "image": "case10-lacombe.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Titcomb%20papers%20and%20picture%20collection"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. “Chapel at Chinchuba” in Life of the Abbé Rouquette. Susan B. Elder. (New Orleans: L. Graham co., 1913)",
+      "image": "case10-rouquette_chapel.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20R6%20E53"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Picture of A Rouquette” in Life of the Abbé Rouquette. Susan B. Elder. (New Orleans: L. Graham co., 1913).",
+      "image": "case10-rouquette_pic.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20R6%20E53"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “Zozo Mokeur.” W.T. Francis. Paroles de Chatah-Imah [Adrien Rouquette] (New Orleans: L.Grunewald, 1887).",
+      "image": "case10-zozo.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Emmanuel%20Chol%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1780m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Drama. Le Comte de Carmagnola. Louis Placide Canonge. (New Orleans, Courier de la Louisiane, 1856).",
+      "image": "case11-carmagnola.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%202203%20C47%20C6"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. Louis Placide Canonge. in The Crescent City Illustrated, Prospectus. Jewell & Prescott.",
+      "image": "case11-placide.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Crescent%20City%20illustrated%20prospectus"
+        }
+      ]
+    },
+    {
+      "item": "“À l’Opéra”. Léona Queyrouze. in Queyrouze (Léona) Papers.",
+      "image": "case11-q_opera.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript Letter. Louis Placide Canonge to Henri Vignaud, Feb, 12, 1869. in Vignaud papers.",
+      "image": "case11-vignaud.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Henry%20Vignaud%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1281.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. “Melle. VICTORIA LECÈNE, l’une des lauréates de l’institution Bernard Couvent, couronnée publiquement par M. Lanusse (photographie prise en 1867).” in Nos Hommes et Notre Histoire. Rodolphe Lucien Desdunes. (Montréal: Arbour & Dupont, 1911).",
+      "image": "case12-lecene.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20380%20C9%20D47"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Crataegus aestivalis” (May Haw) in The Silva of North America. Charles Sprague Sargent. (Boston: Houghton, Mifflin and Co., 1892)",
+      "image": "case12-mayhaw.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=QK%20481%20S24"
+        }
+      ]
+    },
+    {
+      "item": "Newspaper Clipping. Letter from Combes, president of the Academy of Sciences and Letters in Bordeaux. L’Abeille, March, 1st 1885. in Queyrouze Papers.",
+      "image": "case13-combes.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "De l’Indulgence. Léona Queyrouze (New Orleans: Imprimerie Franco-Américaine, 1884).",
+      "image": "case13-qind.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20B27%20D4"
+        }
+      ]
+    },
+    {
+      "item": "Five Photographs of Léona Queyrouze. in Queyrouze Papers.",
+      "image": "case13-q_desk.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Five Photographs of Léona Queyrouze. in Queyrouze Papers.",
+      "image": "case13-q_face1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Newspaper Clipping. “Vision” in Queyrouze Papers.",
+      "image": "case13-vision.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Essay Collection. Strange True Stories of Louisiana. George Washington Cable. (New York: C. Scribner’s Sons, 1889).",
+      "image": "case14-gwcms.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS%201244%20S8%201889"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. Sidonie de la Houssaye’s Home. in Emma T Stafford. Sidonie de la Houssaye Collection.",
+      "image": "houssaye-home-postcard.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll19:3892"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript fiction. Les Quarteronnes de la Nouvelle-Orléans. Sidonie de la Houssaye. in Sidonie de la Houssaye Papers.",
+      "image": "case14-quart1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll19:3824"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript fiction. Les Quarteronnes de la Nouvelle-Orléans. Sidonie de la Houssaye. in Sidonie de la Houssaye Papers.",
+      "image": "houssaye-octavia-la-quarteronne-p209.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll19:3824"
+        }
+      ]
+    },
+    {
+      "item": "Fiction. Les Quarteronnes de la Nouvelle-Orléans. Sidonie de la Houssaye. (Bonnet Carré, La.: Imprimerie de Meschacébé, 1894).",
+      "image": "case14-quart.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20D35%20Q3"
+        }
+      ]
+    },
+    {
+      "item": "Advertising Card. Opening of a School in Franklin, LA by Mme de la Houssaye and Miss Wallis (1882). in Emma T Stafford, Sidonie de la Houssaye Collection.",
+      "image": "houssaye-school-announcement-1882.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll19:3692"
+        }
+      ]
+    },
+    {
+      "item": "Funeral Notice. Sidonie de la Houssaye. in Emma T Stafford, Sidonie de la Houssaye Collection.",
+      "image": "houssaye-funeral-notice-1894.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll19:4254"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “Bamboula. Danse des Nègres.” in Gottschalk, “Miscellaneous selections for Piano.” (New York, Boston, 1853–1893).",
+      "image": "case15-bamboula.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=M%2020%20G687%20M5"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “Le Bananier.”in Gottschalk, “Miscellaneous selections for Piano.” (New York, Boston, 1853–1893).",
+      "image": "case15-bananier.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=M%2020%20G687%20M5"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “Gottschalk’s Choicest Compositions” in Gottschalk, “Miscellaneous selections for Piano.” (New York, Boston, 1853–1893).",
+      "image": "case15-gottschalk.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=M%2020%20G687%20M5"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “Creole Songs from New Orleans in the Negro Dialect.” Clara Gottschalk Peterson. (New Orleans: L.Grunewald Co., 1909)",
+      "image": "case15-got_nd.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Creole%20songs%20from%20New%20Orleans%20in%20the%20negro%20dialect"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “La Belle Créole” Basile Barès. (New Orleans: A. Elie., n.d.) in Music Collection of New Orleans Imprints.",
+      "image": "case16-bares_belle.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22M1%20.M86%22"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music “La Louisianaise. Valse Brillante.” Basile Barès. (New Orleans: A.E. Blackmar, 1884).",
+      "image": "case16-bares_louisianaise.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=M%2032%20B37%20L68"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Basile Barès”. in Nos Hommes et Notre Histoire. Rodolphe Lucien Desdunes. (Montréal: Arbour & Dupont, 1911).",
+      "image": "case16-bares.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20380%20C9%20D47"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music.”La Coquette.” Basile Barès. (New Orleans: A. Elie, 1866) in Music Collection of New Orleans Imprints.",
+      "image": "case16-bar_coquette.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22M1%20.M86%22"
+        }
+      ]
+    },
+    {
+      "item": "Sheet Music. “La Créole. Souvenir de la Louisiane.” Basile Barès. (New Orleans, A.E. Blackmar, 1869) in Hart-Bonnecaze-Duncan Family papers.",
+      "image": "case16-bar_cre.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Hart-Bonnecaze-Duncan%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/3371m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Mystic Crew of Comus”. The Illustrated London News. May 8, 1858 in Southern Scenes Engravings.",
+      "image": "case16-comus.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Southern%20scenes%20engravings"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript. Official Declaration of the Foundation of “L’Athénée” (1882).",
+      "image": "case17-ath_sig.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=L'Ath%C3%A9n%C3%A9e%20Louisianais%20papers"
+        }
+      ]
+    },
+    {
+      "item": "Journal. Comptes-Rendus de l’Athénée Louisianais. 1880.",
+      "image": "case17-cral.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=AS%2036%20L85"
+        }
+      ]
+    },
+    {
+      "item": "Pamphlet. De l’utilité de la langue française aux Etats-Unis. Octave Huard. (New Orleans: Imprimerie Franco-Américaine, 1882).",
+      "image": "case17-huard.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PC%202073%20H8"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Dr. L. Roudanez, patriote créole, fondateur et propriétaire de la Tribune de la Nouvelle-Orléans.” in Nos Hommes et Notre Histoire. Rodolphe Lucien Desdunes. (Montréal: Arbour & Dupont, 1911).",
+      "image": "case18-roudanez.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F%20380%20C9%20D47"
+        }
+      ]
+    },
+    {
+      "item": "Libretto. Le Pré Aux Clercs. Ferdinand Hérold, paroles de M.E. Planard. (New York: F.G. Berteau, n.d.)",
+      "image": "case19-pre_aux_clerics.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=ML%2050%20H566%20P73"
+        }
+      ]
+    },
+    {
+      "item": "Libretto. Robert Le Diable. Giacomo Meyerbeer (Napoleonville, LA: Impr. du pionnier de l’Assomption, 1858).",
+      "image": "case19-robert_lediable.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=ML%2050%20M623%20R62%201858"
+        }
+      ]
+    },
+    {
+      "item": "Libretto. Silvain. Jean François Marmontel, M. Grétry. (Paris, Merlin, 1770).",
+      "image": "case19-silvain.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=848%20M345s"
+        }
+      ]
+    },
+    {
+      "item": "Photograph. French Opera House. in Mugnier Collection.",
+      "image": "case20-frenchopera_hs.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=George%20Fran%C3%A7ois%20Mugnier%20photographs%20and%20exhibit%20catalog"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1728m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Invitation for the Opera (1889) in Charles Clark Family Papers.",
+      "image": "case20-invite_opera.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Charles%20Clark%20and%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/3982.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Newspaper Clipping. “Le Sonnet Impromptu.” Léona Queyrouze, 1892. in Léona Queyrouze Papers.",
+      "image": "case20-lq_sonnet.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. “Carmen” in L’Opéra et Ses Hôtes sous la direction de G. de Beauplan. Fernand Armant. (New Orleans, 18—).",
+      "image": "case20-oprn.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=L'opera%20et%20ses%20hotes"
+        }
+      ]
+    },
+    {
+      "item": "Engraving. Sarah Bernhardt in Le voyage de Sarah Bernhardt en Amérique. Marie Colombier (Paris: M. Dreyfous, 1881).",
+      "image": "case20-sb_portrait.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PN%202638%20B5%20C7"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group": "Poetry. Les Vagabondes, poésies américaines. Camille Thierry (Paris: E. Lemerre, éditeur; Bordeaux: De Laporte, éditeur, 1874.)",
+      "image": "case7-vagabondes.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS%203019%20T5%20V3"
+        }
+      ]
+    },
+    {
+      "group": "Sheet Music. Proclamation de Soulouque aux Haïtiens. Chanson épique. Henri Fourrier. (N.O., Wehrmann, 1859) in Musical composition of Henri Fourrier, 1855–1888.",
+      "image": "case7-p_rousou1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=M%203.1%20F68"
+        }
+      ]
+    },
+    {
+      "group": "Political Essay. Nojoque. Une Grave Question Pour Un Continent. H.R. Helper. Traduction française par L. Placide Canonge. (New Orleans: Impr. de la “Plume de bronze”, 1867).",
+      "image": "case8-nojoque_1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E%20185.61%20H485"
+        }
+      ]
+    },
+    {
+      "group": "Poetry. Préludes de L’Antoniade. Adrien Rouquette. (New Orleans, L Marchand, 1860).",
+      "image": "case10-alalou.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20R6%20A66"
+        }
+      ]
+    },
+    {
+      "group": "Poetry. Les Savanes, poésies américaines. Adrien Rouquette. (Paris: J. Labitte; New Orleans: A. Moret, 1841).",
+      "image": "case10-rouquette_savanes.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PQ%203939%20R6%20A72"
+        }
+      ]
+    },
+    {
+      "group": "Five Photographs of Léona Queyrouze. in Queyrouze Papers.",
+      "image": "case13-q_baby.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "group": "MS letters, Léona Queyrouze to Émile Zola and reply from Zola. in Queyrouze Papers.",
+      "image": "case13-q_zola1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Manuscript poem. “Vision”. in Queyrouze Papers.",
+      "image": "case13-vision_ms.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Manuscript. Official Declaration of the Foundation of “L’Athénée” (1882).",
+      "image": "case17-ath_dec.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=L'Ath%C3%A9n%C3%A9e%20Louisianais%20papers"
+        }
+      ]
+    },
+    {
+      "group": "Newspaper. Le Spiritualiste de la Nouvelle-Orléans. (New Orleans: Jos. Barthet, 1857–58).",
+      "image": "case18-spiritualiste.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Spiritualiste%20de%20la%20Nouvelle-Orleans"
+        }
+      ]
+    }
+  ]
+}

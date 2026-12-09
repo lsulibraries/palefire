@@ -1,0 +1,207 @@
+{
+  "path": "/v2/special/exhibitions/sugar",
+  "figures": [
+    {
+      "item": "Bills of lading, 27 March 1776 and 3 August 1785, for shipments of raw sugar from Port-au-Prince to Marseille.",
+      "image": "sug1a.jpg.webp",
+      "credit": "Sugar Imprints Collection, Louisiana and Lower Mississippi Valley Collections",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Sugar%20imprints%20collection"
+        }
+      ]
+    },
+    {
+      "item": "Sugar mill, West Indies, 17th century.",
+      "image": "sug1b.jpg.webp",
+      "credit": "Reproduced from Charles de Rochefort, <em>Histoire naturelle et morale des îles Antilles de l’Amérique</em>. Rotterdam, A. Leers, 1665 [Rare F2001 R62]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Histoire%20naturelle%20et%20morale%20des%20iles%20Antilles"
+        }
+      ]
+    },
+    {
+      "item": "Cutting sugarcane, 19th century.",
+      "image": "sug2b.jpg.webp",
+      "credit": "Reproduced from Baptiste Dureau, <em>Notice sur la culture de la canne à sucre et sur la fabrication du sucre en Louisiane</em>. Paris, 1852. Louisiana Collection [TP379 U5 D87]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=TP379%20.U5%20D87"
+        }
+      ]
+    },
+    {
+      "item": "Norbert Rillieux, commemorative plaque placed at the Louisiana State Museum in 1934 by representatives of the sugar industry from around the world.",
+      "image": "sug4b.jpg.webp",
+      "credit": "Reproduced from <em>Norbert Rillieux</em>. Amsterdam, 1934. Louisiana Collection [TP140 R55 N67]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=TP140%20.R55%20N67"
+        }
+      ]
+    },
+    {
+      "item": "Designs of Rillieux’s first and second patents for multiple-effect evaporation.",
+      "image": "sug4a.jpg.webp",
+      "credit": "Reproduced from Noel Deerr, <em>The History of Sugar</em>. London, Chapman and Hall, 1949–1950. Middleton Library [TP375.7 D4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=TP375.7%20.D4"
+        }
+      ]
+    },
+    {
+      "item": "Steam-powered sugar mill, circa 1830.",
+      "image": "sug4c.jpg.webp",
+      "credit": "Reproduced from George R. Porter, <em>The Nature and Properties of the Sugar Cane</em>. London, Smith Elder, 1830 [Rare TP377 P83]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=TP377%20.P83"
+        }
+      ]
+    },
+    {
+      "item": "Cane transfer device, 1890s.",
+      "image": "sug5a.jpg.webp",
+      "credit": "Reproduced from <em>The Louisiana Planter and Sugar Manufacturer</em>, October 12, 1895. Louisiana Collection [TP375 P58]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Louisiana%20planter%20and%20sugar%20manufacturer"
+        }
+      ]
+    },
+    {
+      "item": "Interior of a sugar mill belonging to the Edward J. Gay Planting and Manufacturing Company, St. Louis Plantation, Iberville Parish, circa 1900.",
+      "image": "sug6b.jpg.webp",
+      "credit": "Edward J. Gay and Family Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 1295]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1295ejg.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Interior of the laboratory, Audubon Park, 1894. The case showed it with a photograph of the experiment station, Audubon Park, New Orleans, the same year.",
+      "image": "sug6a.jpg.webp",
+      "credit": "Charles E. Coates Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 2283]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/2283.pdf"
+        }
+      ]
+    },
+    {
+      "item": "P.O.J. 213, Hollywood Plantation, Aug. 20, 1927.",
+      "image": "sug7a.jpg.webp",
+      "credit": "Reproduced from the Henry C. Minor Estate Partnership Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 1509]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1509m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "American Sugar Cane League of the U.S.A., Bulletin, vol. 3, no. 11, March 1, 1925.",
+      "image": "sug7b.jpg.webp",
+      "credit": "Henry C. Minor Estate Partnership Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 1509]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1509m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Thornton Cane Storage 80 ft. Steel Derrick at Geo. M. Murrell’s, Iberville Parish. Shown in case 7 without a picture online; this is the photograph itself, scanned for the Libraries’ 2013 exhibition Of Kin and Cane.",
+      "image": "thornton-cane-storage-derrick.jpg.webp",
+      "credit": "Edward J. Gay and Family Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 1295]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1295ejg.pdf"
+        }
+      ]
+    },
+    {
+      "item": "At the Effects and Pan, Audubon Sugar School.",
+      "image": "sug8b.jpg.webp",
+      "credit": "Reproduced from the Charles E. Coates Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 2283]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/2283.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Chemical Lab, Audubon Sugar Experiment Station, 1899: Simon Baum (front) and Jim Harp (rear). Shown in case 8 without a picture online.",
+      "image": "chemical-lab-1899.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:147"
+        }
+      ]
+    },
+    {
+      "item": "The Sugar Bulletin, vol. 7, no. 11, March 1, 1929.",
+      "image": "sug9b.jpg.webp",
+      "credit": "Henry C. Minor Estate Partnership Papers, Louisiana and Lower Mississippi Valley Collections [Mss. 1509]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/1509m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Manual harvesting.",
+      "image": "sug11a.jpg.webp",
+      "credit": "Reproduced from <em>Louisiana Sugar: A Story of Louisiana Cane Sugar</em>, American Sugar Cane League, 1938. Louisiana and Lower Mississippi Valley Collections [SB228 A73]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=SB228%20.A73"
+        }
+      ]
+    },
+    {
+      "item": "Experimental cane harvester, Audubon Park Experiment Station, 1907.",
+      "image": "experimental-cane-harvester-1907.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:316"
+        }
+      ]
+    }
+  ]
+}

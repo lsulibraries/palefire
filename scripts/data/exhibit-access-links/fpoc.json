@@ -1,0 +1,53 @@
+{
+  "path": "/v2/special/exhibitions/fpoc",
+  "figures": [
+    {
+      "item": "A. Sampson, letter introducing the sculptor Eugène Warburg to Monsieur Lafaure in Paris, November 23, 1852.",
+      "image": "warburg-letter-1852.jpg.webp",
+      "credit": "The Historic New Orleans Collection [2008.0237.1]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:32095"
+        }
+      ]
+    },
+    {
+      "item": "Andrew Durnford’s memorandum book, 1855–1858, kept at St. Rosalie Plantation, Plaquemines Parish.",
+      "image": "durnford-memorandum-book.jpg.webp",
+      "credit": "Andrew Durnford Memorandum Book, The Historic New Orleans Collection [MSS 485]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:42140"
+        }
+      ]
+    },
+    {
+      "item": "A page of the register: each entry gives a name, color, age, birthplace, occupation and when the person was allowed to stay.",
+      "image": "register-free-colored-persons-page.jpg.webp",
+      "credit": "New Orleans Office of the Mayor, New Orleans Public Library, Louisiana Division [AA 430]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:41908"
+        }
+      ]
+    },
+    {
+      "item": "Sheriff’s sale of a lot of ground from the succession of John Taylor, a free man of color, at the City Hotel, November 7, 1860.",
+      "image": "sheriffs-sale-taylor-1860.jpg.webp",
+      "credit": "Sheriff’s Sale Broadside Collection, The Historic New Orleans Collection [MSS 176]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:38254"
+        }
+      ]
+    }
+  ]
+}

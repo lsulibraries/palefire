@@ -1,0 +1,64 @@
+{
+  "path": "/v2/oralhistory/exhibitions/woven",
+  "title": "Woven Louisiana History : Acadian Textiles",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "In Their Words",
+      "viewer": true,
+      "own_link": "",
+      "image": "gladys-clark-with-towels.jpg.webp",
+      "item": "Gladys Clark with handwoven towels, c. 1980. Gladys Clark Papers, Mss. 4953, Louisiana and Lower Mississippi Valley Collections.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 2,
+      "gallery": "In Their Words",
+      "viewer": true,
+      "own_link": "",
+      "image": "acadian-handicraft-display-new-york.jpg.webp",
+      "item": "Mrs. Elmer Stewart, Louise “LuLu” Olivier and Congressman Henry Larcade at an Acadian Handicraft display in New York, c. 1949. Acadian Handicraft Project Records, Mss. 1880, Louisiana and Lower Mississippi Valley Collections.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 3,
+      "gallery": "In Their Words",
+      "viewer": true,
+      "own_link": "",
+      "image": "laura-mae-romero-1945.jpg.webp",
+      "item": "Laura Mae Romero with her daughter, Peggy. Abbeville Meridional, May 5, 1945.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "gallery": "In Their Words",
+      "title": "",
+      "credit": "Gladys Clark, interviewed by Maida Bergeron, about 1990",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 2,
+      "gallery": "In Their Words",
+      "title": "",
+      "credit": "Laura Mae Romero, interviewed by Pam Rabalais-Vinci and Yvonne Olivier, about 1995",
+      "interview": "",
+      "links": []
+    }
+  ]
+}

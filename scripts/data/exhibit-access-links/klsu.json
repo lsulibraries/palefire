@@ -1,0 +1,109 @@
+{
+  "path": "/v2/oralhistory/exhibitions/klsu",
+  "figures": [
+    {
+      "item": "David Vance Guthrie, M.A., Ph.D., a50000186, LSU Photograph Collection, 1886–1926, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "fall1915-1.jpg.webp",
+      "lead": "David Vance Guthrie, M.A., Ph.D.",
+      "credit": "a50000186, LSU Photograph Collection, 1886–1926, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:263"
+        }
+      ]
+    },
+    {
+      "item": "The first chemistry building, L.S.U., old campus, 1899, a50000007, LSU Photograph Collection, 1886–1926, LSU Archives, LSU Libraries.",
+      "image": "c2-1.jpg.webp",
+      "lead": "The first chemistry building, L.S.U., old campus, 1899.",
+      "credit": "a50000007, LSU Photograph Collection, 1886–1926, LSU Archives, LSU Libraries.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1109"
+        }
+      ]
+    },
+    {
+      "item": "Physics Laboratory, Heard Hall, 1903, a50000030, LSU Photograph Collection, 1886–1926, LSU Archives, LSU Libraries.",
+      "image": "c2-2.jpg.webp",
+      "lead": "Physics Laboratory, Heard Hall, 1903.",
+      "credit": "a50000030, LSU Photograph Collection, 1886–1926, LSU Archives, LSU Libraries.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:996"
+        }
+      ]
+    },
+    {
+      "item": "Radio Station KFGC, Box 53, Folder 909, Louisiana State University Office of the Chancellor Records, A0001, LSU Archives, LSU Libraries.",
+      "image": "c8-1.jpg.webp",
+      "lead": "Radio Station KFGC.",
+      "credit": "Box 53, Folder 909, Louisiana State University Office of the Chancellor Records, LSU Archives, LSU Libraries [A0001]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/a0001_officeofchancellor.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Program schedule. Nellie Graham Colbert, “A History of Radio Station WJBO, Baton Rouge, Louisiana, with Emphasis on Programming Policies and Practices, 1934–1952,” thesis, Louisiana State University, 1960. LSU Libraries.",
+      "image": "c21-2.jpg.webp",
+      "lead": "Program schedule.",
+      "credit": "Nellie Graham Colbert, “A History of Radio Station WJBO, Baton Rouge, Louisiana, with Emphasis on Programming Policies and Practices, 1934–1952,” thesis, Louisiana State University, 1960. LSU Libraries [378.76 L930 1960 COLB]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO"
+        }
+      ]
+    },
+    {
+      "item": "Program schedule for Wednesday, November 3, 1937. Nellie Graham Colbert, “A History of Radio Station WJBO, Baton Rouge, Louisiana, with Emphasis on Programming Policies and Practices, 1934–1952,” thesis, Louisiana State University, 1960. LSU Libraries.",
+      "image": "c21-3.jpg.webp",
+      "lead": "Program schedule for Wednesday, November 3, 1937.",
+      "credit": "Nellie Graham Colbert, “A History of Radio Station WJBO, Baton Rouge, Louisiana, with Emphasis on Programming Policies and Practices, 1934–1952,” thesis, Louisiana State University, 1960. LSU Libraries [378.76 L930 1960 COLB]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO"
+        }
+      ]
+    },
+    {
+      "item": "Chancellor Taylor to Phillips, Coco, Reddoch, 7 July 1970, Correspondence, Box 136, Folder 33, Louisiana State University Office of the Chancellor Records, A0001, LSU Archives, LSU Libraries.",
+      "image": "c59-1.jpg.webp",
+      "lead": "Chancellor Taylor to Phillips, Coco, Reddoch, 7 July 1970.",
+      "credit": "Correspondence, Box 136, Folder 33, Louisiana State University Office of the Chancellor Records, LSU Archives, LSU Libraries [A0001]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/a0001_officeofchancellor.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Federal Communications Commission to LSU Systems Office, 21 June 1979, Correspondence, Box 136, Folder 33, Louisiana State University Office of the Chancellor records, 1835–2005, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "c63-1.jpg.webp",
+      "lead": "Federal Communications Commission to LSU Systems Office, 21 June 1979.",
+      "credit": "Correspondence, Box 136, Folder 33, Louisiana State University Office of the Chancellor records, 1835–2005, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [A0001]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/a0001_officeofchancellor.pdf"
+        }
+      ]
+    }
+  ]
+}

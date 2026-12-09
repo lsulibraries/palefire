@@ -74,9 +74,19 @@ viewer shows it as its own row: `Louisiana Collection TP379 U5 D87` →
 
 ## Interviews (oral history)
 
-Clips carry the interview number in their credit (`(4700.2499)`). The
-table records each interview’s LDL record. Where it shows is still to be
-decided (a clip doesn’t open the viewer).
+Clips carry the interview number in their credit (`(4700.2499)`). Each
+clip links to its whole interview at the end of its credit line, on the
+page (decided 2026-12-09):
+
+> Clovis Rigaud, interviewed by Earl Robicheaux, 2009 (4700.2499) ·
+> Louisiana Digital Library
+
+The links live in their own field, “Where to hear the whole interview”
+(`field_audio_links`, up to three, added by
+`scripts/palefire_exhibit_audio_links_field.php`), not in the credit
+text, which scripts read for the speaker’s name. Same order and wording as
+figures: the interview’s LDL record first, then its catalog record or the
+project’s finding aid.
 
 ## Matching rules (research)
 
@@ -116,6 +126,13 @@ script reads:
 - `item`: the caption’s description as it reads now (the text before the
   line break), which finds the figure. A figure it can’t find, or finds
   twice, is listed and skipped.
+- `image`: the picture’s file name as the audit recorded it
+  (`sug1a.jpg.webp`). Needed when the description repeats on the page
+  (“Cover.”, “Title page.”): the figure is the one with that description
+  and that picture. Harmless to give always.
+- A caption with no credit line at all gets one: give `credit` (for a
+  book: author, title, place and date, then `[call no.]`), and the
+  description stays as it is.
 - `credit`: the credit line as it should read, without its links; leave
   it out to keep the credit as it is.
 - `lead`: the description as it should read (HTML), only for a caption
@@ -124,3 +141,51 @@ script reads:
 - `links`: what ends the credit line. They replace any links already at
   its end.
 - A figure with nothing found isn’t in the file.
+
+Image groups go in `"groups"` beside `"figures"` (decided 2026-12-09). A
+picture in a group with no caption of its own shows the group’s caption
+in the viewer, and the group caption’s ending links are hidden on the page
+like a figure’s, so a group of pages (a letter, a manuscript, a book’s
+plates) gets its links once, on the group:
+
+```json
+"groups": [
+  {
+    "group": "David Hunt Letters, 1804, 1810–1811…",
+    "image": "hunt-1.jpg.webp",
+    "credit": "David Hunt Letters, Louisiana and Lower Mississippi Valley Collections [Mss. 4788]",
+    "links": [{ "kind": "findingaid", "text": "Finding aid", "url": "…" }]
+  }
+]
+```
+
+- `group`: the group caption’s description as it reads now (`""` for a
+  group with no caption). `image`: any one picture in the group, as the
+  audit recorded it; needed when `group` repeats or is empty.
+- `credit`, `lead`, `links`: as for a figure. A group with no caption at
+  all needs `lead` + `credit`.
+- A picture in a group that has a caption of its own stays a figure entry.
+- Only a group with at least one picture without a caption of its own
+  (`uncaptioned` in the audit) gets a group entry. Where every picture has
+  its own caption, the viewer never shows the group caption, so its links
+  would stay on the page: give each picture a figure entry with the links
+  instead.
+- `kind` is one of `ldl`, `ldlsearch`, `catalog`, `findingaid`, `other`.
+
+Clips go in `"clips"` beside `"figures"`:
+
+```json
+"clips": [
+  {
+    "credit": "Clovis Rigaud, interviewed by Earl Robicheaux, 2009 (4700.2499)",
+    "links": [
+      { "kind": "ldl", "text": "Louisiana Digital Library", "url": "https://louisianadigitallibrary.org/islandora/object/…" }
+    ]
+  }
+]
+```
+
+- `credit`: the clip’s credit exactly as it reads now, which finds it.
+  Every clip with that credit (the same interview) gets the links, so list
+  an interview once.
+- `links`: up to three. High and medium confidence only.

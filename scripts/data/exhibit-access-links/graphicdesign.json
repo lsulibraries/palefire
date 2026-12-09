@@ -1,0 +1,96 @@
+{
+  "path": "/v2/oralhistory/exhibitions/graphicdesign",
+  "figures": [],
+  "clips": [
+    {
+      "credit": "Mary Borne, interviewed in 2010",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:1"
+        }
+      ]
+    },
+    {
+      "credit": "Tom Varisco, interviewed in 2010",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:12"
+        }
+      ]
+    },
+    {
+      "credit": "Kenny Harrison, interviewed for this project",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:6"
+        }
+      ]
+    },
+    {
+      "credit": "Gus Levy, interviewed for this project",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:8"
+        }
+      ]
+    },
+    {
+      "credit": "Michael Deas, interviewed for this project",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:4"
+        }
+      ]
+    },
+    {
+      "credit": "Justin Shiels, interviewed for this project",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:11"
+        }
+      ]
+    },
+    {
+      "credit": "Kathy Cain and Paulette Hurdlik, interviewed in 2009",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:2"
+        }
+      ]
+    },
+    {
+      "credit": "Byron Levy, interviewed in 2009",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:7"
+        }
+      ]
+    },
+    {
+      "credit": "Peter A. Mayer, interviewed in 2012",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:10"
+        }
+      ]
+    }
+  ]
+}

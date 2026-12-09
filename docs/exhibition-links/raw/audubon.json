@@ -1,0 +1,2148 @@
+{
+  "path": "/v2/special/exhibitions/audubon",
+  "title": "John James Audubon in Louisiana",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-american-redstart.jpg.webp",
+      "item": "American Redstart",
+      "credit": "Muscicapa ruticilla [now Setophaga ruticillaLinnaeus]Folio edition, plate 40",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "American Redstart",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A2"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 2,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-barred-owl.jpg.webp",
+      "item": "Barred Owl",
+      "credit": "Strix nebulosa [now Strix varia]Folio edition, plate 46",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Barred Owl",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A3"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 3,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-bewicks-long-tailed-wren.jpg.webp",
+      "item": "Bewick’s Long-tailed Wren",
+      "credit": "Troglodytes bewickii [now Thryomanes bewickii Audubon]Folio edition, plate 18",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Bewick’s Long-tailed Wren",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A4"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 4,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-black-billed-cuckoo.jpg.webp",
+      "item": "Black-billed Cuckoo [Yellow-billed Cuckoo]",
+      "credit": "Coccyzus americanus Bonaparte [now Coccyzus americanus Linn.]Folio edition, plate 2",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Black-billed Cuckoo",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A5"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 5,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-blue-green-warbler.jpg.webp",
+      "item": "Blue-green Warbler [now Cerulean Warbler]",
+      "credit": "Sylvia rara [now Setophaga cerulea]Folio edition, plate 49",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Blue-green Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A6"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 6,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-bonaparte-fly-catcher.jpg.webp",
+      "item": "Bonaparte Fly Catcher [i.e. Canada Warbler]",
+      "credit": "Muscicapa bonapartii [now Cardellina canadensis]Folio edition, plate 5",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Bonaparte Fly Catcher",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A7"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 7,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-carolina-parrot.jpg.webp",
+      "item": "Carolina Parrot [now Carolina Parakeet, extinct]",
+      "credit": "Psittacus carolinensis Linnaeus [now Conuropsis carolinensis Linnaeus]Folio edition, plate 26",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Carolina Parrot",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A8"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 8,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-childrens-warbler.jpg.webp",
+      "item": "Children’s Warbler [now Yellow Warbler]",
+      "credit": "Sylvia childrenii [now Setophaga petechia]Folio edition, plate 35",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Children’s Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A9"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 9,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-golden-winged-woodpecker.jpg.webp",
+      "item": "Golden-winged Woodpecker [now Northern Flicker]",
+      "credit": "Picus auratus Linnaeus [now Colaptes auratus Linnaeus]Folio edition, plate 37",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Golden-winged Woodpecker",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A11"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 10,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-indigo-bird.jpg.webp",
+      "item": "Indigo Bird [now Indigo Bunting]",
+      "credit": "Fringilla cyanea [now Passerina cyanea]Folio edition, plate 74",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Indigo Bird",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A15"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 11,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-louisiana-water-thrush.jpg.webp",
+      "item": "Louisiana Water Thrush [now Louisiana Waterthrush]",
+      "credit": "Turdus aquaticus [now Parkesia motacilla]Folio edition, plate 19",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Louisiana Water Thrush",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A17"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 12,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-mocking-bird.jpg.webp",
+      "item": "Mocking Bird [now Northern Mockingbird]",
+      "credit": "Turdus polyglottus [now Mimus polyglottos]Folio edition, plate 21",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Mocking Bird",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A20"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 13,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-prairie-warbler.jpg.webp",
+      "item": "Prairie Warbler",
+      "credit": "Sylvia discolor [now Setophaga discolor]Folio edition, plate 14",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Prairie Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A23"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 14,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-prothonotary-warbler.jpg.webp",
+      "item": "Prothonotary Warbler",
+      "credit": "Sylvia protonotarius [now Protonotaria citrea]Folio edition, plate 3",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Prothonotary Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A24"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 15,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-red-tailed-hawk.jpg.webp",
+      "item": "Red Tailed Hawk",
+      "credit": "Falco borealis [now Buteo jamaicensis]Folio edition, plate 51",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Red Tailed Hawk",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A27"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 16,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-roscoes-yellow-throat.jpg.webp",
+      "item": "Roscoe’s Yellow-throat [now Common Yellowthroat]",
+      "credit": "Sylvia roscoe Aud. [now Geothlypis trichas Linnaeus]Folio edition, plate 24",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Roscoe’s Yellow-throat",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A28"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 17,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-selbys-flycatcher.jpg.webp",
+      "item": "Selby’s Flycatcher [Hooded Warbler]",
+      "credit": "Muscicapa selbii, Audubon [now Setophaga citrina]Folio edition, plate 9",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Selby’s Flycatcher",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A29"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 18,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-summer-red-bird.jpg.webp",
+      "item": "Summer Red Bird [now Summer Tanager]",
+      "credit": "Tanagra aestiva Gmelin [now Piranga rubra]Folio edition, plate 44",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Summer Red Bird",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A31"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 19,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-swainsons-warbler.jpg.webp",
+      "item": "“Swainson’s Warbler” [Magnolia Warbler]",
+      "credit": "Sylvicola swainsonia [now Setophaga magnolia]Folio edition, plate 50",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "“Swainson’s Warbler”",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A32"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 20,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-swallow-tailed-hawk.jpg.webp",
+      "item": "Swallow-tailed Hawk [now Swallow-tailed Kite]",
+      "credit": "Falco furcatus [now Elanoides forficatus]Folio edition, plate 72",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Swallow-tailed Hawk",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A33"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 21,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-tennessee-warbler.jpg.webp",
+      "item": "Tennessee Warbler",
+      "credit": "Sylvia peregrina [now Leiothlypis peregrina]Folio edition, plate 154",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Tennessee Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A34"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 22,
+      "gallery": "Elephant Folio",
+      "viewer": true,
+      "own_link": "",
+      "image": "folio-yellow-throat-warbler.jpg.webp",
+      "item": "Yellow Throat Warbler [now Yellow-throated Warbler]",
+      "credit": "Sylvia pensilis [now Setophaga dominica]Folio edition, plate 85",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Yellow Throat Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A37"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 23,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-american-oyster-catcher.jpg.webp",
+      "item": "American Oyster-catcher [now American Oystercatcher]",
+      "credit": "Haematopus palliatus, Temm. [now Haematopus palliatus]Octavo edition, plate 324",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "American Oyster-catcher",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A1"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 24,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-chipping-bunting.jpg.webp",
+      "item": "Chipping Bunting [now Chipping Sparrow]",
+      "credit": "Emberiza socialis, Wilson [now Spizella passerina]Octavo edition, plate 165",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Chipping Bunting",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A10"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 25,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-great-blue-heron.jpg.webp",
+      "item": "Great Blue Heron",
+      "credit": "Ardea herodias, LinnaeusOctavo edition, plate 369",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Great Blue Heron",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A12"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 26,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-green-heron.jpg.webp",
+      "item": "Green Heron",
+      "credit": "Ardea virescens, Linnaeus [now Butorides virescens]Octavo edition, plate 367",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Green Heron",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A13"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 27,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-hudsonian-curlew.jpg.webp",
+      "item": "Hudsonian Curlew [now Whimbrel]",
+      "credit": "Numenius hudsonicus, Latham [now Numenius phaeopus]Octavo edition, plate 356",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Hudsonian Curlew",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A14"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 28,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-knot-or-ash-colored-or-red-breasted-sandpiper.jpg.webp",
+      "item": "Knot or Ash-colored / Red-breasted Sandpiper [now Red Knot]",
+      "credit": "Tringa islandica, Linnaeus [now Calidris canutus]Octavo edition, plate 328",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Knot or Ash-colored / Red-breasted Sandpiper",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A25"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 29,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-least-tern.jpg.webp",
+      "item": "Least Tern",
+      "credit": "Sterna minuta, Linnaeus [now Sternula antillarum]Octavo edition, plate 439",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Least Tern",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A16"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 30,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-mallard.jpg.webp",
+      "item": "Mallard",
+      "credit": "Anas boschas, Linnaeus [now Anas platyrhynchos]Octavo edition, plate 385",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Mallard",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A18"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 31,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-mississippi-kite.jpg.webp",
+      "item": "Mississippi Kite",
+      "credit": "Ictinia plumbeus [now Ictinia mississippiensis]Octavo edition, plate 17",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Mississippi Kite",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A19"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 32,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-pied-billed-dobchick.jpg.webp",
+      "item": "Pied-billed Dobchick [now Pied-billed Grebe]",
+      "credit": "Podiceps carolinensis, Latham [now Podilymbus podiceps]Octavo edition, plate 483",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Pied-billed Dobchick",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A21"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 33,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-pine-creeping-wood-warbler.jpg.webp",
+      "item": "Pine Creeping Wood-warbler [now Pine Warbler]",
+      "credit": "Sylvicola pinus, Latham [now Setophaga pinus]Octavo edition, plate 82",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Pine Creeping Wood-warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A22"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 34,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-red-cockaded-woodpecker.jpg.webp",
+      "item": "Red-cockaded Woodpecker",
+      "credit": "Picus querulus, Wilson [now Dryobates borealis]Octavo edition, plate 264",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Red-cockaded Woodpecker",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A26"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 35,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-spotted-sandpiper-or-tatler.jpg.webp",
+      "item": "Spotted Sandpiper, or Tatler",
+      "credit": "Totanus macularius, Wilson [now Actitis macularius]Octavo edition, plate 342",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Spotted Sandpiper, or Tatler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A30"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 36,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-white-ibis.jpg.webp",
+      "item": "White Ibis",
+      "credit": "Ibis alba, Linnaeus [now Eudocimus albus]Octavo edition, plate 360",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "White Ibis",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A35"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 37,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-wood-duck-or-summer-duck.jpg.webp",
+      "item": "Wood Duck or Summer Duck [now Wood Duck]",
+      "credit": "Anas sponsa, Linnaeus [now Aix sponsa]Octavo edition, plate 391",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Wood Duck or Summer Duck",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A36"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 38,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-yellow-throated-vireo-or-greenlet.jpg.webp",
+      "item": "Yellow-throated Vireo, or Greenlet",
+      "credit": "Vireo flavifrons, VieillotOctavo edition, plate 238",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Yellow-throated Vireo, or Greenlet",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A39"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 39,
+      "gallery": "Octavo Edition",
+      "viewer": true,
+      "own_link": "",
+      "image": "octavo-yellow-breasted-rail.jpg.webp",
+      "item": "Yellow-breasted Rail [now Yellow Rail]",
+      "credit": "Ortygometra noveboracencis, Latham [now Coturnicops noveboracensis]Octavo edition, plate 307",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Yellow-breasted Rail",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja%3A38"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 40,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-american-flamingo.jpg.webp",
+      "item": "American Flamingo",
+      "credit": "Phoenicopterus ruber, LinnaeusOctavo edition, plate 375",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "American Flamingo",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A21"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 41,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-black-bellied-plover-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 42,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-black-bellied-plover-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 43,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-bells-vireo-or-greenlet.jpg.webp",
+      "item": "Bell’s Vireo or Greenlet",
+      "credit": "Vireo bellii, AudubonOctavo edition, plate 485",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Bell’s Vireo or Greenlet",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A34"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 44,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-black-throated-waxwing-or-bohemian-chatterer-1_0.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 45,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-black-throated-waxwing-or-bohemian-chatterer-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 46,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-canadian-woodpecker.jpg.webp",
+      "item": "Canadian Woodpecker",
+      "credit": "Picus canadensis, Gmel. [unknown which species/modern name]Octavo edition, plate 258",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Canadian Woodpecker",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A44"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 47,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-coerulean-wood-warbler.jpg.webp",
+      "item": "Coerulean Wood Warbler [now Cerulean Warbler]",
+      "credit": "Sylvicola cœrulea, Wilson [now Setophaga cerulea]Octavo edition, plate 86",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Coerulean Wood Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A8"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 48,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-clapper-rail-or-salt-water-marsh-hen.jpg.webp",
+      "item": "Clapper Rail or Salt-water Marsh Hen",
+      "credit": "Rallus crepitans, GmelinOctavo edition, plate 310",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Clapper Rail or Salt-water Marsh Hen",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A18"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 49,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-common-mocking-bird.jpg.webp",
+      "item": "Common Mocking Bird [now Northern Mockingbird]",
+      "credit": "Orpheus polyglottus, Linnaeus [now Mimus polyglottos]Octavo edition, plate 136",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Common Mocking Bird",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A11"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 50,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-common-gallinule.jpg.webp",
+      "item": "Common Gallinule [now Common Moorhen]",
+      "credit": "Gallinula chloropus, Linnaeus [now Gallinula galeata]Octavo edition, plate 304",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Common Gallinule",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A17"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 51,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-common-tern-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 52,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-common-tern-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 53,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-curled-crested-phaleris-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 54,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-curled-crested-phaleris-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 55,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-downy-woodpecker-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 56,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-downy-woodpecker-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 57,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-harriss-finch-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 58,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-harriss-finch-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 59,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-hemlock-warbler.jpg.webp",
+      "item": "Hemlock Warbler [now Blackburnian Warbler]",
+      "credit": "Sylvia parus, Wilson [now Setophaga fusca]Octavo edition, plate 83",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Hemlock Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A7"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 60,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-ivory-gull-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 61,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-ivory-gull-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 62,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-knobbed-billed-phaleris.jpg.webp",
+      "item": "Knobbed-billed Phaleris [now Least Auklet]",
+      "credit": "Phaleris nodirostris, Bonaparte [now Aethia pusilla]Octavo edition, plate 468",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Knobbed-billed Phaleris",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A30"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 63,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-least-flycatcher.jpg.webp",
+      "item": "Least Flycatcher",
+      "credit": "Muscicapa minima, Baird [now Empidonax minimus]Octavo edition, plate 491",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Least Flycatcher",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A38"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 64,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-missouri-meadowlark-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 65,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-missouri-meadowlark-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 66,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-mourning-ground-warbler.jpg.webp",
+      "item": "Mourning Ground Warbler [now Mourning Warbler]",
+      "credit": "Trichas philadelphia, Wilson [now Geothlypis philadelphia]Octavo edition, plate 100",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Mourning Ground Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A9"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 67,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-red-bellied-nuthatch.jpg.webp",
+      "item": "Red-bellied Nuthatch [now Red-breasted Nuthatch]",
+      "credit": "Sitta canadensis, LinnaeusOctavo edition, plate 248",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Red-bellied Nuthatch",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A43"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 68,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-red-eyed-vireo.jpg.webp",
+      "item": "Red-eyed Vireo",
+      "credit": "Vireo olivaceus, LinnaeusOctavo edition, plate 243",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Red-eyed Vireo",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A42"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 69,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-rocky-mountain-plover.jpg.webp",
+      "item": "Rocky Mountain Plover [now Mountain Plover]",
+      "credit": "Charadrius montanusOctavo edition, plate 318",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Rocky Mountain Plover",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A52"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 70,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-saffron-headed-marsh-black-bird.jpg.webp",
+      "item": "Saffron-headed Marsh Black-bird or Yellow-headed Troopial [now Yellow-headed Blackbird]",
+      "credit": "Xanthocephalus xanthocephalusOctavo edition, plate 213",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Saffron-headed Marsh Black-bird or Yellow-headed Troopial",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A12"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 71,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-sandwich-tern.jpg.webp",
+      "item": "Sandwich Tern",
+      "credit": "Sterna cantiaca, Gmelin [now Thalasseus sandvicensis]Octavo edition, plate 431",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Sandwich Tern",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A22"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 72,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-slender-billed-guillemot.jpg.webp",
+      "item": "Slender-billed Guillemot [now Marbled Murrelet]",
+      "credit": "Uria townsendii, Audubon [now Brachyramphus marmoratus]Octavo edition, plate 475",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Slender-billed Guillemot",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A31"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 73,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-sora-rail.jpg.webp",
+      "item": "Sora Rail [now Sora]",
+      "credit": "Ortygometra carolinus, Linnaeus [now Porzana carolina]Octavo edition, plate 306",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Sora Rail",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A49"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 74,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-sparrow-falcon.jpg.webp",
+      "item": "Sparrow Falcon [now American Kestrel]",
+      "credit": "Falco sparverius, LinnaeusOctavo edition, plate 22",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Sparrow Falcon",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A5"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 75,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-tennessee-swamp-warbler.jpg.webp",
+      "item": "Tennessee Swamp Warbler [now Tennessee Warbler]",
+      "credit": "Helinaia peregrina, Wilson [now Leiothlypis peregrina]Octavo edition, plate 110",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Tennessee Swamp Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A10"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 76,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-tufted-puffin.jpg.webp",
+      "item": "Tufted Puffin",
+      "credit": "Mormon cirrhatus, Latham [now Fratercula cirrhata]Octavo edition, plate 462",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Tufted Puffin",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A27"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 77,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-virginian-rail.jpg.webp",
+      "item": "Virginian Rail [now Virginia Rail]",
+      "credit": "Rallus virginianus, Linnaeus [now Rallus limicola]Octavo edition, plate 311",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Virginian Rail",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A50"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 78,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-welcome-partridge.jpg.webp",
+      "item": "Welcome Partridge [now Crested Bobwhite]",
+      "credit": "Perdix neoxenus [now Colinus cristatus]Octavo edition, plate 292",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Welcome Partridge",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A47"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 79,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-western-shore-lark-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 80,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-western-shore-lark-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 81,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-whooping-crane.jpg.webp",
+      "item": "Whooping Crane",
+      "credit": "Grus americana, Forster [now Grus americana]Octavo edition, plate 313",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Whooping Crane",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A51"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 82,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-willow-ptarmigan-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 83,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-willow-ptarmigan-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 84,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-wilsons-flycatching-warbler.jpg.webp",
+      "item": "Wilson’s Flycatching Warbler [now Wilson’s Warbler]",
+      "credit": "Myiodioctes wilsonii, Bonaparte [now Cardellina pusilla]Octavo edition, plate 75",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Wilson’s Flycatching Warbler",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A6"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 85,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-yellow-bellied-flycatcher-1.jpg.webp",
+      "item": "Drawing",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 86,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-yellow-bellied-flycatcher-2.jpg.webp",
+      "item": "Proof",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 87,
+      "gallery": "Drawings and Proofs",
+      "viewer": true,
+      "own_link": "",
+      "image": "drawing-yellow-billed-cuckoo.jpg.webp",
+      "item": "Yellow-billed Cuckoo",
+      "credit": "Coccyzus americanus, LinnaeusOctavo edition, plate 275",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Yellow-billed Cuckoo",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A46"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 88,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-childrens-warbler.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 89,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-bear-1.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 90,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-bear-2.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 91,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-bear-3.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 92,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-bear-4.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 93,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-hurricane-1.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 94,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-hurricane-2.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 95,
+      "gallery": "Manuscripts",
+      "viewer": true,
+      "own_link": "",
+      "image": "manuscript-the-hurricane-3.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 96,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Audubon, John James; Daniel Patterson, ed. John James Audubon’s Journal of 1826: The Voyage to The Birds of America. University of Nebraska Press, 2011.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 97,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Audubon, John James; Daniel Patterson, ed. The Missouri River Journals of John James Audubon. University of Nebraska Press, 2016.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 98,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Blaugrund, Annette. The Watercolors for The Birds of America. Villard Books, 1993.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 99,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Butler, Charles T., ed. Audubon’s Last Wilderness Journey: The Viviparous Quadrupeds of North America. D Giles Limited; Jule Collins Smith Museum of Fine Art, Auburn University, 2018.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 100,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Corning, Howard, ed. Letters of John James Audubon, 1826–1840. The Club of Odd Volumes, 1930.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 101,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Davies, Jacqueline. The Boy Who Drew Birds: A Story of John James Audubon. Houghton Mifflin, 2004.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 102,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Forkner, Ben, ed. Audubon on Louisiana: Selected Writings of John James Audubon. Louisiana State University Press, 2018.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 103,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Fries, Waldemar H. The Double Elephant Folio: The Story of Audubon’s Birds of America. Zenaida Publishing, 2006.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 104,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Hart-Davis, Duff. Audubon’s Elephant. Weidenfeld & Nicolson, 2003.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 105,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Heitman, Danny. A Summer of Birds: John James Audubon at Oakley House. Louisiana State University Press, 2008.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 106,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Heitman, Danny. “John James Audubon and the American Presidency.” White House History 34 (Fall 2013): 44–53.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 107,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "“John James Audubon, the Naturalist.” The Illustrated Magazine of Art 3, no. 17 (1854): 305–07.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 108,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Lewis, Andrew. A Democracy of Facts: Natural History in the Early Republic. University of Pennsylvania Press, 2011.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 109,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Lindsay, Debra. Maria Martin’s World: Art & Science, Faith & Family in Audubon’s America. The University of Alabama Press, 2018.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 110,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Low, Susanne M. A Guide to Audubon’s Birds of America: A Concordance Containing Current Names of the Birds, Plate Names with Descriptions of Plate Variants, a Description of the Bien Edition, and Corresponding Indexes. William Reese Co. & Donald A. Heald, 2002.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 111,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Low, Susanne M. An Index and Guide to Audubon’s Birds of America. Abbeville Press, 1988.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 112,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Nobles, Gregory. John James Audubon: The Nature of the American Woodsman. University of Pennsylvania Press, 2017.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 113,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Olson, Roberta J. M. “The ‘Early Birds’ of John James Audubon.” Master Drawings 50, no. 4 (2012): 439–94.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 114,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Olson, Roberta J. M. Audubon’s Aviary: The Original Watercolors for The Birds of America. New-York Historical Society, 2012.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 115,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Partridge, Linda Dugan. “By the Book: Audubon and the Tradition of Ornithological Illustration.” Huntington Library Quarterly 59, no. 2/3 (1996): 269–301.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 116,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Prince, Sue Ann, ed. Stuffing Birds, Pressing Plants, Shaping Knowledge: Natural History in North America, 1730–1860. American Philosophical Society, 2003.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 117,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Riely, Elizabeth Gawthrop. “John James Audubon’s Tastes of America.” Gastronomica 11, no. 2 (2011): 29–37.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 118,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Tyler, Ronnie C. Audubon’s Great National Work: The Royal Octavo Edition of The Birds of America. W. Thomas Taylor, 1993.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 119,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Brown, John Gregory. Audubon’s Watch: A Novel. Houghton Mifflin, 2001.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 120,
+      "gallery": "Suggested Reading",
+      "viewer": false,
+      "own_link": "",
+      "image": "",
+      "item": "Grolleau, Fabien, and Jérémie Royer. Audubon: On the Wings of the World. Nobrow, 2016.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "groups": [
+    {
+      "n": 1,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-black-bellied-plover-1.jpg.webp",
+        "drawing-black-bellied-plover-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Black-bellied Plover",
+      "credit": "Charadrius helveticus, Linn. [now Pluvialis squatarola]Octavo edition, plate 63",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Black-bellied Plover",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A20"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 2,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-black-throated-waxwing-or-bohemian-chatterer-1_0.jpg.webp",
+        "drawing-black-throated-waxwing-or-bohemian-chatterer-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Black-throated Waxwing or Bohemian Chatterer [now Bohemian Waxwing]",
+      "credit": "Bombycilla garrula, Vieillot [now Bombycilla garrulus]Octavo edition, plate 245",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Black-throated Waxwing or Bohemian Chatterer",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A13"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 3,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-common-tern-1.jpg.webp",
+        "drawing-common-tern-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Common Tern",
+      "credit": "Sterna hirundo, LinnaeusOctavo edition, plate 433",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Common Tern",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A23"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 4,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-curled-crested-phaleris-1.jpg.webp",
+        "drawing-curled-crested-phaleris-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Curled-crested Phaleris [now Crested Auklet]",
+      "credit": "Phaleris cristatella, Gmelin [now Aethia cristatella]Octavo edition, plate 467",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Curled-crested Phaleris",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A28"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 5,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-downy-woodpecker-1.jpg.webp",
+        "drawing-downy-woodpecker-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Downy Woodpecker",
+      "credit": "Picus pubescens, Linnaeus [now Dryobates pubescens]",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Downy Woodpecker",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A45"
+        }
+      ],
+      "call": "now Dryobates pubescens",
+      "has_break": true
+    },
+    {
+      "n": 6,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-harriss-finch-1.jpg.webp",
+        "drawing-harriss-finch-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Harris’s Finch [now Harris’s Sparrow]",
+      "credit": "Fringilla harrisii, Audubon [now Zonotrichia querula]",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Harris’s Finch",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A32"
+        }
+      ],
+      "call": "now Zonotrichia querula",
+      "has_break": true
+    },
+    {
+      "n": 7,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-ivory-gull-1.jpg.webp",
+        "drawing-ivory-gull-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Ivory Gull",
+      "credit": "Larus eburneus, Gmelin [now Pagophila eburnea]Octavo edition, plate 445",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Ivory Gull",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A25"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 8,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-missouri-meadowlark-1.jpg.webp",
+        "drawing-missouri-meadowlark-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Missouri Meadowlark [now Western Meadowlark]",
+      "credit": "Sturnella neglecta, Audubon [now Sturnella neglecta]Octavo edition, plate 489",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Missouri Meadowlark",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A53"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 9,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-western-shore-lark-1.jpg.webp",
+        "drawing-western-shore-lark-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Western Shore Lark [now Horned Lark]",
+      "credit": "Alauda rufa, Latham [now Eremophila alpestris]Octavo edition, plate 200",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Western Shore Lark",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A39"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 10,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-willow-ptarmigan-1.jpg.webp",
+        "drawing-willow-ptarmigan-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Willow Ptarmigan or Willow Grouse [now Willow Ptarmigan]",
+      "credit": "Lagopus albus, Gmelin [now Lagopus lagopus]Octavo edition, plate 299",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Willow Ptarmigan or Willow Grouse",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A48"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 11,
+      "gallery": "Drawings and Proofs",
+      "images": [
+        "drawing-yellow-bellied-flycatcher-1.jpg.webp",
+        "drawing-yellow-bellied-flycatcher-2.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "Yellow-bellied Flycatcher",
+      "credit": "Muscicapa flaviventris, Baird [now Empidonax flaviventris]Octavo edition, plate 490",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Yellow-bellied Flycatcher",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp%3A37"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 12,
+      "gallery": "Manuscripts",
+      "images": [
+        "manuscript-the-bear-1.jpg.webp",
+        "manuscript-the-bear-2.jpg.webp",
+        "manuscript-the-bear-3.jpg.webp",
+        "manuscript-the-bear-4.jpg.webp"
+      ],
+      "uncaptioned": 4,
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 13,
+      "gallery": "Manuscripts",
+      "images": [
+        "manuscript-the-hurricane-1.jpg.webp",
+        "manuscript-the-hurricane-2.jpg.webp",
+        "manuscript-the-hurricane-3.jpg.webp"
+      ],
+      "uncaptioned": 3,
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "clips": []
+}

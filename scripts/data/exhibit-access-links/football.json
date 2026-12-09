@@ -1,0 +1,170 @@
+{
+  "path": "/v2/oralhistory/exhibitions/football",
+  "figures": [
+    {
+      "item": "Bert Jones. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "bertjones01.jpg.webp",
+      "lead": "Bert Jones.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2287"
+        }
+      ]
+    },
+    {
+      "item": "Tyler LaFauci. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "tylerlafauci01.jpg.webp",
+      "lead": "Tyler LaFauci.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2338"
+        }
+      ]
+    },
+    {
+      "item": "Lora Hinton. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "lorahinton02.jpg.webp",
+      "lead": "Lora Hinton.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2159"
+        }
+      ]
+    },
+    {
+      "item": "Lora Hinton. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "lorahinton01.jpg.webp",
+      "lead": "Lora Hinton.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2304"
+        }
+      ]
+    },
+    {
+      "item": "Abe Mickal. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "abemickal02.jpg.webp",
+      "lead": "Abe Mickal.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2292"
+        }
+      ]
+    },
+    {
+      "item": "Coach Bernie Moore. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "berniemoore01.jpg.webp",
+      "lead": "Coach Bernie Moore.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2260"
+        }
+      ]
+    },
+    {
+      "item": "Coach Paul Dietzel. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "pauldietzel01.jpg.webp",
+      "lead": "Coach Paul Dietzel.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2263"
+        }
+      ]
+    },
+    {
+      "item": "Jerry Stovall as a player. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "jerrystovall01.jpg.webp",
+      "lead": "Jerry Stovall as a player.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2236"
+        }
+      ]
+    },
+    {
+      "item": "Tiger Stadium, 1925. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "stadium1925.jpg.webp",
+      "lead": "Tiger Stadium, 1925.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1362"
+        }
+      ]
+    },
+    {
+      "item": "The 1902 team. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "1902team.jpg.webp",
+      "lead": "The 1902 team.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:526"
+        }
+      ]
+    },
+    {
+      "item": "The Chemical Engineering Building, now Jesse Coates Hall, between 1940 and 1960. LSU Photograph Collection, RG #A5000, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA.",
+      "image": "coateshall.jpg.webp",
+      "lead": "The Chemical Engineering Building, now Jesse Coates Hall, between 1940 and 1960.",
+      "credit": "LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2261"
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "credit": "Ray Roy, interviewed by Petra Hendry, 2005",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:28"
+        }
+      ]
+    },
+    {
+      "credit": "Oliver Mack, interviewed by Mary Hebert, 1993",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:19"
+        }
+      ]
+    }
+  ]
+}

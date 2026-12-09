@@ -1,0 +1,26 @@
+{
+  "path": "/v2/oralhistory/exhibitions/boycott",
+  "figures": [],
+  "clips": [
+    {
+      "credit": "Rev. T. J. Jemison, interviewed in 1995",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:54"
+        }
+      ]
+    },
+    {
+      "credit": "Dupuy Anderson, interviewed by Dawn Wallace, 1998",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:1"
+        }
+      ]
+    }
+  ]
+}

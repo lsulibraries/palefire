@@ -1,0 +1,492 @@
+{
+  "path": "/v2/oralhistory/exhibitions/gu272",
+  "title": "Connecting Maryland’s Past to Louisiana’s Present: The Georgetown 272 : Oral histories of the descendants of the 272 people Georgetown sold in 1838",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "Enslaved and Segregated",
+      "viewer": true,
+      "own_link": "",
+      "image": "crump-maxine-1.jpg.webp",
+      "item": "Maxine Crump and Dominique Angibeau, 2017. Photo by Hannah Richards.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 2,
+      "gallery": "Enslaved and Segregated",
+      "viewer": true,
+      "own_link": "",
+      "image": "dsc00808.jpg.webp",
+      "item": "Mélisande Short-Colomb is interviewed in her Georgetown University dorm room by Hannah Richards, 2018. Photo by Kaitryana Leinbach.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 3,
+      "gallery": "Enslaved and Segregated",
+      "viewer": true,
+      "own_link": "",
+      "image": "morrisinterview-1.jpg.webp",
+      "item": "Carolyn Morris in her home in Zachary, Louisiana, 2017. Photo by Sophia Spring.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 4,
+      "gallery": "Enslaved and Segregated",
+      "viewer": true,
+      "own_link": "",
+      "image": "tilson-debra-1.jpg.webp",
+      "item": "Debra Tilson is interviewed by Taylor Stirling at Southern University, April 2017. Photo by Shaya Khorsandi.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 5,
+      "gallery": "Civil Rights",
+      "viewer": true,
+      "own_link": "",
+      "image": "morrisinterview-2.jpg.webp",
+      "item": "Carolyn Morris in her home in Zachary, Louisiana, 2017. Photo by Sophia Spring.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 6,
+      "gallery": "Civil Rights",
+      "viewer": true,
+      "own_link": "",
+      "image": "detroittribune8241963farmerplaquemine.jpg.webp",
+      "item": "“Vote Workers Jailed in South,” Detroit Tribune, August 24, 1963, reporting the arrest of James Farmer in Plaquemine. Chronicling America, Library of Congress.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 7,
+      "gallery": "Civil Rights",
+      "viewer": true,
+      "own_link": "",
+      "image": "crump-guest-lectures-2017.jpg.webp",
+      "item": "Maxine Crump gives a guest lecture to LSU and Georgetown students, 2017. Photo by Jennifer A. Cramer.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 8,
+      "gallery": "Civil Rights",
+      "viewer": true,
+      "own_link": "",
+      "image": "dsc00839.jpg.webp",
+      "item": "Mélisande Short-Colomb is interviewed in her Georgetown University dorm room, 2018. Photo by Hannah Richards.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 9,
+      "gallery": "Growing Up",
+      "viewer": true,
+      "own_link": "",
+      "image": "harrington-michelle-3.jpg.webp",
+      "item": "Michelle Crump Harrington, April 6, 2017. Photo by Zoe Williamson.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 10,
+      "gallery": "Growing Up",
+      "viewer": true,
+      "own_link": "",
+      "image": "tilson-jessica-2.jpg.webp",
+      "item": "Jessica Tilson is interviewed by Thailandria Daniels at Southern University, 2017. Photo by RaeDiance Fuller.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 11,
+      "gallery": "Finding Out",
+      "viewer": true,
+      "own_link": "",
+      "image": "wagner-mary-1.jpg.webp",
+      "item": "Mary Williams Wagner speaks with Karly Johnson, 2017. Photo by Bret Fulmer.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 12,
+      "gallery": "Finding Out",
+      "viewer": true,
+      "own_link": "",
+      "image": "dsc00019.jpg.webp",
+      "item": "Elizabeth Thomas is interviewed in her New Orleans home by Hannah Richards, July 8, 2017. Photo by Kaitryana Leinbach.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 13,
+      "gallery": "Finding Out",
+      "viewer": true,
+      "own_link": "",
+      "image": "dsc00571.jpg.webp",
+      "item": "Jessica Tilson is interviewed by Hannah Richards at LSU’s Laville Honors House, January 12, 2018. Photo by Kaitryana Leinbach.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 14,
+      "gallery": "Jesuits and Georgetown",
+      "viewer": true,
+      "own_link": "",
+      "image": "clayton-clara-ann-4.jpg.webp",
+      "item": "Clara Ann Clayton, 2017. Photo by Russell Wilder.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 15,
+      "gallery": "Jesuits and Georgetown",
+      "viewer": true,
+      "own_link": "",
+      "image": "harrington-michelle-2.jpg.webp",
+      "item": "Michelle Harrington is interviewed by Rainey Charbonnet at her home in Baton Rouge, April 6, 2017. Photo by Zoe Williamson.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 16,
+      "gallery": "Jesuits and Georgetown",
+      "viewer": true,
+      "own_link": "",
+      "image": "wagner-mary-3.jpg.webp",
+      "item": "Mary Williams Wagner speaks with Karly Johnson, 2017. Photo by Bret Fulmer.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 17,
+      "gallery": "Jesuits and Georgetown",
+      "viewer": true,
+      "own_link": "",
+      "image": "jackson-rashaad-photo1-from-doc.jpg.webp",
+      "item": "Rashaad Jackson is interviewed by Staci Shelby at LSU, April 5, 2017. Photo by Tia Jones.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 18,
+      "gallery": "Future Hopes",
+      "viewer": true,
+      "own_link": "",
+      "image": "dsc00863.jpg.webp",
+      "item": "Adam Rothman is interviewed in his office by Kaitryana Leinbach, 2018. Photo by Hannah Richards.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 19,
+      "gallery": "Future Hopes",
+      "viewer": true,
+      "own_link": "",
+      "image": "clayton-tony-from-doc.jpg.webp",
+      "item": "Tony Clayton in his home office, 2017. Photo by RaeDiance Fuller.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 20,
+      "gallery": "Future Hopes",
+      "viewer": true,
+      "own_link": "",
+      "image": "dsc00839.jpg.webp",
+      "item": "Mélisande Short-Colomb is interviewed in her Georgetown University dorm room, January 19, 2018. Photo by Hannah Richards.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 21,
+      "gallery": "Future Hopes",
+      "viewer": true,
+      "own_link": "",
+      "image": "dr-ibrahima-seck-give-tour-at-whitney-plantation-to-honors-college-class.jpg.webp",
+      "item": "Dr. Ibrahima Seck gives LSU and Georgetown students a tour of Whitney Plantation, 2017. Photo by Jennifer A. Cramer.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 22,
+      "gallery": "Future Hopes",
+      "viewer": true,
+      "own_link": "",
+      "image": "leroy-baker-webrns-georgetown-slavery5-041817.jpg.webp",
+      "item": "Rev. Leroy Baker and Onita Estes-Hicks at Georgetown University, April 18, 2017. Photo by Adelle M. Banks, Religion News Service.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 23,
+      "gallery": "Future Hopes",
+      "viewer": true,
+      "own_link": "",
+      "image": "jessica-tilson-and-jonathan-earle.jpg.webp",
+      "item": "Jessica Tilson and Jonathan Earle, dean of the LSU Honors College.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "gallery": "Enslaved and Segregated",
+      "title": "",
+      "credit": "Maxine Crump, interviewed by Dominique Angibeau, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 2,
+      "gallery": "Enslaved and Segregated",
+      "title": "",
+      "credit": "Mélisande Short-Colomb, interviewed by Hannah Richards, 2018",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 3,
+      "gallery": "Enslaved and Segregated",
+      "title": "",
+      "credit": "Carolyn Morris, interviewed by Rene Petit, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 4,
+      "gallery": "Enslaved and Segregated",
+      "title": "",
+      "credit": "Debra Tilson, interviewed by Taylor Stirling, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 5,
+      "gallery": "Civil Rights",
+      "title": "",
+      "credit": "Carolyn Morris, interviewed by Rene Petit, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 6,
+      "gallery": "Civil Rights",
+      "title": "",
+      "credit": "Tony Clayton, interviewed by RaeDiance Fuller, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 7,
+      "gallery": "Civil Rights",
+      "title": "",
+      "credit": "Maxine Crump, interviewed by Dominique Angibeau, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 8,
+      "gallery": "Civil Rights",
+      "title": "",
+      "credit": "Mélisande Short-Colomb, interviewed by Hannah Richards, 2018",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 9,
+      "gallery": "Growing Up",
+      "title": "",
+      "credit": "Michelle Harrington, interviewed by Rainey Charbonnet, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 10,
+      "gallery": "Growing Up",
+      "title": "",
+      "credit": "Jessica Tilson, interviewed by Thailandria Daniels, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 11,
+      "gallery": "Finding Out",
+      "title": "",
+      "credit": "Mary Williams Wagner, interviewed by Karly Johnson, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 12,
+      "gallery": "Finding Out",
+      "title": "",
+      "credit": "Elizabeth Thomas, interviewed by Hannah Richards, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 13,
+      "gallery": "Finding Out",
+      "title": "",
+      "credit": "Jessica Tilson, interviewed by Thailandria Daniels, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 14,
+      "gallery": "Jesuits and Georgetown",
+      "title": "",
+      "credit": "Clara Ann Clayton, interviewed by Russell Wilder, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 15,
+      "gallery": "Jesuits and Georgetown",
+      "title": "",
+      "credit": "Michelle Harrington, interviewed by Rainey Charbonnet, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 16,
+      "gallery": "Jesuits and Georgetown",
+      "title": "",
+      "credit": "Mary Williams Wagner, interviewed by Karly Johnson, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 17,
+      "gallery": "Jesuits and Georgetown",
+      "title": "",
+      "credit": "Rashaad Jackson, interviewed by Staci Shelby, April 5, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 18,
+      "gallery": "Future Hopes",
+      "title": "",
+      "credit": "Adam Rothman, interviewed by Kaitryana Leinbach, 2018",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 19,
+      "gallery": "Future Hopes",
+      "title": "",
+      "credit": "Tony Clayton, interviewed by RaeDiance Fuller, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 20,
+      "gallery": "Future Hopes",
+      "title": "",
+      "credit": "Mélisande Short-Colomb, interviewed by Hannah Richards, 2018",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 21,
+      "gallery": "Future Hopes",
+      "title": "",
+      "credit": "Leroy Baker, interviewed by Bret Fulmer, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 22,
+      "gallery": "Future Hopes",
+      "title": "",
+      "credit": "Leroy Baker, interviewed by Bret Fulmer, 2017",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 23,
+      "gallery": "Future Hopes",
+      "title": "",
+      "credit": "Jessica Tilson, interviewed by Thailandria Daniels, 2017",
+      "interview": "",
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,845 @@
+{
+  "path": "/v2/special/exhibitions/blue-and-grey",
+  "figures": [
+    {
+      "item": "Cover.",
+      "image": "drummer-boy-cover.jpg.webp",
+      "credit": "Cousin John, <em>Drummer Boy: A Story of the War</em>. Boston: Crosby & Nichols, 1862. Williamson Collection [PS1449 .C475 D78]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1449%20.C475%20D78"
+        }
+      ]
+    },
+    {
+      "item": "Page 13.",
+      "image": "drummer-boy-p13.jpg.webp",
+      "credit": "Cousin John, <em>Drummer Boy: A Story of the War</em>. Boston: Crosby & Nichols, 1862. Williamson Collection [PS1449 .C475 D78]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1449%20.C475%20D78"
+        }
+      ]
+    },
+    {
+      "item": "Sailor Boy, 1863: cover.",
+      "image": "sailor-boy-cover.jpg.webp",
+      "credit": "Oliver Optic, <em>Sailor Boy; or, Jack Somers in the Navy</em>. Boston: Lee and Shepard, 1863. Williamson Collection [PS1006 .A5 S35 1863]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1006%20.A5%20S35%201863"
+        }
+      ]
+    },
+    {
+      "item": "Frontispiece.",
+      "image": "youths-history-frontispiece.jpg.webp",
+      "credit": "William Thayer, <em>Youth’s History of the Rebellion</em>. Boston: Walker, Wise, and Company, 1864. Williamson Collection [E468 .T37 1864]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E468%20.T37%201864"
+        }
+      ]
+    },
+    {
+      "item": "Cover.",
+      "image": "youths-history-cover.jpg.webp",
+      "credit": "William Thayer, <em>Youth’s History of the Rebellion</em>. Boston: Walker, Wise, and Company, 1864. Williamson Collection [E468 .T37 1864]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E468%20.T37%201864"
+        }
+      ]
+    },
+    {
+      "item": "Boys and Girls Stories of the War, 1863: cover.",
+      "image": "boys-and-girls-stories-cover.jpg.webp",
+      "credit": "Edward M. Boykin, <em>Boys and Girls Stories of the War</em>. Richmond: West & Johnston, 1863. Main Library [Microfilm 4106, reel 104:3126]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Boys%20and%20girls%20stories%20of%20the%20war"
+        }
+      ]
+    },
+    {
+      "item": "Page 155.",
+      "image": "kate-morgan-p155.jpg.webp",
+      "credit": "<em>Kate Morgan and Her Soldiers</em>. Philadelphia: American Sunday-School Union, 1862. Williamson Collection [PS911 .A1 K37 1862]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS911%20.A1%20K37%201862"
+        }
+      ]
+    },
+    {
+      "item": "Cover.",
+      "image": "kate-morgan-cover.jpg.webp",
+      "credit": "<em>Kate Morgan and Her Soldiers</em>. Philadelphia: American Sunday-School Union, 1862. Williamson Collection [PS911 .A1 K37 1862]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS911%20.A1%20K37%201862"
+        }
+      ]
+    },
+    {
+      "item": "Page 72.",
+      "image": "dora-darling-p72.jpg.webp",
+      "credit": "Jane G. Austin, <em>Dora Darling: The Daughter of the Regiment</em>. Boston: Lee and Shepard, 1864. Williamson Collection [PS1052 .D67 1864]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1052%20.D67%201864"
+        }
+      ]
+    },
+    {
+      "item": "Cover.",
+      "image": "dora-darling-cover.jpg.webp",
+      "credit": "Jane G. Austin, <em>Dora Darling: The Daughter of the Regiment</em>. Boston: Lee and Shepard, 1864. Williamson Collection [PS1052 .D67 1864]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1052%20.D67%201864"
+        }
+      ]
+    },
+    {
+      "item": "Hero Boy, 1865: frontispiece.",
+      "image": "hero-boy-frontispiece.jpg.webp",
+      "credit": "P. C. Headley, <em>Hero Boy</em>. New York: W. H. Appleton, 1865. Williamson Collection [E672 .H434 1865]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E672%20.H434%201865"
+        }
+      ]
+    },
+    {
+      "item": "The Little Corporal, 1866: front page.",
+      "image": "little-corporal.jpg.webp",
+      "credit": "<em>The Little Corporal</em>. Chicago: Alfred L. Sewell, 1866. Williamson Collection [AP200 .L58]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=AP200%20.L58"
+        }
+      ]
+    },
+    {
+      "item": "Young Lieutenant, 1866: cover.",
+      "image": "young-lieutenant-cover.jpg.webp",
+      "credit": "Oliver Optic, <em>Young Lieutenant; or, The Adventures of an Army Officer; a Story of the Great Rebellion</em>. Boston: Lee and Shepard, 1866. Williamson Collection [PS1006 .A5 Y96]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1006%20.A5%20Y96"
+        }
+      ]
+    },
+    {
+      "item": "General Lee and Santa Claus, 1867: cover.",
+      "image": "general-lee-and-santa-claus.jpg.webp",
+      "credit": "Louise Clack, <em>General Lee and Santa Claus</em>. New York: Blelock & Co., 1867. Williamson Collection [PS1299 .C1515 G45 1867]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1299%20.C1515%20G45%201867"
+        }
+      ]
+    },
+    {
+      "item": "Box.",
+      "image": "myriopticon-box.jpg.webp",
+      "credit": "<em>The Myriopticon: A Historical Panorama of the Rebellion</em>. Springfield, Mass.: Milton Bradley & Co., [1868]. [E468.7 .M96 1890]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Myriopticon"
+        }
+      ]
+    },
+    {
+      "item": "Scene.",
+      "image": "myriopticon-scene.jpg.webp",
+      "credit": "<em>The Myriopticon: A Historical Panorama of the Rebellion</em>. Springfield, Mass.: Milton Bradley & Co., [1868]. [E468.7 .M96 1890]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Myriopticon"
+        }
+      ]
+    },
+    {
+      "item": "Page 194.",
+      "image": "winning-his-way-p194.jpg.webp",
+      "credit": "Charles Coffin, <em>Winning His Way</em>. Boston: Estes and Lauriat, 1883. Williamson Collection [E468 .C724 1883]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E468%20.C724%201883"
+        }
+      ]
+    },
+    {
+      "item": "Cover.",
+      "image": "winning-his-way-cover.jpg.webp",
+      "credit": "Charles Coffin, <em>Winning His Way</em>. Boston: Estes and Lauriat, 1883. Williamson Collection [E468 .C724 1883]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E468%20.C724%201883"
+        }
+      ]
+    },
+    {
+      "item": "Life of Gen. Thos. J. Jackson, 1899: cover.",
+      "image": "stonewall-cover.jpg.webp",
+      "credit": "Mary Lynn Harrison Williamson, <em>Life of Gen. Thos. J. Jackson: “Stonewall” for the Young, in Easy Words</em>. Richmond: B. F. Johnson Publishing Co., 1899. Williamson Collection [E467.1 .J15 W5]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E467.1%20.J15%20W5"
+        }
+      ]
+    },
+    {
+      "item": "Page 159.",
+      "image": "two-little-confederates-p159.jpg.webp",
+      "credit": "Thomas Nelson Page, <em>Two Little Confederates</em>. New York: Scribner’s, 1937. Williamson Collection [PS2514 .T853]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS2514%20.T853"
+        }
+      ]
+    },
+    {
+      "item": "Page 76.",
+      "image": "two-little-confederates-p76.jpg.webp",
+      "credit": "Thomas Nelson Page, <em>Two Little Confederates</em>. New York: Scribner’s, 1937. Williamson Collection [PS2514 .T853]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS2514%20.T853"
+        }
+      ]
+    },
+    {
+      "item": "Page 179.",
+      "image": "two-little-confederates-p179.jpg.webp",
+      "credit": "Thomas Nelson Page, <em>Two Little Confederates</em>. New York: Scribner’s, 1937. Williamson Collection [PS2514 .T853]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS2514%20.T853"
+        }
+      ]
+    },
+    {
+      "item": "Abraham Lincoln, the Backwoods Boy, 1883: cover.",
+      "image": "backwoods-boy-cover.jpg.webp",
+      "credit": "Horatio Alger, <em>Abraham Lincoln, the Backwoods Boy; or, How a Young Rail-splitter Became President</em>. New York: J. R. Anderson & H. S. Allen, 1883. Judge Jones Lincoln Collection [E457 .A39]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E457%20.A39"
+        }
+      ]
+    },
+    {
+      "item": "Gen’l Wm. T. Sherman, 1886: cover.",
+      "image": "sherman-cover.jpg.webp",
+      "credit": "Ida B. Forbes, <em>Gen’l Wm. T. Sherman, His Life and Battles</em>. New York: McLoughlin Bros., 1886. Williamson Collection [E467.1 .S55 F69]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E467.1%20.S55%20F69"
+        }
+      ]
+    },
+    {
+      "item": "On the Blockade, 1891: cover.",
+      "image": "on-the-blockade-cover.jpg.webp",
+      "credit": "Oliver Optic, <em>On the Blockade</em>. Boston: Lee and Shepard, 1891. Williamson Collection [PS1006 .A5 O5 1891]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS1006%20.A5%20O5%201891"
+        }
+      ]
+    },
+    {
+      "item": "Frank Before Vicksburg, 1892: cover.",
+      "image": "frank-before-vicksburg-cover.jpg.webp",
+      "credit": "Harry Castlemon, <em>Frank Before Vicksburg</em>. Chicago: M. A. Donohue, 1892. Williamson Collection [E475.27 .F669]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E475.27%20.F669"
+        }
+      ]
+    },
+    {
+      "item": "On the Wing of Occasions, 1900: cover.",
+      "image": "on-the-wing-of-occasions-cover.jpg.webp",
+      "credit": "Joel Chandler Harris, <em>On the Wing of Occasions</em>. New York: Doubleday, Page & Co., 1900. Williamson Collection [PS1805 .O5 1900]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=On%20the%20wing%20of%20occasions"
+        }
+      ]
+    },
+    {
+      "item": "General Nelson’s Scout, 1899: cover.",
+      "image": "general-nelsons-scout-cover.jpg.webp",
+      "credit": "Byron Dunn, <em>General Nelson’s Scout</em>. Chicago: A. C. McClurg and Company, 1899. Williamson Collection [PS3507 .U6614 G46]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3507%20.U6614%20G46"
+        }
+      ]
+    },
+    {
+      "item": "Littlest Rebel, 1939: cover.",
+      "image": "littlest-rebel-cover.jpg.webp",
+      "credit": "Edward Peple, <em>Littlest Rebel</em>. New York: Random House, 1939. Williamson Collection [PS3531 .E47 L58]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3531%20.E47%20L58"
+        }
+      ]
+    },
+    {
+      "item": "Before the Dawn, 1903: cover.",
+      "image": "before-the-dawn-cover.jpg.webp",
+      "credit": "Joseph A. Altsheler, <em>Before the Dawn, a Story of the Fall of Richmond</em>. New York: Doubleday, Page & Company, 1903. Williamson Collection [PS3501 .L85 B44 1903]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3501%20.L85%20B44%201903"
+        }
+      ]
+    },
+    {
+      "item": "Prisoners of War, 1915: cover.",
+      "image": "prisoners-of-war-cover.jpg.webp",
+      "credit": "Everett T. Tomlinson, <em>Prisoners of War; a Story of Andersonville</em>. Boston: Houghton Mifflin Company, 1915. Williamson Collection [E612 .A5 T66]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E612%20.A5%20T66"
+        }
+      ]
+    },
+    {
+      "item": "Yankee Girl at Shiloh, 1922: cover.",
+      "image": "yankee-girl-at-shiloh-cover.jpg.webp",
+      "credit": "Alice T. Curtis, <em>Yankee Girl at Shiloh</em>. Philadelphia: The Penn Publishing Company, 1922. Williamson Collection [PS3505 .U838 Y266]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3505%20.U838%20Y266"
+        }
+      ]
+    },
+    {
+      "item": "Abe Lincoln Grows Up, 1928: cover.",
+      "image": "abe-lincoln-grows-up-cover.jpg.webp",
+      "credit": "Carl Sandburg, <em>Abe Lincoln Grows Up</em>. New York: Harcourt, Brace and Company, 1928. Williamson Collection [E457.3 .S23 1928]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E457.3%20.S23%201928"
+        }
+      ]
+    },
+    {
+      "item": "Boy Campaigners of ’61, 1933: cover.",
+      "image": "boy-campaigners-cover.jpg.webp",
+      "credit": "John F. Cowan, <em>Boy Campaigners of ’61</em>. Boston: W. A. Wilde, 1933. Williamson Collection [PS1449 .C53 B69 1933]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Boy%20campaigners%20of%2061"
+        }
+      ]
+    },
+    {
+      "item": "A Boy for the Ages, 1937: cover.",
+      "image": "boy-for-the-ages-cover.jpg.webp",
+      "credit": "Irving Bacheller, <em>A Boy for the Ages</em>. New York: Farrar & Rinehart, Inc., 1937. Williamson Collection [E457.3 .B22]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E457.3%20.B22"
+        }
+      ]
+    },
+    {
+      "item": "Lee and Grant at Appomattox, 1950: cover.",
+      "image": "lee-and-grant-cover.jpg.webp",
+      "credit": "MacKinlay Kantor, <em>Lee and Grant at Appomattox</em>. New York: Random House, 1950. Williamson Collection [PS3521 .A47 L44]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3521%20.A47%20L44"
+        }
+      ]
+    },
+    {
+      "item": "Monitor and the Merrimac, 1951: cover.",
+      "image": "monitor-and-merrimac-cover.jpg.webp",
+      "credit": "Fletcher Pratt, <em>Monitor and the Merrimac</em>. New York: Random House, 1951. Williamson Collection [E473.2 .P7]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E473.2%20.P7"
+        }
+      ]
+    },
+    {
+      "item": "Abraham Lincoln Coloring Book, 1952: cover.",
+      "image": "lincoln-coloring-book-cover.jpg.webp",
+      "credit": "<em>Abraham Lincoln Coloring Book</em>. Springfield, Ill.: Lincoln House, 1952. Williamson Collection [E457.905 .A27]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E457.905%20.A27"
+        }
+      ]
+    },
+    {
+      "item": "Robert E. Lee and the Road of Honor, 1955: cover.",
+      "image": "road-of-honor-cover.jpg.webp",
+      "credit": "Hodding Carter, <em>Robert E. Lee and the Road of Honor</em>. New York: Random House, 1955. Williamson Collection [E467.1 .L4 C37]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E467.1%20.L4%20C37"
+        }
+      ]
+    },
+    {
+      "item": "Rifles for Watie, 1957: cover.",
+      "image": "rifles-for-watie-cover.jpg.webp",
+      "credit": "Harold Keith, <em>Rifles for Watie</em>. New York: Crowell, 1957. Williamson Collection [PS3561 .E37588 R54]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3561%20.E37588%20R54"
+        }
+      ]
+    },
+    {
+      "item": "A Picture Story of the Confederacy, 1965: cover.",
+      "image": "picture-story-confederacy-cover.jpg.webp",
+      "credit": "Harnett Kane, <em>A Picture Story of the Confederacy</em>. New York: Lothrop, Lee & Shepard, 1965. Louisiana and Lower Mississippi Valley Collections [E487 .K3]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Picture%20story%20of%20the%20Confederacy"
+        }
+      ]
+    },
+    {
+      "item": "Jefferson Davis, 1969: cover.",
+      "image": "tate-jefferson-davis-cover.jpg.webp",
+      "credit": "Allen Tate, <em>Jefferson Davis</em>. New York: Putnam, 1969. Williamson Collection [E467.1 .D26 T2]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E467.1%20.D26%20T2"
+        }
+      ]
+    },
+    {
+      "item": "Ulysses S. Ant & Robert E. Flea, 1970: cover.",
+      "image": "ulysses-s-ant-cover.jpg.webp",
+      "credit": "Tom Lafleur, <em>Ulysses S. Ant & Robert E. Flea</em>. Milwaukee: Brennan Books, 1970. Williamson Collection [PS3562 .A294 U59]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3562%20.A294%20U59"
+        }
+      ]
+    },
+    {
+      "item": "Sojourner Truth, a Self-made Woman, 1974: cover.",
+      "image": "sojourner-truth-cover.jpg.webp",
+      "credit": "Victoria Ortiz, <em>Sojourner Truth, a Self-made Woman</em>. Philadelphia: Lippincott, 1974. Williamson Collection [E185.97 .T888]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E185.97%20.T888"
+        }
+      ]
+    },
+    {
+      "item": "I Want My Sunday, Stranger!, 1977: cover.",
+      "image": "i-want-my-sunday-cover.jpg.webp",
+      "credit": "Patricia Beatty, <em>I Want My Sunday, Stranger!</em>. New York: Morrow, 1977. Williamson Collection [PS3552 .E1832 I2]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3552%20.E1832%20I2"
+        }
+      ]
+    },
+    {
+      "item": "Jefferson Davis, 1978: cover.",
+      "image": "lee-jefferson-davis-cover.jpg.webp",
+      "credit": "Susan Lee, <em>Jefferson Davis</em>. Chicago: Childrens Press, 1978. Williamson Collection [E467.1 .D26 L4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E467.1%20.D26%20L4"
+        }
+      ]
+    },
+    {
+      "item": "Woman Against Slavery, 1978: cover.",
+      "image": "woman-against-slavery-cover.jpg.webp",
+      "credit": "John Anthony Scott, <em>Woman Against Slavery: The Story of Harriet Beecher Stowe</em>. New York: Crowell, 1978. Williamson Collection [PS2956 .S36 1978]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS2956%20.S36%201978"
+        }
+      ]
+    },
+    {
+      "item": "A Girl Called Boy, 1982: cover.",
+      "image": "a-girl-called-boy-cover.jpg.webp",
+      "credit": "Belinda Hurmence, <em>A Girl Called Boy</em>. New York: Clarion Books, 1982. Williamson Collection [PS3558 .U537 G57]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3558%20.U537%20G57"
+        }
+      ]
+    },
+    {
+      "item": "Charley Skedaddle, 1987: cover.",
+      "image": "charley-skedaddle-cover.jpg.webp",
+      "credit": "Patricia Beatty, <em>Charley Skedaddle</em>. New York: Morrow, 1987. Williamson Collection [PS3552 .E1832 C473]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3552%20.E1832%20C473"
+        }
+      ]
+    },
+    {
+      "item": "Follow the Drinking Gourd, 1988: cover.",
+      "image": "follow-the-drinking-gourd-cover.jpg.webp",
+      "credit": "Jeanette Winter, <em>Follow the Drinking Gourd</em>. New York: Knopf, 1988. Williamson Collection [PS3573 .I5369 F65]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3573%20.I5369%20F65"
+        }
+      ]
+    },
+    {
+      "item": "Clara Barton, 1991: cover.",
+      "image": "clara-barton-cover.jpg.webp",
+      "credit": "Cathy East Dubowski, <em>Clara Barton: Healing the Wounds</em>. Silver Burdett Press, 1991. Williamson Collection [HV569 .B3 D83 1991]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=HV569%20.B3%20D83%201991"
+        }
+      ]
+    },
+    {
+      "item": "Medical Practices of the Civil War, 1992: cover.",
+      "image": "medical-practices-cover.jpg.webp",
+      "credit": "Susan Provost Beller, <em>Medical Practices of the Civil War</em>. Betterway Books, 1992. Williamson Collection [E621 .B55 1992]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E621%20.B55%201992"
+        }
+      ]
+    },
+    {
+      "item": "Music in the Civil War, 1992: cover.",
+      "image": "music-in-the-civil-war-cover.jpg.webp",
+      "credit": "Stephen Currie, <em>Music in the Civil War</em>. Betterway Books, 1992. Williamson Collection [ML3551.4 .C87 1992]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=ML3551.4%20.C87%201992"
+        }
+      ]
+    },
+    {
+      "item": "Between Two Fires, 1993: cover.",
+      "image": "between-two-fires-cover.jpg.webp",
+      "credit": "Joyce Hansen, <em>Between Two Fires: Black Soldiers in the Civil War</em>. New York: F. Watts, 1993. Williamson Collection [E540 .N3 H33]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E540%20.N3%20H33"
+        }
+      ]
+    },
+    {
+      "item": "Bull Run, 1993: cover.",
+      "image": "bull-run-cover.jpg.webp",
+      "credit": "Paul Fleischman, <em>Bull Run</em>. New York: HarperCollins Publishers, 1993. Williamson Collection [PS3556 .L42268 B85]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3556%20.L42268%20B85"
+        }
+      ]
+    },
+    {
+      "item": "Meet Addy, 1993: cover.",
+      "image": "meet-addy-cover.jpg.webp",
+      "credit": "Connie Porter, <em>Meet Addy: An American Girl</em>. Middleton, Wis.: Pleasant Co., 1993. Williamson Collection [PS3566 .O6424 M44 1993]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3566%20.O6424%20M44%201993"
+        }
+      ]
+    },
+    {
+      "item": "Pink and Say, 1994: cover.",
+      "image": "pink-and-say-cover.jpg.webp",
+      "credit": "Patricia Polacco, <em>Pink and Say</em>. New York: Philomel Books, 1994. Williamson Collection [PS3566 .O396 P5]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3566%20.O396%20P5"
+        }
+      ]
+    },
+    {
+      "item": "Frederick Douglass, in His Own Words, 1995: cover.",
+      "image": "douglass-own-words-cover.jpg.webp",
+      "credit": "Milton Meltzer (ed.), <em>Frederick Douglass, in His Own Words</em>. Harcourt Brace, 1995. Williamson Collection [E449 .D7324 1995]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E449%20.D7324%201995"
+        }
+      ]
+    },
+    {
+      "item": "When Will This Cruel War Be Over?, 1996: cover.",
+      "image": "cruel-war-cover.jpg.webp",
+      "credit": "Barry Denenberg, <em>When Will This Cruel War Be Over? The Civil War Diary of Emma Simpson</em>. New York: Scholastic, 1996. Williamson Collection [PS3554 .E5179 W46]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3554%20.E5179%20W46"
+        }
+      ]
+    },
+    {
+      "item": "Soldier’s Heart, 1998: cover.",
+      "image": "soldiers-heart-cover.jpg.webp",
+      "credit": "Gary Paulsen, <em>Soldier’s Heart: A Novel of the Civil War</em>. New York: Delacorte Press, 1998. Williamson Collection [PS3566 .A834 S65]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3566%20.A834%20S65"
+        }
+      ]
+    },
+    {
+      "item": "Those Courageous Women of the Civil War, 1998: cover.",
+      "image": "courageous-women-cover.jpg.webp",
+      "credit": "Karen Zeinert, <em>Those Courageous Women of the Civil War</em>. Brookfield, Conn.: Millbrook Press, 1998. Williamson Collection [E628 .Z45 1998]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E628%20.Z45%201998"
+        }
+      ]
+    },
+    {
+      "item": "No Man’s Land, 1999: cover.",
+      "image": "no-mans-land-cover.jpg.webp",
+      "credit": "Susan Bartoletti, <em>No Man’s Land</em>. New York: Blue Sky Press, 1999. Williamson Collection [PS3552 .A7676 N6]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3552%20.A7676%20N6"
+        }
+      ]
+    },
+    {
+      "item": "Draw History: Civil War, 1999: cover.",
+      "image": "draw-history-cover.jpg.webp",
+      "credit": "Nancy Clayton and Susan Spellman, <em>Draw History: Civil War</em>. Los Angeles: Lowell House Juvenile, 1999. Williamson Collection [E468.9 .S7 1999]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E468.9%20.S7%201999"
+        }
+      ]
+    },
+    {
+      "item": "Letters from Vinnie, 1999: cover.",
+      "image": "letters-from-vinnie-cover.jpg.webp",
+      "credit": "Maureen Stack Sappey, <em>Letters from Vinnie</em>. Front Street, 1999. Williamson Collection [PS3569 .A268 L48 1999]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3569%20.A268%20L48%201999"
+        }
+      ]
+    },
+    {
+      "item": "A Confederate Girl, 2000: cover.",
+      "image": "confederate-girl-cover.jpg.webp",
+      "credit": "Carrie Berry, <em>A Confederate Girl: The Diary of Carrie Berry, 1864</em>. Blue Earth Books, 2000. Williamson Collection [E605 .B5 2000]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E605%20.B5%202000"
+        }
+      ]
+    },
+    {
+      "item": "Why Fight?, 2000: cover.",
+      "image": "why-fight-cover.jpg.webp",
+      "credit": "Corinne J. Naden, <em>Why Fight? The Causes of the American Civil War</em>. Raintree Steck-Vaughn, 2000. Williamson Collection [E459 .N33 2000]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E459%20.N33%202000"
+        }
+      ]
+    },
+    {
+      "item": "Rebel Hart, 2000: cover.",
+      "image": "rebel-hart-cover.jpg.webp",
+      "credit": "Edith Morris Hemingway, <em>Rebel Hart</em>. White Mane Kids, 2000. Williamson Collection [PS3558 .E479124 R46 2000]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=PS3558%20.E479124%20R46%202000"
+        }
+      ]
+    },
+    {
+      "item": "Weapons of War, 2000: cover.",
+      "image": "weapons-of-war-cover.jpg.webp",
+      "credit": "Gail Stewart, <em>Weapons of War</em>. Lucent Books, 2000. Williamson Collection [E491 .S85 2000]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E491%20.S85%202000"
+        }
+      ]
+    },
+    {
+      "item": "The Civil War: A History in Documents, 2000: cover.",
+      "image": "history-in-documents-cover.jpg.webp",
+      "credit": "Rachel Filene Seidman, <em>The Civil War: A History in Documents</em>. Oxford University Press, 2000. Williamson Collection [E464 .S48 2001]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E464%20.S48%202001"
+        }
+      ]
+    },
+    {
+      "item": "Standing Like a Stonewall, 2001: cover.",
+      "image": "standing-like-a-stonewall-cover.jpg.webp",
+      "credit": "James I. Robertson, Jr., <em>Standing Like a Stonewall: The Life of General Thomas J. Jackson</em>. Atheneum Press, 2001. Williamson Collection [E467.1 .J15 R6 2001]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=E467.1%20.J15%20R6%202001"
+        }
+      ]
+    }
+  ]
+}

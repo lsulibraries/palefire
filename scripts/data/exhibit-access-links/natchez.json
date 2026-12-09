@@ -1,0 +1,396 @@
+{
+  "path": "/v2/special/exhibitions/natchez",
+  "figures": [
+    {
+      "item": "Edmond Shenak (?) to David Hunt, January 10, 1822, second page.",
+      "image": "hunt01101822p2.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=David%20Hunt%20letters"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4788.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Baptism in the Mississippi River under the hill at Natchez, ca. 1913.",
+      "image": "natchez-baptism-1913.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:27"
+        }
+      ]
+    },
+    {
+      "item": "La Belle Talton, ca. 1905–1906.",
+      "image": "la-belle-talton.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:8"
+        }
+      ]
+    },
+    {
+      "item": "Photographs of Mammy, Mandy, and an unidentified former slave of the related Chotard family, at Elgin.",
+      "image": "conner-scrapbook-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:5"
+        }
+      ]
+    },
+    {
+      "item": "Photographs of former slaves of the MacCrerys and their descendants Louisa, the Ayres nurse; Russ; Old All Right; and La Belle Talton, ca. 1905–1906.",
+      "image": "conner-scrapbook-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:8"
+        }
+      ]
+    },
+    {
+      "item": "Scenes at Cedar Grove Plantation and a baptism.",
+      "image": "conner-scrapbook-3.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:2"
+        }
+      ]
+    },
+    {
+      "item": "Baptisms in the Mississippi River under the hill at Natchez, ca. 1913, and at Dixie Pond.",
+      "image": "conner-scrapbook-4.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:27"
+        }
+      ]
+    },
+    {
+      "item": "Special Order No. 218, August 11, 1863.",
+      "image": "farrar08111863.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=B.G.%20Farrar%20papers"
+        }
+      ]
+    },
+    {
+      "item": "Israel Loring to David Hunt, January 29, 1817.",
+      "image": "hunt01291817.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=David%20Hunt%20letters"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4788.pdf"
+        }
+      ]
+    },
+    {
+      "item": "David Hunt to Edmond Shenak, January 14, 1822.",
+      "image": "hunt01141822p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=David%20Hunt%20letters"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4788.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Mary Anderson to Mary Curtis Lynch, [March 23, 1844].",
+      "image": "muggah03231844.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group": "Letter, January 19, 1864, to Lt. Col. H.A. McCaleb, with McCaleb’s reply.",
+      "image": "farrar01191864p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=B.G.%20Farrar%20papers"
+        }
+      ]
+    },
+    {
+      "group": "B.G. Farrar to Captain T.C. Prescott, December 11, 1864.",
+      "image": "farrar12111864p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=B.G.%20Farrar%20papers"
+        }
+      ]
+    },
+    {
+      "group": "Edmond Shenak (?) to David Hunt, January 10, 1822.",
+      "image": "hunt01101822p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=David%20Hunt%20letters"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4788.pdf"
+        }
+      ]
+    },
+    {
+      "group": "J. Brady of Wilkins and Linton to David Hunt, October 25, 1823.",
+      "image": "hunt10251823p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=David%20Hunt%20letters"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4788.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Peter Dickerson to David Hunt, December 3, 1830.",
+      "image": "hunt12031830p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=David%20Hunt%20letters"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4788.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Mary Louise McMurran to John T. McMurran, Jr., August 29, 1856.",
+      "image": "mcmurran08291856p1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll10:6584"
+        }
+      ]
+    },
+    {
+      "group": "Alie McMurran to her father, George Austen, [November 1856].",
+      "image": "mcmurran111856p1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll10:5020"
+        }
+      ]
+    },
+    {
+      "group": "Mary Louise McMurran to Alie McMurran, November 12, 1856.",
+      "image": "mcmurran11121856p1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll10:6600"
+        }
+      ]
+    },
+    {
+      "group": "Mary Louise McMurran to Alie McMurran, February 21, 1857.",
+      "image": "mcmurran02211857p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=McMurran-Austen%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4795.pdf"
+        }
+      ]
+    },
+    {
+      "group": "John T. McMurran, Sr., to John T. McMurran, Jr., March 9, 1858.",
+      "image": "mcmurran03091858p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=McMurran-Austen%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4795.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Antonia (Tonie) Quitman Lovell to Alie McMurran, February 10, 1866.",
+      "image": "mcmurran02101866p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=McMurran-Austen%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4795.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Mary Glover to Cousin Julia, June 21, 1848.",
+      "image": "muggah06211848p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers"
+        }
+      ]
+    },
+    {
+      "group": "Mary Glover to Cousin Julia, September 20, 1850.",
+      "image": "muggah09201850p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers"
+        }
+      ]
+    },
+    {
+      "group": "Rebecca A. Minor to Frances Haralson, February 17, 1856.",
+      "image": "peirce02171856p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4771.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Rebecca A. Minor to Frances Haralson, September 20, 1857.",
+      "image": "peirce09201857p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4771.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Wilson Rumble to Mary Haralson, December 14, 1888.",
+      "image": "peirce12141888p1.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/4771.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Pages from volume 1A, a cashbook, 1863–1891.",
+      "image": "schwartz-v1a-03.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=John%20C.%20Schwartz%20papers"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/0385.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Pages from a mortuary ledger, September 18 to October 9, 1825.",
+      "image": "stewart-v36-09181825.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Robert%20H.%20Stewart%20family%20account%20books"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "/sites/default/files/sc/findaid/0404m.pdf"
+        }
+      ]
+    }
+  ]
+}

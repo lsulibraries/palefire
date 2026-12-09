@@ -1,0 +1,1003 @@
+{
+  "path": "/v2/special/exhibitions/audubon",
+  "figures": [
+    {
+      "item": "American Redstart",
+      "image": "folio-american-redstart.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:2"
+        }
+      ]
+    },
+    {
+      "item": "Barred Owl",
+      "image": "folio-barred-owl.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:3"
+        }
+      ]
+    },
+    {
+      "item": "Bewick’s Long-tailed Wren",
+      "image": "folio-bewicks-long-tailed-wren.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:4"
+        }
+      ]
+    },
+    {
+      "item": "Black-billed Cuckoo [Yellow-billed Cuckoo]",
+      "image": "folio-black-billed-cuckoo.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:5"
+        }
+      ]
+    },
+    {
+      "item": "Blue-green Warbler [now Cerulean Warbler]",
+      "image": "folio-blue-green-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:6"
+        }
+      ]
+    },
+    {
+      "item": "Bonaparte Fly Catcher [i.e. Canada Warbler]",
+      "image": "folio-bonaparte-fly-catcher.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:7"
+        }
+      ]
+    },
+    {
+      "item": "Carolina Parrot [now Carolina Parakeet, extinct]",
+      "image": "folio-carolina-parrot.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:8"
+        }
+      ]
+    },
+    {
+      "item": "Children’s Warbler [now Yellow Warbler]",
+      "image": "folio-childrens-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:9"
+        }
+      ]
+    },
+    {
+      "item": "Golden-winged Woodpecker [now Northern Flicker]",
+      "image": "folio-golden-winged-woodpecker.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:11"
+        }
+      ]
+    },
+    {
+      "item": "Indigo Bird [now Indigo Bunting]",
+      "image": "folio-indigo-bird.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:15"
+        }
+      ]
+    },
+    {
+      "item": "Louisiana Water Thrush [now Louisiana Waterthrush]",
+      "image": "folio-louisiana-water-thrush.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:17"
+        }
+      ]
+    },
+    {
+      "item": "Mocking Bird [now Northern Mockingbird]",
+      "image": "folio-mocking-bird.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:20"
+        }
+      ]
+    },
+    {
+      "item": "Prairie Warbler",
+      "image": "folio-prairie-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:23"
+        }
+      ]
+    },
+    {
+      "item": "Prothonotary Warbler",
+      "image": "folio-prothonotary-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:24"
+        }
+      ]
+    },
+    {
+      "item": "Red Tailed Hawk",
+      "image": "folio-red-tailed-hawk.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:27"
+        }
+      ]
+    },
+    {
+      "item": "Roscoe’s Yellow-throat [now Common Yellowthroat]",
+      "image": "folio-roscoes-yellow-throat.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:28"
+        }
+      ]
+    },
+    {
+      "item": "Selby’s Flycatcher [Hooded Warbler]",
+      "image": "folio-selbys-flycatcher.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:29"
+        }
+      ]
+    },
+    {
+      "item": "Summer Red Bird [now Summer Tanager]",
+      "image": "folio-summer-red-bird.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:31"
+        }
+      ]
+    },
+    {
+      "item": "“Swainson’s Warbler” [Magnolia Warbler]",
+      "image": "folio-swainsons-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:32"
+        }
+      ]
+    },
+    {
+      "item": "Swallow-tailed Hawk [now Swallow-tailed Kite]",
+      "image": "folio-swallow-tailed-hawk.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:33"
+        }
+      ]
+    },
+    {
+      "item": "Tennessee Warbler",
+      "image": "folio-tennessee-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:34"
+        }
+      ]
+    },
+    {
+      "item": "Yellow Throat Warbler [now Yellow-throated Warbler]",
+      "image": "folio-yellow-throat-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:37"
+        }
+      ]
+    },
+    {
+      "item": "American Oyster-catcher [now American Oystercatcher]",
+      "image": "octavo-american-oyster-catcher.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:1"
+        }
+      ]
+    },
+    {
+      "item": "Chipping Bunting [now Chipping Sparrow]",
+      "image": "octavo-chipping-bunting.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:10"
+        }
+      ]
+    },
+    {
+      "item": "Great Blue Heron",
+      "image": "octavo-great-blue-heron.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:12"
+        }
+      ]
+    },
+    {
+      "item": "Green Heron",
+      "image": "octavo-green-heron.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:13"
+        }
+      ]
+    },
+    {
+      "item": "Hudsonian Curlew [now Whimbrel]",
+      "image": "octavo-hudsonian-curlew.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:14"
+        }
+      ]
+    },
+    {
+      "item": "Knot or Ash-colored / Red-breasted Sandpiper [now Red Knot]",
+      "image": "octavo-knot-or-ash-colored-or-red-breasted-sandpiper.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:25"
+        }
+      ]
+    },
+    {
+      "item": "Least Tern",
+      "image": "octavo-least-tern.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:16"
+        }
+      ]
+    },
+    {
+      "item": "Mallard",
+      "image": "octavo-mallard.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:18"
+        }
+      ]
+    },
+    {
+      "item": "Mississippi Kite",
+      "image": "octavo-mississippi-kite.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:19"
+        }
+      ]
+    },
+    {
+      "item": "Pied-billed Dobchick [now Pied-billed Grebe]",
+      "image": "octavo-pied-billed-dobchick.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:21"
+        }
+      ]
+    },
+    {
+      "item": "Pine Creeping Wood-warbler [now Pine Warbler]",
+      "image": "octavo-pine-creeping-wood-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:22"
+        }
+      ]
+    },
+    {
+      "item": "Red-cockaded Woodpecker",
+      "image": "octavo-red-cockaded-woodpecker.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:26"
+        }
+      ]
+    },
+    {
+      "item": "Spotted Sandpiper, or Tatler",
+      "image": "octavo-spotted-sandpiper-or-tatler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:30"
+        }
+      ]
+    },
+    {
+      "item": "White Ibis",
+      "image": "octavo-white-ibis.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:35"
+        }
+      ]
+    },
+    {
+      "item": "Wood Duck or Summer Duck [now Wood Duck]",
+      "image": "octavo-wood-duck-or-summer-duck.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:36"
+        }
+      ]
+    },
+    {
+      "item": "Yellow-throated Vireo, or Greenlet",
+      "image": "octavo-yellow-throated-vireo-or-greenlet.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:39"
+        }
+      ]
+    },
+    {
+      "item": "Yellow-breasted Rail [now Yellow Rail]",
+      "image": "octavo-yellow-breasted-rail.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jja:38"
+        }
+      ]
+    },
+    {
+      "item": "American Flamingo",
+      "image": "drawing-american-flamingo.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:21"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-black-bellied-plover-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:19"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-black-bellied-plover-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:20"
+        }
+      ]
+    },
+    {
+      "item": "Bell’s Vireo or Greenlet",
+      "image": "drawing-bells-vireo-or-greenlet.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:34"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-black-throated-waxwing-or-bohemian-chatterer-1_0.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:13"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-black-throated-waxwing-or-bohemian-chatterer-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:14"
+        }
+      ]
+    },
+    {
+      "item": "Canadian Woodpecker",
+      "image": "drawing-canadian-woodpecker.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:44"
+        }
+      ]
+    },
+    {
+      "item": "Coerulean Wood Warbler [now Cerulean Warbler]",
+      "image": "drawing-coerulean-wood-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:8"
+        }
+      ]
+    },
+    {
+      "item": "Clapper Rail or Salt-water Marsh Hen",
+      "image": "drawing-clapper-rail-or-salt-water-marsh-hen.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:18"
+        }
+      ]
+    },
+    {
+      "item": "Common Mocking Bird [now Northern Mockingbird]",
+      "image": "drawing-common-mocking-bird.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:11"
+        }
+      ]
+    },
+    {
+      "item": "Common Gallinule [now Common Moorhen]",
+      "image": "drawing-common-gallinule.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:17"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-common-tern-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:23"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-common-tern-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:24"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-curled-crested-phaleris-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:28"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-curled-crested-phaleris-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:29"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-downy-woodpecker-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:45"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-downy-woodpecker-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:15"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-harriss-finch-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:32"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-harriss-finch-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:33"
+        }
+      ]
+    },
+    {
+      "item": "Hemlock Warbler [now Blackburnian Warbler]",
+      "image": "drawing-hemlock-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:7"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-ivory-gull-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:25"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-ivory-gull-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:26"
+        }
+      ]
+    },
+    {
+      "item": "Knobbed-billed Phaleris [now Least Auklet]",
+      "image": "drawing-knobbed-billed-phaleris.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:30"
+        }
+      ]
+    },
+    {
+      "item": "Least Flycatcher",
+      "image": "drawing-least-flycatcher.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:38"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-missouri-meadowlark-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:53"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-missouri-meadowlark-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:35"
+        }
+      ]
+    },
+    {
+      "item": "Mourning Ground Warbler [now Mourning Warbler]",
+      "image": "drawing-mourning-ground-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:9"
+        }
+      ]
+    },
+    {
+      "item": "Red-bellied Nuthatch [now Red-breasted Nuthatch]",
+      "image": "drawing-red-bellied-nuthatch.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:43"
+        }
+      ]
+    },
+    {
+      "item": "Red-eyed Vireo",
+      "image": "drawing-red-eyed-vireo.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:42"
+        }
+      ]
+    },
+    {
+      "item": "Rocky Mountain Plover [now Mountain Plover]",
+      "image": "drawing-rocky-mountain-plover.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:52"
+        }
+      ]
+    },
+    {
+      "item": "Saffron-headed Marsh Black-bird or Yellow-headed Troopial [now Yellow-headed Blackbird]",
+      "image": "drawing-saffron-headed-marsh-black-bird.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:12"
+        }
+      ]
+    },
+    {
+      "item": "Sandwich Tern",
+      "image": "drawing-sandwich-tern.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:22"
+        }
+      ]
+    },
+    {
+      "item": "Slender-billed Guillemot [now Marbled Murrelet]",
+      "image": "drawing-slender-billed-guillemot.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:31"
+        }
+      ]
+    },
+    {
+      "item": "Sora Rail [now Sora]",
+      "image": "drawing-sora-rail.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:49"
+        }
+      ]
+    },
+    {
+      "item": "Sparrow Falcon [now American Kestrel]",
+      "image": "drawing-sparrow-falcon.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:5"
+        }
+      ]
+    },
+    {
+      "item": "Tennessee Swamp Warbler [now Tennessee Warbler]",
+      "image": "drawing-tennessee-swamp-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:10"
+        }
+      ]
+    },
+    {
+      "item": "Tufted Puffin",
+      "image": "drawing-tufted-puffin.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:27"
+        }
+      ]
+    },
+    {
+      "item": "Virginian Rail [now Virginia Rail]",
+      "image": "drawing-virginian-rail.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:50"
+        }
+      ]
+    },
+    {
+      "item": "Welcome Partridge [now Crested Bobwhite]",
+      "image": "drawing-welcome-partridge.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:47"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-western-shore-lark-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:39"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-western-shore-lark-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:40"
+        }
+      ]
+    },
+    {
+      "item": "Whooping Crane",
+      "image": "drawing-whooping-crane.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:51"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-willow-ptarmigan-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:48"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-willow-ptarmigan-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:16"
+        }
+      ]
+    },
+    {
+      "item": "Wilson’s Flycatching Warbler [now Wilson’s Warbler]",
+      "image": "drawing-wilsons-flycatching-warbler.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:6"
+        }
+      ]
+    },
+    {
+      "item": "Drawing",
+      "image": "drawing-yellow-bellied-flycatcher-1.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:36"
+        }
+      ]
+    },
+    {
+      "item": "Proof",
+      "image": "drawing-yellow-bellied-flycatcher-2.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:37"
+        }
+      ]
+    },
+    {
+      "item": "Yellow-billed Cuckoo",
+      "image": "drawing-yellow-billed-cuckoo.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:46"
+        }
+      ]
+    },
+    {
+      "item": "",
+      "image": "manuscript-childrens-warbler.jpg.webp",
+      "credit": "John James Audubon, manuscript of “Children’s Warbler,” for <em>Ornithological Biography</em>, before 1831. E.A. McIlhenny Natural History Collection [Mss. 5190]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-mcilhenny:3"
+        }
+      ],
+      "lead": "Manuscript of “Children’s Warbler.”"
+    }
+  ],
+  "groups": [
+    {
+      "group": "",
+      "image": "manuscript-the-bear-1.jpg.webp",
+      "lead": "John James Audubon’s manuscript of “Scipio and the Bear,” for <em>Ornithological Biography</em>, before 1831.",
+      "credit": "E.A. McIlhenny Natural History Collection [Mss. 5189]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-mcilhenny:7"
+        }
+      ]
+    },
+    {
+      "group": "",
+      "image": "manuscript-the-hurricane-1.jpg.webp",
+      "lead": "John James Audubon’s manuscript of “The Hurricane,” for <em>Ornithological Biography</em>, before 1831.",
+      "credit": "E.A. McIlhenny Natural History Collection [Mss. 5188]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-mcilhenny:6"
+        }
+      ]
+    }
+  ]
+}

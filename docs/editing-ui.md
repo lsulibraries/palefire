@@ -277,6 +277,15 @@ screenshot that shows a changed label, and log it here.
 
 ## Log
 
+- **2026-12-09:** `field_audio_links` on Audio (exhibit_audio), made by
+  `scripts/palefire_exhibit_audio_links_field.php` (no hand steps): “Where
+  to hear the whole interview (optional)”, Link, up to 3, internal or
+  external, link text required, right after Speaker and date (in its group
+  if it has one); hidden on Manage display, printed by the theme at the
+  end of the credit line. Help text: “Shown at the end of the speaker and
+  date line. Link text: Louisiana Digital Library, Catalog record or
+  Finding aid.” Filled by `scripts/palefire_exhibit_access_links.php`.
+
 - **2026-12-09:** `field_hide_toc`, made by `scripts/palefire_hide_toc.php` (no hand steps): “Hide the table of contents”
   (Boolean, default off) in the Guide group, last. Read by
   `PalefireHooks::hidesToc()` on guides only; hidden on Manage display.

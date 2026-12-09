@@ -1,0 +1,195 @@
+{
+  "path": "/v2/oralhistory/exhibitions/jf",
+  "title": "New Orleans Jazz & Heritage Festival : Doing oral history at Jazz Fest",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "vauc.jpg.webp",
+      "item": "Geraldine Vaucresson, Tape No. 4300.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 2,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "gallagher.jpg.webp",
+      "item": "Patrick Gallagher, Tape No. 4298.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 3,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "davis.jpg.webp",
+      "item": "Joseph “Cool” Davis, Tape No. 4303.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 4,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "huang.jpg.webp",
+      "item": "Tanya Huang, Tape No. 4307.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 5,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "giroir.jpg.webp",
+      "item": "Philip Giroir, Tape No. 4311.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 6,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "osborne.jpg.webp",
+      "item": "Terrence Osborne, Tape No. 4305.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 7,
+      "gallery": "Voices of the Festival",
+      "viewer": true,
+      "own_link": "",
+      "image": "boudreaux.jpg.webp",
+      "item": "Wynoka Boudreaux, Tape No. 4308.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 8,
+      "gallery": "Memory Maps",
+      "viewer": true,
+      "own_link": "",
+      "image": "memory1.jpg.webp",
+      "item": "Memory Map 1: Studio Inferno, Jazz Fest vendor, 1991–2013.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 9,
+      "gallery": "Memory Maps",
+      "viewer": true,
+      "own_link": "",
+      "image": "memory2.jpg.webp",
+      "item": "Memory Map 2: Old friends getting older.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 10,
+      "gallery": "Memory Maps",
+      "viewer": true,
+      "own_link": "",
+      "image": "memory3.jpg.webp",
+      "item": "Memory Map 3: Mary Ann Caffery, a day in her 2013 Jazz Fest.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Geraldine Vaucresson, Tape No. 4300",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 2,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Patrick Gallagher, Tape No. 4298",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 3,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Joseph “Cool” Davis, Tape No. 4303",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 4,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Tanya Huang, Tape No. 4307",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 5,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Philip Giroir, Tape No. 4311",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 6,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Terrence Osborne, Tape No. 4305",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 7,
+      "gallery": "Voices of the Festival",
+      "title": "",
+      "credit": "Wynoka Boudreaux, Tape No. 4308",
+      "interview": "",
+      "links": []
+    }
+  ]
+}

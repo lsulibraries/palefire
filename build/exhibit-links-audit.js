@@ -16,7 +16,7 @@
  *
  * 2. In Node:
  *      node build/exhibit-links-audit.js docs/exhibition-links/raw/<slug>.json
- *    writes docs/exhibition-links/<slug>.md, the table to fill in. An
+ *    writes docs/exhibition-links/<slug>.md beside the raw folder, the table to fill in. An
  *    existing table is not overwritten (pass --force to replace it).
  *
  * One page per call. The audit fetches nothing else: checking where the
@@ -109,6 +109,22 @@
         ...readCaption(caption),
       };
     });
+    // Image groups: the group's caption, which the viewer shows for each
+    // picture in it without a caption of its own, and its pictures.
+    const groups = Array.from(doc.querySelectorAll('figure.pf-exhibit-group:not(.pf-exhibit-group--readings)')).map((group, i) => {
+      const caption = group.querySelector(':scope > figcaption .field__item, :scope > figcaption');
+      const pics = Array.from(group.querySelectorAll('.pf-exhibit-figure'));
+      return {
+        n: i + 1,
+        gallery: galleryOf(group),
+        images: pics.map((fig) => {
+          const img = fig.querySelector('img');
+          return img ? (img.getAttribute('src') || '').split('?')[0].split('/').pop() : '';
+        }),
+        uncaptioned: pics.filter((fig) => !fig.querySelector(':scope > figcaption')).length,
+        ...readCaption(caption),
+      };
+    });
     const clips = Array.from(doc.querySelectorAll('.pf-exhibit-audio')).map((clip, i) => {
       const credit = clean((clip.querySelector('.pf-exhibit-audio__credit') || {}).textContent);
       const id = credit.match(/\((\d{4}\.\d+[a-z]?)\)/);
@@ -128,6 +144,7 @@
       title: clean((doc.querySelector('h1') || {}).textContent),
       audited: new Date().toISOString().slice(0, 10),
       figures,
+      groups,
       clips,
     };
   }
@@ -149,7 +166,9 @@
   }
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   const slug = pathLib.basename(file, '.json');
-  const out = pathLib.join(__dirname, '..', 'docs', 'exhibition-links', `${slug}.md`);
+  // Beside the raw folder (docs/exhibition-links/raw/<slug>.json ->
+  // docs/exhibition-links/<slug>.md), in whichever checkout the file is.
+  const out = pathLib.join(pathLib.dirname(pathLib.resolve(file)), '..', `${slug}.md`);
   if (fs.existsSync(out) && !force) {
     console.error(`${out} exists; pass --force to replace it.`);
     process.exit(1);
@@ -184,6 +203,12 @@
     }
     lines.push(`| ${f.n} | ${cell(f.gallery)} | ${cell(f.item).slice(0, 120)} | ${cell(f.credit).slice(0, 160)} | ${linkList(f.end_links)} |  |  |  | ${cell(notes.join('; '))} |`);
   });
+  if ((data.groups || []).length) {
+    lines.push('', '## Groups', '', '| # | Gallery | Group caption | Credit | Pictures (without a caption) | Now (end links) | Proposed | Kind | Confidence | Evidence |', '|---|---|---|---|---|---|---|---|---|---|');
+    data.groups.forEach((g) => {
+      lines.push(`| ${g.n} | ${cell(g.gallery)} | ${cell(g.item).slice(0, 120)} | ${cell(g.credit).slice(0, 160)} | ${g.images.length} (${g.uncaptioned}): ${cell(g.images[0])} | ${linkList(g.end_links)} |  |  |  |  |`);
+    });
+  }
   if (data.clips.length) {
     lines.push('', '## Clips', '', '| # | Gallery | Credit | Interview | Now | Proposed (LDL record) | Confidence | Evidence |', '|---|---|---|---|---|---|---|---|');
     data.clips.forEach((c) => {

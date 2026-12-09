@@ -7,6 +7,9 @@
  *   clip is labelled by the entry's heading (entry_heading_id) and prints
  *   no heading of its own, so the clip's title isn't said twice.
  * - field_audio_credit: speaker and date, under the title.
+ * - links: where to hear the whole interview (field_audio_links), at the end
+ *   of the credit line, in .pf-exhibit-audio__links so the scripts reading
+ *   the credit (the pinned player's label, the speaker's name) leave them out.
  * - audio: ['url', 'type', 'timings'] or NULL. timings: a WebVTT file of
  *   the clip's phrases; js/exhibition.js then lights each one as it's heard.
  * - The transcript (required) is a native <details> under the player.
@@ -24,8 +27,18 @@
   {% if not entry_heading_id %}
     <h3 class="pf-exhibit-audio__title" id="{{ heading_id }}">{{ title }}</h3>
   {% endif %}
-  {% if credit %}
-    <p class="pf-exhibit-audio__credit">{{ credit }}</p>
+  {% if credit or links %}
+    <p class="pf-exhibit-audio__credit">
+      {{- credit -}}
+      {%- if links -%}
+        <span class="pf-exhibit-audio__links">
+          {%- if credit %} · {% endif -%}
+          {%- for link in links -%}
+            <a href="{{ link.url }}">{{ link.text }}</a>{{ not loop.last ? ', ' }}
+          {%- endfor -%}
+        </span>
+      {%- endif -%}
+    </p>
   {% endif %}
   {% if audio %}
     <div class="pf-audio" data-pf-audio{% if audio.timings %} data-pf-timings="{{ audio.timings }}"{% endif %}>

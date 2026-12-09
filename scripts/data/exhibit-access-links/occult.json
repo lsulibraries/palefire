@@ -1,0 +1,317 @@
+{
+  "path": "/v2/special/exhibitions/occult",
+  "figures": [
+    {
+      "item": "The Pythagorean “Y” and the poem on the two paths of life.",
+      "image": "lactantius-litera-pythagorae.jpg.webp",
+      "credit": "Lactantius, <em>Litera Pythagorae Y</em>. Leiden: Sebastian Gryphius, 1536. [Rare B243 .L3]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Litera%20Pythagorae"
+        }
+      ]
+    },
+    {
+      "item": "Title page.",
+      "image": "iamblichus-de-mysteriis-title-page.jpg.webp",
+      "credit": "Iamblichus, <em>De Mysteriis Aegyptiorum</em>. Rome: Antonio Blado, 1556. [Rare PA4220 .A7 D4 1556A]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Iamblichus%20De%20mysteriis"
+        }
+      ]
+    },
+    {
+      "item": "Frontispiece.",
+      "image": "bacon-sylva-sylvarum-frontispiece.jpg.webp",
+      "credit": "Sir Francis Bacon, <em>Sylva Sylvarum: or, A Naturall History</em>. London: William Lee, 1651. [Rhoades AES8463]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Sylva%20sylvarum%201651"
+        }
+      ]
+    },
+    {
+      "item": "Engraved portrait of the author.",
+      "image": "bacon-sylva-sylvarum-portrait.jpg.webp",
+      "credit": "Sir Francis Bacon, <em>Sylva Sylvarum: or, A Naturall History</em>. London: William Lee, 1651. [Rhoades AES8463]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Sylva%20sylvarum%201651"
+        }
+      ]
+    },
+    {
+      "item": "Opening page of the manuscript.",
+      "image": "felgenhauer-jehi-or.jpg.webp",
+      "credit": "Paul Felgenhauer, <em>Jehi-Or</em>. English manuscript, 17th century. George De Forest Collection, 31: 26, vol. 46",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=George%20De%20Forest%20collection"
+        }
+      ]
+    },
+    {
+      "item": "Page 309.",
+      "image": "porta-phytognomonica-p309.jpg.webp",
+      "credit": "Giambattista della Porta, <em>Phytognomonica</em>. Rotterdam: Joannes Berthelin, 1650. [Rhoades AES9615]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Phytognomonica"
+        }
+      ]
+    },
+    {
+      "item": "Plate after page 236.",
+      "image": "zahn-plate-after-236.jpg.webp",
+      "credit": "Johann Zahn, <em>Specula Physico-Mathematico-Historica Notabilium ac Mirabilium Sciendorum</em>. Nuremberg: Johann Christoph Lochner, 1696. [McIlhenny Q155 .Z3 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Specula%20physico-mathematico-historica"
+        }
+      ]
+    },
+    {
+      "item": "The opening of La Somme de la Perfection.",
+      "image": "geber-somme-de-la-perfection.jpg.webp",
+      "credit": "Geber [Jabir ibn Hayyan], <em>La Somme de la Perfection</em>, in William Salmon, <em>Bibliothèque des Philosophes (Chymiques)</em>, Tome Second. Paris: Charles Angot, 1678. [Rare QD25 .A2 B4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Bibliotheque%20des%20philosophes%20chymiques"
+        }
+      ]
+    },
+    {
+      "item": "Title page of the Bibliothèque des Philosophes, Tome Second.",
+      "image": "geber-bibliotheque-title-page.jpg.webp",
+      "credit": "Geber [Jabir ibn Hayyan], <em>La Somme de la Perfection</em>, in William Salmon, <em>Bibliothèque des Philosophes (Chymiques)</em>, Tome Second. Paris: Charles Angot, 1678. [Rare QD25 .A2 B4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Bibliotheque%20des%20philosophes%20chymiques"
+        }
+      ]
+    },
+    {
+      "item": "Title page.",
+      "image": "boyle-title-page.jpg.webp",
+      "credit": "Robert Boyle, <em>New Experiments Physico-Mechanical</em>. Oxford: Thomas Robinson, 1662. [Rare QC161 .B79]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=QC161%20.B79"
+        }
+      ]
+    },
+    {
+      "item": "An alchemist in his laboratory.",
+      "image": "khunrath-alchemist-laboratory.jpg.webp",
+      "credit": "Engraving from Heinrich Khunrath, <em>Amphitheatrum Sapientiae Aeternae</em>, 1609. Reproduced in Ian Macphail, <em>Alchemy and the Occult</em>. New Haven: Yale University Library, 1968. [Rare Z6880 .M3 vol. 1 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Alchemy%20and%20the%20occult%20Macphail"
+        }
+      ]
+    },
+    {
+      "item": "Title page.",
+      "image": "defoe-system-of-magick.jpg.webp",
+      "credit": "Daniel Defoe, <em>A System of Magick; or, A History of the Black Art</em>. Oxford: D. A. Talboys, 1840. [Rare BF1601 .D3 1840]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=BF1601%20.D3%201840"
+        }
+      ]
+    },
+    {
+      "item": "Frontispiece and title page.",
+      "image": "glanvill-sadducismus-triumphatus.jpg.webp",
+      "credit": "Joseph Glanvill, <em>Sadducismus Triumphatus: Or, A Full and Plain Evidence Concerning Witches and Apparitions</em>. London: A. Bettesworth, 1726. [Rare BF1581 .A2 G53 1726]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Sadducismus%20triumphatus"
+        }
+      ]
+    },
+    {
+      "item": "Another of Lilly’s “hierogliphicks.”",
+      "image": "lilly-monarchy-hieroglyphic.jpg.webp",
+      "credit": "William Lilly, <em>Monarchy or No Monarchy in England</em>. London: Humfrey Blunden, 1651. [Rare BF1812 .E6 L7]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=BF1812%20.E6%20L7"
+        }
+      ]
+    },
+    {
+      "item": "Title page.",
+      "image": "manilius-title-page.jpg.webp",
+      "credit": "Marcus Manilius, <em>Astronomicon</em>. Leiden: Ex Officina Plantiniana, 1600. [Rare 878 M314AZS]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Manilius%20Astronomicon%20Scaliger"
+        }
+      ]
+    },
+    {
+      "item": "Scaliger’s diagram of the astrological houses, p. 273.",
+      "image": "manilius-houses.jpg.webp",
+      "credit": "Marcus Manilius, <em>Astronomicon</em>. Leiden: Ex Officina Plantiniana, 1600. [Rare 878 M314AZS]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Manilius%20Astronomicon%20Scaliger"
+        }
+      ]
+    },
+    {
+      "item": "A dowser with his rod.",
+      "image": "vallemont-dowser.jpg.webp",
+      "credit": "Pierre Le Lorrain, Abbé de Vallemont, <em>La Physique Occulte, ou Traité de la Baguette Divinatoire</em>. Amsterdam: Adrian Braakman, 1693. [Rare BF1628 .V2 1693 Mini]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Physique%20occulte%20baguette%20divinatoire"
+        }
+      ]
+    },
+    {
+      "item": "Title page.",
+      "image": "nieremberg-curiosa-title-page.jpg.webp",
+      "credit": "Juan Eusebio Nieremberg, <em>Curiosa y Oculta Filosofia</em>. Alcala: Maria Fernandez, 1649. [Rhoades AES9671]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Curiosa%20y%20oculta%20filosofia"
+        }
+      ]
+    },
+    {
+      "item": "“De la verdad de los monstros fabulosos,” p. 87.",
+      "image": "nieremberg-curiosa-p87.jpg.webp",
+      "credit": "Juan Eusebio Nieremberg, <em>Curiosa y Oculta Filosofia</em>. Alcala: Maria Fernandez, 1649. [Rhoades AES9671]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Curiosa%20y%20oculta%20filosofia"
+        }
+      ]
+    },
+    {
+      "item": "Plate after page 68.",
+      "image": "zahn-plate-after-68.jpg.webp",
+      "credit": "Johann Zahn, <em>Specula Physico-Mathematico-Historica Notabilium ac Mirabilium Sciendorum</em>. Nuremberg: Johann Christoph Lochner, 1696. [McIlhenny Q155 .Z3 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Specula%20physico-mathematico-historica"
+        }
+      ]
+    },
+    {
+      "item": "The unicorn, p. 781.",
+      "image": "gesner-unicorn.jpg.webp",
+      "credit": "Konrad Gesner, <em>Historiae Animalium, Lib. I de Quadrupedibus</em>. Zurich: Christoph Froschauer, 1551. [McIlhenny QL41 .G37 vol. 1 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=QL41%20.G37"
+        }
+      ]
+    },
+    {
+      "item": "“Figure d’un animal fort monstrueux.”",
+      "image": "pare-monster.jpg.webp",
+      "credit": "Woodcuts from Ambroise Paré, <em>Des Monstres, Des Prodiges, Des Voyages</em>. Paris: Livre Club du Libraire, 1964. [Rare Laughlin QM690 .P37 1964]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Des%20monstres%20des%20prodiges%20des%20voyages"
+        }
+      ]
+    },
+    {
+      "item": "Winged and sea dragons.",
+      "image": "pare-dragons.jpg.webp",
+      "credit": "Woodcuts from Ambroise Paré, <em>Des Monstres, Des Prodiges, Des Voyages</em>. Paris: Livre Club du Libraire, 1964. [Rare Laughlin QM690 .P37 1964]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Des%20monstres%20des%20prodiges%20des%20voyages"
+        }
+      ]
+    },
+    {
+      "item": "Dragons, Tab. XII.",
+      "image": "jonston-dragons.jpg.webp",
+      "credit": "John Jonston, <em>Beschrijving van de Natuur der Viervoetige Dieren</em>. Amsterdam: J. J. Schipper, 1660. [QL41 .J74 1660 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Beschrijving%20van%20de%20natuur%20der%20viervoetige%20dieren"
+        }
+      ]
+    },
+    {
+      "item": "The pelican under the rosy cross.",
+      "image": "hall-pelican.jpg.webp",
+      "credit": "Manly P. Hall, <em>An Encyclopedic Outline of Masonic, Hermetic, Qabbalistic and Rosicrucian Symbolical Philosophy</em>. San Francisco: H. S. Crocker Co., 1928. LLMVC [Acadia BF1411 .H3 1928 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Encyclopedic%20outline%20of%20masonic%20hermetic"
+        }
+      ]
+    },
+    {
+      "item": "The sunflower, plate 796.",
+      "image": "francisci-sunflower-plate-796.jpg.webp",
+      "credit": "Engraving from Erasmus Francisci, <em>Ost- und West-Indischer wie auch Sinesischer Lust- und Stats-Garten</em>. Nuremberg: J.A. Endters, 1668. [Rare G480 .F7 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Lust-%20und%20Stats-Garten"
+        }
+      ]
+    }
+  ]
+}

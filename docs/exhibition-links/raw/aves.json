@@ -1,0 +1,884 @@
+{
+  "path": "/v2/special/exhibitions/aves",
+  "title": "AVES : A Survey of the Literature of Neotropical Ornithology",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "Birds in the New World",
+      "viewer": true,
+      "own_link": "",
+      "image": "hernandez-toucan.jpg.webp",
+      "item": "“The early naturalists,” wrote Henry Walter Bates, “having seen only the bill of a Toucan, which was esteemed as a marvellous production by the virtuosi of the sixteenth and seventeenth centuries, concluded that the bird must have belonged to the aquatic and web-footed order, as this contains so many species of remarkable development of beak, adapted for seizing fish. Some travelers also related fabulous stories of Toucans resorting to the banks of rivers to feed on fish . . . Toucans, however, are now well known to be eminently arboreal birds . . . On the Amazons, where these birds are very common, no one pretends ever to have seen a Toucan walking on the ground in its natural state, much less acting the part of a swimming or wading bird” (Bates 1863, vol. 2, pp. 338-39). This image is from Hernández, Noua plantarum, animalivm et mineralivm Mexicanorvm historia, (Rome, 1651).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Bates 1863, vol. 2, pp. 338-39",
+          "url": "#src-bates"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 2,
+      "gallery": "Birds in the New World",
+      "viewer": true,
+      "own_link": "",
+      "image": "marcgraf-page.jpg.webp",
+      "item": "A nicely composed page of Brazilian birds from Georg Markgraf’s Historia naturalis Brasiliae (Leiden and Amsterdam, 1648).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 3,
+      "gallery": "Featherwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "audebert-1.jpg.webp",
+      "item": "Image by Jean Baptiste Audebert, published in Louis Jean Pierre Vieillot’s Oiseaux dorés ou à reflets métalliques (Paris, 1800-02). French color printing of this period was technically brilliant, but the formal style – resembling that of Napoleonic portraiture – is not well suited to birds. Also, with little knowledge of the habitat or habits of the birds he drew, Audebert could do little more than pose them on sticks.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 4,
+      "gallery": "Featherwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "azara-surucua.jpg.webp",
+      "item": "“Surucua” appearing in Azara’s Voyages dans l’Amérique Méridionale.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 5,
+      "gallery": "Opening Scientific Exploration",
+      "viewer": true,
+      "own_link": "",
+      "image": "wied-schiffahrt.jpg.webp",
+      "item": "This image, titled “Schiffahrt über die Felsen des Rhéos,” from Wied’s Reise nach Brasilien, illustrates the environment that he encountered in Brazil.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 6,
+      "gallery": "Opening Scientific Exploration",
+      "viewer": true,
+      "own_link": "",
+      "image": "spix.jpg.webp",
+      "item": "It is fair to say that illustrations in nineteenth-century German books devoted to Neotropical birds were not of the highest quality. They have neither the formal brilliance of French bird art, nor the naturalness and subtlety of the best English bird art. The German artists seem content to portray a stuffed object, without attempting to impart the spark of life. This is regrettable, because the work of Germans was crucial to the progress of Neotropical ornithology. This image is from Spix, Avium species novae (Munich, 1824-25).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 7,
+      "gallery": "Traveling Naturalists",
+      "viewer": true,
+      "own_link": "",
+      "image": "descourtilz-title.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 8,
+      "gallery": "Traveling Naturalists",
+      "viewer": true,
+      "own_link": "",
+      "image": "descourtilz-1.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 9,
+      "gallery": "Traveling Naturalists",
+      "viewer": true,
+      "own_link": "",
+      "image": "descourtilz-4.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 10,
+      "gallery": "Traveling Naturalists",
+      "viewer": true,
+      "own_link": "",
+      "image": "descourtilz-2.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 11,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "viewer": true,
+      "own_link": "",
+      "image": "gay-oudart-siete-colores.jpg.webp",
+      "item": "This image by Alphonse Prévost, appearing in Claudio Gay’s Historia fisica y politica de Chile (Paris, 1844-1871) benefits from Gay’s field notes on this colorful bird – now known as the many-colored rush-tyrant (Tachuris rubrigastra) – which appear in the text volume. Although a bit stiff, the bird is attractively posed in appropriate habitat, with an accurate representation of the species’ nest.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 12,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "viewer": true,
+      "own_link": "",
+      "image": "travies-1.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 13,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "viewer": true,
+      "own_link": "",
+      "image": "travies-2.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 14,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "viewer": true,
+      "own_link": "",
+      "image": "gould-toucans-4-2.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 15,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "viewer": true,
+      "own_link": "",
+      "image": "gould-toucans-3-1.jpg.webp",
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 16,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "viewer": true,
+      "own_link": "",
+      "image": "gould-hummingbird.jpg.webp",
+      "item": "A Monograph of the Trochilidae, or Family of Hummingbirds. London: Published by the author, 1849-1861. 5 volumes. Folio. 360 hand-colored lithograph plates. A posthumous supplement, prepared by R. Bowdler Sharpe, with 58 additional plates, was published between 1881 and 1887. (Anker 182; Wood 365; Zimmer 263; McIlhenny Collection, LSU, supplement only.)",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Anker 182;",
+          "url": "#src-anker"
+        },
+        {
+          "text": "Wood 365;",
+          "url": "#src-wood"
+        },
+        {
+          "text": "Zimmer 263;",
+          "url": "#src-zimmer"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 17,
+      "gallery": "Collecting by Individuals",
+      "viewer": true,
+      "own_link": "",
+      "image": "gosse-p184.jpg.webp",
+      "item": "An image from Gosse’s unillustrated folio volume, Birds of Jamaica.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 18,
+      "gallery": "Collecting by Individuals",
+      "viewer": true,
+      "own_link": "",
+      "image": "tschudi-1.jpg.webp",
+      "item": "It is fair to say that illustrations in 19th German books devoted to Neotropical birds were not of the highest quality. They have neither the formal brilliance of French bird art, nor the naturalness and subtlety of the best English bird art. The German artists seem content to portray a stuffed object, without attempting to impart the spark of life. This is regrettable, because the work of Germans was crucial to the progress of Neotropical ornithology. This plate is from the first work devoted entirely to the birds of Peru: Tschudi’s Untersuchungen über die Fauna Peruana (St. Gallen, 1844-46).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 19,
+      "gallery": "Collecting by Individuals",
+      "viewer": true,
+      "own_link": "",
+      "image": "oudart-1.jpg.webp",
+      "item": "This image is by Paul Louis Oudart. These two barbets (female and male Capito auratus), at right, are from the ornithology section of the 15-volume Expedition dans les parties centrales de l’Amérique du Sud . . . by Francis L. de Laporte, Comte de Castelnau (Paris, 1850-57).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 20,
+      "gallery": "Collecting by Individuals",
+      "viewer": true,
+      "own_link": "",
+      "image": "oudart-2.jpg.webp",
+      "item": "The tanager is from P. L. Sclater’s A Monograph of the Birds forming the Tanagrine genus Calliste (London, 1857). Perhaps influenced by the English preference for a more natural style, Oudart has given the bird’s pose more life and energy; also there is a bit of natural foliage, and a blue-tinted background.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 21,
+      "gallery": "Museum Men",
+      "viewer": true,
+      "own_link": "",
+      "image": "salvin-black-hooded-antshrike.jpg.webp",
+      "item": "Biologia Centrali-Americana. Aves. [London: Published by the authors, 1879-1904.] 4 volumes: 3 of text, 1 of plates. 4to. (Wood 360; Zimmer 541-42; McIlhenny Collection, LSU.)",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Wood 360",
+          "url": "#src-wood"
+        },
+        {
+          "text": "Zimmer 541-42",
+          "url": "#src-zimmer"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 22,
+      "gallery": "Museum Men",
+      "viewer": true,
+      "own_link": "",
+      "image": "salvin-antpitta.jpg.webp",
+      "item": "Pictured on the right is a Scaled antpitta (Grallaria guatimalensis). Although they resemble them in shape and posture (and ground-dwelling, skulking behavior), New World antpittas are not related to the more brightly colored pittas found in Asia.",
+      "credit": "The Biologia Centrali-Americana was intended to describe the flora and fauna of Mexico and Central America and in the end contained volumes on archaeology, as well. As with many large undertakings, if Salvin and Godman had known how long it would take and how much money it would consume, they might have thought twice about doing it. When they announced the series in 1879, they predicted it would fill about sixteen volumes, issued as eighty parts. It should have been complete by 1892. Ultimately, the set consisted of sixty-three volumes, with over a thousand plates, and was not finished until 1915. The bird volumes alone required twenty-five years to complete, and by the time the third volume appeared, in 1904, Godman was well aware that the first volume, issued in 1879, was outdated. Not only had many new species been discovered, but the whole basis of taxonomical description had also evolved from binomial to trinomial, to account for and accurately describe subspecies. As one anonymous writer quipped, “The expense of production would have strained the finances of a small state, and would have required a financial vote – not likely to have been granted – of an enlightened empire. Such amounts are privately wasted every year, but seldom contributed to science, especially to such a sober and non-advertising science as zoology” (Zoologist 1898). Salvin died long before the project was completed, and Godman’s interest apparently flagged after the set was published – by 1918 he had turned sales over to the London bookselling firm of Bernard Quaritch, publisher and distributor of many important natural history books. Quaritch’s prospectus noted that the work “was privately issued and was not published in the ordinary manner; it has therefore remained unknown to the general public . . . [Godman] sold to me the remaining sets of his monumental book in order that it should become known to those interested and its sale effected by more commercial methods.” Those methods included reducing the price for the set from £287 to £180, about £10,500 to £6,600 in today’s currency. Still a bit high for “the general public.”",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Zoologist 1898",
+          "url": "#src-zoologist"
+        }
+      ],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 23,
+      "gallery": "Museum Men",
+      "viewer": true,
+      "own_link": "",
+      "image": "cory-euphonia-musica.jpg.webp",
+      "item": "Euphonia musica from The Birds of Haiti and San Domingo.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 24,
+      "gallery": "Museum Men",
+      "viewer": true,
+      "own_link": "",
+      "image": "sclater-chaetocercus-burmeisteri.jpg.webp",
+      "item": "Chaetocercus burmeister from Argentine Ornithology.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 25,
+      "gallery": "Museum Men",
+      "viewer": true,
+      "own_link": "",
+      "image": "chapman-rosy.jpg.webp",
+      "item": "“Rosy” from Life in an Air Castle.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 26,
+      "gallery": "Collecting by Museums",
+      "viewer": true,
+      "own_link": "",
+      "image": "miller-cock-of-the-rock.jpg.webp",
+      "item": "Cock of the Rock from In the Wilds of South America.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 27,
+      "gallery": "Collecting by Museums",
+      "viewer": true,
+      "own_link": "",
+      "image": "snethlage-p46.jpg.webp",
+      "item": "Plate from Catalogo das Aves Amazonicas.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 28,
+      "gallery": "Collecting by Museums",
+      "viewer": true,
+      "own_link": "",
+      "image": "todd-carriker-pyrrhura-viridicata.jpg.webp",
+      "item": "Pyrrhura viridicata from The Birds of the Santa Marta Region of Colombia.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 29,
+      "gallery": "Collecting by Museums",
+      "viewer": true,
+      "own_link": "",
+      "image": "murphy-chincha-islands.jpg.webp",
+      "item": "Chincha Islands, from Oceanic Birds of South America.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 30,
+      "gallery": "Collecting by Museums",
+      "viewer": true,
+      "own_link": "",
+      "image": "zimmer-unpublished-drawing.jpg.webp",
+      "item": "Drawing from Catalogue of the Edward E. Ayer Ornithological Library.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 31,
+      "gallery": "Life Histories",
+      "viewer": true,
+      "own_link": "",
+      "image": "haverschmidt-plate-19.jpg.webp",
+      "item": "Plate 19 from Birds of Surinam.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 32,
+      "gallery": "Life Histories",
+      "viewer": true,
+      "own_link": "",
+      "image": "schauensee-p63.jpg.webp",
+      "item": "Image: White-headed Marsh Tyrant from A Guide to the Birds of South America.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 33,
+      "gallery": "Life Histories",
+      "viewer": true,
+      "own_link": "",
+      "image": "koepke.jpg.webp",
+      "item": "Las Aves del Departamento de Lima. Lima: Editado por Dr. Maria Koepcke, 1964. 8vo. (McIlhenny Collection, LSU.)",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 34,
+      "gallery": "Life Histories",
+      "viewer": true,
+      "own_link": "",
+      "image": "sick-birds-in-brazil-cover.jpg.webp",
+      "item": "Birds in Brazil. A Natural History. Translated from the Portuguese by William Belton. Princeton: Princeton University Press, [1993]. 4to. First edition in English. First published in 1984 as Ornitologia Brasileira – Uma Introdução. The English edition, however, contains Sick’s numerous revisions to the text and other revisions introduced by the translator. (McIlhenny Collection, LSU.)",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 35,
+      "gallery": "Life Histories",
+      "viewer": true,
+      "own_link": "",
+      "image": "schulenberg-birds-of-peru-cover.jpg.webp",
+      "item": "Birds of Peru. Princeton: Princeton University Press, 2007. 8vo. (McIlhenny Collection, LSU.)",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 36,
+      "gallery": "Life Histories",
+      "viewer": true,
+      "own_link": "",
+      "image": "alvarez-del-toro-las-aves-de-chiapas-cover.jpg.webp",
+      "item": "Las Aves de Chiapas. Tuxtla Gutiérrez: Publicado por el Gobierno del Estado de Chiapas, 1971. 4to. (McIlhenny Collection, LSU.)",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 37,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "schomburgk-forest.jpg.webp",
+      "item": "Most early accounts of exploration in the Neotropics focused on the hardships and dangers encountered: survival and the discovery of riches were the point. Beginning with Alexander von Humboldt there was a new emphasis: on the beauty and grandeur of the natural world. The experience is idealized; hardships are obscured; most everything is described as pleasant and inspiring. The image above, from Robert Schomburgk’s Twelve Views of the Interior of Guiana, is typical, as is this awed description: “It appears as if the productive powers of nature, on receding from the poles, had collected themselves in their greatest strength near the equator, spreading their gifts with open hand, rendering every scene more imposing and majestic …. Gigantic trees raise their lofty crowns to a height unknown in the European forests, and display the greatest contrasts in the form and appearance of their foliage. Lianas cling to their trunks, interlace their wide spreading branches, and having reached their summit, with aërial roots descend again towards the ground and appear like the cordage of a ship. Clusters of palm trees, of all vegetable forms the most imposing, rise in grandeur above the surrounding mass, waving their pinion-like leaves in the soft breeze. . . The calm of the surrounding atmosphere, where frequently not a breath of wind agitates the foliage, not a cloud veils the azure vault of heaven, contrasts strongly with the hum of animated nature. The Colibri, with its metallic lustre, passes rapidly from blossom to blossom, sipping the nectar of fragrant flowers . . . The ancient forest of noble trees re-echoes with the notes of feathered songsters. The plumage of the splendid macaws and parrots, perched on boughs, perhaps illumined by the beans of a setting sun, richly mingles with the brilliant and bright green foliage” (p. [1]).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "p. [1]",
+          "url": "#src-schomburgk"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 38,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "wied-forest.jpg.webp",
+      "item": "Maximilian Wied-Neuwied was charmed by the forests in Northeastern Brazil: “Our stay on the Rio Doce was certainly one of the most interesting parts of my travels in Brazil; for on this river, which is so rich in fine scenery and remarkable productions, the naturalist finds employment for a long time, and the most diversified pleasures” (Wied 1820, p. 182-3). Depicted in the stern of the boat, arms casually crossed in a full coat and beaver top-hat, Wied looks the part of an aristocrat on a charming excursion: “The weather was very fine, and when we had become accustomed to the rocking of the narrow canoe, caused by the soldiers walking backwards and forwards to push it along, we found the excursion very agreeable” (ibid., 175). He described the birds observed along the river: “Here it was that we first saw in their wild state the magnificent macaws . . . which are among the chief ornaments of the Brazilian forests; we heard their loud screaming voices, and saw these splendid birds soaring above the crowns of the lofty sapucaya trees. We recognized them at a distance by their long tails, and their glowing red plumage shown with dazzling splendour in the beams of the unclouded sun. Perroquets, maracanas, maitaccas, tiribas, curicas, camutangas, nandayas, and other species of parrots, flew, loudly screaming, in numerous flocks from bank to bank . . .” (ibid., 176). Unfortunately, the lush scenery and abundant wildlife experienced by Weid are gone; today the Rio Doce valley is almost completely deforested.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Wied 1820, p. 182-3",
+          "url": "#src-wied-neuwied"
+        },
+        {
+          "text": "ibid., 175",
+          "url": "#src-wied-neuwied"
+        },
+        {
+          "text": "ibid., 176",
+          "url": "#src-wied-neuwied"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 39,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "spix-w-indians.jpg.webp",
+      "item": "Although it is fair to say that no European considered the Indian his equal, the arrival of naturalists brought men who were more curious than cruel. They used Indian skills, such as woodsmanship and knowledge of local conditions, to assist them in their work. In the previous image from Schomburgk (plate 3), natives are employed as boatmen and in setting up camp. Here, Johann von Spix, leaning against a tree and looking as relaxed and well-groomed as if he were at home in Bavaria, witnesses the ritual consumption of a local beverage. Spix himself drank some, but was “filled with disgust.” Though he was not vicious, his attitude of superiority is complete: “Still and docile in the service of the whites; unremittingly persevering in any work assigned to him; not to be excited by any treatment to anger, though he may too long cherish revenge; he is born, as the colonists are used to say, only to be commanded” (Spix 1824, vol. 2, p. 242).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Spix 1824, vol. 2, p. 242",
+          "url": "#src-spix"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 40,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "bates-w-aracaris.jpg.webp",
+      "item": "Henry Walter Bates mobbed by curl-crested aracaris, not amused by one of their tribe being shot – a vivid image of the collecting naturalist as a “solitary stranger on a strange errand” (Bates 1863, vol. 2, p. 178). His description of “one tropical day” begins with ornithology at dawn, “when all nature was fresh;” entomology in the late morning and early afternoon, “the best time for insects being a little before the greatest heat of the day;” then, “fatigued with our ramble” a long rest in hammocks (ibid., vol. 1, pp. 61- 64). Of course, having collected specimens all day, Bates had then to prepare them: “Each bird (macaws) took me three hours to skin, and I was occupied with these and my other specimens every evening until midnight . . . working on the roof of my cabin by the light of a lamp” (ibid., vol. 2, p. 139). Over time (he was in South America eleven years) “the want of intellectual society, and of the varied excitement of European life,” took its toll on him: “I was obliged, at last, to come to the conclusion that the contemplation of nature alone is not sufficient to fill the human heart and mind” (ibid., vol. 2, p. 186).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Bates 1863, vol. 2, p. 178",
+          "url": "#src-bates"
+        },
+        {
+          "text": "ibid., vol. 1, pp. 61- 64",
+          "url": "#src-bates"
+        },
+        {
+          "text": "ibid., vol. 2, p. 139",
+          "url": "#src-bates"
+        },
+        {
+          "text": "ibid., vol. 2, p. 186",
+          "url": "#src-bates"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 41,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "chubb-river-camp.jpg.webp",
+      "item": "This photo, from Charles Chubb’s Birds of British Guiana (London, 1916-21), is reminiscent of the grand image from Schomburgk. It also depicts a camping scene on a stream in British Guiana, but the impression made is quite different – it looks like hard and rather uncomfortable work for all involved.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 42,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "beebes-on-trail.jpg.webp",
+      "item": "Blair Beebe was one of the first women to appear in the largely male world of Neotropical ornithology. Two Bird Lovers in Mexico describes her honeymoon trip with William Beebe, and this image shows them just before a fairly harrowing part of their trip: ” The side of the barranca (ravine) is steep and rocky, and the way to the bottom is treacherous and slow. The sure-footed mules felt their way at each step, and we leaned far back against the rear pommel of the great saddles, the shoulders of the horses working laboriously, the animals hanging back in the steep places. With a final reckless push we tore down the last slope, shouting out in English and Spanish with the joy of the journey’s end, nor did we pull rein until our steeds were deep in the streambed.” (Beebe 1905, 130). She offered fashion advice for the camping woman: “When the last farewell to civilization is said, and the woman who goes camping sets forth on the trail to be a wilderness woman indeed, she will find that a very simple wardrobe will be all that is necessary. First and most important is a divided shirt of whipcord or courduroy. No one should attempt to ride side-saddle over these steep mountain trails; indeed the woman who does not intend to ride cross-saddle should never attempt a camping-trip in the wilds of Mexico. . . .A pair of canvas hunter-leggings . . . were the joy and comfort of my life; for whatever Mexico may lack, it is not thorns. . . . But I hope my camping woman will not mar her pleasure by wearing her veil over her face. A wild gallop over the plains on horseback loses much of its charm if there is anything between one’s face and the pure invigorating mountain breeze. And after all, a little honest tan is a good thing!” (ibid., 367-8).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Beebe 1905, 130",
+          "url": "#src-beebe"
+        },
+        {
+          "text": "ibid., 367-8",
+          "url": "#src-beebe"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 43,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "beebes-camp.jpg.webp",
+      "item": "In Blair Beebe’s opinion, “the cheapest kind of a tent will suffice; for during the winter season in Mexico, every day is like Indian summer – bright and cloudless. . . We did not take tent-poles. A stout rope stretched between two trees answers every purpose, which reminds me that, like pins and strings, rope is a thing of which one can never have too much when camping (ibid 368-9). This image, also from Two Bird Lovers in Mexico, seems a bit too artful to be accidental. Note the white monkey perched by the tent in the background.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "ibid 368-9",
+          "url": "#src-beebe"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 44,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "chapman-in-panama.jpg.webp",
+      "item": "Two places for studying birds, both described as “castles” by their proprietors. William Beebe’s “jungle castle” was the last whim of Juan Vincente Gómez, a Venezuelan dictator. Abandoned, unfinished, upon Gomez’ death in 1935, it was a vast edifice in a state of decay, but perfect for Beebe’s purposes: “On many expeditions in many different lands, with hammock, blanket and camp outfit, I would have welcomed the primitive shelter of Rancho Grande as palatial. But as the early days of mere collecting gave place to watching and studying living creatures, there came a greater reason for comfortable beds, healthful food and an adequate laboratory with easy access of wildlife in its own haunts. . . Here was comfort, space, daylight, electricity and refrigeration (Beebe 1949, 67-8, 89). Frank Chapman’s abode – an “air castle” he called it – was on a smaller scale, but created to the same end. Perched in the trees, it afforded him solitude and convenience. “The Balcony,” pictured above, included a reclining “Bliss chair,” tripod-mounted 24x binoculars, and an outdoor shower. “In the dry season, concealed, I can bathe in either sun or shower or both combined. . . ” he wrote. “The forest is only twenty feet away, just far enough to give a foreground and permit of the ready focusing of glasses on the birds and mammals that frequent the outer trees” (Chapman 1938, 15).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Beebe 1949, 67-8, 89",
+          "url": "#src-beebe"
+        },
+        {
+          "text": "Chapman 1938, 15",
+          "url": "#src-chapman"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 45,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "campcomuters.jpg.webp",
+      "item": "Field research today. A PhD candidate at the University of Florida, Gustavo Londano, recently posted an ad for volunteer assistants to help him with his dissertation on “Avian Nesting Ecology along an Elevation Gradient, Manu National Park, Peru.” He is candid about the conditions: “This study require mainly search and monitor nests, behavioral observations, mist-netting, and banding. We will be working six days a week between 6:00 am and 5:30 pm, and on occasion data entry will take place during the night. Communication is limited, we can have between 2 and 3 weeks without email or phone access. Applicants should be in good physical shape, able to work well in a group setting, and be willing to work long hours (10 hours per day under difficult conditions) . . . I personally prefer volunteers with previous experience with mist nets, nest searching, and that can live happy in uncomfortable conditions (camping and cooking for 4 months). You should expect to be wet, bit by insects (especially mosquitoes) and have a limited diet of rice, pasta, legumes, cassava, plantain, and fresh vegetables.” He asks for a letter, “explaining why you want this difficult job.” On Londano’s website his previous assistants tell why: “the single greatest experience of my life;” “both the most difficult and the most rewarding job I’ve ever had.” And, waxing a bit more philosophical, “the forest doesn’t offer its wisdom and beauty for free. For this job, one needs a strong body to hike across trailless hills all day and haul pack-loads of food for miles. Perhaps even more important, however, one needs a strong mind. Aside from clouds of mosquitoes, biting flies, bamboo spikes, and wasp stings, it can be very frustrating spending weeks without finding what you search for all day long. But when you finally find one of these perfectly constructed nests with eggs inside, it is a true celebration.”",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 46,
+      "gallery": "People and Places",
+      "viewer": true,
+      "own_link": "",
+      "image": "camp-candles.jpg.webp",
+      "item": "Candles and computers in camp. Manu National Park, Peru.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 47,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "o-neill-in-camp.jpg.webp",
+      "item": "A young John O’Neill in 1977, camped by the Rio Heath on the border between Peru and Bolivia. The animal roasting on the makeshift grill is a tapir. The pot and other paraphernalia at O’Neill’s feet are ingredients for hot chocolate, a beverage he considers indispensable to happy camp life. Once, when asked what he most feared in the jungle, O’Neill replied, “Running out of sugar.”",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 48,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "rio-shesha.jpg.webp",
+      "item": "Transportation on the Rio Shesha, Peru, during a 1987 expedition memorably described in Don Stap’s A Parrot without a Name (New York, 1990). The river runs near the base of the Cordillera Divisor, on the border between Peru and Bolivia; studying the unknown fauna and flora of these remote mountains was the goal of the journey. Stap called the river, which was running low, a veritable obstacle course, filled with submerged logs, sandbars, and tangles of brush. The dugouts were propelled by a straight-shafted prop attached to a lawnmower engine; neither the motors, nor their reckless operators, were reliable. During the two-day trip up the river mishaps were frequent, with bags of equipment and provisions floating down the river, chased by frantic members of the expedition. By the time the group reached camp, nearly all of their gear was soaking wet. . .” (ibid., 176). Unfortunately, the lush scenery and abundant wildlife experienced by Weid are gone; today the Rio Doce valley is almost completely deforested.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 49,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "condor-exp-trucks-crossing.jpg.webp",
+      "item": "Condor Expedition, 2006. This LSUMNS (Louisiana State University Museum of Natural Science) expedition ventured into the cloud forests of the Cordillera del Condor, a remote range of mountains on the border between Ecuador and Peru. Particularly from the Peruvian side, the area is difficult to access. Toyotas are the vehicle of choice.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 50,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "condor-exp-mule-loading-1.jpg.webp",
+      "item": "Mules have always had a hard time of it.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 51,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "condor-exp-tent.jpg.webp",
+      "item": "There is no such thing as a waterproof tent.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 52,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "condor-exp-kitchen.jpg.webp",
+      "item": "The kitchen.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 53,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "mist-net.jpg.webp",
+      "item": "A russet-crowned warbler (Basileuterus coronatus) being carefully extracted from a nearly invisible net.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 54,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "condor-exp-donna-skinning.jpg.webp",
+      "item": "Preparing specimens of Jocotoco antpittas (Grallaria ridgelyi), a species discovered only in 1997. The first examples were found in southwestern Ecuador. The specimens being prepared in this photo were collected in northern Peru in 2006, a first record for the country, expanding the bird’s known range (and hopes for its survival).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 55,
+      "gallery": "Modern Fieldwork",
+      "viewer": true,
+      "own_link": "",
+      "image": "tumbes-river.jpg.webp",
+      "item": "Despite the large number of LSUMNS expeditions carried out in Peru, there are still poorly studied areas. One of these is the Department of Tumbes in northwestern Peru, bordering with Ecuador to the east and the Pacific Ocean to the west. Tumbes had been studied only briefly, by small expeditions, in the late 1970s and early 1980s. In order to sample the variety of habitats in Tumbes, which includes mangrove, deciduous, arid, and humid forests, and to investigate the high number of endemic species found there, a large expedition was conducted in the summer of 2009. The Tumbes River runs through most of these habitats between the Amotape Cordillera and the Pacific Ocean.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "groups": [
+    {
+      "n": 1,
+      "gallery": "Traveling Naturalists",
+      "images": [
+        "descourtilz-title.jpg.webp",
+        "descourtilz-1.jpg.webp",
+        "descourtilz-4.jpg.webp",
+        "descourtilz-2.jpg.webp"
+      ],
+      "uncaptioned": 4,
+      "item": "It is unlikely that Descourtilz knew the work of Gould. Independently he appears to have realized that effective illustrations required depiction of appropriate habitats, and his experience as a painter of flowers, combined with his personal field knowledge of his bird’s habits, enabled him to create especially fine compositions. The rich coloring of the plates in this work (along with the apparent fact that only a handful of copies were ever produced) suggests the possibility that Descourtilz himself colored them.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 2,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "images": [
+        "travies-1.jpg.webp",
+        "travies-2.jpg.webp"
+      ],
+      "uncaptioned": 2,
+      "item": "Edouard Traviés produced the illustrations for Alcide d’Orbigny’s Album de Aves Cubanas (Paris, 1842). His superior draftsmanship is evident, and he later published a splendid suite of folio plates, Les oiseaux les plus remarquables par leurs formes et leurs couleurs, scènes variées de leurs moeurs et de leurs habitudes, (Paris, 1857), which includes several striking paintings of Neotropical birds. (Photographs courtesy Antiquariaat Junk, Amsterdam).",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 3,
+      "gallery": "The Destruction of the Atlantic Forest",
+      "images": [
+        "gould-toucans-4-2.jpg.webp",
+        "gould-toucans-3-1.jpg.webp"
+      ],
+      "uncaptioned": 2,
+      "item": "John Gould’s monographs on South American birds changed the way birds were presented in illustrations. His work on the toucans, published in 1835, was his first monograph, and under the tutelage of Edward Lear he learned to present birds in poses that are more fluid, attitudes that are at times almost confiding. Instead of being stiffly posed on bare branches, the birds are part of a composition that includes appropriate and nicely rendered habitat. The five-volume work on hummingbirds takes this approach about as far as it can go: the sheen of colors glitter as the page is turned, almost like the effect of moving light on a real bird, and the floral arrangements that complete the compositions are so accurate that one can create (as one collector did) an entire bound volume of plates devoted to Gould’s hummingbirds displayed in compositions with South American orchids.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 4,
+      "gallery": "Modern Fieldwork",
+      "images": [
+        "condor-exp-mule-loading-1.jpg.webp",
+        "condor-exp-tent.jpg.webp",
+        "condor-exp-kitchen.jpg.webp",
+        "mist-net.jpg.webp"
+      ],
+      "uncaptioned": 0,
+      "item": "",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "clips": []
+}

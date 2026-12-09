@@ -1334,7 +1334,7 @@
       // clip plays (_exhibition.scss): two copies, so the loop is
       // seamless. Decorative: the <h2> and the credit name it.
       const credit = wrap.parentElement.querySelector('.pf-exhibit-audio__credit');
-      const label = [view.title.textContent, credit && credit.textContent]
+      const label = [view.title.textContent, credit && creditText(credit)]
         .map((part) => (part || '').trim())
         .filter(Boolean)
         .join(' · ');
@@ -1825,6 +1825,14 @@
   const bio = { aside: null, opener: null, timer: 0, auto: false };
 
   // "Name, interviewed by X, 2017" as {name, rest: "Interviewed by X, 2017"}.
+  // A clip credit's own words, without the links to the whole interview
+  // that end its line (.pf-exhibit-audio__links).
+  function creditText(credit) {
+    const copy = credit.cloneNode(true);
+    copy.querySelectorAll('.pf-exhibit-audio__links').forEach((links) => links.remove());
+    return copy.textContent.trim();
+  }
+
   function creditSaid(credit) {
     const said = credit.match(/^(.{2,80}?),?\s+(?:is\s+)?(interviewed\b.*)$/i);
     return said ? { name: said[1].trim(), rest: said[2].charAt(0).toUpperCase() + said[2].slice(1) } : null;
@@ -1947,7 +1955,7 @@
       return;
     }
     const credit = audio.querySelector('.pf-exhibit-audio__credit');
-    const said = credit ? creditSaid(credit.textContent.trim()) : null;
+    const said = credit ? creditSaid(creditText(credit)) : null;
     const name = said ? said.name : (text ? bioSubject(text.textContent.trim()) : '');
     if (!name && !text) {
       return;
@@ -3033,11 +3041,15 @@
     view.media.replaceChildren(frame);
 
     // A figure's own caption, or the one a link names (a gallery's hero,
-    // whose caption follows its pan).
+    // whose caption follows its pan); a picture in an image group with no
+    // caption of its own takes the group's, which names them all.
     const figure = link.closest('figure');
+    const group = figure && figure.parentElement ? figure.parentElement.closest('figure.pf-exhibit-group') : null;
     const caption = link.dataset.pfCaption
       ? document.getElementById(link.dataset.pfCaption)
-      : (figure ? figure.querySelector(':scope > figcaption') : null);
+      : ((figure && figure.querySelector(':scope > figcaption'))
+        || (group && group.querySelector(':scope > figcaption'))
+        || null);
     view.dialog.removeAttribute('aria-labelledby');
     view.dialog.setAttribute('aria-label', Drupal.t('Image viewer'));
     view.title.hidden = true;

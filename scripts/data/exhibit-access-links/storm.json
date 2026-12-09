@@ -1,0 +1,120 @@
+{
+  "path": "/v2/oralhistory/exhibitions/storm",
+  "figures": [
+    {
+      "item": "Hurricane Betsy damage in Grand Isle, Louisiana, 1965. U.S. Army Corps of Engineers, Louisiana Digital Library.",
+      "image": "2-camardelle.jpg.webp",
+      "lead": "Hurricane Betsy damage in Grand Isle, Louisiana, 1965.",
+      "credit": "U.S. Army Corps of Engineers, Louisiana Digital Library.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sea-p15140coll21:147"
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "credit": "Ida Turcan, interviewed by Adele Foster, 1997 (4700.0829)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-military:140"
+        }
+      ]
+    },
+    {
+      "credit": "Yancy Welch, interviewed by Susan Testroet-Bergeron, 2012 (4700.2568)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-iremember:13"
+        }
+      ]
+    },
+    {
+      "credit": "John Doucet, interviewed by Ryan Branton, 2010 (4700.2099)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-bayoulafourche:13"
+        }
+      ]
+    },
+    {
+      "credit": "Ida Belle Joshua, interviewed by Nilima Mwendo, 2003 (4700.1684)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-betsy:3"
+        }
+      ]
+    },
+    {
+      "credit": "Dolores Parker, interviewed by Nilima Mwendo, 2003 (4700.1688)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-betsy:1"
+        }
+      ]
+    },
+    {
+      "credit": "Lucy Thomas, interviewed by Nilima Mwendo, 2003 (4700.1687)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-betsy:11"
+        }
+      ]
+    },
+    {
+      "credit": "Kerry St. Pé, interviewed by Susan Testroet-Bergeron, 2012 (4700.2567)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-iremember:12"
+        }
+      ]
+    },
+    {
+      "credit": "Buddy Daisy and Earl Melancon, interviewed by Susan Testroet-Bergeron, 2012 (4700.2561)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-iremember:5"
+        }
+      ]
+    },
+    {
+      "credit": "Barbara Terance, interviewed by Tatiana Clay, 2007 (4700.1962)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-floodwall:17"
+        }
+      ]
+    },
+    {
+      "credit": "Sharon Bart Normand, interviewed by Tatiana Clay, 2006 (4700.1964)",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-floodwall:15"
+        }
+      ]
+    }
+  ]
+}

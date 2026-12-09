@@ -1,0 +1,379 @@
+{
+  "path": "/v2/special/exhibitions/aves",
+  "figures": [
+    {
+      "item": "“The early naturalists,” wrote Henry Walter Bates, “having seen only the bill of a Toucan, which was esteemed as a marvellous production by the virtuosi of the sixteenth and seventeenth centuries, concluded that the bird must have belonged to the aquatic and web-footed order, as this contains so many species of remarkable development of beak, adapted for seizing fish. Some travelers also related fabulous stories of Toucans resorting to the banks of rivers to feed on fish . . . Toucans, however, are now well known to be eminently arboreal birds . . . On the Amazons, where these birds are very common, no one pretends ever to have seen a Toucan walking on the ground in its natural state, much less acting the part of a swimming or wading bird” (Bates 1863, vol. 2, pp. 338-39). This image is from Hernández, Noua plantarum, animalivm et mineralivm Mexicanorvm historia, (Rome, 1651).",
+      "image": "hernandez-toucan.jpg.webp",
+      "credit": "Francisco Hernández, <em>Nova plantarum, animalium et mineralium Mexicanorum historia</em>. Rome, 1651. McIlhenny Collection [QH107 .H54 1651 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Mexicanorum%20historia%20Hernandez"
+        }
+      ]
+    },
+    {
+      "item": "A nicely composed page of Brazilian birds from Georg Markgraf’s Historia naturalis Brasiliae (Leiden and Amsterdam, 1648).",
+      "image": "marcgraf-page.jpg.webp",
+      "credit": "Willem Piso and Georg Markgraf, <em>Historia naturalis Brasiliae</em>. Leiden and Amsterdam, 1648. McIlhenny Collection [QH117 .P67 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=QH117%20.P67"
+        }
+      ]
+    },
+    {
+      "item": "Image by Jean Baptiste Audebert, published in Louis Jean Pierre Vieillot’s Oiseaux dorés ou à reflets métalliques (Paris, 1800-02). French color printing of this period was technically brilliant, but the formal style – resembling that of Napoleonic portraiture – is not well suited to birds. Also, with little knowledge of the habitat or habits of the birds he drew, Audebert could do little more than pose them on sticks.",
+      "image": "audebert-1.jpg.webp",
+      "credit": "Jean Baptiste Audebert and Louis Jean Pierre Vieillot, <em>Oiseaux dorés ou à reflets métalliques</em>. Paris, 1800–1802. McIlhenny Collection [QL674 .A83 1802 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Oiseaux%20dores%20ou%20a%20reflets%20metalliques"
+        }
+      ]
+    },
+    {
+      "item": "“Surucua” appearing in Azara’s Voyages dans l’Amérique Méridionale.",
+      "image": "azara-surucua.jpg.webp",
+      "credit": "Félix de Azara, <em>Voyages dans l’Amérique Méridionale</em>. Paris, 1809. McIlhenny Collection [F2671 .A99 1809 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F2671%20.A99%201809"
+        }
+      ]
+    },
+    {
+      "item": "This image, titled “Schiffahrt über die Felsen des Rhéos,” from Wied’s Reise nach Brasilien, illustrates the environment that he encountered in Brazil.",
+      "image": "wied-schiffahrt.jpg.webp",
+      "credit": "Maximilian, Prinz von Wied, <em>Reise nach Brasilien in den Jahren 1815 bis 1817</em>. Frankfurt am Main, 1820–1821. McIlhenny Collection [F2511 .W6212 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Reise%20nach%20Brasilien%20Wied"
+        }
+      ]
+    },
+    {
+      "item": "It is fair to say that illustrations in nineteenth-century German books devoted to Neotropical birds were not of the highest quality. They have neither the formal brilliance of French bird art, nor the naturalness and subtlety of the best English bird art. The German artists seem content to portray a stuffed object, without attempting to impart the spark of life. This is regrettable, because the work of Germans was crucial to the progress of Neotropical ornithology. This image is from Spix, Avium species novae (Munich, 1824-25).",
+      "image": "spix.jpg.webp",
+      "credit": "Johann Baptist von Spix, <em>Avium species novae</em>. Munich, 1824–1825. McIlhenny Collection [QL689 .B8 S65 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Avium%20species%20novae"
+        }
+      ]
+    },
+    {
+      "item": "This image by Alphonse Prévost, appearing in Claudio Gay’s Historia fisica y politica de Chile (Paris, 1844-1871) benefits from Gay’s field notes on this colorful bird – now known as the many-colored rush-tyrant (Tachuris rubrigastra) – which appear in the text volume. Although a bit stiff, the bird is attractively posed in appropriate habitat, with an accurate representation of the species’ nest.",
+      "image": "gay-oudart-siete-colores.jpg.webp",
+      "credit": "Claudio Gay, <em>Historia fisica y politica de Chile</em>. Paris, 1844–1871. McIlhenny Collection [F3058 .G27 Atlas Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Historia%20fisica%20y%20politica%20de%20Chile"
+        }
+      ]
+    },
+    {
+      "item": "An image from Gosse’s unillustrated folio volume, Birds of Jamaica.",
+      "image": "gosse-p184.jpg.webp",
+      "credit": "Philip Henry Gosse, <em>The Birds of Jamaica</em>. London: John van Voorst, 1847. McIlhenny Collection [QL688 .J2 G6]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Gosse%20Birds%20of%20Jamaica"
+        }
+      ]
+    },
+    {
+      "item": "It is fair to say that illustrations in 19th German books devoted to Neotropical birds were not of the highest quality. They have neither the formal brilliance of French bird art, nor the naturalness and subtlety of the best English bird art. The German artists seem content to portray a stuffed object, without attempting to impart the spark of life. This is regrettable, because the work of Germans was crucial to the progress of Neotropical ornithology. This plate is from the first work devoted entirely to the birds of Peru: Tschudi’s Untersuchungen über die Fauna Peruana (St. Gallen, 1844-46).",
+      "image": "tschudi-1.jpg.webp",
+      "credit": "Johann Jakob von Tschudi, <em>Untersuchungen über die Fauna Peruana</em>. St. Gallen, 1844–1846. McIlhenny Collection [QL248 .T75 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Untersuchungen%20uber%20die%20Fauna%20Peruana"
+        }
+      ]
+    },
+    {
+      "item": "This image is by Paul Louis Oudart. These two barbets (female and male Capito auratus), at right, are from the ornithology section of the 15-volume Expedition dans les parties centrales de l’Amérique du Sud . . . by Francis L. de Laporte, Comte de Castelnau (Paris, 1850-57).",
+      "image": "oudart-1.jpg.webp",
+      "credit": "Francis de Laporte, Comte de Castelnau, <em>Expédition dans les parties centrales de l’Amérique du Sud</em>. Paris, 1850–1857. McIlhenny Collection [F2513 .C33 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=F2513%20.C33"
+        }
+      ]
+    },
+    {
+      "item": "The tanager is from P. L. Sclater’s A Monograph of the Birds forming the Tanagrine genus Calliste (London, 1857). Perhaps influenced by the English preference for a more natural style, Oudart has given the bird’s pose more life and energy; also there is a bit of natural foliage, and a blue-tinted background.",
+      "image": "oudart-2.jpg.webp",
+      "credit": "P. L. Sclater, <em>A Monograph of the Birds forming the Tanagrine genus Calliste</em>. London: John Van Voorst, 1857. McIlhenny Collection [QL696 .P282 S3]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Tanagrine%20genus%20Calliste"
+        }
+      ]
+    },
+    {
+      "item": "Biologia Centrali-Americana. Aves. [London: Published by the authors, 1879-1904.] 4 volumes: 3 of text, 1 of plates. 4to. (Wood 360; Zimmer 541-42; McIlhenny Collection, LSU.)",
+      "image": "salvin-black-hooded-antshrike.jpg.webp",
+      "credit": "Frederick DuCane Godman and Osbert Salvin, <em>Biologia Centrali-Americana. Aves</em>. London, 1879–1904. McIlhenny Collection [QH108 .B56 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Biologia%20Centrali-Americana%20Aves"
+        }
+      ]
+    },
+    {
+      "item": "Pictured on the right is a Scaled antpitta (Grallaria guatimalensis). Although they resemble them in shape and posture (and ground-dwelling, skulking behavior), New World antpittas are not related to the more brightly colored pittas found in Asia.",
+      "image": "salvin-antpitta.jpg.webp",
+      "credit": "Frederick DuCane Godman and Osbert Salvin, <em>Biologia Centrali-Americana. Aves</em>. London, 1879–1904. McIlhenny Collection [QH108 .B56 Oversize]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Biologia%20Centrali-Americana%20Aves"
+        }
+      ]
+    },
+    {
+      "item": "Euphonia musica from The Birds of Haiti and San Domingo.",
+      "image": "cory-euphonia-musica.jpg.webp",
+      "credit": "Charles B. Cory, <em>The Birds of Haiti and San Domingo</em>. Boston: Estes and Lauriat, 1885. McIlhenny Collection [QL688 .H2 C7]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Birds%20of%20Haiti%20and%20San%20Domingo"
+        }
+      ]
+    },
+    {
+      "item": "Chaetocercus burmeister from Argentine Ornithology.",
+      "image": "sclater-chaetocercus-burmeisteri.jpg.webp",
+      "credit": "P. L. Sclater and W. H. Hudson, <em>Argentine Ornithology</em>. London: R.H. Porter, 1888–1889. McIlhenny Collection [QL689 .A6 S4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Argentine%20ornithology"
+        }
+      ]
+    },
+    {
+      "item": "“Rosy” from Life in an Air Castle.",
+      "image": "chapman-rosy.jpg.webp",
+      "credit": "Frank M. Chapman, <em>Life in an Air Castle</em>. New York, 1938. LSU Libraries [QH108 .C52]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Life%20in%20an%20air%20castle"
+        }
+      ]
+    },
+    {
+      "item": "Cock of the Rock from In the Wilds of South America.",
+      "image": "miller-cock-of-the-rock.jpg.webp",
+      "credit": "Leo E. Miller, <em>In the Wilds of South America</em>. New York: Charles Scribner’s Sons, 1918. McIlhenny Collection [F2223 .M67]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=In%20the%20wilds%20of%20South%20America%20Miller"
+        }
+      ]
+    },
+    {
+      "item": "Plate from Catalogo das Aves Amazonicas.",
+      "image": "snethlage-p46.jpg.webp",
+      "credit": "Emilie Snethlage, <em>Catalogo das Aves Amazonicas</em>. Pará: Museu Goeldi, 1914. LSU Libraries [QL689 .B8 S6]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Catalogo%20das%20aves%20amazonicas"
+        }
+      ]
+    },
+    {
+      "item": "Chincha Islands, from Oceanic Birds of South America.",
+      "image": "murphy-chincha-islands.jpg.webp",
+      "credit": "Robert Cushman Murphy, <em>Oceanic Birds of South America</em>. New York: American Museum of Natural History, 1936. LSU Libraries [QL689 .A1 M8]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Oceanic%20birds%20of%20South%20America"
+        }
+      ]
+    },
+    {
+      "item": "Drawing from Catalogue of the Edward E. Ayer Ornithological Library.",
+      "image": "zimmer-unpublished-drawing.jpg.webp",
+      "credit": "John T. Zimmer, <em>Catalogue of the Edward E. Ayer Ornithological Library</em>. Chicago: Field Museum, 1926. LSU Libraries [Z5335 .F45]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Z5335%20.F45"
+        }
+      ]
+    },
+    {
+      "item": "Plate 19 from Birds of Surinam.",
+      "image": "haverschmidt-plate-19.jpg.webp",
+      "credit": "François Haverschmidt, <em>Birds of Surinam</em>. Edinburgh: Oliver & Boyd, 1968. Main Library [QL689 .S9 H3]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Haverschmidt%20Birds%20of%20Surinam"
+        }
+      ]
+    },
+    {
+      "item": "Las Aves del Departamento de Lima. Lima: Editado por Dr. Maria Koepcke, 1964. 8vo. (McIlhenny Collection, LSU.)",
+      "image": "koepke.jpg.webp",
+      "credit": "Maria Koepcke, <em>Las Aves del Departamento de Lima</em>. Lima, 1964. McIlhenny Collection [QL689 .P5 K6 1964]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Las%20aves%20del%20departamento%20de%20Lima"
+        }
+      ]
+    },
+    {
+      "item": "Birds in Brazil. A Natural History. Translated from the Portuguese by William Belton. Princeton: Princeton University Press, [1993]. 4to. First edition in English. First published in 1984 as Ornitologia Brasileira – Uma Introdução. The English edition, however, contains Sick’s numerous revisions to the text and other revisions introduced by the translator. (McIlhenny Collection, LSU.)",
+      "image": "sick-birds-in-brazil-cover.jpg.webp",
+      "credit": "Helmut Sick, <em>Birds in Brazil</em>. Princeton: Princeton University Press, 1993. McIlhenny Collection [QL689 .B8 S5313 1993]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Sick%20Birds%20in%20Brazil"
+        }
+      ]
+    },
+    {
+      "item": "Birds of Peru. Princeton: Princeton University Press, 2007. 8vo. (McIlhenny Collection, LSU.)",
+      "image": "schulenberg-birds-of-peru-cover.jpg.webp",
+      "credit": "Thomas S. Schulenberg and others, <em>Birds of Peru</em>. Princeton: Princeton University Press, 2007. McIlhenny Collection [QL689 .P5 B57 2007]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=QL689%20.P5%20B57%202007"
+        }
+      ]
+    },
+    {
+      "item": "Las Aves de Chiapas. Tuxtla Gutiérrez: Publicado por el Gobierno del Estado de Chiapas, 1971. 4to. (McIlhenny Collection, LSU.)",
+      "image": "alvarez-del-toro-las-aves-de-chiapas-cover.jpg.webp",
+      "credit": "Miguel Alvarez del Toro, <em>Las Aves de Chiapas</em>. Tuxtla Gutiérrez, 1971. McIlhenny Collection [QL686 .A473 1971]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Las%20aves%20de%20Chiapas"
+        }
+      ]
+    },
+    {
+      "item": "Most early accounts of exploration in the Neotropics focused on the hardships and dangers encountered: survival and the discovery of riches were the point. Beginning with Alexander von Humboldt there was a new emphasis: on the beauty and grandeur of the natural world. The experience is idealized; hardships are obscured; most everything is described as pleasant and inspiring. The image above, from Robert Schomburgk’s Twelve Views of the Interior of Guiana, is typical, as is this awed description: “It appears as if the productive powers of nature, on receding from the poles, had collected themselves in their greatest strength near the equator, spreading their gifts with open hand, rendering every scene more imposing and majestic …. Gigantic trees raise their lofty crowns to a height unknown in the European forests, and display the greatest contrasts in the form and appearance of their foliage. Lianas cling to their trunks, interlace their wide spreading branches, and having reached their summit, with aërial roots descend again towards the ground and appear like the cordage of a ship. Clusters of palm trees, of all vegetable forms the most imposing, rise in grandeur above the surrounding mass, waving their pinion-like leaves in the soft breeze. . . The calm of the surrounding atmosphere, where frequently not a breath of wind agitates the foliage, not a cloud veils the azure vault of heaven, contrasts strongly with the hum of animated nature. The Colibri, with its metallic lustre, passes rapidly from blossom to blossom, sipping the nectar of fragrant flowers . . . The ancient forest of noble trees re-echoes with the notes of feathered songsters. The plumage of the splendid macaws and parrots, perched on boughs, perhaps illumined by the beans of a setting sun, richly mingles with the brilliant and bright green foliage” (p. [1]).",
+      "image": "schomburgk-forest.jpg.webp",
+      "credit": "Robert Schomburgk, <em>Twelve Views in the Interior of Guiana</em>. London, 1841. LSU Libraries [F2371 .S36 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Twelve%20views%20in%20the%20interior%20of%20Guiana"
+        }
+      ]
+    },
+    {
+      "item": "This photo, from Charles Chubb’s Birds of British Guiana (London, 1916-21), is reminiscent of the grand image from Schomburgk. It also depicts a camping scene on a stream in British Guiana, but the impression made is quite different – it looks like hard and rather uncomfortable work for all involved.",
+      "image": "chubb-river-camp.jpg.webp",
+      "credit": "Charles Chubb, <em>The Birds of British Guiana</em>. London, 1916–1921. LSU Libraries [QL689 .G94 C5]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Chubb%20Birds%20of%20British%20Guiana"
+        }
+      ]
+    },
+    {
+      "item": "Blair Beebe was one of the first women to appear in the largely male world of Neotropical ornithology. Two Bird Lovers in Mexico describes her honeymoon trip with William Beebe, and this image shows them just before a fairly harrowing part of their trip: ” The side of the barranca (ravine) is steep and rocky, and the way to the bottom is treacherous and slow. The sure-footed mules felt their way at each step, and we leaned far back against the rear pommel of the great saddles, the shoulders of the horses working laboriously, the animals hanging back in the steep places. With a final reckless push we tore down the last slope, shouting out in English and Spanish with the joy of the journey’s end, nor did we pull rein until our steeds were deep in the streambed.” (Beebe 1905, 130). She offered fashion advice for the camping woman: “When the last farewell to civilization is said, and the woman who goes camping sets forth on the trail to be a wilderness woman indeed, she will find that a very simple wardrobe will be all that is necessary. First and most important is a divided shirt of whipcord or courduroy. No one should attempt to ride side-saddle over these steep mountain trails; indeed the woman who does not intend to ride cross-saddle should never attempt a camping-trip in the wilds of Mexico. . . .A pair of canvas hunter-leggings . . . were the joy and comfort of my life; for whatever Mexico may lack, it is not thorns. . . . But I hope my camping woman will not mar her pleasure by wearing her veil over her face. A wild gallop over the plains on horseback loses much of its charm if there is anything between one’s face and the pure invigorating mountain breeze. And after all, a little honest tan is a good thing!” (ibid., 367-8).",
+      "image": "beebes-on-trail.jpg.webp",
+      "credit": "C. William Beebe, <em>Two Bird-Lovers in Mexico</em>. Boston and New York: Houghton, Mifflin Co., 1905. Main Library [QH107 .B4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Two%20bird-lovers%20in%20Mexico"
+        }
+      ]
+    },
+    {
+      "item": "In Blair Beebe’s opinion, “the cheapest kind of a tent will suffice; for during the winter season in Mexico, every day is like Indian summer – bright and cloudless. . . We did not take tent-poles. A stout rope stretched between two trees answers every purpose, which reminds me that, like pins and strings, rope is a thing of which one can never have too much when camping (ibid 368-9). This image, also from Two Bird Lovers in Mexico, seems a bit too artful to be accidental. Note the white monkey perched by the tent in the background.",
+      "image": "beebes-camp.jpg.webp",
+      "credit": "C. William Beebe, <em>Two Bird-Lovers in Mexico</em>. Boston and New York: Houghton, Mifflin Co., 1905. Main Library [QH107 .B4]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Two%20bird-lovers%20in%20Mexico"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group": "It is unlikely that Descourtilz knew the work of Gould. Independently he appears to have realized that effective illustrations required depiction of appropriate habitats, and his experience as a painter of flowers, combined with his personal field knowledge of his bird’s habits, enabled him to create especially fine compositions. The rich coloring of the plates in this work (along with the apparent fact that only a handful of copies were ever produced) suggests the possibility that Descourtilz himself colored them.",
+      "image": "descourtilz-title.jpg.webp",
+      "credit": "Jean Théodore Descourtilz, <em>Oiseaux remarquables du Brésil</em>. Rio de Janeiro: Heaton & Rensburg, [1843]. McIlhenny Collection [QL674 .D444 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Oiseaux%20remarquables%20du%20Bresil"
+        }
+      ]
+    },
+    {
+      "group": "John Gould’s monographs on South American birds changed the way birds were presented in illustrations. His work on the toucans, published in 1835, was his first monograph, and under the tutelage of Edward Lear he learned to present birds in poses that are more fluid, attitudes that are at times almost confiding. Instead of being stiffly posed on bare branches, the birds are part of a composition that includes appropriate and nicely rendered habitat. The five-volume work on hummingbirds takes this approach about as far as it can go: the sheen of colors glitter as the page is turned, almost like the effect of moving light on a real bird, and the floral arrangements that complete the compositions are so accurate that one can create (as one collector did) an entire bound volume of plates devoted to Gould’s hummingbirds displayed in compositions with South American orchids.",
+      "image": "gould-toucans-4-2.jpg.webp",
+      "credit": "John Gould, <em>A Monograph of the Ramphastidae, or Family of Toucans</em>. London, 1834. McIlhenny Collection [QL696 .P57 G697 1834 Flat]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Monograph%20of%20the%20Ramphastidae"
+        }
+      ]
+    }
+  ]
+}

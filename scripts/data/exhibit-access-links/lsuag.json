@@ -1,0 +1,58 @@
+{
+  "path": "/v2/oralhistory/exhibitions/lsuag",
+  "figures": [
+    {
+      "item": "William Rufus Dodson, c. 1916. A professor of botany at LSU, William R. Dodson held the position of director of the Louisiana Agricultural Experiment Station. He was soon appointed the first dean of the College of Agriculture. After the passage of the Smith-Lever Act in 1914, LSU President Thomas Boyd named him director of the Louisiana Cooperative Extension Service. LSU Photograph Collection, University Archives.",
+      "image": "portrait-dodson-1.jpg.webp",
+      "lead": "William Rufus Dodson, c. 1916. A professor of botany at LSU, William R. Dodson held the position of director of the Louisiana Agricultural Experiment Station. He was soon appointed the first dean of the College of Agriculture. After the passage of the Smith-Lever Act in 1914, LSU President Thomas Boyd named him director of the Louisiana Cooperative Extension Service.",
+      "credit": "LSU Photograph Collection, University Archives.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1216"
+        }
+      ]
+    },
+    {
+      "item": "W. H. Balis served as the Assistant Supervisor of Agricultural Extension and supervised the boys’ pig clubs. LSU Photograph Collection, University Archives.",
+      "image": "portrait-balis-1.jpg.webp",
+      "lead": "W. H. Balis served as the Assistant Supervisor of Agricultural Extension and supervised the boys’ pig clubs.",
+      "credit": "LSU Photograph Collection, University Archives.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1212"
+        }
+      ]
+    },
+    {
+      "item": "Dr. Mary Mims, cooperative extension home demonstration agent and first agricultural extension sociologist, n.d. Image from Garnie William McGinty, Mary Williams Mims: Teacher, Humanitarian, and First Agricultural Extension Sociologist (Ruston, La.: G. McGinty, 1978). Middleton Library, S544.3 .L7 M33 1978.",
+      "image": "public-08.jpg.webp",
+      "lead": "Dr. Mary Mims, cooperative extension home demonstration agent and first agricultural extension sociologist, n.d.",
+      "credit": "Image from Garnie William McGinty, <em>Mary Williams Mims: Teacher, Humanitarian, and First Agricultural Extension Sociologist</em> (Ruston, La.: G. McGinty, 1978). Middleton Library [S544.3 .L7 M33 1978]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=S544.3%20.L7%20M33"
+        }
+      ]
+    },
+    {
+      "item": "E. S. Richardson was the Supervisor of Junior Agricultural Extension and Home Economics. LSU Photograph Collection, University Archives.",
+      "image": "portrait-richardson-1.jpg.webp",
+      "lead": "E. S. Richardson was the Supervisor of Junior Agricultural Extension and Home Economics.",
+      "credit": "LSU Photograph Collection, University Archives.",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:288"
+        }
+      ]
+    }
+  ],
+  "clips": []
+}

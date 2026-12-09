@@ -27,6 +27,17 @@
  * On the page those links show only in the picture viewer’s View row
  * (_palefire_caption_viewer_links() in palefire.theme).
  *
+ * Image groups (“groups” in the file): found by the group’s caption
+ * (“group”), or by a picture in it (“image”), and changed as a figure’s
+ * caption is. The viewer shows a group’s caption, with its links, for each
+ * picture in it without a caption of its own.
+ *
+ * Clips (“clips” in the file): each exhibit_audio paragraph whose credit
+ * reads as given gets the links in “Where to hear the whole interview”
+ * (field_audio_links), shown at the end of its credit line. Every clip
+ * with that credit takes them, being the same interview. Run
+ * scripts/palefire_exhibit_audio_links_field.php first.
+ *
  * Safe to re-run: a caption that already reads as it should is left
  * alone. A figure it can’t find, or finds more than once, is listed and
  * skipped, so a retitled caption is never mislinked. Paragraphs are saved
@@ -39,6 +50,8 @@ declare(strict_types=1);
 
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\file\FileInterface;
+use Drupal\media\MediaInterface;
 use Drupal\paragraphs\ParagraphInterface;
 
 if (PHP_SAPI !== 'cli') {
@@ -68,7 +81,8 @@ if (!$files) {
 // Plain text, for comparing a caption with the item’s description.
 $plain = fn (string $html): string => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 
-// Every exhibit_figure under an entity, through its paragraph fields.
+// Every exhibit_figure, exhibit_audio and exhibit_gallery (image group)
+// under an entity, through its paragraph fields.
 $figures = function (ContentEntityInterface $entity) use (&$figures): array {
   $out = [];
   foreach ($entity->getFields() as $field) {
@@ -78,7 +92,7 @@ $figures = function (ContentEntityInterface $entity) use (&$figures): array {
     }
     foreach ($field->referencedEntities() as $p) {
       if ($p instanceof ParagraphInterface) {
-        if ($p->bundle() === 'exhibit_figure') {
+        if (in_array($p->bundle(), ['exhibit_figure', 'exhibit_audio', 'exhibit_gallery'], TRUE)) {
           $out[$p->id()] = $p;
         }
         $out += $figures($p);
@@ -156,6 +170,29 @@ $rewrite = function (string $html, array $links, ?string $credit, ?string $lead 
   return Html::serialize($dom);
 };
 
+// A figure’s picture file name (through its media item, or the image field
+// itself), lowercased, or ''.
+$image_name = function (ParagraphInterface $p): string {
+  if ($p->get('field_figure_image')->isEmpty()) {
+    return '';
+  }
+  $target = $p->get('field_figure_image')->entity;
+  if ($target instanceof MediaInterface) {
+    $source = $target->getSource()->getConfiguration()['source_field'] ?? NULL;
+    $target = $source && $target->hasField($source) ? $target->get($source)->entity : NULL;
+  }
+  // The stored file’s own name (cover_0.jpg), as the page’s address has it,
+  // not the name it was uploaded under.
+  return $target instanceof FileInterface ? mb_strtolower(basename($target->getFileUri())) : '';
+};
+
+// The name the audit saw (an image style’s copy, sug1a.jpg.webp) as the
+// original’s (sug1a.jpg): a .webp added after another extension goes.
+$audit_name = fn (string $name): string => mb_strtolower(preg_replace('/(\.[a-z0-9]{2,4})\.webp$/i', '$1', basename(trim($name))));
+
+// A link field’s URI: a site path as internal:, anything else as given.
+$link_uri = fn (string $url): string => str_starts_with($url, '/') ? 'internal:' . $url : $url;
+
 $aliases = \Drupal::service('path_alias.manager');
 $nodes = \Drupal::entityTypeManager()->getStorage('node');
 $changed = 0;
@@ -165,7 +202,7 @@ $problems = 0;
 foreach ($files as $file) {
   $data = json_decode((string) file_get_contents($file), TRUE);
   $slug = basename($file, '.json');
-  if (!is_array($data) || empty($data['path']) || !isset($data['figures']) || !is_array($data['figures'])) {
+  if (!is_array($data) || empty($data['path']) || !is_array($data['figures'] ?? []) || !is_array($data['clips'] ?? []) || !is_array($data['groups'] ?? [])) {
     $say($slug . ': can’t read the file, skipped.');
     $problems++;
     continue;
@@ -181,19 +218,50 @@ foreach ($files as $file) {
 
   // Each figure by its description (the caption before its line break).
   $by_item = [];
+  $by_credit = [];
+  $by_group = [];
   foreach ($figures($node) as $p) {
+    if ($p->bundle() === 'exhibit_audio') {
+      $by_credit[$plain((string) ($p->get('field_audio_credit')->value ?? ''))][] = $p;
+      continue;
+    }
     $caption = (string) ($p->get('field_figure_caption')->value ?? '');
     $lead = preg_split('#<br\s*/?>#i', $caption, 2)[0];
-    $by_item[$plain($lead)][] = $p;
+    if ($p->bundle() === 'exhibit_gallery') {
+      $by_group[$plain($lead)][] = $p;
+    }
+    else {
+      $by_item[$plain($lead)][] = $p;
+    }
   }
 
-  foreach ($data['figures'] as $entry) {
-    $item = $plain((string) ($entry['item'] ?? ''));
+  // Figures by their own caption; image groups (“groups” in the file) by
+  // the group’s caption, whose links the viewer shows for every picture in
+  // it without a caption of its own.
+  $entries = [];
+  foreach ($data['figures'] ?? [] as $entry) {
+    $entries[] = [$entry, (string) ($entry['item'] ?? ''), $by_item, ''];
+  }
+  foreach ($data['groups'] ?? [] as $entry) {
+    $entries[] = [$entry, (string) ($entry['group'] ?? ''), $by_group, 'group '];
+  }
+  foreach ($entries as [$entry, $item, $index, $kind]) {
+    $item = $plain($item);
     $links = array_values(array_filter($entry['links'] ?? [], fn ($l) => !empty($l['url']) && !empty($l['text'])));
     $credit = isset($entry['credit']) ? (string) $entry['credit'] : NULL;
     $lead = isset($entry['lead']) ? (string) $entry['lead'] : NULL;
-    $found = $by_item[$item] ?? [];
-    $label = mb_strimwidth($item, 0, 70, '…');
+    $found = $index[$item] ?? [];
+    $label = $kind . mb_strimwidth($item, 0, 70, '…');
+    // A description used more than once (“Cover.”, or a group with no
+    // caption yet): the picture’s file name picks the figure, or the group
+    // holding that picture.
+    if (!empty($entry['image'])) {
+      $file = $audit_name((string) $entry['image']);
+      $found = array_values(array_filter($found, fn ($p) => $p->bundle() === 'exhibit_gallery'
+        ? (bool) array_filter($p->get('field_gallery_items')->referencedEntities(), fn ($f) => $f instanceof ParagraphInterface && $f->bundle() === 'exhibit_figure' && $image_name($f) === $file)
+        : $image_name($p) === $file));
+      $label .= ' [' . $file . ']';
+    }
     if (count($found) !== 1) {
       $say('  ? ' . $label . (count($found) ? ' (found ' . count($found) . ' times)' : ' (not found)'));
       $problems++;
@@ -222,6 +290,41 @@ foreach ($files as $file) {
       $p->save();
     }
   }
+
+  // Clips: by their credit as it reads now. Every clip with that credit
+  // is the same interview, so each takes the links.
+  foreach ($data['clips'] ?? [] as $entry) {
+    $credit = $plain((string) ($entry['credit'] ?? ''));
+    $links = array_values(array_filter($entry['links'] ?? [], fn ($l) => !empty($l['url']) && !empty($l['text'])));
+    $found = $credit === '' ? [] : ($by_credit[$credit] ?? []);
+    $label = mb_strimwidth($credit, 0, 70, '…');
+    if (!$found || !$links) {
+      $say('  ? clip ' . $label . ($found ? ' (no links given)' : ' (not found)'));
+      $problems++;
+      continue;
+    }
+    $values = array_map(fn ($l) => ['uri' => $link_uri($l['url']), 'title' => $l['text']], array_slice($links, 0, 3));
+    foreach ($found as $p) {
+      if (!$p->hasField('field_audio_links')) {
+        $say('  ? clip ' . $label . ' (no “Where to hear the whole interview” field: run palefire_exhibit_audio_links_field.php first)');
+        $problems++;
+        continue 2;
+      }
+      $old = array_map(fn ($v) => ['uri' => $v['uri'], 'title' => $v['title']], $p->get('field_audio_links')->getValue());
+      if ($old === $values) {
+        $same++;
+        continue;
+      }
+      $changed++;
+      $say('  + clip ' . $label . (count($found) > 1 ? ' (' . count($found) . ' clips)' : ''));
+      $say('      ' . implode(', ', array_map(fn ($v) => $v['title'] . ' <' . $v['uri'] . '>', $values)));
+      if ($apply) {
+        $p->set('field_audio_links', $values);
+        $p->setNewRevision(FALSE);
+        $p->save();
+      }
+    }
+  }
 }
 
-$say("Done: {$changed} captions " . ($apply ? 'changed' : 'to change') . ", {$same} already as they should be, {$problems} to look at.");
+$say("Done: {$changed} captions and clips " . ($apply ? 'changed' : 'to change') . ", {$same} already as they should be, {$problems} to look at.");

@@ -1,0 +1,344 @@
+{
+  "path": "/v2/special/exhibitions/brhistory",
+  "figures": [
+    {
+      "item": "Convict laborers building a levee, about 1895–1905.",
+      "image": "lytle-convict-levee.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:108"
+        }
+      ]
+    },
+    {
+      "item": "The river steamer J. M. White loaded with cotton, off Baton Rouge, about 1895–1905.",
+      "image": "lytle-j-m-white.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:461"
+        }
+      ]
+    },
+    {
+      "item": "Baton Rouge after the Confederate attack of August 1862.",
+      "image": "lytle-after-attack-1862.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:40"
+        }
+      ]
+    },
+    {
+      "item": "United States Army officers in camp at Baton Rouge, 1861–1865.",
+      "image": "lytle-officers-in-camp.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:651"
+        }
+      ]
+    },
+    {
+      "item": "United States Army encampment, Baton Rouge, 1862.",
+      "image": "lytle-federal-encampment.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:647"
+        }
+      ]
+    },
+    {
+      "item": "St. Joseph’s Convent, Baton Rouge, about 1909.",
+      "image": "postcard-st-josephs-convent.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll10:1432"
+        }
+      ]
+    },
+    {
+      "item": "High School, Baton Rouge, about 1908.",
+      "image": "postcard-high-school.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll10:628"
+        }
+      ]
+    },
+    {
+      "item": "Masonic Temple, Baton Rouge, about 1910.",
+      "image": "postcard-masonic-temple.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll10:886"
+        }
+      ]
+    },
+    {
+      "item": "“Playbill, Academy Hall, May 19, 1864.” LLMVC, Eugene M. Violette Collection.",
+      "image": "playbill-academy-hall-1864.jpg.webp",
+      "lead": "“Playbill, Academy Hall, May 19, 1864.”",
+      "credit": "LLMVC, Eugene M. Violette Collection [Mss. 615]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/0615m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "View of Standard Oil Co.’s plant, Baton Rouge, 1907–1929.",
+      "image": "postcard-standard-oil.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll10:1747"
+        }
+      ]
+    },
+    {
+      "item": "Baton Rouge Chamber of Commerce. Baton Rouge, Louisiana: The Greatest of Fresh Water Harbors. Baton Rouge: Ramires-Jones Printing Co., 1920s. LLMVC F379 B33 B36.",
+      "image": "fresh-water-harbors.jpg.webp",
+      "lead": "Baton Rouge, Louisiana: The Greatest of Fresh Water Harbors.",
+      "credit": "Baton Rouge Chamber of Commerce. Baton Rouge: Ramires-Jones Printing Co., 1920s. LLMVC [F379 .B33 B36]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22F379%20.B33%20B36%22"
+        }
+      ]
+    },
+    {
+      "item": "Electric streetcar on Lafayette Street between Third and Convention Streets, 1898.",
+      "image": "lytle-streetcar-lafayette.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:140"
+        }
+      ]
+    },
+    {
+      "item": "Advertisement for Baton Rouge Female Institute, 1837. LLMVC, John Laycock and Family Papers.",
+      "image": "female-institute-1837.jpg.webp",
+      "lead": "Advertisement for Baton Rouge Female Institute, 1837.",
+      "credit": "LLMVC, John Laycock and Family Papers [Mss. 3194]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3194.pdf"
+        }
+      ]
+    },
+    {
+      "item": "“LSU Comus Edic,” photograph, 1916–1917. LLMVC, Henry Wallace Stopher Papers.",
+      "image": "comus-edic.jpg.webp",
+      "lead": "“LSU Comus Edic,” photograph, 1916–1917.",
+      "credit": "LLMVC, Henry Wallace Stopher Papers [Mss. 2224]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/2224.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Arsène Lacarrière Latour, Plano de la Villa de Baton Rouge, laid out on Elias Beauregard’s land in November 1806; copy certified 1809.",
+      "image": "latour-plano-1806.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll57:130"
+        }
+      ]
+    },
+    {
+      "item": "“Longwood Plantation Advertisement,” undated. LLMVC, Sabin Gianelloni, Sr. Papers.",
+      "image": "longwood-plantation-ad.jpg.webp",
+      "lead": "“Longwood Plantation Advertisement,” undated.",
+      "credit": "LLMVC, Sabin Gianelloni, Sr. Papers [Mss. 3458]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3458m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "LSU running back Lora Hinton (number 24), 1972–1975.",
+      "image": "ua-lora-hinton.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2159"
+        }
+      ]
+    },
+    {
+      "item": "William F. Tunnard carriage and harness factory, Main and Church Streets, about 1855.",
+      "image": "tunnard-carriage-factory.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-brt:13"
+        }
+      ]
+    },
+    {
+      "item": "Baton Rouge Sugar Refinery, 1901.",
+      "image": "lytle-sugar-refinery.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:39"
+        }
+      ]
+    },
+    {
+      "item": "President Thomas D. Boyd speaking at the dedication of the new campus, April 30, 1926.",
+      "image": "ua-boyd-dedication-1926.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1344"
+        }
+      ]
+    },
+    {
+      "item": "Louisiana State University Stadium, postcard, 1925–1936.",
+      "image": "ua-stadium-postcard.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1362"
+        }
+      ]
+    },
+    {
+      "item": "Hill Memorial Library on the old LSU campus, 1905.",
+      "image": "lytle-hill-memorial-1905.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:194"
+        }
+      ]
+    },
+    {
+      "item": "Louisiana State Capitol and grounds for the funeral of Huey P. Long, September 12, 1935.",
+      "image": "ua-huey-long-funeral.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1674"
+        }
+      ]
+    },
+    {
+      "item": "State Capitol, Baton Rouge, postcard, 1904.",
+      "image": "postcard-state-capitol-1904.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll10:1495"
+        }
+      ]
+    },
+    {
+      "item": "Andrew Lytle, “Baton Rouge National Cemetery,” n.d. The cemetery opened in 1867. Evergreens such as holly, wild peach, and bay lined its shell-covered walks. LLMVC, Andrew Lytle Photograph Collection. Louisiana Digital Library",
+      "image": "lytle-national-cemetery.jpg.webp",
+      "lead": "Andrew Lytle, “Baton Rouge National Cemetery,” n.d. The cemetery opened in 1867. Evergreens such as holly, wild peach, and bay lined its shell-covered walks.",
+      "credit": "LLMVC, Andrew Lytle Photograph Collection",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:754"
+        }
+      ]
+    },
+    {
+      "item": "A. M. Robinson, “Gas-powered Tractor,” circa 1920s. The introduction of gas-powered tractors improved agricultural work and made it more financially successful. LLMVC, Sabin J. Gianelloni, Sr., Papers.",
+      "image": "gas-powered-tractor.jpg.webp",
+      "lead": "A. M. Robinson, “Gas-powered Tractor,” circa 1920s. The introduction of gas-powered tractors improved agricultural work and made it more financially successful.",
+      "credit": "LLMVC, Sabin J. Gianelloni, Sr., Papers [Mss. 3458]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3458m.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Jasper Ewing, “Cars on the Steps of the State Capitol,” circa 1939. The steps of the “new” state capitol building have always been a popular place for photographs, political demonstrations, and relaxation, but few photographs are as comical as these “new” autos on show. LLMVC, Jasper Ewing Photographs.",
+      "image": "cars-on-capitol-steps.jpg.webp",
+      "lead": "Jasper Ewing, “Cars on the Steps of the State Capitol,” circa 1939. The steps of the “new” state capitol building have always been a popular place for photographs, political demonstrations, and relaxation, but few photographs are as comical as these “new” autos on show.",
+      "credit": "LLMVC, Jasper Ewing Photographs [Mss. 3141]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3141.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Jasper Ewing, “Webb Moss Gin,” circa 1930s. This rare photograph shows employees working at Sidney B. Webb’s moss factory located in a black residential section of the city near the railroad. Louisiana was the leading producer of Spanish moss used for construction, mattress stuffing, and other products. LLMVC, Jasper Ewing Photographs.",
+      "image": "webb-moss-gin.jpg.webp",
+      "lead": "Jasper Ewing, “Webb Moss Gin,” circa 1930s. This rare photograph shows employees working at Sidney B. Webb’s moss factory located in a black residential section of the city near the railroad. Louisiana was the leading producer of Spanish moss used for construction, mattress stuffing, and other products.",
+      "credit": "LLMVC, Jasper Ewing Photographs [Mss. 3141]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3141.pdf"
+        }
+      ]
+    },
+    {
+      "item": "A. E. Woolley, “Baton Rouge Bus Boycott,” 1953. Woolley was one of a few photographers determined to record this historic event. In 1953 Baton Rouge was the site of the first successful bus boycott. This boycott was the model for the more publicized boycott in Montgomery, Alabama, in 1955, and set the stage for desegregation in the Deep South. LLMVC, A. E. Woolley Photographs and Papers.",
+      "image": "bus-boycott-1953.jpg.webp",
+      "lead": "A. E. Woolley, “Baton Rouge Bus Boycott,” 1953. Woolley was one of a few photographers determined to record this historic event. In 1953 Baton Rouge was the site of the first successful bus boycott. This boycott was the model for the more publicized boycott in Montgomery, Alabama, in 1955, and set the stage for desegregation in the Deep South.",
+      "credit": "LLMVC, A. E. Woolley Photographs and Papers [Mss. 4650]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/4650.pdf"
+        }
+      ]
+    }
+  ]
+}

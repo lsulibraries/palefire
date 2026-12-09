@@ -1,0 +1,654 @@
+{
+  "path": "/v2/oralhistory/exhibitions/rpoe",
+  "title": "The Relentless Pursuit of “Equal”: Integrating LSU : Oral histories of civil rights at LSU and in Baton Rouge",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "morial.jpg.webp",
+      "item": "Ernest “Dutch” Morial, later mayor of New Orleans.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 2,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "telegram.jpg.webp",
+      "item": "Telegram from L. A. Payne to Pearl Payne, June 14, 1951: “Registration completed all is well.”",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 3,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "foister.jpg.webp",
+      "item": "Newspaper report of Daryle E. Foister’s admission.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 4,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "tureaud.jpg.webp",
+      "item": "A. P. Tureaud, Jr., and his father, his attorney in the suit, waiting in the LSU registrar’s office. Newspaper photo, 1953.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 5,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "burns.jpg.webp",
+      "item": "Ollie H. Burns, profiled in the School of Library and Information Science newsletter, fall 2002.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 6,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "lsuboard.jpg.webp",
+      "item": "The Louisiana Weekly reports the LSU Board of Supervisors’ vote, 1958.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 7,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "gumbo-1965-page-418.jpg.webp",
+      "item": "Maxine Crump, from the 1965 Gumbo, LSU’s yearbook, page 418: the second portrait in the last row of the Junior Division.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Gumbo",
+          "url": "https://repository.lsu.edu/gumbo/64/"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 8,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "gumbo-1973-page-195.jpg.webp",
+      "item": "Members of Harambe at LSU, from the 1973 Gumbo, LSU’s yearbook, page 195. The yearbook names them: Larry Dennis, Michael Baker, James Louis, Louis Smith, Reginald Laurant, Marshall Webb, Harold Desselle, Jerry Marcellos, Sylvia Yougn, Florene Mason, Katherine Miller, Gregory Burchell, Linda Reed, Irma Muse, Gregory Hamilton, Paulette Clark, Shirrl Patterson, Joseph Patin, Georgia Grayer, Jim Brown, Sandra Compton, Frank Porter, Bridget Matthews, Toussaint Battley, John Adams, Timothy Hardy, Romel Wrenn, John Moody, Joyce Moody, Jackie Burnett and Isacc Brown.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Gumbo",
+          "url": "https://repository.lsu.edu/gumbo/73/"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 9,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "gumbo-1973-page-75.jpg.webp",
+      "item": "Kerry Pourciau, president of the Student Government Association, from the 1973 Gumbo, LSU’s yearbook, page 75.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Gumbo",
+          "url": "https://repository.lsu.edu/gumbo/73/"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 10,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "gumbo-1973-page-408.jpg.webp",
+      "item": "Members of Alpha Kappa Alpha at LSU, from the 1973 Gumbo, LSU’s yearbook, page 408. The yearbook names them: Jacqueline C. Winston, Vanessa Jackson, Peggy E. Terry, Joanne E. Dillon, Brenda J. Hobdy, Wanda J. Fox, Alma Taylor, Kathy Jackson, Faye Richard, Shelia Lewis, Birdia Greer, Demetris Williams, Rose Trahan and Kathryn Altenus.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Gumbo",
+          "url": "https://repository.lsu.edu/gumbo/73/"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 11,
+      "gallery": "Integrating LSU",
+      "viewer": true,
+      "own_link": "",
+      "image": "building.jpg.webp",
+      "item": "The Daily Reveille reports the building’s dedication, 1990.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 12,
+      "gallery": "The 1953 Bus Boycott",
+      "viewer": true,
+      "own_link": "",
+      "image": "jemison.jpg.webp",
+      "item": "Reverend T. J. Jemison.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 13,
+      "gallery": "The 1953 Bus Boycott",
+      "viewer": true,
+      "own_link": "",
+      "image": "reed.jpg.webp",
+      "item": "Willis Reed.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 14,
+      "gallery": "The 1953 Bus Boycott",
+      "viewer": true,
+      "own_link": "",
+      "image": "strike.jpg.webp",
+      "item": "Newspaper headline, June 15, 1953.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 15,
+      "gallery": "The 1953 Bus Boycott",
+      "viewer": true,
+      "own_link": "",
+      "image": "esso.jpg.webp",
+      "item": "An Esso station in Baton Rouge, 1953. Photo courtesy of Ernest Richie.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 16,
+      "gallery": "The 1953 Bus Boycott",
+      "viewer": true,
+      "own_link": "",
+      "image": "mlk.jpg.webp",
+      "item": "Martin Luther King, Jr.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 17,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "mckinley.jpg.webp",
+      "item": "McKinley High School.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 18,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "pool.jpg.webp",
+      "item": "Newspaper report, August 2, 1946.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 19,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "march1960.jpg.webp",
+      "item": "Newspaper front page, March 30, 1960.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 20,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "marchzoom.jpg.webp",
+      "item": "Southern University students on their way to a mass meeting, carrying signs that read “Old Ways No More.” Newspaper photo by Bob Wall, March 30, 1960.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 21,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "teargas.jpg.webp",
+      "item": "Newspaper front page, December 15, 1961.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 22,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "poolgroup.jpg.webp",
+      "item": "Newspaper report, July 24, 1963.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 23,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "mlkdeath.jpg.webp",
+      "item": "Morning Advocate front page, April 5, 1968.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 24,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "march1968.jpg.webp",
+      "item": "The march to the State Capitol, April 5, 1968.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 25,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "march1968-2.jpg.webp",
+      "item": "Marchers on their way to the State Capitol, April 5, 1968.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 26,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "4dead.jpg.webp",
+      "item": "Morning Advocate front page, January 11, 1972.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 27,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "2dead.jpg.webp",
+      "item": "Morning Advocate front page, November 17, 1972.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [],
+      "call": "",
+      "has_break": false
+    },
+    {
+      "n": 28,
+      "gallery": "East Baton Rouge",
+      "viewer": true,
+      "own_link": "",
+      "image": "reveille-1972-11-17-page-1.jpg.webp",
+      "item": "The Daily Reveille front page, November 17, 1972, from the Louisiana Digital Library.",
+      "credit": "",
+      "end_links": [],
+      "other_links": [
+        {
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-reveille:20323"
+        }
+      ],
+      "call": "",
+      "has_break": false
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "A. P. Tureaud, Jr., LSU alumnus",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 2,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "A. P. Tureaud, Jr., LSU alumnus, interviewed by Rachel Emanuel-Wallace",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 3,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Ernest “Dutch” Morial, LSU alumnus, interviewed by Nina Pugh",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 4,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Pearl Payne, interviewed by Jennifer Abraham",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 5,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "A. P. Tureaud, Jr., LSU alumnus, interviewed by Rachel Emanuel-Wallace",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 6,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Freya Anderson Rivers, interviewed by Maxine Crump",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 7,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Maxine Crump, interviewed by Pamela Dean",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 8,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Demetris “Dee” Howard, LSU alumna",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 9,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Kerry Pourciau, interviewed by Maxine Crump",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 10,
+      "gallery": "Integrating LSU",
+      "title": "",
+      "credit": "Joanne Lamotte, LSU alumna",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 11,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Rev. T. J. Jemison",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 12,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Olivia Huey",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 13,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Rev. T. J. Jemison",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 14,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Willis Reed",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 15,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Dupuy Anderson",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 16,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Almenia Freeman",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 17,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Rev. T. J. Jemison",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 18,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Reginald Brown, Sr.",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 19,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Johnnie Jones, civil rights attorney",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 20,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Almenia Freeman, activist",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 21,
+      "gallery": "The 1953 Bus Boycott",
+      "title": "",
+      "credit": "Johnnie Jones, civil rights attorney, interviewed by Beth Smith",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 22,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Rev. Lionel Lee, teacher and Baptist minister",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 23,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Dupuy Anderson",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 24,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Reginald Brown, Sr.",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 25,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Estelle Elayne Butler Bryant",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 26,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Dupuy Anderson",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 27,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Eula Mae Hatter, WXOK radio announcer",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 28,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Lawrence Hurst, student activist",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 29,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Debra George, daughter of Pearl George",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 30,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Inez Anderson",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 31,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Paul Burns, LSU forestry professor and president of the Baton Rouge Council on Human Relations",
+      "interview": "",
+      "links": []
+    },
+    {
+      "n": 32,
+      "gallery": "East Baton Rouge",
+      "title": "",
+      "credit": "Earl Marcelle, Southern University professor",
+      "interview": "",
+      "links": []
+    }
+  ]
+}

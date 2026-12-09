@@ -1,0 +1,553 @@
+{
+  "path": "/v2/special/exhibitions/louisiana-for-bibliophiles",
+  "figures": [
+    {
+      "item": "Pierre-Clément de Laussat, Mémoires sur ma vie. Pau: E. Vignancourt, 1831.",
+      "image": "laussat-memoires-1831.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Laussat%20M%C3%A9moires%20sur%20ma%20vie"
+        }
+      ]
+    },
+    {
+      "item": "Bookplate of Pierre-Clément de Laussat, in Collection complète des travaux de M. Mirabeau l’aîné, à l’Assemblée Nationale. Paris: Devaux, 1792.",
+      "image": "laussat-bookplate-mirabeau-1792.jpg.webp",
+      "credit": "Rare [DC146 .M7 A15]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22DC146%20.M7%20A15%22"
+        }
+      ]
+    },
+    {
+      "item": "Frontispiece",
+      "image": "du-gour-collection-1793-frontispiece.jpg.webp",
+      "credit": "Antoine Jeudy Du Gour, <em>Collection des meilleurs ouvrages qui ont été publiés pour la défense de Louis XVI, roi des Français</em>. Paris: F. Dufart, 1793. Rare [DC136 .A2 D44]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22DC136%20.A2%20D44%22"
+        }
+      ]
+    },
+    {
+      "item": "Title page, inscribed by Favrot",
+      "image": "du-gour-collection-1793-title.jpg.webp",
+      "credit": "Antoine Jeudy Du Gour, <em>Collection des meilleurs ouvrages qui ont été publiés pour la défense de Louis XVI, roi des Français</em>. Paris: F. Dufart, 1793. Rare [DC136 .A2 D44]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22DC136%20.A2%20D44%22"
+        }
+      ]
+    },
+    {
+      "item": "Pierre-Louis Berquin-Duvallon, Vue de la colonie espagnole du Mississipi, ou des provinces de Louisiane et Floride Occidentale. Paris: Imprimerie Expeditive, 1803.",
+      "image": "berquin-duvallon-vue-1803.jpg.webp",
+      "credit": "LARA [F373 .B53]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22F373%20.B53%22"
+        }
+      ]
+    },
+    {
+      "item": "Bookplate of the St. Francisville Library Co., in David Ramsay, The History of South-Carolina. Charleston: David Longworth, 1809.",
+      "image": "st-francisville-library-bookplate.jpg.webp",
+      "credit": "Rare [F269 .R17]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22F269%20.R17%22"
+        }
+      ]
+    },
+    {
+      "item": "St. Francisville Library Company membership receipt, signed by David McKeehan, librarian, 1815.",
+      "image": "st-francisville-library-receipt-1815.jpg.webp",
+      "credit": "James Pirrie Papers [Mss. 1382]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/1382.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Catalogue de la librairie de Gabriel Lavie. New Orleans: Félix Locquin, 1842.",
+      "image": "lavie-catalogue-1842.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Catalogue%20de%20la%20librairie%20de%20Gabriel%20Lavie"
+        }
+      ]
+    },
+    {
+      "item": "Photograph of Alfred Mercier, in Alcée Fortier, A History of Louisiana. New York: Goupil & Co., 1904.",
+      "image": "mercier-portrait-1904.jpg.webp",
+      "credit": "LLMVC [F369 .F74 1904a]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22F369%20.F74%201904A%22"
+        }
+      ]
+    },
+    {
+      "item": "Alfred Mercier, L’Habitation Saint-Ybars, ou maîtres et esclaves en Louisiane. New Orleans: Imprimerie Franco-Américaine, 1881.",
+      "image": "mercier-habitation-saint-ybars-1881.jpg.webp",
+      "credit": "[PQ3939 .M5 H3 1881]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PQ3939%20.M5%20H3%22"
+        }
+      ]
+    },
+    {
+      "item": "Adrien Rouquette, in Susan B. Elder, Life of the Abbé Rouquette. New Orleans: L. Graham Co., 1913.",
+      "image": "rouquette-portrait-1913.jpg.webp",
+      "credit": "LLMVC [PQ3939 .R6 E53]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PQ3939%20.R6%20E53%22"
+        }
+      ]
+    },
+    {
+      "item": "Frontispiece, Marie-Atala",
+      "image": "rouquette-nouvelle-atala-1879-portrait.jpg.webp",
+      "credit": "Adrien Rouquette, <em>La Nouvelle Atala</em>. New Orleans: Propagateur Catholique, 1879. LLMVC Rare [PQ3939 .R6 A65]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PQ3939%20.R6%20A65%22"
+        }
+      ]
+    },
+    {
+      "item": "Title page",
+      "image": "rouquette-nouvelle-atala-1879-title.jpg.webp",
+      "credit": "Adrien Rouquette, <em>La Nouvelle Atala</em>. New Orleans: Propagateur Catholique, 1879. LLMVC Rare [PQ3939 .R6 A65]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PQ3939%20.R6%20A65%22"
+        }
+      ]
+    },
+    {
+      "item": "Photograph of Léona Queyrouze",
+      "image": "queyrouze-photograph.jpg.webp",
+      "credit": "Léona Queyrouze Barel Papers [Mss. 1204, 1222, 1278, 1314, 1323, 1335]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript of Léona Queyrouze’s poem “Vision”",
+      "image": "queyrouze-vision-manuscript.jpg.webp",
+      "credit": "Léona Queyrouze Barel Papers [Mss. 1204, 1222, 1278, 1314, 1323, 1335]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/1204.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Portrait of Sidonie de la Houssaye",
+      "image": "de-la-houssaye-portrait.jpg.webp",
+      "credit": "Sidonie de la Houssaye Papers [Mss. 105]",
+      "links": [
+        {
+          "kind": "ldlsearch",
+          "text": "Louisiana Digital Library (search)",
+          "url": "https://louisianadigitallibrary.org/islandora/search/%22Sidonie%20de%20la%20Houssaye%22?type=dismax"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/0105.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Manuscript sources of George Washington Cable’s Strange True Stories of Louisiana. New York: C. Scribner’s Sons, 1889.",
+      "image": "cable-strange-true-stories-manuscripts.jpg.webp",
+      "credit": "LLMVC [PS1244 .S8 1889]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PS1244%20.S8%22%20year%3A1889"
+        }
+      ]
+    },
+    {
+      "item": "Police Code of the Parish of West Feliciana. Bayou Sara: Marks & Turner, 1851.",
+      "image": "police-code-west-feliciana-1851.jpg.webp",
+      "credit": "LLMVC LARA [KFL599 .W5 A35 1851]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22KFL599%20.W5%22"
+        }
+      ]
+    },
+    {
+      "item": "Charles Testut, Le vieux Salomon; ou, Une famille d’esclaves au XIXe siècle. New Orleans: [s.n.], 1872.",
+      "image": "testut-vieux-salomon-1872.jpg.webp",
+      "credit": "LLMVC [PQ3939 .T4 V5 1872]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PQ3939%20.T4%20V5%22"
+        }
+      ]
+    },
+    {
+      "item": "Engraved title page",
+      "image": "newcomb-young-ladys-guide-1853-title.jpg.webp",
+      "credit": "Harvey Newcomb, <em>The Young Lady’s Guide to the Harmonious Development of Christian Character</em>. New York: M. W. Dodd, 1853. Rare [241 N43YX]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Newcomb%20young%20lady's%20guide%20harmonious%20development%20christian%20character"
+        }
+      ]
+    },
+    {
+      "item": "Page 196",
+      "image": "newcomb-young-ladys-guide-1853-p196.jpg.webp",
+      "credit": "Harvey Newcomb, <em>The Young Lady’s Guide to the Harmonious Development of Christian Character</em>. New York: M. W. Dodd, 1853. Rare [241 N43YX]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Newcomb%20young%20lady's%20guide%20harmonious%20development%20christian%20character"
+        }
+      ]
+    },
+    {
+      "item": "Page 197",
+      "image": "newcomb-young-ladys-guide-1853-p197.jpg.webp",
+      "credit": "Harvey Newcomb, <em>The Young Lady’s Guide to the Harmonious Development of Christian Character</em>. New York: M. W. Dodd, 1853. Rare [241 N43YX]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Newcomb%20young%20lady's%20guide%20harmonious%20development%20christian%20character"
+        }
+      ]
+    },
+    {
+      "item": "Cover",
+      "image": "affleck-almanac-1851-cover.jpg.webp",
+      "credit": "Thomas Affleck, <em>Affleck’s Southern Rural Almanac, and Plantation and Garden Calendar</em>. Washington, Miss.: Thomas Affleck, 1851. LLMVC [AY81 .F3 A23 1851]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22AY81%20.F3%20A23%22"
+        }
+      ]
+    },
+    {
+      "item": "Raspberries",
+      "image": "affleck-almanac-1851-raspberries.jpg.webp",
+      "credit": "Thomas Affleck, <em>Affleck’s Southern Rural Almanac, and Plantation and Garden Calendar</em>. Washington, Miss.: Thomas Affleck, 1851. LLMVC [AY81 .F3 A23 1851]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22AY81%20.F3%20A23%22"
+        }
+      ]
+    },
+    {
+      "item": "James Ewell, The Planter’s and Mariner’s Medical Companion. Philadelphia: John Bioren, 1807.",
+      "image": "ewell-medical-companion-1807.jpg.webp",
+      "credit": "LLMVC Rosedown [RC81 .E916 1807]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22RC81%20.E916%22%20year%3A1807"
+        }
+      ]
+    },
+    {
+      "item": "Abrégé de la grammaire espagnole. New Orleans: L. Fourcand, 1812.",
+      "image": "abrege-grammaire-espagnole-1812.jpg.webp",
+      "credit": "LLMVC LARA [PC4105 .A37]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PC4105%20.A37%22"
+        }
+      ]
+    },
+    {
+      "item": "Pierre Cherbonnier, Alphabet; ou, Méthode simple & facile de montrer promptement à lire aux enfans ainsi qu’aux étrangers qui veulent apprendre le français. New Orleans: Buisson et Boimare, 1829.",
+      "image": "cherbonnier-alphabet-1829.jpg.webp",
+      "credit": "LLMVC LARA [PC2109 .C43]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PC2109%20.C43%22"
+        }
+      ]
+    },
+    {
+      "item": "B. Granet, Elements of the Latin Grammar. New Orleans: Gaux and L. Sollée, 1833.",
+      "image": "granet-latin-grammar-1833.jpg.webp",
+      "credit": "LLMVC LARA [PA2087 .G73 1833]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PA2087%20.G73%22"
+        }
+      ]
+    },
+    {
+      "item": "The Confederate Speller. Mount Lebanon, La.: W. F. Wells, 1864.",
+      "image": "confederate-speller-1864.jpg.webp",
+      "credit": "LLMVC LARA [PE1145 .W65 1864]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PE1145%20.W65%22"
+        }
+      ]
+    },
+    {
+      "item": "Louisiana English Grammar. Shreveport: Office of the South-Western, 1865.",
+      "image": "louisiana-english-grammar-1865.jpg.webp",
+      "credit": "LLMVC LARA [PE1111 .S545 1865]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PE1111%20.S545%22"
+        }
+      ]
+    },
+    {
+      "item": "The Precious Promise Holy Bible. Philadelphia: John C. Winston Co., 1915. The map of Palestine and Huey P. Long’s notes on the endpapers.",
+      "image": "huey-long-bible-endpapers.jpg.webp",
+      "credit": "Don Devol Papers [Mss. 3653]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3653.pdf"
+        }
+      ]
+    },
+    {
+      "item": "Eliza Nicholson (1849–1896). From James Henry Harrison, Pearl Rivers, Publisher of the Picayune. New Orleans: Tulane University, 1932.",
+      "image": "nicholson-pearl-rivers.jpg.webp",
+      "credit": "LLMVC [PS2464 .N2 Z66 1932]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=%22PS2464%20.N2%20Z66%22"
+        }
+      ]
+    },
+    {
+      "item": "Henrietta McClendon Brock (1873–1948). From Proceedings of the Thirty-Seventh Annual Session of the Louisiana Press Association. [n.p.: n.p., 1916].",
+      "image": "brock-press-association-1916.jpg.webp",
+      "credit": "LLMVC [PN4844 .L6 L6 1915–16]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Proceedings%20annual%20session%20Louisiana%20Press%20Association"
+        }
+      ]
+    },
+    {
+      "item": "Mattie McGrath (ca. 1867–1926)",
+      "image": "mcgrath-udc-scrapbook.jpg.webp",
+      "credit": "United Daughters of the Confederacy, Louisiana Division Collection, 1922–1928 [Mss. 428]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=United%20Daughters%20of%20the%20Confederacy%20Louisiana%20Division%20collection%201922-1928"
+        }
+      ]
+    },
+    {
+      "item": "The Concordia Eagle. Vidalia, Louisiana, 1873–1890.",
+      "image": "concordia-eagle.jpg.webp",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Concordia%20eagle%20Vidalia"
+        }
+      ]
+    },
+    {
+      "item": "“Student Journalists on the Job,” 1932",
+      "image": "student-journalists-1932.jpg.webp",
+      "credit": "Marvin G. Osborn Scrapbooks [Mss. 1730]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Marvin%20G.%20Osborn%20scrapbooks"
+        }
+      ]
+    },
+    {
+      "item": "Interior of the Reading Room, Hill Memorial Library, 1903–1904",
+      "image": "hill-reading-room-1903.jpg.webp",
+      "credit": "LSU Photograph Collection [RG A5000]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:476"
+        }
+      ]
+    },
+    {
+      "item": "Postcard of Alexandria Belles & Public Library, 1910",
+      "image": "alexandria-library-postcard-1910.jpg.webp",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p16313coll10:1177"
+        }
+      ]
+    },
+    {
+      "item": "Soldiers from the 34th Infantry Division, Camp Claiborne Library, ca. 1941",
+      "image": "camp-claiborne-library-1941.jpg.webp",
+      "credit": "Beth Skoog Root Papers [Mss. 5007]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Beth%20Skoog%20Root%20papers"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group": "The Louisiana Colored Teachers’ Journal, vol. 12, no. 3 (Feb.–Mar. 1939).",
+      "image": "colored-teachers-journal-1939-1.jpg.webp",
+      "credit": "LLMVC [L13 .L78]",
+      "links": [
+        {
+          "kind": "catalog",
+          "text": "Catalog record",
+          "url": "/v2/search?q=Louisiana%20colored%20teachers%20journal"
+        }
+      ]
+    },
+    {
+      "group": "Esther Wright to her mother, Sarah Wright, 19 April 1857",
+      "image": "esther-wright-letter-1857-1.jpg.webp",
+      "credit": "Wright-Boyd Family Papers [Mss. 3362]",
+      "links": [
+        {
+          "kind": "ldl",
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll10:5738"
+        },
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3362.pdf"
+        }
+      ]
+    },
+    {
+      "group": "“Books Read and Finished from November 1864 [to August 10, 1865],” from the Mary Cornelia Wright Journal",
+      "image": "mary-cornelia-wright-books-read-1.jpg.webp",
+      "credit": "Wright-Boyd Family Papers [Mss. 3362]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/3362.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Minute Book of the Pan Gnostics Club, 1885–1886",
+      "image": "pan-gnostics-minute-book-1885-1.jpg.webp",
+      "credit": "Grace King Papers [Mss. 1282]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/1282.pdf"
+        }
+      ]
+    },
+    {
+      "group": "“List of Unbound Agric. + Papers,” ca. 1867",
+      "image": "affleck-list-of-papers-1.jpg.webp",
+      "credit": "Thomas Affleck Papers [Mss. 3, 4, 1263, 1264]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/0003.pdf"
+        }
+      ]
+    },
+    {
+      "group": "William T. Sherman to David F. Boyd, 20 May 1873",
+      "image": "sherman-letter-1873-1.jpg.webp",
+      "credit": "David F. Boyd Family Papers, William T. Sherman Letters [Mss. 40m]",
+      "links": [
+        {
+          "kind": "findingaid",
+          "text": "Finding aid",
+          "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/0040m.pdf"
+        }
+      ]
+    }
+  ]
+}

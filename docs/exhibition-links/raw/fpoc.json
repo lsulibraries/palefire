@@ -1,0 +1,81 @@
+{
+  "path": "/v2/special/exhibitions/fpoc",
+  "title": "Free People of Color in Louisiana : Revealing an Unknown Past",
+  "audited": "2026-12-09",
+  "figures": [
+    {
+      "n": 1,
+      "gallery": "Golden Age: The Early Antebellum Era, 1812–1830",
+      "viewer": true,
+      "own_link": "",
+      "image": "warburg-letter-1852.jpg.webp",
+      "item": "A. Sampson, letter introducing the sculptor Eugène Warburg to Monsieur Lafaure in Paris, November 23, 1852.",
+      "credit": "The Historic New Orleans Collection (2008.0237.1).",
+      "end_links": [
+        {
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:32095"
+        }
+      ],
+      "other_links": [],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 2,
+      "gallery": "Golden Age: The Early Antebellum Era, 1812–1830",
+      "viewer": true,
+      "own_link": "",
+      "image": "durnford-memorandum-book.jpg.webp",
+      "item": "Andrew Durnford’s memorandum book, 1855–1858, kept at St. Rosalie Plantation, Plaquemines Parish.",
+      "credit": "Andrew Durnford Memorandum Book, MSS 485. The Historic New Orleans Collection.",
+      "end_links": [
+        {
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:42140"
+        }
+      ],
+      "other_links": [],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 3,
+      "gallery": "Decline and Civil War, 1830–1865",
+      "viewer": true,
+      "own_link": "",
+      "image": "register-free-colored-persons-page.jpg.webp",
+      "item": "A page of the register: each entry gives a name, color, age, birthplace, occupation and when the person was allowed to stay.",
+      "credit": "New Orleans Office of the Mayor (AA 430). New Orleans Public Library, Louisiana Division.",
+      "end_links": [
+        {
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:41908"
+        }
+      ],
+      "other_links": [],
+      "call": "",
+      "has_break": true
+    },
+    {
+      "n": 4,
+      "gallery": "Decline and Civil War, 1830–1865",
+      "viewer": true,
+      "own_link": "",
+      "image": "sheriffs-sale-taylor-1860.jpg.webp",
+      "item": "Sheriff’s sale of a lot of ground from the succession of John Taylor, a free man of color, at the City Hotel, November 7, 1860.",
+      "credit": "Sheriff’s Sale Broadside Collection, MSS 176. The Historic New Orleans Collection.",
+      "end_links": [
+        {
+          "text": "Louisiana Digital Library",
+          "url": "https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:38254"
+        }
+      ],
+      "other_links": [],
+      "call": "",
+      "has_break": true
+    }
+  ],
+  "groups": [],
+  "clips": []
+}
