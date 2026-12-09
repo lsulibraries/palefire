@@ -1902,6 +1902,13 @@ HTML),
 <li>[staff] Every change listed in Day by day, 746 so far, is now marked with its kind of work, and the counts are made each time this guide is rebuilt, so the chart keeps up with the log.</li>
 </ul>
 HTML),
+  $text('Wed Dec 9: Newsletter Statistics', <<<'HTML'
+<ul>
+<li>[staff] A new staff page, Newsletter Statistics, shows how the library’s email newsletters do: for the last 12 months, the issues sent, the emails delivered, the click and open rates and the people who unsubscribed; then each recent issue on its own, the links readers clicked in the latest one, and how many people are on each mailing list.</li>
+<li>[staff] The figures come from Constant Contact each night, the same way the Website Analytics page’s come from Google. Only totals are read and kept, never a subscriber’s name or address, and the page stays unpublished, for signed-in staff.</li>
+<li>[staff] Click rate leads, as the surest sign an issue was read. Open rates are shown but run high, because some email apps open messages on their own.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

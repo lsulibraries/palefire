@@ -33,6 +33,7 @@ use Drupal\palefire\ExhibitTimeline;
 use Drupal\palefire\FacultyFellows;
 use Drupal\palefire\GlossaryTerms;
 use Drupal\palefire\NewsletterReview;
+use Drupal\palefire\NewsletterStats;
 use Drupal\palefire\PageReview;
 use Drupal\palefire\PodcastFeed;
 use Drupal\palefire\PrTimeline;
@@ -3660,6 +3661,11 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * and data, from last night's Lighthouse and GitHub pull. NULL without a
  * marker.
  *
+ * newsletter_stats: a paragraph that is only "[newsletter-stats]" draws the
+ * email newsletter figures after the text (includes/newsletter-stats.html.twig,
+ * Drupal\palefire\NewsletterStats): data, from last night's Constant Contact
+ * pull. NULL without a marker.
+ *
  * fellows, fellows_apply: a paragraph that is only "[fellows]" draws every
  * Faculty Fellow (includes/fellows-band.html.twig, without the program's
  * card); one that is only "[fellows:apply]" draws the program's status,
@@ -3708,6 +3714,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['broken_links'] = NULL;
   $variables['research'] = NULL;
   $variables['quality'] = NULL;
+  $variables['newsletter_stats'] = NULL;
   $variables['podcast'] = NULL;
   $variables['interviews'] = NULL;
   $variables['fellows'] = NULL;
@@ -3807,6 +3814,16 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
       $variables['quality'] = ['part' => $quality_part, 'data' => QualityReport::view($quality_part)];
       CacheableMetadata::createFromRenderArray($variables)
         ->addCacheTags([QualityReport::CACHE_TAG])
+        ->applyTo($variables);
+    }
+    // "[newsletter-stats]": the email newsletter figures follow, redrawn when
+    // the nightly pull saves. Guarded, so this file never needs
+    // src/NewsletterStats.php deployed with it.
+    if (class_exists(NewsletterStats::class) && isset($item['#text']) && preg_match(NewsletterStats::MARKER, (string) $item['#text'])) {
+      $item['#text'] = preg_replace(NewsletterStats::MARKER, '', (string) $item['#text']);
+      $variables['newsletter_stats'] = ['data' => NewsletterStats::view()];
+      CacheableMetadata::createFromRenderArray($variables)
+        ->addCacheTags([NewsletterStats::CACHE_TAG])
         ->applyTo($variables);
     }
     // "[podcast]": Oral History's podcast episodes follow (PodcastFeed).

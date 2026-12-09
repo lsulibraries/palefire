@@ -1,0 +1,116 @@
+{#
+/**
+ * @file
+ * The email newsletter figures, drawn after a guide text whose paragraph is
+ * only "[newsletter-stats]" (palefire_preprocess_paragraph__guide_text(),
+ * Drupal\palefire\NewsletterStats). Built on the analytics report's Figures
+ * and the site quality tables (guide-blocks.scss, .pf-stats, .pf-quality),
+ * so it needs no styles of its own.
+ *
+ * - data: NewsletterStats::view(), or NULL before the first nightly pull:
+ *   updated, figures (label, value), issues (name, date, delivered, clicks,
+ *   opens, optouts, links), latest (the newest issue with links read),
+ *   lists (name, members, change), since (the date list changes are
+ *   measured from, or NULL), errors (parts this pull couldn't read).
+ */
+#}
+{{ attach_library('palefire/guide-blocks') }}
+<div class="pf-analytics pf-quality pf-newsletter-stats">
+  {% if not data %}
+    <p class="pf-stats__caption">{{ 'These figures arrive each night, once the server has its Constant Contact token.'|t }}</p>
+  {% else %}
+    <p class="pf-stats__caption">{{ 'Issues sent in the last 12 months. Updated @updated.'|t({ '@updated': data.updated }) }}</p>
+    <dl class="pf-stats">
+      {% for figure in data.figures %}
+        <div class="pf-stats__item">
+          <dt class="pf-stats__label">{{ figure.label }}</dt>
+          <dd class="pf-stats__value">{{ figure.value }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+
+    {% if data.issues %}
+      <div class="pf-guide-prose">
+      <table class="pf-quality__table">
+        <caption>{{ 'Latest issues'|t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Issue'|t }}</th>
+            <th scope="col">{{ 'Sent'|t }}</th>
+            <th scope="col">{{ 'Delivered'|t }}</th>
+            <th scope="col">{{ 'Click rate'|t }}</th>
+            <th scope="col">{{ 'Open rate'|t }}</th>
+            <th scope="col">{{ 'Unsubscribed'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for issue in data.issues %}
+            <tr>
+              <th scope="row">{{ issue.name }}</th>
+              <td class="pf-quality__score">{{ issue.date }}</td>
+              <td class="pf-quality__score">{{ issue.delivered }}</td>
+              <td class="pf-quality__score">{{ issue.clicks }}</td>
+              <td class="pf-quality__score">{{ issue.opens }}</td>
+              <td class="pf-quality__score">{{ issue.optouts }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endif %}
+
+    {% if data.latest %}
+      <div class="pf-guide-prose">
+      <table class="pf-quality__table">
+        <caption>{{ 'Links clicked in “@name”, @date'|t({ '@name': data.latest.name, '@date': data.latest.date }) }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Link'|t }}</th>
+            <th scope="col">{{ 'People who clicked'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for link in data.latest.links %}
+            <tr>
+              <th scope="row"><a href="{{ link.url }}">{{ link.label }}</a></th>
+              <td class="pf-quality__score">{{ link.clicks }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endif %}
+
+    {% if data.lists %}
+      <div class="pf-guide-prose">
+      <table class="pf-quality__table">
+        <caption>{{ 'Mailing lists'|t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'List'|t }}</th>
+            <th scope="col">{{ 'Members'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for list in data.lists %}
+            <tr>
+              <th scope="row">{{ list.name }}</th>
+              <td class="pf-quality__score">
+                {{ list.members }}
+                {%- if list.change %} <span class="pf-quality__change">{{ list.change }}<span class="visually-hidden"> {{ 'since @date'|t({ '@date': data.since }) }}</span></span>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% if data.since %}
+        <p class="pf-stats__caption">{{ 'Changes are since @since.'|t({ '@since': data.since }) }}</p>
+      {% endif %}
+    {% endif %}
+
+    {% if data.errors %}
+      <p class="pf-stats__caption">{{ 'Part of last night’s pull could not be read, so a list or an issue’s links may be missing until the next one.'|t }}</p>
+    {% endif %}
+  {% endif %}
+</div>

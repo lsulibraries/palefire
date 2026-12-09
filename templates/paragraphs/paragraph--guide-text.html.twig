@@ -28,6 +28,9 @@
  * - quality: the text had a "[quality:<part>]" paragraph; that part of the
  *   site quality figures follows it (includes/quality-report.html.twig,
  *   QualityReport).
+ * - newsletter_stats: the text had a "[newsletter-stats]" paragraph; the
+ *   email newsletter figures follow it (includes/newsletter-stats.html.twig,
+ *   NewsletterStats).
  * - broken_links: the text had a "[broken-links]" paragraph; the live broken
  *   links summary follows it (includes/broken-links-report.html.twig,
  *   BrokenLinksReport).
@@ -86,6 +89,9 @@
   {% endif %}
   {% if quality %}
     {% include '@palefire/includes/quality-report.html.twig' with quality only %}
+  {% endif %}
+  {% if newsletter_stats %}
+    {% include '@palefire/includes/newsletter-stats.html.twig' with newsletter_stats only %}
   {% endif %}
   {% if broken_links %}
     {% include '@palefire/includes/broken-links-report.html.twig' with broken_links only %}
