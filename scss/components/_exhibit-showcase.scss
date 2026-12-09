@@ -1029,12 +1029,18 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   }
 
   // One canvas wide, with room for its shadow; the next waits past the
-  // room (the gap), out of sight.
+  // room (the gap), out of sight. A sliver of room at its start too, the
+  // rail set out by as much, so a ribbon can wrap the canvas's edge
+  // without the scroller clipping it.
   .pf-showcase__rail {
     --pf-showcase-gap: calc(var(--pf-showcase-room) + 1rem);
-    width: calc(var(--pf-showcase-w) + var(--pf-showcase-room));
-    max-width: 100%;
-    padding-inline-end: var(--pf-showcase-room);
+    --pf-showcase-lip: .5rem;
+    width: calc(var(--pf-showcase-w) + var(--pf-showcase-room) + var(--pf-showcase-lip));
+    max-width: calc(100% + var(--pf-showcase-lip));
+    margin-inline-start: calc(var(--pf-showcase-lip) * -1);
+    padding-inline: var(--pf-showcase-lip) var(--pf-showcase-room);
+    scroll-padding-inline-start: var(--pf-showcase-lip);
+    perspective-origin: calc(var(--pf-showcase-lip) + var(--pf-showcase-w) / 2) 50%;
   }
 }
 
@@ -1259,22 +1265,43 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   }
 }
 
-// The shown one's title opens it, as Enter does: a line drawn under it on
-// hover.
+// The shown one's title opens it, as Enter does: on hover or focus Enter's
+// arrow fades in after the last word (held to it by a word joiner) and
+// settles from a little behind.
 .pf-showcase__title-link {
   color: inherit;
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size .6s $pf-showcase-ease;
+}
 
-  &:hover,
-  &:focus-visible {
-    background-size: 100% 1px;
+.pf-showcase__title-arrow {
+  display: inline-block;
+  width: .5em;
+  margin-inline-start: .18em;
+  vertical-align: .08em;
+  opacity: 0;
+  transform: translateX(-.18em);
+  transition:
+    opacity .5s ease,
+    transform .6s $pf-showcase-ease;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pf-showcase__title-link:is(:hover, :focus-visible) & {
+    opacity: .7;
+    transform: none;
   }
 }
 
-[dir="rtl"] .pf-showcase__title-link {
-  background-position: 100% 100%;
+[dir="rtl"] .pf-showcase__title-arrow {
+  transform: translateX(.18em) scaleX(-1);
+
+  .pf-showcase__title-link:is(:hover, :focus-visible) & {
+    transform: scaleX(-1);
+  }
 }
 
 // The table of all of them -----------------------------------------------
@@ -1756,7 +1783,7 @@ $pf-showcase-reveal: (
 
   .pf-showcase__entry,
   .pf-showcase__entry::before,
-  .pf-showcase__title-link {
+  .pf-showcase__title-arrow {
     transition-duration: .01s;
   }
 }

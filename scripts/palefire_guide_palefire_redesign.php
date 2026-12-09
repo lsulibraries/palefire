@@ -1958,6 +1958,8 @@ HTML),
 <li>[fix] The faded picture behind an exhibitions band is now cropped on the cover’s focal point, as the picture in front is, so a face set as the focus stays in view.</li>
 <li>[design] The line under each exhibition’s title, its subtitle, now takes the page’s accent color, the title’s gold on the dark page, so the two read as one heading.</li>
 <li>[design] In Faculty Fellows the course leads, since the program exists to build new courses: under each fellow’s name, in the accent color, its code and title (“ARCH 5000 · Design Studio”), with the department moved to the small line above the name.</li>
+<li>[design] Pointing at an exhibition’s title no longer draws a line under it: the thin arrow from Enter the exhibition fades in after the last word instead, quieter, and it says where the link goes.</li>
+<li>[design] In Faculty Fellows the Current cohort label is now a ribbon wrapped round the canvas’s edge, its fold tucked behind, and every fellow of the current cohort wears it, not only the first.</li>
 </ul>
 HTML),
 ]);

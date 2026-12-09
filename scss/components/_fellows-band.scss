@@ -412,21 +412,41 @@ $pf-fellows-ink: #f8f6f1;
     font-weight: 400;
   }
 
-  // On the canvas: a strip from its left edge under the Fellow line, its
-  // words on the plate's margin (1.125rem), as a label tab on a frame.
+  // On the canvas: a ribbon wrapped round its left edge under the Fellow
+  // line, on every fellow of the current cohort. It stands .375rem proud
+  // of the edge, its fold going back behind the canvas in a deeper gold
+  // (::after); its words on the plate's margin (1.125rem).
   .pf-showcase__ribbon {
     // Clear of the course code on a phone's narrower canvas too.
     top: calc(1.75rem + var(--pf-showcase-w) * .06);
-    left: 0;
+    left: -.375rem;
     z-index: 1;
-    padding: .375rem .625rem .3125rem 1.125rem;
+    padding: .375rem .625rem .3125rem 1.5rem;
+    box-shadow: 0 .125rem .25rem rgba(24, 18, 13, .25);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: .375rem;
+      height: .375rem;
+      background: #8f7b45;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
   }
 }
 
 [dir="rtl"] .pf-fellows__band .pf-showcase__ribbon {
-  right: 0;
+  right: -.375rem;
   left: auto;
-  padding-inline: 1.125rem .625rem;
+  padding-inline: 1.5rem .625rem;
+
+  &::after {
+    right: 0;
+    left: auto;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

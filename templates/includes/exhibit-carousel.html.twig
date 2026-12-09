@@ -39,7 +39,7 @@
  *   exhibition), and the index: every item by name, numbered, beside
  *   the canvas (under it on phones, six then Show all), a click on one
  *   shows it. With the index the rail shows one canvas only. The shown one's
- *   title links to it, as Enter does. The changes are announced politely.
+ *   title links to it, as Enter does (its arrow fading in on hover). The changes are announced politely.
  *   Nothing moves by itself.
  *
  * The canvases, plate and progress line are decorative (aria-hidden; the
@@ -220,7 +220,7 @@
                   {% if ex.unpublished %}<span class="pf-showcase__draft">{{ 'Unpublished'|t }}</span>{% endif %}
                 </p>
               {% endif %}
-              <{{ heading }} class="pf-showcase__title pf-showcase__title--{{ ex.title_style }}{{ ex.title|length > 50 ? ' pf-showcase__title--long' }}">{% if ex.url and not ex.top %}<a class="pf-showcase__title-link" href="{{ ex.url }}">{{ ex.title }}</a>{% else %}{{ ex.title }}{% endif %}</{{ heading }}>
+              <{{ heading }} class="pf-showcase__title pf-showcase__title--{{ ex.title_style }}{{ ex.title|length > 50 ? ' pf-showcase__title--long' }}">{% if ex.url and not ex.top %}<a class="pf-showcase__title-link" href="{{ ex.url }}">{{ ex.title }}&#8288;<span class="pf-showcase__title-arrow">{{ pf.arrow('right') }}</span></a>{% else %}{{ ex.title }}{% endif %}</{{ heading }}>
               {% if ex.subtitle %}<p class="pf-showcase__subtitle">{{ ex.subtitle }}</p>{% endif %}
               {# As many whole lines as the label has room for (js). #}
               {% set lede = ex.lede|default(ex.blurb) %}

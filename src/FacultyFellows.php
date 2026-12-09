@@ -242,8 +242,8 @@ final class FacultyFellows {
       'title_style' => 'sans',
       'featured' => $current,
       'badge' => t('Current cohort'),
-      // The ribbon on the canvas: the current cohort's first only.
-      'ribbon' => $current && $first,
+      // The ribbon on the canvas: every fellow of the current cohort.
+      'ribbon' => $current,
       'facts' => [
         ['label' => t('Cohort'), 'value' => $label],
         ['label' => t('Classes'), 'value' => $classes ? (string) $classes : (string) t('In development')],
