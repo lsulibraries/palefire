@@ -16,7 +16,7 @@
 @import "variables";
 
 $pf-ig-plot: 11rem;
-$pf-ig-plot-wide: 15rem;
+$pf-ig-plot-wide: 13rem;
 $pf-ig-ease: $pf-swup-ease-in;
 
 .pf-ig {
@@ -32,10 +32,33 @@ $pf-ig-ease: $pf-swup-ease-in;
   --pf-ig-up: #257047;
   --pf-ig-down: #a8323f;
   display: grid;
-  gap: 2.5rem;
+  gap: 2rem;
   max-width: 60rem;
   margin: 1.5rem 0 0;
   container: pf-ig / inline-size;
+}
+
+// The report opening its page (scripts/palefire_instagram_page.php): its
+// section's heading leaves the screen but stays for the page's contents
+// list and screen readers, so the figures sit right under the page title.
+.pf-section__inner:has(> .pf-guide > .pf-guide-block:first-child > .pf-ig) {
+  padding-top: 1.5rem;
+
+  > .pf-section__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+.pf-guide-block > .pf-ig:first-child {
+  margin-top: 0;
 }
 
 html.pf-reading-dark .pf-ig {
@@ -55,7 +78,7 @@ html.pf-reading-dark .pf-ig {
   text-transform: uppercase;
 }
 
-// Head: the account and its span, the grouping switch -----------------------
+// Head: the period shown and the grouping switch ----------------------------
 
 .pf-ig__head {
   display: flex;
@@ -65,9 +88,10 @@ html.pf-reading-dark .pf-ig {
   justify-content: space-between;
 }
 
+// The account and its span, at the foot over the source.
 .pf-ig__title {
   @extend %pf-ig-label;
-  margin: 0;
+  margin: -.5rem 0 0;
   color: var(--pf-ig-ink);
 }
 
@@ -135,6 +159,7 @@ html.pf-reading-dark .pf-ig {
 .pf-ig__period {
   display: grid;
   gap: 1.25rem;
+  margin-top: -.75rem;
 }
 
 .pf-ig__period-name {
@@ -230,6 +255,21 @@ html.pf-reading-dark .pf-ig {
   display: grid;
   gap: .75rem;
   margin: 0;
+
+  // Wide: the title and the figure switch share a row.
+  @container pf-ig (min-width: 52rem) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .25rem 2rem;
+    align-items: center;
+
+    > :not(.pf-ig__chart-title, .pf-ig__switch--metrics) {
+      grid-column: 1 / -1;
+    }
+
+    .pf-ig__switch--metrics {
+      justify-content: end;
+    }
+  }
 }
 
 .pf-ig__chart-title {
@@ -611,7 +651,7 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
 }
 
 .pf-ig__note {
-  margin: -1.75rem 0 0;
+  margin: -1.25rem 0 0;
   font-size: .8125rem;
   color: var(--pf-ig-muted);
 }
@@ -695,7 +735,7 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
 }
 
 .pf-ig__source {
-  margin: -1rem 0 0;
+  margin: -1.5rem 0 0;
   font-size: .8125rem;
   color: var(--pf-ig-muted);
 }

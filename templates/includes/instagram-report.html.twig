@@ -49,11 +49,10 @@
     metric: metric,
   } %}
   <section class="pf-ig" id="{{ uid }}" aria-labelledby="{{ uid }}-title" data-pf-ig="{{ payload|json_encode }}">
+    {# The period and the grouping first, so the figures open the page; the
+       account and its span close the report, over the source. #}
     <div class="pf-ig__head">
-      <p class="pf-ig__title" id="{{ uid }}-title">
-        <a href="{{ data.profile }}" class="pf-ig__handle" target="_blank" rel="noopener">@lsulibraries<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a> {{ 'on Instagram'|t }}
-        <span class="pf-ig__span">{{ '@first to @last'|t({ '@first': data.first, '@last': data.last }) }}</span>
-      </p>
+      <p class="pf-ig__period-name"><span class="pf-ig__eyebrow">{{ 'Showing'|t }}</span> <strong data-pf-ig-period>{{ sel.label }}</strong></p>
       <div class="pf-ig__switch" role="group" aria-label="{{ 'Group by'|t }}" data-pf-ig-grains hidden>
         <button type="button" class="pf-ig__tab" data-grain="month" aria-pressed="true">{{ 'Month'|t }}</button>
         <button type="button" class="pf-ig__tab" data-grain="quarter" aria-pressed="false">{{ 'Quarter'|t }}</button>
@@ -62,7 +61,6 @@
     </div>
 
     <div class="pf-ig__period" data-pf-ig-stats>
-      <p class="pf-ig__period-name"><span class="pf-ig__eyebrow">{{ 'Showing'|t }}</span> <strong data-pf-ig-period>{{ sel.label }}</strong></p>
       <dl class="pf-ig__figures">
         {% for m in data.metrics %}
           {% set v = sel.values[m.key] %}
@@ -159,6 +157,10 @@
       </ol>
     </div>
 
+    <p class="pf-ig__title" id="{{ uid }}-title">
+      <a href="{{ data.profile }}" class="pf-ig__handle" target="_blank" rel="noopener">@lsulibraries<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a> {{ 'on Instagram'|t }}
+      <span class="pf-ig__span">{{ '@first to @last'|t({ '@first': data.first, '@last': data.last }) }}</span>
+    </p>
     <p class="pf-ig__source">{{ 'From @source. Updated @updated.'|t({ '@source': data.source ?: 'Meta Business Suite', '@updated': data.updated }) }}</p>
     <p class="visually-hidden" aria-live="polite" data-pf-ig-live></p>
   </section>
