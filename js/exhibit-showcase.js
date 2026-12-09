@@ -19,10 +19,9 @@
  *
  * The index (every item by name, beside the canvas): a click shows that
  * one at once, its canvas fading in rather than the rail gliding past the
- * others. Beside the canvas the rows share its height (at least 1.75rem
- * each); under it (phones) seven rows. Past what fits the last row is
- * Show all, opening the rest in columns beside the canvas, a longer list
- * under it.
+ * others. Beside the canvas the list ends with it;
+ * under it (phones) six rows. Past that the last row is Show all, opening
+ * the rest below.
  *
  * The table's switch (All, Digital, Physical) hides the other rows and
  * says how many are shown; the rows shown fade in, one after another.
@@ -108,6 +107,8 @@
       plateShown = url;
       const next = plates[1 - plateOn];
       next.style.backgroundImage = url ? `url("${url}")` : '';
+      // Cropped on the cover's focal point, as its canvas is.
+      next.style.backgroundPosition = cards[current].dataset.plateFocus || '';
       next.classList.add('is-on');
       plates[plateOn].classList.remove('is-on');
       plateOn = 1 - plateOn;
@@ -218,13 +219,15 @@
       glider.glideTo(rtl() ? -x : x);
     };
 
-    // The index: beside the canvas its rows share the canvas's height, at
-    // least 1.625rem each; under it (phones) seven rows. Past what fits the
-    // last row is Show all, which opens the rest below. From lg the stage
-    // is a size container whose canvas is the row's height, so opened
-    // there the canvas is held at its size and the stage made as tall as
-    // the list. Never a scrollbar. Measured once drawn and when the band
-    // changes size.
+    // The index, measured (names wrap, so rows differ): beside the canvas
+    // it ends with the canvas; past that the last
+    // row is Show all, the rows hidden from the end (never the shown one).
+    // Shorter than the canvas, the rows share what is left, so the list
+    // ends with it. Under it (phones), six rows and Show all. Opened, the
+    // rest follow below; from lg the stage is a size container whose
+    // canvas is the row's height, so the canvas is held at its size and
+    // the stage made as tall as the list. Never a scrollbar. Measured once
+    // drawn and when the band changes size.
     const moreItem = more ? more.parentElement : null;
     let open = false;
     function fitIndex() {
@@ -234,39 +237,63 @@
       const stage = index.parentElement;
       rail.style.removeProperty('--pf-showcase-h');
       stage.style.removeProperty('min-height');
+      index.style.removeProperty('--pf-showcase-pad');
       const beside = index.offsetTop < rail.offsetTop + rail.offsetHeight / 2;
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      let fits = 7;
-      let tall = 0;
-      if (beside) {
-        tall = cards[current].offsetHeight;
-        const least = 1.625 * rem;
-        fits = Math.max(2, Math.floor((tall + 1) / (least + 1)));
-        const rows = Math.min(total, fits);
-        const row = (tall - (rows - 1)) / rows;
-        index.style.setProperty('--pf-showcase-row', `${Math.floor(Math.min(2.75 * rem, row))}px`);
-      }
-      else {
-        index.style.removeProperty('--pf-showcase-row');
-      }
-      const folded = total > fits && !open;
-      // Folded: the first fits - 1, the shown one in place of the last of
-      // them when it is further down.
-      const keep = current >= fits - 1 ? fits - 2 : fits - 1;
-      entries.forEach((entry, i) => {
-        entry.parentElement.hidden = folded && i >= keep && i !== current;
-      });
+      index.classList.toggle('is-beside', beside);
       index.classList.add('is-measured');
-      index.classList.toggle('is-folded', folded);
+      entries.forEach((entry) => {
+        entry.parentElement.hidden = false;
+      });
       if (moreItem) {
-        moreItem.hidden = total <= fits;
+        moreItem.hidden = true;
+      }
+      let needs = false;
+      if (beside) {
+        const top = index.getBoundingClientRect().top;
+        const card = cards[current].getBoundingClientRect();
+        const line = card.bottom - top;
+        const limit = line;
+        needs = index.offsetHeight > limit && !!moreItem;
+        if (needs && !open) {
+          moreItem.hidden = false;
+          for (let i = total - 1; i >= 0 && index.offsetHeight > limit; i--) {
+            if (i !== current) {
+              entries[i].parentElement.hidden = true;
+            }
+          }
+        }
+        // The rows shown share what is left, so the list ends with the
+        // canvas.
+        if ((!needs || !open) && index.offsetHeight < line) {
+          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+          const rows = entries.filter((entry) => !entry.parentElement.hidden).length;
+          let pad = Math.min(.625 * rem, (line - index.offsetHeight) / (2 * rows));
+          index.style.setProperty('--pf-showcase-pad', `${pad}px`);
+          // Once more for what rounding and line boxes left.
+          pad = Math.min(.625 * rem, pad + (line - index.getBoundingClientRect().height) / (2 * rows));
+          index.style.setProperty('--pf-showcase-pad', `${Math.max(0, pad)}px`);
+        }
+      }
+      else if (total > 7 && moreItem) {
+        needs = true;
+        if (!open) {
+          moreItem.hidden = false;
+          const keep = current >= 6 ? 5 : 6;
+          entries.forEach((entry, i) => {
+            entry.parentElement.hidden = i >= keep && i !== current;
+          });
+        }
+      }
+      index.classList.toggle('is-folded', needs && !open);
+      if (moreItem) {
+        moreItem.hidden = !needs;
         more.setAttribute('aria-expanded', String(open));
         more.textContent = open
           ? Drupal.t('Show fewer')
           : Drupal.t('Show all @count', { '@count': total });
       }
-      if (beside && open && total > fits && getComputedStyle(stage).containerType === 'size') {
-        rail.style.setProperty('--pf-showcase-h', `${tall}px`);
+      if (beside && open && needs && getComputedStyle(stage).containerType === 'size') {
+        rail.style.setProperty('--pf-showcase-h', `${cards[current].offsetHeight}px`);
         const top = stage.getBoundingClientRect().top;
         stage.style.minHeight = `${Math.ceil(index.getBoundingClientRect().bottom - top)}px`;
       }

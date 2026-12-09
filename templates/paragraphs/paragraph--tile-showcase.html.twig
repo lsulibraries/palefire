@@ -158,47 +158,15 @@
      Off the Walls, Online on Special Collections'): the Exhibitions page's
      band, under the section's own heading, so each title is an <h3>. Its faded plate fills the section
      (_exhibit-showcase.scss, .pf-section--exhibitions).
-     Gallery / List (js/tile-views.js, its own pick: data-pf-views): List
-     is the Exhibitions page's table of them (includes/exhibit-showcase),
-     year, exhibition and summary; every one here is online, so no Kind.
-     The table is the visitor's second way in: without the script only the
-     band shows. The section's rule link ("See all", physical shows too)
-     moves under it (.pf-tiles__foot). #}
-  {{ attach_library('palefire/tile-views') }}
-  <div{{ attributes.addClass('pf-showcase', 'pf-showcase--embed') }} data-pf-showcase data-toc-skip data-pf-views="pf-band-view">
-    {{ _self.views() }}
+     No Gallery / List: the band's own index names every exhibition, so
+     the section's rule keeps its link ("See all", physical shows too). #}
+  <div{{ attributes.addClass('pf-showcase', 'pf-showcase--embed') }} data-pf-showcase data-toc-skip>
     {% include '@palefire/includes/exhibit-carousel.html.twig' with {
       items: exhibitions,
       id: carousel_id,
       label: 'Exhibitions'|t,
       heading: 'h3',
     } only %}
-    <div class="pf-showcase-list pf-showcase-list--embed">
-      <table class="pf-showcase-list__table" data-pf-fold>
-        <caption class="visually-hidden">{{ 'Exhibitions'|t }}</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="pf-showcase-list__year">{{ 'Year'|t }}</th>
-            <th scope="col">{{ 'Exhibition'|t }}</th>
-            <th scope="col">{{ 'Summary'|t }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for ex in exhibitions %}
-            <tr class="pf-showcase-list__row">
-              <td class="pf-showcase-list__year">{{ ex.year ?: '—' }}</td>
-              <th scope="row" class="pf-showcase-list__name">
-                <a class="pf-showcase-list__link" href="{{ ex.url }}">{{ ex.title }}</a>
-              </th>
-              <td class="pf-showcase-list__summary">
-                {% if ex.subtitle %}<p class="pf-showcase-list__subtitle">{{ ex.subtitle }}</p>{% endif %}
-                {% if ex.blurb %}<p class="pf-showcase-list__blurb">{{ ex.blurb }}</p>{% endif %}
-              </td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
   </div>
 {% elseif layout == 'fellows' and fellows %}
   {# Faculty Fellows: one exhibitions band per cohort, a cohort scale and

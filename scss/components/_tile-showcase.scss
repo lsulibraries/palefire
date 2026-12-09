@@ -3154,17 +3154,12 @@ html.pf-a11y-motion .pf-tiles--reveal .pf-tiles__item > :is(.pf-tile, .pf-tile-r
   }
 }
 
-// The two views of the books and of the exhibitions band: the shelf (or
-// band) in Gallery, the table in List. Without the script, only the shelf.
+// The two views of the books: the shelf in Gallery, the table in List.
+// Without the script, only the shelf. (The exhibitions band has no List:
+// its index names every item.)
 .pf-tiles--covers[data-pf-view="list"] > :is(.pf-tiles__shelf, .pf-tiles__shelf-nav),
-.pf-showcase--embed[data-pf-view="list"] > .pf-showcase__carousel,
-.pf-tiles--covers:not([data-pf-view="list"]) > .pf-tiles__table-wrap,
-.pf-showcase--embed:not([data-pf-view="list"]) > .pf-showcase-list--embed {
+.pf-tiles--covers:not([data-pf-view="list"]) > .pf-tiles__table-wrap {
   display: none;
-}
-
-.pf-showcase-list.pf-showcase-list--embed {
-  padding: 0;
 }
 
 // The books' List: the Exhibitions page's table (.pf-showcase-list__table)

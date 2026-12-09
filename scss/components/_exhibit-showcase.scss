@@ -823,6 +823,7 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.4;
+  color: var(--pf-exhibit-accent);
 }
 
 // The description: up to five lines in one column. Wide, it takes the
@@ -1019,7 +1020,7 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    column-gap: clamp(1.5rem, 4cqi, 3rem);
+    column-gap: 0;
     mask-image: none;
   }
 
@@ -1038,6 +1039,7 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 }
 
 .pf-showcase__index {
+  container: pf-showcase-index / inline-size;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1060,13 +1062,13 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 .pf-showcase__entry {
   position: relative;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-columns: 2rem minmax(0, 1fr);
   align-items: baseline;
   align-content: center;
   column-gap: .625rem;
   width: 100%;
-  min-height: var(--pf-showcase-row, 2.75rem);
-  padding: .125rem .75rem;
+  min-height: 2.75rem;
+  padding: calc(.25rem + var(--pf-showcase-pad, 0px)) .75rem;
   color: var(--pf-showcase-muted);
   text-align: start;
   background: transparent;
@@ -1115,17 +1117,23 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   color: var(--pf-showcase-fg);
 }
 
-.pf-showcase__entry-n,
-.pf-showcase__entry-meta {
+.pf-showcase__entry-n {
   font: .6875rem/1.2 var(--pf-exhibit-mono);
   letter-spacing: .08em;
   font-variant-numeric: tabular-nums;
-  text-transform: uppercase;
+  color: var(--pf-showcase-muted);
   white-space: nowrap;
 }
 
-.pf-showcase__entry-n {
-  color: var(--pf-showcase-muted);
+// Beside the canvas, rows as low as 1.5rem (the script adds what is left
+// of the canvas's height to each); under it, the 2.75rem tap height.
+.pf-showcase__index.is-beside .pf-showcase__entry {
+  min-height: 1.5rem;
+  padding-block: calc(.125rem + var(--pf-showcase-pad, 0px));
+}
+
+.pf-showcase__index.is-beside .pf-showcase__more {
+  min-height: 2rem;
 }
 
 .pf-showcase__entry.is-active .pf-showcase__entry-n {
@@ -1133,11 +1141,40 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 }
 
 .pf-showcase__entry-t {
-  overflow: hidden;
-  font-size: .9375rem;
+  font-size: .875rem;
   line-height: 1.3;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+// A column too narrow for names to wrap well (a lg band at 1024px): one
+// line each, cut with an ellipsis, the tag left to the facts.
+@container pf-showcase-index (max-width: 14.99rem) {
+  .pf-showcase__entry-t {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pf-showcase__entry-meta {
+    display: none;
+  }
+}
+
+// The year (a fellow's course code) after the name, a tag on a hairline:
+// metadata, not part of the title.
+.pf-showcase__entry-meta {
+  display: inline-block;
+  margin-inline-start: .5em;
+  padding: 0 .25rem 0 .3125rem;
+  font: 400 .625rem/1.4 var(--pf-exhibit-mono);
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-showcase-muted);
   white-space: nowrap;
+  vertical-align: .125em;
+  border: 1px solid var(--pf-showcase-line);
+  border-radius: 2px;
 }
 
 .pf-showcase__entry.is-active .pf-showcase__entry-t {
@@ -1149,7 +1186,7 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: var(--pf-showcase-row, 2.75rem);
+  min-height: 2.75rem;
   padding: 0 .75rem;
   font: .75rem/1 var(--pf-exhibit-mono);
   letter-spacing: .1em;
@@ -1179,7 +1216,8 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 }
 
 // Beside the canvas from 36rem of band: the canvas, then the list in the
-// room left, its top level with the canvas's, as tall.
+// room left, its top level with the canvas's, as tall; the canvas's shadow
+// room is the gap between them.
 @container pf-showcase-page (min-width: 36rem) {
   .pf-showcase__carousel--index {
     // A third row takes what an opened list adds, so the footnote stays

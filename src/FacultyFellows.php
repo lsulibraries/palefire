@@ -234,8 +234,10 @@ final class FacultyFellows {
       'title' => $name,
       'url' => $url,
       'cta' => $cta,
-      'kicker' => $course !== '' ? $code . ' · ' . $course_title : (string) t('Course in development'),
-      'subtitle' => trim((string) ($fellow['department'] ?? '')),
+      // The course leads, under the name (the program exists for it); the
+      // department sits on the line above.
+      'kicker' => trim((string) ($fellow['department'] ?? '')) ?: (string) t('Faculty Fellow'),
+      'subtitle' => $course !== '' ? $code . ' · ' . $course_title : (string) t('Course in development'),
       'lede' => $summary !== '' ? $summary : (string) t('Project summary coming at the end of the fellowship year.'),
       'title_style' => 'sans',
       'featured' => $current,

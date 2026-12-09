@@ -1953,6 +1953,11 @@ HTML),
 <li>[design] The squares became a list of names, since an exhibition is remembered by its name more than its cover: beside the picture, every exhibition numbered with its title and year, like a gallery’s room list, the one shown marked by its number in gold and a short gold stroke. The rows share the picture’s height, so the list starts and ends with it.</li>
 <li>[feature] When there are more than fit beside the picture, the last row is Show all, which opens the rest below it while the picture keeps its size; on phones the list sits under the picture, six and Show all. The list never scrolls on its own.</li>
 <li>[design] In Faculty Fellows each row is a fellow’s name with the course code in place of the year.</li>
+<li>[design] Every name in the list now reads whole, on two lines when it needs them, with its year after it as a small tag in a hairline box, so it reads as a label rather than part of the title. The list sits closer to the picture and ends with it, Show all taking the last row when the names need more room. Where the column is narrow, each name keeps to one line.</li>
+<li>[design] The exhibitions bands no longer have a Gallery / List switch: the list beside the picture names every exhibition. The section’s See all link is back on its top line.</li>
+<li>[fix] The faded picture behind an exhibitions band is now cropped on the cover’s focal point, as the picture in front is, so a face set as the focus stays in view.</li>
+<li>[design] The line under each exhibition’s title, its subtitle, now takes the page’s accent color, the title’s gold on the dark page, so the two read as one heading.</li>
+<li>[design] In Faculty Fellows the course leads, since the program exists to build new courses: under each fellow’s name, in the accent color, its code and title (“ARCH 5000 · Design Studio”), with the department moved to the small line above the name.</li>
 </ul>
 HTML),
 ]);

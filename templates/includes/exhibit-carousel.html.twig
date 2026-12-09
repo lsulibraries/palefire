@@ -136,7 +136,7 @@
     <div class="pf-showcase__stage{{ captioned ? ' pf-showcase__stage--captioned' }}">
       <div class="pf-showcase__rail" aria-hidden="true" tabindex="-1" data-pf-showcase-scene>
         {% for ex in items %}
-          <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover or ex.plate ? '' : ' is-blank' }}{{ ex.plate ? ' pf-showcase__card--plate' ~ (ex.plate.blank ? ' is-pending') }}" data-pf-showcase-card data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% endif %}>
+          <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover or ex.plate ? '' : ' is-blank' }}{{ ex.plate ? ' pf-showcase__card--plate' ~ (ex.plate.blank ? ' is-pending') }}" data-pf-showcase-card data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% if ex.cover.focus %} data-plate-focus="{{ ex.cover.focus }}"{% endif %}{% endif %}>
             {% if ex.cover %}
               <span class="pf-showcase__edge pf-showcase__edge--start">{{ pf.picture(ex.cover, false) }}</span>
               <span class="pf-showcase__face">{{ pf.picture(ex.cover, eager and loop.index0 == start) }}</span>
@@ -176,8 +176,8 @@
           {% endfor %}
         </div>
       {% endif %}
-      {# The index: every item by name, numbered, with its year (a
-         fellow's course code) beside the canvas (under it on phones), the
+      {# The index: every item by name, numbered, its year (a fellow's
+         course code) a tag after the name, beside the canvas (under it on phones), the
          shown one marked; a click shows that one. Past what fits (beside
          the canvas, its height; on phones, seven) the last row is Show
          all (js/exhibit-showcase.js); printed folded at seven. #}
@@ -191,10 +191,9 @@
               {% set meta = ex.year %}
             {% endif %}
             <li{% if loop.index0 == start %} class="is-current"{% endif %}>
-              <button type="button" class="pf-showcase__entry{{ loop.index0 == start ? ' is-active' }}" title="{{ ex.title }}" data-pf-showcase-entry{% if loop.index0 == start %} aria-current="true"{% endif %}>
+              <button type="button" class="pf-showcase__entry{{ loop.index0 == start ? ' is-active' }}" data-pf-showcase-entry{% if loop.index0 == start %} aria-current="true"{% endif %}>
                 <span class="pf-showcase__entry-n" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
-                <span class="pf-showcase__entry-t">{{ ex.title }}</span>
-                {% if meta|trim %}<span class="pf-showcase__entry-meta">{{ meta|trim }}</span>{% endif %}
+                <span class="pf-showcase__entry-t">{{ ex.title }}{% if meta|trim %} <span class="pf-showcase__entry-meta">{{ meta|trim }}</span>{% endif %}</span>
               </button>
             </li>
           {% endfor %}
