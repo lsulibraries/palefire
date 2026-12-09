@@ -70,6 +70,9 @@ $intro = '';
 $sections = [
   [
     'title' => 'Month by month',
+    // Wide section (field_section_wide): the report spreads to its own
+    // 60rem cap, room for the chart on its side beside the table.
+    'wide' => TRUE,
     'blocks' => [
       [NULL, '<p>[instagram]</p>'],
     ],
@@ -139,6 +142,7 @@ if (!$apply) {
 
 $html = fn (string $markup) => ['value' => trim($markup), 'format' => $format];
 $has_theme = (bool) FieldConfig::loadByName('paragraph', 'guide_section', 'field_section_theme');
+$has_wide = (bool) FieldConfig::loadByName('paragraph', 'guide_section', 'field_section_wide');
 $paragraphs = [];
 foreach ($sections as $item) {
   $blocks = [];
@@ -156,6 +160,9 @@ foreach ($sections as $item) {
   ];
   if ($has_theme) {
     $values['field_section_theme'] = 'light';
+  }
+  if ($has_wide && !empty($item['wide'])) {
+    $values['field_section_wide'] = TRUE;
   }
   $paragraphs[] = ['entity' => Paragraph::create($values)];
 }

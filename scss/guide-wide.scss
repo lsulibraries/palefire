@@ -21,3 +21,9 @@
 .pf-guide--wide > :is(.pf-crosswalk, .pf-parishes) {
   max-width: none;
 }
+
+// The Instagram report sits in a text block ([instagram]); the block lets
+// it reach its own 60rem cap, room for the chart on its side.
+.pf-guide--wide > .pf-guide-block:has(> .pf-ig) {
+  max-width: none;
+}

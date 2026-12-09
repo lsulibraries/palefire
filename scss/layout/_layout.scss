@@ -54,6 +54,18 @@ html[data-pf-page="page"] .pf-modular__head {
   padding-inline: max(var(--pf-section-pad-inline, 1.25rem), calc((100% - #{$pf-content-max}) / 2));
 }
 
+// Guides with the table of contents hidden (field_hide_toc, no sidebar):
+// nothing on their left, so on a wide screen the head and every section take
+// the footer's edge (container-xxl less its 3rem xxl gutter, _footer.scss)
+// rather than hugging the window. Below 1344px the section padding is the
+// larger, so nothing moves there.
+html[data-pf-page="guide"] .pf-modular:not(.pf-modular--has-sidebar) {
+  .pf-modular__head,
+  .pf-sections > .pf-section:is(.pf-section--auto, .pf-section--screen, .pf-section--peek) > .pf-section__inner {
+    padding-inline: max(var(--pf-section-pad-inline, 1.25rem), calc((100% - 1320px) / 2 + 3rem));
+  }
+}
+
 .pf-modular__title {
   margin: 0.85rem 0 0;
   font-size: clamp(2rem, 1.25rem + 2vw, 3.25rem);
