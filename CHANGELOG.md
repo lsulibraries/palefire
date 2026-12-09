@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-09:** `scripts/palefire_instagram_pull.php` saves post pictures for the report's most viewed posts: a 160x160 center-cropped JPEG at `InstagramStats::thumbUri()` (`public://instagram/<id>.jpg`, image toolkit, no managed files or image style). This run's posts use `media_url` (`thumbnail_url` for reels) from `/media`; older kept posts are looked up one by one, newest first, up to `thumbs=` a run (default 60, `0` skips). A rate-limit error (4, 17, 32, 613) stops the step for the night; a post Meta can't show is skipped for 30 days (State `palefire.instagram_thumb_skip`). Meta's picture links are signed and expire, so only the file is kept, and the token is never sent to the picture host. Why: the posts list reads faster with a picture than by caption alone.
+
 - **2026-12-09:** Instagram Statistics bars take the page accent (`--pf-ig-accent: var(--pf-guide-accent)`): every bar at 65% on the page color, 3:1 or more on every reading color, the picked one the whole accent (was the ink); the blue and its dark twin are gone. A figure wider than its bar no longer widens it: `.pf-ig__pick` gets `grid-template-columns: minmax(0, 1fr)`, `.pf-ig__bar-box` `min-width: 0`, and `.pf-ig__value` is centered with `align-self`, so the picked month's bold figure overhangs its bar instead of pushing it into the next.
 
 - **2026-12-09:** `scripts/palefire_instagram_pull.php` defaults to Graph API v27.0 (was v24.0). Meta was already answering v24.0 calls as v27.0 (its paging links name v27.0); asking for it directly keeps the nightly pull working once v24.0 is retired. `version=` still overrides.

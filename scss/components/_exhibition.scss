@@ -7264,6 +7264,13 @@ html.pf-a11y-motion .pf-exhibit-object__body :is(.pf-audio, .pf-audio__now) {
   }
 }
 
+// The links ending a figure caption's credit line, to where the item can
+// be found (_palefire_caption_viewer_links() in palefire.theme): in the
+// picture viewer's View row only. Without JavaScript they show as written.
+:root.js .pf-viewer-only {
+  display: none;
+}
+
 // A caption's credit as rows (js/exhibition.js setLabel()): Source, Call
 // no., View, each a mono name over its value from md beside it, with
 // hairlines between, as a wall label's details.

@@ -5063,6 +5063,10 @@ function _palefire_lead_cover(FieldItemInterface $image, string $sizes, Cacheabl
  * takes the hero's number.
  */
 function palefire_preprocess_field(array &$variables): void {
+  if (($variables['field_name'] ?? '') === 'field_figure_caption') {
+    _palefire_caption_viewer_links($variables);
+    return;
+  }
   if (($variables['field_name'] ?? '') !== 'field_scroll_section' || empty($variables['items'])) {
     return;
   }
@@ -6854,6 +6858,89 @@ function _palefire_exhibit_book(string $html): string {
   // "St" ("Edward E. Ayer", "St. Kitts" stay whole).
   $book = (string) preg_replace('/^\p{Lu}\S*[’\']s\s+/u', '', $book);
   return rtrim((string) preg_replace('/^(\S+(?:\s+\S+)+?)(?<!\s\p{Lu})(?<!\bSt)(?<!\bDr)\.\s.*$/su', '$1', $book), ' .,;:');
+}
+
+/**
+ * A figure caption’s links to where its item can be found, in the viewer.
+ *
+ * The links that end the caption’s credit line (after its line break: the
+ * Louisiana Digital Library, the catalog record, the finding aid) are
+ * wrapped in .pf-viewer-only, hidden on the page while JavaScript runs and
+ * shown in the picture viewer’s View row (fillLabel() in
+ * js/exhibition.js). Only on a figure that opens the viewer: one with a
+ * picture and no link of its own (field_figure_link). The stored caption
+ * is left as written, so the editor shows the links where they are.
+ */
+function _palefire_caption_viewer_links(array &$variables): void {
+  $figure = $variables['element']['#object'] ?? NULL;
+  if (!$figure instanceof ParagraphInterface
+    || $figure->bundle() !== 'exhibit_figure'
+    || $figure->get('field_figure_image')->isEmpty()
+    || ($figure->hasField('field_figure_link') && !$figure->get('field_figure_link')->isEmpty())
+    || empty($variables['items'])) {
+    return;
+  }
+  $renderer = \Drupal::service('renderer');
+  foreach ($variables['items'] as &$item) {
+    if (!isset($item['content']) || !is_array($item['content'])) {
+      continue;
+    }
+    // Rendered here, so its cache data bubbles as it would have.
+    $html = (string) $renderer->render($item['content']);
+    $wrapped = _palefire_viewer_only_links($html);
+    $item['content'] = ['#markup' => Markup::create($wrapped ?? $html)];
+  }
+}
+
+/**
+ * Wraps the links that end a caption’s credit line in .pf-viewer-only.
+ *
+ * Read as fillLabel() in js/exhibition.js reads it: the first line break,
+ * some text before it in the same block, then after it the links at the
+ * very end, with nothing but spaces and stops between them. From the
+ * first of those links to the block’s end goes in the span.
+ *
+ * @return string|null
+ *   The caption with its links wrapped, or NULL when it has none to wrap.
+ */
+function _palefire_viewer_only_links(string $html): ?string {
+  if (!str_contains($html, '<br') || !str_contains($html, '<a ')) {
+    return NULL;
+  }
+  $dom = Html::load($html);
+  $br = $dom->getElementsByTagName('br')->item(0);
+  $block = $br ? $br->parentNode : NULL;
+  if (!$block) {
+    return NULL;
+  }
+  $lead = '';
+  for ($node = $block->firstChild; $node && !$node->isSameNode($br); $node = $node->nextSibling) {
+    $lead .= $node->textContent;
+  }
+  if (trim($lead) === '') {
+    return NULL;
+  }
+  $first = NULL;
+  for ($node = $block->lastChild; $node && !$node->isSameNode($br); $node = $node->previousSibling) {
+    if ($node->nodeType === XML_COMMENT_NODE || ($node->nodeType === XML_TEXT_NODE && preg_match('/^[\s.,;·|]*$/u', $node->nodeValue))) {
+      continue;
+    }
+    if ($node->nodeType === XML_ELEMENT_NODE && strtolower($node->nodeName) === 'a') {
+      $first = $node;
+      continue;
+    }
+    break;
+  }
+  if (!$first) {
+    return NULL;
+  }
+  $span = $dom->createElement('span');
+  $span->setAttribute('class', 'pf-viewer-only');
+  $block->insertBefore($span, $first);
+  while ($span->nextSibling) {
+    $span->appendChild($span->nextSibling);
+  }
+  return Html::serialize($dom);
 }
 
 /**

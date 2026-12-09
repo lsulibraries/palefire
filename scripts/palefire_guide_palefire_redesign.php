@@ -1934,6 +1934,12 @@ HTML),
 <li>[staff] The nightly read also saves a small square picture of each post, cropped from the middle, for the most viewed posts on Instagram Statistics: the newest posts first, then up to 60 older ones a night until every post has one. Only the picture is kept, at 160 pixels, never Meta’s link to it, which expires.</li>
 </ul>
 HTML),
+  $text('Wed Dec 9: Where to find each exhibition item', <<<'HTML'
+<ul>
+<li>[design] In the exhibitions, the links saying where an item can be seen (its Louisiana Digital Library record, its catalog record or its finding aid) now show only when the picture is opened full screen, in the View line under its source, so the captions on the page read as plain labels. Without JavaScript they show in the caption as before.</li>
+<li>[staff] A review of every item in the 24 digital exhibitions has begun, about 1,280 pictures and 300 interview clips, to give each one a link to where it can be seen or asked for. The rules for which link to use and how to word it are written down first, and a script adds the links exhibition by exhibition once they have been checked.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

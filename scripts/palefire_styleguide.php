@@ -571,9 +571,11 @@ if (ParagraphsType::load('exhibit_figure')) {
 <p>A picture in an exhibition can keep one part bright: a yearbook page shows whole, its photo at full strength and the rest of the page faded, which eases in a moment after the picture appears. On the wall, the tile shows just that part. Zooming lifts the fade so the whole page can be read.</p>
 <p>In the object view, the tools at the picture’s corner are Zoom and Full screen. Zoom fills the whole picture area, out to its edges and under the buttons. Full screen shows the picture alone on the screen at its largest size, without its caption; the arrow keys still step through the gallery, and Esc or the button comes back. The button shows only where the browser allows full screen.</p>
 <p>Beside a transcript, a long caption under the picture shows its first three lines and Show more; opening it makes the picture smaller so the whole caption fits. The caption steps aside while the picture is zoomed or full screen.</p>
+<p>Where an item can be seen is said in the object view only. Under the caption the source becomes rows: Source, Call no. and View, where View holds the links to the item’s Louisiana Digital Library record, its catalog record or its finding aid. On the page the same caption reads as a plain label, without those links.</p>
 <p>While a transcript plays along with a clip, the phrases already heard turn gold and the one being spoken is a lighter gold, so the place in the clip is easy to find. On a wall, an event (a date with no picture or clip) is marked with a small calendar.</p>
 HTML),
     $note('<p><strong>Image, Focus on part of the image</strong>: four numbers, in percent of the image, for the part’s left edge, top edge, width and height, e.g. <code>4.7 0 81.25 67.45</code>. Leave it empty to show the image as it is. Live example: Harambe Established at LSU, in The Relentless Pursuit of “Equal.”</p>'),
+    $note('<p><strong>Image, Caption</strong>: write what the picture shows, a line break (Shift+Enter), then the source; put a call number at the end in square brackets, e.g. <code>[Mss. 4700]</code>. Links to where the item can be found go last, after the source, separated by commas: Louisiana Digital Library, Catalog record, Finding aid. Those links show only in the object view. Live example: the Chemical Lab photograph in Sugar at LSU.</p>'),
   ]);
 }
 

@@ -3125,6 +3125,9 @@
   function fillLabel(view, caption) {
     view.label.replaceChildren(...(caption ? Array.from(caption.cloneNode(true).childNodes) : []));
     view.label.hidden = !caption;
+    // Links to where the item can be found, hidden on the page
+    // (_palefire_caption_viewer_links()): plain again here, for View.
+    view.label.querySelectorAll('.pf-viewer-only').forEach((span) => span.replaceWith(...span.childNodes));
     const br = caption ? view.label.querySelector('br') : null;
     const block = br && br.parentElement;
     if (!br) {
