@@ -9,7 +9,8 @@
  * - plate: overview, colors, type, grid, spacing, lines, motion, buttons,
  *   steps, labels or charts.
  * - number: its place on the page ("02").
- * - chart: for charts, sample weeks (Drupal\palefire\ChangeChart::sample()).
+ * - chart, pie: for charts, sample weeks as bars and as a ring
+ *   (Drupal\palefire\ChangeChart::sample()).
  * - uid: id base.
  *
  * Values in a plate are never typed here: sizes, breakpoints and spacers
@@ -309,9 +310,12 @@
     {# The live Changes by week chart (includes/change-chart.html.twig,
        scss/change-chart.scss), from six made-up weeks. #}
     {% include '@palefire/includes/change-chart.html.twig' with chart|merge({ uid: uid ~ '-chart' }) only %}
+    {% if pie %}
+      {% include '@palefire/includes/change-pie.html.twig' with pie|merge({ uid: uid ~ '-pie' }) only %}
+    {% endif %}
     <div class="pf-sg-lines">
       <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Colors'|t }}</span><span class="pf-sg-line__token">--pf-cc-1 to 7</span>{{ 'Seven muted hues, in a fixed order: a kind keeps its color. Light and dark steps, checked for color-blind readers.'|t }}</p>
-      <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Marks'|t }}</span><span class="pf-sg-line__token">2px gaps · 4px top</span>{{ 'Stacked from the baseline, the page color between segments, round only at the top.'|t }}</p>
+      <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Marks'|t }}</span><span class="pf-sg-line__token">2px gaps · 4px top</span>{{ 'Bars stack from the baseline, round only at the top; a ring of shares starts at twelve o’clock. The page color parts every segment.'|t }}</p>
       <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Words'|t }}</span><span class="pf-sg-line__token">legend · card · table</span>{{ 'Color never works alone: every kind is named, and every number is in the table.'|t }}</p>
     </div>
   {% endif %}

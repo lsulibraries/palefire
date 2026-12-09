@@ -3696,7 +3696,9 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * table after it in the block into stacked bars by week, one color per kind
  * of work, with a Count / Share switch (includes/change-chart.html.twig,
  * Drupal\palefire\ChangeChart). The table leaves the text; the chart keeps
- * the numbers under it. NULL without a marker.
+ * the numbers under it. "[change-chart:pie]" draws the same table as a ring
+ * of each kind's share with a choice of week, as change_pie
+ * (includes/change-pie.html.twig). NULL without a marker.
  */
 function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['request_paths'] = FALSE;
@@ -3716,6 +3718,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['pr_timeline'] = NULL;
   $variables['page_review_hub'] = NULL;
   $variables['change_chart'] = NULL;
+  $variables['change_pie'] = NULL;
   $variables['transcription'] = (bool) preg_match('#^\s*<h4[^>]*>\s*Transcription\s*</h4>#i', (string) $variables['paragraph']->get('field_block_body')->value);
   if (empty($variables['content']['field_block_body'])) {
     return;
@@ -3863,12 +3866,17 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
       $variables['pr_timeline'] = $pr_items;
     }
     // Guarded, so this file never needs src/ChangeChart.php deployed with it.
-    if (class_exists(ChangeChart::class) && isset($item['#text']) && preg_match(ChangeChart::MARKER, (string) $item['#text'])) {
+    if (class_exists(ChangeChart::class) && isset($item['#text']) && preg_match(ChangeChart::MARKER, (string) $item['#text'], $chart_match)) {
       // Only a table after the marker is the chart's.
       [$before, $after] = explode('<!--pf-change-chart-->', preg_replace(ChangeChart::MARKER, '<!--pf-change-chart-->', (string) $item['#text'], 1), 2);
       [$chart, $after] = ChangeChart::parse($after);
       $item['#text'] = $before . $after;
-      $variables['change_chart'] = $chart ? ChangeChart::view($chart) : NULL;
+      if (!empty($chart_match[1])) {
+        $variables['change_pie'] = $chart ? ChangeChart::pie($chart) : NULL;
+      }
+      else {
+        $variables['change_chart'] = $chart ? ChangeChart::view($chart) : NULL;
+      }
     }
     if (class_exists(PageReview::class) && isset($item['#text']) && preg_match(PageReview::HUB_MARKER, (string) $item['#text'])) {
       // Only a list after the marker is the hub's.
@@ -3891,6 +3899,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
         // Charts draws the live Changes by week component from sample weeks.
         if ($plate['plate'] === 'charts' && class_exists(ChangeChart::class)) {
           $plate['chart'] = ChangeChart::sample();
+          $plate['pie'] = ChangeChart::sample(TRUE);
         }
         $variables['plates'][] = $plate;
         return '';

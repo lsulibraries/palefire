@@ -1898,6 +1898,7 @@ HTML),
   $text('Tue Dec 8: Changes by week', <<<'HTML'
 <ul>
 <li>[feature] This guide has a new section, Changes by week: a bar for each week, split by the kind of work done (new features, design, fixes, speed, accessibility, content, and staff tools and records). A switch shows each week’s count or its share, pointing at a week gives its numbers, and the whole table opens under the chart.</li>
+<li>[feature] Status at a glance adds Kinds of work: a ring showing each kind’s share of the changes, for all weeks or any one week chosen from a list. The legend gives each kind’s count and share, and the ring redraws itself when another week is chosen.</li>
 <li>[staff] Every change listed in Day by day, 746 so far, is now marked with its kind of work, and the counts are made each time this guide is rebuilt, so the chart keeps up with the log.</li>
 </ul>
 HTML),
@@ -1986,17 +1987,20 @@ foreach ($kinds as $kind => [$label, $about]) {
   $key .= "<li><strong>$label</strong> ({$all_kinds[$kind]}): $about</li>\n";
 }
 $week_total = array_sum($all_kinds);
+$table = <<<HTML
+<table>
+<thead><tr><th>Week of</th>{$head}<th>All</th></tr></thead>
+<tbody>
+{$rows}</tbody>
+</table>
+HTML;
 $chart = [
   'title' => 'Changes by week',
   'blocks' => [
     $text(NULL, <<<HTML
 <p>Each change listed in Day by day, sorted by the kind of work it was and counted by week, Monday to Sunday. Count shows how much was done each week; Share shows each week’s mix, so the weeks can be compared however busy they were. Point at a week for its numbers, or open The numbers for the whole table.</p>
 <p>[change-chart]</p>
-<table>
-<thead><tr><th>Week of</th>{$head}<th>All</th></tr></thead>
-<tbody>
-{$rows}</tbody>
-</table>
+{$table}
 HTML),
     $text('Kinds of work', <<<HTML
 <p>Each change counts once, under the kind of work it mostly was. {$week_total} changes so far.</p>
@@ -2005,6 +2009,17 @@ HTML),
 HTML),
   ],
 ];
+// The same counts as a ring in Status at a glance, all weeks first, with a
+// choice of week ("[change-chart:pie]").
+foreach ($sections as $i => $item) {
+  if ($item['title'] === 'Status at a glance') {
+    $sections[$i]['blocks'][] = $text('Kinds of work', <<<HTML
+<p>The share of each kind of work in the {$week_total} changes so far, or in any one week. <a href="#changes-by-week">Changes by week</a> sets the weeks side by side.</p>
+<p>[change-chart:pie]</p>
+{$table}
+HTML);
+  }
+}
 array_splice($sections, $days_index, 0, [$chart]);
 if ($untagged) {
   echo 'Changes by week: ' . count($untagged) . ' Day by day bullets have no kind of work and are not counted, under: ' . implode('; ', array_unique($untagged)) . PHP_EOL;

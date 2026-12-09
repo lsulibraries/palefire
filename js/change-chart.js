@@ -8,11 +8,85 @@
  *   has to be moved away from to be read past (WCAG 1.4.13).
  * - The bars rise from the baseline the first time the chart comes into
  *   view, unless motion is reduced or the chart is already on screen.
+ *
+ * Kinds of work (includes/change-pie.html.twig): the week picker shows, and
+ * choosing a week redraws the ring, the legend's counts and shares and the
+ * center total, and says the week's figures to screen readers. The ring
+ * draws itself in the first time it comes into view, as the bars rise.
  */
 (function (Drupal, once) {
   'use strict';
 
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Holds an element in is-waiting until it first comes into view.
+  function reveal(el) {
+    if (reduced() || !('IntersectionObserver' in window)) {
+      return;
+    }
+    const box = el.getBoundingClientRect();
+    if (box.top < window.innerHeight && box.bottom > 0) {
+      return;
+    }
+    el.classList.add('is-waiting');
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        el.classList.remove('is-waiting');
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(el);
+  }
+
+  function pie(root) {
+    let options;
+    try {
+      options = JSON.parse(root.dataset.options || '[]');
+    }
+    catch (e) {
+      return;
+    }
+    const pick = root.querySelector('.pf-change-pie__pick');
+    const select = root.querySelector('.pf-change-pie__select');
+    if (!pick || !select || options.length < 2) {
+      return;
+    }
+    const slices = root.querySelectorAll('.pf-change-pie__slice');
+    const items = root.querySelectorAll('.pf-change-pie__item');
+    const label = root.querySelector('[data-pf-cp-label]');
+    const total = root.querySelector('[data-pf-cp-total]');
+    const live = root.querySelector('[data-pf-cp-live]');
+    pick.hidden = false;
+    select.addEventListener('change', () => {
+      const option = options[Number(select.value)];
+      if (!option) {
+        return;
+      }
+      const words = [];
+      option.slices.forEach((slice, i) => {
+        if (slices[i]) {
+          slices[i].style.setProperty('--pf-cp-dash', slice.dash);
+          slices[i].style.setProperty('--pf-cp-offset', slice.offset);
+        }
+        const item = items[i];
+        if (item) {
+          item.querySelector('[data-pf-cp-count]').textContent = slice.count;
+          item.querySelector('[data-pf-cp-percent]').textContent = slice.percent;
+          item.classList.toggle('is-zero', !slice.count);
+          if (slice.count) {
+            words.push(Drupal.t('@kind @count, @percent%', {
+              '@kind': item.querySelector('.pf-change-pie__label').textContent,
+              '@count': slice.count,
+              '@percent': slice.percent,
+            }));
+          }
+        }
+      });
+      label.textContent = option.label;
+      total.textContent = option.total.toLocaleString('en-US');
+      live.textContent = Drupal.t('@label: @count changes.', { '@label': option.label, '@count': option.total }) + ' ' + words.join(', ') + '.';
+    });
+  }
 
   Drupal.behaviors.pfChangeChart = {
     attach(context) {
@@ -46,21 +120,11 @@
           }
         });
 
-        if (reduced() || !('IntersectionObserver' in window)) {
-          return;
-        }
-        const box = chart.getBoundingClientRect();
-        if (box.top < window.innerHeight && box.bottom > 0) {
-          return;
-        }
-        chart.classList.add('is-waiting');
-        const observer = new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            chart.classList.remove('is-waiting');
-            observer.disconnect();
-          }
-        }, { threshold: 0.3 });
-        observer.observe(chart);
+        reveal(chart);
+      });
+      once('pf-change-pie', '[data-pf-change-pie]', context).forEach((root) => {
+        pie(root);
+        reveal(root);
       });
     },
   };

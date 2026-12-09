@@ -23,7 +23,8 @@ $pf-cc-plot: 13rem;
 $pf-cc-plot-wide: 17rem;
 $pf-cc-ease: $pf-swup-ease-in;
 
-.pf-change-chart {
+.pf-change-chart,
+.pf-change-pie {
   --pf-cc-1: #4a78b0; // New features: dusty blue
   --pf-cc-2: #c4683c; // Design: terracotta
   --pf-cc-3: #2f9a83; // Fixes: teal
@@ -35,7 +36,9 @@ $pf-cc-ease: $pf-swup-ease-in;
   --pf-cc-muted: var(--pf-guide-muted, var(--bs-secondary-color));
   --pf-cc-rule: #{$pf-hairline};
   --pf-cc-page: var(--bs-body-bg);
+}
 
+.pf-change-chart {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1rem 1.5rem;
@@ -45,7 +48,7 @@ $pf-cc-ease: $pf-swup-ease-in;
   container: pf-change-chart / inline-size;
 }
 
-html.pf-reading-dark .pf-change-chart {
+html.pf-reading-dark :is(.pf-change-chart, .pf-change-pie) {
   --pf-cc-1: #5b91df;
   --pf-cc-2: #d27a4c;
   --pf-cc-3: #3fae95;
@@ -433,9 +436,171 @@ html.pf-reading-dark .pf-change-chart {
   }
 }
 
+// Kinds of work: the same counts as a ring of shares ---------------------------
+// (includes/change-pie.html.twig). Each slice is a stroke on a circle 100
+// long (pathLength), --pf-cp-dash long from --pf-cp-offset, starting at
+// twelve o'clock, a hair short so the page color parts them. The legend says
+// every count and share, so the ring is decoration. Choosing a week redraws
+// the slices along the ring.
+.pf-change-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.5rem;
+  align-items: end;
+  justify-content: space-between;
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+}
+
+.pf-change-pie__title {
+  flex: 1 1 12rem;
+  margin: 0;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-cc-ink);
+}
+
+.pf-change-pie__sum {
+  display: block;
+  font-weight: 400;
+  color: var(--pf-cc-muted);
+}
+
+.pf-change-pie__pick {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pf-change-pie__pick-label {
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-cc-muted);
+}
+
+// A field keeps its 3:1 edge: the muted text color, 4.5:1 and up.
+.pf-change-pie__select {
+  min-height: 2.75rem;
+  padding: .375rem 2.25rem .375rem .75rem;
+  font: inherit;
+  font-size: .875rem;
+  color: var(--pf-cc-ink);
+  background: var(--pf-cc-page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right .75rem center / .75rem auto;
+  border: 1px solid var(--pf-cc-muted);
+  border-radius: 2px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pf-change-pie__body {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+
+.pf-change-pie__ring {
+  position: relative;
+  flex: 0 0 auto;
+  width: 11rem;
+  aspect-ratio: 1;
+}
+
+.pf-change-pie__chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.pf-change-pie__slice {
+  fill: none;
+  stroke: var(--pf-cc-swatch);
+  stroke-width: 4;
+  stroke-dasharray: calc(var(--pf-cp-dash, 0) * 1px) 100px;
+  stroke-dashoffset: calc(var(--pf-cp-offset, 0) * -1px);
+}
+
+@for $i from 1 through 7 {
+  .pf-change-pie__slice--#{$i} {
+    --pf-cc-swatch: var(--pf-cc-#{$i});
+  }
+}
+
+.pf-change-pie.is-waiting .pf-change-pie__slice {
+  stroke-dasharray: 0 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-change-pie__slice {
+    transition: stroke-dasharray .7s $pf-cc-ease, stroke-dashoffset .7s $pf-cc-ease;
+  }
+}
+
+.pf-change-pie__total {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  font-size: .8125rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--pf-cc-muted);
+
+  strong {
+    font-size: 2rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    color: var(--bs-emphasis-color, var(--pf-cc-ink));
+  }
+}
+
+.pf-change-pie__list {
+  display: grid;
+  flex: 1 1 14rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-change-pie__item {
+  display: grid;
+  grid-template-columns: .625rem minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: center;
+  padding: .5rem 0;
+  font-size: .875rem;
+  color: var(--pf-cc-ink);
+  border-bottom: 1px solid var(--pf-cc-rule);
+  transition: color .3s ease;
+
+  &.is-zero {
+    color: var(--pf-cc-muted);
+  }
+}
+
+.pf-change-pie__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-cc-muted);
+  white-space: nowrap;
+}
+
 // Forced colors: one ink, so the gaps and the legend's order carry the
 // kinds, and the table the numbers.
 @media (forced-colors: active) {
+  .pf-change-pie__slice {
+    stroke: CanvasText;
+    forced-color-adjust: none;
+  }
+
   .pf-change-chart__seg,
   .pf-change-chart__swatch {
     background: CanvasText;

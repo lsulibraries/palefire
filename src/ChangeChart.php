@@ -18,6 +18,9 @@ namespace Drupal\palefire;
  *   Week of | New features | Design | … | All
  *   Nov 16  | 20           | 15     | … | 70
  *
+ * "[change-chart:pie]" draws the same table as a ring of each kind's share,
+ * with a choice of week (includes/change-pie.html.twig), all weeks first.
+ *
  * Colors follow a kind's place in the header (seven slots), so the script
  * that writes the table keeps its kinds in a fixed order. The Palefire
  * Redesign Project guide writes it from its Day by day log
@@ -28,7 +31,7 @@ final class ChangeChart {
   /**
    * The paragraph that draws the chart.
    */
-  public const MARKER = '#<p>\s*\[change-chart\]\s*</p>#i';
+  public const MARKER = '#<p>\s*\[change-chart(?::(pie))?\]\s*</p>#i';
 
   /**
    * Color slots (change-chart.scss); a kind past the last is not drawn.
@@ -142,12 +145,63 @@ final class ChangeChart {
   }
 
   /**
+   * The same counts as a ring of shares, with a choice of week.
+   *
+   * @param array $data
+   *   From parse().
+   *
+   * @return array{kinds: array, options: array, total: int}
+   *   The kinds (label, slot); the choices, all weeks first, then each week
+   *   with changes, newest first (value, label, total, slices: count,
+   *   percent, dash and offset on a ring 100 long, each slice a hair short
+   *   so the page color parts them); and the changes in all.
+   */
+  public static function pie(array $data): array {
+    $choices = [['value' => 'all', 'label' => 'All weeks', 'counts' => array_fill(0, count($data['kinds']), 0)]];
+    foreach ($data['weeks'] as $week) {
+      foreach ($week['counts'] as $i => $count) {
+        $choices[0]['counts'][$i] += $count;
+      }
+    }
+    foreach (array_reverse($data['weeks']) as $week) {
+      if (array_sum($week['counts']) > 0) {
+        $choices[] = ['value' => $week['label'], 'label' => 'Week of ' . $week['label'], 'counts' => $week['counts']];
+      }
+    }
+    $options = [];
+    foreach ($choices as $choice) {
+      $total = array_sum($choice['counts']);
+      $offset = 0.0;
+      $slices = [];
+      foreach ($choice['counts'] as $count) {
+        $share = $total ? $count / $total * 100 : 0;
+        $slices[] = [
+          'count' => $count,
+          'percent' => (int) round($share),
+          'dash' => $count ? round(max(0.0, $share - 0.6), 2) : 0,
+          'offset' => round($offset, 2),
+        ];
+        $offset += $share;
+      }
+      $options[] = ['value' => $choice['value'], 'label' => $choice['label'], 'total' => $total, 'slices' => $slices];
+    }
+    $kinds = [];
+    foreach ($data['kinds'] as $i => $label) {
+      $kinds[] = ['label' => $label, 'slot' => $i + 1];
+    }
+    return ['kinds' => $kinds, 'options' => $options, 'total' => $options[0]['total']];
+  }
+
+  /**
    * Six made-up weeks for the style guide's Charts plate.
    *
+   * @param bool $pie
+   *   TRUE for the ring, FALSE for the bars.
+   *
    * @return array
-   *   As view().
+   *   As pie() or view().
    */
-  public static function sample(): array {
+  public static function sample(bool $pie = FALSE): array {
     $rows = [
       'Nov 2' => [5, 2, 0, 0, 0, 1, 1],
       'Nov 9' => [10, 16, 1, 1, 1, 4, 6],
@@ -160,10 +214,11 @@ final class ChangeChart {
     foreach ($rows as $label => $counts) {
       $weeks[] = ['label' => (string) $label, 'counts' => $counts];
     }
-    return self::view([
+    $data = [
       'kinds' => ['New features', 'Design', 'Fixes', 'Speed', 'Accessibility', 'Content', 'Staff tools and records'],
       'weeks' => $weeks,
-    ]);
+    ];
+    return $pie ? self::pie($data) : self::view($data);
   }
 
   /**

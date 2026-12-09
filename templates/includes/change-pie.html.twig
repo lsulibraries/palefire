@@ -1,0 +1,54 @@
+{#
+/**
+ * @file
+ * Kinds of work as a ring of shares, with a choice of week
+ * (Drupal\palefire\ChangeChart::pie(), "[change-chart:pie]").
+ *
+ * - kinds: label and slot (color, 1 to 7), in the table's order.
+ * - options: all weeks first, then each week with changes, newest first:
+ *   value, label, total and slices (count, percent, dash, offset), one per
+ *   kind in the same order.
+ * - total: changes in all.
+ * - uid: unique to the paragraph.
+ *
+ * The ring is decoration: the legend says every count and share. Drawn for
+ * all weeks; js/change-chart.js shows the week picker and redraws the ring,
+ * legend and center for the chosen week, and says the new figures to screen
+ * readers.
+ */
+#}
+{{ attach_library('palefire/change-chart') }}
+{% set first = options|first %}
+<figure class="pf-change-pie" id="{{ uid }}" data-pf-change-pie data-options="{{ options|json_encode }}">
+  <figcaption class="pf-change-pie__title">{{ 'Share by kind of work'|t }} <span class="pf-change-pie__sum" data-pf-cp-label>{{ first.label }}</span></figcaption>
+  <div class="pf-change-pie__pick" hidden>
+    <label class="pf-change-pie__pick-label" for="{{ uid }}-week">{{ 'Week'|t }}</label>
+    <select class="pf-change-pie__select" id="{{ uid }}-week">
+      {% for option in options %}
+        <option value="{{ loop.index0 }}">{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="pf-change-pie__body">
+    <div class="pf-change-pie__ring">
+      <svg class="pf-change-pie__chart" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+        {% for kind in kinds %}
+          {% set slice = first.slices[loop.index0] %}
+          <circle class="pf-change-pie__slice pf-change-pie__slice--{{ kind.slot }}" cx="18" cy="18" r="15" pathLength="100" style="--pf-cp-dash: {{ slice.dash }}; --pf-cp-offset: {{ slice.offset }}"></circle>
+        {% endfor %}
+      </svg>
+      <p class="pf-change-pie__total" aria-hidden="true"><strong data-pf-cp-total>{{ first.total|number_format }}</strong>{{ 'changes'|t }}</p>
+    </div>
+    <ul class="pf-change-pie__list">
+      {% for kind in kinds %}
+        {% set slice = first.slices[loop.index0] %}
+        <li class="pf-change-pie__item{{ slice.count ? '' : ' is-zero' }}">
+          <span class="pf-change-chart__swatch pf-change-chart__swatch--{{ kind.slot }}" aria-hidden="true"></span>
+          <span class="pf-change-pie__label">{{ kind.label }}</span>
+          <span class="pf-change-pie__value"><span data-pf-cp-count>{{ slice.count }}</span> · <span data-pf-cp-percent>{{ slice.percent }}</span>%</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-pf-cp-live></p>
+</figure>

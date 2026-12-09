@@ -276,11 +276,11 @@ HTML),
 
 $gallery('Charts', 'charts', [
   $text(<<<'HTML'
-<p>Counts drawn as bars, for staff pages and project records. Changes by week stacks a bar for each week from its baseline, one muted color for each kind of work, in a fixed order so a kind keeps its color. Count compares how much each week held; Share fills every bar so the mix of each week can be compared. Pointing at a week opens a card with its numbers, and the whole table folds under the chart, so color never carries meaning alone.</p>
+<p>Counts drawn as bars, for staff pages and project records. Changes by week stacks a bar for each week from its baseline, one muted color for each kind of work, in a fixed order so a kind keeps its color. Count compares how much each week held; Share fills every bar so the mix of each week can be compared. Pointing at a week opens a card with its numbers, and the whole table folds under the chart, so color never carries meaning alone. The same counts can also be a ring of each kind’s share, with a week chosen from a list; its legend gives every count and share.</p>
 <p>[styleguide:charts]</p>
 HTML),
   $note(<<<'HTML'
-<p>In a text block, a paragraph that is only [change-chart] turns the table after it into the chart. The table’s first row names the kinds after a first cell for the week, with an optional last column headed All; each row after it is a week: its label (“Nov 16”), then a count for each kind. Keep the kinds in the same order every time. The Palefire Redesign Project guide writes its table from its Day by day log.</p>
+<p>In a text block, a paragraph that is only [change-chart] turns the table after it into the chart; [change-chart:pie] turns it into the ring. The table’s first row names the kinds after a first cell for the week, with an optional last column headed All; each row after it is a week: its label (“Nov 16”), then a count for each kind. Keep the kinds in the same order every time. The Palefire Redesign Project guide writes its table from its Day by day log.</p>
 HTML),
 ]);
 

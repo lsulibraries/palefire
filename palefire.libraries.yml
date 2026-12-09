@@ -677,9 +677,10 @@ pr-timeline:
     - core/once
     - palefire/public-notes
 
-# Changes by week: stacked bars by kind of work, with a Count / Share switch
-# (includes/change-chart.html.twig, Drupal\palefire\ChangeChart). Attached by
-# that template. Styles: its own entry (scss/change-chart.scss).
+# Changes by week: stacked bars by kind of work, with a Count / Share switch,
+# and the same counts as a ring with a week picker (includes/change-pie.html.twig,
+# includes/change-chart.html.twig, Drupal\palefire\ChangeChart). Attached by
+# those templates. Styles: its own entry (scss/change-chart.scss).
 change-chart:
   version: 1.0.0
   css:
