@@ -1926,6 +1926,7 @@ HTML),
 <li>[fix] The picked month’s bar keeps its width: its figure, set in bold, had widened the bar into the next one.</li>
 <li>[fix] The first nightly read counted two days as one and dated new followers a day early; both now match Business Suite’s history exactly. Link clicks stay with Business Suite’s exports, because Meta’s API counts them differently and would have shown a jump that never happened.</li>
 <li>[fix] The nightly read asks Meta for the current version of its API, v27.0, so it won’t stop working when Meta retires the older one it used to ask for.</li>
+<li>[design] The most viewed posts on Instagram Statistics show each post’s picture beside its words, a small square that links to the post like its caption does. A post whose picture hasn’t been saved yet keeps a quiet empty square, and the list has no pictures at all until the first are saved.</li>
 </ul>
 HTML),
 ]);

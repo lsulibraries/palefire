@@ -57,6 +57,13 @@ final class InstagramStats {
    */
   public const TOP_POSTS = 5;
 
+  /**
+   * Where the nightly pull keeps each post's thumbnail: a 160 x 160 JPEG
+   * named for the post (thumbUri()). Meta's own image links expire, so the
+   * report only ever shows these copies, and a post without one shows none.
+   */
+  public const THUMBS = 'public://instagram';
+
   private const TYPES = ['reel' => 'Reel', 'carousel' => 'Carousel', 'image' => 'Photo'];
 
   /**
@@ -362,6 +369,7 @@ final class InstagramStats {
           'type' => self::TYPES[$post['type']] ?? 'Post',
           'caption' => $post['caption'] !== '' ? $post['caption'] : (string) t('No caption'),
           'url' => $post['url'],
+          'thumb' => self::thumb($post['id']),
           'score' => self::score($post),
           'views' => $post['views'],
           'reach' => $post['reach'],
@@ -374,6 +382,24 @@ final class InstagramStats {
     }
     ksort($out);
     return $out;
+  }
+
+  /**
+   * The stream URI for a post's thumbnail, whether or not it exists yet.
+   */
+  public static function thumbUri(string $id): string {
+    return self::THUMBS . '/' . preg_replace('/\D/', '', $id) . '.jpg';
+  }
+
+  /**
+   * A post's thumbnail as a URL for the page, or '' while it has none.
+   */
+  private static function thumb(string $id): string {
+    $uri = self::thumbUri($id);
+    if (!is_file($uri)) {
+      return '';
+    }
+    return \Drupal::service('file_url_generator')->generateString($uri) . '?v=' . filemtime($uri);
   }
 
   /**

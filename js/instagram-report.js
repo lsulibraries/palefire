@@ -303,10 +303,34 @@
         ol.append(el('li', 'pf-ig__post pf-ig__post--none', Drupal.t('No posts in this period.')));
         return;
       }
+      // A thumbnail column only once some post in the list has one; the
+      // picture repeats the caption's link, so it is out of the tab order
+      // and hidden from screen readers.
+      const thumbs = list.some((post) => post.thumb);
+      ol.classList.toggle('has-thumbs', thumbs);
       list.forEach((post, i) => {
         const li = el('li', 'pf-ig__post');
         const rank = el('span', 'pf-ig__rank', String(i + 1));
         rank.setAttribute('aria-hidden', 'true');
+        let thumb = null;
+        if (thumbs) {
+          thumb = el(post.thumb ? 'a' : 'span', 'pf-ig__thumb');
+          thumb.setAttribute('aria-hidden', 'true');
+          if (post.thumb) {
+            thumb.href = post.url;
+            thumb.target = '_blank';
+            thumb.rel = 'noopener';
+            thumb.tabIndex = -1;
+            const img = el('img');
+            img.src = post.thumb;
+            img.alt = '';
+            img.width = 64;
+            img.height = 64;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            thumb.append(img);
+          }
+        }
         const body = el('div', 'pf-ig__post-body');
         const caption = el('p', 'pf-ig__caption');
         const link = el('a', '', post.caption);
@@ -327,7 +351,7 @@
           Drupal.t('@n saves', { '@n': number(post.saves) }),
         );
         body.append(el('p', 'pf-ig__post-meta', post.type + ' · ' + post.date), caption, el('p', 'pf-ig__post-figures', figures.join(' · ')));
-        li.append(rank, body);
+        li.append(...[rank, thumb, body].filter(Boolean));
         ol.append(li);
       });
     }

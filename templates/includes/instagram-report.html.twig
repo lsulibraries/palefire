@@ -138,10 +138,23 @@
 
     <div class="pf-ig__posts">
       <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>
-      <ol class="pf-ig__post-list" data-pf-ig-posts>
-        {% for post in data.posts[data.selected] ?? [] %}
+      {# A thumbnail column only once some post in the list has one
+         (InstagramStats::thumbUri(), saved by the nightly pull). The picture
+         repeats the caption's link, so it is left out of the tab order and
+         of what screen readers hear. #}
+      {% set listed = data.posts[data.selected] ?? [] %}
+      {% set thumbs = listed|filter(p => p.thumb)|length > 0 %}
+      <ol class="pf-ig__post-list{{ thumbs ? ' has-thumbs' }}" data-pf-ig-posts>
+        {% for post in listed %}
           <li class="pf-ig__post">
             <span class="pf-ig__rank" aria-hidden="true">{{ loop.index }}</span>
+            {% if thumbs %}
+              {% if post.thumb %}
+                <a class="pf-ig__thumb" href="{{ post.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ post.thumb }}" alt="" width="64" height="64" loading="lazy" decoding="async"></a>
+              {% else %}
+                <span class="pf-ig__thumb" aria-hidden="true"></span>
+              {% endif %}
+            {% endif %}
             <div class="pf-ig__post-body">
               <p class="pf-ig__post-meta">{{ post.type }} · {{ post.date }}</p>
               <p class="pf-ig__caption"><a href="{{ post.url }}" target="_blank" rel="noopener">{{ post.caption }}<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a></p>

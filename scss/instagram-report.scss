@@ -700,6 +700,43 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
   }
 }
 
+// With thumbnails: rank, picture, words. 3rem on a narrow report, 4rem from
+// 36rem; the file is 160px square, so it stays sharp at 2x.
+.pf-ig__post-list.has-thumbs .pf-ig__post {
+  grid-template-columns: 1.5rem 3rem minmax(0, 1fr);
+  gap: .75rem;
+
+  @container pf-ig (min-width: 36rem) {
+    grid-template-columns: 2.25rem 4rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+.pf-ig__thumb {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--pf-ig-ink) 6%, transparent);
+  border-radius: 3px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-ig__thumb img {
+    transition: transform .6s $pf-ig-ease;
+  }
+
+  .pf-ig__post:hover .pf-ig__thumb img {
+    transform: scale(1.04);
+  }
+}
+
 .pf-ig__rank {
   font-size: 1.75rem;
   font-weight: 300;
