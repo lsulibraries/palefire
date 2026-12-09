@@ -1918,6 +1918,8 @@ HTML),
 <li>[staff] The style guide’s Charts plate shows the report from six made-up months.</li>
 <li>[design] On Instagram Statistics, each change since the period before is now colored, green going up and rose going down, with an arrow, so a good month stands out at a glance. The colors read clearly on every reading color, light and dark.</li>
 <li>[design] The period’s figures count up from zero when the page opens and roll to the new numbers when another period is picked, and the bars grow from the baseline the first time the chart is seen. Screen readers hear each figure whole, and none of it moves with motion reduced.</li>
+<li>[design] Each figure’s change now compares it with the same month a year before (a quarter with the same quarter, a year with the year before), which leaves out the swing of the school year: September’s reach reads “+46% vs. Sep 2025”. Where Meta kept nothing a year before, it says so.</li>
+<li>[design] The chart says its bars can be picked, a faint column lights behind the bar under the pointer, and each year is named under the months from a hairline at its first bar, so the years no longer run into each other.</li>
 </ul>
 HTML),
 ]);

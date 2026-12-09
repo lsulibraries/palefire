@@ -297,6 +297,8 @@ html.pf-reading-dark .pf-ig {
   }
 }
 
+// The whole column is the target: a faint wash behind the bar says so on
+// hover.
 .pf-ig__bar-box {
   display: flex;
   flex-direction: column;
@@ -305,7 +307,10 @@ html.pf-reading-dark .pf-ig {
   height: 100%;
   padding-top: 1.25rem;
   border-bottom: 1px solid var(--pf-ig-rule);
+  border-radius: 3px 3px 0 0;
+  transition: background-color $pf-hover-out ease;
 }
+
 
 .pf-ig__value {
   margin-bottom: .25rem;
@@ -374,11 +379,37 @@ html.pf-reading-dark .pf-ig {
   white-space: nowrap;
 }
 
+// The year sits under the months, from a hairline at its first bar, so it
+// reads as the start of a run of months rather than one bar's label.
+.pf-ig__short {
+  order: 1;
+}
+
 .pf-ig__group {
+  order: 2;
   min-height: 1.25em;
+  margin-top: .25rem;
+  padding-inline-start: .3rem;
   font-family: var(--pf-guide-mono, monospace);
   font-size: .625rem;
   letter-spacing: .08em;
+  text-align: start;
+  color: var(--pf-ig-ink);
+}
+
+.pf-ig__col.is-group-start .pf-ig__label {
+  box-shadow: inset 1px 0 0 var(--pf-ig-rule);
+}
+
+@container pf-ig (max-width: 56rem) {
+  .pf-ig__col.is-short-group .pf-ig__group {
+    visibility: hidden;
+  }
+}
+
+// Says the bars can be picked (shown by the script).
+.pf-ig__hint {
+  margin-inline-start: auto;
   color: var(--pf-ig-ink);
 }
 
@@ -431,6 +462,15 @@ html.pf-reading-dark .pf-ig {
 
   .pf-ig__col:hover .pf-ig__value {
     visibility: visible;
+  }
+
+  .pf-ig__pick:hover .pf-ig__bar-box {
+    background: color-mix(in srgb, var(--pf-ig-ink) 5%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+
+  .pf-ig__pick:hover .pf-ig__short {
+    color: var(--pf-ig-ink);
   }
 }
 

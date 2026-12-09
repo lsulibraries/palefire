@@ -34,6 +34,7 @@
   };
   const BY = { month: 'by month', quarter: 'by quarter', year: 'by year' };
   const HEAD = { month: 'Month', quarter: 'Quarter', year: 'Year' };
+  const HINT = { month: 'Pick a bar to see its month', quarter: 'Pick a bar to see its quarter', year: 'Pick a bar to see its year' };
   const TICKS = ['01', '04', '07', '10'];
   const ease = (t) => 1 - Math.pow(1 - t, 4);
 
@@ -93,6 +94,7 @@
     const bars = q('[data-pf-ig-bars]');
     const rows = q('[data-pf-ig-rows]');
     const live = q('[data-pf-ig-live]');
+    const hint = q('[data-pf-ig-hint]');
     const labels = {};
     data.metrics.forEach((m) => {
       labels[m.key] = m;
@@ -116,14 +118,17 @@
       return list.slice(0, 5);
     }
 
-    // The period's figures, with the change since the one before.
+    // The period's figures, with the change on the same period a year
+    // before ("2026-09" on "2025-09", "2026-Q3" on "2025-Q3", "2026" on
+    // "2025"), which leaves out the swing of the school year.
     // from: 'zero' counts every figure up from zero (the first time), else
     // each rolls from the one shown.
     function stats(from) {
       const list = periods();
       const index = list.indexOf(current());
       const period = list[index];
-      const prev = index > 0 ? list[index - 1] : null;
+      const ago = (parseInt(period.key.slice(0, 4), 10) - 1) + period.key.slice(4);
+      const prev = list.find((p) => p.key === ago) || null;
       q('[data-pf-ig-period]').textContent = period.label;
       root.querySelectorAll('.pf-ig__figure').forEach((fig) => {
         const key = fig.dataset.metric;
@@ -155,7 +160,10 @@
           const arrow = el('span', 'pf-ig__arrow', pct > 0 ? '↑' : (pct < 0 ? '↓' : ''));
           arrow.setAttribute('aria-hidden', 'true');
           delta.append(arrow, (pct > 0 ? '+' : (pct < 0 ? '−' : '')) + Math.abs(pct) + '%');
-          change.append(delta, ' ' + Drupal.t('on @period', { '@period': prev.label }));
+          change.append(delta, ' ' + Drupal.t('vs. @period', { '@period': prev.label }));
+        }
+        else {
+          change.textContent = Drupal.t('No @period to compare', { '@period': period.label.replace(period.key.slice(0, 4), ago.slice(0, 4)) });
         }
       });
     }
@@ -192,6 +200,11 @@
         const li = el('li', 'pf-ig__col');
         li.style.setProperty('--pf-ig-i', i);
         li.classList.toggle('is-group-start', p.group_start);
+        // A year with only a bar or two (Dec 2024) has no room for its name.
+        if (p.group_start) {
+          const next = list.findIndex((o, j) => j > i && o.group_start);
+          li.classList.toggle('is-short-group', (next === -1 ? list.length : next) - i < 3);
+        }
         li.classList.toggle('is-tick', state.grain !== 'month' || TICKS.indexOf(month) !== -1);
         const button = el('button', 'pf-ig__pick');
         button.type = 'button';
@@ -325,6 +338,9 @@
       q('[data-pf-ig-chart-by]').textContent = by;
       q('[data-pf-ig-table-by]').textContent = by;
       q('[data-pf-ig-period-head]').textContent = Drupal.t(HEAD[state.grain]);
+      if (hint) {
+        hint.textContent = Drupal.t(HINT[state.grain]);
+      }
     }
 
     function select(key, focus) {
@@ -349,6 +365,9 @@
     grainSwitch.hidden = false;
     metricSwitch.hidden = false;
     q('[data-pf-ig-sort-hint]').hidden = false;
+    if (hint) {
+      hint.hidden = false;
+    }
     grainSwitch.querySelectorAll('[data-grain]').forEach((button) => {
       button.addEventListener('click', () => {
         if (button.dataset.grain === state.grain) {

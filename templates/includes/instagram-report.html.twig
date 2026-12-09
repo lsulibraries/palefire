@@ -11,7 +11,7 @@
  * - uid: unique to the paragraph.
  *
  * Drawn here for months, opening on the last whole month: that month's
- * figures with the change since the month before, a bar for each month of
+ * figures with the change on the same month a year before, a bar for each month of
  * one figure, every figure in a table, newest first, and the month's most
  * viewed posts. The script shows the switches (Month, Quarter, Year; the
  * chart's figure), turns the bars into buttons that pick a period, sorts the
@@ -28,10 +28,14 @@
   {% set sel = null %}
   {% set prev = null %}
   {% set top = 1 %}
+  {# The same month a year before: "2026-09" is held against "2025-09". #}
+  {% set ago = ((data.selected|slice(0, 4)) - 1) ~ data.selected|slice(4) %}
   {% for p in periods %}
     {% if p.key == data.selected %}
       {% set sel = p %}
-      {% set prev = loop.first ? null : periods[loop.index0 - 1] %}
+    {% endif %}
+    {% if p.key == ago %}
+      {% set prev = p %}
     {% endif %}
     {% if (p.values[metric] ?? 0) > top %}{% set top = p.values[metric] %}{% endif %}
   {% endfor %}
@@ -74,7 +78,9 @@
                   {{ 'Part of the period'|t }}
                 {%- elseif pv is not null and pv > 0 and not prev.partial[m.key] -%}
                   {% set pct = ((v - pv) / pv * 100)|round %}
-                  <span class="pf-ig__delta{{ pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '') }}"><span class="pf-ig__arrow" aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}%</span> {{ 'on @period'|t({ '@period': prev.label }) }}
+                  <span class="pf-ig__delta{{ pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '') }}"><span class="pf-ig__arrow" aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}%</span> {{ 'vs. @period'|t({ '@period': prev.label }) }}
+                {%- else -%}
+                  {{ 'No @period to compare'|t({ '@period': sel.label|replace({ (sel.key|slice(0, 4)): (sel.key|slice(0, 4)) - 1 }) }) }}
                 {%- endif -%}
               </span>
             </dd>
@@ -103,7 +109,7 @@
           </li>
         {% endfor %}
       </ol>
-      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}</p>
+      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}<span class="pf-ig__hint" data-pf-ig-hint hidden>{{ 'Pick a bar to see its month'|t }}</span></p>
     </figure>
 
     <div class="pf-ig__table-wrap" tabindex="0" role="region" aria-labelledby="{{ uid }}-table-title">
