@@ -74,7 +74,7 @@
                   {{ 'Part of the period'|t }}
                 {%- elseif pv is not null and pv > 0 and not prev.partial[m.key] -%}
                   {% set pct = ((v - pv) / pv * 100)|round %}
-                  {{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}% {{ 'on @period'|t({ '@period': prev.label }) }}
+                  <span class="pf-ig__delta{{ pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '') }}"><span class="pf-ig__arrow" aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}%</span> {{ 'on @period'|t({ '@period': prev.label }) }}
                 {%- endif -%}
               </span>
             </dd>

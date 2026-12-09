@@ -13,12 +13,15 @@
  * - A quarter's or year's most viewed posts are ranked from its months'
  *   own, which the data carries.
  * - The bars grow into place when the chart comes into view, and change
- *   height when the figure changes, unless motion is reduced.
+ *   height when the figure changes; the period's figures count up from zero
+ *   when they come into view and roll to a new period's. None of it when
+ *   motion is reduced. Screen readers get each figure whole, never a
+ *   number on its way.
  */
 (function (Drupal, once) {
   'use strict';
 
-  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
   const number = (n) => n.toLocaleString('en-US');
   const compact = (n) => {
     if (n >= 10000) {
@@ -32,6 +35,25 @@
   const BY = { month: 'by month', quarter: 'by quarter', year: 'by year' };
   const HEAD = { month: 'Month', quarter: 'Quarter', year: 'Year' };
   const TICKS = ['01', '04', '07', '10'];
+  const ease = (t) => 1 - Math.pow(1 - t, 4);
+
+  // Rolls a figure's number from one value to another.
+  function roll(node, from, to, ms) {
+    cancelAnimationFrame(node.pfIgFrame || 0);
+    if (reduced() || from === to) {
+      node.textContent = number(to);
+      return;
+    }
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / ms);
+      node.textContent = number(Math.round(from + (to - from) * ease(t)));
+      if (t < 1) {
+        node.pfIgFrame = requestAnimationFrame(step);
+      }
+    };
+    node.pfIgFrame = requestAnimationFrame(step);
+  }
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -95,7 +117,9 @@
     }
 
     // The period's figures, with the change since the one before.
-    function stats() {
+    // from: 'zero' counts every figure up from zero (the first time), else
+    // each rolls from the one shown.
+    function stats(from) {
       const list = periods();
       const index = list.indexOf(current());
       const period = list[index];
@@ -105,19 +129,34 @@
         const key = fig.dataset.metric;
         const v = period.values[key];
         const pv = prev ? prev.values[key] : null;
-        fig.querySelector('.pf-ig__number').textContent = v === null ? '–' : number(v);
-        let change = '';
+        const shown = fig.querySelector('.pf-ig__number');
+        const said = fig.querySelector('.pf-ig__said');
+        const was = from === 'zero' ? 0 : fig.pfIgValue;
+        fig.pfIgValue = v;
+        said.textContent = v === null ? Drupal.t('Not kept yet') : number(v);
         if (v === null) {
-          change = Drupal.t('Kept from @since', { '@since': labels[key].since });
+          cancelAnimationFrame(shown.pfIgFrame || 0);
+          shown.textContent = '–';
+        }
+        else {
+          roll(shown, typeof was === 'number' ? was : 0, v, from === 'zero' ? 1400 : 700);
+        }
+        const change = fig.querySelector('.pf-ig__change');
+        change.textContent = '';
+        if (v === null) {
+          change.textContent = Drupal.t('Kept from @since', { '@since': labels[key].since });
         }
         else if (period.partial[key]) {
-          change = Drupal.t('Part of the period');
+          change.textContent = Drupal.t('Part of the period');
         }
         else if (pv !== null && pv > 0 && !prev.partial[key]) {
           const pct = Math.round((v - pv) / pv * 100);
-          change = (pct > 0 ? '+' : (pct < 0 ? '−' : '')) + Math.abs(pct) + '% ' + Drupal.t('on @period', { '@period': prev.label });
+          const delta = el('span', 'pf-ig__delta' + (pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '')));
+          const arrow = el('span', 'pf-ig__arrow', pct > 0 ? '↑' : (pct < 0 ? '↓' : ''));
+          arrow.setAttribute('aria-hidden', 'true');
+          delta.append(arrow, (pct > 0 ? '+' : (pct < 0 ? '−' : '')) + Math.abs(pct) + '%');
+          change.append(delta, ' ' + Drupal.t('on @period', { '@period': prev.label }));
         }
-        fig.querySelector('.pf-ig__change').textContent = change;
       });
     }
 
@@ -374,20 +413,49 @@
     drawBars(false);
     drawTable();
 
-    // The bars grow the first time the chart comes into view.
+    // Each figure's number is shown to the eye; screen readers read the
+    // whole figure beside it.
+    root.querySelectorAll('.pf-ig__number').forEach((shown) => {
+      shown.setAttribute('aria-hidden', 'true');
+      shown.after(el('span', 'visually-hidden pf-ig__said', shown.textContent));
+    });
+
+    // The first time each comes into view, the figures count up and the
+    // bars grow. Until then the styles hold them (html.pf-js .pf-ig:not(...)),
+    // so the page never shows them whole first.
     const chart = q('.pf-ig__chart');
-    if (!reduced() && 'IntersectionObserver' in window) {
-      const box = chart.getBoundingClientRect();
-      if (box.top > window.innerHeight || box.bottom < 0) {
-        chart.classList.add('is-waiting');
-        const observer = new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            chart.classList.remove('is-waiting');
-            observer.disconnect();
-          }
-        }, { threshold: 0.3 });
-        observer.observe(chart);
+    const figures = q('.pf-ig__figures');
+    const zero = () => root.querySelectorAll('.pf-ig__number').forEach((shown) => {
+      if (shown.textContent !== '–') {
+        shown.textContent = '0';
       }
+    });
+    const reveal = (node) => {
+      if (node === figures) {
+        root.classList.add('is-counted');
+        stats('zero');
+      }
+      else {
+        chart.classList.add('is-shown');
+      }
+    };
+    if (reduced() || !('IntersectionObserver' in window)) {
+      stats();
+      root.classList.add('is-counted');
+      chart.classList.add('is-shown');
+    }
+    else {
+      zero();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            reveal(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      observer.observe(figures);
+      observer.observe(chart);
     }
   }
 

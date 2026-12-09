@@ -1916,6 +1916,8 @@ HTML),
 <li>[accessibility] The bars are one stop for the keyboard, with the arrow keys moving between periods, and each says its figure to screen readers. A period a figure only partly covers is hatched and marked in the table, not only colored.</li>
 <li>[staff] Two years of history came from Meta Business Suite’s exports and are loaded with a script; a nightly pull from Meta can add each new day the same way.</li>
 <li>[staff] The style guide’s Charts plate shows the report from six made-up months.</li>
+<li>[design] On Instagram Statistics, each change since the period before is now colored, green going up and rose going down, with an arrow, so a good month stands out at a glance. The colors read clearly on every reading color, light and dark.</li>
+<li>[design] The period’s figures count up from zero when the page opens and roll to the new numbers when another period is picked, and the bars grow from the baseline the first time the chart is seen. Screen readers hear each figure whole, and none of it moves with motion reduced.</li>
 </ul>
 HTML),
 ]);

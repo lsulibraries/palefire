@@ -26,6 +26,11 @@ $pf-ig-ease: $pf-swup-ease-in;
   --pf-ig-muted: var(--pf-guide-muted, var(--bs-secondary-color));
   --pf-ig-rule: #{$pf-hairline};
   --pf-ig-page: var(--bs-body-bg);
+  // A change up or down: 4.5:1 and over on every light reading color
+  // (#257047 4.89, #a8323f 5.34) and every dark one (#6fcf97 6.92,
+  // #f28b93 5.57). The sign and arrow say it too.
+  --pf-ig-up: #257047;
+  --pf-ig-down: #a8323f;
   display: grid;
   gap: 2.5rem;
   max-width: 60rem;
@@ -35,6 +40,8 @@ $pf-ig-ease: $pf-swup-ease-in;
 
 html.pf-reading-dark .pf-ig {
   --pf-ig-bar: #5b91df;
+  --pf-ig-up: #6fcf97;
+  --pf-ig-down: #f28b93;
 }
 
 .pf-ig-empty {
@@ -197,6 +204,24 @@ html.pf-reading-dark .pf-ig {
   line-height: 1.4;
   color: var(--pf-ig-muted);
   font-variant-numeric: tabular-nums;
+}
+
+// The change itself, in the accent of its way: up green, down rose.
+.pf-ig__delta {
+  font-weight: 600;
+  color: var(--pf-ig-ink);
+
+  &.is-up {
+    color: var(--pf-ig-up);
+  }
+
+  &.is-down {
+    color: var(--pf-ig-down);
+  }
+}
+
+.pf-ig__arrow {
+  margin-inline-end: .15em;
 }
 
 // Chart ----------------------------------------------------------------------
@@ -417,8 +442,28 @@ html.pf-reading-dark .pf-ig {
     transition: height .6s $pf-ig-ease calc(var(--pf-ig-i, 0) * 18ms), opacity .3s ease, transform .8s $pf-ig-ease calc(var(--pf-ig-i, 0) * 25ms), background-color .3s ease;
   }
 
-  .pf-ig__chart.is-waiting .pf-ig__bar {
+  // Held until each first comes into view (js/instagram-report.js): the
+  // figures out of sight, the bars flat. Should the script never run, they
+  // show after 3s anyway.
+  html.pf-js .pf-ig:not(.is-counted) .pf-ig__number {
+    opacity: 0;
+    animation: pf-ig-show 0s 3s forwards;
+  }
+
+  html.pf-js .pf-ig__chart:not(.is-shown) .pf-ig__bar {
     transform: scaleY(0);
+    animation: pf-ig-show 0s 3s forwards;
+  }
+
+  .pf-ig__number {
+    transition: opacity .4s ease;
+  }
+}
+
+@keyframes pf-ig-show {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
