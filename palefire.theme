@@ -4282,6 +4282,155 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
 }
 
 /**
+ * One drawer of the Collections cabinet (Yours to Explore on /v2/special),
+ * from a row's "cabinet" in data/special-ledger.json, or NULL when none of
+ * its photos can be found.
+ *
+ * - stats: value, label (the four figures).
+ * - photos: the first leads the drawer. A src of public:// is a file on the
+ *   site (the Louisiana Digital Library masters under
+ *   public://special/collections, the exhibitions' pictures), shown through
+ *   exhibit_640 (src) and exhibit_1280 (full, the viewer's) and, in the
+ *   closed row's strip, pf_staff_thumb (thumb, 192px square); any other src
+ *   is a file in the theme (the Gumbo crops), shown as it is. A photo whose
+ *   file is missing is left out. width, height: the file's, for the ratio;
+ *   w_src, w_full: the widths the srcset offers. title, caption, focus (an
+ *   object-position for a picture taller than wide, or '').
+ * - chart: kind, label, note and rows, drawn in one unit:
+ *   - strip (shares of one whole): label, value, share ("69", "<1"), weight
+ *     (its flex), tone (1 for the largest, down by tenths).
+ *   - rank (counts that are not one whole): label, value, width (% of the
+ *     largest).
+ *   - span (years): label, online, said ("1897 to 1913, 2009") and spans
+ *     (left, width: % of 1830 to 2030); ticks: year, left.
+ * - parts: title, text.
+ */
+function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
+  static $styles = NULL;
+  if ($styles === NULL) {
+    $styles = \Drupal::entityTypeManager()->getStorage('image_style')->loadMultiple(['exhibit_640', 'exhibit_1280', 'pf_staff_thumb']);
+  }
+  foreach ($styles as $style) {
+    $cache->addCacheableDependency($style);
+  }
+  $urls = \Drupal::service('file_url_generator');
+  $theme_path = \Drupal::service('extension.list.theme')->getPath('palefire');
+  $text = static fn ($value): string => trim((string) $value);
+
+  $photos = [];
+  foreach ($cabinet['photos'] ?? [] as $photo) {
+    $src = $text($photo['src'] ?? '');
+    if ($src === '') {
+      continue;
+    }
+    if (str_starts_with($src, 'public://')) {
+      $image = \Drupal::service('image.factory')->get($src);
+      if (!$image->isValid()) {
+        continue;
+      }
+      $width = (int) $image->getWidth();
+      $height = (int) $image->getHeight();
+      $styled = static fn (string $name): string => isset($styles[$name]) ? $urls->transformRelative($styles[$name]->buildUrl($src)) : $urls->generateString($src);
+      $item = [
+        'src' => $styled('exhibit_640'),
+        'full' => $styled('exhibit_1280'),
+        'thumb' => isset($styles['pf_staff_thumb']) ? $styled('pf_staff_thumb') : $styled('exhibit_640'),
+        'w_src' => min($width, 640),
+        'w_full' => min($width, 1280),
+      ];
+    }
+    else {
+      $path = $theme_path . '/' . ltrim($src, '/');
+      $size = is_file(DRUPAL_ROOT . '/' . $path) ? @getimagesize(DRUPAL_ROOT . '/' . $path) : FALSE;
+      if (!$size) {
+        continue;
+      }
+      [$width, $height] = $size;
+      $url = base_path() . $path;
+      $item = ['src' => $url, 'full' => $url, 'thumb' => $url, 'w_src' => (int) $width, 'w_full' => (int) $width];
+    }
+    $photos[] = $item + [
+      'width' => (int) $width,
+      'height' => (int) $height,
+      'title' => $text($photo['title'] ?? ''),
+      'caption' => $text($photo['caption'] ?? ''),
+      'focus' => preg_match('/^\d{1,3}% \d{1,3}%$/', $text($photo['focus'] ?? '')) ? $text($photo['focus']) : '',
+    ];
+  }
+  if (!$photos) {
+    return NULL;
+  }
+
+  $number = static fn ($value): string => number_format((float) $value);
+  $chart = NULL;
+  $source = $cabinet['chart'] ?? NULL;
+  $kind = is_array($source) ? ($source['kind'] ?? '') : '';
+  $rows = is_array($source) && is_array($source['rows'] ?? NULL) ? $source['rows'] : [];
+  if ($rows && in_array($kind, ['strip', 'rank', 'span'], TRUE)) {
+    $chart = ['kind' => $kind, 'label' => $text($source['label'] ?? ''), 'note' => $text($source['note'] ?? ''), 'rows' => [], 'ticks' => []];
+    if ($kind === 'span') {
+      $from = 1830;
+      $to = 2030;
+      $at = static fn (int $year): float => round(($year - $from) / ($to - $from) * 100, 2);
+      foreach ($rows as $row) {
+        $spans = [];
+        $said = [];
+        foreach ($row['spans'] ?? [] as $span) {
+          [$start, $end] = array_map('intval', array_pad((array) $span, 2, 0));
+          if ($start < $from || $end < $start || $end > $to) {
+            continue;
+          }
+          $spans[] = ['left' => $at($start), 'width' => max(.6, round($at($end + 1) - $at($start), 2))];
+          $said[] = $start === $end ? (string) $start : $start . ' to ' . $end;
+        }
+        if ($spans) {
+          $chart['rows'][] = ['label' => $text($row['label'] ?? ''), 'online' => !empty($row['online']), 'spans' => $spans, 'said' => implode(', ', $said)];
+        }
+      }
+      foreach ([1850, 1900, 1950, 2000] as $year) {
+        $chart['ticks'][] = ['year' => $year, 'left' => $at($year)];
+      }
+    }
+    else {
+      $values = array_map(static fn ($row): float => (float) ($row[1] ?? 0), $rows);
+      $total = array_sum($values);
+      $largest = max($values);
+      foreach ($rows as $i => $row) {
+        $value = $values[$i];
+        if ($value <= 0) {
+          continue;
+        }
+        $share = $total > 0 ? (int) round($value / $total * 100) : 0;
+        $chart['rows'][] = [
+          'label' => $text($row[0] ?? ''),
+          'value' => $number($value),
+          'share' => $share > 0 ? (string) $share : '<1',
+          'weight' => $value,
+          'tone' => max(.2, round(1 - $i * .1, 2)),
+          'width' => $largest > 0 ? round($value / $largest * 100, 1) : 0,
+        ];
+      }
+    }
+    if (!$chart['rows']) {
+      $chart = NULL;
+    }
+  }
+
+  $pairs = static fn (array $list, string $a, string $b): array => array_values(array_filter(array_map(
+    static fn ($pair): array => [$a => trim((string) ($pair[0] ?? '')), $b => trim((string) ($pair[1] ?? ''))],
+    $list,
+  ), static fn (array $pair): bool => $pair[$a] !== ''));
+
+  return [
+    'stats' => $pairs($cabinet['stats'] ?? [], 'value', 'label'),
+    'photos' => $photos,
+    'chart' => $chart,
+    'parts' => $pairs($cabinet['parts'] ?? [], 'title', 'text'),
+    'link' => $text($cabinet['link'] ?? ''),
+  ];
+}
+
+/**
  * The program year from the data file's lanes, for the template.
  *
  * Each lane: label, said (one sentence for screen readers, as the drawing
@@ -4595,6 +4744,23 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
       $variables['figures'] = TRUE;
     }
     $variables['spread'] = $variables['figures'] && $variables['backdrops'];
+    // The Collections cabinet (Yours to Explore): when every row has a
+    // cabinet in the file (_palefire_cabinet()), the ledger is drawn as one
+    // drawer per row (includes/collections-cabinet.html.twig) instead of
+    // the spread: closed, a strip of its photos and its figure; open, its
+    // photos, four figures, one chart and its parts, on its lead photo
+    // faded. A row whose photos are all missing keeps the spread.
+    $variables['cabinet'] = (bool) $variables['tiles'];
+    foreach ($variables['tiles'] as $i => $tile) {
+      $row = $ledger['rows'][_palefire_ledger_key($tile['url'])] ?? NULL;
+      $built = is_array($row['cabinet'] ?? NULL) ? _palefire_cabinet($row['cabinet'], $cache) : NULL;
+      $variables['tiles'][$i]['cabinet'] = $built;
+      $variables['cabinet'] = $variables['cabinet'] && $built !== NULL;
+    }
+    if ($variables['cabinet']) {
+      $variables['spread'] = FALSE;
+      $variables['cabinet_id'] = 'pf-cabinet-' . $paragraph->id();
+    }
     // The spread's footnote, which an asterisk on the section's heading
     // points to (off-campus storage: not all of it is at Hill).
     $variables['footnote'] = $variables['spread'] ? trim((string) ($ledger['footnote'] ?? '')) : '';

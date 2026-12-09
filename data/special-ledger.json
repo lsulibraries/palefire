@@ -1,24 +1,182 @@
 {
-  "_about": "Figures and short notes for ledger rows (Yours to Explore), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path; a title names a row or program column on this page only (shorter, or fuller), keeping the anchor its page title gave it; moved maps a path a row now links to (a guide that took a page's place) to the key its wording is under. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive (a third value, continues, on a span ending in December draws an arrowhead: it runs on into the next year; continued, on a span starting in January, notches its start: it came in from the year before); pins are month-day (MM-DD, a line on that day) or a month alone (MM, the whole month outlined, for a date still to be announced). Ships with the theme: a change shows after drush cr.",
+  "_about": "Figures and short notes for ledger rows (Yours to Explore), and the program columns and program year (Time in the Archive) on /v2/special. Keyed by each row's page path; a title names a row or program column on this page only (shorter, or fuller), keeping the anchor its page title gave it; moved maps a path a row now links to (a guide that took a page's place) to the key its wording is under. A row listed under rows gets a figure, its unit and this note in place of its trimmed intro. A ledger whose every row is under programs is drawn as program columns. Year lanes: months 1-12, spans inclusive (a third value, continues, on a span ending in December draws an arrowhead: it runs on into the next year; continued, on a span starting in January, notches its start: it came in from the year before); pins are month-day (MM-DD, a line on that day) or a month alone (MM, the whole month outlined, for a date still to be announced). A row with a cabinet (all four on Yours to Explore) draws the ledger as the Collections cabinet: one drawer per row, opening to its photos (the first leads; src is a public:// file shown through the exhibit_640 and exhibit_1280 image styles, or a path in the theme), four figures (stats), one chart in one unit (strip: shares of one whole; rank: counts that are not one whole; span: the years each row covers, online ones in gold) and its parts. Recount the figures with docs/analytics/collection-figures.md. Ships with the theme: a change shows after drush cr.",
   "rows": {
     "/v2/oralhistory": {
       "title": "T. Harry Williams Center for Oral History",
       "figure": "750+",
       "unit": "recorded interviews",
-      "note": "Louisiana’s largest oral history archive, and one of the largest in the South."
+      "note": "Louisiana’s largest oral history archive, and one of the largest in the South.",
+      "cabinet": {
+        "link": "Visit the Williams Center",
+        "stats": [
+          ["750+","recorded interviews"],
+          ["36","series"],
+          ["123","in University History, the largest"],
+          ["Online","many in the Louisiana Digital Library"]
+        ],
+        "chart": {
+          "kind": "rank",
+          "label": "Largest series, by interviews",
+          "note": "Eight of the 36 series on the Oral History page, December 2026.",
+          "rows": [
+            ["University History",123],
+            ["McKinley High School",99],
+            ["Americans in Vietnam",60],
+            ["British Voices from South Asia",57],
+            ["Mossville History Project",54],
+            ["Gillis Long Series",32],
+            ["Women in Louisiana’s Environmental Movement",29],
+            ["272 Slaves: Louisiana and Georgetown",25]
+          ]
+        },
+        "parts": [
+          ["Listen online","Many interviews in the Louisiana Digital Library, most with a PDF abstract."],
+          ["Order a copy","Recordings and transcripts, ordered like any Special Collections copy."],
+          ["Record your own","Workshops, and help to start an oral history project."],
+          ["What Endures","The center’s podcast."]
+        ],
+        "photos": [
+          {"src":"public://exhibitions/cooperative-extension/public-04.jpg","title":"The Train of Champions, 1949","caption":"Groups at Colfax board the LSU Agriculture Train of Champions. From Cooperative Extension at LSU, 2014."},
+          {"src":"public://exhibitions/woven/gladys-clark-with-towels.jpg","title":"Gladys Clark with handwoven towels, about 1980","caption":"From Woven Louisiana History, 2024.","focus":"50% 25%"},
+          {"src":"public://exhibitions/georgetown-272/dsc00739.jpg","title":"Healy Hall, Georgetown University","caption":"From Connecting Maryland’s Past to Louisiana’s Present: The Georgetown 272, 2018."},
+          {"src":"public://exhibitions/mossville/mossville1932.jpg","title":"Map of Mossville, 1932","caption":"From the Mossville History Project, 2017."},
+          {"src":"public://exhibitions/tiger-stadium/1944team01.jpg","title":"The 1944 team in action","caption":"From Saturday Night in Tiger Stadium."}
+        ]
+      }
     },
     "/v2/special/llmvc": {
       "figure": "250,000+",
       "unit": "photographs",
-      "note": "Papers of families, plantations, merchants and politicians, with maps, newspapers and sheet music."
+      "note": "Papers of families, plantations, merchants and politicians, with maps, newspapers and sheet music.",
+      "cabinet": {
+        "stats": [
+          ["5,000+","manuscript groups"],
+          ["10 million+","manuscript items"],
+          ["250,000+","photographs"],
+          ["50,000+","books, maps, newspapers and other printed items"]
+        ],
+        "chart": {
+          "kind": "strip",
+          "label": "Catalog records, by type",
+          "note": "Shares of the library catalog’s LLMVC records, December 2026. Photographs and most manuscript items have no record of their own, so they aren’t in this count.",
+          "rows": [
+            ["Books",46675],
+            ["Print journals",8023],
+            ["Manuscript groups",6367],
+            ["Microform",3517],
+            ["Maps",1551],
+            ["Audio-visual",883],
+            ["Newspaper titles",476],
+            ["Sheet music",289],
+            ["Other",223]
+          ]
+        },
+        "parts": [
+          ["Manuscripts","Families, plantations, merchants and banks, from Memphis to New Orleans; strongest for Natchez, St. Francisville, Baton Rouge and New Orleans."],
+          ["Photographs","Dating back to a daguerreotype from around 1845, with the work of the Norman, Lytle, Mugnier, Winans and Donn Young studios."],
+          ["Political papers","Huey and Russell Long, Senators J. Bennett Johnston and John Breaux."],
+          ["Books, maps and sheet music","The 17th century to today."],
+          ["Louisiana newspapers","Collected since the 1930s, parish by parish."]
+        ],
+        "photos": [
+          {"src":"public://special/collections/llmvc-mugnier-natchez.jpg","title":"The steamboat Natchez","caption":"George François Mugnier, at a New Orleans landing. Mugnier New Orleans Scenes."},
+          {"src":"public://special/collections/llmvc-delisle-map.jpg","title":"Carte de la Louisiane, 1718","caption":"Guillaume de L’Isle, hand colored. Maps of Louisiana Collection."},
+          {"src":"public://special/collections/llmvc-winans-capitol.jpg","title":"The State Capitol from the air, 1947","caption":"Fonville Winans. Fonville Winans Collection."},
+          {"src":"public://special/collections/llmvc-long-platform.jpg","title":"Inauguration Day, 1928","caption":"Huey P. Long and others on the platform, Baton Rouge. Huey P. Long Photograph Album."},
+          {"src":"public://special/collections/llmvc-cox-letter.jpg","title":"A cotton factor’s letter, 1824","caption":"Nathaniel Cox to Daniel Turnbull. Bowman-Turnbull Family Papers.","focus":"50% 25%"}
+        ]
+      }
     },
     "/v2/special/bookcollections": {
       "figure": "150,000+",
       "unit": "books, five centuries",
-      "note": "Rare books for study and teaching, from ancient history to present-day Louisiana."
+      "note": "Rare books for study and teaching, from ancient history to present-day Louisiana.",
+      "cabinet": {
+        "stats": [
+          ["150,000+","books"],
+          ["25,000+","titles in the Rare Book Collection"],
+          ["15th c.","the earliest printed books"],
+          ["30,000+","books in the Laughlin Collection"]
+        ],
+        "chart": {
+          "kind": "rank",
+          "label": "Catalog records, by named collection",
+          "note": "Records, not volumes: one record can stand for many books, and comic books are often recorded by series. Five more named collections hold 242 to 727 records each: Wyatt Houston Day poetry, Madden Civil War fiction, Carriere poker and Hoyle, Rhoades crayfish, Gladney chess. December 2026.",
+          "rows": [
+            ["Laughlin",34432],
+            ["Rare Book Collection",27766],
+            ["Codrescu outsider literature",5883],
+            ["McIlhenny natural history",3487],
+            ["Mann Sherlock Holmes",2638],
+            ["Jones Lincoln",1874],
+            ["Bowlus comic books",1052],
+            ["Williamson Civil War, young people",984]
+          ]
+        },
+        "parts": [
+          ["Rare Book Collection","Incunables, Shakespeare’s Second Folio (1632), the Kelmscott Chaucer, the Description de l’Égypte."],
+          ["E. A. McIlhenny Natural History","Audubon’s double elephant folio and original drawings; Catesby, Gould, Lear; Margaret Stones."],
+          ["Wyatt Houston Day Collection","800+ items of poetry by African Americans, from Phillis Wheatley to the Harlem Renaissance."],
+          ["Laughlin Collection","30,000+ items from Clarence John Laughlin’s library: science fiction, surrealism, the occult."],
+          ["And more","7,000+ comic books, Sherlock Holmes, chess, poker, Lincoln and four centuries of crayfish."]
+        ],
+        "photos": [
+          {"src":"public://special/collections/books-audubon-flamingo.jpg","title":"American Flamingo","caption":"John James Audubon, uncolored proof. Birds of America.","focus":"50% 25%"},
+          {"src":"public://special/collections/books-audubon-crane.jpg","title":"Whooping Crane, 1840–1844","caption":"Audubon, pen and ink over pencil, for the first octavo edition.","focus":"50% 25%"},
+          {"src":"public://special/collections/books-codex-aureus.jpg","title":"Codex Aureus, 8th century","caption":"Canon tables from a British Gospel book, in facsimile.","focus":"50% 25%"},
+          {"src":"public://special/collections/books-ajedrez.jpg","title":"Libro del ajedrez, 1284","caption":"Chess in a tent, from Alfonso X’s book of games, in facsimile.","focus":"50% 25%"},
+          {"src":"public://special/collections/books-stones-iris.jpg","title":"Virginia Iris","caption":"Margaret Stones, watercolor. Native Flora of Louisiana.","focus":"50% 25%"}
+        ]
+      }
     },
     "/v2/special/universityarchives": {
-      "note": "The history of LSU, told by its own records, from its offices to the Reveille."
+      "figure": "2,559",
+      "unit": "issues of The Reveille, online",
+      "note": "The history of LSU, told by its own records, from its offices to the Reveille.",
+      "cabinet": {
+        "stats": [
+          ["2,559","issues of The Reveille online, from 1897"],
+          ["123","Gumbo yearbooks online, 1900 to 2025"],
+          ["16","record groups with finding aids online"],
+          ["11.25","linear feet of LSU photographs, 1862 to 1997"]
+        ],
+        "chart": {
+          "kind": "span",
+          "label": "Years the records cover",
+          "note": "Record groups with finding aids online, and what is online of the Reveille and the Gumbo (in gold). The Reveille online covers three runs; issues since 2009 are on Issuu.",
+          "rows": [
+            {"label":"The Reveille, online","spans":[[1897,1913],[1959,1975],[2009,2009]],"online":true},
+            {"label":"The Gumbo, online","spans":[[1900,2025]],"online":true},
+            {"label":"Office of the Chancellor","spans":[[1835,2005]]},
+            {"label":"Board of Supervisors","spans":[[1854,2012]]},
+            {"label":"Photograph Collection","spans":[[1862,1997]]},
+            {"label":"Cooperative Extension","spans":[[1913,1975]]},
+            {"label":"School of Music","spans":[[1914,1999]]},
+            {"label":"Greek Life","spans":[[1927,1996]]},
+            {"label":"Strategic Communications","spans":[[1930,2017]]},
+            {"label":"Athletic Department","spans":[[1937,2000]]},
+            {"label":"Reaccreditation","spans":[[1939,2006]]},
+            {"label":"Academic Affairs","spans":[[1951,2005]]},
+            {"label":"International Students","spans":[[1956,1996]]},
+            {"label":"Museum of Art","spans":[[1957,2001]]},
+            {"label":"Veterinary Medicine","spans":[[1966,1989]]},
+            {"label":"Information Systems","spans":[[1978,1991]]}
+          ]
+        },
+        "parts": [
+          ["Office records","Correspondence and subject files of deans, directors and chairs."],
+          ["Minutes and reports","Departments and committees, self-studies, accreditation reports."],
+          ["Publications","Newsletters, annual reports, The Reveille and the Gumbo."],
+          ["LSU Photograph Collection","The campus and its people."]
+        ],
+        "photos": [
+          {"src":"public://2022-11/02221913masthead_s.jpg","title":"The Reveille, 1913","caption":"The student newspaper’s front page, with Louisiana’s varsity basketball squad."},
+          {"src":"images/collections/arch-gumbo-pourciau.webp","title":"Kerry Pourciau, 1973","caption":"President of the Student Government Association. The Gumbo, LSU’s yearbook, 1973, page 75.","focus":"50% 25%"},
+          {"src":"images/collections/arch-gumbo-harambe.webp","title":"Members of Harambe, 1973","caption":"On outdoor steps. The Gumbo, 1973, page 195.","focus":"50% 25%"},
+          {"src":"images/collections/arch-gumbo-aka.webp","title":"Alpha Kappa Alpha, 1973","caption":"Members on a playground climbing dome. The Gumbo, 1973, page 408."},
+          {"src":"images/collections/arch-gumbo-1965.webp","title":"Junior Division of 1965","caption":"Rows of student portraits. The Gumbo, 1965, page 418."}
+        ]
+      }
     }
   },
   "moved": {

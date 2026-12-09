@@ -6,6 +6,11 @@
  * arrows step through the rest of its group. Exhibitions do this in
  * js/exhibition.js, which a guide doesn't load.
  *
+ * A list marked data-pf-gallery="exhibit" (the Collections cabinet's
+ * drawers, includes/collections-cabinet.html.twig) opens on the exhibitions'
+ * stage instead (kind 'exhibit', .is-staged): each link's data-title as the
+ * title and its data-caption as the label.
+ *
  * Without the script, or with a modifier key, the link opens the picture's
  * largest version.
  */
@@ -59,12 +64,20 @@
     const caption = figure ? figure.querySelector(':scope > figcaption') : null;
     view.dialog.removeAttribute('aria-labelledby');
     view.dialog.setAttribute('aria-label', Drupal.t('Image viewer'));
-    view.title.hidden = true;
-    view.label.replaceChildren(...(caption ? Array.from(caption.cloneNode(true).childNodes) : []));
-    view.label.hidden = !caption;
+    if (state.staged && link.dataset.title) {
+      view.title.textContent = link.dataset.title;
+      view.title.hidden = false;
+      view.label.textContent = link.dataset.caption || '';
+      view.label.hidden = !link.dataset.caption;
+    }
+    else {
+      view.title.hidden = true;
+      view.label.replaceChildren(...(caption ? Array.from(caption.cloneNode(true).childNodes) : []));
+      view.label.hidden = !caption;
+    }
     view.body.replaceChildren();
     view.count.textContent = n > 1 ? Drupal.t('Image @n of @total', { '@n': state.index + 1, '@total': n }) : '';
-    viewer.sync({ steps: n, bare: !caption && n < 2 });
+    viewer.sync({ steps: n, bare: !state.staged && !caption && n < 2 });
   }
 
   const handler = {
@@ -84,8 +97,9 @@
     state = {
       links: Array.from(group.querySelectorAll('a[data-pf-lightbox]')),
       index: 0,
+      staged: group.dataset.pfGallery === 'exhibit',
     };
-    viewer.show(handler, () => fill(state.links.indexOf(link)), { from: link.querySelector('img') });
+    viewer.show(handler, () => fill(state.links.indexOf(link)), { from: link.querySelector('img'), kind: state.staged ? 'exhibit' : '' });
   }
 
   Drupal.behaviors.palefireGuideGallery = {

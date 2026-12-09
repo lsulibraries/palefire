@@ -1,0 +1,649 @@
+// The Collections cabinet (Yours to Explore on /v2/special) ------------------
+// includes/collections-cabinet.html.twig. A drawer per collection on the
+// page's grid: the centered 1280px column in 16 columns with one gutter
+// (--pf-grid-gutter, as the landing and the Exhibitions bands). From 64rem of
+// room, the grid's four-column switch, the drawers; under it, a plain menu
+// of links to each collection's page. Colors come from the section's
+// swatch, so it reads on every reading theme. No script: the drawers are
+// <details> sharing a name, the plate follows :has([open]), and the photos
+// open in the viewer through js/guide-gallery.js.
+
+// The largest number of drawers the plate's layers are matched to.
+$pf-cabinet-most: 8;
+
+.pf-tiles--cabinet {
+  --pf-cabinet-gut: var(--pf-grid-gutter, clamp(1.25rem, 2.25vw, 2rem));
+  --pf-cabinet-accent: var(--pf-ui-gold, var(--pf-g-accent, currentColor));
+  --pf-cabinet-muted: var(--pf-section-muted, var(--bs-secondary-color));
+  --pf-cabinet-heading: var(--bs-heading-color, var(--pf-section-fg, var(--bs-body-color)));
+  --pf-cabinet-mono: var(--pf-toc-font, 'Consolas', 'Monaco', monospace);
+  --pf-cabinet-ease: #{$pf-exhibit-ease};
+  interpolate-size: allow-keywords;
+}
+
+// The plate: the open drawer's lead photo behind the whole section, out to
+// the screen's edges, under washes of the section's own color (as the
+// spread's and Off the Walls, Online's plates), so the text keeps its
+// contrast whatever the photo. The section is its frame: nothing between
+// is positioned (the frame below is the container, not this). A layer
+// shows (display) only while its drawer is open, so no photo loads before
+// then; it fades in from @starting-style and out with allow-discrete.
+.pf-section:has(.pf-tiles--cabinet) {
+  position: relative;
+  isolation: isolate;
+}
+
+.pf-cabinet__plate {
+  --pf-cabinet-plate-bg: var(--pf-section-bg, var(--bs-body-bg));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--pf-cabinet-plate-bg), transparent 14%, transparent 80%, var(--pf-cabinet-plate-bg)),
+      color-mix(in srgb, var(--pf-cabinet-plate-bg) 80%, transparent);
+    content: "";
+  }
+}
+
+.pf-cabinet .pf-cabinet__plate-img {
+  position: absolute;
+  inset: -3%;
+  display: none;
+  width: 106%;
+  max-width: none;
+  height: 106%;
+  object-fit: cover;
+  opacity: 0;
+  filter: blur(18px) saturate(.7);
+  transition: opacity .9s ease, display .9s allow-discrete;
+}
+
+@for $i from 1 through $pf-cabinet-most {
+  .pf-cabinet:has(.pf-cabinet__drawer:nth-child(#{$i})[open]) .pf-cabinet__plate-img:nth-child(#{$i}) {
+    display: block;
+    opacity: .38;
+
+    @starting-style { opacity: 0; }
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .pf-cabinet__plate { display: none; }
+}
+
+html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
+
+.pf-cabinet__frame {
+  container: pf-cabinet / inline-size;
+}
+
+// Narrow: the menu ------------------------------------------------------------
+
+.pf-cabinet__menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid $pf-hairline;
+}
+
+.pf-cabinet__menu-item { border-top: 1px solid $pf-hairline; }
+
+.pf-cabinet__link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1.25rem;
+  gap: .375rem;
+  align-items: start;
+  padding: 1rem 0;
+  color: var(--pf-cabinet-heading);
+  text-decoration: none;
+}
+
+.pf-cabinet__no {
+  font: 700 var(--pf-mono-label, .75rem)/2 var(--pf-cabinet-mono);
+  letter-spacing: .1em;
+  color: var(--pf-cabinet-muted);
+}
+
+.pf-cabinet__link-name {
+  display: block;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  transition: color $pf-hover-out ease;
+}
+
+.pf-cabinet__link-figure {
+  display: block;
+  margin-top: .25rem;
+  font-size: .8125rem;
+  color: var(--pf-cabinet-muted);
+}
+
+.pf-cabinet__arrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: .25rem;
+  color: var(--pf-cabinet-muted);
+  transition: transform .3s var(--pf-cabinet-ease), color $pf-hover-out ease;
+}
+
+.pf-cabinet__link:is(:hover, :focus-visible) {
+  .pf-cabinet__link-name { color: var(--pf-cabinet-accent); transition: none; }
+  .pf-cabinet__arrow { color: currentColor; transform: translateX(.25rem); }
+}
+
+.pf-cabinet__drawers { display: none; }
+
+@container pf-cabinet (width >= 64rem) {
+  .pf-cabinet__menu { display: none; }
+  .pf-cabinet__drawers { display: block; border-bottom: 1px solid $pf-hairline; }
+}
+
+// Wide: the drawers -----------------------------------------------------------
+
+// A <details> carries a border all round elsewhere: only the rule above.
+.pf-cabinet .pf-cabinet__drawer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid $pf-hairline;
+  border-radius: 0;
+
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size .6s var(--pf-cabinet-ease), content-visibility .6s allow-discrete;
+  }
+
+  &[open]::details-content { block-size: auto; }
+}
+
+// The closed row: name 6 columns, the strip 4, the figure 2, its unit 3, the
+// sign 1.
+.pf-cabinet__row {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  column-gap: var(--pf-cabinet-gut);
+  align-items: center;
+  min-height: 6.5rem;
+  padding: 1.25rem 0;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker { display: none; }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+.pf-cabinet .pf-cabinet__name {
+  grid-column: 1 / span 6;
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + .8cqi, 1.75rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--pf-cabinet-heading);
+  text-wrap: balance;
+  transition: color $pf-hover-out ease;
+}
+
+.pf-cabinet__row:hover .pf-cabinet__name,
+.pf-cabinet__drawer[open] .pf-cabinet__name {
+  color: var(--pf-cabinet-accent);
+  transition: none;
+}
+
+.pf-cabinet__strip {
+  grid-column: 7 / span 4;
+  display: flex;
+  gap: .375rem;
+  overflow: hidden;
+  transition: opacity .4s ease;
+
+  img {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+}
+
+.pf-cabinet__drawer[open] .pf-cabinet__strip { opacity: 0; }
+
+.pf-cabinet__figure {
+  grid-column: 11 / span 2;
+  font-size: clamp(1.5rem, 1.1rem + 1cqi, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  line-height: 1.1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pf-cabinet__unit {
+  grid-column: 13 / span 3;
+  font-size: .8125rem;
+  line-height: 1.35;
+  color: var(--pf-cabinet-muted);
+}
+
+// The plus, turning to a minus as the drawer opens.
+.pf-cabinet__sign {
+  position: relative;
+  grid-column: 16;
+  justify-self: end;
+  width: 1.5rem;
+  height: 1.5rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    margin-top: -.75px;
+    background: currentColor;
+    content: "";
+    transition: transform .45s var(--pf-cabinet-ease);
+  }
+
+  &::after { transform: rotate(90deg); }
+}
+
+.pf-cabinet__drawer[open] .pf-cabinet__sign::after { transform: rotate(0deg); }
+
+@container pf-cabinet (width < 80rem) {
+  .pf-cabinet__strip img:nth-child(n + 4) { display: none; }
+}
+
+// The open drawer: three bands on the same 16 columns, each a little taller
+// than a row, ruled apart.
+.pf-cabinet__body { padding-bottom: clamp(1.5rem, 3cqi, 2.5rem); }
+
+.pf-cabinet__band {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 1.5rem var(--pf-cabinet-gut);
+  align-items: start;
+  padding-block: clamp(2rem, 4cqi, 3.5rem);
+
+  & + & { border-top: 1px solid $pf-hairline; }
+
+  &:first-child { padding-top: clamp(.75rem, 1.5cqi, 1.25rem); }
+}
+
+// Band 1: the lead photo 6 columns, the note and figures 10.
+.pf-cabinet__lead {
+  grid-column: 1 / span 6;
+  margin: 0;
+
+  .pf-cabinet__photo { aspect-ratio: 3 / 2; }
+}
+
+.pf-cabinet__intro { grid-column: 7 / span 10; }
+
+.pf-cabinet__note {
+  max-width: 40ch;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.1875rem, 1rem + .5cqi, 1.4375rem);
+  line-height: 1.45;
+  color: var(--pf-cabinet-heading);
+}
+
+// The figures: two by two, each on its own 5 columns.
+.pf-cabinet__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--pf-cabinet-gut);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: .875rem 0 1rem;
+    border-top: 1px solid $pf-hairline;
+  }
+}
+
+.pf-cabinet__value {
+  display: block;
+  font-size: clamp(1.75rem, 1.3rem + 1.2cqi, 2.375rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+.pf-cabinet__label {
+  display: block;
+  margin-top: .25rem;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--pf-cabinet-muted);
+}
+
+// The way on: the drawer's foot, its last 5 columns, a slab as the
+// exhibition carousels' Enter (.pf-exhibit-button--primary, _exhibition.scss),
+// its words at the start and its arrow at the end.
+.pf-cabinet__actions {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  column-gap: var(--pf-cabinet-gut);
+  padding-top: clamp(1rem, 2cqi, 1.5rem);
+  border-top: 1px solid $pf-hairline;
+}
+
+.pf-cabinet .pf-cabinet__go {
+  grid-column: 12 / -1;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+
+  .pf-cabinet__arrow {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0;
+    color: currentColor;
+  }
+}
+
+// Band 2: four photos, a quarter each.
+.pf-cabinet__film {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pf-cabinet-gut);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .pf-cabinet__photo { aspect-ratio: 1; }
+}
+
+.pf-cabinet__lead,
+.pf-cabinet__still,
+.pf-cabinet__chart { margin: 0; }
+
+.pf-cabinet__caption {
+  margin-top: .625rem;
+  font-size: .8125rem;
+  line-height: 1.45;
+  color: var(--pf-cabinet-muted);
+
+  strong { font-weight: 500; color: var(--pf-cabinet-heading); }
+}
+
+// A photo: a link into the viewer, cropped to its frame (a picture taller
+// than wide keeps its top: focus), a little larger on hover, with a
+// corner mark.
+.pf-cabinet__photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+// Two classes: `.pf-section img { height: auto }` outweighs one.
+.pf-cabinet .pf-cabinet__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s var(--pf-cabinet-ease);
+}
+
+.pf-cabinet__photo:hover img { transform: scale(1.03); }
+
+.pf-cabinet__zoom {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: #f8f7f9;
+  background: rgb(24 18 13 / .72);
+  opacity: 0;
+  transform: translateY(.25rem);
+  transition: opacity .3s ease, transform .3s var(--pf-cabinet-ease);
+
+  svg { width: 1rem; height: 1rem; }
+}
+
+.pf-cabinet__photo:is(:hover, :focus-visible) .pf-cabinet__zoom {
+  opacity: 1;
+  transform: none;
+}
+
+// Band 3: the chart and Inside, half and half.
+.pf-cabinet__chart {
+  grid-column: 1 / span 8;
+  margin: 0;
+}
+
+.pf-cabinet__parts { grid-column: 9 / span 8; }
+
+.pf-cabinet .pf-cabinet__heading {
+  margin: 0 0 .75rem;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-cabinet-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--pf-cabinet-muted);
+}
+
+.pf-cabinet__chart-note {
+  max-width: 60ch;
+  margin-top: 1rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: var(--pf-cabinet-muted);
+}
+
+// Strip: shares of one whole. The largest in the accent, the rest in the
+// text color, each a tenth fainter.
+.pf-cabinet__bar {
+  display: flex;
+  gap: 2px;
+  height: .875rem;
+  margin-bottom: .875rem;
+
+  i {
+    min-width: 2px;
+    background: color-mix(in srgb, currentColor calc(var(--pf-cabinet-tone) * 100%), transparent);
+    transform-origin: left;
+  }
+
+  i:first-child { background: var(--pf-cabinet-accent); }
+}
+
+.pf-cabinet__key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13em, 1fr));
+  gap: .25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8125rem;
+  color: var(--pf-cabinet-muted);
+
+  strong { font-weight: 500; color: var(--pf-cabinet-heading); }
+}
+
+.pf-cabinet__swatch {
+  display: inline-block;
+  width: .625rem;
+  height: .625rem;
+  margin-right: .375rem;
+  background: color-mix(in srgb, currentColor calc(var(--pf-cabinet-tone) * 100%), transparent);
+}
+
+.pf-cabinet__key li:first-child .pf-cabinet__swatch { background: var(--pf-cabinet-accent); }
+
+// Rank: counts that are not one whole, each against the largest.
+.pf-cabinet__bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: .5rem 0 .625rem;
+    border-top: 1px solid $pf-hairline;
+  }
+
+  i {
+    position: relative;
+    display: block;
+    height: 3px;
+    margin-top: .375rem;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+
+    &::after {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--pf-cabinet-w);
+      background: var(--pf-cabinet-accent);
+      transform-origin: left;
+      content: "";
+    }
+  }
+}
+
+.pf-cabinet__bar-text {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  font-size: .875rem;
+
+  span:last-child {
+    font-variant-numeric: tabular-nums;
+    color: var(--pf-cabinet-muted);
+  }
+}
+
+// Span: the years each record group covers, on one axis (1830 to 2030);
+// what is online in the accent.
+.pf-cabinet__years {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .75rem;
+  color: var(--pf-cabinet-muted);
+}
+
+.pf-cabinet__year {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+  gap: .75rem;
+  align-items: center;
+  min-height: 1.375rem;
+  line-height: 1.25;
+}
+
+.pf-cabinet__year.is-online .pf-cabinet__year-name { color: var(--pf-cabinet-heading); }
+
+.pf-cabinet__track {
+  position: relative;
+  height: .375rem;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 3px;
+    background: color-mix(in srgb, currentColor 70%, transparent);
+    transform-origin: left;
+  }
+}
+
+.pf-cabinet__year.is-online .pf-cabinet__track i { background: var(--pf-cabinet-accent); }
+
+// The axis's years sit under the tracks' column.
+.pf-cabinet__axis {
+  position: relative;
+  height: 1rem;
+  margin: .375rem 0 0 calc(11em + .75rem);
+  font-size: .6875rem;
+  color: var(--pf-cabinet-muted);
+
+  span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+  }
+}
+
+// Inside: each part's name beside what it holds.
+.pf-cabinet__list {
+  margin: 0;
+
+  div {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: .25rem var(--pf-cabinet-gut);
+    padding: .875rem 0;
+    border-top: 1px solid $pf-hairline;
+  }
+
+  dt {
+    font-weight: 500;
+    color: var(--pf-cabinet-heading);
+  }
+
+  dd {
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.5;
+    color: var(--pf-cabinet-muted);
+  }
+}
+
+// Opening: the bars grow in turn, once per opening.
+@keyframes pf-cabinet-grow {
+  from { transform: scaleX(0); }
+}
+
+.pf-cabinet__drawer[open] {
+  .pf-cabinet__bar i,
+  .pf-cabinet__bars i::after,
+  .pf-cabinet__track i { animation: pf-cabinet-grow .9s var(--pf-cabinet-ease) .2s both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-cabinet *,
+  .pf-cabinet *::before,
+  .pf-cabinet *::after,
+  .pf-cabinet__drawer::details-content {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+html.pf-a11y-motion {
+  .pf-cabinet *,
+  .pf-cabinet *::before,
+  .pf-cabinet *::after,
+  .pf-cabinet__drawer::details-content {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .pf-cabinet__plate,
+  .pf-cabinet__menu { display: none; }
+  .pf-cabinet__drawers { display: block; }
+}

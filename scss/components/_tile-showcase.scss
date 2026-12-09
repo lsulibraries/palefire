@@ -825,7 +825,7 @@ $pf-ledger-break: 40rem;
 }
 
 @include media-breakpoint-up(lg) {
-  .pf-section__inner:has(> .pf-tiles--ledger:not(.pf-tiles--programs, .pf-tiles--spread)) {
+  .pf-section__inner:has(> .pf-tiles--ledger:not(.pf-tiles--programs, .pf-tiles--spread, .pf-tiles--cabinet)) {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: repeat(3, auto) 1fr;

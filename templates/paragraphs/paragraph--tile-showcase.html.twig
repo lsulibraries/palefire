@@ -21,6 +21,10 @@
  * - backdrops: whether any ledger row has a backdrop.
  * - figures: whether any ledger row has its figure and note from
  *   data/special-ledger.json (each tile then has figure and unit).
+ * - cabinet: every ledger row has a cabinet in that file
+ *   (_palefire_cabinet()): one drawer per row
+ *   (includes/collections-cabinet.html.twig), each tile with cabinet;
+ *   cabinet_id, the drawers' shared name. The spread then stays off.
  * - spread: figures and backdrops both: the ledger as a spread (one wide
  *   photo with the chosen row's figure, the rows as an index under it).
  * - programs, year, ask: a ledger whose every row is a program in that
@@ -280,7 +284,7 @@
   {# Scroll-in animation, as on the concept page, once per page load
      (skipped for reduced motion). #}
   {{ attach_library('palefire/tile-reveal') }}
-  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : [])|merge(layout == 'ledger' and programs ? ['pf-tiles--programs'] : [])|merge(layout == 'ledger' and spread and not programs ? ['pf-tiles--spread'] : []) %}
+  {% set tiles_classes = ['pf-tiles', 'pf-tiles--' ~ layout]|merge(whole_covers ? ['pf-tiles--whole'] : [])|merge(layout == 'masonry' ? ['pf-tiles--shelf'] : [])|merge(layout == 'ledger' and programs ? ['pf-tiles--programs'] : [])|merge(layout == 'ledger' and spread and not programs ? ['pf-tiles--spread'] : [])|merge(layout == 'ledger' and cabinet and not programs ? ['pf-tiles--cabinet'] : []) %}
   <div{{ attributes.addClass(tiles_classes) }} data-toc-skip{% if layout == 'masonry' %} data-pf-view="grid" data-pf-count="{{ tiles|length }}"{% endif %}>
     {% if layout == 'index' %}
       <ol class="pf-tiles__list" role="list">
@@ -380,6 +384,10 @@
           <a class="pf-button pf-button--primary pf-button--arrow" href="{{ ask.url }}"{% if ask.external %} target="_blank" rel="noopener"{% endif %}>{{ ask.text }}{% if ask.external %}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span>{% endif %}</a>
         </div>
       {% endif %}
+    {% elseif layout == 'ledger' and cabinet %}
+      {# The Collections cabinet (Yours to Explore): every row has a cabinet
+         in data/special-ledger.json. #}
+      {% include '@palefire/includes/collections-cabinet.html.twig' with { tiles: tiles, cabinet_id: cabinet_id } only %}
     {% elseif layout == 'ledger' and spread %}
       {# The spread (Yours to Explore: rows with figures and photos): one wide
          photo with the chosen row's figure on it, then the rows as an index
