@@ -819,10 +819,15 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   letter-spacing: -.02em;
 }
 
+// The title's second line: half its size, lighter, drawn up to it so the
+// two read as one heading.
 .pf-showcase__subtitle {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.4;
+  margin-top: -.375rem;
+  font-size: clamp(1.25rem, 1rem + .7vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  text-wrap: balance;
   color: var(--pf-exhibit-accent);
 }
 

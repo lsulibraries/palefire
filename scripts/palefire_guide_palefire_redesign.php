@@ -1962,6 +1962,7 @@ HTML),
 <li>[design] In Faculty Fellows the course leads, since the program exists to build new courses: under each fellow’s name, in the accent color, its code and title (“ARCH 5000 · Design Studio”), with the department moved to the small line above the name.</li>
 <li>[design] Pointing at an exhibition’s title no longer draws a line under it: the thin arrow from Enter the exhibition fades in after the last word instead, quieter, and it says where the link goes.</li>
 <li>[design] In Faculty Fellows the Current cohort label is now a ribbon wrapped round the canvas’s edge, its fold tucked behind, and every fellow of the current cohort wears it, not only the first.</li>
+<li>[design] An exhibition’s subtitle is now half the size of its title, set just under it, so the two read as one heading rather than a title and a caption.</li>
 </ul>
 HTML),
 ]);
