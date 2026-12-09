@@ -1949,6 +1949,9 @@ HTML),
 <li>[design] Only the shown exhibition’s picture is on screen now, with no others trailing beside it, and its title opens it, as Enter the exhibition does. The squares only brighten, never grow or slide, and each picture is cropped on its focal point, so a face stays in view.</li>
 <li>[feature] When there are more squares than fit beside the picture, the last one reads “+N, Show all” and opens the rest there. On phones the squares sit under the picture in two rows of seven.</li>
 <li>[design] Faculty Fellows gets the same squares, each showing its course code on the cohort’s color until the fellows have pictures.</li>
+<li>[design] The squares became a list of names, since an exhibition is remembered by its name more than its cover: beside the picture, every exhibition numbered with its title and year, like a gallery’s room list, the one shown marked by its number in gold and a short gold stroke. The rows share the picture’s height, so the list starts and ends with it.</li>
+<li>[feature] When there are more than fit beside the picture, the last row is Show all, which opens the rest below it while the picture keeps its size; on phones the list sits under the picture, six and Show all. The list never scrolls on its own.</li>
+<li>[design] In Faculty Fellows each row is a fellow’s name with the course code in place of the year.</li>
 </ul>
 HTML),
 ]);

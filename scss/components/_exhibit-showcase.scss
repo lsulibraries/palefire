@@ -1001,24 +1001,25 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 }
 
 // The index ---------------------------------------------------------------
-// Every item as a small square, so one in mind is a click away
-// (.pf-showcase__carousel--index: a band of two or more). The rail then
-// shows the shown canvas only (no run-off: each picture once on screen),
-// with the index beside it from 36rem of band, under it on phones in two
-// rows of seven. Beside it, the index is as tall as the canvas; what
-// doesn't fit folds into "+N", which opens the rest there, scrolling
-// (js/exhibit-showcase.js). Squares only brighten (no growing or sliding):
-// covers wait muted, the shown one is in full color over the text-color
-// underline. A fellow without a cover is its course code on the cohort's
-// color (_fellows-band.scss sets --pf-fellows-tone), at full strength
-// (its text keeps over 7:1). Hidden (visibility) until the script is
-// ready, as the arrows are, holding its place.
+// Every item by name, so one in mind is a click away
+// (.pf-showcase__carousel--index: a band of two or more): a numbered list
+// like a gallery's room list, number, title and year (a fellow's course
+// code) on hairlines. The rail then shows the shown canvas only (no
+// run-off: each picture once on screen), the list beside it from 36rem of
+// band, as tall as the canvas (js/exhibit-showcase.js shares its height
+// among the rows, at least 1.625rem each). Past what fits (on phones, seven
+// rows) the last row is Show all, which opens the rest below: the band
+// grows to hold them, the canvas keeps its size. Never a scrollbar of its
+// own. Rows only
+// brighten: the shown one in the text color, its number in the accent,
+// over a 2px accent stroke drawn down its start. Hidden (visibility) until
+// the script is ready, as the arrows are, holding its place.
 .pf-showcase__carousel--index {
   .pf-showcase__stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    column-gap: var(--pf-grid-gutter, 1.5rem);
+    column-gap: clamp(1.5rem, 4cqi, 3rem);
     mask-image: none;
   }
 
@@ -1037,13 +1038,7 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 }
 
 .pf-showcase__index {
-  --pf-showcase-tile-gap: .375rem;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--pf-showcase-tile-gap);
-  align-content: start;
-  max-width: 30rem;
-  margin: 0 0 1.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
   visibility: hidden;
@@ -1054,119 +1049,116 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 
   > li {
     min-width: 0;
+    border-top: 1px solid var(--pf-showcase-line);
   }
 
-  // Open beside the canvas: the rest scroll within its height.
-  &.is-open.is-beside {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--pf-showcase-line) transparent;
+  > li:first-child {
+    border-top: 0;
   }
 }
 
-.pf-showcase__tile,
-.pf-showcase__more {
+.pf-showcase__entry {
   position: relative;
-  display: block;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  align-content: center;
+  column-gap: .625rem;
   width: 100%;
-  aspect-ratio: 1;
-  padding: 0;
-  overflow: hidden;
-  color: var(--pf-showcase-fg);
-  background: var(--pf-showcase-blank);
+  min-height: var(--pf-showcase-row, 2.75rem);
+  padding: .125rem .75rem;
+  color: var(--pf-showcase-muted);
+  text-align: start;
+  background: transparent;
   border: 0;
   border-radius: 0;
   cursor: pointer;
+  transition:
+    color $pf-hover-out ease,
+    background-color $pf-hover-out ease;
 
-  &:focus-visible {
-    outline-offset: 2px;
-  }
-}
-
-.pf-showcase__tile {
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: .5;
-    filter: grayscale(.6);
-    transition:
-      opacity .6s ease,
-      filter .6s ease;
-  }
-
-  // The shown one's underline, in the text color.
-  &::after {
+  // The shown one's stroke, drawn down from the top.
+  &::before {
     content: "";
     position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--pf-showcase-fg);
-    opacity: 0;
-    transition: opacity .5s ease;
+    inset-block: .375rem;
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--pf-exhibit-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .5s $pf-showcase-ease;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
   }
 
   &.is-active {
-    img {
-      opacity: 1;
-      filter: none;
-    }
+    color: var(--pf-showcase-fg);
 
-    &::after {
-      opacity: 1;
+    &::before {
+      transform: scaleY(1);
     }
-  }
-
-  &.is-blank {
-    background:
-      pf-hatch(rgb(255 255 255 / .07)),
-      linear-gradient(160deg, #3b3346, #17141c);
   }
 }
 
 @media (hover: hover) {
-  .pf-showcase__tile:hover img {
-    opacity: .85;
-    filter: grayscale(.15);
-    transition-duration: .3s;
+  .pf-showcase__entry:hover {
+    color: var(--pf-showcase-fg);
+    background: color-mix(in srgb, var(--pf-showcase-fg) 5%, transparent);
+    transition-duration: $pf-hover-in;
   }
 }
 
-.pf-showcase__tile:focus-visible img {
-  opacity: .85;
-  filter: grayscale(.15);
+.pf-showcase__entry:focus-visible {
+  color: var(--pf-showcase-fg);
 }
 
-.pf-showcase__tile--plate {
-  color: #f8f6f1;
-  background: var(--pf-fellows-tone, var(--pf-showcase-blank));
-}
-
-.pf-showcase__tile-code {
-  position: absolute;
-  inset: auto .3125rem .375rem;
-  display: grid;
-  font: 500 .625rem/1.15 var(--pf-exhibit-mono);
-  letter-spacing: .04em;
-  text-align: start;
+.pf-showcase__entry-n,
+.pf-showcase__entry-meta {
+  font: .6875rem/1.2 var(--pf-exhibit-mono);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
   text-transform: uppercase;
-
-  > span {
-    overflow: hidden;
-    text-overflow: clip;
-    white-space: nowrap;
-  }
+  white-space: nowrap;
 }
 
-// "+N": a worded button, so the 9% plate and no line.
+.pf-showcase__entry-n {
+  color: var(--pf-showcase-muted);
+}
+
+.pf-showcase__entry.is-active .pf-showcase__entry-n {
+  color: var(--pf-exhibit-accent);
+}
+
+.pf-showcase__entry-t {
+  overflow: hidden;
+  font-size: .9375rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-showcase__entry.is-active .pf-showcase__entry-t {
+  font-weight: 500;
+}
+
+// Show all: the last row, a worded button, so the 9% plate and no line.
 .pf-showcase__more {
-  display: grid;
-  place-content: center;
-  gap: .125rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--pf-showcase-row, 2.75rem);
+  padding: 0 .75rem;
+  font: .75rem/1 var(--pf-exhibit-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--pf-showcase-fg);
   background: color-mix(in srgb, var(--pf-showcase-fg) 9%, transparent);
-  text-align: center;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
   transition: background-color $pf-hover-out ease;
 
   &:hover {
@@ -1175,40 +1167,30 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   }
 }
 
-.pf-showcase__more-n {
-  font-size: .9375rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.pf-showcase__more-label {
-  font: .625rem/1.2 var(--pf-exhibit-mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-// Open, the last square folds them back: only its word.
-.pf-showcase__more[aria-expanded="true"] .pf-showcase__more-n {
+// Before the script measures: folded at six and Show all.
+.pf-showcase__index.is-folded:not(.is-measured) > li:nth-child(n + 7):not(.is-current, .pf-showcase__more-item) {
   display: none;
 }
 
-// Two rows of seven are too small for the word: "+N" alone.
-@container pf-showcase (max-width: 35.99rem) {
-  .pf-showcase__more[aria-expanded="false"] .pf-showcase__more-label {
-    display: none;
+@container pf-showcase-page (max-width: 35.99rem) {
+  .pf-showcase__index {
+    margin-top: .5rem;
   }
 }
 
-// Beside the canvas from 36rem of band: the canvas, then the index in the
-// room left, its squares at most 4.25rem, its top level with the canvas's.
+// Beside the canvas from 36rem of band: the canvas, then the list in the
+// room left, its top level with the canvas's, as tall.
 @container pf-showcase-page (min-width: 36rem) {
   .pf-showcase__carousel--index {
+    // A third row takes what an opened list adds, so the footnote stays
+    // under the canvas.
     .pf-showcase__stage {
       grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
     }
 
     :is(.pf-showcase__rail, .pf-showcase__index) {
-      --pf-showcase-w: min(56cqi, 22rem);
+      --pf-showcase-w: min(48cqi, 22rem);
     }
 
     // The footnote wraps to the canvas's width rather than widening its
@@ -1219,26 +1201,22 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
     }
 
     .pf-showcase__index {
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
       grid-column: 2;
-      grid-template-columns: repeat(auto-fill, minmax(clamp(2.75rem, 9cqi, 4.25rem), 1fr));
-      max-height: calc(var(--pf-showcase-w) * 4 / 3);
+      align-self: start;
+      max-width: 34rem;
       margin: var(--pf-showcase-room) 0 0;
     }
   }
 }
 
 // From lg the canvas is the row's height (as without the index), up to
-// 60% of the stage, the index beside it as tall.
+// half the stage, the list beside it as tall.
 @include media-breakpoint-up(lg) {
   .pf-showcase__carousel--index {
     :is(.pf-showcase__rail, .pf-showcase__index) {
       --pf-showcase-h: calc(100cqh - var(--pf-showcase-room) - var(--pf-showcase-foot));
-      --pf-showcase-w: min(var(--pf-showcase-h) * .75, 60cqi);
-    }
-
-    .pf-showcase__index {
-      max-height: var(--pf-showcase-h);
+      --pf-showcase-w: min(var(--pf-showcase-h) * .75, 50cqi);
     }
   }
 }
@@ -1738,8 +1716,8 @@ $pf-showcase-reveal: (
     transition: none;
   }
 
-  .pf-showcase__tile img,
-  .pf-showcase__tile::after,
+  .pf-showcase__entry,
+  .pf-showcase__entry::before,
   .pf-showcase__title-link {
     transition-duration: .01s;
   }

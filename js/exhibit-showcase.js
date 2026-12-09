@@ -11,17 +11,18 @@
  * (Drupal.palefireDragGlide, js/drag-glide.js), and Previous / Next,
  * ← → (while focus is in the band) and a click on a canvas glide it to a
  * canvas. The shown one's summary, count, progress line, the title Next brings,
- * the index's lit square and the plate (its picture behind the band) follow
+ * the index's marked entry and the plate (its picture behind the band) follow
  * the scroll as it goes,
  * the plate a moment behind so a fling past six canvases fetches one
  * picture; the polite announcement waits until the rail comes to rest. A
  * click on the shown canvas opens its exhibition. Nothing moves by itself.
  *
- * The index (a square per item, beside the canvas): a click shows that
+ * The index (every item by name, beside the canvas): a click shows that
  * one at once, its canvas fading in rather than the rail gliding past the
- * others. As many squares as fit beside the canvas; past that the last is
- * "+N", which opens the rest (scrolling beside the canvas, in rows under
- * it on phones). Showing one that is folded away opens them.
+ * others. Beside the canvas the rows share its height (at least 1.75rem
+ * each); under it (phones) seven rows. Past what fits the last row is
+ * Show all, opening the rest in columns beside the canvas, a longer list
+ * under it.
  *
  * The table's switch (All, Digital, Physical) hides the other rows and
  * says how many are shown; the rows shown fade in, one after another.
@@ -54,7 +55,7 @@
     const nextButton = root.querySelector('[data-pf-showcase-next]');
     const prevButton = root.querySelector('[data-pf-showcase-prev]');
     const index = root.querySelector('[data-pf-showcase-index]');
-    const tiles = Array.from(root.querySelectorAll('[data-pf-showcase-tile]'));
+    const entries = Array.from(root.querySelectorAll('[data-pf-showcase-entry]'));
     const more = root.querySelector('[data-pf-showcase-more]');
     const total = cards.length;
     if (total < 2 || !region || !rail || !Drupal.palefireDragGlide) {
@@ -158,18 +159,18 @@
       cards.forEach((card, i) => card.classList.toggle('is-active', i === k));
       summaries.forEach((summary, i) => summary.classList.toggle('is-active', i === k));
       captions.forEach((caption, i) => caption.classList.toggle('is-active', i === k));
-      tiles.forEach((tile, i) => {
-        tile.classList.toggle('is-active', i === k);
+      entries.forEach((entry, i) => {
+        entry.classList.toggle('is-active', i === k);
+        entry.parentElement.classList.toggle('is-current', i === k);
         if (i === k) {
-          tile.setAttribute('aria-current', 'true');
+          entry.setAttribute('aria-current', 'true');
         }
         else {
-          tile.removeAttribute('aria-current');
+          entry.removeAttribute('aria-current');
         }
       });
-      if (tiles[k] && tiles[k].parentElement.hidden) {
-        open = true;
-        fold();
+      if (index && entries[k] && entries[k].parentElement.hidden) {
+        fitIndex();
       }
       if (meter) {
         meter.style.transform = `scaleX(${(k + 1) / total})`;
@@ -217,65 +218,73 @@
       glider.glideTo(rtl() ? -x : x);
     };
 
-    // The index: as many squares as fit, the last "+N" past that. Beside
-    // the canvas, as many rows as its height holds; under it (phones),
-    // two rows. Measured once drawn and again when the band changes size.
+    // The index: beside the canvas its rows share the canvas's height, at
+    // least 1.625rem each; under it (phones) seven rows. Past what fits the
+    // last row is Show all, which opens the rest below. From lg the stage
+    // is a size container whose canvas is the row's height, so opened
+    // there the canvas is held at its size and the stage made as tall as
+    // the list. Never a scrollbar. Measured once drawn and when the band
+    // changes size.
+    const moreItem = more ? more.parentElement : null;
     let open = false;
-    let fits = total;
-    function fold() {
+    function fitIndex() {
       if (!index) {
         return;
       }
-      const cols = getComputedStyle(index).gridTemplateColumns.split(' ').length || 1;
+      const stage = index.parentElement;
+      rail.style.removeProperty('--pf-showcase-h');
+      stage.style.removeProperty('min-height');
       const beside = index.offsetTop < rail.offsetTop + rail.offsetHeight / 2;
-      let rows = 2;
-      if (beside && tiles[0]) {
-        const gap = parseFloat(getComputedStyle(index).rowGap) || 0;
-        const tall = tiles[0].offsetWidth + gap;
-        rows = Math.max(1, Math.floor((cards[current].offsetHeight + gap) / tall));
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      let fits = 7;
+      let tall = 0;
+      if (beside) {
+        tall = cards[current].offsetHeight;
+        const least = 1.625 * rem;
+        fits = Math.max(2, Math.floor((tall + 1) / (least + 1)));
+        const rows = Math.min(total, fits);
+        const row = (tall - (rows - 1)) / rows;
+        index.style.setProperty('--pf-showcase-row', `${Math.floor(Math.min(2.75 * rem, row))}px`);
       }
-      fits = Math.max(2, cols * rows);
+      else {
+        index.style.removeProperty('--pf-showcase-row');
+      }
       const folded = total > fits && !open;
-      index.classList.toggle('is-beside', beside);
-      index.classList.toggle('is-open', open && total > fits);
-      tiles.forEach((tile, i) => {
-        tile.parentElement.hidden = folded && i >= fits - 1;
+      // Folded: the first fits - 1, the shown one in place of the last of
+      // them when it is further down.
+      const keep = current >= fits - 1 ? fits - 2 : fits - 1;
+      entries.forEach((entry, i) => {
+        entry.parentElement.hidden = folded && i >= keep && i !== current;
       });
-      if (more) {
-        more.parentElement.hidden = total <= fits;
+      index.classList.add('is-measured');
+      index.classList.toggle('is-folded', folded);
+      if (moreItem) {
+        moreItem.hidden = total <= fits;
         more.setAttribute('aria-expanded', String(open));
-        const n = more.querySelector('[data-pf-showcase-more-n]');
-        const word = more.querySelector('[data-pf-showcase-more-label]');
-        const said = more.querySelector('[data-pf-showcase-more-sr]');
-        n.textContent = `+${Math.max(0, total - (fits - 1))}`;
-        word.textContent = open ? Drupal.t('Show fewer') : Drupal.t('Show all');
-        if (said) {
-          said.textContent = open
-            ? Drupal.t('Show fewer')
-            : (region.dataset.pfShowcaseNoun === 'fellow'
-              ? Drupal.t('Show all @count fellows', { '@count': total })
-              : Drupal.t('Show all @count exhibitions', { '@count': total }));
-        }
+        more.textContent = open
+          ? Drupal.t('Show fewer')
+          : Drupal.t('Show all @count', { '@count': total });
+      }
+      if (beside && open && total > fits && getComputedStyle(stage).containerType === 'size') {
+        rail.style.setProperty('--pf-showcase-h', `${tall}px`);
+        const top = stage.getBoundingClientRect().top;
+        stage.style.minHeight = `${Math.ceil(index.getBoundingClientRect().bottom - top)}px`;
       }
     }
     if (index && 'ResizeObserver' in window) {
-      new ResizeObserver(() => fold()).observe(region);
+      new ResizeObserver(() => fitIndex()).observe(region);
     }
     if (more) {
       more.addEventListener('click', () => {
         open = !open;
-        fold();
-        // Opened: on to the first square it brought.
-        if (open && tiles[fits - 1]) {
-          tiles[fits - 1].focus();
-        }
+        fitIndex();
       });
     }
 
-    // A square: that one at once, its canvas fading in (the rail does not
+    // An entry: that one at once, its canvas fading in (the rail does not
     // glide past the others to reach it).
-    tiles.forEach((tile, k) => {
-      tile.addEventListener('click', () => {
+    entries.forEach((entry, k) => {
+      entry.addEventListener('click', () => {
         if (k === current) {
           return;
         }
@@ -362,7 +371,7 @@
         said = start;
       }
       show(first.k);
-      fold();
+      fitIndex();
     });
     if ('IntersectionObserver' in window) {
       const watch = new IntersectionObserver((entries) => {
