@@ -7041,6 +7041,29 @@ html.pf-a11y-motion .pf-exhibit-object__body :is(.pf-audio, .pf-audio__now) {
     }
   }
 
+  // Zoomed, from lg: the photo crops at the stage's edges, its margins and
+  // the corner under the tools too, not at its own box, which keeps its
+  // place, so only the crop grows. Zooming out, the crop waits for the
+  // photo to shrink back (.5s, as its transform) before it returns to the
+  // box. (A photo with a caption under it, .is-transcript, moves its box to
+  // the stage's edges instead.)
+  @include media-breakpoint-up(lg) {
+    .pf-viewer__stage:has(> .pf-viewer__media > .pf-viewer__frame.is-zoomed) {
+      overflow: clip;
+    }
+
+    .pf-viewer__media > .pf-viewer__frame.is-zoomed {
+      overflow: visible;
+    }
+
+    @include pf-viewer-motion {
+      .pf-viewer__stage:not(:has(> .pf-viewer__media > .pf-viewer__frame.is-zoomed)),
+      .pf-viewer__media > .pf-viewer__frame:not(.is-zoomed) {
+        transition: overflow 0s .5s allow-discrete;
+      }
+    }
+  }
+
   &.is-reading .pf-viewer__stage {
     display: none;
   }
