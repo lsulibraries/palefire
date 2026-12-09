@@ -5851,6 +5851,9 @@ function _palefire_exhibit_image(FieldItemInterface $image, string $sizes, Cache
     'src' => $src,
     // The smallest version (640 wide): the showcase band's faded plate.
     'small' => $candidates ? reset($candidates) : $original,
+    // Core’s Medium style (220 wide) for the band’s index of squares,
+    // else the smallest version.
+    'thumb' => _palefire_image_thumb($uri) ?: ($candidates ? reset($candidates) : $original),
     'srcset' => $srcset,
     'sizes' => $sizes,
     'width' => $width,
@@ -5879,6 +5882,17 @@ function _palefire_fa_symbol(string $style, string $name, string $id): ?Markup {
   }
   $paths = str_replace(['class="fa-secondary"', ' class="fa-primary"'], ['opacity=".4"', ''], implode('', $paths[0]));
   return Markup::create('<svg class="visually-hidden" aria-hidden="true" focusable="false"><symbol id="' . $id . '" viewBox="' . $box[1] . '">' . $paths . '</symbol></svg>');
+}
+
+/**
+ * A small version of an image: core’s Medium style (220 wide), or ''.
+ *
+ * For the exhibitions band’s index of squares. '' when the site has no
+ * Medium style; the caller falls back to a larger version.
+ */
+function _palefire_image_thumb(string $uri): string {
+  $style = \Drupal::entityTypeManager()->getStorage('image_style')->load('medium');
+  return $style ? \Drupal::service('file_url_generator')->transformRelative($style->buildUrl($uri)) : '';
 }
 
 /**

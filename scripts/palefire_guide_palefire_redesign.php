@@ -1940,6 +1940,14 @@ HTML),
 <li>[staff] A review of every item in the 24 digital exhibitions has begun, about 1,280 pictures and 300 interview clips, to give each one a link to where it can be seen or asked for. The rules for which link to use and how to word it are written down first, and a script adds the links exhibition by exhibition once they have been checked.</li>
 </ul>
 HTML),
+  $text('Wed Dec 9: Every exhibition at a glance', <<<'HTML'
+<ul>
+<li>[feature] The exhibitions carousels (Oral History’s Showcase, Off the Walls, Online, the Exhibitions page and the band at the end of each exhibition) show every exhibition at once as small squares beside the picture, so one already in mind is a click away instead of a dozen presses of Next. The one shown is in full color with a short line under it; a click shows another at once.</li>
+<li>[design] Only the shown exhibition’s picture is on screen now, with no others trailing beside it, and its title opens it, as Enter the exhibition does. The squares only brighten, never grow or slide, and each picture is cropped on its focal point, so a face stays in view.</li>
+<li>[feature] When there are more squares than fit beside the picture, the last one reads “+N, Show all” and opens the rest there. On phones the squares sit under the picture in two rows of seven.</li>
+<li>[design] Faculty Fellows gets the same squares, each showing its course code on the cohort’s color until the fellows have pictures.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -10,11 +10,18 @@
  * trackpad scroll it natively; a mouse grabs and flings it
  * (Drupal.palefireDragGlide, js/drag-glide.js), and Previous / Next,
  * ← → (while focus is in the band) and a click on a canvas glide it to a
- * canvas. The shown one's summary, count, progress line, the title Next brings
- * and the plate (its picture behind the band) follow the scroll as it goes,
+ * canvas. The shown one's summary, count, progress line, the title Next brings,
+ * the index's lit square and the plate (its picture behind the band) follow
+ * the scroll as it goes,
  * the plate a moment behind so a fling past six canvases fetches one
  * picture; the polite announcement waits until the rail comes to rest. A
  * click on the shown canvas opens its exhibition. Nothing moves by itself.
+ *
+ * The index (a square per item, beside the canvas): a click shows that
+ * one at once, its canvas fading in rather than the rail gliding past the
+ * others. As many squares as fit beside the canvas; past that the last is
+ * "+N", which opens the rest (scrolling beside the canvas, in rows under
+ * it on phones). Showing one that is folded away opens them.
  *
  * The table's switch (All, Digital, Physical) hides the other rows and
  * says how many are shown; the rows shown fade in, one after another.
@@ -46,6 +53,9 @@
     const upnext = root.querySelector('[data-pf-showcase-upnext]');
     const nextButton = root.querySelector('[data-pf-showcase-next]');
     const prevButton = root.querySelector('[data-pf-showcase-prev]');
+    const index = root.querySelector('[data-pf-showcase-index]');
+    const tiles = Array.from(root.querySelectorAll('[data-pf-showcase-tile]'));
+    const more = root.querySelector('[data-pf-showcase-more]');
     const total = cards.length;
     if (total < 2 || !region || !rail || !Drupal.palefireDragGlide) {
       return;
@@ -148,6 +158,19 @@
       cards.forEach((card, i) => card.classList.toggle('is-active', i === k));
       summaries.forEach((summary, i) => summary.classList.toggle('is-active', i === k));
       captions.forEach((caption, i) => caption.classList.toggle('is-active', i === k));
+      tiles.forEach((tile, i) => {
+        tile.classList.toggle('is-active', i === k);
+        if (i === k) {
+          tile.setAttribute('aria-current', 'true');
+        }
+        else {
+          tile.removeAttribute('aria-current');
+        }
+      });
+      if (tiles[k] && tiles[k].parentElement.hidden) {
+        open = true;
+        fold();
+      }
       if (meter) {
         meter.style.transform = `scaleX(${(k + 1) / total})`;
       }
@@ -193,6 +216,80 @@
       const x = Math.min(maxScroll(), offset(k));
       glider.glideTo(rtl() ? -x : x);
     };
+
+    // The index: as many squares as fit, the last "+N" past that. Beside
+    // the canvas, as many rows as its height holds; under it (phones),
+    // two rows. Measured once drawn and again when the band changes size.
+    let open = false;
+    let fits = total;
+    function fold() {
+      if (!index) {
+        return;
+      }
+      const cols = getComputedStyle(index).gridTemplateColumns.split(' ').length || 1;
+      const beside = index.offsetTop < rail.offsetTop + rail.offsetHeight / 2;
+      let rows = 2;
+      if (beside && tiles[0]) {
+        const gap = parseFloat(getComputedStyle(index).rowGap) || 0;
+        const tall = tiles[0].offsetWidth + gap;
+        rows = Math.max(1, Math.floor((cards[current].offsetHeight + gap) / tall));
+      }
+      fits = Math.max(2, cols * rows);
+      const folded = total > fits && !open;
+      index.classList.toggle('is-beside', beside);
+      index.classList.toggle('is-open', open && total > fits);
+      tiles.forEach((tile, i) => {
+        tile.parentElement.hidden = folded && i >= fits - 1;
+      });
+      if (more) {
+        more.parentElement.hidden = total <= fits;
+        more.setAttribute('aria-expanded', String(open));
+        const n = more.querySelector('[data-pf-showcase-more-n]');
+        const word = more.querySelector('[data-pf-showcase-more-label]');
+        const said = more.querySelector('[data-pf-showcase-more-sr]');
+        n.textContent = `+${Math.max(0, total - (fits - 1))}`;
+        word.textContent = open ? Drupal.t('Show fewer') : Drupal.t('Show all');
+        if (said) {
+          said.textContent = open
+            ? Drupal.t('Show fewer')
+            : (region.dataset.pfShowcaseNoun === 'fellow'
+              ? Drupal.t('Show all @count fellows', { '@count': total })
+              : Drupal.t('Show all @count exhibitions', { '@count': total }));
+        }
+      }
+    }
+    if (index && 'ResizeObserver' in window) {
+      new ResizeObserver(() => fold()).observe(region);
+    }
+    if (more) {
+      more.addEventListener('click', () => {
+        open = !open;
+        fold();
+        // Opened: on to the first square it brought.
+        if (open && tiles[fits - 1]) {
+          tiles[fits - 1].focus();
+        }
+      });
+    }
+
+    // A square: that one at once, its canvas fading in (the rail does not
+    // glide past the others to reach it).
+    tiles.forEach((tile, k) => {
+      tile.addEventListener('click', () => {
+        if (k === current) {
+          return;
+        }
+        glider.stop();
+        const x = Math.min(maxScroll(), offset(k));
+        rail.scrollLeft = rtl() ? -x : x;
+        show(k);
+        if (!reduceMotion() && Element.prototype.animate) {
+          Array.from(cards[k].children).forEach((part) => {
+            part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease' });
+          });
+        }
+      });
+    });
 
     let frame = 0;
     let timer = 0;
@@ -265,6 +362,7 @@
         said = start;
       }
       show(first.k);
+      fold();
     });
     if ('IntersectionObserver' in window) {
       const watch = new IntersectionObserver((entries) => {

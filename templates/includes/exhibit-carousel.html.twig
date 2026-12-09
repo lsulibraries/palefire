@@ -36,8 +36,11 @@
  * - Browsing: the square Previous / Next (the non-drag way, WCAG 2.5.7),
  *   the next title beside them, the count and a progress line, ← → while
  *   focus is in the band, a click on a canvas (the shown one opens its
- *   exhibition). The changes are announced politely. Nothing moves by
- *   itself.
+ *   exhibition), and the index: every item as a small square beside the
+ *   canvas (under it below lg), a click on one shows it, "+N" past what
+ *   fits. With the index the rail shows one canvas only. The shown one's
+ *   title links to it, as Enter does. The changes are announced politely.
+ *   Nothing moves by itself.
  *
  * The canvases, plate and progress line are decorative (aria-hidden; the
  * titles are in the text) and the rail is not a tab stop. Without script
@@ -111,7 +114,7 @@
 {% set fellows = noun|default('') == 'fellow' %}
 {% if items %}
   {{ attach_library('palefire/exhibit-showcase') }}
-  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
+  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}{{ shown > 1 ? ' pf-showcase__carousel--index' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
     {# The plate: two layers that crossfade, given their pictures by
        js/exhibit-showcase.js once the band nears the screen (none without
        script: it is decorative). #}
@@ -173,6 +176,38 @@
           {% endfor %}
         </div>
       {% endif %}
+      {# The index: every item as a small square beside the canvas (under
+         it on narrow screens), the shown one in full color and
+         underlined; a click shows that one. A cover is its Medium version
+         cropped on its focus point; a fellow without one, its course code
+         on the cohort's color. Past what fits, the last square is "+N"
+         and opens the rest (js/exhibit-showcase.js): the first 13 are
+         printed open, as many as a phone's two rows of seven take with
+         the "+N", so nothing moves when the script arrives. #}
+      {% if shown > 1 %}
+        {% set fold = shown > 14 %}
+        <ol class="pf-showcase__index" aria-label="{{ fellows ? 'All fellows'|t : 'All exhibitions'|t }}" data-pf-showcase-index>
+          {% for ex in items %}
+            <li{% if fold and loop.index0 >= 13 %} hidden{% endif %}>
+              <button type="button" class="pf-showcase__tile{{ ex.cover ? '' : (ex.plate ? ' pf-showcase__tile--plate' : ' is-blank') }}{{ loop.index0 == start ? ' is-active' }}" data-pf-showcase-tile{% if loop.index0 == start %} aria-current="true"{% endif %}>
+                {% if ex.cover %}
+                  <img src="{{ ex.cover.thumb|default(ex.cover.small) }}" width="80" height="80" alt=""{% if ex.cover.focus %} style="object-position: {{ ex.cover.focus }}"{% endif %} loading="lazy" decoding="async" draggable="false">
+                {% elseif ex.plate %}
+                  <span class="pf-showcase__tile-code" aria-hidden="true">{% if ex.plate.blank %}—{% else %}<span>{{ ex.plate.subject }}</span><span>{{ ex.plate.number }}</span>{% endif %}</span>
+                {% endif %}
+                <span class="visually-hidden">{{ ex.title }}</span>
+              </button>
+            </li>
+          {% endfor %}
+          <li class="pf-showcase__more-item"{% if not fold %} hidden{% endif %}>
+            <button type="button" class="pf-showcase__more" aria-expanded="false" data-pf-showcase-more>
+              <span class="pf-showcase__more-n" aria-hidden="true" data-pf-showcase-more-n>+{{ shown - 13 }}</span>
+              <span class="pf-showcase__more-label" aria-hidden="true" data-pf-showcase-more-label>{{ 'Show all'|t }}</span>
+              <span class="visually-hidden" data-pf-showcase-more-sr>{{ fellows ? 'Show all @count fellows'|t({'@count': shown}) : 'Show all @count exhibitions'|t({'@count': shown}) }}</span>
+            </button>
+          </li>
+        </ol>
+      {% endif %}
     </div>
 
     <div class="pf-showcase__panel">
@@ -191,7 +226,7 @@
                   {% if ex.unpublished %}<span class="pf-showcase__draft">{{ 'Unpublished'|t }}</span>{% endif %}
                 </p>
               {% endif %}
-              <{{ heading }} class="pf-showcase__title pf-showcase__title--{{ ex.title_style }}{{ ex.title|length > 50 ? ' pf-showcase__title--long' }}">{{ ex.title }}</{{ heading }}>
+              <{{ heading }} class="pf-showcase__title pf-showcase__title--{{ ex.title_style }}{{ ex.title|length > 50 ? ' pf-showcase__title--long' }}">{% if ex.url and not ex.top %}<a class="pf-showcase__title-link" href="{{ ex.url }}">{{ ex.title }}</a>{% else %}{{ ex.title }}{% endif %}</{{ heading }}>
               {% if ex.subtitle %}<p class="pf-showcase__subtitle">{{ ex.subtitle }}</p>{% endif %}
               {# As many whole lines as the label has room for (js). #}
               {% set lede = ex.lede|default(ex.blurb) %}

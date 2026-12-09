@@ -1000,6 +1000,267 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   transform-origin: right center;
 }
 
+// The index ---------------------------------------------------------------
+// Every item as a small square, so one in mind is a click away
+// (.pf-showcase__carousel--index: a band of two or more). The rail then
+// shows the shown canvas only (no run-off: each picture once on screen),
+// with the index beside it from 36rem of band, under it on phones in two
+// rows of seven. Beside it, the index is as tall as the canvas; what
+// doesn't fit folds into "+N", which opens the rest there, scrolling
+// (js/exhibit-showcase.js). Squares only brighten (no growing or sliding):
+// covers wait muted, the shown one is in full color over the text-color
+// underline. A fellow without a cover is its course code on the cohort's
+// color (_fellows-band.scss sets --pf-fellows-tone), at full strength
+// (its text keeps over 7:1). Hidden (visibility) until the script is
+// ready, as the arrows are, holding its place.
+.pf-showcase__carousel--index {
+  .pf-showcase__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    column-gap: var(--pf-grid-gutter, 1.5rem);
+    mask-image: none;
+  }
+
+  :is(.pf-showcase__rail, .pf-showcase__index) {
+    --pf-showcase-w: min(100cqi - var(--pf-showcase-room), 24rem);
+  }
+
+  // One canvas wide, with room for its shadow; the next waits past the
+  // room (the gap), out of sight.
+  .pf-showcase__rail {
+    --pf-showcase-gap: calc(var(--pf-showcase-room) + 1rem);
+    width: calc(var(--pf-showcase-w) + var(--pf-showcase-room));
+    max-width: 100%;
+    padding-inline-end: var(--pf-showcase-room);
+  }
+}
+
+.pf-showcase__index {
+  --pf-showcase-tile-gap: .375rem;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--pf-showcase-tile-gap);
+  align-content: start;
+  max-width: 30rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+
+  .pf-showcase.is-ready & {
+    visibility: visible;
+  }
+
+  > li {
+    min-width: 0;
+  }
+
+  // Open beside the canvas: the rest scroll within its height.
+  &.is-open.is-beside {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-showcase-line) transparent;
+  }
+}
+
+.pf-showcase__tile,
+.pf-showcase__more {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  color: var(--pf-showcase-fg);
+  background: var(--pf-showcase-blank);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+.pf-showcase__tile {
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .5;
+    filter: grayscale(.6);
+    transition:
+      opacity .6s ease,
+      filter .6s ease;
+  }
+
+  // The shown one's underline, in the text color.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--pf-showcase-fg);
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+
+  &.is-active {
+    img {
+      opacity: 1;
+      filter: none;
+    }
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &.is-blank {
+    background:
+      pf-hatch(rgb(255 255 255 / .07)),
+      linear-gradient(160deg, #3b3346, #17141c);
+  }
+}
+
+@media (hover: hover) {
+  .pf-showcase__tile:hover img {
+    opacity: .85;
+    filter: grayscale(.15);
+    transition-duration: .3s;
+  }
+}
+
+.pf-showcase__tile:focus-visible img {
+  opacity: .85;
+  filter: grayscale(.15);
+}
+
+.pf-showcase__tile--plate {
+  color: #f8f6f1;
+  background: var(--pf-fellows-tone, var(--pf-showcase-blank));
+}
+
+.pf-showcase__tile-code {
+  position: absolute;
+  inset: auto .3125rem .375rem;
+  display: grid;
+  font: 500 .625rem/1.15 var(--pf-exhibit-mono);
+  letter-spacing: .04em;
+  text-align: start;
+  text-transform: uppercase;
+
+  > span {
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+}
+
+// "+N": a worded button, so the 9% plate and no line.
+.pf-showcase__more {
+  display: grid;
+  place-content: center;
+  gap: .125rem;
+  background: color-mix(in srgb, var(--pf-showcase-fg) 9%, transparent);
+  text-align: center;
+  transition: background-color $pf-hover-out ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--pf-showcase-fg) 16%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+}
+
+.pf-showcase__more-n {
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pf-showcase__more-label {
+  font: .625rem/1.2 var(--pf-exhibit-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+// Open, the last square folds them back: only its word.
+.pf-showcase__more[aria-expanded="true"] .pf-showcase__more-n {
+  display: none;
+}
+
+// Two rows of seven are too small for the word: "+N" alone.
+@container pf-showcase (max-width: 35.99rem) {
+  .pf-showcase__more[aria-expanded="false"] .pf-showcase__more-label {
+    display: none;
+  }
+}
+
+// Beside the canvas from 36rem of band: the canvas, then the index in the
+// room left, its squares at most 4.25rem, its top level with the canvas's.
+@container pf-showcase-page (min-width: 36rem) {
+  .pf-showcase__carousel--index {
+    .pf-showcase__stage {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    :is(.pf-showcase__rail, .pf-showcase__index) {
+      --pf-showcase-w: min(56cqi, 22rem);
+    }
+
+    // The footnote wraps to the canvas's width rather than widening its
+    // column.
+    .pf-showcase__captions {
+      grid-column: 1;
+      contain: inline-size;
+    }
+
+    .pf-showcase__index {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      grid-template-columns: repeat(auto-fill, minmax(clamp(2.75rem, 9cqi, 4.25rem), 1fr));
+      max-height: calc(var(--pf-showcase-w) * 4 / 3);
+      margin: var(--pf-showcase-room) 0 0;
+    }
+  }
+}
+
+// From lg the canvas is the row's height (as without the index), up to
+// 60% of the stage, the index beside it as tall.
+@include media-breakpoint-up(lg) {
+  .pf-showcase__carousel--index {
+    :is(.pf-showcase__rail, .pf-showcase__index) {
+      --pf-showcase-h: calc(100cqh - var(--pf-showcase-room) - var(--pf-showcase-foot));
+      --pf-showcase-w: min(var(--pf-showcase-h) * .75, 60cqi);
+    }
+
+    .pf-showcase__index {
+      max-height: var(--pf-showcase-h);
+    }
+  }
+}
+
+// The shown one's title opens it, as Enter does: a line drawn under it on
+// hover.
+.pf-showcase__title-link {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .6s $pf-showcase-ease;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+[dir="rtl"] .pf-showcase__title-link {
+  background-position: 100% 100%;
+}
+
 // The table of all of them -----------------------------------------------
 // The heading, and the All / Digital / Physical switch at the right end
 // of its line (the tile showcase's buttons, _tile-showcase.scss), under
@@ -1269,6 +1530,7 @@ $pf-showcase-reveal: (
   ".pf-showcase__summary.is-active .pf-showcase__actions",
   ".pf-showcase__browse",
   ".pf-showcase__progress",
+  ".pf-showcase__index",
   ".pf-showcase__meter-fill",
 );
 
@@ -1341,7 +1603,7 @@ $pf-showcase-reveal: (
       opacity: 0;
     }
 
-    :is(.pf-showcase__label > *, .pf-showcase__fact, .pf-showcase__actions, .pf-showcase__caption.is-active, .pf-showcase__browse, .pf-showcase__progress) {
+    :is(.pf-showcase__label > *, .pf-showcase__fact, .pf-showcase__actions, .pf-showcase__caption.is-active, .pf-showcase__browse, .pf-showcase__progress, .pf-showcase__index) {
       opacity: $pf-reveal-from;
     }
   }
@@ -1402,7 +1664,7 @@ $pf-showcase-reveal: (
       --pf-sc-t: 1100ms;
     }
 
-    :is(.pf-showcase__browse, .pf-showcase__progress) {
+    :is(.pf-showcase__browse, .pf-showcase__progress, .pf-showcase__index) {
       animation-name: pf-showcase-rise;
       --pf-sc-t: 1150ms;
     }
@@ -1474,5 +1736,11 @@ $pf-showcase-reveal: (
 
   .pf-showcase__meter-fill {
     transition: none;
+  }
+
+  .pf-showcase__tile img,
+  .pf-showcase__tile::after,
+  .pf-showcase__title-link {
+    transition-duration: .01s;
   }
 }
