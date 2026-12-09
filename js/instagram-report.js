@@ -17,6 +17,11 @@
  *   when they come into view and roll to a new period's. None of it when
  *   motion is reduced. Screen readers get each figure whole, never a
  *   number on its way.
+ * - Once the report's own controls scroll away, a bar pinned under the site
+ *   header carries them: the period before and after, the period shown,
+ *   Month / Quarter / Year and the chart's figure. It works the report's
+ *   own switches, so the two always agree, and it is out of reach (inert)
+ *   while hidden.
  */
 (function (Drupal, once) {
   'use strict';
@@ -35,6 +40,8 @@
   const BY = { month: 'by month', quarter: 'by quarter', year: 'by year' };
   const HEAD = { month: 'Month', quarter: 'Quarter', year: 'Year' };
   const HINT = { month: 'Pick a bar to see its month', quarter: 'Pick a bar to see its quarter', year: 'Pick a bar to see its year' };
+  const BEFORE = { month: 'Month before', quarter: 'Quarter before', year: 'Year before' };
+  const AFTER = { month: 'Month after', quarter: 'Quarter after', year: 'Year after' };
   const TICKS = ['01', '04', '07', '10'];
   const ease = (t) => 1 - Math.pow(1 - t, 4);
 
@@ -367,6 +374,26 @@
       }
     }
 
+    // The pinned bar (dock()); syncDock() keeps it on the report's state.
+    let docked = null;
+    function syncDock() {
+      if (!docked) {
+        return;
+      }
+      const list = periods();
+      const index = list.indexOf(current());
+      docked.period.textContent = current().label;
+      docked.before.setAttribute('aria-label', Drupal.t(BEFORE[state.grain]));
+      docked.after.setAttribute('aria-label', Drupal.t(AFTER[state.grain]));
+      docked.before.setAttribute('aria-disabled', String(index <= 0));
+      docked.after.setAttribute('aria-disabled', String(index >= list.length - 1));
+      docked.grains.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grain === state.grain)));
+      docked.pick.value = state.metric;
+      const v = current().values[state.metric];
+      docked.name.textContent = labels[state.metric].label;
+      docked.value.textContent = v === null || v === undefined ? '–' : number(v);
+    }
+
     function select(key, focus) {
       state.selected = key;
       const months = current().months;
@@ -383,6 +410,7 @@
         }
       }
       live.textContent = Drupal.t('Showing @period.', { '@period': current().label });
+      syncDock();
     }
 
     // Switches.
@@ -406,6 +434,7 @@
         stats();
         drawPosts();
         live.textContent = Drupal.t('Grouped @by. Showing @period.', { '@by': Drupal.t(BY[state.grain]), '@period': current().label });
+        syncDock();
       });
     });
     metricSwitch.querySelectorAll('[data-metric]').forEach((button) => {
@@ -415,6 +444,7 @@
         titles();
         paintBars();
         live.textContent = Drupal.t('The chart shows @figure.', { '@figure': labels[state.metric].label });
+        syncDock();
       });
     });
 
@@ -452,9 +482,123 @@
       });
     });
 
+    // The pinned bar: built here, so without the script there is none.
+    function dock() {
+      const head = q('.pf-ig__head');
+      const wrap = el('div', 'pf-ig__dock');
+      const bar = el('div', 'pf-ig__dock-bar');
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', Drupal.t('Report controls'));
+      bar.inert = true;
+      const arrow = (glyph) => {
+        const b = el('button', 'pf-ig__step');
+        b.type = 'button';
+        const g = el('span', '', glyph);
+        g.setAttribute('aria-hidden', 'true');
+        b.append(g);
+        return b;
+      };
+      const before = arrow('‹');
+      const after = arrow('›');
+      const period = el('span', 'pf-ig__dock-period');
+      const stepper = el('div', 'pf-ig__stepper');
+      stepper.append(before, period, after);
+      const step = (by) => {
+        const list = periods();
+        const next = list.indexOf(current()) + by;
+        if (next >= 0 && next < list.length) {
+          select(list[next].key, false);
+        }
+      };
+      before.addEventListener('click', () => step(-1));
+      after.addEventListener('click', () => step(1));
+
+      const switches = el('div', 'pf-ig__switch pf-ig__dock-grains');
+      switches.setAttribute('role', 'group');
+      switches.setAttribute('aria-label', Drupal.t('Group by'));
+      const grains = [...grainSwitch.querySelectorAll('[data-grain]')].map((source) => {
+        const b = el('button', 'pf-ig__tab');
+        b.type = 'button';
+        b.dataset.grain = source.dataset.grain;
+        // The whole word, or its first letter on a narrow report; the
+        // button is named by the word either way.
+        b.setAttribute('aria-label', source.textContent.trim());
+        const long = el('span', 'pf-ig__long', source.textContent.trim());
+        const brief = el('span', 'pf-ig__brief', source.textContent.trim().charAt(0));
+        long.setAttribute('aria-hidden', 'true');
+        brief.setAttribute('aria-hidden', 'true');
+        b.append(long, brief);
+        b.addEventListener('click', () => source.click());
+        switches.append(b);
+        return b;
+      });
+
+      const figure = el('span', 'pf-ig__dock-figure');
+      figure.setAttribute('aria-hidden', 'true');
+      const name = el('span', 'pf-ig__dock-name');
+      const value = el('span', 'pf-ig__dock-value');
+      figure.append(name, ' ', value);
+
+      const label = el('label', 'pf-ig__dock-pick');
+      const said = el('span', 'visually-hidden', Drupal.t('Figure in the chart'));
+      const pick = el('select', 'form-select form-select-sm');
+      data.metrics.forEach((m) => {
+        const option = el('option', '', m.label);
+        option.value = m.key;
+        pick.append(option);
+      });
+      pick.addEventListener('change', () => {
+        const source = metricSwitch.querySelector('[data-metric="' + pick.value + '"]');
+        if (source) {
+          source.click();
+        }
+      });
+      label.append(said, pick);
+
+      bar.append(stepper, switches, figure, label);
+      wrap.append(bar);
+      head.after(wrap);
+      docked = { before, after, period, grains, pick, name, value };
+      syncDock();
+
+      // Shown once the report's own controls have gone up under the site
+      // header, until the report itself has (the sticky box stops at its
+      // end, and the bar goes with it).
+      const show = (on) => {
+        if (!on && bar.contains(document.activeElement)) {
+          const pressed = grainSwitch.querySelector('[aria-pressed="true"]');
+          if (pressed) {
+            pressed.focus({ preventScroll: true });
+          }
+        }
+        wrap.classList.toggle('is-docked', on);
+        bar.inert = !on;
+        document.documentElement.classList.toggle('pf-ig-docked', on);
+      };
+      if ('IntersectionObserver' in window) {
+        const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pf-header-h')) || 49;
+        let gone = false;
+        let inView = false;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === head) {
+              gone = !entry.isIntersecting && entry.boundingClientRect.top < top;
+            }
+            else {
+              inView = entry.isIntersecting;
+            }
+          });
+          show(gone && inView);
+        }, { rootMargin: '-' + Math.round(top) + 'px 0px 0px 0px' });
+        observer.observe(head);
+        observer.observe(root);
+      }
+    }
+
     titles();
     drawBars(false);
     drawTable();
+    dock();
 
     // Each figure's number is shown to the eye; screen readers read the
     // whole figure beside it.
