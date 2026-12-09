@@ -765,6 +765,16 @@ html.pf-ig-docked {
     background: color-mix(in srgb, var(--pf-ig-ink) 3.5%, transparent);
   }
 
+  // A row picks its period (js/instagram-report.js): a wash under the
+  // pointer says so.
+  tbody tr:has(.pf-ig__row-pick) {
+    cursor: pointer;
+  }
+
+  tbody tr:has(.pf-ig__row-pick):not(.is-selected):hover {
+    background: color-mix(in srgb, var(--pf-ig-ink) 6.5%, transparent);
+  }
+
   tbody tr.is-selected {
     background: color-mix(in srgb, var(--pf-ig-ink) 9%, transparent);
 
@@ -772,6 +782,19 @@ html.pf-ig-docked {
       box-shadow: inset 3px 0 0 var(--pf-ig-accent);
     }
   }
+}
+
+// The row's name as a button: it reads as the name, with the theme's focus
+// ring; the table's numbers stay selectable around it.
+.pf-ig__row-pick {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
 .pf-ig__table-title {

@@ -10,6 +10,9 @@
  *   the tab order; the arrow keys, Home and End move along the bars.
  * - The table sorts by any column: its headers become buttons, and the
  *   column sorted by says so (aria-sort).
+ * - A row picks its period too: its name is a button (pressed for the one
+ *   shown), and a click anywhere else on the row does the same, unless
+ *   it ends a drag to select its numbers.
  * - A quarter's or year's most viewed posts are ranked from its months'
  *   own, which the data carries.
  * - The bars grow into place when the chart comes into view, and change
@@ -44,7 +47,7 @@
   };
   const BY = { month: 'by month', quarter: 'by quarter', year: 'by year' };
   const HEAD = { month: 'Month', quarter: 'Quarter', year: 'Year' };
-  const HINT = { month: 'Pick a bar to see its month', quarter: 'Pick a bar to see its quarter', year: 'Pick a bar to see its year' };
+  const HINT = { month: 'Pick a bar or a row to see its month', quarter: 'Pick a bar or a row to see its quarter', year: 'Pick a bar or a row to see its year' };
   const BEFORE = { month: 'Month before', quarter: 'Quarter before', year: 'Year before' };
   const AFTER = { month: 'Month after', quarter: 'Quarter after', year: 'Year after' };
   const TICKS = ['01', '04', '07', '10'];
@@ -279,8 +282,12 @@
         const tr = el('tr');
         tr.dataset.key = p.key;
         tr.classList.toggle('is-selected', p.key === state.selected);
-        const th = el('th', '', p.label);
+        const th = el('th');
         th.scope = 'row';
+        const pick = el('button', 'pf-ig__row-pick', p.label);
+        pick.type = 'button';
+        pick.setAttribute('aria-pressed', String(p.key === state.selected));
+        th.append(pick);
         tr.append(th);
         data.metrics.forEach((m) => {
           const v = p.values[m.key];
@@ -444,7 +451,13 @@
       paintBars();
       stats();
       drawPosts();
-      rows.querySelectorAll('tr').forEach((tr) => tr.classList.toggle('is-selected', tr.dataset.key === key));
+      rows.querySelectorAll('tr').forEach((tr) => {
+        tr.classList.toggle('is-selected', tr.dataset.key === key);
+        const pick = tr.querySelector('.pf-ig__row-pick');
+        if (pick) {
+          pick.setAttribute('aria-pressed', String(tr.dataset.key === key));
+        }
+      });
       if (focus) {
         const button = bars.querySelector('[data-key="' + key + '"]');
         if (button) {
@@ -507,6 +520,22 @@
       event.preventDefault();
       const next = Math.max(0, Math.min(list.length - 1, moves[event.key]));
       select(list[next].key, true);
+    });
+
+    // Rows: the name's button, or a click anywhere on the row. A click that
+    // ends a drag over the numbers leaves the selection to be copied.
+    rows.addEventListener('click', (event) => {
+      const tr = event.target.closest('tr[data-key]');
+      if (!tr) {
+        return;
+      }
+      const chosen = window.getSelection ? String(window.getSelection()) : '';
+      if (!event.target.closest('.pf-ig__row-pick') && chosen !== '') {
+        return;
+      }
+      if (tr.dataset.key !== state.selected) {
+        select(tr.dataset.key, false);
+      }
     });
 
     // Table headers sort.
