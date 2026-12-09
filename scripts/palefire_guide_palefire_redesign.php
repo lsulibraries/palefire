@@ -1935,6 +1935,7 @@ HTML),
 <li>[design] A row of the Instagram Statistics table now picks its month, as a bar does: a click anywhere on it, or Tab to its name and Enter, and the figures, the chart and the most viewed posts all follow.</li>
 <li>[content] About these figures on Instagram Statistics opens straight on what each figure counts: the paragraph restating what the page shows and how to use its controls is gone.</li>
 <li>[staff] The nightly read also saves a small square picture of each post, cropped from the middle, for the most viewed posts on Instagram Statistics: the newest posts first, then up to 60 older ones a night until every post has one. Only the picture is kept, at 160 pixels, never Meta’s link to it, which expires.</li>
+<li>[fix] Scrolling from a picture to a text page in an exhibition’s viewer no longer shows a sideways scrollbar for a moment: the layout switches at once while the page changes.</li>
 <li>[fix] Zooming into a picture in an exhibition’s viewer fills the whole picture area again, up to its edges and under the zoom buttons, instead of stopping inside a margin; zooming back out, the picture shrinks smoothly before the margin returns.</li>
 </ul>
 HTML),

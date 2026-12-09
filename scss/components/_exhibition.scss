@@ -6890,6 +6890,16 @@ html.pf-a11y-motion .pf-exhibit-object__body :is(.pf-audio, .pf-audio__now) {
     }
   }
 
+  // Between entries (.is-in off, js/viewer.js leave()) the columns change
+  // at once: a picture's and a text's both have three, so they would ease
+  // from one to the other, and the text and its foot would pass through a
+  // column growing from the divider's 1px, the panel scrolling sideways
+  // for a moment. Opened (.is-in), the columns still ease, as when the
+  // biography widens the text.
+  &:not(.is-in) {
+    transition: none;
+  }
+
   // A text entry: one column, centered.
   &.is-reading[open] {
     grid-template:

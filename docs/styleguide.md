@@ -198,6 +198,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-09:** `.pf-viewer--exhibit.is-staged:not(.is-in)`: `transition: none`, so a step between a picture and a text entry swaps the grid columns at once instead of easing through a 1px text column.
 - **2026-12-09:** `.pf-viewer--exhibit.is-staged`, lg: `.pf-viewer__stage:has(> .pf-viewer__media > .pf-viewer__frame.is-zoomed)` `overflow: clip` and the zoomed frame `overflow: visible`, so every zoomed photo crops at the stage's edges; the way back waits .5s (`allow-discrete`).
 - **2026-12-09:** Image groups in the viewer: a picture with no caption of its own takes its group's (`figure.pf-exhibit-group > figcaption`), so its credit rows and View row show; `.pf-viewer-only` also wraps a group caption's ending links when the group has such a picture.
 - **2026-12-09:** `.pf-sc-reveal` drops the text rise (`pf-showcase-rise`, `--pf-sc-k`; the label, facts, actions, caption, browse, progress and index no longer wait at `$pf-reveal-from`); `.pf-fe-reveal` drops the cohort rise and the plate-type rise (`--pf-fe-c`, `--pf-fe-j`).
