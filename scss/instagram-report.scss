@@ -19,8 +19,13 @@ $pf-ig-plot: 11rem;
 $pf-ig-plot-wide: 13rem;
 $pf-ig-ease: $pf-swup-ease-in;
 
+// The bars take the page's accent, as the title does, so they follow the
+// reader's color: 65% of it on the page color for every bar (3:1 or more on
+// every reading color, components/_reading-themes.scss), the whole accent
+// for the picked one.
 .pf-ig {
-  --pf-ig-bar: #4a78b0;
+  --pf-ig-accent: var(--pf-guide-accent, #4a78b0);
+  --pf-ig-bar: color-mix(in srgb, var(--pf-ig-accent) 65%, var(--pf-ig-page));
   --pf-ig-ink: var(--bs-body-color);
   --pf-ig-strong: var(--bs-emphasis-color, var(--bs-body-color));
   --pf-ig-muted: var(--pf-guide-muted, var(--bs-secondary-color));
@@ -62,7 +67,6 @@ $pf-ig-ease: $pf-swup-ease-in;
 }
 
 html.pf-reading-dark .pf-ig {
-  --pf-ig-bar: #5b91df;
   --pf-ig-up: #6fcf97;
   --pf-ig-down: #f28b93;
 }
@@ -307,6 +311,7 @@ html.pf-reading-dark .pf-ig {
 .pf-ig__pick {
   display: grid;
   grid-template-rows: $pf-ig-plot auto;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -347,12 +352,16 @@ html.pf-reading-dark .pf-ig {
   height: 100%;
   padding-top: 1.25rem;
   border-bottom: 1px solid var(--pf-ig-rule);
+  min-width: 0;
   border-radius: 3px 3px 0 0;
   transition: background-color $pf-hover-out ease;
 }
 
 
+// Centered over its bar and free to be wider than it, so a figure never
+// widens the bar (or pushes it into the next).
 .pf-ig__value {
+  align-self: center;
   margin-bottom: .25rem;
   font-size: .6875rem;
   line-height: 1;
@@ -374,7 +383,6 @@ html.pf-reading-dark .pf-ig {
 .pf-ig__col.is-selected .pf-ig__value {
   position: relative;
   z-index: 1;
-  justify-self: center;
   padding: 0 .25rem;
   font-weight: 700;
   color: var(--pf-ig-ink);
@@ -396,7 +404,7 @@ html.pf-reading-dark .pf-ig {
 }
 
 .pf-ig__col.is-selected .pf-ig__bar {
-  --pf-ig-bar: var(--pf-ig-strong);
+  --pf-ig-bar: var(--pf-ig-accent);
 }
 
 // No figure kept yet: a short dash on the baseline.
