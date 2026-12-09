@@ -1963,6 +1963,8 @@ HTML),
 <li>[design] Pointing at an exhibition’s title no longer draws a line under it: the thin arrow from Enter the exhibition fades in after the last word instead, quieter, and it says where the link goes.</li>
 <li>[design] In Faculty Fellows the Current cohort label is now a ribbon wrapped round the canvas’s edge, its fold tucked behind, and every fellow of the current cohort wears it, not only the first.</li>
 <li>[design] An exhibition’s subtitle is now half the size of its title, set just under it, so the two read as one heading rather than a title and a caption.</li>
+<li>[design] The subtitle is now part of the title’s link: clicking or pointing at either opens the exhibition, and the arrow shows after the title.</li>
+<li>[fix] A thin gold line beside the second name in a band’s list, a sliver of the next canvas peeking past the picture, is gone.</li>
 </ul>
 HTML),
 ]);

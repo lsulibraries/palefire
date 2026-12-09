@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-09:** Instagram Statistics: About these figures drops its opening paragraph (what the page shows and how to pick periods), which the controls and the hint now say themselves; the section opens on What each figure counts (`scripts/palefire_instagram_page.php`).
+
 - **2026-12-09:** Instagram Statistics' table rows pick their period, as the bars do: each row's name is a button (`.pf-ig__row-pick`, `aria-pressed` on the one shown) and a click anywhere on the row does the same, unless it ends a drag selecting numbers to copy. Rows take a pointer and a 6.5% wash on hover; the hint reads "Pick a bar or a row to see its month". Why: picking from the table, or from the pinned bar while reading it, was the obvious thing to try and did nothing.
 
 - **2026-12-09:** Exhibitions band index: the squares become a numbered title list (`includes/exhibit-carousel.html.twig`, `_exhibit-showcase.scss`, `js/exhibit-showcase.js`): each row the number, title and year (a fellow's course code), the shown one marked by an accent number and stroke. Beside the canvas the rows share its height (1.625 to 2.75rem); past what fits, the last row is Show all, opening the rest below (from lg the canvas is held at its height and the stage grows to the list); under the canvas on phones, six and Show all. Never a scrollbar of its own. The Medium-style thumbnails (`_palefire_image_thumb()`, `cover.thumb`) are no longer used and were removed. Why: covers, mostly gray archival photos, looked alike at thumbnail size; people remember an exhibition by its name.

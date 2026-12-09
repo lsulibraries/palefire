@@ -220,8 +220,11 @@
                   {% if ex.unpublished %}<span class="pf-showcase__draft">{{ 'Unpublished'|t }}</span>{% endif %}
                 </p>
               {% endif %}
-              <{{ heading }} class="pf-showcase__title pf-showcase__title--{{ ex.title_style }}{{ ex.title|length > 50 ? ' pf-showcase__title--long' }}">{% if ex.url and not ex.top %}<a class="pf-showcase__title-link" href="{{ ex.url }}">{{ ex.title }}&#8288;<span class="pf-showcase__title-arrow">{{ pf.arrow('right') }}</span></a>{% else %}{{ ex.title }}{% endif %}</{{ heading }}>
-              {% if ex.subtitle %}<p class="pf-showcase__subtitle">{{ ex.subtitle }}</p>{% endif %}
+              <{{ heading }} class="pf-showcase__title pf-showcase__title--{{ ex.title_style }}{{ ex.title|length > 50 ? ' pf-showcase__title--long' }}">{% apply spaceless %}
+                {# The subtitle is the title's second line, so it sits in the heading and its link. #}
+                {% set sub %}{% if ex.subtitle %}<span class="visually-hidden">: </span><span class="pf-showcase__subtitle">{{ ex.subtitle }}</span>{% endif %}{% endset %}
+                {% if ex.url and not ex.top %}<a class="pf-showcase__title-link" href="{{ ex.url }}">{{ ex.title }}&#8288;<span class="pf-showcase__title-arrow">{{ pf.arrow('right') }}</span>{{ sub }}</a>{% else %}{{ ex.title }}{{ sub }}{% endif %}
+              {% endapply %}</{{ heading }}>
               {# As many whole lines as the label has room for (js). #}
               {% set lede = ex.lede|default(ex.blurb) %}
               {% if lede %}<p class="pf-showcase__blurb" data-pf-showcase-blurb>{{ lede }}</p>{% endif %}

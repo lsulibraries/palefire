@@ -819,10 +819,11 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   letter-spacing: -.02em;
 }
 
-// The title's second line: half its size, lighter, drawn up to it so the
-// two read as one heading.
+// The title's second line, in its heading and its link: half its size,
+// lighter, so the two read as one heading.
 .pf-showcase__subtitle {
-  margin-top: -.375rem;
+  display: block;
+  margin-top: .5rem;
   font-size: clamp(1.25rem, 1rem + .7vw, 1.5rem);
   font-weight: 400;
   line-height: 1.25;
@@ -1038,7 +1039,9 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   // rail set out by as much, so a ribbon can wrap the canvas's edge
   // without the scroller clipping it.
   .pf-showcase__rail {
-    --pf-showcase-gap: calc(var(--pf-showcase-room) + 1rem);
+    // Clear of the rail's end by more than a ribbon's overhang and the
+    // canvas's turned edge, so no sliver of the next shows by the index.
+    --pf-showcase-gap: calc(var(--pf-showcase-room) + 2.5rem);
     --pf-showcase-lip: .5rem;
     width: calc(var(--pf-showcase-w) + var(--pf-showcase-room) + var(--pf-showcase-lip));
     max-width: calc(100% + var(--pf-showcase-lip));
