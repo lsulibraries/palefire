@@ -1943,6 +1943,7 @@ HTML),
 <li>[staff] A review of every item in the 24 digital exhibitions has begun, about 1,280 pictures and 300 interview clips, to give each one a link to where it can be seen or asked for. The rules for which link to use and how to word it are written down first, and a script adds the links exhibition by exhibition once they have been checked.</li>
 <li>[fix] A picture in an image group, such as one page of a letter, now shows the group’s caption when it is opened full screen, with where the item can be found. Before, it opened with no caption at all.</li>
 <li>[staff] The review found links for about 500 items across 20 of the 24 exhibitions: 532 links to the Louisiana Digital Library, the catalog and finding aids. The rest are loans, project photographs or interviews not yet in the Digital Library, and are listed for a person to look at.</li>
+<li>[staff] The exhibition guides list where each item can be found, exhibition by exhibition, with the uncertain matches first for curators to decide.</li>
 <li>[feature] Each interview clip in the exhibitions can link to the whole interview, at the end of the line naming the speaker and the date: its Louisiana Digital Library record, then its catalog record or finding aid. Editors add them in a new field, “Where to hear the whole interview”, right under the speaker’s line.</li>
 </ul>
 HTML),

@@ -3510,6 +3510,151 @@ $section('Tempests: Storms in the Archives', [
 HTML),
 ]);
 
+$section('Where to find each item', [
+  $text(NULL, <<<'HTML'
+<p>Each picture and interview clip in the oral history exhibitions was checked against the Louisiana Digital Library, the LSU Libraries catalog and the finding aids of Special Collections, to say where the item itself can be seen or asked for. 51 items in 6 of the 11 exhibitions now link to where they are held, 51 links in all.</p>
+<ul>
+<li><strong>Where the links show.</strong> On the page, a picture's caption reads as before. Opened full screen, its source shows under the picture with a View row of links. A picture in an image group with no caption of its own shows the group's caption, links included. An interview clip ends its credit line with a link to the whole interview.</li>
+<li><strong>Which links, in this order.</strong> The item's own record in the Louisiana Digital Library; a Louisiana Digital Library search, where the item is there but has no record of its own; the catalog record; the collection's finding aid. Items held by another institution are linked there when they can be.</li>
+<li><strong>Sure and likely.</strong> Sure: the record names the same item (title, date, call number or file). Likely: the right book, collection or folder, though the record doesn't name this page or picture. Both were added. Doubtful matches were not added; they come first below, for a curator to decide.</li>
+<li><strong>Corrections.</strong> If a link points to the wrong item, edit the caption's last line (or the clip's “Where to hear the whole interview” field) or tell the web team which item and what's wrong.</li>
+</ul>
+HTML),
+  $text('Held back for a decision', <<<'HTML'
+<p>11 possible matches were not added to the pages: the record may not be the same item. Please say for each whether to add it.</p>
+<h4>The Relentless Pursuit of “Equal”: Integrating LSU</h4>
+<ul>
+<li>A. P. Tureaud, Jr., LSU alumnus: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:21">Louisiana Digital Library</a>. <em>No interviewer in the credit; LDL has one Tureaud interview (lsuhistory:21), but the Williams Center may hold others. Needs a person</em></li>
+<li>Rev. T. J. Jemison: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:54">Louisiana Digital Library</a>. <em>No interviewer or date in the credit; the only LDL Jemison interview is lsu-thwcoh-mckinley:54 (1995). Needs a person</em></li>
+<li>Rev. T. J. Jemison: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:54">Louisiana Digital Library</a>. <em>No interviewer or date in the credit; the only LDL Jemison interview is lsu-thwcoh-mckinley:54 (1995). Needs a person</em></li>
+<li>Dupuy Anderson: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:1">Louisiana Digital Library</a>. <em>No interviewer or date in the credit; the only LDL Anderson interview is lsu-thwcoh-mckinley:1 (1998). Needs a person</em></li>
+<li>Rev. T. J. Jemison: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:54">Louisiana Digital Library</a>. <em>No interviewer or date in the credit; the only LDL Jemison interview is lsu-thwcoh-mckinley:54 (1995). Needs a person</em></li>
+<li>Reginald Brown, Sr. <em>No interviewer or date in the credit; LDL has Reginald R. Brown, 1998 (lsu-thwcoh-mckinley:6). Needs a person</em></li>
+<li>Johnnie Jones, civil rights attorney. <em>No interviewer or date in the credit; LDL has Johnnie Jones by Mary J. Hebert, 1993 (lsu-thwcoh-civilrights:23). Needs a person</em></li>
+<li>Dupuy Anderson: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:1">Louisiana Digital Library</a>. <em>No interviewer or date in the credit; the only LDL Anderson interview is lsu-thwcoh-mckinley:1 (1998). Needs a person</em></li>
+<li>Reginald Brown, Sr. <em>No interviewer or date in the credit; LDL has Reginald R. Brown, 1998 (lsu-thwcoh-mckinley:6). Needs a person</em></li>
+<li>Dupuy Anderson: <a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:1">Louisiana Digital Library</a>. <em>No interviewer or date in the credit; the only LDL Anderson interview is lsu-thwcoh-mckinley:1 (1998). Needs a person</em></li>
+<li>Eula Mae Hatter, WXOK radio announcer. <em>No interviewer or date in the credit; LDL has Eula Mae Hatter, 1997 (lsu-thwcoh-mckinley:64). Needs a person</em></li>
+</ul>
+HTML),
+  $accordion('Linked items by exhibition', [
+    ['Connecting Maryland’s Past to Louisiana’s Present: The Georgetown 272', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/gu272">/v2/oralhistory/exhibitions/gu272</a>. None of its 46 pictures and clips could be linked yet. The Georgetown 272 interviews are not in the Louisiana Digital Library, and the project photographs have no record.</p>
+HTML],
+    ['Cooperative Extension at LSU', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/lsuag">/v2/oralhistory/exhibitions/lsuag</a>. 4 of 50 pictures and clips link to where they are held (3 sure, 1 likely). Extension photographs, narrator portraits and the interviews (the Louisiana Digital Library has no Cooperative Extension series) have no record.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Where to find it</th><th scope="col">Match</th><th scope="col">How it was matched</th></tr></thead>
+<tbody>
+<tr><th scope="row">William Rufus Dodson, c. 1916. A professor of botany at LSU, William R. Dodson held the position of director of the Louisiana Agricultural Experiment Station…</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1216">Louisiana Digital Library</a></td><td>Sure</td><td>Same oval portrait (compared side by side); “William R. Dodson, A.B., B.S.”, 1916, LSU Photograph Collection, 1886-1926</td></tr>
+<tr><th scope="row">W. H. Balis served as the Assistant Supervisor of Agricultural Extension and supervised the boys’ pig clubs.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1212">Louisiana Digital Library</a></td><td>Sure</td><td>Same oval portrait (compared side by side); “William H. Balis, B.S.”, 1916, “in Charge of Boys’ Pig Clubs”</td></tr>
+<tr><th scope="row">Dr. Mary Mims, cooperative extension home demonstration agent and first agricultural extension sociologist, n.d.</th><td><a href="/v2/search?q=S544.3%20.L7%20M33">Catalog record</a></td><td>Likely</td><td>Catalog search by call number returns only this book (McGinty, 1978, S544.3 .L7 M33 1978); the picture is a reproduction from it</td></tr>
+<tr><th scope="row">E. S. Richardson was the Supervisor of Junior Agricultural Extension and Home Economics.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:288">Louisiana Digital Library</a></td><td>Sure</td><td>Same oval portrait (compared side by side); “Edwin S. Richardson, B.S.”, 1916, Superintendent of Junior Agricultural Extension and Home Economics</td></tr>
+</tbody>
+</table>
+HTML],
+    ['Do Not Tear Up My Earth', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/dntume">/v2/oralhistory/exhibitions/dntume</a>. None of its 22 pictures and clips could be linked yet. These interviews, from Peggy Frankland’s project on the women’s environmental movement, are not in the Louisiana Digital Library, and the narrator portraits have no record.</p>
+HTML],
+    ['History of Graphic Design in South Louisiana', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/graphicdesign">/v2/oralhistory/exhibitions/graphicdesign</a>. 9 of 28 pictures and clips link to where they are held (2 sure, 7 likely). Most items come from narrators or private collections and have no record.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Where to find it</th><th scope="col">Match</th><th scope="col">How it was matched</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mary Borne, interviewed in 2010 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:1">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Mary Serena Gibbons Borne, interviewer Nancy Sharon Collins, 2008, Mss. 4700.1924; the credit says 2010</td></tr>
+<tr><th scope="row">Tom Varisco, interviewed in 2010 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:12">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Tom Varisco, interviewer Nancy Sharon Collins, 2008, Mss. 4700.1932; the credit says 2010</td></tr>
+<tr><th scope="row">Kenny Harrison, interviewed for this project (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:6">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Kenny Harrison, interviewer Logan Napoli, 2007, Mss. 4700.1926; credit gives no date</td></tr>
+<tr><th scope="row">Gus Levy, interviewed for this project (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:8">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Gus Daniel Levy, interviewer Nancy Sharon Collins, 2008, Mss. 4700.1927; credit gives no date</td></tr>
+<tr><th scope="row">Michael Deas, interviewed for this project (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:4">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Michael Deas, interviewer Nancy Sharon Collins, 2009, Mss. 4700.2869; credit gives no date</td></tr>
+<tr><th scope="row">Justin Shiels, interviewed for this project (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:11">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Justin Shiels, interviewer Nancy Sharon Collins, 2008, Mss. 4700.1930; credit gives no date</td></tr>
+<tr><th scope="row">Kathy Cain and Paulette Hurdlik, interviewed in 2009 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:2">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Kathy Cain and Paulette Hurdlik, interviewer Nancy Sharon Collins, 2009, Mss. 4700.2872</td></tr>
+<tr><th scope="row">Byron Levy, interviewed in 2009 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:7">Louisiana Digital Library</a></td><td>Likely</td><td>LDL MODS: Byron Levy, interviewer Nancy Sharon Collins, 2008, Mss. 4700.2868; the credit says 2009, the figure caption says July 2008</td></tr>
+<tr><th scope="row">Peter A. Mayer, interviewed in 2012 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-graphicdesign:10">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Peter Arno Mayer, interviewer Nancy Sharon Collins, 2012, Mss. 4700.2870</td></tr>
+</tbody>
+</table>
+HTML],
+    ['History of KLSU', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/klsu">/v2/oralhistory/exhibitions/klsu</a>. 8 of 106 pictures and clips link to where they are held (3 sure, 5 likely). About 40 Daily Reveille clippings can still be linked to their issues in the Louisiana Digital Library, which holds the Reveille: that search is the next step. The radio clippings file and the interviews have no record of their own.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Where to find it</th><th scope="col">Match</th><th scope="col">How it was matched</th></tr></thead>
+<tbody>
+<tr><th scope="row">David Vance Guthrie, M.A., Ph.D.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:263">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:263: “David Vance Guthrie”, LSU Photograph Collection; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">The first chemistry building, L.S.U., old campus, 1899.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1109">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:1109: “The first chemistry building, L.S.U., old campus”, 1899; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Physics Laboratory, Heard Hall, 1903.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:996">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:996: “Physics Laboratory, Heard Hall”, 1903; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Radio Station KFGC.</th><td><a href="https://lib.lsu.edu/sites/default/files/sc/findaid/a0001_officeofchancellor.pdf">Finding aid</a></td><td>Likely</td><td>Finding aid a0001_officeofchancellor.pdf: LSU Office of the Chancellor Records (A0001), the collection the credit names</td></tr>
+<tr><th scope="row">Program schedule.</th><td><a href="/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO">Catalog record</a></td><td>Likely</td><td>Catalog, only result: A history of radio station WJBO…, Colbert, 1960, 378.76 L930 1960 COLB; author, title, date agree</td></tr>
+<tr><th scope="row">Program schedule for Wednesday, November 3, 1937.</th><td><a href="/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO">Catalog record</a></td><td>Likely</td><td>Catalog, only result: A history of radio station WJBO…, Colbert, 1960, 378.76 L930 1960 COLB; author, title, date agree</td></tr>
+<tr><th scope="row">Chancellor Taylor to Phillips, Coco, Reddoch, 7 July 1970.</th><td><a href="https://lib.lsu.edu/sites/default/files/sc/findaid/a0001_officeofchancellor.pdf">Finding aid</a></td><td>Likely</td><td>Finding aid a0001_officeofchancellor.pdf: LSU Office of the Chancellor Records (A0001), the collection the credit names</td></tr>
+<tr><th scope="row">Federal Communications Commission to LSU Systems Office, 21 June 1979.</th><td><a href="https://lib.lsu.edu/sites/default/files/sc/findaid/a0001_officeofchancellor.pdf">Finding aid</a></td><td>Likely</td><td>Finding aid a0001_officeofchancellor.pdf: LSU Office of the Chancellor Records (A0001), the collection the credit names</td></tr>
+</tbody>
+</table>
+HTML],
+    ['A Lady in the South', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/lady">/v2/oralhistory/exhibitions/lady</a>. None of its 62 pictures and clips could be linked yet. The Human Ecology Department scrapbook photographs, the LSU Gumbo pages and the Dorothy Colvin Howell and A. B. Clark interviews are not in the Louisiana Digital Library. Five Library of Congress photographs could not be checked against its site.</p>
+HTML],
+    ['Mossville History Project', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/mossvilleexhibit">/v2/oralhistory/exhibitions/mossvilleexhibit</a>. None of its 138 pictures and clips could be linked yet. The Mossville History Project interviews are not in the Louisiana Digital Library, and the project photographs have no record.</p>
+HTML],
+    ['New Orleans Jazz & Heritage Festival', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/jf">/v2/oralhistory/exhibitions/jf</a>. None of its 17 pictures and clips could be linked yet. The Jazz Fest interviews are not in the Louisiana Digital Library, and the project photographs and memory maps have no record.</p>
+HTML],
+    ['The Relentless Pursuit of “Equal”: Integrating LSU', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/rpoe">/v2/oralhistory/exhibitions/rpoe</a>. 6 of 60 pictures and clips link to where they are held (6 sure), and 11 held back. Clippings that name no newspaper, narrator portraits and interviews not in the Louisiana Digital Library have no link yet.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Where to find it</th><th scope="col">Match</th><th scope="col">How it was matched</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ernest “Dutch” Morial, later mayor of New Orleans.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-sc-dyp:79">Louisiana Digital Library</a></td><td>Sure</td><td>Same photograph (compared side by side); “Ernest N. ‘Dutch’ Morial”, Donn Young Photographs. Caption had no source: credit taken from the record</td></tr>
+<tr><th scope="row">Telegram from L. A. Payne to Pearl Payne, June 14, 1951: “Registration completed all is well.”</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-sc-payne:19">Louisiana Digital Library</a></td><td>Sure</td><td>Same telegram with the same handwriting, mounted on page 10 of the Lutrill Amos Payne Sr. scrapbook (lsu-sc-payne:9; page record lsu-sc-payne:19; a second copy is page 22, lsu-sc-payne:31). Caption had no source: credit taken from the record</td></tr>
+<tr><th scope="row">The Daily Reveille front page, November 17, 1972.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-sc-reveille:20323">Louisiana Digital Library</a></td><td>Sure</td><td>The caption already links this record inline (“from the Louisiana Digital Library”); MODS: Daily Reveille, Vol. 77 No. 45, 1972-11-17. Proposed lead drops the inline phrase so the link moves to the View row; check the wording</td></tr>
+<tr><th scope="row">A. P. Tureaud, Jr., LSU alumnus, interviewed by Rachel Emanuel-Wallace (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:21">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Alexander Pierre Tureaud Jr., interviewer Rachel Emanuel-Wallace, 1993, Mss. 4700.0245</td></tr>
+<tr><th scope="row">Freya Anderson Rivers, interviewed by Maxine Crump (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:1">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Freya Anderson Rivers, interviewer Maxine Crump, 1993, Mss. 4700.0335</td></tr>
+<tr><th scope="row">Maxine Crump, interviewed by Pamela Dean (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:13">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Maxine Crump, interviewer Pamela Dean, 1992, Mss. 4700.0117</td></tr>
+</tbody>
+</table>
+HTML],
+    ['Saturday Night in Tiger Stadium', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/football">/v2/oralhistory/exhibitions/football</a>. 13 of 166 pictures and clips link to where they are held (13 sure). Most captions give no source to match, and the interviews without an interview number were not found by name in the Louisiana Digital Library.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Where to find it</th><th scope="col">Match</th><th scope="col">How it was matched</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bert Jones. LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2287">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2287: “LSU quarterback Bert Jones”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Tyler LaFauci.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2338">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2338: “LSU football player Tyler LaFauci”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Lora Hinton.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2159">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2159: “LSU running back Lora Hinton (number 24)”, the record BR history links; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Lora Hinton.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2304">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2304: “LSU running back Lora Hinton”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Abe Mickal. LSU Photograph Collection, Louisiana State University Archives, LSU Libraries, Baton Rouge, LA [RG A5000]</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2292">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2292: “LSU football player Abe Mickal”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Coach Bernie Moore.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2260">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2260: “LSU football coach Bernie Moore”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Coach Paul Dietzel.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2263">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2263: “LSU football coach Paul Dietzel”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Jerry Stovall as a player.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2236">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2236: “LSU defensive back Jerry Stovall” (lsu-ua-uap:1530 is another scan of the same picture); its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Tiger Stadium, 1925.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1362">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:1362: “Tiger Stadium postcard”, 1925–1936, the record BR history links; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">The 1902 team.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:526">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:526: “L.S.U. Football Team Nov. 6, ’02”, with the same handwritten names; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">The Chemical Engineering Building, now Jesse Coates Hall, between 1940 and 1960.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2261">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-ua-uap:2261: “Chemical Engineering Building”; its thumbnail is the same picture</td></tr>
+<tr><th scope="row">Ray Roy, interviewed by Petra Hendry, 2005 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-mckinley:28">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-thwcoh-mckinley:28, “Ray Roy oral history interview”: interviewer Petra Munro Hendry, 2005, Mss. 4700.1743</td></tr>
+<tr><th scope="row">Oliver Mack, interviewed by Mary Hebert, 1993 (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-lsuhistory:19">Louisiana Digital Library</a></td><td>Sure</td><td>LDL lsu-thwcoh-lsuhistory:19, “Oliver Mack oral history interview”: interviewer Mary J. Hebert, 1993, Mss. 4700.0316 (lsu-thwcoh-lsuhistory:4 is his 1996 interview by Forest Dent Smith)</td></tr>
+</tbody>
+</table>
+HTML],
+    ['Tempests: Storms in the Archives', <<<'HTML'
+<p><a href="/v2/oralhistory/exhibitions/storm">/v2/oralhistory/exhibitions/storm</a>. 11 of 82 pictures and clips link to where they are held (11 sure). Interviews whose numbers find nothing in the Louisiana Digital Library, pictures from federal agencies and newspapers, and narrator portraits have no link yet.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Where to find it</th><th scope="col">Match</th><th scope="col">How it was matched</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hurricane Betsy damage in Grand Isle, Louisiana, 1965.</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-sea-p15140coll21:147">Louisiana Digital Library</a></td><td>Sure</td><td>Same photograph (compared side by side); “Betsy damage at Grand Isle”, Louisiana Sea Grant Digital Images Collection, slide collection of the U.S. Army Corps of Engineers, New Orleans District</td></tr>
+<tr><th scope="row">Ida Turcan, interviewed by Adele Foster, 1997 (4700.0829) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-military:140">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Ida Turcan, interviewer Adele Foster, 1997, Mss. 4700.0829</td></tr>
+<tr><th scope="row">Yancy Welch, interviewed by Susan Testroet-Bergeron, 2012 (4700.2568) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-iremember:13">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Yancy Welch, interviewer Susan Testroet Bergeron, 2012, Mss. 4700.2568</td></tr>
+<tr><th scope="row">John Doucet, interviewed by Ryan Branton, 2010 (4700.2099) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-bayoulafourche:13">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: John P. Doucet, interviewer Ryan Branton, 2010, Mss. 4700.2099</td></tr>
+<tr><th scope="row">Ida Belle Joshua, interviewed by Nilima Mwendo, 2003 (4700.1684) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-betsy:3">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Ida Belle Joshua, interviewer Nilima Mwendo, 2003, Mss. 4700.1684</td></tr>
+<tr><th scope="row">Dolores Parker, interviewed by Nilima Mwendo, 2003 (4700.1688) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-betsy:1">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Dolores D. Parker (with Raymond Parker), interviewer Nilima Mwendo, 2003, Mss. 4700.1688</td></tr>
+<tr><th scope="row">Lucy Thomas, interviewed by Nilima Mwendo, 2003 (4700.1687) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-betsy:11">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Lucy Boyer Thomas, interviewer Nilima Mwendo, 2003, Mss. 4700.1687</td></tr>
+<tr><th scope="row">Kerry St. Pé, interviewed by Susan Testroet-Bergeron, 2012 (4700.2567) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-iremember:12">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Kerry M. St. Pé, interviewer Susan Testroet Bergeron, 2012, Mss. 4700.2567</td></tr>
+<tr><th scope="row">Buddy Daisy and Earl Melancon, interviewed by Susan Testroet-Bergeron, 2012 (4700.2561) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-iremember:5">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Walton “Buddy” Daisy and Earl Melancon, interviewer Susan Testroet Bergeron, 2012, Mss. 4700.2561</td></tr>
+<tr><th scope="row">Barbara Terance, interviewed by Tatiana Clay, 2007 (4700.1962) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-floodwall:17">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Barbara Terance, interviewer Tatiana Clay, 2007, Mss. 4700.1962</td></tr>
+<tr><th scope="row">Sharon Bart Normand, interviewed by Tatiana Clay, 2006 (4700.1964) (interview clip)</th><td><a href="https://louisianadigitallibrary.org/islandora/object/lsu-thwcoh-floodwall:15">Louisiana Digital Library</a></td><td>Sure</td><td>LDL MODS: Sharon Bart Normand, interviewer Tatiana Clay, 2006, Mss. 4700.1964</td></tr>
+</tbody>
+</table>
+HTML],
+  ]),
+]);
+
 // End of sections. ---------------------------------------------------------
 
 $block_count = 0;

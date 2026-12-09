@@ -294,6 +294,10 @@ body += `$section('How the exhibitions were moved', [\n  $text(NULL, ${nowdoc(pr
 for (const s of sections) {
   body += `$section(${phpString(s.title)}, [\n  $text(NULL, ${nowdoc(s.html)}),\n]);\n\n`;
 }
+// Where each item is held: written by build/exhibit-links-guide.js.
+if (fs.existsSync(dir + '/_access-links.json')) {
+  body += require('../build/exhibit-links-guide.js').sectionPhp(JSON.parse(fs.readFileSync(dir + '/_access-links.json', 'utf8')));
+}
 if (fs.existsSync(dir + '/_biographies.html')) {
   body += `$section('Biographies', [\n  $text(NULL, ${nowdoc(fs.readFileSync(dir + '/_biographies.html', 'utf8').replace(/\r/g, '').trim())}),\n]);\n\n`;
 }
