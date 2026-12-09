@@ -80,9 +80,6 @@ $sections = [
   [
     'title' => 'About these figures',
     'blocks' => [
-      [NULL, <<<'HTML'
-<p>How the library’s Instagram account, @lsulibraries, is doing month by month: how many people its posts reach, how often they are viewed and answered, and which posts did best. Pick a month, a quarter or a year with the switch, and any figure for the chart; pick a bar to see that period’s figures and its most viewed posts, and sort the table by any column. Each figure’s change is on the same period a year before.</p>
-HTML],
       ['What each figure counts', <<<'HTML'
 <ul>
 <li><strong>Reach</strong>: accounts that saw a post, story or reel. Meta counts each day on its own and the figures here add the days up, so someone who saw the library’s posts on three days in a month counts three times. Meta’s own monthly reach, which counts each account once, is lower.</li>

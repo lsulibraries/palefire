@@ -1933,6 +1933,7 @@ HTML),
 <li>[feature] A guide can drop its table of contents: “Hide the table of contents” in the Guide group of the edit form, for a guide read as one report or tool. Instagram Statistics and the MODS crosswalk use it, giving their reports the whole width.</li>
 <li>[design] Guides with their table of contents hidden line up with the footer on wide screens instead of hugging the window’s edge, and Instagram Statistics takes a wide section, so its report has room for the chart beside the table.</li>
 <li>[design] A row of the Instagram Statistics table now picks its month, as a bar does: a click anywhere on it, or Tab to its name and Enter, and the figures, the chart and the most viewed posts all follow.</li>
+<li>[content] About these figures on Instagram Statistics opens straight on what each figure counts: the paragraph restating what the page shows and how to use its controls is gone.</li>
 <li>[staff] The nightly read also saves a small square picture of each post, cropped from the middle, for the most viewed posts on Instagram Statistics: the newest posts first, then up to 60 older ones a night until every post has one. Only the picture is kept, at 160 pixels, never Meta’s link to it, which expires.</li>
 </ul>
 HTML),
