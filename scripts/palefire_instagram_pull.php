@@ -58,10 +58,11 @@ if ($token === '') {
 $version = preg_match('/^v\d+\.\d+$/', $args['version'] ?? '') ? $args['version'] : 'v24.0';
 $base = "https://graph.facebook.com/$version/";
 
-// Meta's insight days run midnight to midnight Pacific time; post times are
-// shown in the library's own time.
+// Meta's insight days run midnight to midnight Pacific time, and Business
+// Suite's exports give post times in Pacific time too, so the pull does the
+// same and a post keeps its day.
 $meta_tz = new \DateTimeZone('America/Los_Angeles');
-$local_tz = new \DateTimeZone('America/Chicago');
+$local_tz = $meta_tz;
 
 /**
  * One Graph API call: the decoded answer, or an exception with Meta's words.
@@ -129,13 +130,14 @@ else {
 
 // Each day's totals, one call a day. Meta names the figures differently
 // from the page; a figure Meta refuses is tried again on its own, so one
-// retired name doesn't lose the rest.
+// retired name doesn't lose the rest. Link clicks are not read: the API's
+// website_clicks counts several times what Business Suite does, so they
+// come only from its exports (palefire_instagram_import.php).
 $names = [
   'reach' => 'reach',
   'views' => 'views',
   'total_interactions' => 'interactions',
   'profile_views' => 'visits',
-  'website_clicks' => 'link_clicks',
 ];
 $incoming = ['daily' => [], 'posts' => []];
 $refused = [];
@@ -145,7 +147,9 @@ for ($day = $from; $day <= $to; $day = $day->modify('+1 day')) {
     'period' => 'day',
     'metric_type' => 'total_value',
     'since' => $day->getTimestamp(),
-    'until' => $day->modify('+1 day')->getTimestamp(),
+    // Meta counts the whole day "until" falls in, so end a second before
+    // midnight or the total covers two days.
+    'until' => $day->modify('+1 day')->getTimestamp() - 1,
   ];
   $asked = array_diff(array_keys($names), $refused);
   $rows = [];
@@ -178,12 +182,12 @@ if ($from->diff($yesterday)->days < 30) {
       'metric' => 'follower_count',
       'period' => 'day',
       'since' => $from->getTimestamp(),
-      'until' => $to->modify('+1 day')->getTimestamp(),
+      'until' => $to->modify('+2 days')->getTimestamp(),
     ]);
     foreach ($series['data'][0]['values'] ?? [] as $value) {
-      // end_time is the end of the day the count is for.
+      // end_time is the start of the day the count is for.
       $end = new \DateTimeImmutable((string) $value['end_time']);
-      $ymd = $end->setTimezone($meta_tz)->modify('-1 second')->format('Y-m-d');
+      $ymd = $end->setTimezone($meta_tz)->format('Y-m-d');
       if ($ymd >= $from->format('Y-m-d') && $ymd <= $to->format('Y-m-d')) {
         $incoming['daily']['follows'][$ymd] = (int) ($value['value'] ?? 0);
       }
