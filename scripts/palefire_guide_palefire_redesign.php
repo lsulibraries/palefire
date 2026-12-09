@@ -1909,6 +1909,15 @@ HTML),
 <li>[staff] Click rate leads, as the surest sign an issue was read. Open rates are shown but run high, because some email apps open messages on their own.</li>
 </ul>
 HTML),
+  $text('Wed Dec 9: Instagram Statistics', <<<'HTML'
+<ul>
+<li>[staff] A new staff page, Instagram Statistics, shows how the library’s Instagram account does month by month: reach, views, interactions, profile visits, link clicks and new followers, back to December 2024, as far as Meta keeps them.</li>
+<li>[feature] A switch groups the figures by month, quarter or year, and another picks which one the chart shows. Each bar picks its period: the period’s six figures show large, with the change since the one before, and its five most viewed posts are listed with their links. The table under the chart has every figure and sorts by any column.</li>
+<li>[accessibility] The bars are one stop for the keyboard, with the arrow keys moving between periods, and each says its figure to screen readers. A period a figure only partly covers is hatched and marked in the table, not only colored.</li>
+<li>[staff] Two years of history came from Meta Business Suite’s exports and are loaded with a script; a nightly pull from Meta can add each new day the same way.</li>
+<li>[staff] The style guide’s Charts plate shows the report from six made-up months.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

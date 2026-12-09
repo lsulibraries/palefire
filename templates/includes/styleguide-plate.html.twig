@@ -11,6 +11,8 @@
  * - number: its place on the page ("02").
  * - chart, pie: for charts, sample weeks as bars and as a ring
  *   (Drupal\palefire\ChangeChart::sample()).
+ * - instagram: for charts, six made-up months of the Instagram report
+ *   (Drupal\palefire\InstagramStats::sample()).
  * - uid: id base.
  *
  * Values in a plate are never typed here: sizes, breakpoints and spacers
@@ -318,5 +320,14 @@
       <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Marks'|t }}</span><span class="pf-sg-line__token">2px gaps · 4px top</span>{{ 'Bars stack from the baseline, round only at the top; a ring of shares starts at twelve o’clock. The page color parts every segment.'|t }}</p>
       <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Words'|t }}</span><span class="pf-sg-line__token">legend · card · table</span>{{ 'Color never works alone: every kind is named, and every number is in the table.'|t }}</p>
     </div>
+    {% if instagram %}
+      {# The live Instagram report (includes/instagram-report.html.twig,
+         scss/instagram-report.scss), from six made-up months. #}
+      {% include '@palefire/includes/instagram-report.html.twig' with { data: instagram, uid: uid ~ '-ig' } only %}
+      <div class="pf-sg-lines">
+        <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'One figure'|t }}</span><span class="pf-sg-line__token">--pf-ig-bar · ink</span>{{ 'One hue for one figure; the picked period is the ink, and a period only partly counted is hatched, so neither leans on color.'|t }}</p>
+        <p class="pf-sg-line__spec"><span class="pf-sg-title">{{ 'Picking'|t }}</span><span class="pf-sg-line__token">bars · arrows · sort</span>{{ 'The bars are buttons that pick a period, one tab stop with arrow keys between them; the table sorts by any column.'|t }}</p>
+      </div>
+    {% endif %}
   {% endif %}
 </figure>

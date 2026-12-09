@@ -1,0 +1,179 @@
+<?php
+
+/**
+ * @file
+ * Guide page: "Instagram Statistics", the library's Instagram figures month
+ * by month, as an UNPUBLISHED Modular page in guide mode, so only signed-in
+ * staff who can see unpublished content can open it. Run
+ * palefire_guide_setup.php first.
+ *
+ *   drush php:script scripts/palefire_instagram_page.php
+ *   drush php:script scripts/palefire_instagram_page.php -- apply=1
+ *   drush cr
+ *
+ * A dry run unless apply=1. The figures are not in the page: a text block
+ * that is only "[instagram]" draws them from what
+ * palefire_instagram_import.php loaded (Drupal\palefire\InstagramStats).
+ * This script owns the page's words and can be run again; each build is a
+ * new revision, and it stops if the page was edited in Drupal (force=1
+ * overrides). A new page is created unpublished; a rebuild keeps it as it
+ * was.
+ *
+ * Optional arguments after "--": apply=1, force=1, format=<text format>,
+ * path=<alias> (default /v2/internal/instagram).
+ */
+declare(strict_types=1);
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\node\Entity\Node;
+use Drupal\paragraphs\Entity\Paragraph;
+
+if (PHP_SAPI !== 'cli') {
+  return;
+}
+
+$args = [];
+foreach ((isset($extra) && is_array($extra)) ? $extra : [] as $arg) {
+  if (str_contains((string) $arg, '=')) {
+    [$k, $v] = explode('=', (string) $arg, 2);
+    $args[trim($k)] = trim($v);
+  }
+}
+$apply = ($args['apply'] ?? '') === '1';
+$force = ($args['force'] ?? '') === '1';
+
+foreach (['guide_section', 'guide_text'] as $id) {
+  if (!\Drupal::entityTypeManager()->getStorage('paragraphs_type')->load($id)) {
+    throw new \RuntimeException("'$id' not found. Run palefire_guide_setup.php first.");
+  }
+}
+
+$title = 'Instagram Statistics';
+
+$formats = filter_formats();
+$format = $args['format'] ?? NULL;
+foreach ($format === NULL ? $formats : [] as $id => $candidate) {
+  if ($id === 'wysiwyg' || strcasecmp((string) $candidate->label(), 'WYSIWYG') === 0) {
+    $format = $id;
+    break;
+  }
+}
+if ($format === NULL || !isset($formats[$format])) {
+  throw new \RuntimeException('No WYSIWYG text format found. Pass format=<machine name>.');
+}
+
+$intro = '<p>How the library’s Instagram account, @lsulibraries, is doing month by month: how many people its posts reach, how often they are viewed and answered, and which posts did best. Pick a month, a quarter or a year, and any of the figures; sort the table by any column. For library staff.</p>';
+
+$sections = [
+  [
+    'title' => 'Month by month',
+    'blocks' => [
+      [NULL, '<p>[instagram]</p>'],
+    ],
+  ],
+  [
+    'title' => 'About these figures',
+    'blocks' => [
+      ['What each figure counts', <<<'HTML'
+<ul>
+<li><strong>Reach</strong>: accounts that saw a post, story or reel. Meta counts each day on its own and the figures here add the days up, so someone who saw the library’s posts on three days in a month counts three times. Meta’s own monthly reach, which counts each account once, is lower.</li>
+<li><strong>Views</strong>: times posts, stories and reels were played or shown, counting repeat views.</li>
+<li><strong>Interactions</strong>: likes, comments, shares, saves and replies.</li>
+<li><strong>Profile visits</strong>: times someone opened the library’s profile.</li>
+<li><strong>Link clicks</strong>: taps on the link in the profile.</li>
+<li><strong>Follows</strong>: new followers. People who stopped following are not taken away.</li>
+</ul>
+HTML],
+      ['Where the figures come from', <<<'HTML'
+<p>Meta Business Suite, Insights, for the @lsulibraries account. Meta keeps about two years of figures and began keeping each one on a different day: reach and profile visits from December 2024, link clicks from January 2025, views and interactions from August 2025, and follows from December 2025. A figure has no bar before its first day, and a month it only partly covers is drawn lighter and marked as partial, as is the month under way.</p>
+<p>A post’s counts are for its whole life so far, not only the month it was posted in, so older posts have had longer to gather views. Posts are ranked by views, or by reach for the few without them. Stories are not listed.</p>
+HTML],
+      ['Times', <<<'HTML'
+<p>Days and posting times follow Meta’s own reports, which use Pacific Time: a post made late in the evening in Baton Rouge can appear on the next day.</p>
+HTML],
+    ],
+  ],
+];
+
+$fingerprint = substr(sha1(json_encode([$intro, $sections], JSON_THROW_ON_ERROR)), 0, 12);
+$log_prefix = 'palefire_instagram_page.php build';
+$log_message = "$log_prefix $fingerprint";
+
+$storage = \Drupal::entityTypeManager()->getStorage('node');
+$found = \Drupal::entityQuery('node')->accessCheck(FALSE)
+  ->condition('type', 'modular_page')
+  ->condition('title', $title)
+  ->range(0, 1)->execute();
+$node = $found ? $storage->load((int) reset($found)) : NULL;
+$prefix = $apply ? '' : '[dry run] ';
+
+if ($node) {
+  $latest = $storage->getLatestRevisionId($node->id());
+  if ($latest && (int) $latest !== (int) $node->getRevisionId()) {
+    throw new \RuntimeException("'$title' has a newer draft (revision $latest). Publish or discard it first.");
+  }
+  $last_log = (string) $node->getRevisionLogMessage();
+  if ($last_log === $log_message) {
+    echo "'$title' (node/{$node->id()}) already has this build. Nothing to do." . PHP_EOL;
+    return;
+  }
+  if (!str_starts_with($last_log, $log_prefix) && !$force) {
+    throw new \RuntimeException("'$title' (node/{$node->id()}) was last saved outside this script (log: \"$last_log\"). Copy anything worth keeping into this script, then run with force=1.");
+  }
+  echo "{$prefix}Rebuild node/{$node->id()} in a new revision." . PHP_EOL;
+}
+else {
+  echo "{$prefix}Create '$title' as an unpublished guide page." . PHP_EOL;
+}
+if (!$apply) {
+  echo 'Dry run: nothing saved. Run again with apply=1 to save.' . PHP_EOL;
+  return;
+}
+
+$html = fn (string $markup) => ['value' => trim($markup), 'format' => $format];
+$has_theme = (bool) FieldConfig::loadByName('paragraph', 'guide_section', 'field_section_theme');
+$paragraphs = [];
+foreach ($sections as $item) {
+  $blocks = [];
+  foreach ($item['blocks'] as [$heading, $body]) {
+    $blocks[] = Paragraph::create(array_filter([
+      'type' => 'guide_text',
+      'field_block_title' => $heading,
+      'field_block_body' => $html($body),
+    ], fn ($v) => $v !== NULL));
+  }
+  $values = [
+    'type' => 'guide_section',
+    'field_section_title' => $item['title'],
+    'field_guide_blocks' => $blocks,
+  ];
+  if ($has_theme) {
+    $values['field_section_theme'] = 'light';
+  }
+  $paragraphs[] = ['entity' => Paragraph::create($values)];
+}
+
+$node_fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'modular_page');
+
+if (!$node) {
+  $values = [
+    'type' => 'modular_page',
+    'title' => $title,
+    'path' => ['alias' => '/' . ltrim($args['path'] ?? '/v2/internal/instagram', '/')],
+  ];
+  if (isset($node_fields['field_modular_type'])) {
+    $values['field_modular_type'] = 'guide';
+  }
+  $node = Node::create($values);
+  $node->setUnpublished();
+}
+$node->set('field_scroll_section', $paragraphs);
+if (isset($node_fields['field_intro'])) {
+  $node->set('field_intro', $html($intro));
+}
+$node->setNewRevision(TRUE);
+$node->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+$node->setRevisionLogMessage($log_message);
+$node->save();
+
+echo "Saved '$title' (" . ($node->isPublished() ? 'published' : 'unpublished') . "): node/{$node->id()} (" . $node->toUrl('canonical', ['absolute' => TRUE])->toString() . '). Run: drush cr' . PHP_EOL;

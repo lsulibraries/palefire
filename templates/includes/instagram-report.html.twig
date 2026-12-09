@@ -1,0 +1,159 @@
+{#
+/**
+ * @file
+ * The library's Instagram figures by month, quarter and year
+ * (Drupal\palefire\InstagramStats, js/instagram-report.js).
+ *
+ * - data: InstagramStats::view(), or NULL before any figures are loaded:
+ *   metrics, grains (month, quarter, year), posts by month, selected (the
+ *   month the page opens on), metric (the chart's first figure), first,
+ *   last, updated, source, profile.
+ * - uid: unique to the paragraph.
+ *
+ * Drawn here for months, opening on the last whole month: that month's
+ * figures with the change since the month before, a bar for each month of
+ * one figure, every figure in a table, newest first, and the month's most
+ * viewed posts. The script shows the switches (Month, Quarter, Year; the
+ * chart's figure), turns the bars into buttons that pick a period, sorts the
+ * table by any column, and redraws from the data in data-pf-ig. Without it
+ * the page still has every number, in the table.
+ */
+#}
+{{ attach_library('palefire/instagram-report') }}
+{% if not data %}
+  <p class="pf-ig-empty">{{ 'No Instagram figures yet. They appear here once they are loaded (scripts/palefire_instagram_import.php).'|t }}</p>
+{% else %}
+  {% set periods = data.grains.month %}
+  {% set metric = data.metric %}
+  {% set sel = null %}
+  {% set prev = null %}
+  {% set top = 1 %}
+  {% for p in periods %}
+    {% if p.key == data.selected %}
+      {% set sel = p %}
+      {% set prev = loop.first ? null : periods[loop.index0 - 1] %}
+    {% endif %}
+    {% if (p.values[metric] ?? 0) > top %}{% set top = p.values[metric] %}{% endif %}
+  {% endfor %}
+  {% set metric_label = '' %}
+  {% for m in data.metrics %}{% if m.key == metric %}{% set metric_label = m.label %}{% endif %}{% endfor %}
+  {% set payload = {
+    grains: data.grains,
+    posts: data.posts,
+    metrics: data.metrics,
+    selected: data.selected,
+    metric: metric,
+  } %}
+  <section class="pf-ig" id="{{ uid }}" aria-labelledby="{{ uid }}-title" data-pf-ig="{{ payload|json_encode }}">
+    <div class="pf-ig__head">
+      <p class="pf-ig__title" id="{{ uid }}-title">
+        <a href="{{ data.profile }}" class="pf-ig__handle" target="_blank" rel="noopener">@lsulibraries<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a> {{ 'on Instagram'|t }}
+        <span class="pf-ig__span">{{ '@first to @last'|t({ '@first': data.first, '@last': data.last }) }}</span>
+      </p>
+      <div class="pf-ig__switch" role="group" aria-label="{{ 'Group by'|t }}" data-pf-ig-grains hidden>
+        <button type="button" class="pf-ig__tab" data-grain="month" aria-pressed="true">{{ 'Month'|t }}</button>
+        <button type="button" class="pf-ig__tab" data-grain="quarter" aria-pressed="false">{{ 'Quarter'|t }}</button>
+        <button type="button" class="pf-ig__tab" data-grain="year" aria-pressed="false">{{ 'Year'|t }}</button>
+      </div>
+    </div>
+
+    <div class="pf-ig__period" data-pf-ig-stats>
+      <p class="pf-ig__period-name"><span class="pf-ig__eyebrow">{{ 'Showing'|t }}</span> <strong data-pf-ig-period>{{ sel.label }}</strong></p>
+      <dl class="pf-ig__figures">
+        {% for m in data.metrics %}
+          {% set v = sel.values[m.key] %}
+          {% set pv = prev ? prev.values[m.key] : null %}
+          <div class="pf-ig__figure" data-metric="{{ m.key }}">
+            <dt>{{ m.label }}</dt>
+            <dd>
+              <span class="pf-ig__number">{{ v is null ? '–' : v|number_format }}</span>
+              <span class="pf-ig__change">
+                {%- if v is null -%}
+                  {{ 'Kept from @since'|t({ '@since': m.since }) }}
+                {%- elseif sel.partial[m.key] -%}
+                  {{ 'Part of the period'|t }}
+                {%- elseif pv is not null and pv > 0 and not prev.partial[m.key] -%}
+                  {% set pct = ((v - pv) / pv * 100)|round %}
+                  {{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}% {{ 'on @period'|t({ '@period': prev.label }) }}
+                {%- endif -%}
+              </span>
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </div>
+
+    <figure class="pf-ig__chart">
+      <figcaption class="pf-ig__chart-title"><span data-pf-ig-chart-title>{{ metric_label }}</span> <span class="pf-ig__chart-by" data-pf-ig-chart-by>{{ 'by month'|t }}</span></figcaption>
+      <div class="pf-ig__switch pf-ig__switch--metrics" role="group" aria-label="{{ 'Figure in the chart'|t }}" data-pf-ig-metrics hidden>
+        {% for m in data.metrics %}
+          <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}</button>
+        {% endfor %}
+      </div>
+      <ol class="pf-ig__bars" style="--pf-ig-n: {{ periods|length }}" data-pf-ig-bars aria-hidden="true">
+        {% for p in periods %}
+          {% set v = p.values[metric] %}
+          {% set month = p.key|split('-')|last %}
+          <li class="pf-ig__col{{ p.group_start ? ' is-group-start' }}{{ month in ['01', '04', '07', '10'] ? ' is-tick' }}{{ p.partial[metric] ? ' is-partial' }}{{ v is null ? ' is-empty' }}{{ p.key == data.selected ? ' is-selected' }}" style="--pf-ig-i: {{ loop.index0 }}">
+            <span class="pf-ig__bar-box">
+              <span class="pf-ig__value">{{ v is null ? '' : (v >= 10000 ? (v / 1000)|round ~ 'K' : (v >= 1000 ? (v / 1000)|round(1) ~ 'K' : v)) }}</span>
+              <span class="pf-ig__bar" style="--pf-ig-h: {{ v is null ? 0 : (v / top * 100)|round(2) }}%"></span>
+            </span>
+            <span class="pf-ig__label"><span class="pf-ig__group">{{ p.group_start ? p.group : '' }}</span><span class="pf-ig__short">{{ p.short }}</span></span>
+          </li>
+        {% endfor %}
+      </ol>
+      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}</p>
+    </figure>
+
+    <div class="pf-ig__table-wrap" tabindex="0" role="region" aria-labelledby="{{ uid }}-table-title">
+      <table class="pf-ig__table">
+        <caption id="{{ uid }}-table-title" class="pf-ig__table-title">{{ 'Every figure'|t }} <span data-pf-ig-table-by>{{ 'by month'|t }}</span><span class="pf-ig__sort-hint" data-pf-ig-sort-hint hidden>{{ ', sortable by any column'|t }}</span></caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="descending" data-sort="period"><span class="pf-ig__th" data-pf-ig-period-head>{{ 'Month'|t }}</span></th>
+            {% for m in data.metrics %}
+              <th scope="col" data-sort="{{ m.key }}"><span class="pf-ig__th">{{ m.label }}</span></th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody data-pf-ig-rows>
+          {% for p in periods|reverse %}
+            <tr data-key="{{ p.key }}"{{ p.key == data.selected ? ' class="is-selected"' }}>
+              <th scope="row">{{ p.label }}</th>
+              {% for m in data.metrics %}
+                {% set v = p.values[m.key] %}
+                <td{{ p.partial[m.key] ? ' class="is-partial"' }}>{{ v is null ? '–' : v|number_format }}{% if p.partial[m.key] %}<span class="pf-ig__mark" aria-hidden="true">*</span><span class="visually-hidden"> {{ '(part of the period)'|t }}</span>{% endif %}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}</p>
+
+    <div class="pf-ig__posts">
+      <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>
+      <ol class="pf-ig__post-list" data-pf-ig-posts>
+        {% for post in data.posts[data.selected] ?? [] %}
+          <li class="pf-ig__post">
+            <span class="pf-ig__rank" aria-hidden="true">{{ loop.index }}</span>
+            <div class="pf-ig__post-body">
+              <p class="pf-ig__post-meta">{{ post.type }} · {{ post.date }}</p>
+              <p class="pf-ig__caption"><a href="{{ post.url }}" target="_blank" rel="noopener">{{ post.caption }}<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a></p>
+              <p class="pf-ig__post-figures">
+                {%- if post.views %}{{ '@n views'|t({ '@n': post.views|number_format }) }} · {% endif -%}
+                {{ '@n reached'|t({ '@n': post.reach|number_format }) }} · {{ '@n likes'|t({ '@n': post.likes|number_format }) }} · {{ '@n comments'|t({ '@n': post.comments|number_format }) }} · {{ '@n shares'|t({ '@n': post.shares|number_format }) }} · {{ '@n saves'|t({ '@n': post.saves|number_format }) }}
+              </p>
+            </div>
+          </li>
+        {% else %}
+          <li class="pf-ig__post pf-ig__post--none">{{ 'No posts in this period.'|t }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <p class="pf-ig__source">{{ 'From @source. Updated @updated.'|t({ '@source': data.source ?: 'Meta Business Suite', '@updated': data.updated }) }}</p>
+    <p class="visually-hidden" aria-live="polite" data-pf-ig-live></p>
+  </section>
+{% endif %}

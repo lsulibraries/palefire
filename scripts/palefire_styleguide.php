@@ -282,6 +282,9 @@ HTML),
   $note(<<<'HTML'
 <p>In a text block, a paragraph that is only [change-chart] turns the table after it into the chart; [change-chart:pie] turns it into the ring. The table’s first row names the kinds after a first cell for the week, with an optional last column headed All; each row after it is a week: its label (“Nov 16”), then a count for each kind. Keep the kinds in the same order every time. The Palefire Redesign Project guide writes its table from its Day by day log.</p>
 HTML),
+  $note(<<<'HTML'
+<p>Under them, the Instagram report: one figure as a bar for each month, quarter or year, the picked period in the ink and a period only partly counted hatched, with the period’s figures above and a table that sorts by any column below. A text block that is only [instagram] draws it from the figures kept for the library’s account; the plate uses six made-up months.</p>
+HTML),
 ]);
 
 $gallery('Exhibition blocks', 'blocks', [

@@ -28,6 +28,9 @@
  * - quality: the text had a "[quality:<part>]" paragraph; that part of the
  *   site quality figures follows it (includes/quality-report.html.twig,
  *   QualityReport).
+ * - instagram: the text had an "[instagram]" paragraph; the Instagram
+ *   figures by month, quarter and year follow it
+ *   (includes/instagram-report.html.twig, InstagramStats).
  * - newsletter_stats: the text had a "[newsletter-stats]" paragraph; the
  *   email newsletter figures follow it (includes/newsletter-stats.html.twig,
  *   NewsletterStats).
@@ -89,6 +92,9 @@
   {% endif %}
   {% if quality %}
     {% include '@palefire/includes/quality-report.html.twig' with quality only %}
+  {% endif %}
+  {% if instagram %}
+    {% include '@palefire/includes/instagram-report.html.twig' with instagram only %}
   {% endif %}
   {% if newsletter_stats %}
     {% include '@palefire/includes/newsletter-stats.html.twig' with newsletter_stats only %}

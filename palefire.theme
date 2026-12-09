@@ -32,6 +32,7 @@ use Drupal\palefire\ExhibitSources;
 use Drupal\palefire\ExhibitTimeline;
 use Drupal\palefire\FacultyFellows;
 use Drupal\palefire\GlossaryTerms;
+use Drupal\palefire\InstagramStats;
 use Drupal\palefire\NewsletterReview;
 use Drupal\palefire\NewsletterStats;
 use Drupal\palefire\PageReview;
@@ -3661,6 +3662,11 @@ const PALEFIRE_STYLEGUIDE_PLATES = ['overview', 'colors', 'type', 'grid', 'spaci
  * and data, from last night's Lighthouse and GitHub pull. NULL without a
  * marker.
  *
+ * instagram: a paragraph that is only "[instagram]" draws the library's
+ * Instagram figures by month, quarter and year after the text
+ * (includes/instagram-report.html.twig, Drupal\palefire\InstagramStats):
+ * data (NULL before any are loaded) and uid. NULL without a marker.
+ *
  * newsletter_stats: a paragraph that is only "[newsletter-stats]" draws the
  * email newsletter figures after the text (includes/newsletter-stats.html.twig,
  * Drupal\palefire\NewsletterStats): data, from last night's Constant Contact
@@ -3714,6 +3720,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
   $variables['broken_links'] = NULL;
   $variables['research'] = NULL;
   $variables['quality'] = NULL;
+  $variables['instagram'] = NULL;
   $variables['newsletter_stats'] = NULL;
   $variables['podcast'] = NULL;
   $variables['interviews'] = NULL;
@@ -3814,6 +3821,19 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
       $variables['quality'] = ['part' => $quality_part, 'data' => QualityReport::view($quality_part)];
       CacheableMetadata::createFromRenderArray($variables)
         ->addCacheTags([QualityReport::CACHE_TAG])
+        ->applyTo($variables);
+    }
+    // "[instagram]": the Instagram figures follow, redrawn when an import or
+    // pull saves. Guarded, so this file never needs src/InstagramStats.php
+    // deployed with it.
+    if (class_exists(InstagramStats::class) && isset($item['#text']) && preg_match(InstagramStats::MARKER, (string) $item['#text'])) {
+      $item['#text'] = preg_replace(InstagramStats::MARKER, '', (string) $item['#text']);
+      $variables['instagram'] = [
+        'data' => InstagramStats::view(),
+        'uid' => 'pf-ig-' . $variables['paragraph']->id(),
+      ];
+      CacheableMetadata::createFromRenderArray($variables)
+        ->addCacheTags([InstagramStats::CACHE_TAG])
         ->applyTo($variables);
     }
     // "[newsletter-stats]": the email newsletter figures follow, redrawn when
@@ -3917,6 +3937,10 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
         if ($plate['plate'] === 'charts' && class_exists(ChangeChart::class)) {
           $plate['chart'] = ChangeChart::sample();
           $plate['pie'] = ChangeChart::sample(TRUE);
+        }
+        // And the Instagram report, from six made-up months.
+        if ($plate['plate'] === 'charts' && class_exists(InstagramStats::class)) {
+          $plate['instagram'] = InstagramStats::sample();
         }
         $variables['plates'][] = $plate;
         return '';
