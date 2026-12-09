@@ -836,6 +836,142 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
   color: var(--pf-ig-muted);
 }
 
+// The chart on its side ------------------------------------------------------
+
+// Built by the script around the table and its note. Under a 56rem report it
+// is the table alone; from 56rem the chart stands beside it, pinned under the
+// header and the pinned controls while the table scrolls by.
+.pf-ig__split,
+.pf-ig__split-main {
+  display: grid;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.pf-ig__side {
+  display: none;
+}
+
+@container pf-ig (min-width: 56rem) {
+  .pf-ig__split {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    align-items: start;
+  }
+
+  .pf-ig__side {
+    position: sticky;
+    top: calc(var(--pf-header-h, 49px) + 4.25rem);
+    display: grid;
+    gap: .75rem;
+    padding-top: .25rem;
+  }
+}
+
+.pf-ig__side-title {
+  @extend %pf-ig-label;
+  margin: 0;
+  color: var(--pf-ig-ink);
+
+  span {
+    font-weight: 400;
+    color: var(--pf-ig-muted);
+  }
+}
+
+.pf-ig__side-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-ig__side-row {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: .5rem;
+  align-items: center;
+  min-height: .875rem;
+  cursor: pointer;
+}
+
+.pf-ig__side-label {
+  font-size: .6875rem;
+  line-height: 1.2;
+  color: var(--pf-ig-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-ig__side-track {
+  display: block;
+  height: .5625rem;
+}
+
+.pf-ig__side-bar {
+  display: block;
+  height: 100%;
+  background: var(--pf-ig-bar);
+  border-radius: 0 2px 2px 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pf-ig__side-row.is-partial .pf-ig__side-bar {
+  background: repeating-linear-gradient(135deg, var(--pf-ig-bar) 0 1.5px, transparent 1.5px 3.5px);
+  box-shadow: inset 0 0 0 1px var(--pf-ig-bar);
+}
+
+.pf-ig__side-row.is-selected {
+  .pf-ig__side-label {
+    font-weight: 700;
+    color: var(--pf-ig-strong);
+  }
+
+  .pf-ig__side-bar {
+    background: var(--pf-ig-accent);
+  }
+
+  &.is-partial .pf-ig__side-bar {
+    background: repeating-linear-gradient(135deg, var(--pf-ig-accent) 0 1.5px, transparent 1.5px 3.5px);
+    box-shadow: inset 0 0 0 1px var(--pf-ig-accent);
+  }
+}
+
+.pf-ig__side-row:hover .pf-ig__side-label {
+  color: var(--pf-ig-strong);
+}
+
+.pf-ig__side-now {
+  display: grid;
+  margin: 0;
+  padding-top: .625rem;
+  border-top: 1px solid var(--pf-ig-rule);
+}
+
+.pf-ig__side-when {
+  @extend %pf-ig-label;
+  color: var(--pf-ig-muted);
+}
+
+.pf-ig__side-value {
+  color: var(--pf-ig-strong);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-ig__side-bar {
+    transition: transform .6s $pf-ig-ease, background-color .3s ease;
+  }
+}
+
+html.pf-a11y-motion .pf-ig__side-bar {
+  transition: none;
+}
+
 // Most viewed posts ----------------------------------------------------------
 
 .pf-ig__posts-title {
@@ -977,6 +1113,15 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
   }
 
   .pf-ig__col.is-selected .pf-ig__bar {
+    background: Highlight;
+  }
+
+  .pf-ig__side-bar {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .pf-ig__side-row.is-selected .pf-ig__side-bar {
     background: Highlight;
   }
 }

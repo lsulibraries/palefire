@@ -16,7 +16,8 @@
  * _toc-rail.scss) can make the link the segment and set the name beside it.
  */
 #}
-{# Newsletter review pages: no TOC (PalefireHooks::preprocessPalefireModularToc()). #}
+{# Newsletter review pages, and guides with “Hide the table of contents”
+   ticked: no TOC (PalefireHooks::preprocessPalefireModularToc()). #}
 {% if hide_toc %}{% else %}
 {{ attach_library('palefire/modular-toc') }}
 <nav class="pf-toc" aria-labelledby="pf-toc-title" data-pf-toc data-depth="{{ depth }}" data-mode="{{ mode }}">

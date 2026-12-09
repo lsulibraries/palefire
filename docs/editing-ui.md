@@ -45,7 +45,7 @@ theme is Gin.
 | Physical exhibition (`group_physical_exhibition`) | Details | `pf-group-physical` | no | accompanied (checkbox), note, post | exhibition |
 | Exhibitions page (`group_exhibitions_page`) | Details | `pf-group-exhibitions-page` | no | Exhibitions showcase, Why it is featured | exhibition |
 | Showcase (`group_showcase`) | Details | `pf-group-showcase` | no | Exhibition posts category | showcase |
-| Guide (`group_guide`) | Details | `pf-group-guide` | no | owner, editors, subjects, Original LibGuide | guide |
+| Guide (`group_guide`) | Details | `pf-group-guide` | no | owner, editors, subjects, Original LibGuide, Hide the table of contents | guide |
 | Location (`group_location`) | Details | `pf-group-location` | no | hours, location name, Map search, Map display | page, landing, location |
 | Images (`group_images`) | Details | `pf-group-images` | no | Card picture, Background image | all (no rule) |
 | Listing and access (`group_listing_access`) | Details Sidebar | `pf-group-listing-access` | no | Category, Authorized editors, HTML Section | all (no rule) |
@@ -155,7 +155,7 @@ From the theme code (`src/Hook/PalefireHooks.php`, `palefire.theme`):
 | all | Title, Intro, Mode, Sections, Authorized editors, URL alias, Published |
 | exhibition | Title page group; cover label (`field_exhibit_cover_date`, `_maker`, `_medium`, `_title`, `_url`); `field_exhibit_physical`, `_physical_note`, `_physical_post`; `field_exhibit_showcase`, `field_exhibit_feature_note` |
 | showcase | `field_showcase_category` |
-| guide | `field_guide_owner`, `field_guide_editors`, `field_guide_subjects`, `field_guide_source` |
+| guide | `field_guide_owner`, `field_guide_editors`, `field_guide_subjects`, `field_guide_source`, `field_hide_toc` (no TOC column when ticked) |
 | page, landing (location pages) | `field_hours_location`, `field_location_name`, `field_location_query`, `field_location_display` |
 | any, for cards | `field_image_cover` (card picture; an exhibition falls back to its title image), `field_backdrop_image`, `field_category` |
 
@@ -276,6 +276,14 @@ guide where it quotes them (the guide uses the labels), retake any
 screenshot that shows a changed label, and log it here.
 
 ## Log
+
+- **2026-12-09:** Planned: `field_hide_toc` “Hide the table of contents”
+  (Boolean, default off) in the Guide group, last. Read by
+  `PalefireHooks::hidesToc()` on guides only; hidden on Manage display.
+  Ticked on Instagram Statistics and the MODS crosswalk by
+  `scripts/palefire_hide_toc.php`. Help text: “For a guide read as one
+  report or tool, such as a dashboard: the page drops its table of
+  contents column and gives the room to the content.”
 
 - **2026-12-08:** Field Group installed. Title page group created
   (`group_title_page`, Details, open, ID `pf-group-title-page`) with the 11

@@ -22,6 +22,11 @@
  *   Month / Quarter / Year and the chart's figure. It works the report's
  *   own switches, so the two always agree, and it is out of reach (inert)
  *   while hidden.
+ * - On a wide report the chart also stands on its side beside the table,
+ *   pinned as the table scrolls by: a bar a period, newest at the top, the
+ *   picked one in the accent, with its figure under them. It repeats the
+ *   chart for the eye only (hidden from screen readers, who have the table
+ *   itself); a click on a bar picks its period, as the chart's bars do.
  */
 (function (Drupal, once) {
   'use strict';
@@ -374,9 +379,46 @@
       }
     }
 
+    // The chart on its side beside the table (side()); drawSide() keeps it
+    // on the report's state, reusing its rows while the grouping holds so
+    // the bars glide to a new figure.
+    let sided = null;
+    function drawSide() {
+      if (!sided) {
+        return;
+      }
+      const list = periods().slice().reverse();
+      const top = Math.max(1, ...list.map((p) => p.values[state.metric] || 0));
+      sided.title.textContent = labels[state.metric].label + ' ';
+      sided.title.append(el('span', '', Drupal.t(BY[state.grain])));
+      if (sided.list.children.length !== list.length || sided.grain !== state.grain) {
+        sided.list.textContent = '';
+        list.forEach((p) => {
+          const li = el('li', 'pf-ig__side-row');
+          li.dataset.key = p.key;
+          const track = el('span', 'pf-ig__side-track');
+          track.append(el('span', 'pf-ig__side-bar'));
+          li.append(el('span', 'pf-ig__side-label', p.label), track);
+          sided.list.append(li);
+        });
+        sided.grain = state.grain;
+      }
+      [...sided.list.children].forEach((li, i) => {
+        const p = list[i];
+        const v = p.values[state.metric];
+        li.classList.toggle('is-selected', p.key === state.selected);
+        li.classList.toggle('is-partial', !!p.partial[state.metric]);
+        li.querySelector('.pf-ig__side-bar').style.transform = 'scaleX(' + (v === null ? 0 : v / top) + ')';
+      });
+      const v = current().values[state.metric];
+      sided.when.textContent = current().label;
+      sided.value.textContent = v === null || v === undefined ? '–' : number(v);
+    }
+
     // The pinned bar (dock()); syncDock() keeps it on the report's state.
     let docked = null;
     function syncDock() {
+      drawSide();
       if (!docked) {
         return;
       }
@@ -595,10 +637,43 @@
       }
     }
 
+    // The chart on its side: the table and its note move into a split with
+    // it, which only puts them side by side on a wide report (the styles).
+    function side() {
+      const wrap = q('.pf-ig__table-wrap');
+      const note = q('.pf-ig__note');
+      const split = el('div', 'pf-ig__split');
+      const main = el('div', 'pf-ig__split-main');
+      const panel = el('div', 'pf-ig__side');
+      panel.setAttribute('aria-hidden', 'true');
+      const title = el('p', 'pf-ig__side-title');
+      const list = el('ol', 'pf-ig__side-list');
+      const now = el('p', 'pf-ig__side-now');
+      const when = el('span', 'pf-ig__side-when');
+      const value = el('span', 'pf-ig__side-value');
+      now.append(when, value);
+      panel.append(title, list, now);
+      wrap.before(split);
+      main.append(wrap);
+      if (note) {
+        main.append(note);
+      }
+      split.append(main, panel);
+      list.addEventListener('click', (event) => {
+        const row = event.target.closest('.pf-ig__side-row');
+        if (row) {
+          select(row.dataset.key, false);
+        }
+      });
+      sided = { title, list, when, value, grain: null };
+    }
+
     titles();
     drawBars(false);
     drawTable();
+    side();
     dock();
+    drawSide();
 
     // Each figure's number is shown to the eye; screen readers read the
     // whole figure beside it.

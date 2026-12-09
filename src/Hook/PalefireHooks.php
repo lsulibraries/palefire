@@ -581,6 +581,16 @@ class PalefireHooks {
       return;
     }
 
+    // A guide read as one report (Instagram Statistics, the MODS crosswalk)
+    // can drop its TOC: “Hide the table of contents” (field_hide_toc) on its
+    // edit form. The same empty template, so the page loses the column and,
+    // below lg, the button that opens it.
+    if ($node && self::hidesToc($node)) {
+      $variables['hide_toc'] = TRUE;
+      $variables['items'] = [];
+      return;
+    }
+
     // A landing that opens the page has no section title, so palefire_modular
     // leaves it out of the TOC, and the map heading inside it with it. Add
     // "Home" (the lead panel) and "Map" (the building map) at the top. The
@@ -1716,6 +1726,17 @@ class PalefireHooks {
     finally {
       fclose($handle);
     }
+  }
+
+  /**
+   * Whether a guide's editor ticked “Hide the table of contents”
+   * (field_hide_toc). FALSE until that field exists, and on other modes.
+   */
+  private static function hidesToc(NodeInterface $node): bool {
+    return self::stringValue($node, 'field_modular_type') === 'guide'
+      && $node->hasField('field_hide_toc')
+      && !$node->get('field_hide_toc')->isEmpty()
+      && (bool) $node->get('field_hide_toc')->value;
   }
 
   /**

@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-09:** Instagram Statistics bars take the page accent (`--pf-ig-accent: var(--pf-guide-accent)`): every bar at 65% on the page color, 3:1 or more on every reading color, the picked one the whole accent (was the ink); the blue and its dark twin are gone. A figure wider than its bar no longer widens it: `.pf-ig__pick` gets `grid-template-columns: minmax(0, 1fr)`, `.pf-ig__bar-box` `min-width: 0`, and `.pf-ig__value` is centered with `align-self`, so the picked month's bold figure overhangs its bar instead of pushing it into the next.
+
 - **2026-12-09:** `scripts/palefire_instagram_pull.php` defaults to Graph API v27.0 (was v24.0). Meta was already answering v24.0 calls as v27.0 (its paging links name v27.0); asking for it directly keeps the nightly pull working once v24.0 is retired. `version=` still overrides.
 
 - **2026-12-09:** Instagram Statistics opens on its figures. `scripts/palefire_instagram_page.php` drops the page intro (a rebuild empties `field_intro`) and opens About these figures with its words; the report's section heading leaves the screen but stays for the contents list and screen readers (`.pf-section__inner:has(> .pf-guide > .pf-guide-block:first-child > .pf-ig)`, 1.5rem top padding). In the report the period name and the grouping switch share the first row, the account and its span move to the foot over the source, the gap is 2rem, the wide plot 13rem, and from a 52rem container the chart's title and figure switch share a row. At 1280x800 the figures sit at 451px (were 767px) and the bars at 660px (were 1022px).
