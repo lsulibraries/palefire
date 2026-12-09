@@ -722,11 +722,11 @@ $pf-fellows-ink: #f8f6f1;
 
 // Reveal --------------------------------------------------------------------
 // With the band's reveal (_exhibit-showcase.scss, js/section-reveal.js):
-// the cohort scale rises one button after another and the Current dot
-// lands last (.pf-fe-reveal on the root); each type plate fills with its
-// cohort's color from the foot up, its face and edges wiped (never the
-// card: a clip would flatten its 3D edges), then its three lines of type
-// settle on it. A cohort switch replays it quicker (.is-quick).
+// the Current dot lands on the cohort scale (.pf-fe-reveal on the root);
+// each type plate fills with its cohort's color from the foot up, its face
+// and edges wiped (never the card: a clip would flatten its 3D edges). No
+// text rises: it is in place from the start. A cohort switch replays it
+// quicker (.is-quick).
 // Both ends stated: an inset() doesn't blend with the plate's own "none",
 // so without "to" it would cut instead of wipe. The sides and foot reach
 // 4rem out, past the face's shadow (_exhibit-showcase.scss), so the clip
@@ -769,25 +769,8 @@ $pf-fellows-ink: #f8f6f1;
 }
 
 .pf-fellows.pf-fe-reveal {
-  &:not(.is-revealed) .pf-fellows__cohort {
-    opacity: $pf-reveal-from;
-  }
-
-  &.is-revealed {
-    .pf-fellows__cohort {
-      animation: pf-showcase-rise 700ms $pf-fellows-ease backwards;
-      animation-delay: calc(var(--pf-fe-c, 0) * 70ms);
-    }
-
-    .pf-fellows__dot {
-      animation: pf-fellows-pop 500ms cubic-bezier(.34, 1.56, .64, 1) 650ms backwards;
-    }
-  }
-
-  @for $i from 2 through 8 {
-    .pf-fellows__cohort:nth-child(#{$i}) {
-      --pf-fe-c: #{$i - 1};
-    }
+  &.is-revealed .pf-fellows__dot {
+    animation: pf-fellows-pop 500ms cubic-bezier(.34, 1.56, .64, 1) 650ms backwards;
   }
 }
 
@@ -825,22 +808,9 @@ $pf-fellows-ink: #f8f6f1;
       --pf-sc-d: 400ms;
       --pf-sc-t: calc(950ms + var(--pf-sc-i, 0) * 120ms);
     }
-
-    .pf-plate > * {
-      animation: pf-showcase-rise calc(800ms * var(--pf-sc-s, 1)) $pf-fellows-ease backwards;
-      animation-delay: calc((550ms + var(--pf-sc-i, 0) * 120ms + var(--pf-fe-j, 0) * 90ms) * var(--pf-sc-s, 1));
-    }
   }
 
-  .pf-plate > :nth-child(2) {
-    --pf-fe-j: 1;
-  }
-
-  .pf-plate > :nth-child(3) {
-    --pf-fe-j: 2;
-  }
-
-  &.is-instant :is(.pf-plate > *, .pf-showcase__card),
+  &.is-instant .pf-showcase__card,
   &.is-instant .pf-showcase__card::before {
     animation: none;
   }

@@ -16,14 +16,13 @@
  * - Exhibitions bands set into a landing (.pf-showcase--embed,
  *   includes/exhibit-carousel.html.twig: Off the Walls, Online and the
  *   Faculty Fellows cohorts on Special Collections): once a fifth of one is
- *   in view, its plate fades up, its canvases slide along the rail and turn
- *   into place, then its wall label, facts, button, object label and
- *   arrows rise in turn (.pf-sc-reveal, _exhibit-showcase.scss); a
- *   Fellows band also brings in its cohort scale and fills its type plates
- *   (.pf-fe-reveal, _fellows-band.scss). Its plate and canvases
- *   (decorative) wait hidden, its text at $pf-reveal-from. The rail stops
- *   snapping while the canvases slide (.is-hanging), or it would follow
- *   the first one and jump back. A cohort switch (js/fellows-band.js,
+ *   in view, its plate fades up and its canvases slide along the rail and
+ *   turn into place; its text is in place from the start and doesn't move
+ *   (.pf-sc-reveal, _exhibit-showcase.scss). A Fellows band also lands its
+ *   Current dot and fills its type plates (.pf-fe-reveal,
+ *   _fellows-band.scss). Its plate and canvases (decorative) wait hidden.
+ *   The rail stops snapping while the canvases slide (.is-hanging), or it
+ *   would follow the first one and jump back. A cohort switch (js/fellows-band.js,
  *   pf-showcase-shown) replays it quicker. A click, a key or focus in the
  *   band ends it at once. Not on guides or exhibitions.
  * - Request paths (includes/guide-request-paths.html.twig): as each option

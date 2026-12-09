@@ -1965,6 +1965,7 @@ HTML),
 <li>[design] An exhibition’s subtitle is now half the size of its title, set just under it, so the two read as one heading rather than a title and a caption.</li>
 <li>[design] The subtitle is now part of the title’s link: clicking or pointing at either opens the exhibition, and the arrow shows after the title.</li>
 <li>[fix] A thin gold line beside the second name in a band’s list, a sliver of the next canvas peeking past the picture, is gone.</li>
+<li>[design] The exhibitions bands no longer push their text up as they scroll into view: the words are there from the start, and only the pictures come in. This also ends the stray line that showed beside the second name in the list while it rose.</li>
 </ul>
 HTML),
 ]);
