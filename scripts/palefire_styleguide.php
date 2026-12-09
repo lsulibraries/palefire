@@ -577,6 +577,7 @@ if (ParagraphsType::load('exhibit_figure')) {
 HTML),
     $note('<p><strong>Image, Focus on part of the image</strong>: four numbers, in percent of the image, for the part’s left edge, top edge, width and height, e.g. <code>4.7 0 81.25 67.45</code>. Leave it empty to show the image as it is. Live example: Harambe Established at LSU, in The Relentless Pursuit of “Equal.”</p>'),
     $note('<p><strong>Image, Caption</strong>: write what the picture shows, a line break (Shift+Enter), then the source; put a call number at the end in square brackets, e.g. <code>[Mss. 4700]</code>. Links to where the item can be found go last, after the source, separated by commas: Louisiana Digital Library, Catalog record, Finding aid. Those links show only in the object view. Live example: the Chemical Lab photograph in Sugar at LSU.</p>'),
+    $note('<p><strong>Audio, Where to hear the whole interview</strong>: up to three links, shown at the end of the speaker and date line: the interview’s Louisiana Digital Library record first, then its catalog record or finding aid, with those words as the link text. Live example: the interviews in Tempests and Tidings once their links are added.</p>'),
   ]);
 }
 
