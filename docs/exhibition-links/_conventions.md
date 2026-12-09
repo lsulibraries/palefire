@@ -133,6 +133,8 @@ script reads:
 - A caption with no credit line at all gets one: give `credit` (for a
   book: author, title, place and date, then `[call no.]`), and the
   description stays as it is.
+  Without `credit`, a short label (“Drawing”, “Proof”) gets its links
+  on a line of their own, which the viewer shows as its View row.
 - `credit`: the credit line as it should read, without its links; leave
   it out to keep the credit as it is.
 - `lead`: the description as it should read (HTML), only for a caption

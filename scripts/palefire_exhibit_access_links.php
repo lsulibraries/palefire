@@ -103,7 +103,7 @@ $figures = function (ContentEntityInterface $entity) use (&$figures): array {
 };
 
 // A caption with its credit line ending in $links (and reading $credit,
-// when given). NULL when there is no line break and no credit to add.
+// when given). NULL when the caption has no block to end.
 $rewrite = function (string $html, array $links, ?string $credit, ?string $lead = NULL): ?string {
   if ($lead !== NULL) {
     // The caption split anew: its description, then its credit line.
@@ -117,10 +117,9 @@ $rewrite = function (string $html, array $links, ?string $credit, ?string $lead 
   $body = $dom->getElementsByTagName('body')->item(0);
   $br = $dom->getElementsByTagName('br')->item(0);
   if (!$br) {
-    if ($credit === NULL) {
-      return NULL;
-    }
-    // No credit line yet: add one to the caption’s last block.
+    // No credit line yet: add one to the caption’s last block. Without a
+    // credit to put there (a short label such as “Proof”), the links stand
+    // alone on it.
     $block = $body->lastChild;
     while ($block && $block->nodeType !== XML_ELEMENT_NODE) {
       $block = $block->previousSibling;
@@ -272,7 +271,7 @@ foreach ($files as $file) {
     $old = (string) $field->value;
     $new = $rewrite($old, $links, $credit, $lead);
     if ($new === NULL) {
-      $say('  ? ' . $label . ($lead !== NULL ? ' ("lead" needs "credit")' : ' (no credit line; give "credit")'));
+      $say('  ? ' . $label . ($lead !== NULL ? ' ("lead" needs "credit")' : ' (no block to end)'));
       $problems++;
       continue;
     }
