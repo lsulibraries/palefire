@@ -1928,6 +1928,7 @@ HTML),
 <li>[fix] The nightly read asks Meta for the current version of its API, v27.0, so it won’t stop working when Meta retires the older one it used to ask for.</li>
 <li>[design] The most viewed posts on Instagram Statistics show each post’s picture beside its words, a small square that links to the post like its caption does. A post whose picture hasn’t been saved yet keeps a quiet empty square, and the list has no pictures at all until the first are saved.</li>
 <li>[design] Instagram Statistics keeps its controls in reach: once the period and Month / Quarter / Year scroll away, a slim bar under the site header carries them, with arrows for the period before and after and the chart’s figure, so the table and the most viewed posts can be changed without scrolling back up. It leaves with the report.</li>
+<li>[design] The table on Instagram Statistics washes every other row faintly so a line is easy to follow across, and the picked period’s row has room inside its highlight and a short stroke of the page’s accent at its start, like its bar in the chart.</li>
 <li>[staff] The nightly read also saves a small square picture of each post, cropped from the middle, for the most viewed posts on Instagram Statistics: the newest posts first, then up to 60 older ones a night until every post has one. Only the picture is kept, at 160 pixels, never Meta’s link to it, which expires.</li>
 </ul>
 HTML),

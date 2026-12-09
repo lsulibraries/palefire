@@ -713,8 +713,11 @@ html.pf-ig-docked {
 
 // Positioned, so the cells' screen reader words (absolutely placed) scroll
 // with the table instead of widening the page.
+// Out by the cells' end padding on each side, so the rows' washes reach
+// past the words while the words keep the report's edges.
 .pf-ig__table-wrap {
   position: relative;
+  margin-inline: -.75rem;
   overflow-x: auto;
 
   &:focus-visible {
@@ -738,8 +741,13 @@ html.pf-ig-docked {
   }
 
   th:first-child {
-    padding-inline-start: 0;
+    padding-inline-start: .75rem;
     text-align: start;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-inline-end: .75rem;
   }
 
   thead th {
@@ -751,14 +759,24 @@ html.pf-ig-docked {
     transition: background-color .3s ease;
   }
 
+  // Every other row a faint wash, to keep the eye on its line; the picked
+  // period's row a deeper one with the accent down its start, as its bar.
+  tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--pf-ig-ink) 3.5%, transparent);
+  }
+
   tbody tr.is-selected {
-    background: color-mix(in srgb, var(--pf-ig-ink) 6%, transparent);
+    background: color-mix(in srgb, var(--pf-ig-ink) 9%, transparent);
+
+    > :first-child {
+      box-shadow: inset 3px 0 0 var(--pf-ig-accent);
+    }
   }
 }
 
 .pf-ig__table-title {
   @extend %pf-ig-label;
-  padding: 0 0 .5rem;
+  padding: 0 .75rem .5rem;
   caption-side: top;
   text-align: start;
   color: var(--pf-ig-ink);
