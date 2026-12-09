@@ -1920,6 +1920,7 @@ HTML),
 <li>[design] The period’s figures count up from zero when the page opens and roll to the new numbers when another period is picked, and the bars grow from the baseline the first time the chart is seen. Screen readers hear each figure whole, and none of it moves with motion reduced.</li>
 <li>[design] Each figure’s change now compares it with the same month a year before (a quarter with the same quarter, a year with the year before), which leaves out the swing of the school year: September’s reach reads “+46% vs. Sep 2025”. Where Meta kept nothing a year before, it says so.</li>
 <li>[design] The chart says its bars can be picked, a faint column lights behind the bar under the pointer, and each year is named under the months from a hairline at its first bar, so the years no longer run into each other.</li>
+<li>[staff] Instagram Statistics now keeps itself current: each night the site reads the last week of figures and the recent posts’ counts from Meta, through a read-only app on the library’s business account, and adds them to the page. Meta only keeps two years, and new followers for 30 days, so the nightly read is what keeps the history growing.</li>
 </ul>
 HTML),
 ]);
