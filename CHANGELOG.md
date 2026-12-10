@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet, Oral History: the dots chart becomes "Remembered and recorded" (study H2 in `docs/mockups/oral-history-chart-studies/`). A new chart kind, `memory`, in `_palefire_cabinet()` takes each series' `remembers` [from, to] and `recorded` [[from, to], ...] (1870 to 2020) and draws them on the span rows: a thin line for the years remembered, a dashed line for the wait, the accent for the years recorded, earliest remembered first, with a legend and year lines; each row's years are its screen-reader text and tooltip. 28 series with their years from the Center's former series list (about 2016) in `data/special-ledger.json`; the drawer's counts are unchanged until the recount.
+
 - **2026-12-10:** Collections cabinet: no photos inside an open drawer. The film band (scrolling photos with Previous and Next, the viewer, `palefire/guide-gallery` on this template) is removed, with its styles and script, so the note sits just under the drawer's name; the photos remain as the closed rows' reel. The ledger keeps each photo's caption and link, unused for now. `_palefire_cabinet()` still builds the photos' full sizes, which the reel no longer needs; trim it on a later change to palefire.theme.
 
 - **2026-12-10:** Collections cabinet: the figures band ends at the figures. `.pf-cabinet__stats` keeps only its top hairline and the intro band drops its bottom padding, so the next band's rule closes the figures; before, a bottom hairline, the band's padding and the next rule made a double line with an empty strip.

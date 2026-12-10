@@ -181,6 +181,24 @@
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
+// Open, the row's foot tightens so the note follows the name closely, and
+// the minus sits on the name's first line (its line box, 1.05 × its size),
+// not the row's middle.
+.pf-cabinet__drawer[open] > .pf-cabinet__row {
+  align-items: start;
+  min-height: 0;
+  padding-bottom: .75rem;
+}
+
+// One grid row: the wider open name shares its columns with the hidden
+// figure and unit, which would otherwise wrap to a second row, and the
+// minus with them.
+.pf-cabinet__row > :is(.pf-cabinet__name, .pf-cabinet__figure, .pf-cabinet__unit, .pf-cabinet__sign) { grid-row: 1; }
+
+.pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__sign {
+  margin-top: calc(1.05 * clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem) / 2 - .75rem);
+}
+
 // The accent still comes at once on hover and open, as above.
 .pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row:hover .pf-cabinet__name,
 .pf-cabinet .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__name {
@@ -402,25 +420,26 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
   & + & { border-top: 1px solid $pf-hairline; }
 
-  // The note opens the drawer, a short step under the row's name.
-  &:first-child { padding-top: clamp(1rem, 2cqi, 1.75rem); }
+  // The note opens the drawer close under the row's name, as its lede.
+  &:first-child { padding-top: 0; }
 }
 
-// Band 1: the note, set large, then the four figures in a row of four,
-// apart by upright hairlines only; no rule above or below them.
-.pf-cabinet__band--intro { row-gap: clamp(1.75rem, 3cqi, 2.5rem); }
+// Band 1: the note, the name's lede, then after a wider step the four
+// figures in a row of four, apart by upright hairlines only; no rule above
+// or below them. One display size per drawer (the name); the figures a
+// step down, the note another (2026-12-10).
+.pf-cabinet__band--intro { row-gap: clamp(2rem, 3.5cqi, 3rem); }
 
 .pf-cabinet__band--intro + .pf-cabinet__band { border-top: 0; }
 
 .pf-cabinet__note {
   grid-column: 1 / span 11;
-  max-width: 32ch;
+  max-width: 46ch;
   margin: 0;
-  font-size: clamp(1.75rem, 1.1rem + 1.6cqi, 2.75rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -.01em;
-  color: var(--pf-cabinet-heading);
+  font-size: clamp(1.25rem, 1rem + .6cqi, 1.5rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--pf-cabinet-muted);
   text-wrap: balance;
 }
 
@@ -441,7 +460,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
 .pf-cabinet__value {
   display: block;
-  font-size: clamp(2.25rem, 1.4rem + 2cqi, 3.5rem);
+  font-size: clamp(1.75rem, 1.2rem + 1.2cqi, 2.25rem);
   font-variant-numeric: tabular-nums;
   font-weight: 300;
   line-height: 1;
