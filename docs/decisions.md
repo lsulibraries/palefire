@@ -121,6 +121,13 @@ it) when it is reversed, and say what replaced it.
   Rejected: option 1 (the index with the button kept) and option 2 (deck
   and index on top, the text below the fold at 1440). Under 1280px nothing
   changes.
+- **2026-12-10: the deck shows the series' size; the link is text.** The
+  series' card in the label repeated the deck's reel and didn't read as a
+  link, so it's gone: "Browse this series" is a text link under the
+  description, and the deck's reel flanges are translucent, so the tape
+  pack's size shows whole as each series winds on. Rejected: a still life
+  of tape boxes beside the deck with the series' case leaning on it (a
+  second reel, or an empty case, beside the one on the deck).
 
 ## Exhibitions
 

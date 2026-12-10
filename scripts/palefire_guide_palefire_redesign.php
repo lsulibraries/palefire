@@ -2076,6 +2076,7 @@ HTML),
 <li>[design] On wide screens a numbered list of every series stands to the right of the deck, as the exhibitions carousels have beside their picture. Pointing at a name puts that series on the deck, and the one on the deck is marked. The series names are now in the same sans type as the other carousels’ titles.</li>
 <li>[design] On screens 1280px and wider the list on the right replaces the shelf of reels, so each series is listed once, and the list can be tabbed through. Its scrollbar only shows when the pointer is on the list. Under the description, the series’ own reel stands where the View button was, reading “Browse this series”, and slides in each time a new series goes on the deck. The opening card is now called “Browse by series”.</li>
 <li>[design] Pointing at a name in the list now plays the reel’s reveal on the card under the description: the case clears and the reel turns, as on the shelf. The card stays put at the foot of the description, level with the bottom of the deck, so a longer or shorter description no longer moves it. The “All 39 series” line over the list is gone.</li>
+<li>[design] The card under the description is gone again: it repeated the reel on the deck and didn’t look like something to click. “Browse this series →” is now a text link right under the description, and the deck’s reels are see-through, so you can watch the tape grow or shrink to each series’ size as you move down the list.</li>
 </ul>
 HTML),
 ]);

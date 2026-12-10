@@ -31,9 +31,10 @@
  *
  * From 80rem (option 3, docs/decisions.md) the shelf gives way to an index
  * of every series to the right of the deck, as the exhibitions band's
- * beside its canvas, and the caption's link becomes the series' own card:
- * its reel and count, "Browse this series" at its foot where the card
- * has the name, sliding in with each series.
+ * beside its canvas. The caption's link is a line of text under the
+ * description, "Browse this series" ("Browse them all" on the lead card);
+ * the series' size shows on the deck itself, its reels' flanges clear
+ * enough to see the tape pack grow and shrink (_landing-features.scss).
  *
  * An easter egg, for the pointer only (the deck stays hidden from assistive
  * tech and out of the tab order; nothing here is needed): its PLAY, PAUSE
@@ -223,11 +224,6 @@
     const text = now.querySelector('.pf-series__now-text');
     const open = now.querySelector('.pf-series__now-open');
     const view = now.querySelector('.pf-series__now-view');
-    // The caption's card (from 80rem): the series' reel, its name line
-    // reading "Browse this series" ("Browse them all" on the lead card).
-    const card = document.createElement('span');
-    card.className = 'pf-series__now-reel';
-    open.prepend(card);
     let svg = null;
     let current = null;
     let swap = 0;
@@ -420,21 +416,12 @@
       const fill = () => {
         name.textContent = series.name;
         fit(quiet);
-        // It opens the series' interviews in search: say how many.
+        // It opens the series' interviews in search (every interview, for
+        // the lead card).
         if (view) {
-          view.textContent = Drupal.formatPlural(number(series.count), 'View the interview', 'View @count interviews');
+          view.textContent = link === lead ? Drupal.t('Browse them all') : Drupal.t('Browse this series');
         }
         open.href = series.url;
-        const reel = link.querySelector('.pf-series-reel');
-        if (reel) {
-          const copy = reel.cloneNode(true);
-          const foot = copy.querySelector('.pf-series-reel__name');
-          if (foot) {
-            foot.textContent = link === lead ? Drupal.t('Browse them all') : Drupal.t('Browse this series');
-            foot.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>');
-          }
-          card.replaceChildren(copy);
-        }
         now.classList.remove('is-swapping');
       };
       counter();
@@ -529,23 +516,11 @@
     };
     index.addEventListener('mouseover', pick);
     index.addEventListener('focusin', pick);
-    // While a row is in hand, the label's card is too (.is-in-hand,
-    // _landing-features.scss): its case clears, its lines go soft and its
-    // reel turns, as a card on the shelf does under the pointer.
-    const inHand = (on) => {
-      open.classList.toggle('is-in-hand', on);
-    };
     index.addEventListener('pointerenter', () => {
       onIndex = true;
-      inHand(true);
     });
     index.addEventListener('pointerleave', () => {
       onIndex = false;
-      inHand(index.contains(document.activeElement));
-    });
-    index.addEventListener('focusin', () => inHand(true));
-    index.addEventListener('focusout', (event) => {
-      inHand(onIndex || index.contains(event.relatedTarget));
     });
 
     const largest = links.reduce((best, link) => (number(seriesOf(link).count) > number(seriesOf(best).count) ? link : best), links[0]);
