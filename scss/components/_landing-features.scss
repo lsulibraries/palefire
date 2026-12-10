@@ -7231,6 +7231,49 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
   fill-opacity: .45;
 }
 
+// Series / Timeline (js/series-deck.js): from 64rem the switch stands on
+// the rule (.pf-index-rule__views, as the carousels'), in place of Search
+// them all; narrower, the rule keeps its link. Timeline is the Remembered
+// and recorded chart of Yours to Explore (includes/memory-chart.html.twig,
+// _cabinet.scss), at the section's full width; each view fades in as it
+// is picked (.is-switched), not on load.
+.pf-series .pf-series__modes {
+  display: none;
+}
+
+.pf-series__timeline {
+  container-type: inline-size;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+}
+
+@media (min-width: 64rem) {
+  .pf-series .pf-series__modes:not([hidden]) {
+    display: flex;
+  }
+
+  .pf-series.has-modes .pf-index-rule__link {
+    display: none;
+  }
+
+  .pf-series.is-switched > :is(.pf-series__split, .pf-series__timeline):not([hidden]) {
+    animation: pf-series-mode-in .5s $pf-exhibit-ease both;
+  }
+}
+
+@keyframes pf-series-mode-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-series > :is(.pf-series__split, .pf-series__timeline) {
+    animation: none !important;
+  }
+}
+
+html.pf-a11y-motion .pf-series > :is(.pf-series__split, .pf-series__timeline) {
+  animation: none !important;
+}
+
 @media (min-width: 80rem) {
   .pf-series.has-deck:not(.is-big) {
     .pf-series__deck {
@@ -7258,9 +7301,13 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
       height: var(--deck-h);
     }
 
+    // Its scrollbar fades in under the pointer or focus and out after:
+    // the thumb's color is a registered property (--pf-series-thumb,
+    // below), so it eases, where a scrollbar's own color can't.
     .pf-series__index {
       @include pf-thin-scrollbar;
-      --pf-scroll-thumb: transparent;
+      --pf-series-thumb: transparent;
+      --pf-scroll-thumb: var(--pf-series-thumb);
       // The rows' offsetTop counts from here (js/series-deck.js).
       position: relative;
       flex: 1 1 auto;
@@ -7273,11 +7320,20 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
       -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
       mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
 
+      transition: --pf-series-thumb .6s ease;
+
       &:is(:hover, :focus-within) {
-        --pf-scroll-thumb: var(--pf-toc-color);
+        --pf-series-thumb: var(--pf-toc-color);
+        transition-duration: .3s;
       }
     }
   }
+}
+
+@property --pf-series-thumb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 .pf-series__entry {

@@ -128,6 +128,17 @@ it) when it is reversed, and say what replaced it.
   pack's size shows whole as each series winds on. Rejected: a still life
   of tape boxes beside the deck with the series' case leaning on it (a
   second reel, or an empty case, beside the one on the deck).
+- **2026-12-10: one Remembered and recorded chart, in two places.** Browse
+  by series on /v2/oralhistory has a Series / Timeline switch on its rule,
+  in place of Search them all (the lead card and each series already link
+  to search), as the carousels' switches stand. Timeline is the chart of
+  Yours to Explore's Oral History drawer, never a copy: the same
+  `_palefire_cabinet()` builds it from the same row of
+  data/special-ledger.json, the same include draws it
+  (includes/memory-chart.html.twig) and the same styles and script run it,
+  so any edit shows in both. From 64rem only, as the drawers: the chart has
+  no narrow form. The index beside the deck starts at the first series (no
+  lead row).
 
 ## Exhibitions
 

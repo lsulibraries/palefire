@@ -768,6 +768,20 @@ function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
       PodcastFeed::heroBanner($variables);
     }
     $variables['oral_history_series'] = isset($variables['hero_index']['series']) ? _palefire_oral_history_series($variables) : [];
+    // The series' Timeline: the Remembered and recorded chart of Yours to
+    // Explore (/v2/special), built by the same code from the same row of
+    // data/special-ledger.json, so an edit there shows in both
+    // (includes/memory-chart.html.twig).
+    $variables['oral_history_chart'] = NULL;
+    if ($variables['oral_history_series']) {
+      $ledger_row = _palefire_ledger_data()['rows'][_palefire_ledger_key('/v2/oralhistory')] ?? NULL;
+      $chart_cache = CacheableMetadata::createFromRenderArray($variables);
+      $built = is_array($ledger_row['cabinet'] ?? NULL) ? _palefire_cabinet($ledger_row['cabinet'], $chart_cache) : NULL;
+      if (($built['chart']['kind'] ?? '') === 'memory') {
+        $variables['oral_history_chart'] = $built['chart'];
+        $chart_cache->applyTo($variables);
+      }
+    }
     // Part 02: the page's News and events (_palefire_hero_news_part()).
     $variables['hero_news'] = isset($variables['hero_index']['news']) ? _palefire_hero_news_part($paragraph, $variables) : NULL;
     // Hidden or not, its cache tags, so the hero redraws when it has

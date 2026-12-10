@@ -88,8 +88,10 @@
     page's parts, whose sticky heading names them).
   - link: { url, text, hidden (more of its name, read but not shown),
     external (opens in a new tab) }, or empty.
+  - views: a switch of views drawn at the rule's right end
+    (.pf-index-rule__views), or empty.
 #}
-{% macro index_rule(num, label, link) %}
+{% macro index_rule(num, label, link, views) %}
   <div class="pf-index-rule">
     {%- if num %}
       <span class="pf-index-rule__num" aria-hidden="true">{{ num }}</span>
@@ -103,6 +105,7 @@
         {%- if link.hidden %}<span class="visually-hidden">{{ link.hidden }}</span>{% endif -%}
       </a>
     {%- endif %}
+    {{- views -}}
   </div>
 {% endmacro %}
 {#
@@ -957,12 +960,33 @@
         {% set series_id = input_id ~ '-series' %}
         {# A section of the TOC (toc_series_id), as the Quick Start is: the
            menu reads its number and name from its rule. #}
+        {# Series / Timeline (js/series-deck.js, from 64rem): the series, or
+           the Remembered and recorded chart of Yours to Explore
+           (includes/memory-chart.html.twig, the same chart from the same
+           data), on the rule in place of Search them all, as the
+           carousels' switches stand. The pick is remembered. Without the
+           script, or narrower, the rule keeps its link. #}
+        {% set series_modes %}
+          {% if oral_history_chart %}
+            <div class="pf-tiles__views pf-index-rule__views pf-series__modes" role="group" aria-label="{{ 'Show as'|t }}" hidden>
+              {% for key, mode in {
+                series: { label: 'Series'|t, icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/>' },
+                timeline: { label: 'Timeline'|t, icon: '<path d="M3 6h10M7 12h14M5 18h9"/>' },
+              } %}
+                <button type="button" class="pf-tiles__view" data-pf-series-mode="{{ key }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ mode.icon|raw }}</svg>
+                  <span>{{ mode.label }}</span>
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endset %}
         <section class="pf-series"{% if toc_series_id %} id="{{ toc_series_id }}" tabindex="-1"{% endif %} aria-labelledby="{{ series_id }}">
           {{ pf.index_rule(hero_index.series, 'Browse by series'|t, oral_history_series ? {
             url: '/v2/search?mode=special&source%5B%5D=oral_histories',
             text: 'Search them all'|t,
             hidden: ': ' ~ 'Oral histories in Combined Search'|t,
-          } : {}) }}
+          } : {}, series_modes) }}
           <h2 class="pf-series__title visually-hidden" id="{{ series_id }}"{% if not toc_series_id %} data-toc{% endif %}>{{ 'Series'|t }}</h2>
           <div class="pf-series__split">
           <div class="pf-series__side">
@@ -1052,6 +1076,13 @@
           {% endif %}
           </div>
           </div>
+          {% if oral_history_chart %}
+            <figure class="pf-series__timeline pf-cabinet" hidden>
+              <p class="pf-cabinet__heading">{{ oral_history_chart.label }}</p>
+              {% include '@palefire/includes/memory-chart.html.twig' with { chart: oral_history_chart, tip_base: series_id ~ '-tip' } only %}
+              {% if oral_history_chart.note %}<figcaption class="pf-cabinet__chart-note">{{ oral_history_chart.note }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
         </section>
       {% endif %}
     {% endif %}

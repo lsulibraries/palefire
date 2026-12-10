@@ -48,6 +48,13 @@
  * drawer's "Reduce motion"): the caption and the tape change, the meters
  * light with their needles at playing level (CSS), nothing runs.
  *
+ * Series / Timeline (modes() below): from 64rem a switch on the section's
+ * rule, in place of Search them all, shows the Remembered and recorded
+ * chart of Yours to Explore in place of the series: the same chart, from
+ * the same data (includes/memory-chart.html.twig), its sweep played each
+ * time it's shown (js/cabinet.js). The pick is remembered; narrower, the
+ * series alone and the rule's link.
+ *
  * Decorative throughout: the deck and its caption are aria-hidden, and each
  * card already says its name and count and is described by its
  * description. Without this script, or on narrow screens, the section is
@@ -407,7 +414,7 @@
       // unless the pointer is on the index.
       links.forEach((other) => other.classList.toggle('is-on', other === link));
       rows.forEach((row, i) => {
-        const on = links[i] === link;
+        const on = listed[i] === link;
         row.classList.toggle('is-active', on);
         if (on && !onIndex && index.clientHeight && (row.offsetTop < index.scrollTop || row.offsetTop + row.offsetHeight > index.scrollTop + index.clientHeight)) {
           index.scrollTo({ top: row.offsetTop - index.clientHeight / 3, behavior: quiet || still() ? 'auto' : 'smooth' });
@@ -470,7 +477,8 @@
 
     // The index beside the deck (from 80rem, as the exhibitions band's
     // beside its canvas): every series numbered, by name, with its count,
-    // the lead card first, named for screen readers by how many. There the shelf
+    // from the first series (the lead card stays the deck's rest, not a
+    // row), named for screen readers by how many. There the shelf
     // is hidden, so its rows are the links for the keyboard and screen
     // readers: each named and described as its card is. Pointing at a row
     // or tabbing to it puts its series on the deck; a click opens its
@@ -479,10 +487,11 @@
     browse.className = 'pf-series__browse';
     const index = document.createElement('ol');
     index.className = 'pf-series__index';
-    index.setAttribute('aria-label', Drupal.t('All @count series', { '@count': links.filter((link) => link !== lead).length }));
+    const listed = links.filter((link) => link !== lead);
+    index.setAttribute('aria-label', Drupal.t('All @count series', { '@count': listed.length }));
     browse.append(index);
     let onIndex = false;
-    const rows = links.map((link, i) => {
+    const rows = listed.map((link, i) => {
       const series = seriesOf(link);
       const item = document.createElement('li');
       const row = document.createElement('a');
@@ -496,7 +505,7 @@
         row.setAttribute('aria-describedby', link.getAttribute('aria-describedby'));
       }
       row.innerHTML = '<span class="pf-series__entry-n"></span><span class="pf-series__entry-name"></span><span class="pf-series__entry-count"></span>';
-      row.children[0].textContent = link === lead ? '' : String(lead ? i : i + 1).padStart(2, '0');
+      row.children[0].textContent = String(i + 1).padStart(2, '0');
       row.children[1].textContent = series.name;
       row.children[2].textContent = number(series.count).toLocaleString();
       item.append(row);
@@ -507,7 +516,7 @@
     const pick = (event) => {
       const row = event.target.closest('.pf-series__entry');
       if (row) {
-        put(links[rows.indexOf(row)], false);
+        put(listed[rows.indexOf(row)], false);
         if (!held || paused) {
           paused = false;
           hold(true);
@@ -712,9 +721,64 @@
     });
   }
 
+  // Series / Timeline: the switch on the rule (.pf-series__modes), the
+  // series (.pf-series__split) or the chart (.pf-series__timeline).
+  const MODE_KEY = 'pf-series-mode';
+
+  const modes = (section) => {
+    const group = section.querySelector('.pf-series__modes');
+    const split = section.querySelector('.pf-series__split');
+    const timeline = section.querySelector('.pf-series__timeline');
+    const rule = group && group.closest('.pf-index-rule');
+    if (!rule || !split || !timeline) {
+      return;
+    }
+    const memory = timeline.querySelector('.pf-cabinet__memory');
+    let mode = 'series';
+    try {
+      mode = window.localStorage.getItem(MODE_KEY) === 'timeline' ? 'timeline' : 'series';
+    }
+    catch (e) {
+      // Blocked storage: the series, as at first.
+    }
+    const set = (told) => {
+      const on = mode === 'timeline' && wide.matches;
+      split.hidden = on;
+      timeline.hidden = !on;
+      group.querySelectorAll('[data-pf-series-mode]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.pfSeriesMode === mode));
+      });
+      if (on && told && memory) {
+        memory.dispatchEvent(new CustomEvent('pf-cabinet-show'));
+      }
+    };
+    group.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-pf-series-mode]');
+      if (!button || button.dataset.pfSeriesMode === mode) {
+        return;
+      }
+      mode = button.dataset.pfSeriesMode;
+      try {
+        window.localStorage.setItem(MODE_KEY, mode);
+      }
+      catch (e) {
+        // Private windows: the switch still works here.
+      }
+      section.classList.add('is-switched');
+      set(true);
+    });
+    wide.addEventListener('change', () => set(false));
+    group.hidden = false;
+    section.classList.add('has-modes');
+    set(false);
+  };
+
   Drupal.behaviors.palefireSeriesDeck = {
     attach(context) {
-      once('pf-series-deck', '.pf-series', context).forEach(start);
+      once('pf-series-deck', '.pf-series', context).forEach((section) => {
+        modes(section);
+        start(section);
+      });
     },
   };
 })(Drupal, once);

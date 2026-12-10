@@ -6,9 +6,12 @@
 // of links to each collection's page. Colors come from the section's
 // swatch, so it reads on every reading theme. No script for the drawers:
 // they are <details> sharing a name (js/cabinet.js adds the tooltips'
-// extras and the pinned row).
+// extras and the pinned row). Its Remembered and recorded chart is also
+// Browse by series' Timeline on /v2/oralhistory (.pf-series__timeline,
+// includes/memory-chart.html.twig), so it takes the same colors there.
 
-.pf-tiles--cabinet {
+.pf-tiles--cabinet,
+.pf-series__timeline {
   --pf-cabinet-gut: var(--pf-grid-gutter, clamp(1.25rem, 2.25vw, 2rem));
   --pf-cabinet-accent: var(--pf-ui-gold, var(--pf-g-accent, currentColor));
   --pf-cabinet-muted: var(--pf-section-muted, var(--bs-secondary-color));

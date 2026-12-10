@@ -1,0 +1,71 @@
+{#
+/**
+ * @file
+ * Remembered and recorded: the Oral History series' years remembered and
+ * the years recorded, on one axis (palefire.theme, _palefire_cabinet(),
+ * kind memory, from data/special-ledger.json). Drawn once, here, for both
+ * of its places: the Oral History drawer of Yours to Explore on /v2/special
+ * (collections-cabinet.html.twig) and the Timeline of Browse by series on
+ * /v2/oralhistory (landing.html.twig). Styles in _cabinet.scss, its
+ * playhead and year cursor in js/cabinet.js.
+ *
+ * Available variables:
+ * - chart: the built chart (rows, ticks, marks, river, axis).
+ * - tip_base: the start of the rows' tooltip ids, unique on the page.
+ */
+#}
+{% import '@palefire/includes/collections-cabinet.html.twig' as cabinet %}
+{{ attach_library('palefire/cabinet') }}
+{# Each series' years remembered (a solid line), the wait (dashed) and
+   the years recorded (the accent); each row's years are its text and its
+   tooltip. When its drawer opens a playhead sweeps the axis, drawing the
+   rows as it passes. The years run along the top and stay under the
+   breadcrumb bar while the rows scroll by; a pointer over the plot draws a
+   year cursor, named in the axis (js/cabinet.js). Each series links to
+   Combined Search browsing it. #}
+<div class="pf-cabinet__memory" data-pf-axis="{{ chart.axis|join(' ') }}">
+  <p class="pf-cabinet__legend" aria-hidden="true"><span><i class="is-remembered"></i>{{ 'Years the interviews remember'|t }}</span><span><i class="is-wait"></i>{{ 'The wait'|t }}</span><span><i class="is-recorded"></i>{{ 'Years they were recorded'|t }}</span></p>
+  {# The river: how many series remember each year
+     (above the line) and how many were recording it
+     (below); its figures follow the playhead and the
+     year cursor (js/cabinet.js). A picture: the rows
+     carry the years in words. #}
+  {% if chart.river %}
+    <div class="pf-cabinet__river" aria-hidden="true">
+      <p class="pf-cabinet__river-read" data-pf-peak="{{ chart.river.peak }}" data-pf-busiest="{{ chart.river.busiest }}"><span class="pf-cabinet__river-when" data-pf-rest="{{ 'Most in one year'|t }}" data-pf-in="{{ 'In @year'|t }}">{{ 'Most in one year'|t }}</span><span><b data-pf-river="up">{{ chart.river.peak }}</b> {{ 'series remember it'|t }}</span><span><b class="is-recorded" data-pf-river="down">{{ chart.river.busiest }}</b> {{ 'series recorded in it'|t }}</span></p>
+      <div class="pf-cabinet__river-plot">
+        <svg viewBox="0 0 150 52" preserveAspectRatio="none" focusable="false"><path class="is-up" d="{{ chart.river.up }}"/><path class="is-down" d="{{ chart.river.down }}"/><path class="is-line" d="M0 34H150"/></svg>
+        {% for mark in chart.marks %}<span class="pf-cabinet__mark" style="left: {{ mark.left }}%; --pf-cabinet-at: {{ mark.year }}"><span>{{ mark.year }} · {{ mark.label }}</span></span>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+  <div class="pf-cabinet__memory-plot">
+    <div class="pf-cabinet__axis pf-cabinet__axis--top" aria-hidden="true">
+      <div class="pf-cabinet__axis-scale">
+        {% for tick in chart.ticks %}<span style="left: {{ tick.left }}%">{{ tick.year }}</span>{% endfor %}
+        <span class="pf-cabinet__axis-now"></span>
+      </div>
+    </div>
+    <div class="pf-cabinet__memory-cursor" aria-hidden="true"><span class="pf-cabinet__memory-head"></span></div>
+    <div class="pf-cabinet__memory-grid" aria-hidden="true">{% for tick in chart.ticks %}<i style="left: {{ tick.left }}%"></i>{% endfor %}{% for mark in chart.marks %}<i class="pf-cabinet__mark" style="left: {{ mark.left }}%; --pf-cabinet-at: {{ mark.year }}"></i>{% endfor %}</div>
+    {% for mark in chart.marks %}<p class="visually-hidden">{{ mark.label }}: {{ mark.year }}.</p>{% endfor %}
+    <ul class="pf-cabinet__years" role="list">
+      {% for row in chart.rows %}
+        {% set tip_id = tip_base ~ '-' ~ loop.index %}
+        <li class="pf-cabinet__year{{ row.tip ? ' pf-cabinet__tip-host' }}" style="--pf-cabinet-i: {{ loop.index0 }}"{% if row.tip and not row.url %} tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}>
+          {% if row.url %}
+            <a class="pf-cabinet__year-name pf-cabinet__year-link" href="{{ row.url }}"{% if row.tip %} aria-describedby="{{ tip_id }}"{% endif %}>{{ row.label }}<span class="visually-hidden">: {{ row.said }}. {{ 'Search the series'|t }}</span></a>
+          {% else %}
+            <span class="pf-cabinet__year-name">{{ row.label }}<span class="visually-hidden">: {{ row.said }}</span></span>
+          {% endif %}
+          <span class="pf-cabinet__track" aria-hidden="true">
+            {%- if row.remembers -%}<span class="pf-cabinet__remembered" style="left: {{ row.remembers.left }}%; width: {{ row.remembers.width }}%" data-from="{{ row.remembers.from }}" data-to="{{ row.remembers.to }}"></span>{%- endif -%}
+            {%- if row.wait -%}<span class="pf-cabinet__wait" style="left: {{ row.wait.left }}%; width: {{ row.wait.width }}%"></span>{%- endif -%}
+            {%- for span in row.recorded -%}<i style="left: {{ span.left }}%; width: {{ span.width }}%" data-from="{{ span.from }}" data-to="{{ span.to }}"></i>{%- endfor -%}
+          </span>
+          {{ cabinet.tip(tip_id, row.label, row.said|capitalize, row.tip) }}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

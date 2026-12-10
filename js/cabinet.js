@@ -376,6 +376,9 @@
             sweep();
           }
         }
+        // Out of a drawer (the Timeline of Browse by series,
+        // js/series-deck.js), each time whatever shows it says so.
+        memory.addEventListener('pf-cabinet-show', sweep);
 
         // The cursor follows the pointer once a frame at most.
         let pointerX = 0;
