@@ -557,6 +557,13 @@ HTML),
     $note('<p><strong>Visit row</strong>: nothing to add or set. It comes from the page’s Hours location and Location fields when the hero has a map; a hero without a map keeps Hours and directions as a section of its own.</p>'),
   ]);
 
+  $gallery('Floor plan and Directory', 'map-directory', [
+    $text(<<<'HTML'
+<p>A landing hero’s building map has two views, chosen with the Floor plan / Directory switch under its summary. Floor plan is the drawing. Directory is the same rooms as a chart, read left to right like a museum’s floor directory: the way in, each floor, its rooms with their access, then what is in each room, each a link where it has a page. Switching lifts each room’s name off the drawing and sets it upright in the chart, then the chart’s lines draw in from the entrance outward; Floor plan runs it back. On a phone the chart becomes an indented list. With Reduce motion the views simply swap.</p>
+HTML),
+    $note('<p><strong>Directory</strong>: each room lists its Building spaces term’s <em>In this room</em> links, under its <em>In this room label</em> (one short label, such as Collection or On view). The link text is what shows; for words without a page, use <code>&lt;nolink&gt;</code> as the link. A room with none shows its name and access alone. Live example: Rooms and access on the Special Collections page.</p>'),
+  ]);
+
   $gallery('Ledger figures and programs', 'ledger-figures', [
     $text(<<<'HTML'
 <p>A Ledger can show scale. Each row gets one figure and what it counts (“750+ recorded interviews”) and a note written to fit, so nothing is cut short. When the rows have photos too, the Ledger becomes a spread: one wide photo across the section with the chosen row’s figure set large on it, and the rows as an index of names under it, each with a hairline and an arrow; the chosen one’s gold rule grows along its hairline. The photo’s first figure counts up once, the first time it is seen. The same photo, faded under the section’s own color, fills the whole section behind it, as in the exhibitions band. A tall photo, such as a book’s plate, is shown whole and centered. Pointing at or tabbing to an entry swaps the photo, its note and the object’s label; on a phone the first tap chooses and the second opens the page. Without photos, the figures sit at the right of each row, light and right-aligned like a price list.</p>

@@ -2386,6 +2386,30 @@ function _palefire_building_map(string $key, string $here, ParagraphInterface $p
     return \Drupal::service('file_url_generator')->transformRelative($photo_style->buildUrl($file->getFileUri()));
   };
 
+  // The room's "In this room" links (field_space_contents,
+  // scripts/palefire_space_contents.php): the link text, and its URL or ''
+  // for an entry without a page (<nolink>). Entries without words are left out.
+  $contents = static function ($term): array {
+    $out = [];
+    if (!$term->hasField('field_space_contents')) {
+      return $out;
+    }
+    foreach ($term->get('field_space_contents') as $item) {
+      $title = trim((string) $item->title);
+      if ($title === '') {
+        continue;
+      }
+      $item_url = $item->getUrl();
+      $nolink = $item_url->isRouted() && in_array($item_url->getRouteName(), ['<nolink>', '<none>', '<button>'], TRUE);
+      $out[] = [
+        'title' => $title,
+        'url' => $nolink ? '' : $item_url->toString(),
+        'external' => $item_url->isExternal(),
+      ];
+    }
+    return $out;
+  };
+
   $uid = 'pf-map-' . $paragraph->id();
   $spaces = [];
   foreach ($building['spaces'] ?? [] as $space_key => $def) {
@@ -2412,6 +2436,10 @@ function _palefire_building_map(string $key, string $here, ParagraphInterface $p
       // Optional words after the access line, e.g. "Now showing".
       'note' => $term->hasField('field_space_note') ? trim((string) $term->get('field_space_note')->value) : '',
       'photo' => $photo($term),
+      // The hero map's Directory (includes/map-directory.html.twig): what is
+      // in the room, each under the room's one label (e.g. "Collection").
+      'contents' => $contents($term),
+      'contents_label' => $term->hasField('field_space_contents_label') ? trim((string) $term->get('field_space_contents_label')->value) : '',
     ];
   }
   // Floor 1 before Floor 2; within a floor, the buildings.yml order.

@@ -426,6 +426,20 @@ building-map:
     - core/drupal
     - core/once
 
+# The landing hero map's Floor plan / Directory switch and its chart
+# (includes/map-directory.html.twig, scss/map-directory.scss). Attached by
+# paragraph--building-map.html.twig on the hero only (map.key_indexed).
+map-directory:
+  version: 1.0.0
+  css:
+    component:
+      css/map-directory.css: {}
+  js:
+    js/map-directory.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Location pages: the map chip at the bottom of the screen once the
 # building map has scrolled away. Attached by
 # templates/paragraphs/paragraph--location-space.html.twig when the room has

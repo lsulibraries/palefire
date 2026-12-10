@@ -67,19 +67,38 @@
         <div class="pf-map__summary">{{ map.summary }}</div>
       {% endif %}
       {% if map.key_indexed %}
-        <ul class="pf-map__legend pf-map__legend--hero" aria-label="{{ 'Map legend'|t }}">
-          {% if legend_hatches.walk_in %}
-            <li><span class="pf-map__swatch" aria-hidden="true"></span>{{ 'Walk in'|t }}</li>
-          {% endif %}
-          {% if legend_booked %}
-            <li><span class="pf-map__swatch pf-map__swatch--appointment" aria-hidden="true"></span>
-              {{- legend_booked|slice(0, 1)|upper ~ legend_booked|slice(1) -}}
-            </li>
-          {% endif %}
-          {% if 'elevator' in map.legend %}
-            <li><svg class="pf-map__legend-icon" viewBox="-66 -40 132 80" aria-hidden="true" focusable="false">{% include '@palefire/includes/map-icon-elevator.svg.twig' %}</svg>{{ 'Elevator'|t }}</li>
-          {% endif %}
-        </ul>
+        {# Floor plan / Directory (map-directory.js, scss/map-directory.scss):
+           the drawing or the same rooms as a chart (includes/map-directory.
+           html.twig). Shown from the first paint on pages with JS (html.pf-js),
+           so nothing moves when the script arrives; hidden without it, when
+           the Directory simply follows the key. #}
+        <div class="pf-map-view" role="group" aria-label="{{ 'Show the rooms as'|t }}" data-map-view>
+          <span class="pf-map-view__thumb" aria-hidden="true"></span>
+          <button type="button" class="pf-map-view__button" aria-pressed="true" data-map-view-to="plan">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 12.5 10 8.5l8 4-8 4z"/><path class="pf-map-view__upper" d="M2 7.5 10 3.5l8 4-8 4z"/></svg>
+            {{- 'Floor plan'|t -}}
+          </button>
+          <button type="button" class="pf-map-view__button" aria-pressed="false" data-map-view-to="directory">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 10h4M6.5 4.5v11M6.5 4.5h4M6.5 10h4M6.5 15.5h4M13 4.5h4.5M13 10h4.5M13 15.5h4.5"/></svg>
+            {{- 'Directory'|t -}}
+          </button>
+        </div>
+        {# In a fold, so the Directory can close it (scss/map-directory.scss). #}
+        <div class="pf-map__legend-fold">
+          <ul class="pf-map__legend pf-map__legend--hero" aria-label="{{ 'Map legend'|t }}">
+            {% if legend_hatches.walk_in %}
+              <li><span class="pf-map__swatch" aria-hidden="true"></span>{{ 'Walk in'|t }}</li>
+            {% endif %}
+            {% if legend_booked %}
+              <li><span class="pf-map__swatch pf-map__swatch--appointment" aria-hidden="true"></span>
+                {{- legend_booked|slice(0, 1)|upper ~ legend_booked|slice(1) -}}
+              </li>
+            {% endif %}
+            {% if 'elevator' in map.legend %}
+              <li><svg class="pf-map__legend-icon" viewBox="-66 -40 132 80" aria-hidden="true" focusable="false">{% include '@palefire/includes/map-icon-elevator.svg.twig' %}</svg>{{ 'Elevator'|t }}</li>
+            {% endif %}
+          </ul>
+        </div>
       {% endif %}
     </div>
   {% endif %}
@@ -108,6 +127,11 @@
     </figcaption>
     {% endif %}
   </figure>
+
+  {% if map.key_indexed %}
+    {{ attach_library('palefire/map-directory') }}
+    {% include '@palefire/includes/map-directory.html.twig' %}
+  {% endif %}
 
   {# Hidden tooltip sources, one per room (also the regions' aria-describedby).
      building-map.js copies the active one into the visible tooltip. Set as a

@@ -1,0 +1,88 @@
+{#
+/**
+ * @file
+ * Building map Directory: the landing hero map's second view, the same
+ * rooms as a chart. The way in (the building's first landmark, e.g. the
+ * Lobby), each floor, its rooms with their access, then what is in each
+ * room: the room term's "In this room" links (field_space_contents), each
+ * under the room's "In this room label" (field_space_contents_label).
+ *
+ * Included by paragraph--building-map.html.twig on the hero only
+ * (map.key_indexed), after the drawing. map-directory.js puts it in the
+ * drawing's place and switches between the two with the Floor plan /
+ * Directory buttons; each room name lifts off the drawing and settles here
+ * (data-map-fly holds the map key it flies from). Without JS it follows the
+ * key as a plain list. Styles: scss/map-directory.scss.
+ *
+ * Variables:
+ * - map: the building map (palefire_preprocess_paragraph__building_map()).
+ */
+#}
+{% set floors = [] %}
+{% for s in map.spaces %}
+  {% if s.floor not in floors %}{% set floors = floors|merge([s.floor]) %}{% endif %}
+{% endfor %}
+{% set entry = map.landmarks|first %}
+{% set elevator = 'elevator' in map.legend %}
+<div class="pf-map-dir" id="{{ map.uid }}-directory" data-map-directory data-toc-skip>
+  <h3 class="visually-hidden">{{ 'Directory of @building'|t({'@building': map.label}) }}</h3>
+  {# The chart's lines, drawn by map-directory.js from the nodes' places. #}
+  <svg class="pf-map-dir__wires" aria-hidden="true" focusable="false" data-map-dir-wires></svg>
+  <ul class="pf-map-dir__tree">
+    <li class="pf-map-dir__branch pf-map-dir__branch--root">
+      <span class="pf-map-dir__node pf-map-dir__node--root"{% if entry %} data-map-fly="{{ entry.key }}"{% endif %}>
+        {% if entry %}<span class="pf-map-dir__kicker">{{ 'Entrance'|t }}</span>{% endif %}
+        <span class="pf-map-dir__name">{{ entry ? entry.title : map.label }}</span>
+      </span>
+      <ul class="pf-map-dir__kids">
+        {% for floor in floors|sort %}
+          <li class="pf-map-dir__branch pf-map-dir__branch--floor">
+            <span class="pf-map-dir__node pf-map-dir__node--floor" data-map-fly-floor="{{ floor }}">
+              {% if floor > 1 and elevator %}
+                <span class="pf-map-dir__kicker"><svg class="pf-map-dir__elevator" viewBox="-72 -72 144 144" aria-hidden="true" focusable="false"><rect x="-64" y="-64" width="128" height="128" rx="16"/>{% include '@palefire/includes/map-icon-elevator.svg.twig' %}</svg>{{ 'Stairs or elevator'|t }}</span>
+              {% endif %}
+              <span class="pf-map-dir__name">{{ 'Floor @n'|t({'@n': floor}) }}</span>
+            </span>
+            <ul class="pf-map-dir__kids">
+              {% for s in map.spaces|filter(s => s.floor == floor) %}
+                <li class="pf-map-dir__branch pf-map-dir__branch--room" data-map-dir-room="{{ s.key }}">
+                  {% set swatch %}<span class="pf-map__swatch{{ s.hatch == 'appointment' ? ' pf-map__swatch--appointment' }}" aria-hidden="true"></span>{% endset %}
+                  {% if s.url %}
+                    <a class="pf-map-dir__node pf-map-dir__node--room" href="{{ s.url }}" data-map-fly="{{ s.key }}">
+                      <span class="pf-map-dir__name">{{ s.title }}</span>
+                      <span class="pf-map-dir__tag">{{ swatch }}{{ s.access_label }}</span>
+                    </a>
+                  {% else %}
+                    <span class="pf-map-dir__node pf-map-dir__node--room" data-map-fly="{{ s.key }}">
+                      <span class="pf-map-dir__name">{{ s.title }}</span>
+                      <span class="pf-map-dir__tag">{{ swatch }}{{ s.access_label }}</span>
+                    </span>
+                  {% endif %}
+                  {% if s.contents %}
+                    <ul class="pf-map-dir__leaves">
+                      {% for c in s.contents %}
+                        <li>
+                          {% if c.url %}
+                            <a class="pf-map-dir__leaf" href="{{ c.url }}">
+                              {% if s.contents_label %}<span class="pf-map-dir__meta">{{ s.contents_label }}</span>{% endif %}
+                              <span class="pf-map-dir__leaf-name">{{ c.title }}<svg class="pf-map-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ c.external ? 'M6 3h7v7M13 3 4 12' : 'M3 8h10M9 4l4 4-4 4' }}"/></svg></span>
+                            </a>
+                          {% else %}
+                            <span class="pf-map-dir__leaf">
+                              {% if s.contents_label %}<span class="pf-map-dir__meta">{{ s.contents_label }}</span>{% endif %}
+                              <span class="pf-map-dir__leaf-name">{{ c.title }}</span>
+                            </span>
+                          {% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% endfor %}
+      </ul>
+    </li>
+  </ul>
+</div>

@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Exhibitions band: Show all works again. From lg the summaries' cell spans the band (rows 2 to 4, for the button at its right end) and, painted after the stage, took the clicks over the list's button; the rows answered only because each is positioned. `.pf-showcase__index` is now `position: relative`, so the whole list sits over it.
+
 - **2026-12-10:** Exhibition before/after slider: its two names and the range's accessible name come from each caption without its viewer-only links (`.pf-viewer-only`, removed from a copy in `js/exhibition.js`), so the Audubon drawing and proof read "Drawing" and "Proof" again. Why: since the access links moved into the captions (viewer-only), the names read "DrawingLouisiana Digital Library (opens in a new tab)", on screen and to screen readers.
 
 - **2026-12-10:** Collections cabinet: an open drawer's pinned row takes the breadcrumb bar's own glass (`--pf-sidebar-bg`, `--pf-glass-filter`) instead of a lighter frost of the section color, and while it is pinned the reading rail starts under it, sliding back up when it lets go: `js/cabinet.js` sets `html.pf-cabinet-stuck` and `--pf-cabinet-stuck-h` (the row's height), and the rail's top padding adds it. Why: the pinned row read lighter than the bars above it, and the rail ran over it.

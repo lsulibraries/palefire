@@ -1,0 +1,463 @@
+// Building map: Floor plan / Directory (the landing hero's Rooms and access).
+// Markup: the switch in paragraph--building-map.html.twig (.pf-map-view),
+// the chart in includes/map-directory.html.twig (.pf-map-dir). Script:
+// js/map-directory.js. Its own stylesheet (palefire/map-directory), loaded
+// only with a hero map.
+//
+// The two views share the drawing's grid area. Whichever is out folds to no
+// height where it stands (overflow visible), so the drawing never moves and
+// the map's tooltips keep their places; map-directory.js eases the map's
+// height between the two. While the views trade places (.is-view-moving)
+// both are visible: the room names lift off the drawing and settle in the
+// chart, its lines draw in and the rooms' contents follow.
+// Colors are the map's own tokens (_building-map.scss), so the chart reads
+// as part of the drawing in every reading color.
+@import "variables";
+
+$pf-dir-ease: cubic-bezier(.22, 1, .36, 1);
+$pf-dir-ease-io: cubic-bezier(.65, 0, .35, 1);
+
+%pf-dir-label {
+  font-family: var(--pf-landing-label, var(--bs-font-monospace));
+  font-size: var(--pf-mono-label, .75rem);
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+// --- The switch ---------------------------------------------------------------
+// A wordy secondary button pair: the 9% plate, no line; the pressed side
+// on a deeper plate that slides under it, with the accent rule along its
+// foot as under an active tab. Without JS there is nothing to switch.
+.pf-map-view {
+  position: relative;
+  display: inline-grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin-top: 1.5rem;
+  padding: 3px;
+  background: color-mix(in srgb, var(--pf-map-ink) 9%, transparent);
+
+  html:not(.pf-js) & { display: none; }
+}
+
+.pf-map-view__thumb {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  background: color-mix(in srgb, var(--pf-map-ink) 16%, transparent);
+  box-shadow: inset 0 -2px 0 var(--pf-landing-accent, var(--pf-map-hover));
+  transition: transform .55s $pf-dir-ease;
+
+  .pf-map.is-directory & { transform: translateX(100%); }
+}
+
+.pf-map-view__button {
+  @extend %pf-dir-label;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  border: 0;
+  background: none;
+  color: var(--pf-map-floor-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .3s ease;
+
+  &[aria-pressed="true"],
+  &:hover { color: var(--pf-map-ink); }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-map-hover);
+    outline-offset: -2px;
+  }
+
+  svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+}
+
+.pf-map-view__upper { opacity: .55; }
+
+// The legend folds away in the Directory, which names each room's access.
+.pf-map__legend-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .6s $pf-dir-ease;
+
+  > .pf-map__legend {
+    min-height: 0;
+    margin-top: 0;
+    padding-top: 1.25rem;
+    overflow: hidden;
+    transition: opacity .4s ease, padding .6s $pf-dir-ease, visibility 0s .4s;
+  }
+
+  .pf-map.is-directory & { grid-template-rows: 0fr; }
+
+  .pf-map.is-directory & > .pf-map__legend {
+    padding-top: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// --- Trading places -------------------------------------------------------------
+.pf-map.has-directory {
+  > .pf-map-dir { grid-area: stage; }
+
+  > :is(.pf-map__stage, .pf-map__aside) {
+    transition: opacity .55s $pf-dir-ease;
+  }
+}
+
+// Floor plan: the chart folds away under the drawing.
+.pf-map.has-directory:not(.is-directory) > .pf-map-dir {
+  height: 0;
+  min-height: 0;
+}
+.pf-map.has-directory:not(.is-directory):not(.is-view-moving) > .pf-map-dir {
+  padding-block: 0;
+  visibility: hidden;
+}
+
+// Directory: the drawing and the key fold away; the drawing fades where it
+// stands while the names leave it.
+.pf-map.is-directory {
+  > .pf-map__stage {
+    height: 0;
+    min-height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  > .pf-map__aside {
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  &:not(.is-view-moving) > :is(.pf-map__stage, .pf-map__aside) { visibility: hidden; }
+}
+
+// While the map's height eases, nothing shows below its foot; above and
+// to the sides the drawing may spill as it always does.
+.pf-map.is-view-moving { clip-path: inset(-100vh -100vw 0 -100vw); }
+
+// The drawing's names step aside while theirs fly.
+.pf-map.is-names-out :is(.pf-map__labels > *, .pf-map__nums) {
+  opacity: 0;
+  transition: opacity .12s linear;
+}
+
+// The photo behind the map recedes behind the chart.
+.pf-landing__visit.is-map-directory .pf-map-photo {
+  opacity: .4;
+  transition: opacity .9s $pf-dir-ease;
+}
+
+// --- The chart -----------------------------------------------------------------
+.pf-map-dir {
+  --pf-dir-c0: 6rem;
+  --pf-dir-c1: 6.75rem;
+  --pf-dir-c2: 11.5rem;
+  --pf-dir-gap: 2.25rem;
+  position: relative;
+  min-width: 0;
+  // map-directory.js sets --pf-dir-clear on the hero's desktop layout, where
+  // the summary sits in the drawing's corner: the chart starts under it.
+  padding: var(--pf-dir-clear, 0px) 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--pf-map-ink);
+}
+
+@media (min-width: 1024px) {
+  .pf-map-dir {
+    --pf-dir-c0: 8rem;
+    --pf-dir-c1: 8.5rem;
+    --pf-dir-c2: 14rem;
+    --pf-dir-gap: 3.75rem;
+  }
+}
+
+.pf-map-dir__tree,
+.pf-map-dir__kids,
+.pf-map-dir__leaves {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-map-dir__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    // The chart's lines are part of the drawing, a little stronger than the
+    // hairline under each name, so the branches read over the photo.
+    stroke: color-mix(in srgb, var(--pf-map-ink) 34%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke .3s ease, opacity .3s ease;
+
+    &.is-active { stroke: var(--pf-map-hover); }
+  }
+}
+
+// Each node stands on a hairline; the lines join the hairlines.
+.pf-map-dir__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding-bottom: .6rem;
+  color: var(--pf-map-ink);
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: #{$pf-hairline};
+    transform-origin: 0 50%;
+    transition: background-color .3s ease;
+  }
+}
+
+.pf-map-dir__name {
+  align-self: start;
+  // The drawing's names, smaller: the same bold capitals.
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  transition: color .25s ease;
+}
+
+.pf-map-dir__kicker,
+.pf-map-dir__tag {
+  @extend %pf-dir-label;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .6875rem;
+  letter-spacing: .14em;
+  color: var(--pf-map-floor-ink);
+
+  .pf-map__swatch { width: 18px; height: calc(var(--p, 4px) * 2); }
+}
+
+.pf-map-dir__elevator {
+  flex: none;
+  width: .85rem;
+  height: .85rem;
+
+  rect { fill: none; stroke: currentColor; stroke-width: 10; }
+  path { fill: currentColor; }
+}
+
+.pf-map-dir__leaf {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding: .45rem 0 .55rem;
+  border-bottom: 1px solid #{$pf-hairline};
+  color: var(--pf-map-ink);
+  text-decoration: none;
+}
+
+.pf-map-dir__meta {
+  @extend %pf-dir-label;
+  font-size: .625rem;
+  letter-spacing: .14em;
+  color: var(--pf-map-floor-ink);
+}
+
+.pf-map-dir__leaf-name {
+  font-size: .9375rem;
+  line-height: 1.35;
+  transition: color .25s ease;
+}
+
+.pf-map-dir__arrow {
+  width: .75rem;
+  height: .75rem;
+  margin-inline-start: .4rem;
+  vertical-align: -.05em;
+  transition: transform .3s $pf-dir-ease;
+}
+
+a.pf-map-dir__leaf:is(:hover, :focus-visible) {
+  .pf-map-dir__leaf-name { color: var(--pf-landing-accent, var(--pf-map-hover)); }
+  .pf-map-dir__arrow { transform: translateX(3px); }
+}
+
+a.pf-map-dir__node:focus-visible,
+a.pf-map-dir__leaf:focus-visible {
+  outline: 2px solid var(--pf-map-hover);
+  outline-offset: 3px;
+}
+
+// A room lit (hover or focus): its branch in the map's gold, the rest
+// step back as the drawing's other rooms do.
+.pf-map-dir__branch--room {
+  transition: opacity .3s ease;
+
+  &.is-active > .pf-map-dir__node {
+    .pf-map-dir__name { color: var(--pf-map-hover); }
+    &::after { background-color: var(--pf-map-hover); }
+  }
+}
+
+.pf-map-dir.is-focusing {
+  .pf-map-dir__branch--room:not(.is-active) { opacity: .5; }
+  .pf-map-dir__wires path:not(.is-active) { opacity: .45; }
+}
+
+// Flowchart columns from 768px: entrance, floors, rooms, contents.
+@media (min-width: 768px) {
+  .pf-map-dir__branch {
+    display: flex;
+    align-items: center;
+  }
+
+  .pf-map-dir__kids,
+  .pf-map-dir__leaves {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pf-map-dir__node--root,
+  .pf-map-dir__node--floor,
+  .pf-map-dir__node--room {
+    flex: none;
+    margin-inline-end: var(--pf-dir-gap);
+  }
+
+  .pf-map-dir__node--root { width: var(--pf-dir-c0); }
+  .pf-map-dir__node--floor { width: var(--pf-dir-c1); }
+  .pf-map-dir__node--room { width: var(--pf-dir-c2); }
+  .pf-map-dir__branch--floor + .pf-map-dir__branch--floor { margin-top: 2.25rem; }
+  .pf-map-dir__branch--room { padding-block: .55rem; }
+  .pf-map-dir__leaves { gap: .15rem; }
+}
+
+// Narrow: the same lists, indented on a hairline rail; no drawn lines.
+@media (max-width: 767.98px) {
+  .pf-map-dir__wires { display: none; }
+
+  .pf-map-dir__kids,
+  .pf-map-dir__leaves {
+    margin-inline-start: .3rem;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 1px solid #{$pf-hairline};
+  }
+
+  .pf-map-dir__node { margin-bottom: .6rem; }
+  .pf-map-dir__branch--floor,
+  .pf-map-dir__branch--room { padding-top: .9rem; }
+  .pf-map-dir__leaves { margin-bottom: .4rem; }
+}
+
+// --- Building the chart (motion) --------------------------------------------------
+// Set by map-directory.js for the trip in: the hairlines draw from the
+// left, the lines from the entrance outward, the labels and the rooms'
+// contents follow the names. .is-built is the settled state.
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) .pf-map.has-directory {
+    .pf-map-dir__node::after {
+      transform: scaleX(0);
+      transition: transform .25s ease, background-color .3s ease;
+    }
+
+    .pf-map-dir__wires path {
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset .3s ease, stroke .3s ease, opacity .3s ease;
+    }
+
+    :is(.pf-map-dir__kicker, .pf-map-dir__tag),
+    .pf-map-dir__node--floor .pf-map-dir__name {
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+
+    .pf-map-dir__leaves > li {
+      opacity: 0;
+      transform: translateX(-.5rem);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+  }
+
+  html:not(.pf-a11y-motion) .pf-map.has-directory.is-built {
+    .pf-map-dir__node::after {
+      transform: none;
+      transition: transform .6s $pf-dir-ease .05s, background-color .3s ease;
+    }
+
+    .pf-map-dir__wires path {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset .6s $pf-dir-ease-io calc(var(--d, 0) * 150ms + 80ms), stroke .3s ease, opacity .3s ease;
+    }
+
+    :is(.pf-map-dir__kicker, .pf-map-dir__tag),
+    .pf-map-dir__node--floor .pf-map-dir__name {
+      opacity: 1;
+      transition: opacity .5s ease .25s;
+    }
+
+    .pf-map-dir__leaves > li {
+      opacity: 1;
+      transform: none;
+      transition: opacity .55s ease calc(var(--i, 0) * 28ms + 380ms), transform .7s $pf-dir-ease calc(var(--i, 0) * 28ms + 380ms);
+    }
+  }
+}
+
+// Reduce motion (the OS setting or Settings > Reduce motion): the views
+// cross-fade quickly; nothing travels or draws in.
+@media (prefers-reduced-motion: reduce) {
+  .pf-map-view__thumb,
+  .pf-map__legend-fold,
+  .pf-map__legend-fold > .pf-map__legend,
+  .pf-map.has-directory > :is(.pf-map__stage, .pf-map__aside),
+  .pf-landing__visit.is-map-directory .pf-map-photo { transition-duration: .15s; }
+}
+
+html.pf-a11y-motion {
+  .pf-map-view__thumb,
+  .pf-map__legend-fold,
+  .pf-map__legend-fold > .pf-map__legend,
+  .pf-map.has-directory > :is(.pf-map__stage, .pf-map__aside),
+  .pf-landing__visit.is-map-directory .pf-map-photo { transition-duration: .15s; }
+}
+
+@media (forced-colors: active) {
+  .pf-map-view__thumb { background: Highlight; box-shadow: none; }
+  .pf-map-view__button[aria-pressed="true"] { color: HighlightText; }
+  .pf-map-dir__wires path { stroke: CanvasText; }
+}
+
+@media print {
+  .pf-map-view { display: none; }
+}

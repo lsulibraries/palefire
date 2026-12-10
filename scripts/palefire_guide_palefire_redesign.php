@@ -2008,6 +2008,11 @@ HTML),
 <li>[staff] The theme now has a short handbook for anyone working on it: one page that shows how a page is put together and where each kind of change goes, a dated list of design and naming decisions already settled, notes on how the drawings are built, how to look up catalog and digital library records, and how to find what slows a page down in the browser. Knowledge that lived only in personal notes is now written down beside the code.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: Rooms and access as a Directory', <<<'HTML'
+<ul>
+<li>[feature] The Hill Memorial map on Special Collections can now switch to a Directory: the same rooms as a chart, from the Lobby to each floor, each room and what is in it, such as the collections used in the Reading Room, the exhibition in each gallery and how to book the class and event rooms. Switching lifts each room’s name off the drawing and sets it in the chart, and back. Editors keep what each room lists on its Building spaces term, in two new fields, In this room and In this room label.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

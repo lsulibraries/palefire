@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms and access: Floor plan and Directory toggle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #272429; --bar: #1f1d21; --fg: #b7b3ba; --head: #f8f7f9; --muted: #bfbbc1; --floor-ink: #9a9a9a;
+    --accent: #f2dc9b; --hover: #fdd023;
+    --rule: color-mix(in srgb, #f8f7f9 20%, transparent);
+    --plate: color-mix(in srgb, #f8f7f9 9%, transparent);
+    --plate-on: color-mix(in srgb, #f8f7f9 18%, transparent);
+    --wire: color-mix(in srgb, #f8f7f9 34%, transparent);
+    --mono: Consolas, Monaco, monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --ease-io: cubic-bezier(.65, 0, .35, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+  .wrap { max-width: 82rem; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.75rem); }
+  .mono { font: 700 .75rem/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  :focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
+
+  /* Mockup notes (not part of the design). */
+  .note { background: #19171a; border-bottom: 1px solid var(--rule); font-size: .9rem; }
+  .note .wrap { display: grid; gap: .75rem 2.5rem; padding-block: 1.25rem; }
+  @media (min-width: 1024px) { .note .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } }
+  .note h1 { margin: 0 0 .25rem; color: var(--head); font-size: 1.05rem; font-weight: 600; }
+  .note p { margin: 0; max-width: 52rem; }
+  .note label { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; white-space: nowrap; }
+  .note input { width: 1.1rem; height: 1.1rem; accent-color: var(--hover); }
+
+  /* Site chrome, as live (static). */
+  .site { position: sticky; top: 0; z-index: 20; background: var(--bar); border-bottom: 1px solid var(--rule); }
+  .site .wrap { display: flex; align-items: center; gap: 2rem; height: 52px; }
+  .site b { color: var(--head); font-size: 1.15rem; letter-spacing: -.02em; }
+  .site b span { margin-left: .6rem; padding-left: .6rem; border-left: 1px solid var(--rule); font-size: .8rem; font-weight: 500; letter-spacing: 0; }
+  .site nav { display: none; gap: 2rem; color: var(--head); }
+  @media (min-width: 1024px) { .site nav { display: flex; } }
+  .crumbs { border-bottom: 1px solid var(--rule); }
+  .crumbs .wrap { display: flex; gap: .75rem; padding-block: .55rem; color: var(--muted); font-size: .68rem; }
+  .crumbs b { color: var(--head); }
+
+  /* Index rule. */
+  .pf-rule { display: flex; align-items: baseline; gap: 1.25rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); color: var(--muted); }
+  .pf-rule__num { color: var(--accent); }
+  .pf-rule__link { margin-left: auto; text-decoration: none; color: var(--head); }
+  .pf-rule__link:hover { color: var(--accent); }
+
+  /* ------------------------------------------------------------------ */
+  /* Rooms and access                                                    */
+  /* ------------------------------------------------------------------ */
+  .pf-rooms { position: relative; isolation: isolate; overflow-anchor: none; padding-top: 2.5rem; }
+  .pf-rooms__photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .pf-rooms__photo::before { content: ""; position: absolute; inset: -2%; background: url("https://lib.lsu.edu/sites/default/files/styles/pf_location_backdrop/public/2026-11/mcilhenny-1.jpg.webp?itok=vR8D0NwX") center / cover no-repeat; opacity: .3; transition: opacity .9s var(--ease), filter .9s var(--ease), transform 1.2s var(--ease); }
+  .pf-rooms__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 18%, transparent 70%, var(--bg)); }
+  .pf-rooms.is-directory .pf-rooms__photo::before { opacity: .12; filter: blur(8px); transform: scale(1.04); }
+
+  .pf-rooms__head { position: relative; z-index: 2; display: grid; gap: 1.25rem 3rem; pointer-events: none; }
+  .pf-rooms__head > * { pointer-events: auto; }
+  .pf-rooms__head { max-width: 31rem; }
+  .pf-rooms__title { margin: 0; color: var(--head); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
+  .pf-rooms__intro { margin: .9rem 0 0; color: var(--head); opacity: .86; }
+  .pf-legend { display: grid; align-content: start; gap: .35rem; margin: 0; padding: 1.4rem 0 0; list-style: none; font: 700 .68rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--head); transition: opacity .45s var(--ease), padding .6s var(--ease), visibility 0s .45s; }
+  .pf-legend li { display: flex; align-items: center; gap: .75rem; }
+  .pf-legend-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .6s var(--ease); }
+  .pf-legend-fold > .pf-legend { min-height: 0; overflow: hidden; }
+  .pf-rooms.is-directory .pf-legend-fold { grid-template-rows: 0fr; }
+  .pf-rooms.is-directory .pf-legend { padding-top: 0; opacity: 0; visibility: hidden; }
+
+  /* Hatch swatches, the drawing's 20-unit period. */
+  .pf-sw { flex: none; display: inline-block; width: 1.1rem; height: .7rem; background: repeating-linear-gradient(180deg, rgb(255 255 255 / .3) 0 1.2px, transparent 1.2px 4.7px); }
+  .pf-sw.is-appointment { background: repeating-linear-gradient(180deg, rgb(255 255 255 / .16) 0 1.2px, transparent 1.2px 4.7px); }
+  .pf-legend svg { width: 1.1rem; height: .8rem; fill: var(--head); }
+
+  /* The toggle: a 9% plate, the thumb slides under the pressed side. */
+  .pf-view-toggle { position: relative; display: inline-grid; margin-top: 1.5rem; grid-auto-flow: column; grid-auto-columns: 1fr; justify-self: start; align-self: start; padding: 3px; background: var(--plate); }
+  .pf-view-toggle[hidden] { display: none; }
+  .pf-view-toggle__thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); background: var(--plate-on); box-shadow: inset 0 -2px 0 var(--accent); transition: transform .55s var(--ease); }
+  .pf-rooms.is-directory .pf-view-toggle__thumb { transform: translateX(100%); }
+  .pf-view-toggle button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.75rem; padding: .55rem 1.1rem; border: 0; background: none; color: var(--muted); font: 700 .72rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: color .3s ease; }
+  .pf-view-toggle button[aria-pressed="true"] { color: var(--head); }
+  .pf-view-toggle button:hover { color: var(--head); }
+  .pf-view-toggle button:focus-visible { outline-offset: -2px; }
+  .pf-view-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+
+  /* Stage: both views share one cell; JS eases its height between them.
+     The clip opens upward and sideways only, so the map can rise into the
+     heading's corner while a shorter Directory never shows the map below it. */
+  .pf-rooms__stage { position: relative; }
+  .js .pf-rooms__stage { display: grid; transition: height .75s var(--ease); clip-path: inset(-60rem -100vw 0 -100vw); }
+  .js .pf-view { grid-area: 1 / 1; }
+  .pf-view--plan { transform-origin: 50% 30%; transition: opacity .55s var(--ease), transform .8s var(--ease); }
+  .pf-rooms.is-directory .pf-view--plan { opacity: 0; transform: scale(.985); }
+  .pf-rooms.is-directory:not(.is-flying) .pf-view--plan { visibility: hidden; }
+  .js .pf-view--dir { visibility: hidden; }
+  .pf-rooms.is-directory .pf-view--dir, .pf-rooms.is-flying .pf-view--dir { visibility: visible; }
+
+  /* ---------------- Floor plan (the live drawing) ---------------- */
+  .pf-map__svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+  @media (min-width: 1024px) { .pf-map__svg { margin-top: -17rem; } }
+  .pf-map__floors { display: none; }
+  .pf-map__region { pointer-events: auto; cursor: pointer; outline: none; }
+  .pf-map__hatch { fill: #fff; fill-opacity: .3; transition: fill-opacity .3s ease; }
+  .pf-map__region.is-appointment .pf-map__hatch { fill-opacity: .13; }
+  .pf-map__region:is(:hover, :focus-visible, .is-active) .pf-map__hatch { fill-opacity: .5; }
+  .pf-map__region.is-appointment:is(:hover, :focus-visible, .is-active) .pf-map__hatch { fill-opacity: .3; }
+  .pf-map__hit { fill: transparent; stroke: none; pointer-events: all; }
+  .pf-map__region:focus-visible .pf-map__hit { stroke: var(--hover); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+  .pf-map__lines path { fill: none; stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .pf-map__lines .pf-map__rail { stroke-width: 2px; }
+  .pf-map__lines--hidden path { stroke: #6a6a6a; stroke-dasharray: 4 3; }
+  .pf-map__label, .pf-map__icon, .pf-map__north {
+    --skew: -25deg;
+    transform-box: view-box; transform-origin: 0 0;
+    transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)) rotate(-25deg) skewX(var(--skew));
+  }
+  .pf-map__label--floor, .pf-map__icon, .pf-map__north { --skew: 35deg; }
+  .pf-map__label { fill: #fff; font: 700 62px Roboto, system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; transition: fill .3s ease, opacity .18s ease; }
+  .pf-map__label--floor { fill: var(--floor-ink); font-size: 54px; font-weight: 600; letter-spacing: .28em; }
+  .pf-map__label.is-active { fill: var(--hover); }
+  .pf-map__icon-tile { fill: none; stroke: #6a6a6a; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .pf-map__icon-glyph { fill: var(--fg); }
+  .pf-map__north-shaft { fill: none; stroke: var(--floor-ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .pf-map__north-head, .pf-map__north-n { fill: var(--floor-ink); }
+  .pf-map__north-n { font: 600 54px Roboto, system-ui, sans-serif; }
+  .pf-rooms.labels-off .pf-map__labels > * { opacity: 0; transition-duration: .12s; }
+
+  /* Key under the drawing, as live. */
+  .pf-key { display: grid; gap: 1.5rem 2rem; padding: 2rem 0 2.5rem; }
+  @media (min-width: 768px) { .pf-key { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .pf-key { grid-template-columns: 13rem repeat(4, minmax(0, 1fr)); } }
+  .pf-key__about { margin: 0; color: var(--head); font-size: .88rem; opacity: .86; }
+  .pf-key__title { display: flex; align-items: center; gap: .6rem; margin: 0; padding-bottom: .55rem; border-bottom: 1px solid var(--rule); color: var(--muted); font: 700 .68rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .pf-key__list { margin: 0; padding: 0; list-style: none; }
+  .pf-key__item { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); color: var(--head); font-weight: 600; text-decoration: none; transition: color .25s ease; }
+  .pf-key__floor { color: var(--muted); font-size: .8rem; font-weight: 400; white-space: nowrap; }
+  .pf-key__item:is(:hover, :focus-visible, .is-active) .pf-key__name { color: var(--hover); }
+
+  /* ---------------- Directory ---------------- */
+  .pf-dir { --c0: 8rem; --c1: 8.5rem; --c2: 14rem; --gap: 3.75rem; position: relative; padding: 1.25rem 0 3.5rem; }
+  @media (max-width: 1023.98px) { .pf-dir { --c0: 6rem; --c1: 6.75rem; --c2: 11.5rem; --gap: 2.25rem; } }
+  .pf-dir__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .pf-dir__lines path { fill: none; stroke: var(--wire); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease, stroke .3s ease, opacity .3s ease; }
+  .pf-rooms.is-built .pf-dir__lines path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s var(--ease-io) calc(var(--d) * 150ms + 80ms), stroke .3s ease, opacity .3s ease; }
+  .pf-dir__lines path.is-active { stroke: var(--hover); }
+  .pf-dir.is-focusing .pf-dir__lines path:not(.is-active) { opacity: .45; }
+
+  .pf-dir__tree, .pf-dir__kids, .pf-dir__leaves { margin: 0; padding: 0; list-style: none; }
+  .pf-dir__node { position: relative; display: flex; flex-direction: column; gap: .3rem; padding-bottom: .6rem; color: var(--head); text-decoration: none; }
+  /* Each node stands on a hairline that draws in from the left. */
+  .pf-dir__node::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s ease, background-color .3s ease; }
+  .pf-rooms.is-built .pf-dir__node::after { transform: none; transition: transform .6s var(--ease) .05s, background-color .3s ease; }
+  .pf-dir__name { display: inline-block; align-self: start; font-weight: 700; font-size: .8125rem; line-height: 1.25; letter-spacing: .22em; text-transform: uppercase; transform-origin: 50% 50%; transition: color .25s ease; }
+  .pf-dir__kicker, .pf-dir__tag { display: flex; align-items: center; gap: .55rem; color: var(--muted); font: 700 .66rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .pf-dir__node--floor .pf-dir__name { color: var(--head); }
+  .pf-dir__elev { width: .85rem; height: .85rem; }
+  .pf-dir__elev rect { fill: none; stroke: currentColor; stroke-width: 10; }
+  .pf-dir__elev path { fill: currentColor; }
+  .pf-dir__leaf { display: flex; flex-direction: column; gap: .15rem; padding: .45rem 0 .55rem; color: var(--head); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .pf-dir__meta { color: var(--muted); font: 700 .64rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .pf-dir__leaf-name { font-size: .95rem; line-height: 1.35; transition: color .25s ease; }
+  .pf-dir__arrow { width: .8rem; height: .8rem; margin-left: .4rem; vertical-align: -.05em; transition: transform .3s var(--ease); }
+  a.pf-dir__leaf:is(:hover, :focus-visible) .pf-dir__leaf-name { color: var(--accent); }
+  a.pf-dir__leaf:is(:hover, :focus-visible) .pf-dir__arrow { transform: translateX(3px); }
+  .pf-dir__branch--room.is-active .pf-dir__name { color: var(--hover); }
+  .pf-dir__branch--room.is-active > .pf-dir__node::after { background: var(--hover); }
+  .pf-dir.is-focusing .pf-dir__branch--room:not(.is-active) { opacity: .5; }
+  .pf-dir__branch--room { transition: opacity .3s ease; }
+
+  /* Pieces that wait for the names to land. */
+  .pf-dir__kicker, .pf-dir__tag, .pf-dir__node--floor:not([data-fly]) .pf-dir__name { opacity: 0; transition: opacity .2s ease; }
+  .pf-dir__leaves > li { opacity: 0; transform: translateX(-.5rem); transition: opacity .2s ease, transform .2s ease; }
+  .pf-rooms.is-built :is(.pf-dir__kicker, .pf-dir__tag, .pf-dir__node--floor:not([data-fly]) .pf-dir__name) { opacity: 1; transition: opacity .5s ease .25s; }
+  .pf-rooms.is-built .pf-dir__leaves > li { opacity: 1; transform: none; transition: opacity .55s ease calc(var(--i) * 28ms + 380ms), transform .7s var(--ease) calc(var(--i) * 28ms + 380ms); }
+
+  /* Flowchart columns from 768px. */
+  @media (min-width: 768px) {
+    .pf-dir__branch { display: flex; align-items: center; }
+    .pf-dir__kids, .pf-dir__leaves { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+    .pf-dir__node--root { flex: none; width: var(--c0); margin-right: var(--gap); }
+    .pf-dir__node--floor { flex: none; width: var(--c1); margin-right: var(--gap); }
+    .pf-dir__node--room { flex: none; width: var(--c2); margin-right: var(--gap); }
+    .pf-dir__branch--floor + .pf-dir__branch--floor { margin-top: 2.25rem; }
+    .pf-dir__branch--room { padding-block: .55rem; }
+    .pf-dir__leaves { gap: .15rem; }
+  }
+  /* Narrow: the same lists, indented on a hairline rail. */
+  @media (max-width: 767.98px) {
+    .pf-dir { padding-top: .5rem; }
+    .pf-dir__lines { display: none; }
+    .pf-dir__kids, .pf-dir__leaves { margin-left: .3rem; padding-left: 1.1rem; border-left: 1px solid var(--rule); }
+    .pf-dir__node { margin-bottom: .6rem; }
+    .pf-dir__branch--floor, .pf-dir__branch--room { padding-top: .9rem; }
+    .pf-dir__leaves { margin-bottom: .4rem; }
+  }
+
+  /* Visit row (static, as live). */
+  .pf-visit { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+  .pf-visit__status { display: inline-flex; align-items: center; gap: .55rem; margin-right: .5rem; color: var(--head); font-weight: 500; }
+  .pf-visit__status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #e0555d; }
+  .pf-btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .5rem 1rem; background: var(--plate); color: var(--head); font-size: .9rem; text-decoration: none; }
+  .pf-visit .pf-btn--first { margin-left: auto; }
+
+  /* Next section, for context. */
+  .next { padding: 4rem 0 6rem; background: #242126; }
+  .next h2 { margin: 1.75rem 0 .5rem; color: var(--head); font-size: 2.2rem; font-weight: 500; }
+  .next ol { margin: 2rem 0 0; padding: 0; list-style: none; }
+  .next li { padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--accent); font-size: 1.5rem; }
+
+  /* Reduced motion: a quick crossfade, nothing travels. */
+  .rm *, .rm *::before, .rm *::after { transition-duration: .15s !important; transition-delay: 0s !important; }
+  .rm .pf-rooms.is-directory .pf-view--plan, .rm .pf-rooms .pf-view--plan { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .15s !important; transition-delay: 0s !important; }
+    .pf-rooms.is-directory .pf-view--plan { transform: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<aside class="note" aria-label="About this mockup">
+  <div class="wrap">
+    <div>
+      <h1>Mockup: Rooms and access, Floor plan and Directory</h1>
+      <p>Section 02 of /v2/special with a view toggle. Directory is the same eight rooms as a flowchart: entrance, floor, room, then what is in each room (from the live page, Dec 10). Switching views lifts each room name off the drawing and sets it upright in the chart, and back. Hover a room in either view. Try it at 320, 768, 1024 and 1440.</p>
+    </div>
+    <label><input type="checkbox" id="rm-toggle"> Preview reduced motion</label>
+  </div>
+</aside>
+
+<header class="site"><div class="wrap"><b>LSU<span>Libraries</span></b><nav class="mono" aria-label="Main (static)"><span>Help with</span><span>Visit</span><span>Libraries &amp; collections</span><span>About</span></nav></div></header>
+<div class="crumbs"><div class="wrap mono"><span>Home</span><span>/</span><b>Special Collections</b><span>/</span><span>Rooms and access</span></div></div>
+
+<main>
+<section class="pf-rooms" id="rooms" aria-labelledby="rooms-title">
+  <div class="pf-rooms__photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="pf-rule mono"><span class="pf-rule__num">02</span><span>Rooms and access</span><a class="pf-rule__link" href="#rooms-list">8 spaces &darr;<span class="visually-hidden"> listed under the map</span></a></div>
+  </div>
+
+  <div class="wrap">
+    <div class="pf-rooms__head">
+      <div>
+        <h2 class="pf-rooms__title" id="rooms-title">Hill Memorial Library</h2>
+        <p class="pf-rooms__intro">Hill Memorial Library was designed by architect Theodore Link, who also laid out the Quad. With its Roman arches and high-ceilinged reading rooms, Hill Memorial was LSU&rsquo;s main library until Middleton Library opened in 1959. After extensive renovations, it reopened in 1985 as the home of LSU Special Collections, which document the history of Louisiana and the Lower Mississippi Valley.</p>
+        <div class="pf-view-toggle" role="group" aria-label="Show the rooms as" data-view-toggle hidden>
+          <span class="pf-view-toggle__thumb" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-view="plan">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 12.5 10 8.5l8 4-8 4z"/><path d="M2 7.5 10 3.5l8 4-8 4z" opacity=".55"/></svg>Floor plan
+          </button>
+          <button type="button" aria-pressed="false" data-view="directory">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 10h4M6.5 4.5v11M6.5 4.5h4M6.5 10h4M6.5 15.5h4M13 4.5h4.5M13 10h4.5M13 15.5h4.5"/></svg>Directory
+          </button>
+        </div>
+        <div class="pf-legend-fold">
+        <ul class="pf-legend" aria-label="Map key">
+          <li><span class="pf-sw" aria-hidden="true"></span>Walk in</li>
+          <li><span class="pf-sw is-appointment" aria-hidden="true"></span>Book online, for classes or event rental</li>
+          <li><svg viewBox="-50 -24 100 48" aria-hidden="true" focusable="false"><path d="M-44 16 L-23 -20 L-2 16 Z M2 -16 L44 -16 L23 20 Z"/></svg>Elevator</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-rooms__stage" data-stage>
+      <div class="pf-view pf-view--plan" data-view-panel="plan">
+<svg class="pf-map__svg" xmlns="http://www.w3.org/2000/svg" viewBox="100 240 4220 3170" role="group" aria-label="Hill Memorial Library floor map. Floor 2 is drawn above Floor 1. North is toward the Reading Room end; the entrance faces east.">
+<defs><pattern id="m-hatch-lines" patternUnits="userSpaceOnUse" x="0" y="0" width="40" height="20"><rect x="0" y="7.5" width="40" height="5" fill="#fff"/></pattern><mask id="m-hatch" maskUnits="userSpaceOnUse" x="100" y="240" width="4220" height="3170"><rect x="100" y="240" width="4220" height="3170" fill="url(#m-hatch-lines)"/><path d="M947.5 1782 L529 1977.1 M1696.7 1432.6 L1987.4 1600.1 M2479.5 1071.5 L2668 1180.4 M3688.8 507.6 L3271.7 702.1" stroke="#000" stroke-width="40" fill="none"/></mask></defs>
+<g class="pf-map__regions">
+<a class="pf-map__region is-walk-in" data-map-region="reading_room" aria-label="Reading Room, Walk in, Floor 1" href="https://lib.lsu.edu/v2/special/readingroom"><path class="pf-map__hatch" d="M3223 1837.3 L3780.2 1577.5 L4299.1 1877 L3741.9 2136.8 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M3223 1837.3 L3780.2 1577.5 L4299.1 1877 L3741.9 2136.8 Z"/></a>
+<g class="pf-map__region is-walk-in" data-map-region="gallery_1" aria-label="Floor 1 Gallery, Walk in, Floor 1" tabindex="0" role="button"><path class="pf-map__hatch" d="M1587.1 2366.9 L1900 2221 L2054.8 2145.7 L2369.3 1999.1 L2595.7 2129.8 L1810.3 2495.8 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M1587.1 2366.9 L1900 2221 L2054.8 2145.7 L2369.3 1999.1 L2595.7 2129.8 L1810.3 2495.8 Z"/></g>
+<a class="pf-map__region is-appointment" data-map-region="lecture_hall" aria-label="Lecture Hall, Event rental, Floor 1" href="https://lib.lsu.edu/v2/special/lecturehall"><path class="pf-map__hatch" d="M620.5 3050.6 L1523.4 2629.6 L2042.1 2929.1 L1139.3 3350.1 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M620.5 3050.6 L1523.4 2629.6 L2042.1 2929.1 L1139.3 3350.1 Z"/></a>
+<g class="pf-map__region is-walk-in" data-map-region="gallery_2" aria-label="Floor 2 Gallery, Walk in, Floor 2" tabindex="0" role="button"><path class="pf-map__hatch" d="M1621.2 1389 L1963.6 1229.3 L2048.9 1189.6 L2400.2 1025.8 L2479.5 1071.5 L2668 1180.4 L1889 1543.6 L1696.7 1432.6 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M1621.2 1389 L1963.6 1229.3 L2048.9 1189.6 L2400.2 1025.8 L2479.5 1071.5 L2668 1180.4 L1889 1543.6 L1696.7 1432.6 Z M2080 1487 L2668 1213 L2664 1281.1 L2079 1554 Z"/></g>
+<a class="pf-map__region is-walk-in" data-map-region="quiet_study" aria-label="Quiet Study, Walk in, Floor 2" href="https://lib.lsu.edu/v2/special/quietstudy"><path class="pf-map__hatch" d="M529 1977.1 L947.5 1782 L1696.7 1432.6 L2310.9 1786.4 L1142.3 2331.3 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M529 1977.1 L947.5 1782 L1696.7 1432.6 L2310.9 1786.4 L1142.3 2331.3 Z"/></a>
+<g class="pf-map__region is-appointment" data-map-region="seminar_space" aria-label="Seminar Space, Book online, Floor 2" tabindex="0" role="button"><path class="pf-map__hatch" d="M2855.1 461.5 L3272.1 267.1 L3688.8 507.6 L3271.7 702.1 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M2855.1 461.5 L3272.1 267.1 L3688.8 507.6 L3271.7 702.1 Z"/></g>
+<a class="pf-map__region is-appointment" data-map-region="mcilhenny_room" aria-label="McIlhenny Room, For classes, Floor 2" href="https://lib.lsu.edu/v2/special/mcilhennyroom"><path class="pf-map__hatch" d="M3271.7 702.1 L3688.8 507.6 L4298.9 859.9 L3091.2 1423 L2772.9 1239.2 L2479.5 1071.5 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M3271.7 702.1 L3688.8 507.6 L4298.9 859.9 L3091.2 1423 L2772.9 1239.2 L2479.5 1071.5 Z"/></a>
+<a class="pf-map__region is-appointment" data-map-region="oral_history" aria-label="Oral History, Book online, Floor 2" href="https://lib.lsu.edu/v2/oralhistory"><path class="pf-map__hatch" d="M121.2 1741.7 L539.7 1546.5 L947.5 1782 L529 1977.1 Z" mask="url(#m-hatch)"/><path class="pf-map__hit" d="M121.2 1741.7 L539.7 1546.5 L947.5 1782 L529 1977.1 Z"/></a>
+</g>
+<g class="pf-map__lines" aria-hidden="true">
+<path d="M2772.9 1239.2 L3091.2 1423 L4298.9 859.9"/>
+<path d="M4298.9 859.9 L3272.1 267.1 L2855.1 461.5"/>
+<path d="M4298.9 859.9 L4298.9 895.9 L3091.2 1459 L2772.9 1275.2"/>
+<path d="M2855.1 461.5 L3271.7 702.1 L2479.5 1071.5 L2400.2 1025.8 L2048.9 1189.6"/>
+<path d="M2855.1 461.5 L2855.1 497.5 L3237.2 718.2"/>
+<path d="M2048.9 1189.6 L2014.5 1169.7 L2048.9 1153.6"/>
+<path d="M2048.9 1189.6 L2048.9 1153.6"/>
+<path d="M2048.9 1153.6 L1939.2 1090.3 L1777.9 1165.5"/>
+<path d="M1777.9 1165.5 L1882.8 1226 L1924.4 1206.7 L1963.6 1229.3 L1621.2 1389"/>
+<path d="M1777.9 1165.5 L1777.9 1201.5 L1887.6 1264.8"/>
+<path d="M1621.2 1389 L1696.7 1432.6 L947.5 1782 L539.7 1546.5 L121.2 1741.7"/>
+<path d="M1621.2 1389 L1621.2 1425 L1662.2 1448.7"/>
+<path d="M121.2 1741.7 L1142.3 2331.3 L2310.9 1786.4"/>
+<path d="M121.2 1741.7 L121.2 1777.7 L1142.3 2367.3 L2310.9 1822.4 L2310.9 1786.4"/>
+<path d="M2310.9 1786.4 L1987.6 1599.7"/>
+<path class="pf-map__rail" d="M2079 1553.9 L2664 1281.1"/>
+<path d="M620.5 3050.6 L1810.3 2495.8 L1587.1 2366.9"/>
+<path d="M620.5 3050.6 L1139.3 3350.1 L2659.5 2641.2"/>
+<path d="M620.5 3050.6 L620.5 3086.6 L1139.3 3386.1 L2659.5 2677.2 L2659.5 2641.2"/>
+<path d="M1587.1 2366.9 L1900 2221 L1793.1 2159.3 L1950.9 2085.7 L2054.8 2145.7 L2369.3 1999.1 L2595.7 2129.8 L3780.2 1577.5 L4299.1 1877"/>
+<path d="M1587.1 2366.9 L1587.1 2402.9 L1775.8 2511.9"/>
+<path d="M4299.1 1877 L2779 2585.9"/>
+<path d="M4299.1 1877 L4299.1 1913 L2779 2621.9 L2779 2585.9"/>
+<path d="M1793.1 2159.3 L1793.1 2195.3"/>
+<path d="M1793.1 2195.3 L1865.5 2237.1"/>
+</g>
+<g class="pf-map__lines pf-map__lines--hidden" aria-hidden="true">
+<path d="M620.5 2066 L620.5 3050.6"/>
+<path d="M1141 2367.3 L1140 3350.1"/>
+<path d="M3780.2 1137.7 L3780.2 1577.5"/>
+<path d="M4299 895.9 L4299 1877"/>
+<path d="M2079 1554 L2080 1487 L2668 1213 L2664 1281.1"/>
+<path d="M1900 2221 L2054.8 2145.7"/>
+<path d="M1963.6 1229.3 L2048.9 1189.6"/></g>
+<g class="pf-map__icons"><g class="pf-map__icon pf-map__icon--elevator" style="--x: 1913; --y: 1160" role="img" aria-label="Elevator, Floor 2"><rect x="-72" y="-72" width="144" height="144" rx="18" class="pf-map__icon-tile"/><path class="pf-map__icon-glyph" d="M-44 16 L-23 -20 L-2 16 Z M2 -16 L44 -16 L23 20 Z"/></g><g class="pf-map__icon pf-map__icon--elevator" style="--x: 1925; --y: 2153" role="img" aria-label="Elevator, Floor 1"><rect x="-72" y="-72" width="144" height="144" rx="18" class="pf-map__icon-tile"/><path class="pf-map__icon-glyph" d="M-44 16 L-23 -20 L-2 16 Z M2 -16 L44 -16 L23 20 Z"/></g><g class="pf-map__icon" style="--x: 2908; --y: 2223" role="img" aria-label="Women's restroom"><rect x="-72" y="-72" width="144" height="144" rx="18" class="pf-map__icon-tile"/><g class="pf-map__icon-glyph"><circle cx="0" cy="-36" r="12"/><path d="M-10 -18 H10 L28 26 H12 V52 H3 V26 H-3 V52 H-12 V26 H-28 Z"/></g></g><g class="pf-map__icon" style="--x: 1956; --y: 2667" role="img" aria-label="Men's restroom"><rect x="-72" y="-72" width="144" height="144" rx="18" class="pf-map__icon-tile"/><g class="pf-map__icon-glyph"><circle cx="0" cy="-36" r="12"/><path d="M-17 -18 H17 a6 6 0 0 1 6 6 V20 H11 V52 H2 V22 H-2 V52 H-11 V20 H-23 V-12 a6 6 0 0 1 6 -6 Z"/></g></g></g>
+<g class="pf-map__north" style="--x: 3480; --y: 2520" aria-hidden="true"><g transform="rotate(2)"><path class="pf-map__north-shaft" d="M0 0 H330"/><path class="pf-map__north-head" d="M440 0 L320 -38 L344 0 L320 38 Z"/><text class="pf-map__north-n" x="500" y="0" dy=".35em">N</text></g></g>
+<g class="pf-map__labels" aria-hidden="true"><text class="pf-map__label" style="--x: 3253; --y: 491" data-map-label="seminar_space"><tspan x="0" y="0">Seminar </tspan><tspan x="0" dy="1.1em">Space</tspan></text><text class="pf-map__label" style="--x: 3765; --y: 823" data-map-label="mcilhenny_room"><tspan x="0" y="0">McIlhenny </tspan><tspan x="0" dy="1.1em">Room</tspan></text><text class="pf-map__label" style="--x: 1993; --y: 1379" data-map-label="gallery_2"><tspan x="0" y="0">Gallery</tspan></text><text class="pf-map__label pf-map__label--floor" style="--x: 2316; --y: 1538" data-map-floor="2"><tspan x="0" y="0">Floor 2</tspan></text><text class="pf-map__label" style="--x: 532; --y: 1749" data-map-label="oral_history"><tspan x="0" y="0">Oral </tspan><tspan x="0" dy="1.1em">History</tspan></text><text class="pf-map__label" style="--x: 1142; --y: 2057" data-map-label="quiet_study"><tspan x="0" y="0">Quiet </tspan><tspan x="0" dy="1.1em">Study</tspan></text><text class="pf-map__label" style="--x: 3765; --y: 1848" data-map-label="reading_room"><tspan x="0" y="0">Reading </tspan><tspan x="0" dy="1.1em">Room</tspan></text><text class="pf-map__label" style="--x: 1913; --y: 2354" data-map-label="gallery_1"><tspan x="0" y="0">Gallery</tspan></text><text class="pf-map__label" style="--x: 2374; --y: 2563" data-map-label="lobby"><tspan x="0" y="0">Lobby</tspan></text><g class="pf-map__label pf-map__label--floor pf-map__entrance" style="--x: 2700; --y: 2850"><text><tspan x="0" y="0">Entrance</tspan></text></g><text class="pf-map__label" style="--x: 1275; --y: 2994" data-map-label="lecture_hall"><tspan x="0" y="0">Lecture </tspan><tspan x="0" dy="1.1em">Hall</tspan></text></g>
+</svg>
+        <div class="pf-key" id="rooms-list">
+          <p class="pf-key__about">Exhibitions, the reading room and quiet study are open to everyone. Seminar, Lecture Hall, McIlhenny Room and Oral History require requests or appointments.</p>
+<div class="pf-key__group"><h4 class="pf-key__title"><span class="pf-sw is-walk-in" aria-hidden="true"></span>Walk in</h4><ul class="pf-key__list"><li><a class="pf-key__item" data-room="reading_room" href="https://lib.lsu.edu/v2/special/readingroom"><span class="pf-key__name">Reading Room</span><span class="pf-key__floor">Floor 1</span></a></li><li><span class="pf-key__item" data-room="gallery_1"><span class="pf-key__name">Floor 1 Gallery</span><span class="pf-key__floor">Floor 1</span></span></li><li><span class="pf-key__item" data-room="gallery_2"><span class="pf-key__name">Floor 2 Gallery</span><span class="pf-key__floor">Floor 2</span></span></li><li><a class="pf-key__item" data-room="quiet_study" href="https://lib.lsu.edu/v2/special/quietstudy"><span class="pf-key__name">Quiet Study</span><span class="pf-key__floor">Floor 2</span></a></li></ul></div>
+<div class="pf-key__group"><h4 class="pf-key__title"><span class="pf-sw is-appointment" aria-hidden="true"></span>Book online</h4><ul class="pf-key__list"><li><span class="pf-key__item" data-room="seminar_space"><span class="pf-key__name">Seminar Space</span><span class="pf-key__floor">Floor 2</span></span></li><li><a class="pf-key__item" data-room="oral_history" href="https://lib.lsu.edu/v2/oralhistory"><span class="pf-key__name">Oral History</span><span class="pf-key__floor">Floor 2</span></a></li></ul></div>
+<div class="pf-key__group"><h4 class="pf-key__title"><span class="pf-sw is-appointment" aria-hidden="true"></span>For classes</h4><ul class="pf-key__list"><li><a class="pf-key__item" data-room="mcilhenny_room" href="https://lib.lsu.edu/v2/special/mcilhennyroom"><span class="pf-key__name">McIlhenny Room</span><span class="pf-key__floor">Floor 2</span></a></li></ul></div>
+<div class="pf-key__group"><h4 class="pf-key__title"><span class="pf-sw is-appointment" aria-hidden="true"></span>Event rental</h4><ul class="pf-key__list"><li><a class="pf-key__item" data-room="lecture_hall" href="https://lib.lsu.edu/v2/special/lecturehall"><span class="pf-key__name">Lecture Hall</span><span class="pf-key__floor">Floor 1</span></a></li></ul></div>
+
+        </div>
+      </div>
+
+      <div class="pf-view pf-view--dir" data-view-panel="directory">
+        <div class="pf-dir" data-dir>
+          <h3 class="visually-hidden">Directory of Hill Memorial Library</h3>
+          <svg class="pf-dir__lines" aria-hidden="true" focusable="false" data-dir-lines></svg>
+<ul class="pf-dir__tree">
+<li class="pf-dir__branch pf-dir__branch--root">
+<span class="pf-dir__node pf-dir__node--root" data-fly="lobby"><span class="pf-dir__kicker">Entrance</span><span class="pf-dir__name">Lobby</span></span>
+<ul class="pf-dir__kids">
+<li class="pf-dir__branch pf-dir__branch--floor" data-floor="1">
+<span class="pf-dir__node pf-dir__node--floor"><span class="pf-dir__kicker">Ground level</span><span class="pf-dir__name">Floor 1</span></span>
+<ul class="pf-dir__kids">
+<li class="pf-dir__branch pf-dir__branch--room" data-room="reading_room">
+  <a class="pf-dir__node pf-dir__node--room" data-fly="reading_room" href="https://lib.lsu.edu/v2/special/readingroom"><span class="pf-dir__name">Reading Room</span><span class="pf-dir__tag"><span class="pf-sw is-walk-in" aria-hidden="true"></span>Walk in</span></a>
+  <ul class="pf-dir__leaves"><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/special/guides/llmvc"><span class="pf-dir__meta">Collection</span><span class="pf-dir__leaf-name">Louisiana and Lower Mississippi Valley Collections<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/special/guides/book-collections"><span class="pf-dir__meta">Collection</span><span class="pf-dir__leaf-name">Book Collections<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/special/guides/university-archives"><span class="pf-dir__meta">Collection</span><span class="pf-dir__leaf-name">University Archives<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li><li><a class="pf-dir__leaf" href="https://specialcollections.lib.lsu.edu/RemoteAuth/aeon.dll?" target="_blank" rel="noopener"><span class="pf-dir__meta">Request materials</span><span class="pf-dir__leaf-name">Log in or register<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12"/></svg></span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+</li>
+<li class="pf-dir__branch pf-dir__branch--room" data-room="gallery_1">
+  <span class="pf-dir__node pf-dir__node--room" data-fly="gallery_1"><span class="pf-dir__name">Floor 1 Gallery</span><span class="pf-dir__tag"><span class="pf-sw is-walk-in" aria-hidden="true"></span>Walk in</span></span>
+  <ul class="pf-dir__leaves"><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/260407/scspringexhibition2026"><span class="pf-dir__meta">On view</span><span class="pf-dir__leaf-name">Unlocking Special Collections: A Selection of Staff Favorites<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li></ul>
+</li>
+<li class="pf-dir__branch pf-dir__branch--room" data-room="lecture_hall">
+  <a class="pf-dir__node pf-dir__node--room" data-fly="lecture_hall" href="https://lib.lsu.edu/v2/special/lecturehall"><span class="pf-dir__name">Lecture Hall</span><span class="pf-dir__tag"><span class="pf-sw is-appointment" aria-hidden="true"></span>Event rental</span></a>
+  <ul class="pf-dir__leaves"><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/special/lecturehall"><span class="pf-dir__meta">Talks and events</span><span class="pf-dir__leaf-name">Request a date<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li></ul>
+</li>
+</ul></li>
+<li class="pf-dir__branch pf-dir__branch--floor" data-floor="2">
+<span class="pf-dir__node pf-dir__node--floor" data-fly="floor_2"><span class="pf-dir__kicker"><svg class="pf-dir__elev" viewBox="-72 -72 144 144" aria-hidden="true" focusable="false"><rect x="-64" y="-64" width="128" height="128" rx="16"/><path class="pf-map__icon-glyph" d="M-44 16 L-23 -20 L-2 16 Z M2 -16 L44 -16 L23 20 Z"/></svg>Stairs or elevator</span><span class="pf-dir__name">Floor 2</span></span>
+<ul class="pf-dir__kids">
+<li class="pf-dir__branch pf-dir__branch--room" data-room="gallery_2">
+  <span class="pf-dir__node pf-dir__node--room" data-fly="gallery_2"><span class="pf-dir__name">Floor 2 Gallery</span><span class="pf-dir__tag"><span class="pf-sw is-walk-in" aria-hidden="true"></span>Walk in</span></span>
+  <ul class="pf-dir__leaves"><li><span class="pf-dir__leaf"><span class="pf-dir__meta">On view</span><span class="pf-dir__leaf-name">LSU History</span></span></li></ul>
+</li>
+<li class="pf-dir__branch pf-dir__branch--room" data-room="quiet_study">
+  <a class="pf-dir__node pf-dir__node--room" data-fly="quiet_study" href="https://lib.lsu.edu/v2/special/quietstudy"><span class="pf-dir__name">Quiet Study</span><span class="pf-dir__tag"><span class="pf-sw is-walk-in" aria-hidden="true"></span>Walk in</span></a>
+  <ul class="pf-dir__leaves"><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/special/quietstudy"><span class="pf-dir__meta">Open to everyone</span><span class="pf-dir__leaf-name">Individual, quiet study<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li></ul>
+</li>
+<li class="pf-dir__branch pf-dir__branch--room" data-room="seminar_space">
+  <span class="pf-dir__node pf-dir__node--room" data-fly="seminar_space"><span class="pf-dir__name">Seminar Space</span><span class="pf-dir__tag"><span class="pf-sw is-appointment" aria-hidden="true"></span>Book online</span></span>
+  <ul class="pf-dir__leaves"><li><span class="pf-dir__leaf"><span class="pf-dir__meta">Instruction</span><span class="pf-dir__leaf-name">Small-group sessions with collection materials</span></span></li></ul>
+</li>
+<li class="pf-dir__branch pf-dir__branch--room" data-room="oral_history">
+  <a class="pf-dir__node pf-dir__node--room" data-fly="oral_history" href="https://lib.lsu.edu/v2/oralhistory"><span class="pf-dir__name">Oral History</span><span class="pf-dir__tag"><span class="pf-sw is-appointment" aria-hidden="true"></span>Book online</span></a>
+  <ul class="pf-dir__leaves"><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/oralhistory"><span class="pf-dir__meta">Collection</span><span class="pf-dir__leaf-name">T. Harry Williams Center for Oral History<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li><li><span class="pf-dir__leaf"><span class="pf-dir__meta">By appointment</span><span class="pf-dir__leaf-name">Meet with staff or listen to recordings</span></span></li></ul>
+</li>
+<li class="pf-dir__branch pf-dir__branch--room" data-room="mcilhenny_room">
+  <a class="pf-dir__node pf-dir__node--room" data-fly="mcilhenny_room" href="https://lib.lsu.edu/v2/special/mcilhennyroom"><span class="pf-dir__name">McIlhenny Room</span><span class="pf-dir__tag"><span class="pf-sw is-appointment" aria-hidden="true"></span>For classes</span></a>
+  <ul class="pf-dir__leaves"><li><a class="pf-dir__leaf" href="https://lib.lsu.edu/v2/special/mcilhennyroom"><span class="pf-dir__meta">Seats about fifty</span><span class="pf-dir__leaf-name">Plan a class<svg class="pf-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li></ul>
+</li>
+</ul></li>
+</ul></li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-visit">
+      <span class="pf-visit__status">Closed now</span>
+      <span class="pf-btn">This week &#9662;</span>
+      <a class="pf-btn pf-btn--first" href="https://lib.lsu.edu/v2/special">Directions &#8599;</a>
+      <a class="pf-btn" href="https://lib.lsu.edu/v2/special">Parking &amp; travel &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="pf-rule mono"><span class="pf-rule__num">03</span><span>Collections</span></div>
+    <h2 id="next-title">Yours to Explore</h2>
+    <p>The Reading Room&rsquo;s leaves in Directory point at these same four guides.</p>
+    <ol><li>Louisiana and Lower Mississippi Valley Collections</li><li>Book Collections</li><li>University Archives</li><li>T. Harry Williams Center for Oral History</li></ol>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const section = document.querySelector('.pf-rooms');
+  const stage = section.querySelector('[data-stage]');
+  const panels = { plan: section.querySelector('[data-view-panel="plan"]'), directory: section.querySelector('[data-view-panel="directory"]') };
+  const toggle = section.querySelector('[data-view-toggle]');
+  const buttons = [...toggle.querySelectorAll('button')];
+  const svg = section.querySelector('.pf-map__svg');
+  const dir = section.querySelector('[data-dir]');
+  const wires = section.querySelector('[data-dir-lines]');
+  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  const rmBox = document.getElementById('rm-toggle');
+  const reduced = () => rmBox.checked || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rmBox.addEventListener('change', () => root.classList.toggle('rm', rmBox.checked));
+
+  let view = 'plan';
+  let busy = false;
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const wide = () => matchMedia('(min-width: 768px)').matches;
+
+  toggle.hidden = false;
+  panels.directory.inert = true;
+
+  // Leaves count on from the top, for the stagger.
+  dir.querySelectorAll('.pf-dir__leaves > li').forEach((li, i) => li.style.setProperty('--i', i));
+
+  // ---- Stage height ----
+  const fitStage = () => { stage.style.height = panels[view].offsetHeight + 'px'; };
+  new ResizeObserver(() => { fitStage(); drawWires(); }).observe(panels.plan);
+  new ResizeObserver(() => { fitStage(); drawWires(); }).observe(panels.directory);
+
+  // ---- Directory wires: elbows from each node's rule to its children's ----
+  function drawWires() {
+    if (!wide()) { wires.innerHTML = ''; return; }
+    const c = dir.getBoundingClientRect();
+    let out = '';
+    dir.querySelectorAll('.pf-dir__branch').forEach((b) => {
+      const node = b.querySelector(':scope > .pf-dir__node');
+      const kids = b.querySelectorAll(':scope > .pf-dir__kids > li > .pf-dir__node, :scope > .pf-dir__leaves > li > .pf-dir__leaf');
+      const n = node.getBoundingClientRect();
+      const x1 = n.right - c.left;
+      const y1 = Math.round(n.bottom - c.top) - .5;
+      const depth = b.classList.contains('pf-dir__branch--root') ? 0 : b.classList.contains('pf-dir__branch--floor') ? 1 : 2;
+      kids.forEach((k) => {
+        const r = k.getBoundingClientRect();
+        const x2 = r.left - c.left;
+        const y2 = Math.round(r.bottom - c.top) - .5;
+        const xm = Math.round(x1 + (x2 - x1) / 2) + .5;
+        const room = (k.closest('.pf-dir__branch--room') || {}).dataset?.room || '';
+        out += `<path pathLength="1" style="--d:${depth}" data-room="${depth ? room || b.dataset.room || '' : ''}" d="M${x1} ${y1}H${xm}V${y2}H${x2}"/>`;
+      });
+    });
+    wires.innerHTML = out;
+  }
+
+  // ---- Map labels each name flies from ----
+  const labelFor = (key) => key === 'floor_2'
+    ? svg.querySelector('[data-map-floor]')
+    : svg.querySelector(`[data-map-label="${key}"]`);
+  const flyers = () => [...dir.querySelectorAll('[data-fly]')].map((node) => {
+    const key = node.dataset.fly;
+    return { name: node.querySelector('.pf-dir__name'), label: labelFor(key), skew: key === 'floor_2' ? 35 : -25 };
+  }).filter((f) => f.label);
+
+  function flightTransform(f) {
+    const L = f.label.getBoundingClientRect();
+    const N = f.name.getBoundingClientRect();
+    const k = (62 * svg.getBoundingClientRect().width / 4220) / parseFloat(getComputedStyle(f.name).fontSize) * .85;
+    const dx = (L.left + L.width / 2) - (N.left + N.width / 2);
+    const dy = (L.top + L.height / 2) - (N.top + N.height / 2);
+    return `translate(${dx}px, ${dy}px) rotate(-25deg) skewX(${f.skew}deg) scale(${k})`;
+  }
+
+  function setPressed() {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    panels.plan.inert = view !== 'plan';
+    panels.directory.inert = view !== 'directory';
+  }
+
+  function finish() { busy = false; section.classList.remove('is-flying'); }
+
+  function toDirectory() {
+    view = 'directory'; setPressed(); busy = true;
+    if (reduced()) {
+      section.classList.add('is-directory', 'is-built');
+      fitStage(); drawWires(); return finish();
+    }
+    section.classList.add('is-flying');
+    drawWires();
+    const list = flyers();
+    const from = list.map(flightTransform); // measured while the plan is still in place
+    section.classList.add('labels-off', 'is-directory');
+    fitStage();
+    list.forEach((f, i) => {
+      f.name.animate([
+        { transform: from[i], opacity: 0 },
+        { opacity: 1, offset: .14 },
+        { transform: 'none', opacity: 1 },
+      ], { duration: 900, delay: i * 40, easing: EASE, fill: 'backwards' });
+    });
+    later(() => section.classList.add('is-built'), 420);
+    later(finish, 900 + list.length * 40);
+  }
+
+  function toPlan() {
+    view = 'plan'; setPressed(); busy = true;
+    if (reduced()) {
+      section.classList.remove('is-directory', 'is-built', 'labels-off');
+      fitStage(); return finish();
+    }
+    section.classList.add('is-flying');
+    section.classList.remove('is-built');
+    const list = flyers();
+    later(() => {
+      section.classList.remove('is-directory');
+      fitStage();
+      const to = list.map(flightTransform);
+      const anims = list.map((f, i) => f.name.animate([
+        { transform: 'none', opacity: 1 },
+        { opacity: 1, offset: .82 },
+        { transform: to[i], opacity: 0 },
+      ], { duration: 750, delay: i * 30, easing: EASE, fill: 'forwards' }));
+      later(() => section.classList.remove('labels-off'), 640 + list.length * 30);
+      Promise.all(anims.map((a) => a.finished)).then(() => {
+        finish();
+        anims.forEach((a) => a.cancel());
+      });
+    }, 160);
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    if (busy || b.dataset.view === view) return;
+    b.dataset.view === 'directory' ? toDirectory() : toPlan();
+  }));
+
+  // ---- Hover: map region, its name and the key row light together ----
+  const light = (key, on) => {
+    section.querySelectorAll(`[data-map-region="${key}"], [data-map-label="${key}"], .pf-key__item[data-room="${key}"]`).forEach((el) => el.classList.toggle('is-active', on));
+  };
+  section.querySelectorAll('[data-map-region], .pf-key__item').forEach((el) => {
+    const key = el.dataset.mapRegion || el.dataset.room;
+    ['pointerenter', 'focus'].forEach((t) => el.addEventListener(t, () => light(key, true)));
+    ['pointerleave', 'blur'].forEach((t) => el.addEventListener(t, () => light(key, false)));
+  });
+
+  // ---- Hover in the Directory: the room's branch lights, the rest steps back ----
+  dir.querySelectorAll('.pf-dir__branch--room').forEach((b) => {
+    const on = () => {
+      dir.classList.add('is-focusing');
+      b.classList.add('is-active');
+      wires.querySelectorAll(`path[data-room="${b.dataset.room}"]`).forEach((p) => p.classList.add('is-active'));
+    };
+    const off = () => {
+      if (b.matches(':focus-within')) return;
+      dir.classList.remove('is-focusing');
+      b.classList.remove('is-active');
+      wires.querySelectorAll('path.is-active').forEach((p) => p.classList.remove('is-active'));
+    };
+    b.addEventListener('pointerenter', on);
+    b.addEventListener('pointerleave', off);
+    b.addEventListener('focusin', on);
+    b.addEventListener('focusout', () => setTimeout(off));
+  });
+
+  if (document.fonts) document.fonts.ready.then(() => { fitStage(); drawWires(); });
+  fitStage();
+})();
+</script>
+</body>
+</html>
