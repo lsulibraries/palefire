@@ -2007,6 +2007,7 @@ HTML),
 <li>[content] The Louisiana and Lower Mississippi Valley Collections drawer’s search button now reads “Search the records” instead of “Search the finding aids”.</li>
 <li>[fix] An open drawer’s four figures end on a single line instead of a double line with an empty strip between.</li>
 <li>[design] An open drawer no longer repeats its photos in a strip at the top: it opens straight onto its headline and figures, just under the drawer’s name. The photos stay as the darkened strip behind each closed drawer.</li>
+<li>[feature] Oral History’s Remembered and recorded chart keeps its years in view: they run along the top and stay under the breadcrumb bar as you scroll the series, and pointing at the chart shows the exact year with a line down the rows, lighting the series that reach it. Each series name now opens its interviews in Combined Search.</li>
 <li>[content] A drawer no longer repeats itself: what its figures now describe left its Inside list, and what remains is headed Also inside, lined up under the figures. The words under each figure now stand out as what is being counted.</li>
 <li>[content] Each drawer figure now has a sentence of context under it, as Time in the Archive’s programs do: whose papers, which studios, which books. The sentences come from what each drawer already said.</li>
 <li>[design] The drawers’ figures now look and move like Time in the Archive’s: bright, light numbers over small gray labels, counting up once you see them.</li>

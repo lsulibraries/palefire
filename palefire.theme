@@ -4450,6 +4450,24 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
         return $start >= $from && $end >= $start && $end <= $to ? [$start, $end] : NULL;
       };
       $said = static fn (array $span): string => $span[0] === $span[1] ? (string) $span[0] : $span[0] . ' to ' . $span[1];
+      // Each series links to Combined Search browsing it, as its card on
+      // Oral History's homepage does (_palefire_oral_history_series()), by
+      // its name as palefire_search's series list has it; the ledger may
+      // write it its own way ("’" for "'", no dash), so names are matched
+      // by their letters and digits. No link without the module or a match.
+      $key = static fn (string $name): string => preg_replace('/[^a-z0-9]/', '', strtolower($name));
+      $series = [];
+      if (class_exists('\Drupal\palefire_search\OralHistorySeries')) {
+        foreach (\Drupal\palefire_search\OralHistorySeries::FOLDERS as $name) {
+          $series[$key($name)] = $name;
+        }
+      }
+      $search = static fn (string $name): string => '/v2/search?' . http_build_query([
+        'mode' => 'special',
+        'source' => ['oral_histories'],
+        'refine' => ['oral_histories:series:' . $name],
+      ], '', '&', PHP_QUERY_RFC3986);
+      $chart['axis'] = [$from, $to];
       foreach ($rows as $row) {
         if (!is_array($row)) {
           continue;
@@ -4465,11 +4483,13 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
           'label' => $text($row['label'] ?? ''),
           'tip' => $text($row['tip'] ?? ''),
           'start' => $remembers ? $remembers[0] : $first,
-          'remembers' => $remembers ? ['left' => $at($remembers[0]), 'width' => max(.6, round($at($remembers[1] + 1) - $at($remembers[0]), 2))] : NULL,
+          'remembers' => $remembers ? ['left' => $at($remembers[0]), 'width' => max(.6, round($at($remembers[1] + 1) - $at($remembers[0]), 2)), 'from' => $remembers[0], 'to' => $remembers[1]] : NULL,
           'wait' => $remembers && $first > $remembers[1] + 1 ? ['left' => $at($remembers[1] + 1), 'width' => round($at($first) - $at($remembers[1] + 1), 2), 'years' => $first - $remembers[1]] : NULL,
-          'recorded' => array_map(static fn (array $span): array => ['left' => $at($span[0]), 'width' => max(.6, round($at($span[1] + 1) - $at($span[0]), 2))], $recorded),
+          'recorded' => array_map(static fn (array $span): array => ['left' => $at($span[0]), 'width' => max(.6, round($at($span[1] + 1) - $at($span[0]), 2)), 'from' => $span[0], 'to' => $span[1]], $recorded),
           'said' => ($remembers ? 'remembers ' . $said($remembers) . '; ' : '') . 'recorded ' . implode(', ', array_map($said, $recorded)),
         ];
+        $match = $series[$key($item['label'])] ?? '';
+        $item['url'] = $match !== '' ? $search($match) : '';
         if ($item['label'] !== '') {
           $chart['rows'][] = $item;
         }

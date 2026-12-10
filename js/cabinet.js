@@ -15,6 +15,8 @@
  *   follows the pointer, names the year and how many record groups were at
  *   work, and lights them (.is-scrub, .is-on). Reduced motion draws the
  *   bars whole and keeps the cursor.
+ * - Remembered and recorded (Oral History): the same year cursor, its
+ *   year named in the axis, which stays under the breadcrumb bar (CSS).
  * - Once an open drawer's row has scrolled under the breadcrumb bar, the
  *   bar carries the drawer: a last crumb with its name (back to its row),
  *   Close drawer at the bar's end and a line for how far through the drawer
@@ -259,6 +261,46 @@
           chip.textContent = year + ' \u00b7 ' + Drupal.formatPlural(groups, '1 record group', '@count record groups');
         });
         line.addEventListener('pointerleave', clear);
+      });
+
+      // Remembered and recorded: a year cursor under the pointer, as the
+      // timeline's, named in the sticky axis; the series whose lines reach
+      // that year light (.is-on).
+      once('pf-cabinet-memory', '.pf-cabinet__memory[data-pf-axis]', context).forEach((memory) => {
+        const [from, to] = memory.dataset.pfAxis.split(' ').map(Number);
+        const plot = memory.querySelector('.pf-cabinet__memory-plot');
+        const scale = memory.querySelector('.pf-cabinet__axis-scale');
+        const now = memory.querySelector('.pf-cabinet__axis-now');
+        const cursor = memory.querySelector('.pf-cabinet__memory-cursor');
+        if (!plot || !scale || !now || !cursor || !(to > from)) {
+          return;
+        }
+        const rows = Array.from(memory.querySelectorAll('.pf-cabinet__year')).map((row) => ({
+          row,
+          spans: Array.from(row.querySelectorAll('[data-from]')).map((bar) => [Number(bar.dataset.from), Number(bar.dataset.to)]),
+        }));
+        const clear = () => {
+          memory.classList.remove('is-scrub');
+          rows.forEach((item) => item.row.classList.remove('is-on'));
+        };
+        plot.addEventListener('pointermove', (event) => {
+          if (event.pointerType === 'touch') {
+            return;
+          }
+          const box = scale.getBoundingClientRect();
+          const k = (event.clientX - box.left) / box.width;
+          if (k < 0 || k >= 1) {
+            clear();
+            return;
+          }
+          const year = Math.floor(from + k * (to - from));
+          rows.forEach((item) => item.row.classList.toggle('is-on', item.spans.some(([start, end]) => year >= start && year <= end)));
+          scale.style.setProperty('--pf-cabinet-k', k.toFixed(4));
+          cursor.style.setProperty('--pf-cabinet-k', k.toFixed(4));
+          now.textContent = year;
+          memory.classList.add('is-scrub');
+        });
+        plot.addEventListener('pointerleave', clear);
       });
 
       // Esc with the pointer over a segment or a category, focus elsewhere.

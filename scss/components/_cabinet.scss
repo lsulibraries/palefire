@@ -919,11 +919,120 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   }
 }
 
-.pf-cabinet__memory-plot { position: relative; }
+.pf-cabinet__memory-plot {
+  --pf-cabinet-axis-h: 2rem;
+  position: relative;
+}
+
+// The years along the top, held under the header and the breadcrumb bar
+// while the rows scroll by (the plot is its range, so it leaves with the
+// chart's last row), on the section's own color with a hairline under it.
+.pf-cabinet__axis--top {
+  position: sticky;
+  top: calc(var(--pf-header-h, 3.125rem) + var(--pf-landing-bar-h, 2.25rem));
+  z-index: 3;
+  height: var(--pf-cabinet-axis-h);
+  margin: 0;
+  background: var(--pf-section-bg, var(--bs-body-bg));
+  border-bottom: 1px solid $pf-hairline;
+}
+
+.pf-cabinet__axis-scale {
+  position: relative;
+  height: 100%;
+  margin-left: calc(var(--pf-cabinet-name-w) + .75rem);
+
+  span:not(.pf-cabinet__axis-now) {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// The year under the pointer: a line down the plot and the year, named in
+// the axis so it stays in view (js/cabinet.js sets .is-scrub and
+// --pf-cabinet-k, 0 to 1 across the years).
+.pf-cabinet__memory-cursor {
+  position: absolute;
+  inset: var(--pf-cabinet-axis-h) 0 0 calc(var(--pf-cabinet-name-w) + .75rem);
+  z-index: 2;
+  pointer-events: none;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--pf-cabinet-k, 0) * 100%);
+    width: 1px;
+    background: var(--pf-cabinet-heading);
+    opacity: 0;
+    transition: opacity .3s ease;
+    content: "";
+  }
+}
+
+.pf-cabinet__axis .pf-cabinet__axis-now {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pf-cabinet-k, 0) * 100%);
+  padding: 0 .375rem;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-cabinet-mono);
+  letter-spacing: .08em;
+  color: var(--pf-section-bg, var(--bs-body-bg));
+  white-space: nowrap;
+  background: var(--pf-cabinet-heading);
+  opacity: 0;
+  transform: none; // not the ticks' centering (.pf-cabinet__axis span)
+  translate: calc(var(--pf-cabinet-k, .5) * -100%) -50%;
+  transition: opacity .3s ease;
+}
+
+.pf-cabinet__memory.is-scrub {
+  .pf-cabinet__memory-cursor::before { opacity: .9; }
+  .pf-cabinet__axis-now { opacity: 1; }
+  // The cursor names the year: no row tooltip over it.
+  .pf-cabinet__tip-host:is(:hover, :focus-within, .is-tip) > .pf-cabinet__tip { display: none; }
+  .pf-cabinet__year:not(.is-on) .pf-cabinet__track { opacity: .35; }
+  .pf-cabinet__year.is-on .pf-cabinet__year-name { color: var(--pf-cabinet-heading); }
+}
+
+// Each series is a link to Combined Search browsing it, the whole row its
+// target; its focus ring is drawn round the row.
+.pf-cabinet__memory .pf-cabinet__year { position: relative; }
+
+.pf-cabinet__year-link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    content: "";
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--pf-cabinet-heading);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.pf-cabinet__memory .pf-cabinet__tip-host { cursor: pointer; }
 
 .pf-cabinet__memory-grid {
   position: absolute;
-  inset: 0 0 1.375rem calc(var(--pf-cabinet-name-w) + .75rem);
+  inset: var(--pf-cabinet-axis-h) 0 0 calc(var(--pf-cabinet-name-w) + .75rem);
   pointer-events: none;
 
   i {
@@ -953,7 +1062,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   border-top: 1px dashed color-mix(in srgb, var(--pf-cabinet-accent) 60%, transparent);
 }
 
-.pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-visible) .pf-cabinet__remembered {
+.pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-within) .pf-cabinet__remembered {
   background: color-mix(in srgb, currentColor 75%, transparent);
 }
 
@@ -1211,7 +1320,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
     outline-offset: 3px;
   }
 
-  &:is(:hover, :focus-visible, .is-tip):not(.is-tip-off) {
+  &:is(:hover, :focus-visible, :focus-within, .is-tip):not(.is-tip-off) {
     z-index: 4;
   }
 }
@@ -1238,7 +1347,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   translate: 0 .25rem;
   transition: opacity .2s ease, translate .2s var(--pf-cabinet-ease), display .2s allow-discrete;
 
-  .pf-cabinet__tip-host:is(:hover, :focus-visible, .is-tip):not(.is-tip-off) > & {
+  .pf-cabinet__tip-host:is(:hover, :focus-visible, :focus-within, .is-tip):not(.is-tip-off) > & {
     display: block;
     opacity: 1;
     translate: 0;
@@ -1271,7 +1380,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
 // A ranked bar or a record group lights while its tooltip shows.
 .pf-cabinet__bars .pf-cabinet__tip-host:is(:hover, :focus-visible) .pf-cabinet__bar-text > span:first-child,
-.pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-visible) .pf-cabinet__year-name {
+.pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-visible, :focus-within) .pf-cabinet__year-name {
   color: var(--pf-cabinet-heading);
 }
 
