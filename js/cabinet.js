@@ -307,7 +307,11 @@
           up.textContent = rows.filter((item) => within(item.remembers, year)).length;
           down.textContent = rows.filter((item) => within(item.recorded.map((bar) => [Number(bar.dataset.from), Number(bar.dataset.to)]), year)).length;
         };
+        // The year the cursor last lit (null: none), so the rows and the
+        // river's figures change only when the year does.
+        let lit = null;
         const clear = () => {
+          lit = null;
           memory.classList.remove('is-scrub');
           rows.forEach((item) => item.row.classList.remove('is-on'));
           if (!memory.classList.contains('is-sweeping')) {
@@ -366,25 +370,47 @@
           }
         }
 
+        // The cursor follows the pointer once a frame at most.
+        let pointerX = 0;
+        let pending = 0;
+        const follow = () => {
+          pending = 0;
+          if (memory.classList.contains('is-sweeping')) {
+            return;
+          }
+          const box = scale.getBoundingClientRect();
+          const k = (pointerX - box.left) / box.width;
+          if (k < 0 || k >= 1) {
+            if (lit !== null) {
+              clear();
+            }
+            return;
+          }
+          scale.style.setProperty('--pf-cabinet-k', k.toFixed(4));
+          cursor.style.setProperty('--pf-cabinet-k', k.toFixed(4));
+          const year = Math.floor(from + k * (to - from));
+          if (year !== lit) {
+            lit = year;
+            rows.forEach((item) => item.row.classList.toggle('is-on', within(item.spans, year)));
+            now.textContent = year;
+            tell(year);
+            memory.classList.add('is-scrub');
+          }
+        };
         plot.addEventListener('pointermove', (event) => {
           if (event.pointerType === 'touch' || memory.classList.contains('is-sweeping')) {
             return;
           }
-          const box = scale.getBoundingClientRect();
-          const k = (event.clientX - box.left) / box.width;
-          if (k < 0 || k >= 1) {
-            clear();
-            return;
+          pointerX = event.clientX;
+          if (!pending) {
+            pending = requestAnimationFrame(follow);
           }
-          const year = Math.floor(from + k * (to - from));
-          rows.forEach((item) => item.row.classList.toggle('is-on', item.spans.some(([start, end]) => year >= start && year <= end)));
-          scale.style.setProperty('--pf-cabinet-k', k.toFixed(4));
-          cursor.style.setProperty('--pf-cabinet-k', k.toFixed(4));
-          now.textContent = year;
-          tell(year);
-          memory.classList.add('is-scrub');
         });
-        plot.addEventListener('pointerleave', clear);
+        plot.addEventListener('pointerleave', () => {
+          cancelAnimationFrame(pending);
+          pending = 0;
+          clear();
+        });
       });
 
       // Esc with the pointer over a segment or a category, focus elsewhere.

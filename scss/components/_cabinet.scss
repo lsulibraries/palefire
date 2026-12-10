@@ -929,11 +929,19 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
     &:is(:hover, :focus-within) { background: color-mix(in srgb, currentColor 8%, transparent); }
   }
 
-  // Each name sits against its line.
+  // Each name sits against its line. Under the year cursor the names and
+  // lines light and dim with a short fade, not a blink, as it crosses years.
   .pf-cabinet__year-name {
     justify-self: end;
     text-align: right;
+    transition: color .2s ease;
   }
+
+  .pf-cabinet__track { transition: opacity .2s ease; }
+
+  // A row's tooltip waits a moment under the pointer (not for focus), so
+  // passing from the plot to the names doesn't flash it.
+  .pf-cabinet__tip-host:hover:not(:focus-within) > .pf-cabinet__tip { transition-delay: .35s, .35s, 0s; }
 
   .pf-cabinet__track {
     height: .75rem;
@@ -1209,28 +1217,24 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   transform-origin: left;
 }
 
-// Memory fades with distance: faint at the earliest year remembered,
-// strong at the telling; the wait a hairline warming to the accent.
+// The years remembered a solid line, the wait a dashed one in the accent:
+// a fading line was harder to follow to its start.
 .pf-cabinet__remembered,
 .pf-cabinet__legend .is-remembered {
   height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pf-cabinet-heading) 6%, transparent), color-mix(in srgb, var(--pf-cabinet-heading) 62%, transparent));
+  background: color-mix(in srgb, currentColor 45%, transparent);
 }
 
 .pf-cabinet__remembered { margin-top: -1.5px; }
 
 .pf-cabinet__wait,
 .pf-cabinet__legend .is-wait {
-  height: 1px;
-  margin-top: -.5px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pf-cabinet-heading) 35%, transparent), color-mix(in srgb, var(--pf-cabinet-accent) 75%, transparent));
+  height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--pf-cabinet-accent) 60%, transparent);
 }
 
-.pf-cabinet__legend .is-wait { margin-top: 0; }
-
 .pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-within) .pf-cabinet__remembered {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pf-cabinet-heading) 14%, transparent), color-mix(in srgb, var(--pf-cabinet-heading) 85%, transparent));
+  background: color-mix(in srgb, currentColor 75%, transparent);
 }
 
 // The legend: a sample of each mark beside its words.

@@ -47,6 +47,11 @@ it) when it is reversed, and say what replaced it.
   The axis keeps 1870, the Mulhern series and the drawer's figure need it.
   Grouping the series by theme was left for later: it needs someone to
   classify them.
+- **2026-12-10: Remembered and recorded keeps solid lines.** The fading
+  remembered lines of the refresh were dropped: they made a series harder
+  to follow back to its start. The remembered years are a solid line and
+  the wait a dashed accent line; the river, the sweep, the row bands and
+  the 1991 mark stay.
 - **2026-12-10: the Center's founding is marked at 1991 on Remembered and
   recorded.** A ledger mark, not code, so the year or its words change in
   `data/special-ledger.json`. The year is not stated on the Center's /v2
