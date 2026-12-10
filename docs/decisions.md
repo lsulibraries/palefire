@@ -28,6 +28,10 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-10: links inside the cabinet stay on /v2.** A drawer photo's
+  link searches its source collection on `/v2/search` (`mode=special`),
+  never the Louisiana Digital Library, the Scholarly Repository or a PDF.
+  The photo's source still names where it comes from, as text.
 - **2026-12-10: Collections cabinet is a filmstrip; Oral History gets the
   remembered/recorded timeline.** Closed rows run their photos as a darkened
   reel; the open drawer shows them in full as a scrolling film. LLMVC's chart
