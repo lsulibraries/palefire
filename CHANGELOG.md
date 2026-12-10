@@ -2,6 +2,10 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet: the figures band ends at the figures. `.pf-cabinet__stats` keeps only its top hairline and the intro band drops its bottom padding, so the next band's rule closes the figures; before, a bottom hairline, the band's padding and the next rule made a double line with an empty strip.
+
+- **2026-12-10:** Collections cabinet: the LLMVC drawer's search button reads "Search the records" (was "Search the finding aids", a term visitors may not know); it still searches the finding aids source on `/v2/search`.
+
 - **2026-12-10:** Collections cabinet links stay on /v2. Each drawer photo's link (in the viewer) was the Louisiana Digital Library record, a Scholarly Repository Gumbo page or the Gladys Clark finding aid PDF; it is now "Search the collections", a `/v2/search?mode=special&q=` search for the photo's source collection (`data/special-ledger.json`, 26 links; each query checked to return results). The exhibition links and each drawer's buttons were already on /v2.
 
 - **2026-12-10:** Collections cabinet: hovering a closed row zooms its reel 4% from the middle over 1.8s (`scale` on `.pf-cabinet__reel`) in place of the 2rem sideways drift, a calmer move. Closed rows clip (`overflow: clip`) so the zoom stays inside the row; the row's own focus outline is not clipped. Reduced motion (the OS setting or the site's own) keeps the brightening and drops the zoom.

@@ -162,8 +162,8 @@
      Off the Walls, Online on Special Collections'): the Exhibitions page's
      band, under the section's own heading, so each title is an <h3>. Its faded plate fills the section
      (_exhibit-showcase.scss, .pf-section--exhibitions).
-     No Gallery / List: the band's own index names every exhibition, so
-     the section's rule keeps its link ("See all", physical shows too). #}
+     No Gallery / List and no link on the section's rule: the band's own
+     index names every exhibition (palefire_modular_preprocess_field()). #}
   <div{{ attributes.addClass('pf-showcase', 'pf-showcase--embed') }} data-pf-showcase data-toc-skip>
     {% include '@palefire/includes/exhibit-carousel.html.twig' with {
       items: exhibitions,

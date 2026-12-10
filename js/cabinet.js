@@ -20,6 +20,10 @@
  *   Close drawer at the bar's end and a line for how far through the drawer
  *   the reader is (--pf-cabinet-p); all taken away when the row comes back
  *   or the drawer ends (_cabinet.scss).
+ * - Opening a drawer below an open one closes that one (the shared name),
+ *   and its height leaves the page above: the new drawer's row is brought
+ *   to just under the breadcrumb bar in the same frame, so it opens in view
+ *   instead of partway through.
  * - An open drawer's figures count up from zero to their value, the words
  *   around them as written; screen readers get the value only. Not with
  *   reduced motion.
@@ -155,6 +159,26 @@
         window.addEventListener('resize', queue, { passive: true });
         cabinet.addEventListener('toggle', queue, true);
         queue();
+      });
+
+      once('pf-cabinet-switch', '.pf-cabinet', context).forEach((cabinet) => {
+        cabinet.addEventListener('click', (event) => {
+          const row = event.target.closest('.pf-cabinet__drawer:not([open]) > .pf-cabinet__row');
+          const before = cabinet.querySelector('.pf-cabinet__drawer[open]');
+          if (event.defaultPrevented || !row || !before || !(before.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+            return;
+          }
+          // Open it here rather than by the summary's default, so the
+          // collapse and the scroll land before the next paint.
+          event.preventDefault();
+          row.parentElement.open = true;
+          // The header and the breadcrumb bar, by their sizes: the bar may not
+          // be pinned yet when the page lands there.
+          const header = document.querySelector('.pf-header');
+          const bar = document.querySelector('.pf-landing__bar');
+          const top = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + (bar ? bar.offsetHeight : 0);
+          window.scrollTo({ top: Math.max(0, row.getBoundingClientRect().top + window.scrollY - top - 8), behavior: 'instant' });
+        });
       });
 
       once('pf-cabinet-count', '.pf-cabinet__drawer', context).forEach((drawer) => {
