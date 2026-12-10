@@ -199,6 +199,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-10:** Collections cabinet: the open row's glass (`::before`) is at opacity 0 until `html.pf-cabinet-stuck`, with a .3s opacity transition; only under `html.pf-js`.
 - **2026-12-10:** Collections cabinet charts: `.pf-cabinet__timeline` (`--pf-cabinet-name-w` 8.25rem shared by rows, axis, `.pf-cabinet__density` and `.pf-cabinet__sweep`; `--pf-cabinet-now` drives each bar's width and the density's clip while `.is-sweeping`; `.pf-cabinet__playhead` in the accent, `.pf-cabinet__cursor` with a heading-color chip, `.is-scrub` dims rows off the year to .35); `.pf-cabinet__voices` / `.pf-cabinet__dots` (5px dots on a 7px pitch, three rows, `--pf-cabinet-cols` / `--pf-cabinet-rest`, muted at 55%, the accent on hover); `.pf-cabinet__shelf` / `.pf-cabinet__spine` (15rem shelf on a 2px hairline, spines `flex` by count, min 1.5rem, the first in the accent, names vertical at .8125rem 500, `.is-dark` / `.is-light` ink).
 - **2026-12-10:** `.pf-showcase__index`: `position: relative`, above `.pf-showcase__summaries` (whose lg cell spans `1 / -1`), so Show all takes its clicks.
 - **2026-12-10:** Collections cabinet: the stuck row's `::before` uses the breadcrumb bar's glass (`--pf-sidebar-bg`, `--pf-glass-filter`); `html.pf-cabinet-stuck` adds `--pf-cabinet-stuck-h` to the reading rail's top padding (3.25rem), .45s.

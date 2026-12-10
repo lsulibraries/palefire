@@ -238,7 +238,10 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
 // screen's edges (its tint and blur, the same tokens, so the two bars read
 // as one), so its name, figure and minus stay in reach and what scrolls
 // under it blurs away. While it is stuck the reading rail starts under it
-// (below).
+// (below). The glass shows only while the row is pinned: in its place it
+// sits on the drawer like a closed row, and darkens as it reaches the top
+// (js/cabinet.js sets html.pf-cabinet-stuck; an opacity fade, so the
+// compositor does it). Without JS it is always there.
 .pf-cabinet__drawer[open] > .pf-cabinet__row {
   position: sticky;
   top: var(--pf-cabinet-top, calc(var(--pf-header-h, 4rem) + var(--pf-landing-bar-h, 2.25rem)));
@@ -255,9 +258,12 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
     border-bottom: 1px solid $pf-hairline;
     -webkit-backdrop-filter: var(--pf-glass-filter, blur(26px));
     backdrop-filter: var(--pf-glass-filter, blur(26px));
+    transition: opacity .3s ease;
     content: "";
   }
 }
+
+html.pf-js:not(.pf-cabinet-stuck) .pf-cabinet__drawer[open] > .pf-cabinet__row::before { opacity: 0; }
 
 // The reading rail (_toc-rail.scss) starts under the stuck row, as it does
 // under the breadcrumb bar, and comes back up when the row lets go:

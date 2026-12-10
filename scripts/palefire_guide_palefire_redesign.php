@@ -1973,6 +1973,11 @@ HTML),
 <li>[design] The exhibitions bands no longer push their text up as they scroll into view: the words are there from the start, and only the pictures come in. This also ends the stray line that showed beside the second name in the list while it rose.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: The pinned name darkens only at the top', <<<'HTML'
+<ul>
+<li>[design] In Yours to Explore, an open drawer’s name no longer sits on a dark band while it is still in its place. The band fades in only when the name reaches the top of the page and stays there as you scroll through the drawer, and fades away when it lets go.</li>
+</ul>
+HTML),
   $text('Thu Dec 10: Charts that move in Yours to Explore', <<<'HTML'
 <ul>
 <li>[design] Three of the Yours to Explore charts now move when their drawer opens. University Archives’ years play out as a timeline: a gold line sweeps from 1830 to today as each record group’s bar grows, under a line showing how many groups were keeping records each year; afterward, moving across the chart names any year and lights the groups at work then. Oral History shows one dot for every interview, filling in series by series. Book Collections stands its named collections on a shelf as book spines, each as wide as its share. Every part still explains itself on hover or Tab, and with reduced motion the charts appear finished.</li>
