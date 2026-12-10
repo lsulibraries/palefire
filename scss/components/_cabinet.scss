@@ -114,7 +114,8 @@
 }
 
 // The closed row: name 6 columns, the figure 2 (from column 11), its unit
-// 3, the sign 1, over the reel.
+// 3, the sign 1, over the reel. The end keeps a margin so the sign sits
+// inside the photos rather than on their edge.
 .pf-cabinet__row {
   position: relative;
   isolation: isolate;
@@ -123,7 +124,7 @@
   column-gap: var(--pf-cabinet-gut);
   align-items: center;
   min-height: 8rem;
-  padding: 1.25rem 0;
+  padding: 1.25rem clamp(1rem, 2cqi, 1.75rem) 1.25rem 0;
   list-style: none;
   cursor: pointer;
 
@@ -165,7 +166,7 @@
   transition: none;
 }
 
-// The reel: the drawer's photos in a row of squares behind its row,
+// The reel: the drawer's photos in an unbroken row of squares behind it,
 // darkened (with the wash above), within the row's own width. Hovering
 // brightens it and draws it a little to the left; opening fades it while
 // the same photos drop into the drawer at full strength.
@@ -174,7 +175,6 @@
   inset: 0;
   z-index: -1;
   display: flex;
-  gap: 4px;
   overflow: hidden;
   opacity: .3;
   pointer-events: none;
@@ -324,7 +324,7 @@ html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before {
 
 .pf-cabinet__film {
   display: flex;
-  gap: var(--pf-cabinet-gut);
+  gap: 1rem;
   margin: 0;
   padding: 0 0 .25rem;
   overflow-x: auto;
@@ -357,7 +357,7 @@ html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before {
 .pf-cabinet .pf-cabinet__still .pf-cabinet__photo img {
   width: auto;
   max-width: none;
-  height: clamp(13rem, 9rem + 10cqi, 20rem);
+  height: clamp(9rem, 6rem + 6cqi, 13rem);
 }
 
 .pf-cabinet__drawer[open] .pf-cabinet__still {
