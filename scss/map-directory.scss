@@ -363,7 +363,17 @@ a.pf-map-dir__leaf:focus-visible {
   .pf-map-dir__leaves { gap: .15rem; }
 }
 
-// Narrow: the same lists, indented on a hairline rail; no drawn lines.
+// The phone parts (floor tabs, room rows, each room's own link) show only
+// on phones with JS; elsewhere a room's fold takes no part in the layout.
+.pf-map-dir__floors,
+.pf-map-dir__room-toggle,
+.pf-map-dir__more { display: none; }
+
+.pf-map-dir__fold,
+.pf-map-dir__fold-inner { display: contents; }
+
+// Narrow without JS: the same lists, indented on a hairline rail; no
+// drawn lines.
 @media (max-width: 767.98px) {
   .pf-map-dir__wires { display: none; }
 
@@ -378,6 +388,181 @@ a.pf-map-dir__leaf:focus-visible {
   .pf-map-dir__branch--floor,
   .pf-map-dir__branch--room { padding-top: .9rem; }
   .pf-map-dir__leaves { margin-bottom: .4rem; }
+}
+
+// Phones: one floor at a time, under tabs; each room a row that opens to
+// what is in it and its own page. The chart's room and floor names step
+// aside for the rows and tabs (the rows carry data-map-fly, so the names
+// still fly in from the drawing's numbers).
+@media (max-width: 767.98px) {
+  html.pf-js .pf-map-dir {
+    .pf-map-dir__kids,
+    .pf-map-dir__leaves {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .pf-map-dir__node--floor,
+    .pf-map-dir__node--room { display: none; }
+
+    .pf-map-dir__node--root {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: .75rem;
+      margin-bottom: 0;
+      padding-bottom: .9rem;
+
+      &::after { content: none; }
+    }
+
+    .pf-map-dir__floors {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      border-bottom: 1px solid #{$pf-hairline};
+    }
+
+    .pf-map-dir__branch--floor,
+    .pf-map-dir__branch--room { padding-top: 0; }
+    .pf-map-dir__branch--floor.is-floor-off { display: none; }
+
+    .pf-map-dir__branch--room { border-bottom: 1px solid #{$pf-hairline}; }
+
+    .pf-map-dir__room-toggle {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      width: 100%;
+      min-height: 3.5rem;
+      padding: .8rem 0;
+      border: 0;
+      background: none;
+      color: var(--pf-map-ink);
+      text-align: start;
+    }
+
+    button.pf-map-dir__room-toggle {
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--pf-map-hover);
+        outline-offset: 2px;
+      }
+
+      &[aria-expanded="true"] .pf-map-dir__chevron { transform: rotate(180deg); }
+    }
+
+    .pf-map-dir__fold {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .5s $pf-dir-ease;
+    }
+
+    .pf-map-dir__fold-inner {
+      display: block;
+      min-height: 0;
+      overflow: hidden;
+      // Out of reach while folded; shown at once when it opens.
+      visibility: hidden;
+      transition: visibility 0s .5s;
+    }
+
+    [aria-expanded="true"] + .pf-map-dir__fold {
+      grid-template-rows: 1fr;
+
+      > .pf-map-dir__fold-inner {
+        visibility: visible;
+        transition-delay: 0s;
+      }
+    }
+
+    .pf-map-dir__leaf {
+      padding: .4rem 0 .5rem;
+      border-bottom: 0;
+    }
+
+    // The room's one label, said once over its list.
+    .pf-map-dir__leaves > li + li .pf-map-dir__meta { display: none; }
+
+    .pf-map-dir__more {
+      display: inline-flex;
+      align-items: center;
+      margin: .35rem 0 1.1rem;
+      color: var(--pf-map-ink);
+      font-size: .9375rem;
+      text-decoration: underline;
+      text-decoration-color: var(--pf-landing-accent, var(--pf-map-hover));
+      text-underline-offset: .35em;
+
+      &:is(:hover, :focus-visible) .pf-map-dir__arrow { transform: translateX(3px); }
+
+      &:focus-visible {
+        outline: 2px solid var(--pf-map-hover);
+        outline-offset: 3px;
+      }
+    }
+
+    .pf-map-dir__leaves:last-child { padding-bottom: .8rem; }
+  }
+}
+
+.pf-map-dir__floor-tab {
+  position: relative;
+  display: grid;
+  gap: .2rem;
+  padding: .9rem 0 .8rem;
+  border: 0;
+  background: none;
+  color: var(--pf-map-floor-ink);
+  text-align: start;
+  cursor: pointer;
+  transition: color .3s ease;
+
+  // The chosen floor: the accent rule along its foot, as under the switch.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--pf-landing-accent, var(--pf-map-hover));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform .45s $pf-dir-ease;
+  }
+
+  &[aria-selected="true"],
+  &:hover { color: var(--pf-map-ink); }
+  &[aria-selected="true"]::after { transform: none; }
+
+  .pf-map-dir__name { color: inherit; }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-map-hover);
+    outline-offset: -2px;
+  }
+}
+
+.pf-map-dir__count {
+  font-size: .8125rem;
+  line-height: 1.3;
+  color: var(--pf-map-floor-ink);
+}
+
+.pf-map-dir__room-text {
+  display: grid;
+  flex: 1 1 auto;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.pf-map-dir__chevron {
+  flex: none;
+  width: .85rem;
+  height: .85rem;
+  color: var(--pf-map-floor-ink);
+  transition: transform .45s $pf-dir-ease;
 }
 
 // --- Building the chart (motion) --------------------------------------------------
@@ -407,6 +592,9 @@ a.pf-map-dir__leaf:focus-visible {
       transform: translateX(-.5rem);
       transition: opacity .2s ease, transform .2s ease;
     }
+
+    // Phones: a floor chosen under the tabs rises in.
+    .pf-map-dir__branch--floor.is-floor-in { animation: pf-dir-rise .45s $pf-dir-ease; }
   }
 
   html:not(.pf-a11y-motion) .pf-map.has-directory.is-built {
@@ -434,6 +622,13 @@ a.pf-map-dir__leaf:focus-visible {
   }
 }
 
+@keyframes pf-dir-rise {
+  from {
+    opacity: 0;
+    transform: translateY(.5rem);
+  }
+}
+
 // Reduce motion (the OS setting or Settings > Reduce motion): the views
 // cross-fade quickly; nothing travels or draws in.
 @media (prefers-reduced-motion: reduce) {
@@ -442,6 +637,10 @@ a.pf-map-dir__leaf:focus-visible {
   .pf-map__legend-fold > .pf-map__legend,
   .pf-map.has-directory > :is(.pf-map__stage, .pf-map__aside),
   .pf-landing__visit.is-map-directory .pf-map-photo { transition-duration: .15s; }
+
+  .pf-map-dir__fold,
+  .pf-map-dir__chevron,
+  .pf-map-dir__floor-tab::after { transition-duration: .01s; }
 }
 
 html.pf-a11y-motion {
@@ -450,12 +649,17 @@ html.pf-a11y-motion {
   .pf-map__legend-fold > .pf-map__legend,
   .pf-map.has-directory > :is(.pf-map__stage, .pf-map__aside),
   .pf-landing__visit.is-map-directory .pf-map-photo { transition-duration: .15s; }
+
+  .pf-map-dir__fold,
+  .pf-map-dir__chevron,
+  .pf-map-dir__floor-tab::after { transition-duration: .01s; }
 }
 
 @media (forced-colors: active) {
   .pf-map-view__thumb { background: Highlight; box-shadow: none; }
   .pf-map-view__button[aria-pressed="true"] { color: HighlightText; }
   .pf-map-dir__wires path { stroke: CanvasText; }
+  .pf-map-dir__floor-tab::after { background: Highlight; }
 }
 
 @media print {

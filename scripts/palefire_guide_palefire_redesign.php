@@ -2011,6 +2011,7 @@ HTML),
   $text('Thu Dec 10: Rooms and access as a Directory', <<<'HTML'
 <ul>
 <li>[feature] The Hill Memorial map on Special Collections can now switch to a Directory: the same rooms as a chart, from the Lobby to each floor, each room and what is in it, such as the collections used in the Reading Room, the exhibition in each gallery and how to book the class and event rooms. Switching lifts each room’s name off the drawing and sets it in the chart, and back. Editors keep what each room lists on its Building spaces term, in two new fields, In this room and In this room label.</li>
+<li>[design] On phones the Directory is easier to use: the two floors are tabs, so one floor shows at a time, and each room is a short row that opens to what is in it and a link to the room’s own page, instead of one long list with everything open.</li>
 </ul>
 HTML),
 ]);

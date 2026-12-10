@@ -14,6 +14,12 @@
  * (data-map-fly holds the map key it flies from). Without JS it follows the
  * key as a plain list. Styles: scss/map-directory.scss.
  *
+ * On phones (under 768px, with JS) the floors become tabs and each room a
+ * row that opens to its contents and its own page (.pf-map-dir__room-toggle,
+ * .pf-map-dir__fold); the chart's own room names and floor names are hidden
+ * there. From 768px, and without JS, the toggles are hidden and the folds
+ * take no part in the layout (display: contents).
+ *
  * Variables:
  * - map: the building map (palefire_preprocess_paragraph__building_map()).
  */
@@ -34,9 +40,19 @@
         {% if entry %}<span class="pf-map-dir__kicker">{{ 'Entrance'|t }}</span>{% endif %}
         <span class="pf-map-dir__name">{{ entry ? entry.title : map.label }}</span>
       </span>
+      {# Phones: one floor at a time. map-directory.js gives these their tab roles. #}
+      <div class="pf-map-dir__floors" data-map-dir-tabs>
+        {% for floor in floors|sort %}
+          {% set n = map.spaces|filter(s => s.floor == floor)|length %}
+          <button type="button" class="pf-map-dir__floor-tab" id="{{ map.uid }}-floor-{{ floor }}-tab" data-map-dir-tab="{{ floor }}">
+            <span class="pf-map-dir__name">{{ 'Floor @n'|t({'@n': floor}) }}</span>
+            <span class="pf-map-dir__count">{% trans %}{{ n }} room{% plural n %}{{ n }} rooms{% endtrans %}</span>
+          </button>
+        {% endfor %}
+      </div>
       <ul class="pf-map-dir__kids">
         {% for floor in floors|sort %}
-          <li class="pf-map-dir__branch pf-map-dir__branch--floor">
+          <li class="pf-map-dir__branch pf-map-dir__branch--floor" id="{{ map.uid }}-floor-{{ floor }}" data-map-dir-floor="{{ floor }}">
             <span class="pf-map-dir__node pf-map-dir__node--floor" data-map-fly-floor="{{ floor }}">
               {% if floor > 1 and elevator %}
                 <span class="pf-map-dir__kicker"><svg class="pf-map-dir__elevator" viewBox="-72 -72 144 144" aria-hidden="true" focusable="false"><rect x="-64" y="-64" width="128" height="128" rx="16"/>{% include '@palefire/includes/map-icon-elevator.svg.twig' %}</svg>{{ 'Stairs or elevator'|t }}</span>
@@ -58,6 +74,25 @@
                       <span class="pf-map-dir__tag">{{ swatch }}{{ s.access_label }}</span>
                     </span>
                   {% endif %}
+                  {% set fold_id = map.uid ~ '-in-' ~ s.key|clean_id %}
+                  {% if s.contents or s.url %}
+                    {# Phones: the room as a row that opens. #}
+                    <button type="button" class="pf-map-dir__room-toggle" aria-expanded="false" aria-controls="{{ fold_id }}" data-map-fly="{{ s.key }}">
+                      <span class="pf-map-dir__room-text">
+                        <span class="pf-map-dir__name">{{ s.title }}</span>
+                        <span class="pf-map-dir__tag">{{ swatch }}{{ s.access_label }}</span>
+                      </span>
+                      <svg class="pf-map-dir__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5"/></svg>
+                    </button>
+                  {% else %}
+                    <span class="pf-map-dir__room-toggle pf-map-dir__room-toggle--plain" data-map-fly="{{ s.key }}">
+                      <span class="pf-map-dir__room-text">
+                        <span class="pf-map-dir__name">{{ s.title }}</span>
+                        <span class="pf-map-dir__tag">{{ swatch }}{{ s.access_label }}</span>
+                      </span>
+                    </span>
+                  {% endif %}
+                  <div class="pf-map-dir__fold" id="{{ fold_id }}"><div class="pf-map-dir__fold-inner">
                   {% if s.contents %}
                     <ul class="pf-map-dir__leaves">
                       {% for c in s.contents %}
@@ -77,6 +112,10 @@
                       {% endfor %}
                     </ul>
                   {% endif %}
+                  {% if s.url %}
+                    <a class="pf-map-dir__more" href="{{ s.url }}">{{ 'More about @room'|t({'@room': s.title}) }}<svg class="pf-map-dir__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                  {% endif %}
+                  </div></div>
                 </li>
               {% endfor %}
             </ul>

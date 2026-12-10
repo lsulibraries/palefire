@@ -14,6 +14,10 @@
  * Reduce motion, html.pf-a11y-motion) swaps the views with a short fade.
  * The view out of sight is inert. The rule's "8 spaces" link (to the key)
  * brings the floor plan back first.
+ *
+ * Phones (under 768px): the floors are tabs, one floor shown at a time, and
+ * each room is a row that opens to its contents and its own page. The tab
+ * roles are set only there; from 768px every floor shows as the chart.
  */
 (function (Drupal, once) {
   'use strict';
@@ -73,7 +77,7 @@
         const n = node.getBoundingClientRect();
         const x1 = n.right - box.left;
         const y1 = Math.round(n.bottom - box.top) - 0.5;
-        branch.querySelectorAll(':scope > .pf-map-dir__kids > li > .pf-map-dir__node, :scope > .pf-map-dir__leaves > li > .pf-map-dir__leaf').forEach((kid) => {
+        branch.querySelectorAll(':scope > .pf-map-dir__kids > li > .pf-map-dir__node, :scope > .pf-map-dir__fold > .pf-map-dir__fold-inner > .pf-map-dir__leaves > li > .pf-map-dir__leaf').forEach((kid) => {
           const k = kid.getBoundingClientRect();
           const x2 = k.left - box.left;
           const y2 = Math.round(k.bottom - box.top) - 0.5;
@@ -121,10 +125,13 @@
         .find((label) => label.dataset.mapFloor.split(' ').some((room) => rooms.includes(room)));
       return shown(floorLabel);
     }
+    // Only names on screen fly: the chart's on wide screens, the rows of the
+    // chosen floor on phones.
     function flyers() {
       return Array.from(dir.querySelectorAll('[data-map-fly], [data-map-fly-floor]')).map((node) => {
-        const source = sourceFor(node);
         const name = node.querySelector('.pf-map-dir__name');
+        if (!name || !name.getBoundingClientRect().width) return null;
+        const source = sourceFor(node);
         return source && name ? { name, source, flat: source.classList.contains('pf-map__label--floor'), num: !source.matches('.pf-map__label') } : null;
       }).filter(Boolean);
     }
@@ -226,6 +233,77 @@
         });
       }, 160);
     }
+
+    // --- Phones: floor tabs and room rows.
+    const tabs = Array.from(dir.querySelectorAll('[data-map-dir-tab]'));
+    const panelFor = (tab) => dir.querySelector(`[data-map-dir-floor="${CSS.escape(tab.dataset.mapDirTab)}"]`);
+    let floor = tabs[0] ? tabs[0].dataset.mapDirTab : null;
+    function showFloor(tab, animate) {
+      floor = tab.dataset.mapDirTab;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        const panel = panelFor(t);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (!panel) return;
+        panel.classList.toggle('is-floor-off', !on);
+        panel.classList.toggle('is-floor-in', on && animate && !reduceMotion());
+      });
+    }
+    function syncLayout() {
+      const narrow = !wide.matches;
+      const list = tabs[0] && tabs[0].parentElement;
+      if (list) {
+        if (narrow) {
+          list.setAttribute('role', 'tablist');
+          list.setAttribute('aria-label', Drupal.t('Floors'));
+        }
+        else {
+          list.removeAttribute('role');
+          list.removeAttribute('aria-label');
+        }
+      }
+      tabs.forEach((t) => {
+        const panel = panelFor(t);
+        if (narrow) {
+          t.setAttribute('role', 'tab');
+          if (panel) {
+            t.setAttribute('aria-controls', panel.id);
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', t.id);
+          }
+        }
+        else {
+          ['role', 'aria-controls', 'aria-selected', 'tabindex'].forEach((a) => t.removeAttribute(a));
+          if (panel) {
+            ['role', 'aria-labelledby'].forEach((a) => panel.removeAttribute(a));
+            panel.classList.remove('is-floor-off', 'is-floor-in');
+          }
+        }
+      });
+      if (narrow && tabs.length) showFloor(tabs.find((t) => t.dataset.mapDirTab === floor) || tabs[0], false);
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') !== 'true') showFloor(tab, true);
+      });
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        const to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i ? i - 1 : last, Home: 0, End: last }[event.key];
+        if (to === undefined || !tab.hasAttribute('role')) return;
+        event.preventDefault();
+        showFloor(tabs[to], true);
+        tabs[to].focus();
+      });
+    });
+    dir.querySelectorAll('[data-map-dir-floor]').forEach((panel) => {
+      panel.addEventListener('animationend', () => panel.classList.remove('is-floor-in'));
+    });
+    dir.querySelectorAll('button.pf-map-dir__room-toggle').forEach((row) => row.addEventListener('click', () => {
+      row.setAttribute('aria-expanded', String(row.getAttribute('aria-expanded') !== 'true'));
+    }));
+    if (wide.addEventListener) wide.addEventListener('change', syncLayout);
+    syncLayout();
 
     buttons.forEach((button) => button.addEventListener('click', () => {
       const to = button.dataset.mapViewTo;

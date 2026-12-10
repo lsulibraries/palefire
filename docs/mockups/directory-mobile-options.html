@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory on phones: four options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #272429; --fg: #b7b3ba; --head: #f8f7f9; --muted: #bfbbc1; --floor-ink: #9a9a9a;
+    --accent: #f2dc9b; --hover: #fdd023;
+    --rule: color-mix(in srgb, #f8f7f9 20%, transparent);
+    --plate: color-mix(in srgb, #f8f7f9 9%, transparent);
+    --plate-on: color-mix(in srgb, #f8f7f9 16%, transparent);
+    --wire: color-mix(in srgb, #f8f7f9 34%, transparent);
+    --mono: Consolas, Monaco, monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #19171a; color: var(--fg); font: 16px/1.55 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--hover); outline-offset: 2px; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+  .label { font: 700 .6875rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+
+  /* Page frame (mockup only). */
+  .page { display: grid; gap: 2rem; max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  @media (min-width: 760px) { .page { grid-template-columns: minmax(0, 1fr) 375px; align-items: start; } }
+  .intro h1 { margin: 0 0 .5rem; color: var(--head); font-size: 1.3rem; font-weight: 600; }
+  .intro p { margin: 0 0 1rem; }
+  .picker { display: grid; gap: .5rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+  .picker button { display: grid; grid-template-columns: 2rem 1fr; gap: .1rem .75rem; width: 100%; padding: .85rem 1rem; border: 0; background: var(--plate); text-align: left; cursor: pointer; }
+  .picker button[aria-pressed="true"] { background: var(--plate-on); box-shadow: inset 3px 0 0 var(--accent); }
+  .picker b { grid-row: span 2; color: var(--accent); font: 700 .9rem/1.5 var(--mono); }
+  .picker strong { color: var(--head); font-weight: 600; }
+  .picker span { font-size: .875rem; }
+  .now { padding: 1rem; border-left: 2px solid var(--rule); font-size: .9rem; }
+  .now h2 { margin: 0 0 .35rem; color: var(--head); font-size: 1rem; font-weight: 600; }
+  .now ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+
+  /* The phone: 375 wide, scrolls on its own. On a real phone, the page is the phone. */
+  .phone { position: relative; width: 375px; max-width: 100%; height: 740px; overflow: hidden; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
+  @media (min-width: 760px) { .phone { position: sticky; top: 1.5rem; } }
+  .screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 48px; padding: 0 1.1rem; background: #1f1d21; border-bottom: 1px solid var(--rule); color: var(--head); font-weight: 700; }
+  .sec { padding: 1.5rem 1.1rem 2rem; }
+  .rule { display: flex; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--rule); color: var(--muted); }
+  .rule b { color: var(--accent); }
+  .sec h3 { margin: 1rem 0 .4rem; color: var(--head); font-size: 1.7rem; font-weight: 500; line-height: 1.15; }
+  .toggle { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 1rem 0 1.25rem; padding: 3px; background: var(--plate); }
+  .toggle span { padding: .7rem 1rem; color: var(--floor-ink); text-align: center; }
+  .toggle span.on { background: var(--plate-on); box-shadow: inset 0 -2px 0 var(--accent); color: var(--head); }
+
+  .sw { flex: none; display: inline-block; width: 18px; height: 9px; background: repeating-linear-gradient(180deg, rgb(255 255 255 / .34) 0 1.2px, transparent 1.2px 4.5px); }
+  .sw.appt { -webkit-mask: conic-gradient(#000 0 25%, transparent 0 50%, #000 0 75%, transparent 0) 0 0 / 9px 9px; mask: conic-gradient(#000 0 25%, transparent 0 50%, #000 0 75%, transparent 0) 0 0 / 9px 9px; }
+  .tag { display: inline-flex; align-items: center; gap: .5rem; color: var(--floor-ink); }
+  .name { color: var(--head); font-weight: 700; font-size: .875rem; letter-spacing: .18em; text-transform: uppercase; }
+  .chev { width: .8rem; height: .8rem; flex: none; transition: transform .45s var(--ease); }
+  .arrow { width: .75rem; height: .75rem; margin-left: .35rem; vertical-align: -.05em; }
+  .opt { display: none; }
+  .opt.is-on { display: block; animation: rise .5s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .entry { display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+  .entry svg { width: 1rem; height: 1rem; color: var(--accent); }
+
+  /* Shared fold: grid rows 0fr to 1fr. */
+  .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .fold > div { min-height: 0; overflow: hidden; }
+  [aria-expanded="true"] + .fold { grid-template-rows: 1fr; }
+  [aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .items { margin: 0; padding: 0 0 .8rem; list-style: none; }
+  .items a, .items span.it { display: block; padding: .5rem 0; color: var(--head); text-decoration: none; font-size: .95rem; line-height: 1.35; }
+  .items a:hover { color: var(--accent); }
+  .items .meta { display: block; margin-bottom: .1rem; color: var(--floor-ink); }
+
+  /* A: Floor tabs + accordion rows */
+  .a-floors { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  .a-floors button { position: relative; padding: .9rem 0 .8rem; border: 0; background: none; color: var(--floor-ink); cursor: pointer; text-align: left; }
+  .a-floors button[aria-selected="true"] { color: var(--head); }
+  .a-floors button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
+  .a-floors button[aria-selected="true"]::after { transform: none; }
+  .a-floors small { display: block; margin-top: .15rem; color: var(--floor-ink); font: 400 .8rem/1.3 Roboto, sans-serif; letter-spacing: 0; text-transform: none; }
+  .a-room { border-bottom: 1px solid var(--rule); }
+  .a-room > button { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.5rem; padding: .75rem 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .a-room .txt { flex: 1; display: grid; gap: .25rem; }
+  .a-room .count { color: var(--floor-ink); }
+  .a-room .items { padding-left: 0; }
+  .a-room .go { display: inline-block; margin: .1rem 0 1rem; color: var(--head); font-size: .9rem; text-decoration-color: var(--accent); text-underline-offset: .35em; }
+
+  /* B: Floors as a stacked building, rooms as a 2-up grid */
+  .b-floor { margin-bottom: 1.5rem; }
+  .b-head { position: sticky; top: 48px; z-index: 2; display: flex; align-items: baseline; justify-content: space-between; padding: .7rem 0 .55rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .b-head .name { font-size: .8rem; }
+  .b-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: .75rem; background: var(--rule); border: 1px solid var(--rule); }
+  .b-cell { display: grid; align-content: start; gap: .45rem; min-height: 6.5rem; padding: .8rem .75rem; border: 0; background: var(--bg); text-align: left; cursor: pointer; }
+  .b-cell .name { font-size: .72rem; letter-spacing: .14em; line-height: 1.3; }
+  .b-cell .hint { color: var(--floor-ink); font-size: .8rem; line-height: 1.35; }
+  .b-cell[aria-expanded="true"] { background: var(--plate); }
+  .b-cell[aria-expanded="true"] .name { color: var(--hover); }
+  .b-detail { grid-column: 1 / -1; background: var(--plate); }
+  .b-detail > div { padding: 0 .75rem; }
+
+  /* C: Drill-down (kiosk) */
+  .c-wrap { position: relative; overflow: hidden; }
+  .c-track { display: flex; width: 300%; transition: transform .55s var(--ease); }
+  .c-pane { width: calc(100% / 3); padding-right: 1px; }
+  .c-crumbs { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 1.4rem; margin-bottom: .75rem; color: var(--floor-ink); }
+  .c-crumbs button { padding: 0; border: 0; background: none; color: var(--head); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; cursor: pointer; }
+  .c-row { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.75rem; padding: .8rem 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; cursor: pointer; }
+  .c-row .txt { flex: 1; display: grid; gap: .25rem; }
+  .c-row .chev { transform: rotate(-90deg); }
+  .c-big { margin: .25rem 0 .2rem; color: var(--head); font-size: 1.35rem; font-weight: 500; }
+
+  /* D: One list with access filters */
+  .d-chips { display: flex; gap: .4rem; margin: 0 0 1rem; overflow-x: auto; scrollbar-width: none; }
+  .d-chips button { flex: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: .4rem .8rem; border: 0; background: var(--plate); color: var(--muted); cursor: pointer; }
+  .d-chips button[aria-pressed="true"] { background: var(--plate-on); color: var(--head); box-shadow: inset 0 -2px 0 var(--accent); }
+  .d-room { display: grid; grid-template-columns: 1.6rem 1fr; gap: .2rem .7rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); transition: opacity .3s ease; }
+  .d-room[hidden] { display: none; }
+  .d-floorsvg { grid-row: span 3; width: 1.3rem; margin-top: .1rem; }
+  .d-floorsvg path { fill: none; stroke: color-mix(in srgb, #fff 34%, transparent); stroke-width: 1; }
+  .d-floorsvg path.on { fill: var(--hover); stroke: var(--hover); }
+  .d-room .links { color: var(--head); font-size: .92rem; line-height: 1.45; }
+  .d-room .links a { text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: .3em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01s !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="intro">
+    <h1>Directory on phones: four options</h1>
+    <p>Today, under 768px the Directory is the desktop chart folded into three levels of indented rails, with every room open: about 2,000px of scrolling, three hairline rails eating the width, and “Collection” said three times. Each option below keeps the same data and the same Floor plan / Directory switch above it. Pick one to try it in the phone.</p>
+    <ul class="picker" role="list">
+      <li><button type="button" aria-pressed="true" data-opt="a"><b>A</b><strong>Floor tabs, rooms that open</strong><span>Two tabs, one floor at a time; each room a row that opens to its contents.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-opt="b"><b>B</b><strong>Floors stacked, rooms in a grid</strong><span>The building top to bottom; rooms as a 2-up grid of plates, a tapped plate opens a band under its row.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-opt="c"><b>C</b><strong>Kiosk drill-down</strong><span>Floor, then room, then what is there, one level per screen, sliding sideways with a breadcrumb back.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-opt="d"><b>D</b><strong>One list, filter by access</strong><span>Every room in one short list with a small floor mark; chips filter Walk in / By request; contents as one line of links.</span></button></li>
+    </ul>
+    <div class="now" aria-live="polite" data-now></div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="bar">LSU <span style="margin-left:.5rem;font-weight:500;font-size:.8rem;color:var(--muted)">Libraries</span></div>
+      <section class="sec" aria-labelledby="ph-title">
+        <div class="rule label"><b>02</b><span>Rooms and access</span></div>
+        <h3 id="ph-title">Hill Memorial Library</h3>
+        <div class="toggle label" aria-hidden="true"><span>Floor plan</span><span class="on">Directory</span></div>
+        <p class="entry"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Enter at the Lobby, Floor 1. Stairs or elevator to Floor 2.</p>
+
+        <div class="opt" data-panel="a"></div>
+        <div class="opt" data-panel="b"></div>
+        <div class="opt" data-panel="c"></div>
+        <div class="opt" data-panel="d"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const L = 'https://lib.lsu.edu';
+  const rooms = [
+    { k: 'reading_room', name: 'Reading Room', floor: 1, appt: false, tag: 'Walk in', href: '/v2/special/readingroom', hint: 'Use the collections at the tables', label: 'Collection',
+      items: [['Louisiana and Lower Mississippi Valley Collections', '/v2/special/guides/llmvc'], ['Book Collections', '/v2/special/guides/book-collections'], ['University Archives', '/v2/special/guides/university-archives']] },
+    { k: 'gallery_1', name: 'Floor 1 Gallery', floor: 1, appt: false, tag: 'Walk in', hint: 'Exhibition', label: 'On view',
+      items: [['Unlocking Special Collections: A Selection of Staff Favorites', '/260407/scspringexhibition2026']] },
+    { k: 'lecture_hall', name: 'Lecture Hall', floor: 1, appt: true, tag: 'Event rental', href: '/v2/special/lecturehall', hint: 'Talks and events', label: 'Talks and events',
+      items: [['Request a date', '/v2/special/lecturehall']] },
+    { k: 'gallery_2', name: 'Floor 2 Gallery', floor: 2, appt: false, tag: 'Walk in', hint: 'Exhibition', label: 'On view', items: [['LSU History', '']] },
+    { k: 'quiet_study', name: 'Quiet Study', floor: 2, appt: false, tag: 'Walk in', href: '/v2/special/quietstudy', hint: 'Individual study', label: 'Open to everyone',
+      items: [['Individual, quiet study', '/v2/special/quietstudy']] },
+    { k: 'seminar_space', name: 'Seminar Space', floor: 2, appt: true, tag: 'Book online', hint: 'Small-group sessions', label: 'Instruction',
+      items: [['Small-group sessions with collection materials', '']] },
+    { k: 'oral_history', name: 'Oral History', floor: 2, appt: true, tag: 'Book online', href: '/v2/oralhistory', hint: 'Recordings by appointment', label: 'Collection',
+      items: [['T. Harry Williams Center for Oral History', '/v2/oralhistory']] },
+    { k: 'mcilhenny_room', name: 'McIlhenny Room', floor: 2, appt: true, tag: 'For classes', href: '/v2/special/mcilhennyroom', hint: 'Classes, about fifty seats', label: 'Seats about fifty',
+      items: [['Plan a class', '/v2/special/mcilhennyroom']] },
+  ];
+  const floors = [1, 2];
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const chev = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>';
+  const arrow = '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  const tag = (r) => `<span class="tag label"><span class="sw${r.appt ? ' appt' : ''}" aria-hidden="true"></span>${r.tag}</span>`;
+  const items = (r, meta) => `<ul class="items">${r.items.map(([t, h]) => `<li>${h ? `<a href="${L + h}">${meta ? `<span class="meta label">${r.label}</span>` : ''}${esc(t)}${arrow}</a>` : `<span class="it">${meta ? `<span class="meta label">${r.label}</span>` : ''}${esc(t)}</span>`}</li>`).join('')}</ul>`;
+  const go = (r) => r.href ? `<a class="go" href="${L + r.href}">About the ${esc(r.name.replace(/^Floor \d /, ''))}</a>` : '';
+  const panel = (k) => document.querySelector(`[data-panel="${k}"]`);
+  const wireFolds = (root) => root.querySelectorAll('[aria-expanded]').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
+
+  // A: floor tabs + rooms that open.
+  panel('a').innerHTML = `
+    <div class="a-floors" role="tablist" aria-label="Floors">${floors.map((f) => `<button type="button" role="tab" id="a-t${f}" aria-controls="a-p${f}" aria-selected="${f === 1}" tabindex="${f === 1 ? 0 : -1}"><span class="name">Floor ${f}</span><small>${rooms.filter((r) => r.floor === f).length} rooms${f === 1 ? ', the entrance' : ''}</small></button>`).join('')}</div>
+    ${floors.map((f) => `<div role="tabpanel" id="a-p${f}" aria-labelledby="a-t${f}"${f === 1 ? '' : ' hidden'}>${rooms.filter((r) => r.floor === f).map((r, i) => `
+      <div class="a-room"><button type="button" aria-expanded="false" aria-controls="a-${r.k}"><span class="txt"><span class="name">${r.name}</span>${tag(r)}</span><span class="count label">${r.items.length}</span>${chev}</button>
+      <div class="fold" id="a-${r.k}"><div>${items(r, true)}${go(r)}</div></div></div>`).join('')}</div>`).join('')}`;
+  wireFolds(panel('a'));
+  const tabs = [...panel('a').querySelectorAll('[role="tab"]')];
+  const pick = (t) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; pick(n); n.focus(); } });
+  });
+
+  // B: floors stacked top-down (Floor 2 above Floor 1, as in the building), rooms 2-up.
+  panel('b').innerHTML = [2, 1].map((f) => {
+    const list = rooms.filter((r) => r.floor === f);
+    let html = '';
+    for (let i = 0; i < list.length; i += 2) {
+      const pair = list.slice(i, i + 2);
+      html += pair.map((r) => `<button type="button" class="b-cell" aria-expanded="false" aria-controls="b-${r.k}" data-b="${r.k}"><span class="name">${r.name}</span>${tag(r)}<span class="hint">${esc(r.hint)}</span></button>`).join('');
+      if (pair.length === 1) html += '<div class="b-cell" style="cursor:default" aria-hidden="true"></div>';
+      html += pair.map((r) => `<div class="b-detail fold" id="b-${r.k}" data-bd="${r.k}"><div>${items(r, true)}${go(r)}</div></div>`).join('');
+    }
+    return `<div class="b-floor"><div class="b-head"><span class="name">Floor ${f}</span><span class="label" style="color:var(--floor-ink)">${f === 2 ? 'Stairs or elevator' : 'Entrance, Lobby'}</span></div><div class="b-grid">${html}</div></div>`;
+  }).join('');
+  panel('b').querySelectorAll('.b-cell[data-b]').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    panel('b').querySelectorAll('.b-cell[data-b]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    panel('b').querySelectorAll('[data-bd]').forEach((d) => { d.style.gridTemplateRows = '0fr'; });
+    if (open) { b.setAttribute('aria-expanded', 'true'); panel('b').querySelector(`[data-bd="${b.dataset.b}"]`).style.gridTemplateRows = '1fr'; }
+  }));
+
+  // C: kiosk drill-down.
+  panel('c').innerHTML = `<nav class="c-crumbs label" aria-label="Directory level" data-crumbs></nav>
+    <div class="c-wrap"><div class="c-track" data-track>
+      <div class="c-pane" data-level="0">${floors.map((f) => `<button type="button" class="c-row" data-floor="${f}"><span class="txt"><span class="name">Floor ${f}</span><span class="label" style="color:var(--floor-ink)">${rooms.filter((r) => r.floor === f).map((r) => r.name).join(' · ')}</span></span>${chev}</button>`).join('')}</div>
+      <div class="c-pane" data-level="1"></div>
+      <div class="c-pane" data-level="2"></div>
+    </div></div>`;
+  const track = panel('c').querySelector('[data-track]');
+  const crumbs = panel('c').querySelector('[data-crumbs]');
+  const panes = [...panel('c').querySelectorAll('.c-pane')];
+  let path = [];
+  const show = (level) => {
+    track.style.transform = `translateX(${-level * 100 / 3}%)`;
+    panes.forEach((p, i) => { p.inert = i !== level; });
+    const parts = ['Floors', ...path.map((x) => typeof x === 'number' ? `Floor ${x}` : rooms.find((r) => r.k === x).name)];
+    crumbs.innerHTML = parts.map((p, i) => i < level ? `<button type="button" data-to="${i}">${p}</button><span aria-hidden="true">/</span>` : (i === level ? `<span aria-current="location">${p}</span>` : '')).join('');
+    crumbs.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => { path = path.slice(0, +b.dataset.to); show(+b.dataset.to); }));
+    const first = panes[level].querySelector('button, a');
+    if (first && level) setTimeout(() => first.focus({ preventScroll: true }), 300);
+  };
+  panes[0].querySelectorAll('[data-floor]').forEach((b) => b.addEventListener('click', () => {
+    const f = +b.dataset.floor; path = [f];
+    panes[1].innerHTML = rooms.filter((r) => r.floor === f).map((r) => `<button type="button" class="c-row" data-room="${r.k}"><span class="txt"><span class="name">${r.name}</span>${tag(r)}</span>${chev}</button>`).join('');
+    panes[1].querySelectorAll('[data-room]').forEach((rb) => rb.addEventListener('click', () => {
+      const r = rooms.find((x) => x.k === rb.dataset.room); path = [f, r.k];
+      panes[2].innerHTML = `<p class="c-big">${r.name}</p>${tag(r)}<p style="margin:.6rem 0 .25rem;font-size:.9rem">${esc(r.hint)}.</p>${items(r, true)}${go(r)}`;
+      show(2);
+    }));
+    show(1);
+  }));
+  show(0);
+
+  // D: one list, access filters, floor mark.
+  const mark = (f) => `<svg class="d-floorsvg" viewBox="0 0 16 11" aria-hidden="true">${[2, 1].map((n, i) => `<path class="${n === f ? 'on' : ''}" d="M8 ${i * 4 + .5}L15.5 ${i * 4 + 3.5}L8 ${i * 4 + 6.5}L.5 ${i * 4 + 3.5}Z"/>`).join('')}</svg>`;
+  panel('d').innerHTML = `<div class="d-chips label" role="group" aria-label="Show rooms">
+      <button type="button" aria-pressed="true" data-f="all">All 8</button>
+      <button type="button" aria-pressed="false" data-f="walk"><span class="sw" aria-hidden="true"></span>Walk in</button>
+      <button type="button" aria-pressed="false" data-f="appt"><span class="sw appt" aria-hidden="true"></span>By request</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-d-count></p>
+    ${rooms.map((r) => `<div class="d-room" data-appt="${r.appt}">${mark(r.floor)}<span class="name">${r.name}</span><span class="tag label">Floor ${r.floor} · ${r.tag}</span><span class="links">${r.items.map(([t, h]) => h ? `<a href="${L + h}">${esc(t)}</a>` : esc(t)).join(', ')}</span></div>`).join('')}`;
+  const chips = [...panel('d').querySelectorAll('[data-f]')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    let n = 0;
+    panel('d').querySelectorAll('.d-room').forEach((row) => {
+      const show = c.dataset.f === 'all' || (c.dataset.f === 'appt') === (row.dataset.appt === 'true');
+      row.hidden = !show; n += show;
+    });
+    panel('d').querySelector('[data-d-count]').textContent = `${n} rooms shown`;
+  }));
+
+  // Picker + notes.
+  const notes = {
+    a: ['Floor tabs, rooms that open', 'Shortest page (about 600px closed); the floor is chosen once, then rooms scan as one column of names.', 'Real tabs (arrow keys), each room a disclosure button; its own page link under its contents.', 'Cost: the two floors are never seen together; contents are one tap away.'],
+    b: ['Floors stacked, rooms in a grid', 'Reads like the building: Floor 2 on top, sticky floor heads, 2-up plates with a one-line hint so the room’s use shows before a tap.', 'Opening a plate drops a band under its row, the others close.', 'Cost: plate names wrap at 320px; the grid is a new pattern for this page.'],
+    c: ['Kiosk drill-down', 'Each screen is short and big-target, like a museum kiosk; motion is a sideways slide with a breadcrumb back.', 'Focus moves to the first row of each level.', 'Cost: three taps to a link, nothing to scan at a glance, and the slide fights the page’s vertical rhythm.'],
+    d: ['One list, filter by access', 'Every room at once in about 900px: a floor mark (the tooltip’s floor stack), floor and access, then its contents as a run of links, no repeated labels.', 'Chips answer the most common question, “can I just walk in?”', 'Cost: loses the labels (Collection, On view) and the entrance-to-floor story.'],
+  };
+  const now = document.querySelector('[data-now]');
+  const pickers = [...document.querySelectorAll('[data-opt]')];
+  const choose = (k) => {
+    pickers.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === k)));
+    document.querySelectorAll('.opt').forEach((p) => p.classList.toggle('is-on', p.dataset.panel === k));
+    const [t, ...lines] = notes[k];
+    now.innerHTML = `<h2>${k.toUpperCase()}: ${t}</h2><ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+  };
+  pickers.forEach((b) => b.addEventListener('click', () => choose(b.dataset.opt)));
+  choose('a');
+})();
+</script>
+</body>
+</html>
