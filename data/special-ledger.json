@@ -17,8 +17,8 @@
         ],
         "chart": {
           "unit": "interviews",
-          "kind": "rank",
-          "label": "Largest series, by interviews",
+          "kind": "dots",
+          "label": "Largest series, one dot per interview",
           "note": "Eight of the 36 series on the Oral History page, December 2026.",
           "rows": [
             ["University History",123,"Interviews with faculty, staff and alumni, recorded by LSU Recording Services and Williams Center staff, volunteers and graduate students."],
@@ -105,7 +105,7 @@
         ],
         "chart": {
           "unit": "catalog records",
-          "kind": "rank",
+          "kind": "shelf",
           "label": "Catalog records, by named collection",
           "note": "Records, not volumes: one record can stand for many books, and comic books are often recorded by series. Five more named collections hold 242 to 727 records each: Wyatt Houston Day poetry, Madden Civil War fiction, Carriere poker and Hoyle, Rhoades crayfish, Gladney chess. December 2026.",
           "rows": [

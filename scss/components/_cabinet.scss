@@ -608,7 +608,7 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
 
 .pf-cabinet__year {
   display: grid;
-  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--pf-cabinet-name-w, 8.25rem)) minmax(0, 1fr);
   gap: .75rem;
   align-items: center;
   min-height: 1.375rem;
@@ -638,7 +638,7 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
 .pf-cabinet__axis {
   position: relative;
   height: 1rem;
-  margin: .375rem 0 0 calc(11em + .75rem);
+  margin: .375rem 0 0 calc(var(--pf-cabinet-name-w, 8.25rem) + .75rem);
   font-size: .6875rem;
   color: var(--pf-cabinet-muted);
 
@@ -648,6 +648,208 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
     transform: translateX(-50%);
   }
 }
+
+// The timeline moves: a density line over the rows (record groups at
+// work each year, the online runs aside), a playhead that sweeps 1830 to
+// 2030 on opening while each bar grows as time reaches it, then a year
+// cursor under the pointer that lights the groups at work that year.
+// js/cabinet.js sets --pf-cabinet-now, .is-sweeping and .is-scrub; without
+// it (or with reduced motion) the bars are drawn whole.
+.pf-cabinet__timeline {
+  --pf-cabinet-name-w: 8.25rem;
+  --pf-cabinet-now: 2030;
+  position: relative;
+
+  .pf-cabinet__track { cursor: crosshair; }
+}
+
+.pf-cabinet__density {
+  display: block;
+  width: calc(100% - var(--pf-cabinet-name-w) - .75rem);
+  height: 2.75rem;
+  margin: 0 0 .5rem calc(var(--pf-cabinet-name-w) + .75rem);
+  overflow: visible;
+  clip-path: inset(-2px calc(100% - (var(--pf-cabinet-now) - 1830) * 100% / 200) -2px 0);
+
+  path {
+    fill: color-mix(in srgb, var(--pf-cabinet-accent) 18%, transparent);
+    stroke: var(--pf-cabinet-accent);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.pf-cabinet__sweep {
+  position: absolute;
+  inset: 0 0 1.375rem calc(var(--pf-cabinet-name-w) + .75rem);
+  pointer-events: none;
+}
+
+.pf-cabinet__playhead,
+.pf-cabinet__cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  opacity: 0;
+  transition: opacity .3s ease;
+
+  > span {
+    position: absolute;
+    font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-cabinet-mono);
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+}
+
+.pf-cabinet__playhead {
+  left: calc((var(--pf-cabinet-now) - 1830) * 100% / 200);
+  background: var(--pf-cabinet-accent);
+
+  > span {
+    top: 0;
+    left: .375rem;
+    color: var(--pf-cabinet-accent);
+  }
+}
+
+.pf-cabinet__cursor {
+  background: var(--pf-cabinet-heading);
+
+  > span {
+    bottom: -1.5rem;
+    left: 0;
+    padding: 0 .375rem;
+    color: var(--pf-section-bg, var(--bs-body-bg));
+    background: var(--pf-cabinet-heading);
+    translate: calc(var(--pf-cabinet-k, .5) * -100%) 0;
+  }
+}
+
+.pf-cabinet__timeline.is-sweeping {
+  .pf-cabinet__playhead { opacity: 1; }
+
+  // Each bar as far as the playhead has come (the inline width is the
+  // bar's whole length).
+  .pf-cabinet__track i {
+    min-width: 0;
+    width: calc(clamp(0, var(--pf-cabinet-now) - var(--pf-cabinet-s), var(--pf-cabinet-e) - var(--pf-cabinet-s) + 1) * 100% / 200) !important;
+  }
+}
+
+.pf-cabinet__timeline.is-scrub {
+  .pf-cabinet__cursor { opacity: .9; }
+  // The cursor names the year: no row tooltip over it (this outranks
+  // the tooltip's own hover rule).
+  .pf-cabinet__tip-host:is(:hover, :focus-visible, .is-tip) > .pf-cabinet__tip { display: none; }
+  .pf-cabinet__year:not(.is-on) .pf-cabinet__track i { opacity: .35; }
+  .pf-cabinet__year.is-on .pf-cabinet__year-name { color: var(--pf-cabinet-heading); }
+}
+
+// Dots: one per item, three to a column (two layers: the full columns and
+// the last, part-filled one), filled a column at a time on opening, so it
+// counts rather than slides.
+.pf-cabinet__voices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-cabinet__voice {
+  padding: .5rem 0 .75rem;
+  border-top: 1px solid $pf-hairline;
+}
+
+.pf-cabinet__dots {
+  --pf-cabinet-dot: 7px; // a 5px dot and a 2px gap
+  position: relative;
+  display: block;
+  height: calc(var(--pf-cabinet-dot) * 3 - 2px);
+  margin-top: .5rem;
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  transition: color .3s ease;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 2.5px 2.5px, currentColor 2.25px, transparent 2.75px) 0 0 / var(--pf-cabinet-dot) var(--pf-cabinet-dot);
+    content: "";
+  }
+
+  &::before {
+    width: calc(var(--pf-cabinet-cols) * var(--pf-cabinet-dot) - 2px);
+    height: 100%;
+  }
+
+  &::after {
+    left: calc(var(--pf-cabinet-cols) * var(--pf-cabinet-dot));
+    width: 5px;
+    height: max(0px, calc(var(--pf-cabinet-rest) * var(--pf-cabinet-dot) - 2px));
+  }
+
+  &.is-few::before { display: none; }
+  &.is-few::after { left: 0; }
+}
+
+.pf-cabinet__voice:is(:hover, :focus-visible) .pf-cabinet__dots { color: var(--pf-cabinet-accent); }
+
+// Shelf: each named collection a book spine, as wide as its count, its
+// name up the spine; pointing pulls it out a little. The first in the
+// accent; the rest in tones whose names read at 4.5:1 (is-dark, is-light:
+// _palefire_cabinet()).
+.pf-cabinet__shelf {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid $pf-hairline;
+}
+
+.pf-cabinet__spine {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: var(--pf-cabinet-h);
+  padding: 1.25rem 0 .75rem;
+  background: color-mix(in srgb, currentColor calc(var(--pf-cabinet-tone) * 100%), transparent);
+  transition: translate .4s var(--pf-cabinet-ease);
+
+  &:first-child { background: var(--pf-cabinet-accent); }
+
+  // A band near the top, as on a cloth spine.
+  &::before {
+    position: absolute;
+    top: .625rem;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: rgb(24 18 13 / .22);
+    content: "";
+  }
+
+  &:is(:hover, :focus-visible) { translate: 0 -.75rem; }
+}
+
+.pf-cabinet__spine-name {
+  max-height: 100%;
+  overflow: hidden;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.pf-cabinet__spine.is-dark .pf-cabinet__spine-name { color: var(--pf-section-bg, var(--bs-body-bg)); }
+.pf-cabinet__spine.is-light .pf-cabinet__spine-name { color: var(--pf-cabinet-heading); }
 
 // Tooltips: a chart category (a key entry, a ranked bar or a record group's
 // years) shows what it is on hover and keyboard focus, over the category
@@ -765,6 +967,32 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
   .pf-cabinet__bar i,
   .pf-cabinet__bars i::after,
   .pf-cabinet__track i { animation: pf-cabinet-grow .9s var(--pf-cabinet-ease) .2s both; }
+
+  // The timeline sweeps instead (js/cabinet.js).
+  .pf-js & .pf-cabinet__timeline .pf-cabinet__track i { animation: none; }
+
+  // Dots: a column at a time, series after series; the last column's few
+  // once the rest are in.
+  .pf-cabinet__dots::before { animation: pf-cabinet-count calc(var(--pf-cabinet-cols) * 18ms + 150ms) steps(var(--pf-cabinet-cols), end) calc(.3s + var(--pf-cabinet-i) * 100ms) backwards; }
+  .pf-cabinet__dots::after { animation: pf-cabinet-show .01s calc(.3s + var(--pf-cabinet-i) * 100ms + var(--pf-cabinet-cols) * 18ms + 150ms) backwards; }
+
+  // Spines drop onto the shelf one after another and settle.
+  .pf-cabinet__spine { animation: pf-cabinet-drop .8s cubic-bezier(.34, 1.4, .5, 1) calc(.3s + var(--pf-cabinet-i) * 90ms) backwards; }
+}
+
+@keyframes pf-cabinet-count {
+  from { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes pf-cabinet-show {
+  from { opacity: 0; }
+}
+
+@keyframes pf-cabinet-drop {
+  from {
+    opacity: 0;
+    translate: 0 -3rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

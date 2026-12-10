@@ -155,7 +155,30 @@
                           <li style="--pf-cabinet-w: {{ row.width }}%"{% if row.tip %} class="pf-cabinet__tip-host" tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}><span class="pf-cabinet__bar-text"><span>{{ row.label }}</span><span>{{ row.value }}</span></span><i aria-hidden="true"></i>{{ _self.tip(tip_id, row.label, row.value ~ (chart.unit ? ' ' ~ chart.unit), row.tip) }}</li>
                         {% endfor %}
                       </ul>
+                    {% elseif chart.kind == 'dots' %}
+                      {# One dot per item, three to a column; the dots are a
+                         drawing (_cabinet.scss), the count is the text. #}
+                      <ul class="pf-cabinet__voices" role="list">
+                        {% for row in chart.rows %}
+                          {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
+                          <li class="pf-cabinet__voice{{ row.tip ? ' pf-cabinet__tip-host' }}" style="--pf-cabinet-cols: {{ max(row.cols, 1) }}; --pf-cabinet-rest: {{ row.rest }}; --pf-cabinet-i: {{ loop.index0 }}"{% if row.tip %} tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}><span class="pf-cabinet__bar-text"><span>{{ row.label }}</span><span>{{ row.value }}</span></span><span class="pf-cabinet__dots{{ row.cols ? '' : ' is-few' }}" aria-hidden="true"></span>{{ _self.tip(tip_id, row.label, row.value ~ (chart.unit ? ' ' ~ chart.unit), row.tip) }}</li>
+                        {% endfor %}
+                      </ul>
+                    {% elseif chart.kind == 'shelf' %}
+                      {# Book spines on one shelf, each as wide as its count. #}
+                      <ul class="pf-cabinet__shelf" role="list">
+                        {% for row in chart.rows %}
+                          {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
+                          <li class="pf-cabinet__spine is-{{ row.ink }}{{ row.tip ? ' pf-cabinet__tip-host' }}" style="flex: {{ row.weight }} 1 0; --pf-cabinet-tone: {{ row.tone }}; --pf-cabinet-h: {{ row.height }}%; --pf-cabinet-i: {{ loop.index0 }}"{% if row.tip %} tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}><span class="pf-cabinet__spine-name">{{ row.label }}</span><span class="visually-hidden">: {{ row.value }}{{ chart.unit ? ' ' ~ chart.unit }}</span>{{ _self.tip(tip_id, row.label, row.value ~ (chart.unit ? ' ' ~ chart.unit) ~ ', ' ~ row.share ~ '%', row.tip) }}</li>
+                        {% endfor %}
+                      </ul>
                     {% else %}
+                      {# The timeline: js/cabinet.js sweeps a playhead across it
+                         on opening and scrubs a year cursor over it. #}
+                      <div class="pf-cabinet__timeline" data-pf-peak="{{ chart.peak }}">
+                      {% if chart.density %}
+                        <svg class="pf-cabinet__density" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{{ chart.density }}"/></svg>
+                      {% endif %}
                       <ul class="pf-cabinet__years" role="list">
                         {% for row in chart.rows %}
                           {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
@@ -163,7 +186,7 @@
                             <span class="pf-cabinet__year-name">{{ row.label }}<span class="visually-hidden">: {{ row.said }}</span></span>
                             <span class="pf-cabinet__track" aria-hidden="true">
                               {%- for span in row.spans -%}
-                                <i style="left: {{ span.left }}%; width: {{ span.width }}%"></i>
+                                <i style="left: {{ span.left }}%; width: {{ span.width }}%; --pf-cabinet-s: {{ span.from }}; --pf-cabinet-e: {{ span.to }}" data-from="{{ span.from }}" data-to="{{ span.to }}"></i>
                               {%- endfor -%}
                             </span>
                             {{ _self.tip(tip_id, row.label, row.said, row.tip) }}
@@ -172,6 +195,8 @@
                       </ul>
                       <div class="pf-cabinet__axis" aria-hidden="true">
                         {% for tick in chart.ticks %}<span style="left: {{ tick.left }}%">{{ tick.year }}</span>{% endfor %}
+                      </div>
+                      <div class="pf-cabinet__sweep" aria-hidden="true"><span class="pf-cabinet__playhead"><span>1830</span></span><span class="pf-cabinet__cursor"><span></span></span></div>
                       </div>
                     {% endif %}
                     {% if chart.note %}<figcaption class="pf-cabinet__chart-note">{{ chart.note }}</figcaption>{% endif %}

@@ -4303,8 +4303,16 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  *     largest).
  *   Each row also has tip: what the category is, for its tooltip, and the
  *   chart has unit (its rows' count, "catalog records"), from the file.
+ *   - dots (a rank drawn one dot per item, three to a column): as rank,
+ *     plus cols (full columns) and rest (dots in the last one).
+ *   - shelf (a rank drawn as book spines on one shelf): as rank, plus
+ *     height (% of the shelf, varied so it reads as books), tone and ink
+ *     (dark or light: the name's color that reads on that tone).
  *   - span (years): label, online, said ("1897 to 1913, 2009") and spans
- *     (left, width: % of 1830 to 2030); ticks: year, left.
+ *     (left, width: % of 1830 to 2030; from, to: the years, for the
+ *     sweep); ticks: year, left; density (an SVG path, 200 by 40: how many
+ *     record groups, the online runs aside, cover each year) and peak (the
+ *     most in one year).
  * - parts: title, text.
  * - photos also: source (its collection, as written), call (a call
  *   number) and links (text, url: its record, finding aid or exhibition),
@@ -4382,7 +4390,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   $source = $cabinet['chart'] ?? NULL;
   $kind = is_array($source) ? ($source['kind'] ?? '') : '';
   $rows = is_array($source) && is_array($source['rows'] ?? NULL) ? $source['rows'] : [];
-  if ($rows && in_array($kind, ['strip', 'rank', 'span'], TRUE)) {
+  if ($rows && in_array($kind, ['strip', 'rank', 'dots', 'shelf', 'span'], TRUE)) {
     $chart = ['kind' => $kind, 'label' => $text($source['label'] ?? ''), 'note' => $text($source['note'] ?? ''), 'unit' => $text($source['unit'] ?? ''), 'rows' => [], 'ticks' => []];
     if ($kind === 'span') {
       $from = 1830;
@@ -4396,7 +4404,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
           if ($start < $from || $end < $start || $end > $to) {
             continue;
           }
-          $spans[] = ['left' => $at($start), 'width' => max(.6, round($at($end + 1) - $at($start), 2))];
+          $spans[] = ['left' => $at($start), 'width' => max(.6, round($at($end + 1) - $at($start), 2)), 'from' => $start, 'to' => $end];
           $said[] = $start === $end ? (string) $start : $start . ' to ' . $end;
         }
         if ($spans) {
@@ -4406,6 +4414,33 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
       foreach ([1850, 1900, 1950, 2000] as $year) {
         $chart['ticks'][] = ['year' => $year, 'left' => $at($year)];
       }
+      // The density line: record groups at work each year, as steps.
+      $counts = [];
+      for ($year = $from; $year <= $to; $year++) {
+        $counts[$year] = 0;
+        foreach ($chart['rows'] as $row) {
+          if ($row['online']) {
+            continue;
+          }
+          foreach ($row['spans'] as $span) {
+            if ($year >= $span['from'] && $year <= $span['to']) {
+              $counts[$year]++;
+              break;
+            }
+          }
+        }
+      }
+      $peak = max($counts);
+      $path = 'M0 40';
+      $last = 0;
+      foreach ($counts as $year => $count) {
+        if ($peak > 0 && $count !== $last) {
+          $path .= 'H' . ($year - $from) . 'V' . round(40 - $count / $peak * 36, 1);
+          $last = $count;
+        }
+      }
+      $chart['density'] = $peak > 0 ? $path . 'H200V40Z' : '';
+      $chart['peak'] = $peak;
     }
     else {
       $values = array_map(static fn ($row): float => (float) ($row[1] ?? 0), $rows);
@@ -4425,7 +4460,20 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
           'tone' => max(.2, round(1 - $i * .1, 2)),
           'width' => $largest > 0 ? round($value / $largest * 100, 1) : 0,
           'tip' => $text($row[2] ?? ''),
+          'cols' => intdiv((int) $value, 3),
+          'rest' => (int) $value % 3,
+          'height' => [100, 90, 82, 88, 78, 86, 74, 80][$i % 8],
         ];
+      }
+      // A shelf's spines: the accent, then tones that keep their names at
+      // 4.5:1 or more (dark names down to .6, light from .3).
+      if ($kind === 'shelf') {
+        $tones = [1, .9, .8, .7, .6, .3, .25, .2];
+        foreach ($chart['rows'] as $i => &$row) {
+          $row['tone'] = $tones[min($i, 7)];
+          $row['ink'] = $row['tone'] >= .6 ? 'dark' : 'light';
+        }
+        unset($row);
       }
     }
     if (!$chart['rows']) {
