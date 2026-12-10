@@ -4336,6 +4336,16 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  *   - shelf (a rank drawn as book spines on one shelf): as rank, plus
  *     height (% of the shelf, varied so it reads as books), tone and ink
  *     (dark or light: the name's color that reads on that tone).
+ *   - column (shares of one whole, stood up as a column with a leader line
+ *     from each part to its row): as strip, plus top and height (% of the
+ *     column, 2px gaps and a 3px least height allowed for), from and to
+ *     (the leader's ends, % of the column's height: the part's middle and
+ *     its row's) and lede (the tip's first sentence, written in the row).
+ *   - zoom (shares of one whole with a long tail): as strip, plus head
+ *     (TRUE for the parts of 10% or more, drawn in the top strip; the rest
+ *     are drawn small inside it and again, pulled out to full width, in a
+ *     second strip below). The chart has rest (the tail's share, its start
+ *     as % of the top strip: rest_at) and tail (the tail's row numbers).
  *   - span (years): label, online, said ("1897 to 1913, 2009") and spans
  *     (left, width: % of 1830 to 2030; from, to: the years, for the
  *     sweep); ticks: year, left; density (an SVG path, 200 by 40: how many
@@ -4418,7 +4428,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   $source = $cabinet['chart'] ?? NULL;
   $kind = is_array($source) ? ($source['kind'] ?? '') : '';
   $rows = is_array($source) && is_array($source['rows'] ?? NULL) ? $source['rows'] : [];
-  if ($rows && in_array($kind, ['strip', 'rank', 'dots', 'shelf', 'span'], TRUE)) {
+  if ($rows && in_array($kind, ['strip', 'rank', 'dots', 'shelf', 'span', 'column', 'zoom'], TRUE)) {
     $chart = ['kind' => $kind, 'label' => $text($source['label'] ?? ''), 'note' => $text($source['note'] ?? ''), 'unit' => $text($source['unit'] ?? ''), 'rows' => [], 'ticks' => []];
     if ($kind === 'span') {
       $from = 1830;
@@ -4502,6 +4512,55 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
           $row['ink'] = $row['tone'] >= .6 ? 'dark' : 'light';
         }
         unset($row);
+      }
+    }
+    // Column: each part's place in a column 36rem tall (576px at the
+    // root size), with 2px between parts and none under 3px, as % of it,
+    // so the leader lines meet each part's middle exactly.
+    if ($kind === 'column' && $chart['rows']) {
+      $count = count($chart['rows']);
+      $gap = 2 / 576 * 100;
+      $least = 3 / 576 * 100;
+      $room = 100 - $gap * ($count - 1);
+      $sum = array_sum(array_column($chart['rows'], 'weight'));
+      $heights = array_map(static fn (array $row): float => max($least, $row['weight'] / $sum * $room), $chart['rows']);
+      $over = array_sum($heights) - $room;
+      $big = array_sum(array_filter($heights, static fn (float $h): bool => $h > $least));
+      $top = 0.0;
+      foreach ($chart['rows'] as $i => &$row) {
+        $height = $heights[$i] > $least && $big > 0 ? $heights[$i] - $over * $heights[$i] / $big : $heights[$i];
+        $row['top'] = round($top, 3);
+        $row['height'] = round($height, 3);
+        $row['from'] = round($top + $height / 2, 3);
+        $row['to'] = round(($i + .5) / $count * 100, 3);
+        $row['lede'] = preg_match('/^.+?[.!?](?=\s|$)/u', $row['tip'], $m) ? $m[0] : $row['tip'];
+        $top += $height + $gap;
+      }
+      unset($row);
+    }
+    // Zoom: the parts of 10% or more lead the top strip; the tail, too
+    // small to read there, is pulled out into a strip of its own. With
+    // fewer than two in the tail it is drawn as a plain strip.
+    if ($kind === 'zoom' && $chart['rows']) {
+      $sum = array_sum(array_column($chart['rows'], 'weight'));
+      $rest = 0.0;
+      $tail = [];
+      foreach ($chart['rows'] as $i => &$row) {
+        $row['head'] = $sum > 0 && $row['weight'] / $sum >= .1;
+        if (!$row['head']) {
+          $rest += $row['weight'];
+          $tail[] = $i;
+        }
+      }
+      unset($row);
+      if (count($tail) < 2) {
+        $chart['kind'] = 'strip';
+      }
+      else {
+        $chart['tail'] = $tail;
+        $chart['rest'] = (string) (int) round($rest / $sum * 100);
+        $chart['rest_at'] = round(($sum - $rest) / $sum * 100, 2);
+        $chart['rest_weight'] = $rest;
       }
     }
     if (!$chart['rows']) {

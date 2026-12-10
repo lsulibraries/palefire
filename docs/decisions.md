@@ -28,6 +28,17 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-10: Collections cabinet is a filmstrip; Oral History gets the
+  remembered/recorded timeline.** Closed rows run their photos as a darkened
+  reel; the open drawer shows them in full as a scrolling film. LLMVC's chart
+  is a column with leader lines, Book Collections a zoomed strip (the small
+  collections pulled out), replacing the strip and the shelf. For Oral
+  History, study H2 (the years each series remembers against the years it was
+  recorded) was chosen; H1 dots by series, H3 wall of names, H4 a year of
+  listening and H5 mosaic are kept as candidates for /v2/oralhistory. The
+  study page counts 1,146 interviews in 29 series from the Center's former
+  series page (about 2016), against the drawer's "750+": recount before any
+  figure ships. Studies: `docs/mockups/oral-history-chart-studies/`.
 - **2026-12-10: Collections cabinet charts.** University Archives plays its
   years as a timeline sweep, Oral History shows one dot per interview, Book
   Collections stands on a shelf of spines, and LLMVC keeps its photo strip.

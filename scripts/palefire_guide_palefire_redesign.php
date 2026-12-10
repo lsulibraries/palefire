@@ -1993,6 +1993,15 @@ HTML),
 <li>[design] In the Yours to Explore cabinet, the open drawer’s pinned name now has the same dark glass as the breadcrumb bar above it, and the page’s section rail on the left moves down to start under it while it is pinned, then slides back.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: Yours to Explore as a filmstrip', <<<'HTML'
+<ul>
+<li>[design] Each closed drawer in Yours to Explore now runs a long, darkened filmstrip of its collection’s photos behind its name, which brightens and drifts a little when you point at it. Opening the drawer fades the strip and drops the same photos into the drawer in full, at their own shapes, in a row you can scroll sideways or step through with Previous and Next.</li>
+<li>[design] Inside an open drawer the collection’s description now reads large, with its four figures in a row beneath it.</li>
+<li>[design] The Louisiana and Lower Mississippi Valley Collections chart stands up as a column, a fine line running from each part to its row, where the count, the share and what it is are written out.</li>
+<li>[design] Book Collections’ chart shows Laughlin and the Rare Book Collection in a tall strip, then pulls the smaller collections out into a strip of their own, so none is a sliver.</li>
+<li>[content] Both collections show ten photos now, five more each from the Louisiana Digital Library: the Baton Rouge riverfront, Jackson Square, James Rivers, The New Advocate and Natchez’s Main Street; and five manuscript facsimiles, from the Ashburnham Pentateuch to the Libro de los medicamentos simples.</li>
+</ul>
+HTML),
   $text('Thu Dec 10: Exhibition viewer fixes', <<<'HTML'
 <ul>
 <li>[fix] The before/after slider in the Audubon exhibition names its two sides “Drawing” and “Proof” again, on screen and to screen readers, instead of running each name into “Louisiana Digital Library (opens in a new tab)”.</li>

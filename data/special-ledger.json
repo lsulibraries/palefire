@@ -60,7 +60,7 @@
         ],
         "chart": {
           "unit": "catalog records",
-          "kind": "strip",
+          "kind": "column",
           "label": "Catalog records, by type",
           "note": "Shares of the library catalog’s LLMVC records, December 2026. Photographs and most manuscript items have no record of their own, so they aren’t in this count.",
           "rows": [
@@ -87,7 +87,12 @@
           {"src":"public://special/collections/llmvc-delisle-map.jpg","title":"Carte de la Louisiane, 1718","caption":"Guillaume de L’Isle, hand colored. Maps of Louisiana Collection.","source":"Maps of Louisiana Collection, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-lmp:7"]]},
           {"src":"public://special/collections/llmvc-winans-capitol.jpg","title":"The State Capitol from the air, 1947","caption":"Fonville Winans. Fonville Winans Collection.","source":"Fonville Winans Collection, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll46:48"]]},
           {"src":"public://special/collections/llmvc-long-platform.jpg","title":"Inauguration Day, 1928","caption":"Huey P. Long and others on the platform, Baton Rouge. Huey P. Long Photograph Album.","source":"Huey P. Long Photograph Album, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-hpl:9"]]},
-          {"src":"public://special/collections/llmvc-cox-letter.jpg","title":"A cotton factor’s letter, 1824","caption":"Nathaniel Cox to Daniel Turnbull. Bowman-Turnbull Family Papers.","focus":"50% 25%","source":"Bowman-Turnbull Family Papers, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-bowmanturnbull:14"]]}
+          {"src":"public://special/collections/llmvc-cox-letter.jpg","title":"A cotton factor’s letter, 1824","caption":"Nathaniel Cox to Daniel Turnbull. Bowman-Turnbull Family Papers.","focus":"50% 25%","source":"Bowman-Turnbull Family Papers, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-bowmanturnbull:14"]]},
+          {"src":"public://special/collections/llmvc-lytle-riverfront.jpg","title":"The Baton Rouge riverfront, about 1863","caption":"Andrew D. Lytle, carte de visite, before the levee was built. Andrew D. Lytle Collection.","source":"Andrew D. Lytle Collection, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-p15140coll12:43"]]},
+          {"src":"public://special/collections/llmvc-jackson-square.jpg","title":"Jackson Square and the river, about 1885","caption":"George François Mugnier, Bird’s-Eye View, glass plate negative. Mugnier New Orleans Scenes.","source":"George François Mugnier New Orleans Scenes, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-gfm:52"]]},
+          {"src":"public://special/collections/llmvc-young-rivers.jpg","title":"James Rivers, 2003","caption":"Donn Young, the saxophonist James Rivers, December 17, 2003. Donn Young Photographs.","source":"Donn Young Photographs, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-dyp:119"]]},
+          {"src":"public://special/collections/llmvc-new-advocate.jpg","title":"The New Advocate, 1909","caption":"Baton Rouge, June 10, the front page. Louisiana Newspapers.","focus":"50% 15%","source":"Louisiana Newspapers, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/louisiananewspapers-eastbatonrouge:3"]]},
+          {"src":"public://special/collections/llmvc-norman-natchez.jpg","title":"Main Street, Natchez, 1925","caption":"Norman Studio, looking toward the river. Thomas H. and Joan W. Gandy Photograph Collection.","source":"Thomas H. and Joan W. Gandy Photograph Collection, Louisiana and Lower Mississippi Valley Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-tjp:87"]]}
         ]
       }
     },
@@ -105,7 +110,7 @@
         ],
         "chart": {
           "unit": "catalog records",
-          "kind": "shelf",
+          "kind": "zoom",
           "label": "Catalog records, by named collection",
           "note": "Records, not volumes: one record can stand for many books, and comic books are often recorded by series. Five more named collections hold 242 to 727 records each: Wyatt Houston Day poetry, Madden Civil War fiction, Carriere poker and Hoyle, Rhoades crayfish, Gladney chess. December 2026.",
           "rows": [
@@ -131,7 +136,12 @@
           {"src":"public://special/collections/books-audubon-crane.jpg","title":"Whooping Crane, 1840–1844","caption":"Audubon, pen and ink over pencil, for the first octavo edition.","focus":"50% 25%","source":"John James Audubon Drawings and Proofs, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-jjadp:51"]]},
           {"src":"public://special/collections/books-codex-aureus.jpg","title":"Codex Aureus, 8th century","caption":"Canon tables from a British Gospel book, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:44"]]},
           {"src":"public://special/collections/books-ajedrez.jpg","title":"Libro del ajedrez, 1284","caption":"Chess in a tent, from Alfonso X’s book of games, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:80"]]},
-          {"src":"public://special/collections/books-stones-iris.jpg","title":"Virginia Iris","caption":"Margaret Stones, watercolor. Native Flora of Louisiana.","focus":"50% 25%","source":"Native Flora of Louisiana, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-msw:209"]]}
+          {"src":"public://special/collections/books-stones-iris.jpg","title":"Virginia Iris","caption":"Margaret Stones, watercolor. Native Flora of Louisiana.","focus":"50% 25%","source":"Native Flora of Louisiana, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-msw:209"]]},
+          {"src":"public://special/collections/books-ashburnham-noah.jpg","title":"Ashburnham Pentateuch, 6th century","caption":"Noah’s ark, from a manuscript of the first books of the Bible, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:11"]]},
+          {"src":"public://special/collections/books-dioscorides.jpg","title":"Vienna Dioscorides, about 512","caption":"The earliest known illustrated herbal, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:60"]]},
+          {"src":"public://special/collections/books-cantigas.jpg","title":"Cantigas de Santa María, 13th century","caption":"Songs from the court of Alfonso X of Castile, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:34"]]},
+          {"src":"public://special/collections/books-beato.jpg","title":"Beato de San Millán, 10th–11th century","caption":"A vision of the Apocalypse, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:23"]]},
+          {"src":"public://special/collections/books-medicamentos.jpg","title":"Libro de los medicamentos simples, 15th century","caption":"Plants and a snail, from Platearius’s treatise on remedies, in facsimile.","focus":"50% 25%","source":"Manuscript facsimiles, Special Collections","links":[["Louisiana Digital Library","https://louisianadigitallibrary.org/islandora/object/lsu-sc-mmf:92"]]}
         ]
       }
     },

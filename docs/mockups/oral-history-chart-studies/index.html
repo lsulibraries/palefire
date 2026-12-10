@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oral History drawer: chart studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm museum wall text, Swiss order; each study is one chart, drawn large
+   IDEA: an archive of voices, measured: how many, when they were told, how far back they reach
+   PICTURE: each study's chart inside the drawer's frame, real series data
+   COLOUR and TYPE: Palefire plum, gold for the lead mark, grays for the rest; Roboto light figures, Roboto Mono labels
+   LAYOUT: five studies stacked, each a drawer row then its chart; one column on phones */
+:root{color-scheme:dark;--bg:#2e2b30;--deep:#252227;--ink:#f8f7f9;--mute:#b7b3ba;--hair:rgba(248,247,249,.2);--gold:#e6c66f;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html{scroll-padding-top:72px}
+.mono{font-family:"Roboto Mono",Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
+.intro{padding:clamp(32px,5vw,72px) 0 8px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.06;font-weight:400;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.intro p{margin:0 0 10px;max-width:72ch;color:var(--mute);font-size:17px}.intro b{color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;border-block:1px solid var(--hair)}
+.facts>div{padding:20px 24px 22px}.facts>div+div{border-inline-start:1px solid var(--hair)}.facts>div:first-child{padding-inline-start:0}
+.facts dt{font-size:clamp(32px,4vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.facts dd{margin:10px 0 0;color:var(--mute);font-size:15px}.facts dd b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.facts{grid-template-columns:1fr}.facts>div{padding-inline:0}.facts>div+div{border-inline-start:0;border-top:1px solid var(--hair)}}
+.nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:0 20px;margin-top:28px;border-block:1px solid var(--hair);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px)}
+.nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);text-decoration:none;font-size:15px}.nav a:hover{color:var(--ink)}
+.study{margin-top:clamp(64px,8vw,112px);scroll-margin-top:60px}
+.study>header h2{margin:0 0 6px;font-size:26px;font-weight:500;line-height:1.2;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.study>header h2 .mono{color:var(--gold)}
+.study>header p{margin:0 0 4px;color:var(--mute);max-width:82ch}.study>header .pro{color:var(--ink)}
+.drawer{margin-top:24px;border-top:1px solid var(--hair);container-type:inline-size}
+.row{display:flex;align-items:center;gap:24px;min-height:80px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.row h3{flex:1;margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.15;color:var(--gold)}
+.row .fig{font-size:30px;font-weight:300;letter-spacing:-.02em;white-space:nowrap}.row .unit{color:var(--mute);font-size:15px;width:9rem}
+@container (max-width:640px){.row .unit{display:none}.row .fig{font-size:24px}}
+.ch{padding:32px 0 8px}
+.chhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.chhead h4{margin:0;color:var(--gold)}.chhead span{color:var(--mute);font-size:15px}
+.note{margin:18px 0 0;font-size:14px;color:var(--mute);max-width:76ch}
+[data-s]{cursor:help}
+.tip{position:fixed;z-index:50;width:min(23rem,calc(100vw - 32px));padding:14px 16px 16px;background:var(--deep);border:1px solid var(--hair);box-shadow:0 12px 32px rgba(24,18,13,.45);font-size:14px;line-height:1.5;color:var(--mute);pointer-events:none;opacity:0;translate:0 4px;transition:opacity .18s,translate .18s var(--ease)}
+.tip.on{opacity:1;translate:0}.tip b{display:block;color:var(--ink);font-weight:500;font-size:15px}.tip .mono{display:block;margin:4px 0 8px;color:var(--gold);font-size:11px;letter-spacing:.08em}
+/* H1 dots */
+.dots{list-style:none;margin:0;padding:0}
+.dots li{display:grid;grid-template-columns:minmax(0,17rem) 3.5rem minmax(0,1fr);gap:16px;align-items:center;padding:7px 0;border-top:1px solid var(--hair);border-radius:2px}
+.dots b{font-weight:400;font-size:15px;line-height:1.3}.dots .n{text-align:end;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.dots .d{display:flex;flex-wrap:wrap;gap:3px;max-width:100%}.dots .d i{width:5px;height:5px;border-radius:50%;background:rgba(248,247,249,.55)}
+.dots li:first-child .d i{background:var(--gold)}
+.dots li:is(:hover,:focus-visible) b{color:var(--gold)}
+@container (max-width:700px){.dots li{grid-template-columns:1fr auto}.dots .d{grid-column:1/-1}}
+/* H2 remembered and recorded */
+.rr{position:relative}
+.rr ul{list-style:none;margin:0;padding:0}
+.rr li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:16px;align-items:center;min-height:26px;border-radius:2px}
+.rr li b{font-weight:400;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr .tr{position:relative;height:14px}
+.rr .tr .cv{position:absolute;top:5px;height:4px;background:rgba(248,247,249,.28)}
+.rr .tr .rc{position:absolute;top:0;height:14px;min-width:3px;background:var(--gold)}
+.rr .tr .gap{position:absolute;top:6.5px;height:1px;border-top:1px dashed rgba(230,198,111,.55)}
+.rr li:is(:hover,:focus-visible) b{color:var(--gold)}.rr li:is(:hover,:focus-visible) .cv{background:rgba(248,247,249,.5)}
+.axis{position:relative;height:28px;margin-inline-start:calc(15rem + 16px);border-top:1px solid var(--hair);margin-top:8px}
+.axis span{position:absolute;top:6px;translate:-50% 0;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.grid{position:absolute;inset:0 0 28px calc(15rem + 16px);pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;width:1px;background:rgba(248,247,249,.08)}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.lgd span{display:inline-flex;align-items:center;gap:8px}.lgd i{display:inline-block;width:22px}
+@container (max-width:760px){.rr li{grid-template-columns:1fr}.axis,.grid{margin-inline-start:0;inset-inline-start:0}.rr li{padding:4px 0}}
+/* H3 names */
+.wall{position:relative;height:520px;overflow:hidden;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.wall .in{columns:16rem;column-gap:32px;animation:roll 240s linear infinite}
+.wall:hover .in,.wall:focus-within .in{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(-50%)}}
+.wall h5{margin:18px 0 6px;color:var(--gold);font-size:13px;font-weight:500;break-after:avoid}
+.wall p{margin:0;font-size:13px;line-height:1.6;color:var(--mute)}
+.wall p span{display:block}
+.wctl{display:flex;justify-content:flex-end;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;font:700 12px/1 "Roboto Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:rgba(248,247,249,.09);border:0;cursor:pointer}
+.btn:hover{background:rgba(248,247,249,.16)}
+.wall.paused .in{animation-play-state:paused}
+/* H4 hours */
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px}
+.cal h5{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--mute)}
+.cal .m{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal .m i{aspect-ratio:1;background:rgba(248,247,249,.1)}.cal .m i.f{background:var(--gold)}.cal .m i.p{background:linear-gradient(90deg,var(--gold) 80%,rgba(248,247,249,.1) 80%)}
+@container (max-width:1000px){.cal{grid-template-columns:repeat(6,minmax(0,1fr))}}@container (max-width:520px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.big{display:flex;gap:16px 40px;align-items:baseline;flex-wrap:wrap;margin:0 0 28px}
+.big b{font-size:clamp(48px,7cqi,96px);font-weight:300;letter-spacing:-.04em;line-height:.9}
+.big p{margin:0;max-width:44ch;color:var(--mute);font-size:17px}
+/* H5 mosaic */
+.mos{position:relative;height:520px}
+.mos div{position:absolute;padding:10px 12px;overflow:hidden;background:rgba(248,247,249,.1);outline:2px solid var(--bg);outline-offset:-1px;transition:background .2s}
+.mos div:first-child{background:var(--gold);color:#18120d}
+.mos div:hover,.mos div:focus-visible{background:rgba(248,247,249,.22)}.mos div:first-child:hover{background:#f0d488}
+.mos b{display:block;font-weight:500;font-size:14px;line-height:1.25}.mos span{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+@container (max-width:700px){.mos{height:760px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="intro">
+<h1>Oral History: five ways to draw the archive</h1>
+<p>Each study is the chart for the <b>T. Harry Williams Center for Oral History</b> drawer in Yours to Explore. Point at or Tab to a series for its tooltip; Esc closes it.</p>
+<p><b>My pick: H2, Remembered and recorded.</b> It shows what only an oral history archive holds: people telling, decades later, what they lived through. H5 is the plainest replacement for today’s dots.</p>
+<dl class="facts">
+<div><dt>750+</dt><dd><b>The drawer today.</b> “Recorded interviews”, from the eight largest series on the current Oral History page.</dd></div>
+<div><dt>1,146</dt><dd><b>The Center’s former series page</b> (about 2016, a copy in the theme’s reference folder): interviews in 29 series. The studies below use it.</dd></div>
+<div><dt>6,500+</dt><dd><b>Hours</b>, as the Center’s homepage put it in January 2026. University History alone lists 322 interviews there against 123 now: worth a recount before any of this ships.</dd></div>
+</dl>
+</section>
+<nav class="nav" aria-label="Studies"><a href="#h1">H1 Dots, every series</a><a href="#h2">H2 Remembered and recorded</a><a href="#h3">H3 Wall of names</a><a href="#h4">H4 A year of listening</a><a href="#h5">H5 Mosaic</a></nav>
+<main id="studies"></main>
+<p class="note" style="margin:64px 0 48px">Series, counts, dates and narrators come from the Center’s former series page. Where it gives decades (“1930s – 1970s”) the bars run from the decade’s start to its end; “present” is drawn as 2016. Four series give no years covered and one no years recorded.</p>
+</div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script>
+{
+const fmt=n=>n.toLocaleString('en-US');
+const S=[...SER].sort((a,b)=>b.n-a.n);
+const TOTAL=S.reduce((a,s)=>a+s.n,0);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drawer=(fig,unit,body)=>`<div class="drawer"><div class="row"><h3>T. Harry Williams Center for Oral History</h3><span class="fig">${fig}</span><span class="unit">${unit}</span></div>${body}</div>`;
+const head=(t,x)=>`<div class="chhead"><h4 class="mono">${t}</h4><span>${x}</span></div>`;
+const host=(s,i)=>`data-s="${i}" tabindex="0" aria-label="${esc(s.t)}, ${s.n} interviews"`;
+
+// H1
+const h1=()=>drawer('1,146','interviews in 29 series',`<div class="ch">${head('Every series, one dot per interview',fmt(TOTAL)+' interviews')}<ul class="dots">${S.map((s,i)=>`<li ${host(s,i)}><b>${esc(s.t)}</b><span class="n">${s.n}</span><span class="d" aria-hidden="true">${'<i></i>'.repeat(s.n)}</span></li>`).join('')}</ul><p class="note">The long tail is the point: three series hold more than half the interviews, and nineteen hold fewer than 25 each.</p></div>`);
+
+// H2
+const A=1870,B=2020,x=y=>((y-A)/(B-A)*100).toFixed(2);
+const h2=()=>{const rows=[...SER].filter(s=>s.c||s.r).sort((a,b)=>((a.c||a.r[0])[0])-((b.c||b.r[0])[0]));
+return drawer('1870 to 2016','years remembered',`<div class="ch">${head('Remembered and recorded','29 series')}<div class="lgd" aria-hidden="true"><span><i style="height:4px;background:rgba(248,247,249,.28)"></i>Years the interviews remember</span><span><i style="height:14px;width:8px;background:var(--gold)"></i>Years they were recorded</span><span><i style="border-top:1px dashed rgba(230,198,111,.55)"></i>The wait between</span></div><div class="rr"><div class="grid" aria-hidden="true">${[1880,1900,1920,1940,1960,1980,2000].map(y=>`<i style="left:${x(y)}%"></i>`).join('')}</div><ul>${rows.map(s=>{const i=S.indexOf(s);const end=s.c?s.c[1]:null;const r0=s.r?s.r[0][0]:null;
+return `<li ${host(s,i)}><b>${esc(s.t)}</b><span class="tr" aria-hidden="true">${s.c?`<span class="cv" style="left:${x(s.c[0])}%;width:${(x(s.c[1]+1)-x(s.c[0])).toFixed(2)}%"></span>`:''}${s.c&&s.r&&r0>end?`<span class="gap" style="left:${x(end+1)}%;width:${(x(r0)-x(end+1)).toFixed(2)}%"></span>`:''}${(s.r||[]).map(([a,b])=>`<span class="rc" style="left:${x(a)}%;width:${(x(b+1)-x(a)).toFixed(2)}%"></span>`).join('')}</span></li>`}).join('')}</ul><div class="axis" aria-hidden="true">${[1880,1900,1920,1940,1960,1980,2000].map(y=>`<span style="left:${x(y)}%">${y}</span>`).join('')}</div></div><p class="note">British Voices from South Asia reaches furthest back from its recording: Britons recorded in 1978 to 1980 on life in India from the 1890s, nearly ninety years. The Acadian Handicraft Project has the longest wait: thirty years between 1962 and its interviews in 1992. Michael Mulhern’s centenarians, recorded around 1970, reach back to the 1870s.</p></div>`)};
+
+// H3
+const h3=()=>{const body=S.map((s,i)=>`<h5 ${host(s,i)}>${esc(s.t)} · ${s.n}</h5><p>${s.p.map(p=>`<span>${esc(p)}</span>`).join('')}</p>`).join('');
+return drawer('1,168','narrators named',`<div class="ch">${head('Everyone who told a story','1,168 names in 29 series, rolling slowly')}<div class="wall" id="wall"><div class="in">${body}${body.replace(/tabindex="0"/g,'tabindex="-1" aria-hidden="true"')}</div></div><div class="wctl"><button class="btn" type="button" id="wallbtn" aria-pressed="false">Pause</button></div><p class="note">Names as the old page listed them (some interviews have two or three narrators). Pointing at the wall pauses it; reduced motion keeps it still and lets it scroll by hand.</p></div>`)};
+
+// H4
+const h4=()=>{const days=6500/24;const mo=[31,28,31,30,31,30,31,31,30,31,30,31],nm=['January','February','March','April','May','June','July','August','September','October','November','December'];let d=0;
+return drawer('6,500+','hours',`<div class="ch">${head('A year of listening','6,500 hours, played back to back')}<div class="big"><b>271 days</b><p>Played without a break from New Year’s Day, the archive would still be talking in the last days of September.</p></div><div class="cal" aria-hidden="true">${mo.map((n,m)=>`<div><h5>${nm[m]}</h5><div class="m">${Array.from({length:n},()=>{d++;return `<i class="${d<=Math.floor(days)?'f':d-1<days?'p':''}"></i>`}).join('')}</div></div>`).join('')}</div><p class="note">Hours from the Center’s homepage, January 2026 (“more than 6,500 hours”). One square is one day of 24 hours; the last is filled to 80%.</p></div>`)};
+
+// H5 squarified treemap
+const h5=()=>`${drawer('1,146','interviews in 29 series',`<div class="ch">${head('Series by size','Each block as large as its share of '+fmt(TOTAL))}<div class="mos" id="mos"></div><p class="note">The blocks too small to label name themselves on hover and focus.</p></div>`)}`;
+const squarify=(items,W,H)=>{const out=[];let x0=0,y0=0,w=W,h=H;let rest=items.slice();const total=rest.reduce((a,i)=>a+i.v,0);const scale=W*H/total;rest=rest.map(i=>({...i,a:i.v*scale}));
+const worst=(row,side)=>{const s=row.reduce((a,r)=>a+r.a,0);const mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(side*side*mx/(s*s),(s*s)/(side*side*mn))};
+while(rest.length){const side=Math.min(w,h);let row=[rest[0]],k=1;while(k<rest.length&&worst(row.concat(rest[k]),side)<=worst(row,side)){row.push(rest[k]);k++}rest=rest.slice(k);const s=row.reduce((a,r)=>a+r.a,0);
+if(w>=h){const cw=s/h;let yy=y0;row.forEach(r=>{const rh=r.a/cw;out.push({...r,x:x0,y:yy,w:cw,h:rh});yy+=rh});x0+=cw;w-=cw}else{const ch=s/w;let xx=x0;row.forEach(r=>{const rw=r.a/ch;out.push({...r,x:xx,y:y0,w:rw,h:ch});xx+=rw});y0+=ch;h-=ch}}return out};
+
+const ST=[
+['h1','H1','Dots, every series','Today’s dots, carried to all 29 series: one dot per interview, a row per series, largest first.','Pro: closest to what is live, and the long tail reads at once. Con: 1,146 dots make a tall band; the small series are a line each.',h1],
+['h2','H2','Remembered and recorded','Each series as two marks on one timeline: a gray line for the years its interviews remember, gold for the years they were recorded, a dashed line for the wait between.','Pro: says what an oral history archive is, in one picture, and it fits the University Archives timeline beside it. Con: it shows years, not size; the counts live in the tooltips and the drawer’s figures.',h2],
+['h3','H3','Wall of names','Every narrator by name, in columns, rolling slowly up the drawer like a memorial wall; series headings in gold.','Pro: the most human, and true to a collection of voices. Con: a lot of text in motion; it needs the pause, and the old page’s names would need checking against the current lists.',h3],
+['h4','H4','A year of listening','The archive’s hours turned into days: a calendar year with a square per day, filled for as long as the recordings would play back to back.','Pro: a single figure anyone can feel, and very light to build. Con: rests on one published figure, and says nothing about the series.',h4],
+['h5','H5','Mosaic','Series as blocks on a fixed rectangle, each as large as its share of the interviews, University History in gold.','Pro: the plainest Swiss form, compact, and every series has a place. Con: the smallest blocks are too small to label.',h5]];
+document.getElementById('studies').innerHTML=ST.map(s=>`<section class="study" id="${s[0]}" aria-labelledby="${s[0]}h"><header><h2 id="${s[0]}h"><span class="mono">${s[1]}</span>${s[2]}</h2><p>${s[3]}</p><p class="pro">${s[4]}</p></header>${s[5]()}</section>`).join('');
+
+const mos=document.getElementById('mos');
+const drawMos=()=>{const W=mos.clientWidth,H=mos.clientHeight;mos.innerHTML=squarify(S.map((s,i)=>({v:s.n,i,s})),W,H).map(r=>`<div ${host(r.s,r.i)} style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px">${r.w>100&&r.h>=Math.ceil(r.s.t.length*7.6/(r.w-24))*18+44?`<b>${esc(r.s.t)}</b><span>${r.s.n}</span>`:''}</div>`).join('')};
+const mosRO=new ResizeObserver(drawMos);mosRO.observe(mos);
+
+const wall=document.getElementById('wall'),wb=document.getElementById('wallbtn');
+wb.addEventListener('click',()=>{const p=wall.classList.toggle('paused');wb.textContent=p?'Play':'Pause';wb.setAttribute('aria-pressed',String(p))});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){wall.style.overflowY='auto';wb.hidden=true}
+
+const tip=document.getElementById('tip');let cur=null,off=false;
+const show=(el,x,y)=>{const s=S[+el.dataset.s];cur=el;
+tip.innerHTML=`<b>${esc(s.t)}</b><span class="mono">${s.n} interviews${s.when?' · recorded '+esc(s.when):''}</span>${s.cov?'Remembers '+esc(s.cov)+'. ':''}${esc(s.d||'')}`;tip.classList.add('on');tip.setAttribute('aria-hidden','false');
+const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(Math.max(8,x-w/2),innerWidth-w-8)+'px';let t=y-h-14;if(t<56)t=y+22;tip.style.top=t+'px'};
+const hide=()=>{tip.classList.remove('on');tip.setAttribute('aria-hidden','true');cur=null};
+document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-s]');if(el&&!off)show(el,e.clientX,e.clientY);else if(!el){hide();off=false}});
+document.addEventListener('pointermove',e=>{if(cur&&!off&&e.target.closest('[data-s]')===cur)show(cur,e.clientX,e.clientY)});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-s]');if(el){off=false;const b=el.getBoundingClientRect();show(el,b.left+Math.min(160,b.width/2),b.top)}});
+document.addEventListener('focusout',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){off=true;hide()}});
+addEventListener('scroll',()=>{if(cur&&document.activeElement!==cur)hide()},{passive:true});
+}
+</script>
+</body>
+</html>

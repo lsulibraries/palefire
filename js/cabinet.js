@@ -1,14 +1,16 @@
 /**
  * @file
- * The Collections cabinet's chart tooltips (Yours to Explore on /v2/special,
- * includes/collections-cabinet.html.twig).
+ * The Collections cabinet's chart tooltips and photo film (Yours to Explore
+ * on /v2/special, includes/collections-cabinet.html.twig).
  *
  * Each chart category shows its tooltip on hover and keyboard focus by CSS
  * alone (_cabinet.scss). This adds what CSS can't:
  * - Esc hides the tooltip that is showing (WCAG 1.4.13, dismissible) until
  *   the pointer or focus leaves its category.
- * - A segment of the strip chart (the colored bar, hidden from screen
- *   readers) shows the tooltip of its entry in the key below.
+ * - A part of a strip, column or zoom chart (the drawing, hidden from
+ *   screen readers) shows the tooltip of its entry (the key or the row).
+ * - The film of an open drawer's photos: Previous and Next scroll it by
+ *   most of its width, and turn off at its ends.
  * - The timeline (University Archives' years): a playhead sweeps 1830 to
  *   2030 when its drawer opens, each bar growing as it passes
  *   (--pf-cabinet-now, .is-sweeping); then, over the tracks, a year cursor
@@ -54,6 +56,35 @@
             });
           }
         });
+      });
+
+      once('pf-cabinet-film', '.pf-cabinet__band--film', context).forEach((band) => {
+        const film = band.querySelector('.pf-cabinet__film');
+        const steps = Array.from(band.querySelectorAll('[data-pf-step]'));
+        if (!film || !steps.length) {
+          return;
+        }
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const ends = () => {
+          const max = film.scrollWidth - film.clientWidth - 1;
+          const at = Math.abs(film.scrollLeft);
+          steps.forEach((step) => {
+            step.disabled = Number(step.dataset.pfStep) < 0 ? at <= 1 : at >= max;
+          });
+        };
+        steps.forEach((step) => {
+          step.addEventListener('click', () => {
+            const rtl = getComputedStyle(film).direction === 'rtl' ? -1 : 1;
+            film.scrollBy({
+              left: Number(step.dataset.pfStep) * rtl * film.clientWidth * 0.8,
+              behavior: still.matches || document.documentElement.classList.contains('pf-a11y-motion') ? 'auto' : 'smooth',
+            });
+          });
+        });
+        film.addEventListener('scroll', ends, { passive: true });
+        band.closest('.pf-cabinet__drawer').addEventListener('toggle', ends);
+        window.addEventListener('resize', ends, { passive: true });
+        ends();
       });
 
       once('pf-cabinet-stuck', '.pf-cabinet', context).forEach((cabinet) => {
