@@ -483,21 +483,17 @@
 
     // The index beside the deck (from 80rem, as the exhibitions band's
     // beside its canvas): every series numbered, by name, with its count,
-    // the lead card first, under a line saying how many. There the shelf
+    // the lead card first, named for screen readers by how many. There the shelf
     // is hidden, so its rows are the links for the keyboard and screen
     // readers: each named and described as its card is. Pointing at a row
     // or tabbing to it puts its series on the deck; a click opens its
     // interviews.
     const browse = document.createElement('div');
     browse.className = 'pf-series__browse';
-    const head = document.createElement('p');
-    head.className = 'pf-series__browse-head';
-    head.id = 'pf-series-browse-' + Math.random().toString(36).slice(2, 8);
-    head.textContent = Drupal.t('All @count series', { '@count': links.filter((link) => link !== lead).length });
     const index = document.createElement('ol');
     index.className = 'pf-series__index';
-    index.setAttribute('aria-labelledby', head.id);
-    browse.append(head, index);
+    index.setAttribute('aria-label', Drupal.t('All @count series', { '@count': links.filter((link) => link !== lead).length }));
+    browse.append(index);
     let onIndex = false;
     const rows = links.map((link, i) => {
       const series = seriesOf(link);
@@ -533,11 +529,23 @@
     };
     index.addEventListener('mouseover', pick);
     index.addEventListener('focusin', pick);
+    // While a row is in hand, the label's card is too (.is-in-hand,
+    // _landing-features.scss): its case clears, its lines go soft and its
+    // reel turns, as a card on the shelf does under the pointer.
+    const inHand = (on) => {
+      open.classList.toggle('is-in-hand', on);
+    };
     index.addEventListener('pointerenter', () => {
       onIndex = true;
+      inHand(true);
     });
     index.addEventListener('pointerleave', () => {
       onIndex = false;
+      inHand(index.contains(document.activeElement));
+    });
+    index.addEventListener('focusin', () => inHand(true));
+    index.addEventListener('focusout', (event) => {
+      inHand(onIndex || index.contains(event.relatedTarget));
     });
 
     const largest = links.reduce((best, link) => (number(seriesOf(link).count) > number(seriesOf(best).count) ? link : best), links[0]);

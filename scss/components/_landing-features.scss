@@ -7204,17 +7204,21 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
 // series' own card. Not in the large deck, which keeps the shelf.
 //
 // The index, as the exhibitions band's beside its canvas
-// (.pf-showcase__entry): "All 39 series" over rows of the number, the name
+// (.pf-showcase__entry): rows of the number, the name
 // and the count in tabular figures, the row on the deck in the text color
 // with the accent's stroke drawn down its start. As tall as the deck, it
 // scrolls on its own: the drawers' thin bar (pf-thin-scrollbar), its thumb
 // shown only while the pointer or the focus is on the list, and the list
 // fading out at its foot (padded, so the last row clears the fade).
 //
-// The card: the shelf card's reel and count band, 13rem square, its name
-// line reading "Browse this series" with an arrow in the text color; it
-// rises in with each series, and in hand the case clears and the reel
-// turns, as a card on the shelf does.
+// The card: the shelf card's reel and count band, its name line reading
+// "Browse this series" with an arrow in the text color; it rises in with
+// each series, and in hand the case clears and the reel turns, as a card on
+// the shelf does. It stands at the label's foot, level with the deck's
+// base, so a longer or shorter description never moves it: the text runs
+// from the top, the description giving way to the short line when it
+// doesn't fit above the card. The card is 8 to 13rem by the deck's height
+// (--pf-now-card), so a short screen still leaves the text a few lines.
 .pf-series__browse,
 .pf-series__now-reel {
   display: none;
@@ -7227,6 +7231,7 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
 @media (min-width: 80rem) {
   .pf-series.has-deck:not(.is-big) {
     .pf-series__deck {
+      --pf-now-card: clamp(8rem, var(--deck-h) - 21rem, 13rem);
       gap: clamp(1.5rem, 3vw, 3.5rem);
     }
 
@@ -7239,9 +7244,14 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
     }
 
     .pf-series__now {
-      justify-content: center;
       max-width: 36rem;
       padding-top: 0;
+    }
+
+    .pf-series__now-text {
+      flex: 0 1 auto;
+      min-height: 0;
+      -webkit-line-clamp: 6;
     }
 
     .pf-series__browse {
@@ -7251,16 +7261,6 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
       order: 3;
       height: var(--deck-h);
       border-top: 1px solid #{$pf-hairline};
-    }
-
-    .pf-series__browse-head {
-      margin: 0;
-      padding: .875rem .75rem;
-      border-bottom: 1px solid #{$pf-hairline};
-      font: .6875rem/1.2 var(--pf-landing-label, 'Consolas', 'Monaco', monospace);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--pf-section-fg, var(--bs-body-color));
     }
 
     .pf-series__index {
@@ -7286,9 +7286,10 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
     .pf-series__now-open {
       display: block;
       position: relative;
-      width: 13rem;
+      flex: none;
+      width: var(--pf-now-card);
       min-height: 0;
-      margin-top: 1.25rem;
+      margin-top: auto;
       padding: 0;
       aspect-ratio: 1;
       color: var(--pf-section-fg, var(--bs-body-color));
@@ -7327,8 +7328,30 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
       }
     }
 
-    .pf-series__now-open:is(:hover, :focus-visible) .pf-series-reel::before {
+    // In hand, or a row of the index is (.is-in-hand, js/series-deck.js).
+    // A card that comes in already in hand starts from the case shut
+    // (@starting-style), so the reveal plays on each series.
+    .pf-series__now-open:is(:hover, :focus-visible, .is-in-hand) .pf-series-reel::before {
       opacity: 0;
+
+      @starting-style {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// Pull focus, as a shelf card's under the pointer: the count and the foot
+// go soft while a row of the index is in hand (the card's own words stay
+// sharp when the card itself is pointed at, being its link's label).
+@media (min-width: 80rem) and (hover: hover) and (forced-colors: none) {
+  .pf-series.has-deck:not(.is-big) .pf-series__now-open.is-in-hand :is(.pf-series-reel__count, .pf-series-reel__name) {
+    opacity: .35;
+    filter: blur(2px);
+
+    @starting-style {
+      opacity: 1;
+      filter: none;
     }
   }
 }
@@ -7339,10 +7362,14 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
       animation: pf-series-card-in .6s cubic-bezier(.2, .7, .2, 1) both;
     }
 
-    .pf-series__now-open:is(:hover, :focus-visible) {
+    .pf-series__now-open:is(:hover, :focus-visible, .is-in-hand) {
       .pf-series-reel__reel {
         rotate: -120deg;
         transition-delay: .4s;
+
+        @starting-style {
+          rotate: 0deg;
+        }
       }
 
       .pf-series-reel__name svg {

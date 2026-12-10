@@ -2075,6 +2075,7 @@ HTML),
 <li>[feature] The shelf opens with a card on what an oral history series is, with how many series there are and a link to every interview, as the Faculty Fellows band opens on the program. It is on the deck when the page loads.</li>
 <li>[design] On wide screens a numbered list of every series stands to the right of the deck, as the exhibitions carousels have beside their picture. Pointing at a name puts that series on the deck, and the one on the deck is marked. The series names are now in the same sans type as the other carousels’ titles.</li>
 <li>[design] On screens 1280px and wider the list on the right replaces the shelf of reels, so each series is listed once, and the list can be tabbed through. Its scrollbar only shows when the pointer is on the list. Under the description, the series’ own reel stands where the View button was, reading “Browse this series”, and slides in each time a new series goes on the deck. The opening card is now called “Browse by series”.</li>
+<li>[design] Pointing at a name in the list now plays the reel’s reveal on the card under the description: the case clears and the reel turns, as on the shelf. The card stays put at the foot of the description, level with the bottom of the deck, so a longer or shorter description no longer moves it. The “All 39 series” line over the list is gone.</li>
 </ul>
 HTML),
 ]);
