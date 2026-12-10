@@ -969,11 +969,13 @@
             {% if oral_history_series %}
               {# The deck and its caption: decorative (each card says its
                  name and count, and carries its description), filled and
-                 shown by js/series-deck.js on wide screens only. #}
+                 shown by js/series-deck.js on wide screens only. From 80rem
+                 the script adds the index of every series beside them,
+                 which is real links, so the wrapper isn't aria-hidden. #}
               {{ attach_library('palefire/series-deck') }}
-              <div class="pf-series__deck" data-pf-series-deck="{{ file_url(directory) ~ '/images/exhibit-deck.svg' }}" aria-hidden="true" hidden>
-                <div class="pf-series__machine"></div>
-                <div class="pf-series__now">
+              <div class="pf-series__deck" data-pf-series-deck="{{ file_url(directory) ~ '/images/exhibit-deck.svg' }}" hidden>
+                <div class="pf-series__machine" aria-hidden="true"></div>
+                <div class="pf-series__now" aria-hidden="true">
                   <span class="pf-series__now-label">{{ 'On the deck'|t }}</span>
                   <p class="pf-series__now-name"></p>
                   <p class="pf-series__now-text"></p>
@@ -1008,10 +1010,10 @@
                 {% set series_total_count = '@count interviews'|t({'@count': series_total|number_format}) %}
                 <li class="pf-series__item pf-series__item--lead">
                   <a class="pf-series__link pf-series__link--lead" href="/v2/search?mode=special&amp;source%5B%5D=oral_histories" aria-describedby="{{ series_id }}-lead">
-                    <span class="visually-hidden">{{ 'Oral history series: all @series, @count'|t({'@series': oral_history_series|length, '@count': series_total_count}) }}</span>
-                    {% include '@palefire/includes/series-reel.html.twig' with { name: 'Oral history series'|t, count: series_total_count, pack: 136, plate: oral_history_series|length, plate_unit: 'series'|t } only %}
+                    <span class="visually-hidden">{{ 'Browse by series: all @series series, @count'|t({'@series': oral_history_series|length, '@count': series_total_count}) }}</span>
+                    {% include '@palefire/includes/series-reel.html.twig' with { name: 'Browse by series'|t, count: series_total_count, pack: 136, plate: oral_history_series|length, plate_unit: 'series'|t } only %}
                     <span class="pf-series__row" aria-hidden="true">
-                      <span class="pf-series__name">{{ 'Oral history series'|t }}</span>
+                      <span class="pf-series__name">{{ 'Browse by series'|t }}</span>
                       <span class="pf-series__count">{{ series_total_count }}</span>
                     </span>
                   </a>

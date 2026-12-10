@@ -27,9 +27,13 @@
  * Option A2 (docs/decisions.md): on wide screens the series on the deck
  * leads, its label on the left and the deck on the right, and the series
  * run under them on one shelf (Grid, renamed Shelf here), with Previous /
- * Next and grab-and-fling. The card on the deck is lifted (.is-on). From
- * 80rem an index of every series stands to the right of the deck, as the
- * exhibitions band's beside its canvas.
+ * Next and grab-and-fling. The card on the deck is lifted (.is-on).
+ *
+ * From 80rem (option 3, docs/decisions.md) the shelf gives way to an index
+ * of every series to the right of the deck, as the exhibitions band's
+ * beside its canvas, and the caption's link becomes the series' own card:
+ * its reel and count, "Browse this series" at its foot where the card
+ * has the name, sliding in with each series.
  *
  * An easter egg, for the pointer only (the deck stays hidden from assistive
  * tech and out of the tab order; nothing here is needed): its PLAY, PAUSE
@@ -219,6 +223,11 @@
     const text = now.querySelector('.pf-series__now-text');
     const open = now.querySelector('.pf-series__now-open');
     const view = now.querySelector('.pf-series__now-view');
+    // The caption's card (from 80rem): the series' reel, its name line
+    // reading "Browse this series" ("Browse them all" on the lead card).
+    const card = document.createElement('span');
+    card.className = 'pf-series__now-reel';
+    open.prepend(card);
     let svg = null;
     let current = null;
     let swap = 0;
@@ -416,6 +425,16 @@
           view.textContent = Drupal.formatPlural(number(series.count), 'View the interview', 'View @count interviews');
         }
         open.href = series.url;
+        const reel = link.querySelector('.pf-series-reel');
+        if (reel) {
+          const copy = reel.cloneNode(true);
+          const foot = copy.querySelector('.pf-series-reel__name');
+          if (foot) {
+            foot.textContent = link === lead ? Drupal.t('Browse them all') : Drupal.t('Browse this series');
+            foot.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>');
+          }
+          card.replaceChildren(copy);
+        }
         now.classList.remove('is-swapping');
       };
       counter();
@@ -464,12 +483,21 @@
 
     // The index beside the deck (from 80rem, as the exhibitions band's
     // beside its canvas): every series numbered, by name, with its count,
-    // the lead card first. Pointer only, inside the deck (aria-hidden): the
-    // shelf's cards are the way in for the keyboard and screen readers.
-    // Pointing at a row puts its series on the deck; a click opens its
-    // interviews, as the card's does.
+    // the lead card first, under a line saying how many. There the shelf
+    // is hidden, so its rows are the links for the keyboard and screen
+    // readers: each named and described as its card is. Pointing at a row
+    // or tabbing to it puts its series on the deck; a click opens its
+    // interviews.
+    const browse = document.createElement('div');
+    browse.className = 'pf-series__browse';
+    const head = document.createElement('p');
+    head.className = 'pf-series__browse-head';
+    head.id = 'pf-series-browse-' + Math.random().toString(36).slice(2, 8);
+    head.textContent = Drupal.t('All @count series', { '@count': links.filter((link) => link !== lead).length });
     const index = document.createElement('ol');
     index.className = 'pf-series__index';
+    index.setAttribute('aria-labelledby', head.id);
+    browse.append(head, index);
     let onIndex = false;
     const rows = links.map((link, i) => {
       const series = seriesOf(link);
@@ -477,7 +505,13 @@
       const row = document.createElement('a');
       row.className = 'pf-series__entry';
       row.href = link.href;
-      row.tabIndex = -1;
+      const called = link.querySelector(':scope > .visually-hidden');
+      if (called) {
+        row.setAttribute('aria-label', called.textContent.trim());
+      }
+      if (link.hasAttribute('aria-describedby')) {
+        row.setAttribute('aria-describedby', link.getAttribute('aria-describedby'));
+      }
       row.innerHTML = '<span class="pf-series__entry-n"></span><span class="pf-series__entry-name"></span><span class="pf-series__entry-count"></span>';
       row.children[0].textContent = link === lead ? '' : String(lead ? i : i + 1).padStart(2, '0');
       row.children[1].textContent = series.name;
@@ -486,8 +520,8 @@
       index.append(item);
       return row;
     });
-    deck.append(index);
-    index.addEventListener('mouseover', (event) => {
+    deck.append(browse);
+    const pick = (event) => {
       const row = event.target.closest('.pf-series__entry');
       if (row) {
         put(links[rows.indexOf(row)], false);
@@ -496,7 +530,9 @@
           hold(true);
         }
       }
-    });
+    };
+    index.addEventListener('mouseover', pick);
+    index.addEventListener('focusin', pick);
     index.addEventListener('pointerenter', () => {
       onIndex = true;
     });
@@ -560,6 +596,7 @@
     restore.type = 'button';
     restore.className = 'pf-series__restore';
     restore.tabIndex = -1;
+    restore.setAttribute('aria-hidden', 'true');
     restore.hidden = true;
     restore.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4"/></svg><span></span>';
     restore.querySelector('span').textContent = Drupal.t('Restore');

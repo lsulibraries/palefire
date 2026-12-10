@@ -111,6 +111,16 @@ it) when it is reversed, and say what replaced it.
   exhibitions band's beside its canvas. The series names, the deck label and
   the lead card's figure moved from Playfair Display to the body sans, as
   the bands' sans titles: the serif stood out now that the layouts match.
+- **2026-12-10: from 1280px, Browse by series is option 3.** The index and
+  the shelf listed the same 40 series twice, so from 1280px the index takes
+  the shelf's place (the large deck keeps the shelf), and its rows are the
+  real links there. The label's View N interviews button becomes the
+  series' own card (reel and count band, "Browse this series" where the
+  card has the name, so the name isn't repeated), rising in with each
+  series so the change is seen. The lead card is named "Browse by series".
+  Rejected: option 1 (the index with the button kept) and option 2 (deck
+  and index on top, the text below the fold at 1440). Under 1280px nothing
+  changes.
 
 ## Exhibitions
 

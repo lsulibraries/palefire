@@ -2073,6 +2073,7 @@ HTML),
 <li>[design] On Oral History, Browse by series now leads with the series on the tape deck: its name and full description on the left, where you read first, and the deck on the right. Every series sits on one shelf of reels under them, to scroll with the arrows or drag. Pointing at a reel, or tabbing to it, lifts it and puts it on the deck, so the description changes right above it; a click opens its interviews, as before. The Grid / List switch reads Shelf / List, and phones keep the grid.</li>
 <li>[feature] The shelf opens with a card on what an oral history series is, with how many series there are and a link to every interview, as the Faculty Fellows band opens on the program. It is on the deck when the page loads.</li>
 <li>[design] On wide screens a numbered list of every series stands to the right of the deck, as the exhibitions carousels have beside their picture. Pointing at a name puts that series on the deck, and the one on the deck is marked. The series names are now in the same sans type as the other carousels’ titles.</li>
+<li>[design] On screens 1280px and wider the list on the right replaces the shelf of reels, so each series is listed once, and the list can be tabbed through. Its scrollbar only shows when the pointer is on the list. Under the description, the series’ own reel stands where the View button was, reading “Browse this series”, and slides in each time a new series goes on the deck. The opening card is now called “Browse by series”.</li>
 </ul>
 HTML),
 ]);
