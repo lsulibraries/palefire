@@ -12,7 +12,8 @@
  * A dry run unless apply=1. Optional: value=first|random|featured (default
  * random); force=1 to save even where the page has a newer draft.
  *
- * On /v2/special and /v2/oralhistory, every Content section (tile_showcase)
+ * On /v2/special and /v2/oralhistory (their sections: field_scroll_section),
+ * every Content section (tile_showcase)
  * whose cards are all online exhibitions, so it shows as the exhibitions
  * band (as _palefire_exhibition_tiles() in palefire.theme decides), gets
  * field_tile_opening set to the value. Needs the field:
@@ -61,7 +62,8 @@ $found = 0;
 foreach (['/v2/special', '/v2/oralhistory'] as $path) {
   $system = $aliases->getPathByAlias($path);
   $node = preg_match('#^/node/(\d+)$#', $system, $m) ? $storage->load($m[1]) : NULL;
-  if (!$node instanceof NodeInterface || !$node->hasField('field_sections')) {
+  $field = $node instanceof NodeInterface ? (array_values(array_filter(['field_scroll_section', 'field_sections'], [$node, 'hasField']))[0] ?? NULL) : NULL;
+  if (!$field) {
     echo "$path: not a page with sections ($system). Skipped." . PHP_EOL;
     continue;
   }
@@ -72,7 +74,7 @@ foreach (['/v2/special', '/v2/oralhistory'] as $path) {
     echo '  Skipped: has a newer draft. Publish or discard it, or add force=1.' . PHP_EOL;
     continue;
   }
-  foreach ($node->get('field_sections')->referencedEntities() as $paragraph) {
+  foreach ($node->get($field)->referencedEntities() as $paragraph) {
     if ($paragraph->bundle() !== 'tile_showcase' || !$paragraph->hasField('field_tile_opening')) {
       continue;
     }

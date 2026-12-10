@@ -14,7 +14,8 @@
  *
  * Adds field_tile_opening (List (text), one, default "first") to the
  * Content section paragraph (tile_showcase), on its edit form after "Full
- * page" (field_full_page), in the same group (Section options), and on no
+ * page" or the section's height / snap fields, in the same group (Section
+ * options; an earlier run that left it outside is moved in), and on no
  * view display: the theme reads it (palefire_preprocess_paragraph__tile_showcase()).
  * It acts only where every card is an online exhibition, so the section is
  * drawn as the exhibitions band (From the galleries on Special Collections,
@@ -48,7 +49,8 @@ echo $apply ? 'Applying.' . PHP_EOL : 'Dry run: nothing is saved. Add -- apply=1
 
 $bundle = 'tile_showcase';
 $name = 'field_tile_opening';
-$after = 'field_full_page';
+// The Section options field it follows: the first of these the form has.
+$anchors = ['field_section_snap', 'field_section_height', 'field_full_page'];
 $label = 'Opening exhibition';
 $help = 'For a section whose cards are all online exhibitions (shown as the exhibitions band): which one a visitor sees first. “Featured” picks from the exhibitions set to Featured under Exhibitions page, or from all of them when none is. The last in the list is never picked, so Next always leads on. A visitor who comes back during the same visit sees the same one.';
 $options = [
@@ -102,6 +104,43 @@ $displays = \Drupal::service('entity_display.repository');
 // The edit form: after $after, in its field group if it has one.
 $form = $displays->getFormDisplay('paragraph', $bundle, 'default');
 $components = $form->getComponents();
+$after = array_values(array_filter($anchors, static fn ($a) => isset($components[$a])))[0] ?? '';
+$grouped = static function () use ($form, $name, $after): bool {
+  // Into the group that holds $after (Section options), if not in one yet.
+  $groups = $form->getThirdPartySettings('field_group');
+  foreach ($groups as $group) {
+    if (in_array($name, $group['children'] ?? [], TRUE)) {
+      return FALSE;
+    }
+  }
+  foreach ($groups as $group_name => $group) {
+    $children = $group['children'] ?? [];
+    $at = array_search($after, $children, TRUE);
+    if ($after !== '' && $at !== FALSE) {
+      array_splice($children, $at + 1, 0, [$name]);
+      $group['children'] = $children;
+      $form->setThirdPartySetting('field_group', $group_name, $group);
+      echo "In the \"{$group['label']}\" group, after $after" . PHP_EOL;
+      return TRUE;
+    }
+  }
+  return FALSE;
+};
+if (isset($components[$name])) {
+  // Already on the form (an earlier run placed it after a field this type
+  // lacks, so last and outside the groups): beside $after, in its group.
+  if ($after !== '' && $grouped()) {
+    $component = $components[$name];
+    $component['weight'] = (int) $components[$after]['weight'] + 1;
+    $form->setComponent($name, $component);
+    if ($apply) {
+      $form->save();
+    }
+  }
+  else {
+    echo 'Already on the edit form' . PHP_EOL;
+  }
+}
 if (!isset($components[$name])) {
   echo "Edit form: placed after " . (isset($components[$after]) ? $after : 'the last field') . PHP_EOL;
   $weight = isset($components[$after])
@@ -116,22 +155,10 @@ if (!isset($components[$name])) {
     }
   }
   $form->setComponent($name, ['type' => 'options_select', 'weight' => $weight, 'settings' => []]);
-  foreach ($form->getThirdPartySettings('field_group') as $group_name => $group) {
-    $children = $group['children'] ?? [];
-    $at = array_search($after, $children, TRUE);
-    if ($at !== FALSE && !in_array($name, $children, TRUE)) {
-      array_splice($children, $at + 1, 0, [$name]);
-      $group['children'] = $children;
-      $form->setThirdPartySetting('field_group', $group_name, $group);
-      echo "In the \"{$group['label']}\" group" . PHP_EOL;
-    }
-  }
+  $grouped();
   if ($apply) {
     $form->save();
   }
-}
-else {
-  echo 'Already on the edit form' . PHP_EOL;
 }
 
 // Not on any view display: the theme reads it.
