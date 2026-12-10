@@ -28,6 +28,10 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-10: no photos inside an open drawer.** The photos show only as
+  the closed rows' reel; an open drawer starts with its note and figures,
+  close under its name. Moving them to the drawer's foot was considered
+  and dropped.
 - **2026-12-10: links inside the cabinet stay on /v2.** A drawer photo's
   link searches its source collection on `/v2/search` (`mode=special`),
   never the Louisiana Digital Library, the Scholarly Repository or a PDF.

@@ -2004,6 +2004,9 @@ HTML),
 <li>[design] The photos in an open drawer are smaller, so more of them show at once.</li>
 <li>[design] Pointing at a closed drawer now draws its filmstrip slowly a little closer, instead of sliding it to the side; with reduced motion it only brightens.</li>
 <li>[content] Every link inside the Yours to Explore drawers now stays on the new site: each photo’s link searches the Special Collections for the collection it comes from (the Mugnier scenes, the Fonville Winans Collection, the Gumbo and so on), in place of links out to the Louisiana Digital Library, the Scholarly Repository and a PDF finding aid.</li>
+<li>[content] The Louisiana and Lower Mississippi Valley Collections drawer’s search button now reads “Search the records” instead of “Search the finding aids”.</li>
+<li>[fix] An open drawer’s four figures end on a single line instead of a double line with an empty strip between.</li>
+<li>[design] An open drawer no longer repeats its photos in a strip at the top: it opens straight onto its headline and figures, just under the drawer’s name. The photos stay as the darkened strip behind each closed drawer.</li>
 <li>[content] Both collections show ten photos now, five more each from the Louisiana Digital Library: the Baton Rouge riverfront, Jackson Square, James Rivers, The New Advocate and Natchez’s Main Street; and five manuscript facsimiles, from the Ashburnham Pentateuch to the Libro de los medicamentos simples.</li>
 </ul>
 HTML),

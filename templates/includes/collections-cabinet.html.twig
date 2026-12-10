@@ -9,13 +9,10 @@
  * drawer per collection, a native <details> sharing a name, so opening one
  * closes the others. Closed, a drawer is a row on the page's 16 columns:
  * its name, its figure and unit, and a plus, over a filmstrip of all its
- * photos, darkened (the reel). Open, the reel fades and the same photos
- * drop into the drawer's first band at full strength, a strip that
- * scrolls sideways (with Previous and Next); then the note and four
- * figures; then the chart and what is inside (a column or zoom chart
- * takes the full width, Inside below it). Every photo opens in the
- * picture viewer (js/guide-gallery.js, staged as on exhibitions),
- * stepping through the drawer's photos.
+ * photos, darkened (the reel). Open, the reel fades and the drawer starts
+ * with the note and four figures, close under its name; then the chart
+ * and what is inside (a column or zoom chart takes the full width, Inside
+ * below it). The photos live only in the reel.
  *
  * Narrower: only a menu, one row per collection (number, name, figure, an
  * arrow), each a link to the collection's own page, where the detail is.
@@ -28,15 +25,6 @@
  * - cabinet_id: the drawers' shared name.
  */
 #}
-{# A photo: a link to its large version, which the viewer opens, with
-   where it is from for the viewer's Source, Call no. and View rows
-   (data-source, data-call, data-links: text and url of each). #}
-{% macro photo(photo, sizes) %}
-  <a class="pf-cabinet__photo" href="{{ photo.full }}" data-pf-lightbox data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-title="{{ photo.title }}" data-caption="{{ photo.caption }}"{% if photo.source %} data-source="{{ photo.source }}"{% endif %}{% if photo.call %} data-call="{{ photo.call }}"{% endif %}{% if photo.links %} data-links="{{ photo.links|json_encode }}"{% endif %}>
-    <img src="{{ photo.src }}"{% if photo.full != photo.src %} srcset="{{ photo.src }} {{ photo.w_src }}w, {{ photo.full }} {{ photo.w_full }}w" sizes="{{ sizes }}"{% endif %} width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.title }}" loading="lazy" decoding="async"{% if photo.focus %} style="object-position: {{ photo.focus }}"{% endif %}>
-    <span class="pf-cabinet__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" focusable="false"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></span>
-  </a>
-{% endmacro %}
 {# A chart category's tooltip: its name, its count (or years) and what it
    is. Shown on hover and focus (_cabinet.scss; Esc hides it, js/cabinet.js);
    read as the category's description (aria-describedby), so it is in the
@@ -46,11 +34,8 @@
     <span class="pf-cabinet__tip" role="tooltip" id="{{ id }}"><strong class="pf-cabinet__tip-name">{{ name }}</strong><span class="pf-cabinet__tip-figure">{{ figure }}</span><span class="pf-cabinet__tip-text">{{ text }}</span></span>
   {%- endif -%}
 {% endmacro %}
-{{ attach_library('palefire/guide-gallery') }}
 {{ attach_library('palefire/cabinet') }}
 {% set arrow %}<svg class="pf-cabinet__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>{% endset %}
-{% set prev %}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg>{% endset %}
-{% set next %}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg>{% endset %}
 <div class="pf-cabinet">
   <div class="pf-cabinet__frame">
     <ul class="pf-cabinet__menu" role="list">
@@ -94,29 +79,9 @@
             <span class="pf-cabinet__sign" aria-hidden="true"></span>
           </summary>
 
-          <div class="pf-cabinet__body" data-pf-gallery="exhibit" data-pf-gallery-name="{{ tile.title }}">
+          <div class="pf-cabinet__body">
 
-            {# Band 1: the reel's photos, whole and in full, scrolling sideways. #}
-            <div class="pf-cabinet__band pf-cabinet__band--film">
-              <ul class="pf-cabinet__film" role="list" tabindex="0" aria-label="{{ 'Photos: @name'|t({'@name': tile.title}) }}">
-                {% for photo in c.photos %}
-                  <li class="pf-cabinet__still" style="--pf-cabinet-i: {{ loop.index0 }}">
-                    <figure>
-                      {{ _self.photo(photo, '13rem') }}
-                      <figcaption class="pf-cabinet__caption">{{ photo.title }}</figcaption>
-                    </figure>
-                  </li>
-                {% endfor %}
-              </ul>
-              {% if c.photos|length > 3 %}
-                <div class="pf-cabinet__film-nav">
-                  <button type="button" class="pf-cabinet__step" data-pf-step="-1" aria-label="{{ 'Previous photos'|t }}">{{ prev }}</button>
-                  <button type="button" class="pf-cabinet__step" data-pf-step="1" aria-label="{{ 'Next photos'|t }}">{{ next }}</button>
-                </div>
-              {% endif %}
-            </div>
-
-            {# Band 2: the note, then the four figures in a row. #}
+            {# Band 1: the note, then the four figures in a row. #}
             {% if tile.note or c.stats %}
               <div class="pf-cabinet__band pf-cabinet__band--intro">
                 {% if tile.note %}<p class="pf-cabinet__note">{{ tile.note }}</p>{% endif %}

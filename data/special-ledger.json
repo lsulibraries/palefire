@@ -51,7 +51,7 @@
       "unit": "photographs",
       "note": "Papers of families, plantations, merchants and politicians, with maps, newspapers and sheet music.",
       "cabinet": {
-        "more": [["Search the finding aids","/v2/search?mode=special&source%5B%5D=archive"]],
+        "more": [["Search the records","/v2/search?mode=special&source%5B%5D=archive"]],
         "stats": [
           ["5,000+","manuscript groups"],
           ["10 million+","manuscript items"],
