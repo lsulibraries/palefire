@@ -18,6 +18,7 @@
         "chart": {
           "kind": "memory",
           "label": "Remembered and recorded",
+          "marks": [{"year": 1991, "label": "Center founded"}],
           "note": "Twenty-eight series dated on the Center’s former series list (about 2016), in the order of the years they remember. Newer series are not dated there yet.",
           "rows": [
             {"label":"Acadian Handicraft Project","remembers":[1942,1962],"recorded":[[1992,1992]],"tip":"Women who worked in the Acadian Handicraft Project, which the General Education Board backed to keep French language and crafts alive in Louisiana."},

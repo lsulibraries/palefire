@@ -4379,7 +4379,9 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  *     remembers and wait (left, width; or NULL) and recorded (left, width
  *     each), earliest remembered first; ticks as span; river (up and down:
  *     SVG paths, 150 by 52, of how many series remember each year and how
- *     many were recording it; peak and busiest, the most of each).
+ *     many were recording it; peak and busiest, the most of each); marks
+ *     (year, left, label: a year to draw a line at, such as the Center's
+ *     founding, from the chart's marks in the ledger).
  * - parts: title, text.
  * - photos also: source (its collection, as written), call (a call
  *   number) and links (text, url: its record, finding aid or exhibition),
@@ -4522,6 +4524,16 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
       usort($chart['rows'], static fn (array $a, array $b): int => $a['start'] <=> $b['start']);
       foreach ([1880, 1900, 1920, 1940, 1960, 1980, 2000] as $year) {
         $chart['ticks'][] = ['year' => $year, 'left' => $at($year)];
+      }
+      // Marks: a year to draw a line at through the river and the rows,
+      // named at its head ({"year": 1991, "label": "Center founded"}).
+      $chart['marks'] = [];
+      foreach ((array) ($source['marks'] ?? []) as $mark) {
+        $year = is_array($mark) ? (int) ($mark['year'] ?? 0) : 0;
+        $label = is_array($mark) ? $text($mark['label'] ?? '') : '';
+        if ($year > $from && $year < $to && $label !== '') {
+          $chart['marks'][] = ['year' => $year, 'left' => $at($year), 'label' => $label];
+        }
       }
       // The river over the rows: how many series remember each year (above
       // its line) and how many were recording it (below), on one scale, as

@@ -209,7 +209,10 @@
                         {% if chart.river %}
                           <div class="pf-cabinet__river" aria-hidden="true">
                             <p class="pf-cabinet__river-read" data-pf-peak="{{ chart.river.peak }}" data-pf-busiest="{{ chart.river.busiest }}"><span class="pf-cabinet__river-when" data-pf-rest="{{ 'Most in one year'|t }}" data-pf-in="{{ 'In @year'|t }}">{{ 'Most in one year'|t }}</span><span><b data-pf-river="up">{{ chart.river.peak }}</b> {{ 'series remember it'|t }}</span><span><b class="is-recorded" data-pf-river="down">{{ chart.river.busiest }}</b> {{ 'series recorded in it'|t }}</span></p>
-                            <svg viewBox="0 0 150 52" preserveAspectRatio="none" focusable="false"><path class="is-up" d="{{ chart.river.up }}"/><path class="is-down" d="{{ chart.river.down }}"/><path class="is-line" d="M0 34H150"/></svg>
+                            <div class="pf-cabinet__river-plot">
+                              <svg viewBox="0 0 150 52" preserveAspectRatio="none" focusable="false"><path class="is-up" d="{{ chart.river.up }}"/><path class="is-down" d="{{ chart.river.down }}"/><path class="is-line" d="M0 34H150"/></svg>
+                              {% for mark in chart.marks %}<span class="pf-cabinet__mark" style="left: {{ mark.left }}%; --pf-cabinet-at: {{ mark.year }}"><span>{{ mark.year }} · {{ mark.label }}</span></span>{% endfor %}
+                            </div>
                           </div>
                         {% endif %}
                         <div class="pf-cabinet__memory-plot">
@@ -220,7 +223,8 @@
                             </div>
                           </div>
                           <div class="pf-cabinet__memory-cursor" aria-hidden="true"><span class="pf-cabinet__memory-head"></span></div>
-                          <div class="pf-cabinet__memory-grid" aria-hidden="true">{% for tick in chart.ticks %}<i style="left: {{ tick.left }}%"></i>{% endfor %}</div>
+                          <div class="pf-cabinet__memory-grid" aria-hidden="true">{% for tick in chart.ticks %}<i style="left: {{ tick.left }}%"></i>{% endfor %}{% for mark in chart.marks %}<i class="pf-cabinet__mark" style="left: {{ mark.left }}%; --pf-cabinet-at: {{ mark.year }}"></i>{% endfor %}</div>
+                          {% for mark in chart.marks %}<p class="visually-hidden">{{ mark.label }}: {{ mark.year }}.</p>{% endfor %}
                           <ul class="pf-cabinet__years" role="list">
                             {% for row in chart.rows %}
                               {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}

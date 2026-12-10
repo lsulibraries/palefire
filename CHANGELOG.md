@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet: the drawer's page button moves from beside the lede to under the figures, on the left edge, as the next step after reading them; beside the lede it sat outside the reading order and next to the close sign.
+
 - **2026-12-10:** Collections cabinet: each open drawer has its page's button (Visit the Williams Center, or Open the guide) beside the lede as well as at its foot, in the quiet secondary style, so the page is in reach without scrolling past the chart; the foot keeps the gold one.
 
 - **2026-12-10:** Combined Search, browsing an oral history series (a series card on /v2/oralhistory): the series' fuller description sits under its name, so a visitor knows what the series is before its interviews. `palefire_preprocess_palefire_search()` sets `browse_about` from the series' term Description, else `_palefire_oral_history_series_details()`, else the short line; palefire_search's template prints it as `.pf-index__series-about` (40rem measure, muted body text, rising in after the name). Past three lines `js/index-search.js` clamps it with the result rows' Read more. The series' name leads it for screen readers (the label over it is aria-hidden) and shows on phones, where that label goes. The results bar's `.pf-index__echo + .pf-index__toolbar` selectors are now `~`. Needs the palefire_search push too.

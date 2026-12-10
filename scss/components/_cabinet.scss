@@ -991,6 +991,39 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   }
 }
 
+.pf-cabinet__river-plot { position: relative; }
+
+// A mark: a year with a line down the river and the rows (the Center's
+// founding), named at its head; under the sweep it shows once the
+// playhead has passed it.
+.pf-cabinet__mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed color-mix(in srgb, var(--pf-cabinet-heading) 70%, transparent);
+  pointer-events: none;
+
+  > span {
+    position: absolute;
+    top: -.125rem;
+    left: .375rem;
+    font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-cabinet-mono);
+    letter-spacing: .08em;
+    color: var(--pf-cabinet-heading);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pf-cabinet__memory.is-sweeping & { opacity: clamp(0, var(--pf-cabinet-now) - var(--pf-cabinet-at), 1); }
+}
+
+.pf-cabinet__memory-grid i.pf-cabinet__mark {
+  z-index: 1;
+  width: 0;
+  background: none;
+}
+
 .pf-cabinet__river-read {
   display: flex;
   flex-direction: column;

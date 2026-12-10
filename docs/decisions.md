@@ -47,6 +47,10 @@ it) when it is reversed, and say what replaced it.
   The axis keeps 1870, the Mulhern series and the drawer's figure need it.
   Grouping the series by theme was left for later: it needs someone to
   classify them.
+- **2026-12-10: the Center's founding is marked at 1991 on Remembered and
+  recorded.** A ledger mark, not code, so the year or its words change in
+  `data/special-ledger.json`. The year is not stated on the Center's /v2
+  pages; confirm it with the Center.
 - **2026-12-10: links inside the cabinet stay on /v2.** A drawer photo's
   link searches its source collection on `/v2/search` (`mode=special`),
   never the Louisiana Digital Library, the Scholarly Repository or a PDF.
