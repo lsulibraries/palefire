@@ -16,6 +16,9 @@
  * the plate a moment behind so a fling past six canvases fetches one
  * picture; the polite announcement waits until the rail comes to rest. A
  * click on the shown canvas opens its exhibition. Nothing moves by itself.
+ * A band may open on another than the first: an exhibition's own end band
+ * on that exhibition, a tile showcase set to a different one each visit
+ * (opening()).
  *
  * The index (every item by name, beside the canvas): a click shows that
  * one at once, its canvas fading in rather than the rail gliding past the
@@ -384,7 +387,9 @@
     // Measured with every other component, then set, once the band is
     // drawn (Drupal.palefireMeasureShown, palefire.js). Until then the
     // first canvas is the shown one, as printed.
-    const start = Math.max(0, Math.min(total - 1, parseInt(region.dataset.pfShowcaseStart, 10) || 0));
+    const start = region.dataset.pfShowcaseOpening
+      ? opening(region, cards)
+      : Math.max(0, Math.min(total - 1, parseInt(region.dataset.pfShowcaseStart, 10) || 0));
     Drupal.palefireMeasureShown(rail, () => {
       if (start) {
         const x = Math.min(maxScroll(), offset(start));
@@ -410,6 +415,42 @@
       }, { rootMargin: '400px 0px' });
       watch.observe(region);
     }
+  }
+
+  // A band set to open on another each visit (data-pf-showcase-opening,
+  // a tile showcase's Opening exhibition): 'random', any but the last, so
+  // Next always leads on; 'featured', one of the canvases marked
+  // data-pf-showcase-pick (none marked: as random). Chosen here, not on
+  // the server, so the cached page stays one copy. Kept for the visit, so
+  // the band a reader comes back to shows what it showed.
+  function opening(region, cards) {
+    const all = cards.map((card, k) => k).slice(0, -1);
+    const picks = region.dataset.pfShowcaseOpening === 'featured'
+      ? cards.reduce((list, card, k) => (card.hasAttribute('data-pf-showcase-pick') ? list.concat(k) : list), [])
+      : [];
+    const pool = picks.length ? picks : all;
+    const key = `pf-showcase-opening:${window.location.pathname}#${region.id}`;
+    // Kept by its address, not its place, so a list that changes in
+    // the meantime does not swap it for another.
+    let kept = -1;
+    try {
+      const url = window.sessionStorage.getItem(key);
+      kept = url ? cards.findIndex((card) => card.dataset.url === url) : -1;
+    }
+    catch (e) {
+      // Storage blocked: a new one each load.
+    }
+    if (pool.includes(kept)) {
+      return kept;
+    }
+    const k = pool[Math.floor(Math.random() * pool.length)];
+    try {
+      window.sessionStorage.setItem(key, cards[k].dataset.url || '');
+    }
+    catch (e) {
+      // Storage blocked or full: nothing kept.
+    }
+    return k;
   }
 
   function filter(root) {

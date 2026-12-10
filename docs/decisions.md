@@ -90,6 +90,25 @@ it) when it is reversed, and say what replaced it.
   `docs/mockups/rpoe-timeline-plan.html`, `docs/mockups/rpoe-prototype.html`.
   Still open: the timeline gallery intro says "four galleries", and the
   Nation's clips can't be reached once folded.
+- **2026-12-10: an exhibitions band can open on a different exhibition each
+  visit.** Opening exhibition (`field_tile_opening`, Section options of a
+  Content section): first (default), random, or random among those marked
+  Featured for the Exhibitions page. The pick is made in the browser, never
+  in PHP, because Internal Page Cache would freeze a server-side pick for
+  every anonymous visitor. The last item is never picked (the band does not
+  loop, so Next would be dead), the pick is kept for the visit by URL in
+  sessionStorage, and crawlers and no-JS readers get the first. Not offered
+  on the band that opens the Exhibitions page: its first canvas is the LCP
+  image, loaded eagerly.
+- **2026-12-10: one standard for exhibition cover labels.** The label reads
+  Title, date. Maker. Medium. View record, as one line on the exhibitions
+  band's progress rule. The title is the picture's own name; the date a
+  year, range or decade, with "ca." (never "c." or "About"); the maker who
+  made it, with dates when known, never a lender or collection and empty
+  when unknown; the medium what it is, then where it is held with its call
+  number, a lender's "Courtesy of" included; the link the record the
+  exhibition review matched. The values live in
+  `scripts/palefire_exhibit_cover_labels_standard.php`.
 - **Captions keep the transcript's word order.** Timing may move, words never
   do (`docs/read-along-captions.md`).
 

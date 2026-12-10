@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet, an open drawer's type scale: one display size (the name, up to 3.75rem), the figures a step down (`.pf-cabinet__value` `clamp(1.75rem, 1.2rem + 1.2cqi, 2.25rem)`, was up to 3.5rem), the note a lede (`clamp(1.25rem, 1rem + .6cqi, 1.5rem)`, regular, muted, up to 46ch, was up to 2.75rem light at 32ch). The note sits close under the name (the open row's foot .75rem, the first band no top padding, the row no min-height) and a wider step (`clamp(2rem, 3.5cqi, 3rem)`) parts it from the figures. The minus sits on the name's first line. Fix: the row's name, figure, unit and minus share one grid row (`grid-row: 1`); the wider open name had pushed the hidden figure and the minus onto a second row.
+
 - **2026-12-10:** Collections cabinet: an open drawer's row lets its figure and unit fade out (opacity .35s, then `visibility: hidden`, keeping their place so the row doesn't move), since the drawer's first figure repeats it just below; and its name grows from `clamp(1.375rem, 1.1rem + .8cqi, 1.75rem)` to `clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem)` across 14 columns, past the headline's 2.75rem, so it reads as the heading over it. Eased with the drawer; at once with reduced motion.
 
 - **2026-12-10:** Exhibitions band (online exhibitions in a Tile showcase: Special Collections' Online, Off the Walls, Oral History's Showcase): the section's rule no longer carries the showcase's link ("See all"), as the band's own index already lists every exhibition. `palefire_modular_preprocess_field()` drops it when `_palefire_exhibition_tiles()` holds; the Link field stays saved, so the change is code only.

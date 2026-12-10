@@ -2037,6 +2037,11 @@ HTML),
 <li>[staff] The theme now has a short handbook for anyone working on it: one page that shows how a page is put together and where each kind of change goes, a dated list of design and naming decisions already settled, notes on how the drawings are built, how to look up catalog and digital library records, and how to find what slows a page down in the browser. Knowledge that lived only in personal notes is now written down beside the code.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: Exhibitions that open on a different one each visit', <<<'HTML'
+<ul>
+<li>[feature] An exhibitions band, such as Special Collections’ From the Galleries or Oral History’s Showcase, can now open on a different exhibition each visit, so returning visitors meet more of them. Under Section options, Opening exhibition offers the first in the list (as before), a different one each visit, or a different one of those set to Featured. The last in the list is never the opening one, so Next always leads on, and coming back during the same visit shows the same one. Search engines still see the first, and the page loads no slower.</li>
+</ul>
+HTML),
   $text('Thu Dec 10: Rooms and access as a Directory', <<<'HTML'
 <ul>
 <li>[feature] The Hill Memorial map on Special Collections can now switch to a Directory: the same rooms as a chart, from the Lobby to each floor, each room and what is in it, such as the collections used in the Reading Room, the exhibition in each gallery and how to book the class and event rooms. Switching lifts each room’s name off the drawing and sets it in the chart, and back. Editors keep what each room lists on its Building spaces term, in two new fields, In this room and In this room label.</li>

@@ -94,7 +94,7 @@ dependency rules inside sections yet.
 | Section type | Open | Closed groups |
 |---|---|---|
 | Landing hero (`landing_hero`) | Hero tiles, Banners | Background (video, still), Quick guide (heading, text, link), Building map (map, hide lead panel), Blog (categories), Options (spotlight, contents in the column, video) |
-| Content section (`tile_showcase`) | Heading, Layout, Cards | Intro and link (kicker, intro, link), Publications, Section options (height, snap, background image) |
+| Content section (`tile_showcase`) | Heading, Layout, Cards | Intro and link (kicker, intro, link), Publications, Section options (height, snap, Opening exhibition, background image) |
 | News and events (`news_events`) | Heading | Intro and link, Blog, Section options. Cards hidden from the form: no code reads it here |
 | Section tabs (`section_tabs`) | Heading, Tabs | Intro and link, Section options (height, snap) |
 | Guide section (`guide_section`) | Section title, Content | Options (link name, leave out of “On this page”, wide) |

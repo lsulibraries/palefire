@@ -4849,7 +4849,11 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
       $access = $node->access('view', NULL, TRUE);
       $cache->addCacheableDependency($node)->addCacheableDependency($access);
       if ($access->isAllowed() && $node->isPublished()) {
-        $exhibitions[] = PalefireHooks::exhibitionCard(\Drupal::service('entity.repository')->getTranslationFromContext($node), $cache);
+        $card = PalefireHooks::exhibitionCard(\Drupal::service('entity.repository')->getTranslationFromContext($node), $cache);
+        // One the band may open on (Opening exhibition: featured): marked
+        // Featured for the Exhibitions page. Not shown as featured here.
+        $card['pick'] = $node->hasField('field_exhibit_showcase') && $node->get('field_exhibit_showcase')->value === 'featured';
+        $exhibitions[] = $card;
       }
     }
   }
@@ -4857,6 +4861,10 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     $variables['layout'] = 'exhibitions';
     $variables['exhibitions'] = $exhibitions;
     $variables['carousel_id'] = 'pf-carousel-' . $paragraph->id();
+    // Opening exhibition (field_tile_opening,
+    // scripts/palefire_tile_opening_field.php): the first, or a different
+    // one each visit, chosen in the browser (js/exhibit-showcase.js).
+    $variables['opening'] = $paragraph->hasField('field_tile_opening') ? (string) $paragraph->get('field_tile_opening')->value : 'first';
     $cache->applyTo($variables);
     return;
   }

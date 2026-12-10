@@ -34,6 +34,10 @@
  * - faqs: layout 'ask' only (includes/ask-special.html.twig).
  * - fellows: layout 'fellows' only (Drupal\palefire\FacultyFellows):
  *   includes/fellows-band.html.twig.
+ * - exhibitions, carousel_id, opening: layout 'exhibitions' only: the
+ *   cards (each with pick: Featured for the Exhibitions page), the band's
+ *   id and which one a visit opens on (first, random, featured:
+ *   field_tile_opening).
  * - whole_covers: .pf-tiles--whole, 16:9 pictures with the title under, a
  *   gallery listing: only a showcase whose every card is a whole wide
  *   cover (a mixed showcase keeps its masonry cards).
@@ -170,6 +174,7 @@
       id: carousel_id,
       label: 'Exhibitions'|t,
       heading: 'h3',
+      opening: opening|default('first'),
     } only %}
   </div>
 {% elseif layout == 'fellows' and fellows %}

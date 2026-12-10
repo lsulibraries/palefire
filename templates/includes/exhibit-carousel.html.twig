@@ -54,6 +54,13 @@
  * - start: the one shown first (default 0, the first): an exhibition's own
  *   end band opens on it, its rail set there by js/exhibit-showcase.js;
  *   without script the summary is still this one.
+ * - opening: which one a visit opens on, when start is not set and the band
+ *   does not open the page (eager): 'first' (default), 'random' (any but
+ *   the last, so Next always has somewhere to go) or 'featured' (one of
+ *   the items marked pick; none marked reads as 'random'). Chosen by
+ *   js/exhibit-showcase.js, so the page cache keeps serving one copy, and
+ *   kept for the visit (sessionStorage): coming back shows the same one.
+ *   Without script, and to search engines, the first is shown.
  * - id: the band's id (the TOC's target on the Exhibitions page).
  * - label: the carousel's accessible name.
  * - heading: 'h2' (default) or 'h3' under a section's own heading.
@@ -77,6 +84,9 @@
  * - badge: the Featured label's text; ribbon: FALSE leaves it off the
  *   canvas (the label keeps it).
  * - url '' : no button (its place kept), and the shown canvas opens nothing.
+ * - pick: one a visit may open on, when opening is 'featured' (a tile
+ *   showcase's exhibitions marked Featured for the Exhibitions page). No
+ *   badge: the section shows them as it shows the rest.
  */
 #}
 {# One drawn arrow for the band: Previous / Next and Enter's (left, right,
@@ -110,11 +120,12 @@
 {% set start = start|default(0) %}
 {% set start = start >= 0 and start < shown ? start : 0 %}
 {% set eager = eager|default(false) %}
+{% set opening = not eager and start == 0 and shown > 2 and opening|default('first') in ['random', 'featured'] ? opening : '' %}
 {% set captioned = items|filter(ex => ex.object)|length > 0 %}
 {% set fellows = noun|default('') == 'fellow' %}
 {% if items %}
   {{ attach_library('palefire/exhibit-showcase') }}
-  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}{{ shown > 1 ? ' pf-showcase__carousel--index' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
+  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}{{ shown > 1 ? ' pf-showcase__carousel--index' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if opening %} data-pf-showcase-opening="{{ opening }}"{% endif %}{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
     {# The plate: two layers that crossfade, given their pictures by
        js/exhibit-showcase.js once the band nears the screen (none without
        script: it is decorative). #}
@@ -136,7 +147,7 @@
     <div class="pf-showcase__stage{{ captioned ? ' pf-showcase__stage--captioned' }}">
       <div class="pf-showcase__rail" aria-hidden="true" tabindex="-1" data-pf-showcase-scene>
         {% for ex in items %}
-          <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover or ex.plate ? '' : ' is-blank' }}{{ ex.plate ? ' pf-showcase__card--plate' ~ (ex.plate.blank ? ' is-pending') }}" data-pf-showcase-card data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% if ex.cover.focus %} data-plate-focus="{{ ex.cover.focus }}"{% endif %}{% endif %}>
+          <div class="pf-showcase__card{{ loop.index0 == start ? ' is-active' }}{{ ex.cover or ex.plate ? '' : ' is-blank' }}{{ ex.plate ? ' pf-showcase__card--plate' ~ (ex.plate.blank ? ' is-pending') }}" data-pf-showcase-card{% if opening == 'featured' and ex.pick %} data-pf-showcase-pick{% endif %} data-url="{{ ex.url }}"{% if ex.cover %} data-plate="{{ ex.cover.small }}"{% if ex.cover.focus %} data-plate-focus="{{ ex.cover.focus }}"{% endif %}{% endif %}>
             {% if ex.cover %}
               <span class="pf-showcase__edge pf-showcase__edge--start">{{ pf.picture(ex.cover, false) }}</span>
               <span class="pf-showcase__face">{{ pf.picture(ex.cover, eager and loop.index0 == start) }}</span>
