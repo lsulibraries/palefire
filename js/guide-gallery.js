@@ -8,8 +8,11 @@
  *
  * A list marked data-pf-gallery="exhibit" (the Collections cabinet's
  * drawers, includes/collections-cabinet.html.twig) opens on the exhibitions'
- * stage instead (kind 'exhibit', .is-staged): each link's data-title as the
- * title and its data-caption as the label.
+ * stage instead (kind 'exhibit', .is-staged), as an exhibition's pictures
+ * open: grown out of the picture clicked, each link's data-title as the
+ * title and its data-caption as the label, the group's name (its
+ * data-pf-gallery-name, else its section's title) beside the count, and the
+ * arrows stopping at the first and the last picture.
  *
  * Without the script, or with a modifier key, the link opens the picture's
  * largest version.
@@ -19,6 +22,8 @@
 
   const viewer = Drupal.palefireViewer;
   const GROUP = '.pf-exhibit-group--guide, [data-pf-gallery]';
+  // A link to another site: the exhibitions' arrow (markOutside(), js/exhibition.js).
+  const OUT = '<svg class="pf-exhibit-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg>';
   let state = null;
 
   // The viewer's copy of a thumbnail: the size already loaded first, then
@@ -50,10 +55,61 @@
     return img;
   }
 
+  // Where a picture is from (data-source, data-call, data-links: its
+  // record, finding aid or exhibition), as the rows an exhibition's
+  // caption gives in the panel (fillLabel() in js/exhibition.js): Source,
+  // Call no. and View, a link to another site opening in a new tab with
+  // the arrow beside it.
+  function creditList(link) {
+    let links = [];
+    try {
+      links = JSON.parse(link.dataset.links || '[]');
+    }
+    catch (e) {
+      links = [];
+    }
+    const list = document.createElement('dl');
+    list.className = 'pf-viewer__credit';
+    const row = (name, nodes) => {
+      const item = document.createElement('div');
+      const term = document.createElement('dt');
+      const value = document.createElement('dd');
+      term.textContent = name;
+      value.append(...nodes);
+      item.append(term, value);
+      list.append(item);
+    };
+    if (link.dataset.source) {
+      row(Drupal.t('Source'), [document.createTextNode(link.dataset.source)]);
+    }
+    if (link.dataset.call) {
+      row(Drupal.t('Call no.'), [document.createTextNode(link.dataset.call)]);
+    }
+    const anchors = links.filter((item) => item && item.text && item.url).map((item) => {
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.textContent = item.text;
+      if (a.host !== window.location.host) {
+        a.target = '_blank';
+        a.relList.add('noopener');
+        const note = document.createElement('span');
+        note.className = 'visually-hidden';
+        note.textContent = ' ' + Drupal.t('(opens in a new tab)');
+        a.insertAdjacentHTML('beforeend', OUT);
+        a.append(note);
+      }
+      return a;
+    });
+    if (anchors.length) {
+      row(Drupal.t('View'), anchors.flatMap((a, i) => (i ? [document.createTextNode(', '), a] : [a])));
+    }
+    return list.children.length ? list : null;
+  }
+
   function fill(index) {
     const view = viewer.get();
     const n = state.links.length;
-    state.index = (index + n) % n;
+    state.index = state.staged ? Math.max(0, Math.min(n - 1, index)) : (index + n) % n;
     const link = state.links[state.index];
     const frame = document.createElement('div');
     frame.className = 'pf-viewer__frame';
@@ -67,8 +123,17 @@
     if (state.staged && link.dataset.title) {
       view.title.textContent = link.dataset.title;
       view.title.hidden = false;
-      view.label.textContent = link.dataset.caption || '';
-      view.label.hidden = !link.dataset.caption;
+      view.label.replaceChildren();
+      if (link.dataset.caption) {
+        const p = document.createElement('p');
+        p.textContent = link.dataset.caption;
+        view.label.append(p);
+      }
+      const credit = creditList(link);
+      if (credit) {
+        view.label.append(credit);
+      }
+      view.label.hidden = !view.label.childNodes.length;
     }
     else {
       view.title.hidden = true;
@@ -76,8 +141,9 @@
       view.label.hidden = !caption;
     }
     view.body.replaceChildren();
+    view.gallery.textContent = state.staged ? state.name : '';
     view.count.textContent = n > 1 ? Drupal.t('Image @n of @total', { '@n': state.index + 1, '@total': n }) : '';
-    viewer.sync({ steps: n, bare: !state.staged && !caption && n < 2 });
+    viewer.sync({ steps: n, bare: !state.staged && !caption && n < 2, ends: state.staged ? [state.index === 0, state.index === n - 1] : [] });
   }
 
   const handler = {
@@ -98,7 +164,13 @@
       links: Array.from(group.querySelectorAll('a[data-pf-lightbox]')),
       index: 0,
       staged: group.dataset.pfGallery === 'exhibit',
+      name: '',
     };
+    if (state.staged) {
+      const section = group.closest('section');
+      const title = section && section.querySelector('.pf-section__title');
+      state.name = (group.dataset.pfGalleryName || (title ? title.textContent : '')).replace(/\s+/g, ' ').trim();
+    }
     viewer.show(handler, () => fill(state.links.indexOf(link)), { from: link.querySelector('img'), kind: state.staged ? 'exhibit' : '' });
   }
 

@@ -4301,9 +4301,17 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  *     (its flex), tone (1 for the largest, down by tenths).
  *   - rank (counts that are not one whole): label, value, width (% of the
  *     largest).
+ *   Each row also has tip: what the category is, for its tooltip, and the
+ *   chart has unit (its rows' count, "catalog records"), from the file.
  *   - span (years): label, online, said ("1897 to 1913, 2009") and spans
  *     (left, width: % of 1830 to 2030); ticks: year, left.
  * - parts: title, text.
+ * - photos also: source (its collection, as written), call (a call
+ *   number) and links (text, url: its record, finding aid or exhibition),
+ *   for the viewer's Source, Call no. and View rows, as an exhibition's
+ *   pictures have them.
+ * - link: the main link's words (default "Open the guide"); more: further
+ *   links (text, url), a search of the collection.
  */
 function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   static $styles = NULL;
@@ -4316,6 +4324,11 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   $urls = \Drupal::service('file_url_generator');
   $theme_path = \Drupal::service('extension.list.theme')->getPath('palefire');
   $text = static fn ($value): string => trim((string) $value);
+  // Links as [text, url] pairs: a path on the site or an https address.
+  $links = static fn ($list): array => array_values(array_filter(array_map(
+    static fn ($pair): array => ['text' => trim((string) ($pair[0] ?? '')), 'url' => trim((string) ($pair[1] ?? ''))],
+    is_array($list) ? $list : [],
+  ), static fn (array $link): bool => $link['text'] !== '' && preg_match('#^(/[^/]|https://)#', $link['url'])));
 
   $photos = [];
   foreach ($cabinet['photos'] ?? [] as $photo) {
@@ -4355,6 +4368,9 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
       'title' => $text($photo['title'] ?? ''),
       'caption' => $text($photo['caption'] ?? ''),
       'focus' => preg_match('/^\d{1,3}% \d{1,3}%$/', $text($photo['focus'] ?? '')) ? $text($photo['focus']) : '',
+      'source' => $text($photo['source'] ?? ''),
+      'call' => $text($photo['call'] ?? ''),
+      'links' => $links($photo['links'] ?? []),
     ];
   }
   if (!$photos) {
@@ -4367,7 +4383,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   $kind = is_array($source) ? ($source['kind'] ?? '') : '';
   $rows = is_array($source) && is_array($source['rows'] ?? NULL) ? $source['rows'] : [];
   if ($rows && in_array($kind, ['strip', 'rank', 'span'], TRUE)) {
-    $chart = ['kind' => $kind, 'label' => $text($source['label'] ?? ''), 'note' => $text($source['note'] ?? ''), 'rows' => [], 'ticks' => []];
+    $chart = ['kind' => $kind, 'label' => $text($source['label'] ?? ''), 'note' => $text($source['note'] ?? ''), 'unit' => $text($source['unit'] ?? ''), 'rows' => [], 'ticks' => []];
     if ($kind === 'span') {
       $from = 1830;
       $to = 2030;
@@ -4384,7 +4400,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
           $said[] = $start === $end ? (string) $start : $start . ' to ' . $end;
         }
         if ($spans) {
-          $chart['rows'][] = ['label' => $text($row['label'] ?? ''), 'online' => !empty($row['online']), 'spans' => $spans, 'said' => implode(', ', $said)];
+          $chart['rows'][] = ['label' => $text($row['label'] ?? ''), 'online' => !empty($row['online']), 'spans' => $spans, 'said' => implode(', ', $said), 'tip' => $text($row['tip'] ?? '')];
         }
       }
       foreach ([1850, 1900, 1950, 2000] as $year) {
@@ -4408,6 +4424,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
           'weight' => $value,
           'tone' => max(.2, round(1 - $i * .1, 2)),
           'width' => $largest > 0 ? round($value / $largest * 100, 1) : 0,
+          'tip' => $text($row[2] ?? ''),
         ];
       }
     }
@@ -4427,6 +4444,7 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
     'chart' => $chart,
     'parts' => $pairs($cabinet['parts'] ?? [], 'title', 'text'),
     'link' => $text($cabinet['link'] ?? ''),
+    'more' => $links($cabinet['more'] ?? []),
   ];
 }
 

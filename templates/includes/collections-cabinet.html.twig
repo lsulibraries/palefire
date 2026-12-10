@@ -26,14 +26,26 @@
  * - cabinet_id: the drawers' shared name.
  */
 #}
-{# A photo: a link to its large version, which the viewer opens. #}
+{# A photo: a link to its large version, which the viewer opens, with
+   where it is from for the viewer's Source, Call no. and View rows
+   (data-source, data-call, data-links: text and url of each). #}
 {% macro photo(photo, sizes) %}
-  <a class="pf-cabinet__photo" href="{{ photo.full }}" data-pf-lightbox data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-title="{{ photo.title }}" data-caption="{{ photo.caption }}">
+  <a class="pf-cabinet__photo" href="{{ photo.full }}" data-pf-lightbox data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-title="{{ photo.title }}" data-caption="{{ photo.caption }}"{% if photo.source %} data-source="{{ photo.source }}"{% endif %}{% if photo.call %} data-call="{{ photo.call }}"{% endif %}{% if photo.links %} data-links="{{ photo.links|json_encode }}"{% endif %}>
     <img src="{{ photo.src }}"{% if photo.full != photo.src %} srcset="{{ photo.src }} {{ photo.w_src }}w, {{ photo.full }} {{ photo.w_full }}w" sizes="{{ sizes }}"{% endif %} width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.title }}" loading="lazy" decoding="async"{% if photo.focus %} style="object-position: {{ photo.focus }}"{% endif %}>
     <span class="pf-cabinet__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" focusable="false"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></span>
   </a>
 {% endmacro %}
+{# A chart category's tooltip: its name, its count (or years) and what it
+   is. Shown on hover and focus (_cabinet.scss; Esc hides it, js/cabinet.js);
+   read as the category's description (aria-describedby), so it is in the
+   markup whether shown or not. #}
+{% macro tip(id, name, figure, text) %}
+  {%- if text -%}
+    <span class="pf-cabinet__tip" role="tooltip" id="{{ id }}"><strong class="pf-cabinet__tip-name">{{ name }}</strong><span class="pf-cabinet__tip-figure">{{ figure }}</span><span class="pf-cabinet__tip-text">{{ text }}</span></span>
+  {%- endif -%}
+{% endmacro %}
 {{ attach_library('palefire/guide-gallery') }}
+{{ attach_library('palefire/cabinet') }}
 {% set arrow %}<svg class="pf-cabinet__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>{% endset %}
 <div class="pf-cabinet">
   {# The plate: the open drawer's lead photo, faded behind the whole section
@@ -66,6 +78,7 @@
     <div class="pf-cabinet__drawers">
       {% for tile in tiles %}
         {% set c = tile.cabinet %}
+      {% set drawer_n = loop.index %}
         {% set lead = c.photos|first %}
         {# The old site's tile anchor, as the spread's entries kept it. #}
         <details class="pf-cabinet__drawer" name="{{ cabinet_id }}" id="{{ (tile.anchor|default(tile.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
@@ -83,7 +96,7 @@
             <span class="pf-cabinet__sign" aria-hidden="true"></span>
           </summary>
 
-          <div class="pf-cabinet__body" data-pf-gallery="exhibit">
+          <div class="pf-cabinet__body" data-pf-gallery="exhibit" data-pf-gallery-name="{{ tile.title }}">
 
             <div class="pf-cabinet__band pf-cabinet__band--intro">
               <figure class="pf-cabinet__lead">
@@ -126,30 +139,34 @@
                     {% if chart.kind == 'strip' %}
                       <div class="pf-cabinet__bar" aria-hidden="true">
                         {%- for row in chart.rows -%}
-                          <i style="flex: {{ row.weight }}; --pf-cabinet-tone: {{ row.tone }}"></i>
+                          <i style="flex: {{ row.weight }}; --pf-cabinet-tone: {{ row.tone }}"{% if row.tip %} data-pf-tip-for="{{ loop.index0 }}"{% endif %}></i>
                         {%- endfor -%}
                       </div>
                       <ul class="pf-cabinet__key" role="list">
                         {% for row in chart.rows %}
-                          <li><span class="pf-cabinet__swatch" style="--pf-cabinet-tone: {{ row.tone }}" aria-hidden="true"></span>{{ row.label }} <strong>{{ row.value }}</strong> <small>{{ row.share }}%</small></li>
+                          {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
+                          <li{% if row.tip %} class="pf-cabinet__tip-host" tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}><span class="pf-cabinet__swatch" style="--pf-cabinet-tone: {{ row.tone }}" aria-hidden="true"></span>{{ row.label }} <strong>{{ row.value }}</strong> <small>{{ row.share }}%</small>{{ _self.tip(tip_id, row.label, row.value ~ (chart.unit ? ' ' ~ chart.unit) ~ ', ' ~ row.share ~ '%', row.tip) }}</li>
                         {% endfor %}
                       </ul>
                     {% elseif chart.kind == 'rank' %}
                       <ul class="pf-cabinet__bars" role="list">
                         {% for row in chart.rows %}
-                          <li style="--pf-cabinet-w: {{ row.width }}%"><span class="pf-cabinet__bar-text"><span>{{ row.label }}</span><span>{{ row.value }}</span></span><i aria-hidden="true"></i></li>
+                          {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
+                          <li style="--pf-cabinet-w: {{ row.width }}%"{% if row.tip %} class="pf-cabinet__tip-host" tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}><span class="pf-cabinet__bar-text"><span>{{ row.label }}</span><span>{{ row.value }}</span></span><i aria-hidden="true"></i>{{ _self.tip(tip_id, row.label, row.value ~ (chart.unit ? ' ' ~ chart.unit), row.tip) }}</li>
                         {% endfor %}
                       </ul>
                     {% else %}
                       <ul class="pf-cabinet__years" role="list">
                         {% for row in chart.rows %}
-                          <li class="pf-cabinet__year{{ row.online ? ' is-online' }}">
+                          {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
+                          <li class="pf-cabinet__year{{ row.online ? ' is-online' }}{{ row.tip ? ' pf-cabinet__tip-host' }}"{% if row.tip %} tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}>
                             <span class="pf-cabinet__year-name">{{ row.label }}<span class="visually-hidden">: {{ row.said }}</span></span>
                             <span class="pf-cabinet__track" aria-hidden="true">
                               {%- for span in row.spans -%}
                                 <i style="left: {{ span.left }}%; width: {{ span.width }}%"></i>
                               {%- endfor -%}
                             </span>
+                            {{ _self.tip(tip_id, row.label, row.said, row.tip) }}
                           </li>
                         {% endfor %}
                       </ul>
@@ -173,9 +190,13 @@
               </div>
             {% endif %}
 
-            {# The way on, at the drawer's foot on the right, as the
-               exhibition carousels' Enter. #}
+            {# The ways on, at the drawer's foot on the right, in the
+               exhibition carousels' buttons: its page (the guide, or the
+               Williams Center's own), then a search of the collection. #}
             <div class="pf-cabinet__actions">
+              {% for more in c.more %}
+                <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more" href="{{ more.url }}">{{ more.text }}{{ arrow }}</a>
+              {% endfor %}
               <a class="pf-exhibit-button pf-exhibit-button--primary pf-cabinet__go" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
             </div>
           </div>

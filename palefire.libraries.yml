@@ -496,6 +496,16 @@ guide-gallery:
     - core/once
     - palefire/viewer
 
+# The Collections cabinet's chart tooltips (Yours to Explore on /v2/special).
+# Attached by includes/collections-cabinet.html.twig only.
+cabinet:
+  version: 1.0.0
+  js:
+    js/cabinet.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Wide guide sections ("Wide section" ticked on a guide section). Attached by
 # paragraph--guide-section.html.twig only then (scss/guide-wide.scss).
 guide-wide:

@@ -22,8 +22,8 @@ $pf-cabinet-most: 8;
 }
 
 // The plate: the open drawer's lead photo behind the whole section, out to
-// the screen's edges, under washes of the section's own color (as the
-// spread's and Off the Walls, Online's plates), so the text keeps its
+// the screen's edges, drawn as the exhibition carousels' plate (sharp, at
+// .34, under the same washes of the section's own color), so the text keeps its
 // contrast whatever the photo. The section is its frame: nothing between
 // is positioned (the frame below is the container, not this). A layer
 // shows (display) only while its drawer is open, so no photo loads before
@@ -31,6 +31,9 @@ $pf-cabinet-most: 8;
 .pf-section:has(.pf-tiles--cabinet) {
   position: relative;
   isolation: isolate;
+  // The sticky row's frosting runs past the screen's edges: clipped here
+  // (clip, not hidden, so the row still sticks to the page).
+  overflow-x: clip;
 }
 
 .pf-cabinet__plate {
@@ -41,15 +44,27 @@ $pf-cabinet-most: 8;
   overflow: hidden;
   pointer-events: none;
 
+  // The exhibition carousels' washes (.pf-showcase__plate): from lg the
+  // photo clears toward the right, away from the text at the start.
   &::after {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(var(--pf-cabinet-plate-bg), transparent 14%, transparent 80%, var(--pf-cabinet-plate-bg)),
+      linear-gradient(var(--pf-cabinet-plate-bg), transparent 18%, transparent 72%, var(--pf-cabinet-plate-bg)),
       color-mix(in srgb, var(--pf-cabinet-plate-bg) 80%, transparent);
     content: "";
   }
+
+  @include media-breakpoint-up(lg) {
+    &::after {
+      background:
+        linear-gradient(var(--pf-cabinet-plate-bg), transparent 18%, transparent 72%, var(--pf-cabinet-plate-bg)),
+        linear-gradient(to right, var(--pf-cabinet-plate-bg) 8%, color-mix(in srgb, var(--pf-cabinet-plate-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-cabinet-plate-bg) 52%, transparent) 72%, color-mix(in srgb, var(--pf-cabinet-plate-bg) 64%, transparent));
+    }
+  }
 }
+
+[dir="rtl"] .pf-cabinet__plate::after { transform: scaleX(-1); }
 
 .pf-cabinet .pf-cabinet__plate-img {
   position: absolute;
@@ -60,14 +75,13 @@ $pf-cabinet-most: 8;
   height: 106%;
   object-fit: cover;
   opacity: 0;
-  filter: blur(18px) saturate(.7);
-  transition: opacity .9s ease, display .9s allow-discrete;
+  transition: opacity .6s ease, display .6s allow-discrete;
 }
 
 @for $i from 1 through $pf-cabinet-most {
   .pf-cabinet:has(.pf-cabinet__drawer:nth-child(#{$i})[open]) .pf-cabinet__plate-img:nth-child(#{$i}) {
     display: block;
-    opacity: .38;
+    opacity: .34;
 
     @starting-style { opacity: 0; }
   }
@@ -218,6 +232,30 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
 
 .pf-cabinet__drawer[open] .pf-cabinet__strip { opacity: 0; }
 
+// Open, the row sticks under the header and the breadcrumb bar while its
+// drawer scrolls by (the drawer is its range, so it leaves with the
+// drawer's end), slimmer, on frosted glass of the section's color out to
+// the screen's edges (as the breadcrumb bar above it), so its name, figure
+// and minus stay in reach and what scrolls under it blurs away.
+.pf-cabinet__drawer[open] > .pf-cabinet__row {
+  position: sticky;
+  top: var(--pf-cabinet-top, calc(var(--pf-header-h, 4rem) + var(--pf-landing-bar-h, 2.25rem)));
+  z-index: 3;
+  min-height: 4.5rem;
+  padding-block: .75rem;
+  transition: min-height .45s var(--pf-cabinet-ease), padding .45s var(--pf-cabinet-ease);
+
+  &::before {
+    position: absolute;
+    inset: 0 -100vmax;
+    z-index: -1;
+    background: color-mix(in srgb, var(--pf-section-bg, var(--bs-body-bg)) 86%, transparent);
+    border-bottom: 1px solid $pf-hairline;
+    backdrop-filter: blur(14px) saturate(1.2);
+    content: "";
+  }
+}
+
 .pf-cabinet__figure {
   grid-column: 11 / span 2;
   font-size: clamp(1.5rem, 1.1rem + 1cqi, 2rem);
@@ -328,29 +366,38 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
   color: var(--pf-cabinet-muted);
 }
 
-// The way on: the drawer's foot, its last 5 columns, a slab as the
-// exhibition carousels' Enter (.pf-exhibit-button--primary, _exhibition.scss),
-// its words at the start and its arrow at the end.
+// The ways on: the drawer's foot, at the right, in the exhibition
+// carousels' buttons (.pf-exhibit-button, _exhibition.scss) at the label
+// size: a search of the collection in the 9% plate of a secondary button,
+// then its page in the primary.
 .pf-cabinet__actions {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  column-gap: var(--pf-cabinet-gut);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: flex-end;
   padding-top: clamp(1rem, 2cqi, 1.5rem);
   border-top: 1px solid $pf-hairline;
 }
 
 .pf-cabinet .pf-cabinet__go {
-  grid-column: 12 / -1;
+  gap: 1.5rem;
   justify-content: space-between;
-  min-height: 3.25rem;
-  padding-inline: 1.5rem;
+  min-width: 13rem;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  font-size: var(--pf-mono-label, .75rem);
 
   .pf-cabinet__arrow {
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1rem;
+    height: 1rem;
     margin: 0;
     color: currentColor;
   }
+}
+
+.pf-cabinet .pf-cabinet__go--more:not(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border-color: transparent;
 }
 
 // Band 2: four photos, a quarter each.
@@ -584,6 +631,88 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
     top: 0;
     transform: translateX(-50%);
   }
+}
+
+// Tooltips: a chart category (a key entry, a ranked bar or a record group's
+// years) shows what it is on hover and keyboard focus, over the category
+// at its start: its name, its count or years in the mono label, and a
+// sentence or two. A panel of the section's own color with a hairline, so
+// it reads on every swatch and over the plate. Hoverable (the category
+// keeps it while the pointer moves onto it) and dismissible with Esc
+// (js/cabinet.js adds .is-tip-off; a strip segment shows its key entry's
+// with .is-tip).
+.pf-cabinet__tip-host {
+  position: relative;
+  cursor: help;
+  border-radius: 2px;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  &:is(:hover, :focus-visible, .is-tip):not(.is-tip-off) {
+    z-index: 4;
+  }
+}
+
+.pf-cabinet__tip {
+  position: absolute;
+  bottom: calc(100% + .5rem);
+  left: 0;
+  z-index: 4;
+  display: none;
+  width: max-content;
+  max-width: min(22rem, 80cqi);
+  padding: .875rem 1rem 1rem;
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pf-cabinet-muted);
+  text-align: start;
+  white-space: normal;
+  background: var(--pf-section-bg, var(--bs-body-bg));
+  border: 1px solid $pf-hairline;
+  box-shadow: 0 .75rem 2rem rgb(24 18 13 / .28);
+  opacity: 0;
+  translate: 0 .25rem;
+  transition: opacity .2s ease, translate .2s var(--pf-cabinet-ease), display .2s allow-discrete;
+
+  .pf-cabinet__tip-host:is(:hover, :focus-visible, .is-tip):not(.is-tip-off) > & {
+    display: block;
+    opacity: 1;
+    translate: 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 .25rem;
+    }
+  }
+}
+
+.pf-cabinet__tip-name {
+  display: block;
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--pf-cabinet-heading);
+}
+
+.pf-cabinet__tip-figure {
+  display: block;
+  margin: .25rem 0 .5rem;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-cabinet-mono);
+  letter-spacing: .08em;
+  color: var(--pf-cabinet-accent);
+}
+
+// The strip's segments point at their key entries.
+.pf-cabinet__bar [data-pf-tip-for] { cursor: help; }
+
+// A ranked bar or a record group lights while its tooltip shows.
+.pf-cabinet__bars .pf-cabinet__tip-host:is(:hover, :focus-visible) .pf-cabinet__bar-text > span:first-child,
+.pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-visible) .pf-cabinet__year-name {
+  color: var(--pf-cabinet-heading);
 }
 
 // Inside: each part's name beside what it holds.

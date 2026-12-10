@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-09:** Exhibitions band: the subtitle now sits in the title's heading and link (`<span class="pf-showcase__subtitle">` after a visually hidden colon), so clicking it opens the exhibition, as the title does; the index layout's next canvas waits 2.5rem past the rail's end (was 1rem). Why: the subtitle is part of the title, and a sliver of the next canvas (its ribbon) showed beside the second index entry like a stray active bar.
+
 - **2026-12-09:** The two exhibition guides (Exhibition Migration Review for the oral history exhibitions, Special Collections Exhibitions for the rest) gain a section, Where to find each item: how the access links were found and where they show, then the 52 matches held back for a curator's decision (first, as they wait on someone), then an accordion with a panel per exhibition listing each linked item, its links, Sure or Likely, and how it was matched, and why the rest have none. `build/exhibit-links-guide.js` writes it from the research into `docs/exhibition-corrections/_access-links.json` and `docs/special-exhibition-corrections/_access-links.json` and puts it into each guide script in place, as the guides have hand edits a rebuild would lose; `palefire_guide_exhibition_migration_build.js` adds the same section when it does rebuild. Why: the review page was private and temporary, and curators review the exhibitions in these guides.
 
 - **2026-12-09:** Exhibitions band: the subtitle grows to half the title's size (`clamp(1.25rem, 1rem + .7vw, 1.5rem)`, regular weight, balanced) and is drawn up to it, so the two read as one heading. Why: at body size it read as a caption, not as the title's second line.
