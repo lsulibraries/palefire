@@ -2007,6 +2007,7 @@ HTML),
 <li>[content] The Louisiana and Lower Mississippi Valley Collections drawer’s search button now reads “Search the records” instead of “Search the finding aids”.</li>
 <li>[fix] An open drawer’s four figures end on a single line instead of a double line with an empty strip between.</li>
 <li>[design] An open drawer no longer repeats its photos in a strip at the top: it opens straight onto its headline and figures, just under the drawer’s name. The photos stay as the darkened strip behind each closed drawer.</li>
+<li>[design] An open drawer’s name grows larger than the headline under it, so it reads as the heading of the drawer, and the figure beside it fades away, since the drawer repeats it large just below.</li>
 <li>[design] The online exhibitions’ carousels no longer have a See all link on the line above them: the list of every exhibition is already built into the carousel.</li>
 <li>[fix] Opening a drawer while another one above it was open used to drop you near the new drawer’s end, as the one above folded away. Now the new drawer’s name lands just under the breadcrumb, with its headline and figures in view.</li>
 <li>[design] An open drawer no longer pins a second, blurred bar under the breadcrumb. Once its name scrolls away, the page’s own breadcrumb carries it: the drawer’s name as the last step (choose it to go back to the drawer’s start), Close drawer at the right end, and a thin gold line along the bar for how far through the drawer you are.</li>

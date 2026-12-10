@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet: no photos inside an open drawer. The film band (scrolling photos with Previous and Next, the viewer, `palefire/guide-gallery` on this template) is removed, with its styles and script, so the note sits just under the drawer's name; the photos remain as the closed rows' reel. The ledger keeps each photo's caption and link, unused for now. `_palefire_cabinet()` still builds the photos' full sizes, which the reel no longer needs; trim it on a later change to palefire.theme.
+
 - **2026-12-10:** Collections cabinet: the figures band ends at the figures. `.pf-cabinet__stats` keeps only its top hairline and the intro band drops its bottom padding, so the next band's rule closes the figures; before, a bottom hairline, the band's padding and the next rule made a double line with an empty strip.
 
 - **2026-12-10:** Collections cabinet: the LLMVC drawer's search button reads "Search the records" (was "Search the finding aids", a term visitors may not know); it still searches the finding aids source on `/v2/search`.

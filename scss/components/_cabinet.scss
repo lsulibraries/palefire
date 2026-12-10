@@ -165,6 +165,33 @@
   transition: none;
 }
 
+// Open, the name grows past the drawer's headline (.pf-cabinet__note,
+// up to 2.75rem) so it reads as the heading over it, and takes the room
+// the faded figure leaves. One element's size, eased with the drawer.
+.pf-cabinet .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__name {
+  grid-column: 1 / span 14;
+  font-size: clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+
+.pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__name {
+  transition: color $pf-hover-out ease, font-size .45s var(--pf-cabinet-ease, ease), line-height .45s var(--pf-cabinet-ease, ease);
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+// The accent still comes at once on hover and open, as above.
+.pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row:hover .pf-cabinet__name,
+.pf-cabinet .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__name {
+  transition: font-size .45s var(--pf-cabinet-ease, ease), line-height .45s var(--pf-cabinet-ease, ease);
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+html.pf-a11y-motion .pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__name,
+html.pf-a11y-motion .pf-cabinet .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__name { transition: none; }
+
 // The reel: the drawer's photos in an unbroken row of squares behind it,
 // darkened (with the wash above), within the row's own width. Hovering
 // brightens it and draws it slowly a little closer (a 4% zoom from its
@@ -317,6 +344,26 @@ html.pf-a11y-motion {
   line-height: 1.35;
   color: var(--pf-cabinet-muted);
 }
+
+// Open, the row's figure and its words fade away: the drawer's first
+// figure says it again, large, just below. They keep their place, so the
+// row doesn't move, and leave the summary's name with them.
+.pf-cabinet__figure,
+.pf-cabinet__unit {
+  transition: opacity .35s ease, visibility 0s;
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.pf-cabinet__drawer[open] > .pf-cabinet__row :is(.pf-cabinet__figure, .pf-cabinet__unit) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility 0s .35s;
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figure, .pf-cabinet__unit) { transition: none; }
 
 // The plus, turning to a minus as the drawer opens.
 .pf-cabinet__sign {
