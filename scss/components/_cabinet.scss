@@ -216,52 +216,89 @@ html.pf-a11y-motion .pf-cabinet__row:hover .pf-cabinet__reel { scale: none; }
 
 html.pf-a11y-contrast .pf-cabinet__reel { display: none; }
 
-// Open, the row sticks under the header and the breadcrumb bar while its
-// drawer scrolls by (the drawer is its range, so it leaves with the
-// drawer's end), slimmer, on the breadcrumb bar's own glass out to the
-// screen's edges (its tint and blur, the same tokens, so the two bars read
-// as one), so its name, figure and minus stay in reach and what scrolls
-// under it blurs away. While it is stuck the reading rail starts under it
-// (below). The glass shows only while the row is pinned: in its place it
-// sits on the drawer like a closed row, and darkens as it reaches the top
-// (js/cabinet.js sets .is-stuck on the row, never on <html>, which would
-// restyle the whole page; an opacity fade, so the compositor does it).
-// Without JS it is always there.
-.pf-cabinet__drawer[open] > .pf-cabinet__row {
-  position: sticky;
-  top: var(--pf-cabinet-top, calc(var(--pf-header-h, 4rem) + var(--pf-landing-bar-h, 2.25rem)));
-  z-index: 3;
-  min-height: 4.5rem;
-  padding-block: .75rem;
-  transition: min-height .45s var(--pf-cabinet-ease), padding .45s var(--pf-cabinet-ease);
+// Open, the drawer's row scrolls with the page. Once it has gone under the
+// header and the breadcrumb bar, the bar carries the drawer instead
+// (js/cabinet.js adds them while it lasts, wide screens only): a last crumb
+// with the drawer's name (a button back to its row), Close drawer at the
+// bar's end, and a 2px accent line along the bar's foot for how far through
+// the drawer the reader is. One bar, the page's own.
+.pf-breadcrumb--modular .pf-breadcrumb__drawer {
+  flex: 0 2 auto;
+  min-width: 4em;
+  color: var(--pf-toc-active);
+  animation: pf-cabinet-crumb .35s var(--pf-cabinet-ease, ease) both;
+}
 
+.pf-cabinet-close {
+  display: inline-flex;
+  flex: none;
+  gap: .6em;
+  align-items: center;
+  min-height: 1.5rem; // a 24px target (WCAG 2.5.8)
+  margin: 0 0 0 auto;
+  padding: 0 0 0 1.5rem;
+  border: 0;
+  background: none;
+  color: var(--pf-toc-color);
+  font-family: var(--pf-toc-font, 'Consolas', 'Monaco', monospace);
+  font-size: var(--pf-mono-label);
+  font-weight: 700;
+  letter-spacing: .1667em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: pf-cabinet-crumb .35s var(--pf-cabinet-ease, ease) both;
+  transition: color $pf-hover-out ease;
+
+  // The drawer's minus, drawn as the row's.
   &::before {
-    position: absolute;
-    inset: 0 -100vmax;
-    z-index: -1;
-    background-color: var(--pf-sidebar-bg, var(--bs-body-bg));
-    border-bottom: 1px solid $pf-hairline;
-    -webkit-backdrop-filter: var(--pf-glass-filter, blur(26px));
-    backdrop-filter: var(--pf-glass-filter, blur(26px));
-    transition: opacity .3s ease;
+    width: .9em;
+    height: 1.5px;
+    background: currentColor;
     content: "";
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--pf-toc-active);
+    transition-duration: $pf-hover-in;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-toc-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before { opacity: 0; }
+.pf-landing__bar-inner:has(> .pf-cabinet-progress) { position: relative; }
 
-// The reading rail (_toc-rail.scss) starts under the stuck row, as it does
-// under the breadcrumb bar, and comes back up when the row lets go:
-// js/cabinet.js sets .pf-has-cabinet, .is-cabinet-stuck and the row's
-// height (--pf-cabinet-stuck-h) on the rail itself.
-@include media-breakpoint-up(lg) {
-  html:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar.pf-has-cabinet {
-    transition: padding-top .45s cubic-bezier(.2, .7, .2, 1);
-  }
+.pf-cabinet-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--pf-toc-accent, currentColor);
+  transform: scaleX(var(--pf-cabinet-p, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
 
-  html:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar.is-cabinet-stuck {
-    padding-top: calc(3.25rem + var(--pf-cabinet-stuck-h, 0px));
+@keyframes pf-cabinet-crumb {
+  from {
+    opacity: 0;
+    transform: translateY(.25rem);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-breadcrumb--modular .pf-breadcrumb__drawer,
+  .pf-cabinet-close { animation: none; }
+}
+
+html.pf-a11y-motion {
+  .pf-breadcrumb--modular .pf-breadcrumb__drawer,
+  .pf-cabinet-close { animation: none; }
 }
 
 .pf-cabinet__figure {
@@ -322,13 +359,11 @@ html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before {
   &:first-child { padding-top: clamp(1rem, 2cqi, 1.75rem); }
 }
 
-// Band 1: the note, set large, then the four figures in a row of four.
-// The band ends at the figures, so the next band's rule closes them (one
-// line, no empty strip).
-.pf-cabinet__band--intro {
-  row-gap: clamp(1.75rem, 3cqi, 2.5rem);
-  padding-bottom: 0;
-}
+// Band 1: the note, set large, then the four figures in a row of four,
+// apart by upright hairlines only; no rule above or below them.
+.pf-cabinet__band--intro { row-gap: clamp(1.75rem, 3cqi, 2.5rem); }
+
+.pf-cabinet__band--intro + .pf-cabinet__band { border-top: 0; }
 
 .pf-cabinet__note {
   grid-column: 1 / span 11;
@@ -349,7 +384,6 @@ html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid $pf-hairline;
 
   li { padding: 1.25rem var(--pf-cabinet-gut) 1.375rem; }
 
@@ -754,6 +788,97 @@ html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before {
   }
 }
 
+// Memory (Oral History): remembered and recorded. The rows of span with a
+// wider name column; on each track a thin line for the years remembered,
+// a dashed line for the wait, and the accent for the years recorded, over
+// faint lines at each axis year.
+.pf-cabinet__memory {
+  --pf-cabinet-name-w: clamp(12rem, 24cqi, 17rem);
+
+  .pf-cabinet__years { font-size: .8125rem; }
+
+  .pf-cabinet__year { min-height: 1.75rem; }
+
+  .pf-cabinet__track {
+    height: .75rem;
+    background: none;
+
+    i { background: var(--pf-cabinet-accent); }
+  }
+}
+
+.pf-cabinet__memory-plot { position: relative; }
+
+.pf-cabinet__memory-grid {
+  position: absolute;
+  inset: 0 0 1.375rem calc(var(--pf-cabinet-name-w) + .75rem);
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+
+.pf-cabinet__remembered,
+.pf-cabinet__wait {
+  position: absolute;
+  top: 50%;
+  transform-origin: left;
+}
+
+.pf-cabinet__remembered {
+  height: 3px;
+  margin-top: -1.5px;
+  background: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.pf-cabinet__wait {
+  height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--pf-cabinet-accent) 60%, transparent);
+}
+
+.pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-visible) .pf-cabinet__remembered {
+  background: color-mix(in srgb, currentColor 75%, transparent);
+}
+
+// The legend: a sample of each mark beside its words.
+.pf-cabinet__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+  margin: 0 0 1.25rem;
+  font-size: .8125rem;
+  color: var(--pf-cabinet-muted);
+
+  span {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+  }
+
+  i {
+    display: inline-block;
+    width: 1.375rem;
+  }
+
+  .is-remembered {
+    height: 3px;
+    background: color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  .is-wait { border-top: 1px dashed color-mix(in srgb, var(--pf-cabinet-accent) 60%, transparent); }
+
+  .is-recorded {
+    width: .5rem;
+    height: .75rem;
+    background: var(--pf-cabinet-accent);
+  }
+}
+
 // The timeline moves: a density line over the rows (record groups at
 // work each year, the online runs aside), a playhead that sweeps 1830 to
 // 2030 on opening while each bar grows as time reaches it, then a year
@@ -1080,6 +1205,14 @@ html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before {
 
   // The column grows down, part after part.
   .pf-cabinet__stack i { animation-name: pf-cabinet-grow-down; animation-delay: calc(.3s + var(--pf-cabinet-i) * 60ms); }
+
+  // Memory: the years remembered draw in row by row, then what was
+  // recorded, then the wait between.
+  .pf-cabinet__memory {
+    .pf-cabinet__remembered { animation: pf-cabinet-grow .8s var(--pf-cabinet-ease) calc(.2s + var(--pf-cabinet-i) * 25ms) both; }
+    .pf-cabinet__track i { animation-delay: calc(.5s + var(--pf-cabinet-i) * 25ms); }
+    .pf-cabinet__wait { animation: pf-cabinet-grow .6s var(--pf-cabinet-ease) calc(.9s + var(--pf-cabinet-i) * 25ms) both; }
+  }
 
   // The timeline sweeps instead (js/cabinet.js).
   .pf-js & .pf-cabinet__timeline .pf-cabinet__track i { animation: none; }

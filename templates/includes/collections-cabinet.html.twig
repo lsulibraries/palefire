@@ -96,7 +96,7 @@
             {% endif %}
 
             {% if c.chart or c.parts %}
-              {% set wide = c.chart and c.chart.kind in ['column', 'zoom'] %}
+              {% set wide = c.chart and c.chart.kind in ['column', 'zoom', 'memory'] %}
               <div class="pf-cabinet__band pf-cabinet__band--pair{{ wide ? ' is-wide' }}">
                 {% if c.chart %}
                   {% set chart = c.chart %}
@@ -180,6 +180,34 @@
                           <li style="--pf-cabinet-w: {{ row.width }}%"{% if row.tip %} class="pf-cabinet__tip-host" tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}><span class="pf-cabinet__bar-text"><span>{{ row.label }}</span><span>{{ row.value }}</span></span><i aria-hidden="true"></i>{{ _self.tip(tip_id, row.label, row.value ~ (chart.unit ? ' ' ~ chart.unit), row.tip) }}</li>
                         {% endfor %}
                       </ul>
+                    {% elseif chart.kind == 'memory' %}
+                      {# Remembered and recorded: each series' years remembered
+                         (a thin line), the wait (dashed) and the years
+                         recorded (the accent), on one axis; each row's
+                         years are its text and its tooltip. #}
+                      <div class="pf-cabinet__memory">
+                        <p class="pf-cabinet__legend" aria-hidden="true"><span><i class="is-remembered"></i>{{ 'Years the interviews remember'|t }}</span><span><i class="is-wait"></i>{{ 'The wait'|t }}</span><span><i class="is-recorded"></i>{{ 'Years they were recorded'|t }}</span></p>
+                        <div class="pf-cabinet__memory-plot">
+                          <div class="pf-cabinet__memory-grid" aria-hidden="true">{% for tick in chart.ticks %}<i style="left: {{ tick.left }}%"></i>{% endfor %}</div>
+                          <ul class="pf-cabinet__years" role="list">
+                            {% for row in chart.rows %}
+                              {% set tip_id = cabinet_id ~ '-tip-' ~ drawer_n ~ '-' ~ loop.index %}
+                              <li class="pf-cabinet__year{{ row.tip ? ' pf-cabinet__tip-host' }}" style="--pf-cabinet-i: {{ loop.index0 }}"{% if row.tip %} tabindex="0" aria-describedby="{{ tip_id }}"{% endif %}>
+                                <span class="pf-cabinet__year-name">{{ row.label }}<span class="visually-hidden">: {{ row.said }}</span></span>
+                                <span class="pf-cabinet__track" aria-hidden="true">
+                                  {%- if row.remembers -%}<span class="pf-cabinet__remembered" style="left: {{ row.remembers.left }}%; width: {{ row.remembers.width }}%"></span>{%- endif -%}
+                                  {%- if row.wait -%}<span class="pf-cabinet__wait" style="left: {{ row.wait.left }}%; width: {{ row.wait.width }}%"></span>{%- endif -%}
+                                  {%- for span in row.recorded -%}<i style="left: {{ span.left }}%; width: {{ span.width }}%"></i>{%- endfor -%}
+                                </span>
+                                {{ _self.tip(tip_id, row.label, row.said|capitalize, row.tip) }}
+                              </li>
+                            {% endfor %}
+                          </ul>
+                          <div class="pf-cabinet__axis" aria-hidden="true">
+                            {% for tick in chart.ticks %}<span style="left: {{ tick.left }}%">{{ tick.year }}</span>{% endfor %}
+                          </div>
+                        </div>
+                      </div>
                     {% elseif chart.kind == 'dots' %}
                       {# One dot per item, three to a column; the dots are a
                          drawing (_cabinet.scss), the count is the text. #}

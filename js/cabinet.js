@@ -15,10 +15,14 @@
  *   follows the pointer, names the year and how many record groups were at
  *   work, and lights them (.is-scrub, .is-on). Reduced motion draws the
  *   bars whole and keeps the cursor.
- * - While an open drawer's row is stuck under the breadcrumb bar, the row
- *   gets .is-stuck (its glass) and the reading rail .is-cabinet-stuck and
- *   the row's height (--pf-cabinet-stuck-h), so
- *   the reading rail starts under it (_cabinet.scss).
+ * - Once an open drawer's row has scrolled under the breadcrumb bar, the
+ *   bar carries the drawer: a last crumb with its name (back to its row),
+ *   Close drawer at the bar's end and a line for how far through the drawer
+ *   the reader is (--pf-cabinet-p); all taken away when the row comes back
+ *   or the drawer ends (_cabinet.scss).
+ * - An open drawer's figures count up from zero to their value, the words
+ *   around them as written; screen readers get the value only. Not with
+ *   reduced motion.
  */
 (function (Drupal, once) {
   const HOST = '.pf-cabinet__tip-host';
@@ -56,43 +60,75 @@
         });
       });
 
-      once('pf-cabinet-stuck', '.pf-cabinet', context).forEach((cabinet) => {
-        // Only the row and the rail change, never <html>: a class or a
-        // custom property there restyles every element on the page, which
-        // made switching drawers stutter.
-        const rail = document.querySelector('.pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar');
+      once('pf-cabinet-bar', '.pf-cabinet', context).forEach((cabinet) => {
+        const bar = document.querySelector('.pf-landing__bar');
+        const list = bar ? bar.querySelector('.breadcrumb') : null;
+        const inner = bar ? bar.querySelector('.pf-landing__bar-inner') : null;
+        if (!list || !inner) {
+          return;
+        }
+        // Built once, put in the bar only while they are needed (a hidden
+        // last crumb would change which crumbs phones keep, _landing-features.scss).
+        const crumb = document.createElement('li');
+        crumb.className = 'breadcrumb-item pf-breadcrumb__drawer';
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'pf-breadcrumb__toc';
+        const label = document.createElement('span');
+        label.className = 'pf-breadcrumb__section-label';
+        const hint = document.createElement('span');
+        hint.className = 'visually-hidden';
+        hint.textContent = ', ' + Drupal.t('back to its start');
+        back.append(label, hint);
+        crumb.append(back);
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'pf-cabinet-close';
+        close.textContent = Drupal.t('Close drawer');
+        const line = document.createElement('span');
+        line.className = 'pf-cabinet-progress';
+        line.setAttribute('aria-hidden', 'true');
+        let current = null;
         let frame = 0;
-        let pinned = null;
-        let height = '';
+
+        const cover = () => Math.max(0, bar.getBoundingClientRect().bottom);
+        const toRow = (row) => {
+          window.scrollTo({ top: Math.max(0, row.getBoundingClientRect().top + window.scrollY - cover() - 8), behavior: 'auto' });
+          row.focus({ preventScroll: true });
+        };
+        const show = (drawer) => {
+          if (drawer === current) {
+            return;
+          }
+          current = drawer;
+          if (!drawer) {
+            crumb.remove();
+            close.remove();
+            line.remove();
+            return;
+          }
+          const name = drawer.querySelector('.pf-cabinet__name');
+          label.textContent = name.textContent.trim();
+          close.setAttribute('aria-label', Drupal.t('Close drawer: @name', { '@name': name.textContent.trim() }));
+          list.append(crumb);
+          inner.append(close, line);
+        };
         const check = () => {
           frame = 0;
           const row = cabinet.querySelector('.pf-cabinet__drawer[open] > .pf-cabinet__row');
-          let stuck = false;
-          if (row) {
-            const box = row.getBoundingClientRect();
-            const drawer = row.parentElement.getBoundingClientRect();
-            // Stuck: held below its drawer's top edge (it has scrolled past
-            // the bars) while the rest of the drawer runs on below it.
-            // Geometry only, so nothing forces a restyle.
-            stuck = box.top > drawer.top + 1 && drawer.bottom > box.bottom + 1;
-            const h = Math.round(box.height) + 'px';
-            if (stuck && rail && h !== height) {
-              rail.style.setProperty('--pf-cabinet-stuck-h', h);
-              height = h;
-            }
+          // Drawers show from 64rem of room only; the phone menu has none.
+          if (!row || !row.offsetParent) {
+            show(null);
+            return;
           }
-          const now = stuck ? row : null;
-          if (now !== pinned) {
-            if (pinned) {
-              pinned.classList.remove('is-stuck');
-            }
-            if (now) {
-              now.classList.add('is-stuck');
-            }
-            if (rail && !now !== !pinned) {
-              rail.classList.toggle('is-cabinet-stuck', !!now);
-            }
-            pinned = now;
+          const top = cover();
+          const box = row.parentElement.getBoundingClientRect();
+          const gone = row.getBoundingClientRect().bottom <= top;
+          show(gone && box.bottom > top + 48 ? row.parentElement : null);
+          if (current) {
+            const run = box.height - (window.innerHeight - top);
+            const p = run > 0 ? Math.min(1, Math.max(0, (top - box.top) / run)) : 1;
+            line.style.setProperty('--pf-cabinet-p', p.toFixed(3));
           }
         };
         const queue = () => {
@@ -100,13 +136,72 @@
             frame = requestAnimationFrame(check);
           }
         };
-        if (rail) {
-          rail.classList.add('pf-has-cabinet');
-        }
+        back.addEventListener('click', () => {
+          if (current) {
+            toRow(current.querySelector('.pf-cabinet__row'));
+          }
+        });
+        close.addEventListener('click', () => {
+          if (!current) {
+            return;
+          }
+          const drawer = current;
+          const row = drawer.querySelector('.pf-cabinet__row');
+          drawer.open = false;
+          show(null);
+          toRow(row);
+        });
         window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', queue, { passive: true });
         cabinet.addEventListener('toggle', queue, true);
         queue();
+      });
+
+      once('pf-cabinet-count', '.pf-cabinet__drawer', context).forEach((drawer) => {
+        // Each figure: its number counts up, the words around it ("+",
+        // "million+", "th c.") stay. The written value is what screen
+        // readers get; the counting copy is hidden from them.
+        const values = Array.from(drawer.querySelectorAll('.pf-cabinet__value')).map((el) => {
+          const text = el.textContent.trim();
+          const match = text.match(/^([^\d]*)(\d[\d,]*)(.*)$/);
+          // Not an ordinal ("15th c."): it would count through "1th", "2th".
+          if (!match || /^(st|nd|rd|th)\b/.test(match[3])) {
+            return null;
+          }
+          const said = document.createElement('span');
+          said.className = 'visually-hidden';
+          said.textContent = text;
+          const shown = document.createElement('span');
+          shown.setAttribute('aria-hidden', 'true');
+          shown.textContent = text;
+          el.replaceChildren(said, shown);
+          return { shown, text, before: match[1], after: match[3], to: Number(match[2].replace(/,/g, '')), commas: match[2].includes(',') };
+        }).filter(Boolean);
+        if (!values.length) {
+          return;
+        }
+        const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
+        const format = (n, commas) => (commas ? n.toLocaleString('en-US') : String(n));
+        let frame = 0;
+        drawer.addEventListener('toggle', () => {
+          cancelAnimationFrame(frame);
+          if (!drawer.open || still()) {
+            values.forEach((v) => { v.shown.textContent = v.text; });
+            return;
+          }
+          const start = performance.now() + 150;
+          const step = (now) => {
+            const k = Math.min(1, Math.max(0, (now - start) / 1400));
+            const eased = 1 - Math.pow(1 - k, 4);
+            values.forEach((v) => {
+              v.shown.textContent = k >= 1 ? v.text : v.before + format(Math.round(v.to * eased), v.commas) + v.after;
+            });
+            if (k < 1) {
+              frame = requestAnimationFrame(step);
+            }
+          };
+          frame = requestAnimationFrame(step);
+        });
       });
 
       once('pf-cabinet-timeline', '.pf-cabinet__timeline', context).forEach((line) => {

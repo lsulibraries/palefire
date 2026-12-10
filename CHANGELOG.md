@@ -2,6 +2,10 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet links stay on /v2. Each drawer photo's link (in the viewer) was the Louisiana Digital Library record, a Scholarly Repository Gumbo page or the Gladys Clark finding aid PDF; it is now "Search the collections", a `/v2/search?mode=special&q=` search for the photo's source collection (`data/special-ledger.json`, 26 links; each query checked to return results). The exhibition links and each drawer's buttons were already on /v2.
+
+- **2026-12-10:** Collections cabinet: hovering a closed row zooms its reel 4% from the middle over 1.8s (`scale` on `.pf-cabinet__reel`) in place of the 2rem sideways drift, a calmer move. Closed rows clip (`overflow: clip`) so the zoom stays inside the row; the row's own focus outline is not clipped. Reduced motion (the OS setting or the site's own) keeps the brightening and drops the zoom.
+
 - **2026-12-10:** Collections cabinet: the closed rows' reel runs edge to edge (no gap between squares) and the row keeps `clamp(1rem, 2cqi, 1.75rem)` at its end, so the plus sign sits inside the photos rather than on their edge. The open drawer's film is smaller, `clamp(9rem, 6rem + 6cqi, 13rem)` tall (was up to 20rem) and 1rem apart, so more photos show at once; its `sizes` is 13rem to match.
 
 - **2026-12-10:** Collections cabinet: the closed rows' reel and its wash stop at the row's own edge (`inset: 0`, was out to the screen's edge), so the photos no longer run past the drawers. Collections with fewer than eight photos repeat them three times instead of twice so the reel still fills the row past its hover drift.

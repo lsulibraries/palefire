@@ -28,6 +28,11 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-10: an open drawer's name goes into the breadcrumb.** The
+  pinned glass row under the breadcrumb bar read as a second header that
+  wasn't the site's. Of six options (study C chosen), the drawer now joins
+  the page's one bar as its last crumb, with Close drawer and a progress
+  line, only while its row is out of view.
 - **2026-12-10: no photos inside an open drawer.** The photos show only as
   the closed rows' reel; an open drawer starts with its note and figures,
   close under its name. Moving them to the drawer's foot was considered

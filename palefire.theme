@@ -4351,6 +4351,10 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  *     sweep); ticks: year, left; density (an SVG path, 200 by 40: how many
  *     record groups, the online runs aside, cover each year) and peak (the
  *     most in one year).
+ *   - memory (oral history series: years remembered and recorded, 1870 to
+ *     2020): label, tip, said ("remembers 1942 to 1962; recorded 1992"),
+ *     remembers and wait (left, width; or NULL) and recorded (left, width
+ *     each), earliest remembered first; ticks as span.
  * - parts: title, text.
  * - photos also: source (its collection, as written), call (a call
  *   number) and links (text, url: its record, finding aid or exhibition),
@@ -4428,9 +4432,54 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   $source = $cabinet['chart'] ?? NULL;
   $kind = is_array($source) ? ($source['kind'] ?? '') : '';
   $rows = is_array($source) && is_array($source['rows'] ?? NULL) ? $source['rows'] : [];
-  if ($rows && in_array($kind, ['strip', 'rank', 'dots', 'shelf', 'span', 'column', 'zoom'], TRUE)) {
+  if ($rows && in_array($kind, ['strip', 'rank', 'dots', 'shelf', 'span', 'column', 'zoom', 'memory'], TRUE)) {
     $chart = ['kind' => $kind, 'label' => $text($source['label'] ?? ''), 'note' => $text($source['note'] ?? ''), 'unit' => $text($source['unit'] ?? ''), 'rows' => [], 'ticks' => []];
-    if ($kind === 'span') {
+    if ($kind === 'memory') {
+      // Remembered and recorded: for each oral history series, the years its
+      // interviews remember (remembers, one [from, to]) and the years they
+      // were recorded (recorded, a list of [from, to]) on one axis, 1870 to
+      // 2020, with the wait between them; earliest remembered first.
+      $from = 1870;
+      $to = 2020;
+      $at = static fn (int $year): float => round(($year - $from) / ($to - $from) * 100, 2);
+      $pair = static function ($value) use ($from, $to): ?array {
+        if (!is_array($value) || count($value) < 2) {
+          return NULL;
+        }
+        [$start, $end] = array_map('intval', array_slice(array_values($value), 0, 2));
+        return $start >= $from && $end >= $start && $end <= $to ? [$start, $end] : NULL;
+      };
+      $said = static fn (array $span): string => $span[0] === $span[1] ? (string) $span[0] : $span[0] . ' to ' . $span[1];
+      foreach ($rows as $row) {
+        if (!is_array($row)) {
+          continue;
+        }
+        $recorded = array_values(array_filter(array_map($pair, (array) ($row['recorded'] ?? [])), 'is_array'));
+        if (!$recorded) {
+          continue;
+        }
+        usort($recorded, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
+        $remembers = $pair($row['remembers'] ?? NULL);
+        $first = $recorded[0][0];
+        $item = [
+          'label' => $text($row['label'] ?? ''),
+          'tip' => $text($row['tip'] ?? ''),
+          'start' => $remembers ? $remembers[0] : $first,
+          'remembers' => $remembers ? ['left' => $at($remembers[0]), 'width' => max(.6, round($at($remembers[1] + 1) - $at($remembers[0]), 2))] : NULL,
+          'wait' => $remembers && $first > $remembers[1] + 1 ? ['left' => $at($remembers[1] + 1), 'width' => round($at($first) - $at($remembers[1] + 1), 2), 'years' => $first - $remembers[1]] : NULL,
+          'recorded' => array_map(static fn (array $span): array => ['left' => $at($span[0]), 'width' => max(.6, round($at($span[1] + 1) - $at($span[0]), 2))], $recorded),
+          'said' => ($remembers ? 'remembers ' . $said($remembers) . '; ' : '') . 'recorded ' . implode(', ', array_map($said, $recorded)),
+        ];
+        if ($item['label'] !== '') {
+          $chart['rows'][] = $item;
+        }
+      }
+      usort($chart['rows'], static fn (array $a, array $b): int => $a['start'] <=> $b['start']);
+      foreach ([1880, 1900, 1920, 1940, 1960, 1980, 2000] as $year) {
+        $chart['ticks'][] = ['year' => $year, 'left' => $at($year)];
+      }
+    }
+    elseif ($kind === 'span') {
       $from = 1830;
       $to = 2030;
       $at = static fn (int $year): float => round(($year - $from) / ($to - $from) * 100, 2);

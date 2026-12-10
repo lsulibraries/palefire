@@ -2007,6 +2007,10 @@ HTML),
 <li>[content] The Louisiana and Lower Mississippi Valley Collections drawer’s search button now reads “Search the records” instead of “Search the finding aids”.</li>
 <li>[fix] An open drawer’s four figures end on a single line instead of a double line with an empty strip between.</li>
 <li>[design] An open drawer no longer repeats its photos in a strip at the top: it opens straight onto its headline and figures, just under the drawer’s name. The photos stay as the darkened strip behind each closed drawer.</li>
+<li>[design] An open drawer no longer pins a second, blurred bar under the breadcrumb. Once its name scrolls away, the page’s own breadcrumb carries it: the drawer’s name as the last step (choose it to go back to the drawer’s start), Close drawer at the right end, and a thin gold line along the bar for how far through the drawer you are.</li>
+<li>[design] An open drawer’s large figures count up from zero as it opens, and lose the lines above and below them.</li>
+<li>[design] The Oral History drawer’s chart now sets each series’ years remembered against the years its interviews were recorded: a gray line for what the narrators remember, the gold for when they spoke, and a dashed line for the wait between, from the Michael Mulhern centenarians’ 1870s to recordings made in 2016.</li>
+<li>[content] The chart’s years come from the Center’s former series list (about 2016), for the 28 series it dates; newer series are not dated there yet.</li>
 <li>[content] Both collections show ten photos now, five more each from the Louisiana Digital Library: the Baton Rouge riverfront, Jackson Square, James Rivers, The New Advocate and Natchez’s Main Street; and five manuscript facsimiles, from the Ashburnham Pentateuch to the Libro de los medicamentos simples.</li>
 </ul>
 HTML),
