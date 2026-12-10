@@ -6104,11 +6104,11 @@ $pf-deck-strokes: 15, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90;
     fill: color-mix(in srgb, currentColor 8%, var(--pf-deck-bg));
   }
 
-  // Slots, sockets and the counter's window: below the plate, so darker
-  // than the page in either theme.
+  // Slots, sockets and the counter's window: left clear, outlined only, as
+  // on Oral History's series deck. Filled darker than the page they read
+  // as dark spots, near black in the dark reading colors.
   .hole {
-    fill: color-mix(in srgb, currentColor 14%, var(--pf-deck-bg));
-    fill: oklch(from var(--pf-deck-bg) calc(l * (0.55 + 0.35 * l)) c h);
+    fill: none;
   }
 
   .tape {

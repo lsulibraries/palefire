@@ -2080,6 +2080,11 @@ HTML),
 <li>[design] The card under the description is gone again: it repeated the reel on the deck and didn’t look like something to click. “Browse this series →” is now a text link right under the description, and the deck’s reels are see-through, so you can watch the tape grow or shrink to each series’ size as you move down the list.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: The tape deck in an exhibition', <<<'HTML'
+<ul>
+<li>[fix] In an exhibition, a clip with no picture opened full screen plays on the same tape deck as Oral History’s Browse by series: its slots, sockets and counter window are left clear instead of filled in, which showed as dark spots, nearly black in the dark reading colors.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
