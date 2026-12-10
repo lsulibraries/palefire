@@ -278,6 +278,7 @@ series-deck:
   dependencies:
     - core/drupal
     - core/once
+    - palefire/drag-glide
 
 # Staff directory (/v2/staff): search and the Department filter. Attached by
 # views-view--palefire-staff--directory.html.twig.

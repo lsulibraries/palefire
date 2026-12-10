@@ -1000,6 +1000,23 @@
                 {% endfor %}
               </div>
               <ul class="pf-series__list" role="list">
+                {# The lead card, as the Faculty Fellows band opens on the
+                   program's own: what a series is, how many there are set
+                   large on a type plate, and every interview in search.
+                   The deck holds it at rest (js/series-deck.js). #}
+                {% set series_total = oral_history_series|reduce((sum, series) => sum + series.count, 0) %}
+                {% set series_total_count = '@count interviews'|t({'@count': series_total|number_format}) %}
+                <li class="pf-series__item pf-series__item--lead">
+                  <a class="pf-series__link pf-series__link--lead" href="/v2/search?mode=special&amp;source%5B%5D=oral_histories" aria-describedby="{{ series_id }}-lead">
+                    <span class="visually-hidden">{{ 'Oral history series: all @series, @count'|t({'@series': oral_history_series|length, '@count': series_total_count}) }}</span>
+                    {% include '@palefire/includes/series-reel.html.twig' with { name: 'Oral history series'|t, count: series_total_count, pack: 136, plate: oral_history_series|length, plate_unit: 'series'|t } only %}
+                    <span class="pf-series__row" aria-hidden="true">
+                      <span class="pf-series__name">{{ 'Oral history series'|t }}</span>
+                      <span class="pf-series__count">{{ series_total_count }}</span>
+                    </span>
+                  </a>
+                  <span class="pf-series__text" id="{{ series_id }}-lead" hidden>{{ 'A series gathers the interviews recorded for one project or about one subject, often by the same interviewer, class or community. Each reel is one series, wound to its size. Open one for its interviews in Combined Search, where each has a summary and its abstract.'|t }}</span>
+                </li>
                 {% for series in oral_history_series %}
                   {% set series_count = series.count == 1 ? '1 interview'|t : '@count interviews'|t({'@count': series.count|number_format}) %}
                   <li class="pf-series__item">

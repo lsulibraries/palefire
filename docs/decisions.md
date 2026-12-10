@@ -72,6 +72,22 @@ it) when it is reversed, and say what replaced it.
   non-indexed aside. Reason: visitors scrolled past a section that repeated the
   hero's hours. Mockup: `docs/mockups/visit-row-drawer.html`.
 
+## /v2/oralhistory
+
+- **2026-12-10: Browse by series is option A2, the deck over a shelf.** Staff
+  liked the deck but missed the description changing: it sat under the deck,
+  often below the fold, while the eye was on the card. From 1024px the series
+  on the deck leads the section (its label on the left, read first; the deck
+  on the right) and every series runs under them on one shelf, opened by a
+  lead card on what a series is, as the Faculty Fellows band opens on its
+  program card. Cards stay links: pointing at or tabbing to one loads the
+  deck, a click opens its interviews. Grid / List became Shelf / List; under
+  1024px the grid stays, with no deck. Rejected: A (one reel at a time, the
+  exhibitions band's way), A1 (the deck beside an index of names), A3 (a tape
+  box label), B (today's layout, its caption moved up). Studies:
+  `docs/mockups/series-reel-band.html` and the canvas "Oral History series:
+  reel band with the deck".
+
 ## Exhibitions
 
 - **2026-12-08: newspaper front pages from NewsBank wait for permission.**

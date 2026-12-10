@@ -16,10 +16,16 @@
  * - name: the series' name.
  * - count: its interview count, as text ("12 interviews").
  * - pack: the tape pack's radius, 50 to 136.
+ * - plate: optional, a figure set large on a type plate in place of the
+ *   reel (the shelf's lead card, landing.html.twig: how many series), with
+ * - plate_unit: the word under it ("series").
  */
 #}
-<span class="pf-series-reel" aria-hidden="true">
+<span class="pf-series-reel{{ plate ? ' pf-series-reel--plate' }}" aria-hidden="true">
   <span class="pf-series-reel__count">{{ count }}</span>
+  {% if plate %}
+  <span class="pf-series-reel__plate"><span class="pf-series-reel__figure">{{ plate }}</span><span class="pf-series-reel__unit">{{ plate_unit }}</span></span>
+  {% else %}
   <svg class="pf-series-reel__reel" viewBox="-170 -170 340 340" focusable="false">
     <g class="pf-series-reel__turn">
       <circle class="pf-series-reel__pack" r="{{ pack }}"/>
@@ -30,5 +36,6 @@
       <circle class="pf-series-reel__hub" r="6"/>
     </g>
   </svg>
+  {% endif %}
   <span class="pf-series-reel__name">{{ name }}</span>
 </span>

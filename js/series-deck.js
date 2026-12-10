@@ -1,11 +1,11 @@
 /**
  * @file
- * The tape deck beside Oral History's series (landing.html.twig,
+ * The tape deck over Oral History's series (landing.html.twig,
  * .pf-series__deck; styled in _landing-features.scss).
  *
- * On wide screens (64rem and up) the section becomes two columns: the
- * heading, its intro and the deck held on the left, the series on the
- * right (.has-deck). The deck's drawing (images/exhibit-deck.svg, the one
+ * On wide screens (64rem and up, .has-deck) the series on the deck leads
+ * the section: its label on the left, the deck on the right, the series
+ * on a shelf under them (see Option A2 below). The deck's drawing (images/exhibit-deck.svg, the one
  * the exhibitions' object view plays clips on) is fetched once, as the
  * section comes near. Pointing at or focusing a series puts it on the
  * deck: the counter shows its interview count, the caption its name,
@@ -21,7 +21,13 @@
  * them, slowing to a stop after. The meters light and their needles rise
  * to playing level and wander slowly about it, each channel its own way,
  * then sink back to rest.
- * At rest it shows the largest series.
+ * At rest it shows the lead card (what a series is, every interview),
+ * else the largest series.
+ *
+ * Option A2 (docs/decisions.md): on wide screens the series on the deck
+ * leads, its label on the left and the deck on the right, and the series
+ * run under them on one shelf (Grid, renamed Shelf here), with Previous /
+ * Next and grab-and-fling. The card on the deck is lifted (.is-on).
  *
  * An easter egg, for the pointer only (the deck stays hidden from assistive
  * tech and out of the tab order; nothing here is needed): its PLAY, PAUSE
@@ -214,7 +220,10 @@
     let svg = null;
     let current = null;
     let swap = 0;
-    const most = Math.max(1, ...links.map((link) => number(seriesOf(link).count)));
+    // The lead card (every series, landing.html.twig) holds the deck at
+    // rest, its reel full; the largest series fills the reel for the rest.
+    const lead = section.querySelector('.pf-series__link--lead');
+    const most = Math.max(1, ...links.filter((link) => link !== lead).map((link) => number(seriesOf(link).count)));
     // How full the supply reel is: the largest series fills it, the
     // smallest still shows a few turns.
     const shareOf = (series) => 0.06 + 0.94 * Math.min(1, number(series.count) / most);
@@ -386,6 +395,8 @@
         return;
       }
       current = series;
+      // The card on the deck, lifted on the shelf (_landing-features.scss).
+      links.forEach((other) => other.classList.toggle('is-on', other === link));
       const fill = () => {
         name.textContent = series.name;
         fit(quiet);
@@ -441,7 +452,55 @@
     };
 
     const largest = links.reduce((best, link) => (number(seriesOf(link).count) > number(seriesOf(best).count) ? link : best), links[0]);
-    put(largest, true);
+    put(lead || largest, true);
+
+    // The shelf (Grid, renamed Shelf beside the deck): the series in one
+    // row under it, Previous / Next at its start as the non-drag way along
+    // (WCAG 2.5.7), a mouse grabbing and flinging it (js/drag-glide.js).
+    // At either end its button dims but stays, so the pair doesn't jump.
+    const list = section.querySelector('.pf-series__list');
+    const gridWord = section.querySelector('.pf-tiles__view[data-pf-view="grid"] span');
+    const gridText = gridWord ? gridWord.textContent : '';
+    let nav = null;
+    const shelf = () => {
+      if (nav || !list) {
+        return;
+      }
+      if (!list.id) {
+        list.id = 'pf-series-shelf-' + Math.random().toString(36).slice(2, 8);
+      }
+      nav = document.createElement('div');
+      nav.className = 'pf-series__shelf-nav';
+      const arrow = (way, label, path) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pf-tiles__shelf-button';
+        button.dataset.pfShelf = way;
+        button.setAttribute('aria-controls', list.id);
+        button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg><span class="visually-hidden"></span>';
+        button.querySelector('span').textContent = label;
+        button.addEventListener('click', () => {
+          list.scrollBy({ left: (way === 'next' ? 1 : -1) * list.clientWidth * 0.8, behavior: still() ? 'auto' : 'smooth' });
+        });
+        nav.append(button);
+        return button;
+      };
+      const back = arrow('prev', Drupal.t('Previous series'), 'M19 12H5m6-6-6 6 6 6');
+      const on = arrow('next', Drupal.t('Next series'), 'M5 12h14m-6-6 6 6-6 6');
+      list.before(nav);
+      const ends = () => {
+        back.disabled = list.scrollLeft <= 1;
+        on.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+      };
+      list.addEventListener('scroll', ends, { passive: true });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(ends).observe(list);
+      }
+      ends();
+      if (Drupal.palefireDragGlide) {
+        Drupal.palefireDragGlide(list, { item: '.pf-series__item' });
+      }
+    };
 
     // The deck drawn large (.is-big) and back.
     const restore = document.createElement('button');
@@ -489,6 +548,12 @@
       }
       section.classList.toggle('has-deck', on);
       deck.hidden = !on;
+      if (gridWord) {
+        gridWord.textContent = on ? Drupal.t('Shelf') : gridText;
+      }
+      if (on) {
+        shelf();
+      }
       if (on && !loaded) {
         loaded = true;
         if ('IntersectionObserver' in window) {

@@ -2064,6 +2064,12 @@ HTML),
 <li>[feature] Choosing a series on Oral History opens its interviews in Combined Search, and now the series’ description sits under its name there, so you know what the series covers before browsing its interviews. A long description shows its first three lines with Read more. Editors change it in the series’ Description in the Oral history series vocabulary.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: The series under the deck', <<<'HTML'
+<ul>
+<li>[design] On Oral History, Browse by series now leads with the series on the tape deck: its name and full description on the left, where you read first, and the deck on the right. Every series sits on one shelf of reels under them, to scroll with the arrows or drag. Pointing at a reel, or tabbing to it, lifts it and puts it on the deck, so the description changes right above it; a click opens its interviews, as before. The Grid / List switch reads Shelf / List, and phones keep the grid.</li>
+<li>[feature] The shelf opens with a card on what an oral history series is, with how many series there are and a link to every interview, as the Faculty Fellows band opens on the program. It is on the deck when the page loads.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

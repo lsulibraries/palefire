@@ -6489,6 +6489,48 @@ html.pf-a11y-motion .pf-hero-banner__map {
   }
 }
 
+// The lead card (landing.html.twig): no reel or case, the number of series
+// set large on a plate of the gold, as the Faculty Fellows band's program
+// card sets its count.
+.pf-series-reel--plate {
+  background: color-mix(in srgb, var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold})) 12%, transparent);
+
+  &::before {
+    display: none;
+  }
+}
+
+.pf-series-reel__plate {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .25rem;
+  padding-bottom: 12%;
+}
+
+.pf-series-reel__figure {
+  color: var(--pf-g-title, var(--pf-toc-active));
+  font: 300 clamp(2.5rem, 30cqi, 5rem)/1 $pf-font-display-serif;
+  letter-spacing: -.03em;
+  font-variant-numeric: lining-nums;
+}
+
+.pf-series-reel__unit {
+  font: clamp(.5625rem, 4.4cqi, .75rem)/1.2 var(--pf-exhibit-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentcolor 82%, transparent);
+}
+
+// Previous / Next for the shelf (js/series-deck.js), shown only beside the
+// deck in Grid (below).
+.pf-series__shelf-nav {
+  display: none;
+}
+
 .pf-series__row {
   display: none;
 }
@@ -6723,14 +6765,8 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
   animation: none;
 }
 
-// Beside the tape deck (js/series-deck.js, .has-deck from 64rem): five
-// columns on the grid's gutter, the heading and intro on the first two,
-// scrolling away with the page, and under them the deck, held there
-// (sticky under the header and page bar, no taller than the screen),
-// the series on the other three (their own container, three columns of
-// cards, four rows to each Show more), the gutter alone between them (no
-// rule: the cards have their own edges). The deck is as large as the column allows with the
-// heading and caption. Its tones are the exhibitions' (.pf-deck__svg,
+// The tape deck over the series (js/series-deck.js, .has-deck from 64rem;
+// the layout is Option A2, at the end of this part). Its tones are the exhibitions' (.pf-deck__svg,
 // _exhibition.scss); while a series goes on it the reels run, the tape
 // winds to the series' share, PLAY lights, the pinch roller presses in,
 // the meters light and their needles lift and drift (js/series-deck.js;
@@ -6997,130 +7033,162 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
   }
 }
 
+// Option A2 (docs/decisions.md), from 64rem with the deck
+// (js/series-deck.js, .has-deck): the series on the deck leads the
+// section, its label on the left (read first) and the deck on the right,
+// one height, then every series on one shelf under them. The deck is as
+// tall as the screen allows with a row of the shelf in view, 24 to 34rem.
+// The label keeps the deck's height whatever the series, so the shelf
+// never moves: name (two lines), description (eight: the fuller one when
+// it fits, else the short line, js/series-deck.js), then View N interviews.
 @media (min-width: 64rem) {
   .pf-series.has-deck {
-    --pf-series-gap: clamp(1.25rem, 2.25vw, 2rem);
-    --pf-series-top: calc(var(--pf-header-h) + 4.5rem);
-
     .pf-series__split {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      column-gap: var(--pf-series-gap);
-      align-items: start;
+      display: block;
     }
 
-    // The column runs the series' length, the deck level with the first
-    // row of cards (down past the Grid / List row: .pf-tiles__view's
-    // 2.75rem and .pf-tiles__views' margin), and the deck stays: as tall
-    // as what it holds,
-    // never taller than the screen below the header, so all of it stays in
-    // view while the series scroll past and it leaves only when they end.
-    // (Held at the screen's height, a deck at its full size left an empty
-    // foot that met the grid's end first and pushed the deck off the top
-    // while series were still showing.)
     .pf-series__side {
       container-type: inline-size;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(1.5rem, 2.5vw, 2.25rem);
-      grid-column: 1 / span 2;
-      align-self: stretch;
-      padding-top: calc(2.75rem + clamp(1rem, 2vw, 1.5rem));
-      padding-right: clamp(.5rem, 1.5vw, 1.5rem);
+      margin-bottom: clamp(2rem, 4vw, 3rem);
     }
 
-    // The deck across the whole column (its two of the five), at the
-    // drawing's proportions (.8177). Where the screen is too short for it
-    // and the caption, the caption goes up over the drawing's foot (--over,
-    // just what the screen lacks) and the drawing fades out above it, the
-    // fade starting a little above the caption and ending inside it at a
-    // trace (15%) of the drawing: enough to see the deck go on under the
-    // words, too faint to cross them. No more than 40% of the drawing goes
-    // under; on a shorter screen still, it narrows (centered) to keep to
-    // that.
     .pf-series__deck {
-      --avail: calc(100svh - var(--pf-series-top) - 1.5rem);
-      --deck-w: min(100cqw, (var(--avail) - var(--pf-now-h) - 1.25rem) * .8177 / .6);
-      --deck-h: calc(var(--deck-w) / .8177);
-      --over: max(0px, var(--deck-h) + 1.25rem + var(--pf-now-h) - var(--avail));
-      position: sticky;
-      top: var(--pf-series-top);
-      max-height: var(--avail);
+      --deck-h: clamp(24rem, 100svh - var(--pf-header-h, 4rem) - 26rem, 34rem);
+      --deck-w: calc(var(--deck-h) * .8177);
+      --pf-now-name: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: clamp(2rem, 6vw, 6rem);
     }
 
     .pf-series__machine {
+      order: 2;
       flex: none;
-      align-self: center;
       width: var(--deck-w);
       height: var(--deck-h);
       min-height: 0;
       aspect-ratio: auto;
-      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8 * var(--over)), rgb(0 0 0 / .15) calc(100% - .7 * var(--over)));
-      mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8 * var(--over)), rgb(0 0 0 / .15) calc(100% - .7 * var(--over)));
-    }
-
-    .pf-series__now {
-      margin-top: calc(-1 * var(--over));
-    }
-
-    .pf-series__body {
-      container: pf-series / inline-size;
-      grid-column: 3 / span 3;
-      min-width: 0;
-    }
-
-    .pf-series__views[data-pf-view="grid"] :is(.pf-series__list, .pf-series__fold) {
-      --pf-cols: 3;
-      --pf-gap: var(--pf-series-gap);
-      --pf-fold-rows: 4;
-    }
-
-    // The list one column here: twelve rows to a fold, as the grid's
-    // twelve cards.
-    .pf-series__views[data-pf-view="list"] .pf-series__list {
-      --pf-fold-rows: 12;
-    }
-
-    // The easter egg (js/series-deck.js): double-clicked, the deck is drawn
-    // across the whole section, with the series under it (the caption
-    // keeps a readable 48rem at its left); it scrolls with the page, unfaded. Restore (at its top
-    // right), another double-click or Escape puts it back. A secret: no
-    // cursor gives it away.
-    .pf-series__machine {
       user-select: none;
     }
 
-    &.is-big {
-      .pf-series__split {
-        row-gap: clamp(2rem, 4vw, 3rem);
+    .pf-series__now {
+      flex: 1 1 0;
+      gap: .75rem;
+      max-width: 44rem;
+      height: var(--deck-h);
+      padding-top: clamp(.5rem, 2vw, 2rem);
+    }
+
+    .pf-series__now-text {
+      max-width: none;
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-line-clamp: 8;
+    }
+
+    .pf-series__now-open {
+      align-self: flex-start;
+      margin-top: .75rem;
+    }
+
+    .pf-series__body {
+      min-width: 0;
+    }
+
+    // The shelf: one row of cards, five and a half across so the next one
+    // shows it goes on, scrolling sideways and snapping to each; Previous /
+    // Next at its start on the switch's line (js/series-deck.js). Every
+    // card shows (no fold). The padding above leaves room for the card on
+    // the deck to lift.
+    .pf-series__views[data-pf-view="grid"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: 1.5rem;
+
+      > .pf-tiles__views {
+        grid-row: 1;
+        grid-column: 2;
       }
 
-      :is(.pf-series__side, .pf-series__body) {
+      > .pf-series__shelf-nav {
+        display: flex;
+        grid-row: 1;
+        grid-column: 1;
+        margin-bottom: clamp(1rem, 2vw, 1.5rem);
+      }
+
+      .pf-series__list {
+        --pf-fold-rows: 99;
         grid-column: 1 / -1;
+        grid-template-columns: none;
+        grid-auto-columns: calc((100% - 4.5 * var(--pf-gap)) / 5.5);
+        grid-auto-flow: column;
+        margin-top: -.75rem;
+        padding-block: .75rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
       }
 
-      .pf-series__side {
-        padding: 0;
+      .pf-series__item {
+        scroll-snap-align: start;
       }
 
+      .pf-series__fold {
+        display: none;
+      }
+    }
+
+    // The card on the deck: lifted, its case cleared and a gold edge on its
+    // count band.
+    .pf-series__link.is-on {
+      translate: 0 -.5rem;
+
+      .pf-series-reel::before {
+        opacity: 0;
+      }
+
+      .pf-series-reel__count {
+        box-shadow: inset 0 2px 0 var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold}));
+      }
+
+      .pf-series-reel__name {
+        color: var(--pf-g-title, var(--pf-toc-active));
+      }
+    }
+
+    // The easter egg (js/series-deck.js): double-clicked, the deck is drawn
+    // across the whole section, the label under it at a readable 48rem; it
+    // scrolls with the page. Restore (at its top right), another
+    // double-click or Escape puts it back. A secret: no cursor gives it away.
+    &.is-big {
       .pf-series__deck {
-        --deck-w: 100cqw;
-        --over: 0px;
-        position: relative;
-        top: auto;
-        max-height: none;
+        --deck-w: 100%;
+        flex-direction: column;
         scroll-margin-top: calc(var(--pf-header-h) + 1.5rem);
       }
 
       .pf-series__machine {
-        -webkit-mask-image: none;
-        mask-image: none;
+        order: 0;
+        width: 100%;
+        height: auto;
+        aspect-ratio: .8177;
       }
 
       .pf-series__now {
         width: min(100%, 48rem);
+        height: auto;
       }
     }
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) .pf-series.has-deck .pf-series__link {
+    transition: translate .5s cubic-bezier(.2, .7, .2, 1);
   }
 }
 
