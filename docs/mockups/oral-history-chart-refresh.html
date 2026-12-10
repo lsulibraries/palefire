@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oral History drawer: Remembered and recorded, refreshed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm museum wall text, Swiss order
+   IDEA: memory sharpens as it nears the telling; the archive has a shape
+   PICTURE: the live Oral History drawer chart, refreshed: fading rails, a
+            mirrored density river (remembered above, recorded below), a
+            playhead sweep on first view, a year cursor after
+   COLOR and TYPE: Palefire plum, gold for recording, ink for memory;
+            Roboto text, Roboto Mono labels */
+:root{color-scheme:dark;--bg:#2e2b30;--deep:#252227;--ink:#f8f7f9;--mute:#b7b3ba;--hair:rgba(248,247,249,.2);--gold:#e6c66f;--ease:cubic-bezier(.2,.7,.2,1);--y0:1870;--span:150}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono{font-family:"Roboto Mono",Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+.intro{padding:clamp(32px,5vw,72px) 0 8px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.06;font-weight:400;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.intro p{margin:0 0 10px;max-width:72ch;color:var(--mute);font-size:17px}.intro b{color:var(--ink);font-weight:500}
+.intro ol{margin:16px 0 0;padding-left:1.25rem;color:var(--mute);max-width:80ch}.intro ol b{color:var(--ink);font-weight:500}
+.switch{display:inline-flex;gap:4px;margin:28px 0 0;padding:4px;background:rgba(248,247,249,.06)}
+.switch button{min-height:44px;padding:0 18px;font:700 12px/1 "Roboto Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:0;cursor:pointer;transition:color .2s,background .2s}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed=true]{color:var(--ink);background:rgba(248,247,249,.12)}
+.switch .replay{margin-left:8px}
+
+.drawer{margin-top:24px;border-top:1px solid var(--hair);container-type:inline-size}
+.row{display:flex;align-items:center;gap:24px;min-height:80px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.row h2{flex:1;margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.15;color:var(--gold)}
+.row .fig{font-size:30px;font-weight:300;letter-spacing:-.02em;white-space:nowrap}.row .unit{color:var(--mute);font-size:15px;width:9rem}
+@container (max-width:640px){.row .unit{display:none}.row .fig{font-size:24px}}
+.ch{padding:40px 0 8px}
+.ch h3{margin:0 0 16px;color:var(--gold)}
+.note{margin:24px 0 0;font-size:14px;color:var(--mute);max-width:76ch}
+
+/* ---------- Shared plot geometry ---------- */
+.mem{--name-w:clamp(11rem,22cqi,15.5rem);--gut:1.25rem;--now:2020;position:relative}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px;font-size:13px;color:var(--mute)}
+.lgd span{display:inline-flex;align-items:center;gap:8px}.lgd i{display:inline-block;width:22px}
+.plot{position:relative}
+.axis{position:sticky;top:0;z-index:3;height:2rem;background:var(--bg);border-bottom:1px solid var(--hair)}
+.axis .sc{position:relative;height:100%;margin-left:calc(var(--name-w) + var(--gut))}
+.axis span{position:absolute;top:50%;translate:-50% -50%;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.axis span.end{translate:-100% -50%}
+.axis .now{padding:0 6px;font:700 12px/1.5 "Roboto Mono",monospace;letter-spacing:.08em;color:var(--bg);background:var(--ink);translate:calc(var(--k,.5) * -100%) -50%;left:calc(var(--k,0) * 100%);opacity:0;transition:opacity .25s}
+.layer{position:absolute;inset:2rem 0 0 calc(var(--name-w) + var(--gut));pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;width:1px;background:rgba(248,247,249,.07)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{position:relative;display:grid;grid-template-columns:var(--name-w) minmax(0,1fr);gap:var(--gut);align-items:center;min-height:1.75rem;padding:2px 0}
+.rows a{color:inherit;text-decoration:none;font-size:14px;line-height:1.25}
+.rows a::after{content:"";position:absolute;inset:0}
+.rows a:hover,.rows a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.rows a:focus-visible{outline:none}.rows a:focus-visible::after{outline:2px solid var(--ink);outline-offset:1px;border-radius:2px}
+.tr{position:relative;height:.75rem}
+
+/* ---------- Today's chart (as live) ---------- */
+.mem.is-old{--name-w:clamp(12rem,24cqi,17rem);--gut:.75rem}
+.is-old .rem{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:rgba(248,247,249,.45)}
+.is-old .wait{position:absolute;top:50%;height:0;border-top:1px dashed rgba(230,198,111,.6)}
+.is-old .rec{position:absolute;inset-block:0;min-width:3px;background:var(--gold)}
+.is-old .lgd .r1{height:3px;background:rgba(248,247,249,.45)}.is-old .lgd .r2{border-top:1px dashed rgba(230,198,111,.6)}.is-old .lgd .r3{width:8px;height:12px;background:var(--gold)}
+
+/* ---------- The refresh ---------- */
+/* 5. Names right-aligned against the plot: no dead gap. */
+.is-new .rows a{justify-self:end;text-align:right;color:var(--mute);transition:color .25s}
+.is-new .rows li:hover a,.is-new .rows li:focus-within a{color:var(--ink)}
+
+/* 2. The river: remembered above the line, recorded below, one scale. */
+.river{display:grid;grid-template-columns:var(--name-w) minmax(0,1fr);gap:var(--gut);align-items:center;margin:0 0 6px}
+.river dl{margin:0;justify-self:end;text-align:right;font-size:12px;line-height:1.35;color:var(--mute)}
+.river dl div{display:flex;justify-content:flex-end;gap:8px;align-items:baseline}
+.river dt{font:700 11px/1.4 "Roboto Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.river dd{margin:0;min-width:2ch;font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px;font-weight:300}
+.river dd.g{color:var(--gold)}
+.river svg{display:block;width:100%;height:84px;overflow:visible;clip-path:inset(-2px calc(100% - (var(--now) - var(--y0)) * 100% / var(--span)) -2px 0)}
+.river .up{fill:url(#fadeUp);stroke:rgba(248,247,249,.55);stroke-width:1;vector-effect:non-scaling-stroke}
+.river .dn{fill:rgba(230,198,111,.28);stroke:var(--gold);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.river .base{stroke:var(--hair);stroke-width:1;vector-effect:non-scaling-stroke}
+
+/* 1. Fading-memory rails: faint at the earliest year, strong at the telling;
+      the wait a thin line warming to gold; the recording gold. */
+.is-new .tr{clip-path:inset(-4px calc(100% - (var(--now) - var(--y0)) * 100% / var(--span)) -4px -4px)}
+.is-new .rem{position:absolute;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:linear-gradient(90deg,rgba(248,247,249,.06),rgba(248,247,249,.62))}
+.is-new .wait{position:absolute;top:50%;height:1px;background:linear-gradient(90deg,rgba(248,247,249,.35),rgba(230,198,111,.75))}
+.is-new .rec{position:absolute;inset-block:0;min-width:4px;border-radius:1px;background:var(--gold);transform-origin:50% 100%;transition:transform .5s var(--ease),opacity .5s}
+.is-new .rec.off{transform:scaleY(0);opacity:0}
+.is-new .lgd .r1{height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(248,247,249,.06),rgba(248,247,249,.62))}
+.is-new .lgd .r2{height:1px;background:linear-gradient(90deg,rgba(248,247,249,.35),rgba(230,198,111,.75))}
+.is-new .lgd .r3{width:8px;height:12px;background:var(--gold)}
+/* Faint bands on alternate rows, a stronger one under the pointer, so a
+   name and its rail read as one line across the plot. */
+.is-new .rows li{transition:opacity .25s,background-color .2s}
+.is-new .rows li:nth-child(even){background:rgba(248,247,249,.035)}
+.is-new .rows li:is(:hover,:focus-within){background:rgba(248,247,249,.08)}
+
+/* 3. Playhead: sweeps once on first view, then hands over to the cursor. */
+.head{position:absolute;top:0;bottom:0;width:1px;left:calc((var(--now) - var(--y0)) * 100% / var(--span));background:var(--gold);opacity:0;transition:opacity .4s}
+.head span{position:absolute;top:-1.5rem;left:6px;font:700 12px/1.5 "Roboto Mono",monospace;letter-spacing:.08em;color:var(--gold)}
+.is-sweeping .head{opacity:1}
+.cur{position:absolute;top:0;bottom:0;width:1px;left:calc(var(--k,0) * 100%);background:var(--ink);opacity:0;transition:opacity .25s}
+.is-scrub .cur{opacity:.9}.is-scrub .axis .now{opacity:1}
+.is-scrub .rows li:not(.on){opacity:.38}
+.is-scrub .rows li.on a{color:var(--ink)}
+.is-new .plot{cursor:crosshair}
+
+/* Phones: the name above its track. */
+@container (max-width:700px){
+  .mem{--name-w:0px;--gut:0px}
+  .rows li{grid-template-columns:1fr;padding:6px 0 2px}
+  .is-new .rows a{justify-self:start;text-align:left}
+  .river{grid-template-columns:1fr}.river dl{justify-self:start;text-align:left;display:flex;gap:16px}
+  .axis .sc{margin-left:0}
+}
+@container (max-width:520px){.axis span:nth-child(even):not(.now){display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="intro">
+<h1>Remembered and recorded, refreshed</h1>
+<p>The Oral History drawer’s chart in Yours to Explore, with the same 28 series as the live page (<code>data/special-ledger.json</code>). Use the switch to compare with today’s chart.</p>
+<ol>
+<li><b>Fading-memory rails.</b> Each span of remembered years starts faint at its earliest year and grows stronger toward the recording. The wait is a thin line that turns gold as it reaches the recording.</li>
+<li><b>A river on top.</b> Above the line, how many series remember each year; below it, in gold, how many were recording that year, on the same scale.</li>
+<li><b>A playhead sweep</b> the first time the chart comes into view, as University Archives does. The rails draw as it passes and each recording lights when it’s reached. After that, a year cursor follows the pointer and reads out the river.</li>
+<li><b>Names right-aligned</b> against the plot, in the muted color until hovered, so there’s no gap between a name and its line.</li>
+</ol>
+<div class="switch" role="group" aria-label="Chart">
+<button type="button" data-v="new" aria-pressed="true">Refreshed</button>
+<button type="button" data-v="old" aria-pressed="false">Today</button>
+<button type="button" class="replay">Replay sweep</button>
+</div>
+</section>
+
+<div class="drawer">
+<div class="row"><h2>T. Harry Williams Center for Oral History</h2><span class="fig">1870</span><span class="unit">earliest year remembered</span></div>
+<figure class="ch" style="margin:0">
+<h3 class="mono">Remembered and recorded</h3>
+<div class="mem is-new" id="mem"></div>
+<figcaption class="note">Twenty-eight series dated on the Center’s former series list (about 2016), in the order of the years they remember. Newer series are not dated there yet.</figcaption>
+</figure>
+</div>
+</div>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="fadeUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f7f9" stop-opacity=".30"/><stop offset="1" stop-color="#f8f7f9" stop-opacity=".04"/></linearGradient>
+</defs></svg>
+
+<script>
+{
+const DATA=[{"t": "Acadian Handicraft Project", "m": [1942, 1962], "r": [[1992, 1992]], "tip": "Women who worked in the Acadian Handicraft Project, which the General Education Board backed to keep French language and crafts alive in Louisiana."}, {"t": "Adrienne LaCour Four Corners Series", "m": [1920, 1993], "r": [[1993, 1993]], "tip": "Land use and community history in Four Corners, a largely African American community near New Iberia."}, {"t": "Americans in Vietnam", "m": [1963, 1975], "r": [[1974, 1977]], "tip": "American servicemen and Vietnamese civilians living in America, interviewed as the Vietnam War ended in the mid-1970s."}, {"t": "Baton Rouge Blues", "m": null, "r": [[1996, 2008]], "tip": "Baton Rouge blues musicians and the history of the blues in the city."}, {"t": "Baton Rouge History and Culture", "m": null, "r": [[1990, 2009]], "tip": "The culture and history of Baton Rouge."}, {"t": "Baton Rouge Insurance Industry", "m": [1940, 1999], "r": [[1992, 1992], [1995, 1995], [1998, 1998]], "tip": "Leaders of the Baton Rouge insurance industry."}, {"t": "Baton Rouge’s LGBTQ Community: Then and Now", "m": [1950, 2009], "r": [[2009, 2009]], "tip": "LGBTQ residents of Baton Rouge on their lives, then and now."}, {"t": "Bayou Lafourche Oral History Project", "m": [1920, 2010], "r": [[2010, 2010]], "tip": "Residents along Bayou Lafourche on the place of religion in their lives, recorded by LSU Religious Studies."}, {"t": "British Voices from South Asia", "m": [1890, 1949], "r": [[1978, 1980]], "tip": "Britons who lived and worked in India before independence, on daily life and the contact of cultures."}, {"t": "Brusly Centennial Oral History Project", "m": null, "r": [[1996, 2006]], "tip": "The history of Brusly, in West Baton Rouge Parish."}, {"t": "Civil Rights Series", "m": [1930, 1979], "r": [[1993, 2003]], "tip": "The civil rights movement in Baton Rouge and the parishes around it."}, {"t": "Gillis Long Series", "m": [1940, 1985], "r": [[1986, 1987]], "tip": "Friends and critics of the Democratic congressman Gillis Long."}, {"t": "History of Louisiana Cooperative Extension Services", "m": [1940, 2015], "r": [[2014, 2015]], "tip": "What the Cooperative Extension Service has meant to Louisiana."}, {"t": "Hurricane Betsy Survivor Stories", "m": [1950, 2003], "r": [[2003, 2003]], "tip": "Residents of New Orleans’ Lower Ninth Ward on surviving Hurricane Betsy in 1965, and the years after."}, {"t": "Louisiana Sea Grant Coastal Change Oral Histories Project", "m": [1920, 2013], "r": [[2012, 2013]], "tip": "South Louisiana high school students interviewed their own communities about coastal change."}, {"t": "McKinley High School Oral History Project", "m": [1920, 2006], "r": [[1995, 1998], [2002, 2002], [2005, 2006]], "tip": "McKinley High School students, with faculty and students from LSU’s College of Education, interviewed Baton Rouge residents on African American life in the city."}, {"t": "Michael Mulhern Centenarians Series", "m": [1870, 1974], "r": [[1969, 1969], [1971, 1971], [1974, 1974]], "tip": "Centenarians recall life under slavery and service in the Spanish-American War."}, {"t": "Military Series", "m": [1930, 1979], "r": [[1992, 2016]], "tip": "Louisiana’s military tradition, above all World War II."}, {"t": "Perique Tobacco", "m": null, "r": [[2000, 2000]], "tip": "Growing and processing perique, a tobacco of St. James Parish."}, {"t": "Political Series", "m": [1920, 2009], "r": [[1992, 2016]], "tip": "Louisiana’s political history."}, {"t": "Robert Ray Cox Series", "m": [1920, 1979], "r": [[1977, 1979]], "tip": "Louisiana’s political history."}, {"t": "Sue Hebert Series", "m": [1900, 2006], "r": [[1979, 1979], [2006, 2006]], "tip": "Local history of Plaquemine, Bayou Sorrel and Bayou Chene, in the Atchafalaya Basin."}, {"t": "United Houma Nation", "m": null, "r": [[1996, 1997], [2003, 2003], [2009, 2010]], "tip": "Members of the United Houma Nation of south Louisiana on their twentieth and twenty-first centuries."}, {"t": "University History", "m": [1908, 2016], "r": [[1970, 2016]], "tip": "Faculty, staff and alumni, recorded by LSU Recording Services and Williams Center staff, volunteers and graduate students."}, {"t": "Volunteers of America", "m": [1930, 1999], "r": [[1994, 1995]], "tip": "The Baton Rouge chapter of the Volunteers of America."}, {"t": "West Baton Rouge Parish Remembrance", "m": [1930, 1979], "r": [[1995, 1997], [1999, 1999]], "tip": "The history, experiences and contributions of African Americans in West Baton Rouge Parish."}, {"t": "WJBO Radio Interviews", "m": [1970, 1979], "r": [[1970, 1979]], "tip": "Interviews broadcast on WJBO’s “Topic Today” in the 1970s."}, {"t": "Women’s Council of Greater Baton Rouge", "m": [1930, 1999], "r": [[1995, 1995]], "tip": "Prominent Baton Rouge women and the work for women’s rights."}];
+const Y0=1870,Y1=2020,SPAN=Y1-Y0,TICKS=[1880,1900,1920,1940,1960,1980,2000,2020];
+const pct=y=>((y-Y0)/SPAN*100).toFixed(3);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows=DATA.map((s,i)=>({...s,i,start:s.m?s.m[0]:Math.min(...s.r.map(r=>r[0]))})).sort((a,b)=>a.start-b.start||a.i-b.i);
+rows.forEach(s=>{
+  const lastRec=s.r&&s.r.length?Math.min(...s.r.map(r=>r[0])):null;
+  s.waitFrom=s.m&&lastRec&&lastRec>s.m[1]?s.m[1]:null;s.waitTo=lastRec;
+  s.said=`${s.m?`Remembers ${s.m[0]} to ${s.m[1]}; r`:"R"}ecorded ${s.r.map(r=>r[0]===r[1]?r[0]:r[0]+' to '+r[1]).join(', ')}`;
+});
+
+// Density: per year, series remembering it, series recording it.
+const years=[];for(let y=Y0;y<=Y1;y++)years.push(y);
+const remN=years.map(y=>rows.filter(s=>s.m&&y>=s.m[0]&&y<=s.m[1]).length);
+const recN=years.map(y=>rows.filter(s=>s.r.some(r=>y>=r[0]&&y<=r[1])).length);
+const MAX=Math.max(...remN),H_UP=60,H_DN=22,UNIT=H_UP/MAX;
+// Smooth with a 5-year moving average, then a cardinal-ish curve.
+const smooth=a=>a.map((_,i)=>{let s=0,n=0;for(let j=-2;j<=2;j++){const v=a[i+j];if(v!=null){s+=v;n++}}return s/n});
+const curve=(pts)=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2;d+=`C${mx},${p[1]} ${mx},${q[1]} ${q[0]},${q[1]}`}return d};
+const W=1000,BASE=H_UP;
+const up=smooth(remN).map((v,i)=>[i/SPAN*W,BASE-v*UNIT]);
+const dn=smooth(recN).map((v,i)=>[i/SPAN*W,BASE+Math.min(v*UNIT,H_DN)]);
+const area=(pts)=>curve(pts)+`L${W},${BASE}L0,${BASE}Z`;
+
+function render(kind){
+  const el=document.getElementById('mem');
+  el.className='mem is-'+kind;
+  const isNew=kind==='new';
+  const lgd=isNew
+    ?`<p class="lgd" aria-hidden="true"><span><i class="r1"></i>Years the interviews remember</span><span><i class="r2"></i>The wait</span><span><i class="r3"></i>Years they were recorded</span></p>`
+    :`<p class="lgd" aria-hidden="true"><span><i class="r1"></i>Years the interviews remember</span><span><i class="r2"></i>The wait</span><span><i class="r3"></i>Years they were recorded</span></p>`;
+  const river=isNew?`<div class="river" aria-hidden="true"><dl><div><dt>Remember</dt><dd class="rv">${MAX}</dd></div><div><dt>Recording</dt><dd class="g rc">${Math.max(...recN)}</dd></div></dl><svg viewBox="0 0 ${W} ${H_UP+H_DN}" preserveAspectRatio="none" focusable="false"><path class="up" d="${area(up)}"/><path class="dn" d="${area(dn)}"/><line class="base" x1="0" y1="${BASE}" x2="${W}" y2="${BASE}"/></svg></div>`:'';
+  const ticks=TICKS.map(t=>`<span${t===Y1?' class="end"':''} style="left:${pct(t)}%">${t}</span>`).join('');
+  const grid=TICKS.map(t=>`<i style="left:${pct(t)}%"></i>`).join('');
+  const lis=rows.map((s,i)=>{
+    const rem=!s.m?"":`<span class="rem" style="left:${pct(s.m[0])}%;width:${((s.m[1]-s.m[0])/SPAN*100).toFixed(3)}%"></span>`;
+    const wait=s.waitFrom!=null?`<span class="wait" style="left:${pct(s.waitFrom)}%;width:${(pct(s.waitTo)-pct(s.waitFrom)).toFixed(3)}%"></span>`:'';
+    const rec=s.r.map(r=>`<i class="rec" data-from="${r[0]}" style="left:${pct(r[0])}%;width:${((r[1]-r[0]+1)/SPAN*100).toFixed(3)}%"></i>`).join('');
+    return `<li data-i="${i}" title="${esc(s.tip)}"><a href="#">${esc(s.t)}<span class="vh">: ${esc(s.said)}</span></a><span class="tr" aria-hidden="true">${rem}${wait}${rec}</span></li>`;
+  }).join('');
+  el.innerHTML=`${lgd}${river}<div class="plot"><div class="axis" aria-hidden="true"><div class="sc">${ticks}<span class="now"></span></div></div><div class="layer grid" aria-hidden="true">${grid}</div>${isNew?'<div class="layer" aria-hidden="true"><div class="head"><span></span></div><div class="cur"></div></div>':''}<ul class="rows" role="list">${lis}</ul></div>`;
+  if(isNew)wire(el);
+}
+
+let io;
+function wire(el){
+  const plot=el.querySelector('.plot'),layer=el.querySelector('.layer:not(.grid)'),head=el.querySelector('.head span');
+  const now=el.querySelector('.axis .now'),rv=el.querySelector('.rv'),rc=el.querySelector('.rc');
+  const lis=[...el.querySelectorAll('.rows li')],recs=[...el.querySelectorAll('.rec')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sweeping=false;
+  const setNow=y=>{el.style.setProperty('--now',y);if(sweeping){const i=Math.floor(y)-Y0;rv.textContent=remN[i];rc.textContent=recN[i]}head.textContent=Math.floor(y);recs.forEach(r=>r.classList.toggle('off',+r.dataset.from>y))};
+  const sweep=()=>{
+    if(reduce){setNow(Y1);return}
+    sweeping=true;off();el.classList.add('is-sweeping');setNow(Y0);
+    const t0=performance.now(),D=2600;
+    const ease=t=>1-Math.pow(1-t,2.2);
+    const step=t=>{const k=Math.min(1,(t-t0)/D);setNow(Y0+ease(k)*SPAN);if(k<1)requestAnimationFrame(step);else{setNow(Y1);sweeping=false;off();el.classList.remove('is-sweeping')}};
+    requestAnimationFrame(step);
+  };
+  el._sweep=sweep;
+  setNow(reduce?Y1:Y0);
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();sweep()}},{threshold:.25});
+  io.observe(el);
+  // Year cursor.
+  plot.addEventListener('pointermove',e=>{
+    if(sweeping)return;
+    const b=layer.getBoundingClientRect();const k=(e.clientX-b.left)/b.width;
+    if(k<0||k>1){off();return}
+    const y=Math.round(Y0+k*SPAN);
+    el.classList.add('is-scrub');el.style.setProperty('--k',(y-Y0)/SPAN);
+    now.textContent=y;rv.textContent=remN[y-Y0];rc.textContent=recN[y-Y0];
+    lis.forEach((li,i)=>{const s=rows[i];li.classList.toggle('on',(s.m&&y>=s.m[0]&&y<=s.m[1])||s.r.some(r=>y>=r[0]&&y<=r[1]))});
+  });
+  function off(){el.classList.remove('is-scrub');rv.textContent=MAX;rc.textContent=Math.max(...recN)}
+  plot.addEventListener('pointerleave',off);
+}
+
+document.querySelectorAll('.switch [data-v]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.switch [data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render(b.dataset.v);
+  document.querySelector('.replay').hidden=b.dataset.v!=='new';
+}));
+document.querySelector('.replay').addEventListener('click',()=>{const el=document.getElementById('mem');el._sweep&&el._sweep()});
+render('new');
+}
+</script>
+</body>
+</html>

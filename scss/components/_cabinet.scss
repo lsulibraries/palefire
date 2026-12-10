@@ -914,17 +914,107 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 // faint lines at each axis year.
 .pf-cabinet__memory {
   --pf-cabinet-name-w: clamp(12rem, 24cqi, 17rem);
+  --pf-cabinet-now: 2020;
 
   .pf-cabinet__years { font-size: .8125rem; }
 
-  .pf-cabinet__year { min-height: 1.75rem; }
+  // Faint bands on alternate rows, a stronger one under the pointer or
+  // focus, so a name and its line read as one across the plot.
+  .pf-cabinet__year {
+    min-height: 1.75rem;
+    transition: background-color .2s ease;
+
+    &:nth-child(even) { background: color-mix(in srgb, currentColor 3.5%, transparent); }
+
+    &:is(:hover, :focus-within) { background: color-mix(in srgb, currentColor 8%, transparent); }
+  }
+
+  // Each name sits against its line.
+  .pf-cabinet__year-name {
+    justify-self: end;
+    text-align: right;
+  }
 
   .pf-cabinet__track {
     height: .75rem;
     background: none;
 
-    i { background: var(--pf-cabinet-accent); }
+    i {
+      background: var(--pf-cabinet-accent);
+      transform-origin: 50% 100%;
+      transition: transform .5s var(--pf-cabinet-ease), opacity .5s ease;
+
+      &.is-ahead {
+        opacity: 0;
+        transform: scaleY(0);
+      }
+    }
   }
+}
+
+// The river over the rows: how many series remember each year above its
+// line, how many were recording it below, and beside it those figures for
+// the year under the playhead or the cursor (js/cabinet.js).
+.pf-cabinet__river {
+  display: grid;
+  grid-template-columns: minmax(0, var(--pf-cabinet-name-w)) minmax(0, 1fr);
+  gap: .75rem;
+  align-items: center;
+  margin: 0 0 .5rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 4.5rem;
+    overflow: visible;
+  }
+
+  path {
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .is-up {
+    fill: color-mix(in srgb, var(--pf-cabinet-heading) 14%, transparent);
+    stroke: color-mix(in srgb, var(--pf-cabinet-heading) 50%, transparent);
+  }
+
+  .is-down {
+    fill: color-mix(in srgb, var(--pf-cabinet-accent) 28%, transparent);
+    stroke: var(--pf-cabinet-accent);
+    stroke-width: 1.25;
+  }
+
+  .is-line {
+    fill: none;
+    stroke: $pf-hairline;
+  }
+}
+
+.pf-cabinet__river-read {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--pf-cabinet-muted);
+  text-align: right;
+
+  b {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--pf-cabinet-heading);
+  }
+
+  .is-recorded { color: var(--pf-cabinet-accent); }
+}
+
+.pf-cabinet__river-when {
+  margin-bottom: .125rem;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-cabinet-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .pf-cabinet__memory-plot {
@@ -994,6 +1084,33 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   transition: opacity .3s ease;
 }
 
+// The playhead: sweeps 1870 to 2020 as the drawer opens, the rows and
+// the river drawn as far as it has come; its year in the axis, in the
+// accent (js/cabinet.js sets .is-sweeping and --pf-cabinet-now).
+.pf-cabinet__memory-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--pf-cabinet-now) - 1870) * 100% / 150);
+  width: 1px;
+  background: var(--pf-cabinet-accent);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.pf-cabinet__memory.is-sweeping {
+  .pf-cabinet__memory-head { opacity: 1; }
+
+  .pf-cabinet__axis-now {
+    background: var(--pf-cabinet-accent);
+    opacity: 1;
+  }
+
+  .pf-cabinet__track { clip-path: inset(-4px calc(100% - (var(--pf-cabinet-now) - 1870) * 100% / 150) -4px -4px); }
+
+  .pf-cabinet__river svg { clip-path: inset(-2px calc(100% - (var(--pf-cabinet-now) - 1870) * 100% / 150) -2px 0); }
+}
+
 .pf-cabinet__memory.is-scrub {
   .pf-cabinet__memory-cursor::before { opacity: .9; }
   .pf-cabinet__axis-now { opacity: 1; }
@@ -1059,19 +1176,28 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   transform-origin: left;
 }
 
-.pf-cabinet__remembered {
+// Memory fades with distance: faint at the earliest year remembered,
+// strong at the telling; the wait a hairline warming to the accent.
+.pf-cabinet__remembered,
+.pf-cabinet__legend .is-remembered {
   height: 3px;
-  margin-top: -1.5px;
-  background: color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pf-cabinet-heading) 6%, transparent), color-mix(in srgb, var(--pf-cabinet-heading) 62%, transparent));
 }
 
-.pf-cabinet__wait {
-  height: 0;
-  border-top: 1px dashed color-mix(in srgb, var(--pf-cabinet-accent) 60%, transparent);
+.pf-cabinet__remembered { margin-top: -1.5px; }
+
+.pf-cabinet__wait,
+.pf-cabinet__legend .is-wait {
+  height: 1px;
+  margin-top: -.5px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pf-cabinet-heading) 35%, transparent), color-mix(in srgb, var(--pf-cabinet-accent) 75%, transparent));
 }
+
+.pf-cabinet__legend .is-wait { margin-top: 0; }
 
 .pf-cabinet__year.pf-cabinet__tip-host:is(:hover, :focus-within) .pf-cabinet__remembered {
-  background: color-mix(in srgb, currentColor 75%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pf-cabinet-heading) 14%, transparent), color-mix(in srgb, var(--pf-cabinet-heading) 85%, transparent));
 }
 
 // The legend: a sample of each mark beside its words.
@@ -1093,13 +1219,6 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
     display: inline-block;
     width: 1.375rem;
   }
-
-  .is-remembered {
-    height: 3px;
-    background: color-mix(in srgb, currentColor 45%, transparent);
-  }
-
-  .is-wait { border-top: 1px dashed color-mix(in srgb, var(--pf-cabinet-accent) 60%, transparent); }
 
   .is-recorded {
     width: .5rem;
@@ -1445,6 +1564,8 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
   // The timeline sweeps instead (js/cabinet.js).
   .pf-js & .pf-cabinet__timeline .pf-cabinet__track i { animation: none; }
+
+  .pf-js & .pf-cabinet__memory :is(.pf-cabinet__remembered, .pf-cabinet__wait, .pf-cabinet__track i) { animation: none; }
 
   // Dots: a column at a time, series after series; the last column's few
   // once the rest are in.

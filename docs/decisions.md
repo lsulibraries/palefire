@@ -37,6 +37,16 @@ it) when it is reversed, and say what replaced it.
   the closed rows' reel; an open drawer starts with its note and figures,
   close under its name. Moving them to the drawer's foot was considered
   and dropped.
+- **2026-12-10: Remembered and recorded is refreshed, not replaced.** It
+  read flat beside the other drawers. Fading remembered lines, a river of
+  how many series remember and were recorded in each year, a playhead
+  sweep on opening and alternate row bands were added
+  (`docs/mockups/oral-history-chart-refresh.html`). The river's figures
+  read "series remember it" and "series recorded in it", in the legend's
+  words: "Remember" and "Recording" alone read as two unrelated verbs.
+  The axis keeps 1870, the Mulhern series and the drawer's figure need it.
+  Grouping the series by theme was left for later: it needs someone to
+  classify them.
 - **2026-12-10: links inside the cabinet stay on /v2.** A drawer photo's
   link searches its source collection on `/v2/search` (`mode=special`),
   never the Louisiana Digital Library, the Scholarly Repository or a PDF.

@@ -188,9 +188,12 @@
                       </ul>
                     {% elseif chart.kind == 'memory' %}
                       {# Remembered and recorded: each series' years remembered
-                         (a thin line), the wait (dashed) and the years
-                         recorded (the accent), on one axis; each row's
-                         years are its text and its tooltip. #}
+                         (a line, faint at the earliest year and strong at
+                         the telling), the wait (a hairline warming to the
+                         accent) and the years recorded (the accent), on one
+                         axis; each row's years are its text and its
+                         tooltip. When its drawer opens a playhead sweeps
+                         1870 to 2020, drawing the rows as it passes. #}
                       {# The years run along the top and stay under the
                          breadcrumb bar while the rows scroll by; a pointer
                          over the plot draws a year cursor, named in the
@@ -198,6 +201,17 @@
                          Search browsing it. #}
                       <div class="pf-cabinet__memory" data-pf-axis="{{ chart.axis|join(' ') }}">
                         <p class="pf-cabinet__legend" aria-hidden="true"><span><i class="is-remembered"></i>{{ 'Years the interviews remember'|t }}</span><span><i class="is-wait"></i>{{ 'The wait'|t }}</span><span><i class="is-recorded"></i>{{ 'Years they were recorded'|t }}</span></p>
+                        {# The river: how many series remember each year
+                           (above the line) and how many were recording it
+                           (below); its figures follow the playhead and the
+                           year cursor (js/cabinet.js). A picture: the rows
+                           carry the years in words. #}
+                        {% if chart.river %}
+                          <div class="pf-cabinet__river" aria-hidden="true">
+                            <p class="pf-cabinet__river-read" data-pf-peak="{{ chart.river.peak }}" data-pf-busiest="{{ chart.river.busiest }}"><span class="pf-cabinet__river-when" data-pf-rest="{{ 'Most in one year'|t }}" data-pf-in="{{ 'In @year'|t }}">{{ 'Most in one year'|t }}</span><span><b data-pf-river="up">{{ chart.river.peak }}</b> {{ 'series remember it'|t }}</span><span><b class="is-recorded" data-pf-river="down">{{ chart.river.busiest }}</b> {{ 'series recorded in it'|t }}</span></p>
+                            <svg viewBox="0 0 150 52" preserveAspectRatio="none" focusable="false"><path class="is-up" d="{{ chart.river.up }}"/><path class="is-down" d="{{ chart.river.down }}"/><path class="is-line" d="M0 34H150"/></svg>
+                          </div>
+                        {% endif %}
                         <div class="pf-cabinet__memory-plot">
                           <div class="pf-cabinet__axis pf-cabinet__axis--top" aria-hidden="true">
                             <div class="pf-cabinet__axis-scale">
@@ -205,7 +219,7 @@
                               <span class="pf-cabinet__axis-now"></span>
                             </div>
                           </div>
-                          <div class="pf-cabinet__memory-cursor" aria-hidden="true"></div>
+                          <div class="pf-cabinet__memory-cursor" aria-hidden="true"><span class="pf-cabinet__memory-head"></span></div>
                           <div class="pf-cabinet__memory-grid" aria-hidden="true">{% for tick in chart.ticks %}<i style="left: {{ tick.left }}%"></i>{% endfor %}</div>
                           <ul class="pf-cabinet__years" role="list">
                             {% for row in chart.rows %}

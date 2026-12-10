@@ -15,8 +15,12 @@
  *   follows the pointer, names the year and how many record groups were at
  *   work, and lights them (.is-scrub, .is-on). Reduced motion draws the
  *   bars whole and keeps the cursor.
- * - Remembered and recorded (Oral History): the same year cursor, its
- *   year named in the axis, which stays under the breadcrumb bar (CSS).
+ * - Remembered and recorded (Oral History): a playhead sweeps 1870 to 2020
+ *   when its drawer opens, the rows and the river drawn as it passes and
+ *   each recording lit when it is reached (.is-ahead until then); then the
+ *   same year cursor, its year named in the axis, which stays under the
+ *   breadcrumb bar (CSS). Both set the river's figures beside it: how many
+ *   series remember the year and how many were recorded in it.
  * - Once an open drawer's row has scrolled under the breadcrumb bar, the
  *   bar carries the drawer: a last crumb with its name (back to its row),
  *   Close drawer at the bar's end and a line for how far through the drawer
@@ -263,9 +267,10 @@
         line.addEventListener('pointerleave', clear);
       });
 
-      // Remembered and recorded: a year cursor under the pointer, as the
-      // timeline's, named in the sticky axis; the series whose lines reach
-      // that year light (.is-on).
+      // Remembered and recorded: a playhead sweep on opening, then a year
+      // cursor under the pointer, as the timeline's, named in the sticky
+      // axis; the series whose lines reach that year light (.is-on), and the
+      // river's figures follow the year.
       once('pf-cabinet-memory', '.pf-cabinet__memory[data-pf-axis]', context).forEach((memory) => {
         const [from, to] = memory.dataset.pfAxis.split(' ').map(Number);
         const plot = memory.querySelector('.pf-cabinet__memory-plot');
@@ -278,13 +283,91 @@
         const rows = Array.from(memory.querySelectorAll('.pf-cabinet__year')).map((row) => ({
           row,
           spans: Array.from(row.querySelectorAll('[data-from]')).map((bar) => [Number(bar.dataset.from), Number(bar.dataset.to)]),
+          remembers: Array.from(row.querySelectorAll('.pf-cabinet__remembered[data-from]')).map((bar) => [Number(bar.dataset.from), Number(bar.dataset.to)]),
+          recorded: Array.from(row.querySelectorAll('.pf-cabinet__track i[data-from]')),
         }));
+        const recorded = rows.flatMap((item) => item.recorded);
+        const read = memory.querySelector('.pf-cabinet__river-read');
+        const when = read ? read.querySelector('.pf-cabinet__river-when') : null;
+        const up = read ? read.querySelector('[data-pf-river="up"]') : null;
+        const down = read ? read.querySelector('[data-pf-river="down"]') : null;
+        const within = (spans, year) => spans.some(([start, end]) => year >= start && year <= end);
+        // The river's figures for a year, or the most in one year (null).
+        const tell = (year) => {
+          if (!when || !up || !down) {
+            return;
+          }
+          if (year === null) {
+            when.textContent = when.dataset.pfRest;
+            up.textContent = read.dataset.pfPeak;
+            down.textContent = read.dataset.pfBusiest;
+            return;
+          }
+          when.textContent = when.dataset.pfIn.replace('@year', year);
+          up.textContent = rows.filter((item) => within(item.remembers, year)).length;
+          down.textContent = rows.filter((item) => within(item.recorded.map((bar) => [Number(bar.dataset.from), Number(bar.dataset.to)]), year)).length;
+        };
         const clear = () => {
           memory.classList.remove('is-scrub');
           rows.forEach((item) => item.row.classList.remove('is-on'));
+          if (!memory.classList.contains('is-sweeping')) {
+            tell(null);
+          }
         };
+
+        // The sweep, once each time the drawer opens.
+        const drawer = memory.closest('.pf-cabinet__drawer');
+        const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
+        let frame = 0;
+        const stop = () => {
+          cancelAnimationFrame(frame);
+          memory.classList.remove('is-sweeping');
+          memory.style.removeProperty('--pf-cabinet-now');
+          recorded.forEach((bar) => bar.classList.remove('is-ahead'));
+          tell(null);
+        };
+        const sweep = () => {
+          stop();
+          if (still()) {
+            return;
+          }
+          clear();
+          const start = performance.now();
+          let shown = -1;
+          const step = (time) => {
+            const k = Math.min(1, (time - start) / 2600);
+            const eased = 1 - ((1 - k) ** 2.2);
+            const year = from + eased * (to - from);
+            const whole = Math.floor(year);
+            memory.style.setProperty('--pf-cabinet-now', year.toFixed(2));
+            if (whole !== shown) {
+              shown = whole;
+              recorded.forEach((bar) => bar.classList.toggle('is-ahead', Number(bar.dataset.from) > whole));
+              scale.style.setProperty('--pf-cabinet-k', ((whole - from) / (to - from)).toFixed(4));
+              now.textContent = whole;
+              tell(whole);
+            }
+            if (k < 1) {
+              frame = requestAnimationFrame(step);
+            }
+            else {
+              stop();
+            }
+          };
+          memory.style.setProperty('--pf-cabinet-now', String(from));
+          recorded.forEach((bar) => bar.classList.add('is-ahead'));
+          memory.classList.add('is-sweeping');
+          frame = requestAnimationFrame(step);
+        };
+        if (drawer) {
+          drawer.addEventListener('toggle', () => (drawer.open ? sweep() : stop()));
+          if (drawer.open) {
+            sweep();
+          }
+        }
+
         plot.addEventListener('pointermove', (event) => {
-          if (event.pointerType === 'touch') {
+          if (event.pointerType === 'touch' || memory.classList.contains('is-sweeping')) {
             return;
           }
           const box = scale.getBoundingClientRect();
@@ -298,6 +381,7 @@
           scale.style.setProperty('--pf-cabinet-k', k.toFixed(4));
           cursor.style.setProperty('--pf-cabinet-k', k.toFixed(4));
           now.textContent = year;
+          tell(year);
           memory.classList.add('is-scrub');
         });
         plot.addEventListener('pointerleave', clear);
