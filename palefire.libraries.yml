@@ -842,7 +842,8 @@ ledger-spread:
     - core/once
 
 # Figures that count up once scrolled into view, as Combined Search's
-# counts do: the program columns (paragraph--tile-showcase.html.twig).
+# counts do: the program columns (paragraph--tile-showcase.html.twig) and
+# the Collections cabinet's figures (includes/collections-cabinet.html.twig).
 count-up:
   js:
     js/count-up.js: {}

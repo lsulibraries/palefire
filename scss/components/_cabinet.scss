@@ -470,18 +470,24 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
 .pf-cabinet__value {
   display: block;
+  color: var(--pf-cabinet-heading);
   font-size: clamp(1.5rem, 1.1rem + .8cqi, 1.875rem);
   font-variant-numeric: tabular-nums;
   font-weight: 300;
+  letter-spacing: -.03em;
   line-height: 1;
-  letter-spacing: -.02em;
+
+  // As Time in the Archive's figures (.pf-programs__number,
+  // _tile-showcase.scss): the heading color, light, tight; the counting
+  // copy keeps its width (js/count-up.js).
+  [data-pf-count-up] { display: inline-block; }
 }
 
 .pf-cabinet__label {
   display: block;
-  margin-top: .625rem;
-  font-size: .9375rem;
-  line-height: 1.4;
+  margin-top: .5rem;
+  font-size: .8125rem; // as .pf-programs__unit
+  line-height: 1.45;
   color: var(--pf-cabinet-muted);
 }
 

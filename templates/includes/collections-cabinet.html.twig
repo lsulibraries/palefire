@@ -35,6 +35,8 @@
   {%- endif -%}
 {% endmacro %}
 {{ attach_library('palefire/cabinet') }}
+{# The drawers' figures count up once seen, as Time in the Archive's do. #}
+{{ attach_library('palefire/count-up') }}
 {% set arrow %}<svg class="pf-cabinet__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>{% endset %}
 <div class="pf-cabinet">
   <div class="pf-cabinet__frame">
@@ -88,7 +90,7 @@
                 {% if c.stats %}
                   <ul class="pf-cabinet__stats" role="list">
                     {% for stat in c.stats %}
-                      <li><span class="pf-cabinet__value">{{ stat.value }}</span> <span class="pf-cabinet__label">{{ stat.label }}</span></li>
+                      <li><span class="pf-cabinet__value"><span class="visually-hidden">{{ stat.value }}</span><span aria-hidden="true" data-pf-count-up>{{ stat.value }}</span></span> <span class="pf-cabinet__label">{{ stat.label }}</span></li>
                     {% endfor %}
                   </ul>
                 {% endif %}

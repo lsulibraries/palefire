@@ -24,9 +24,6 @@
  *   and its height leaves the page above: the new drawer's row is brought
  *   to just under the breadcrumb bar in the same frame, so it opens in view
  *   instead of partway through.
- * - An open drawer's figures count up from zero to their value, the words
- *   around them as written; screen readers get the value only. Not with
- *   reduced motion.
  */
 (function (Drupal, once) {
   const HOST = '.pf-cabinet__tip-host';
@@ -182,53 +179,6 @@
           const bar = document.querySelector('.pf-landing__bar');
           const top = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + (bar ? bar.offsetHeight : 0);
           window.scrollTo({ top: Math.max(0, row.getBoundingClientRect().top + window.scrollY - top - 8), behavior: 'instant' });
-        });
-      });
-
-      once('pf-cabinet-count', '.pf-cabinet__drawer', context).forEach((drawer) => {
-        // Each figure: its number counts up, the words around it ("+",
-        // "million+", "th c.") stay. The written value is what screen
-        // readers get; the counting copy is hidden from them.
-        const values = Array.from(drawer.querySelectorAll('.pf-cabinet__value')).map((el) => {
-          const text = el.textContent.trim();
-          const match = text.match(/^([^\d]*)(\d[\d,]*)(.*)$/);
-          // Not an ordinal ("15th c."): it would count through "1th", "2th".
-          if (!match || /^(st|nd|rd|th)\b/.test(match[3])) {
-            return null;
-          }
-          const said = document.createElement('span');
-          said.className = 'visually-hidden';
-          said.textContent = text;
-          const shown = document.createElement('span');
-          shown.setAttribute('aria-hidden', 'true');
-          shown.textContent = text;
-          el.replaceChildren(said, shown);
-          return { shown, text, before: match[1], after: match[3], to: Number(match[2].replace(/,/g, '')), commas: match[2].includes(',') };
-        }).filter(Boolean);
-        if (!values.length) {
-          return;
-        }
-        const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
-        const format = (n, commas) => (commas ? n.toLocaleString('en-US') : String(n));
-        let frame = 0;
-        drawer.addEventListener('toggle', () => {
-          cancelAnimationFrame(frame);
-          if (!drawer.open || still()) {
-            values.forEach((v) => { v.shown.textContent = v.text; });
-            return;
-          }
-          const start = performance.now() + 150;
-          const step = (now) => {
-            const k = Math.min(1, Math.max(0, (now - start) / 1400));
-            const eased = 1 - Math.pow(1 - k, 4);
-            values.forEach((v) => {
-              v.shown.textContent = k >= 1 ? v.text : v.before + format(Math.round(v.to * eased), v.commas) + v.after;
-            });
-            if (k < 1) {
-              frame = requestAnimationFrame(step);
-            }
-          };
-          frame = requestAnimationFrame(step);
         });
       });
 

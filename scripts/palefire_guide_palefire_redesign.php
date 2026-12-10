@@ -2007,6 +2007,7 @@ HTML),
 <li>[content] The Louisiana and Lower Mississippi Valley Collections drawer’s search button now reads “Search the records” instead of “Search the finding aids”.</li>
 <li>[fix] An open drawer’s four figures end on a single line instead of a double line with an empty strip between.</li>
 <li>[design] An open drawer no longer repeats its photos in a strip at the top: it opens straight onto its headline and figures, just under the drawer’s name. The photos stay as the darkened strip behind each closed drawer.</li>
+<li>[design] The drawers’ figures now look and move like Time in the Archive’s: bright, light numbers over small gray labels, counting up once you see them.</li>
 <li>[fix] Opening a drawer below an open one now really lands on the new drawer’s name: the drawer above used to keep folding away after the page had moved, carrying the new drawer up past the top of the screen.</li>
 <li>[design] An open drawer now reads like a smaller copy of its section: the gold name is set like Yours to Explore’s heading, a size smaller, and the sentence under it matches the section’s introduction.</li>
 <li>[design] An open drawer reads in clear steps: its gold name is the one large line, the figures come a size down, and the sentence about the collection is now a smaller, softer introduction set close under the name, with more room before the figures. The minus now sits beside the name’s first line.</li>

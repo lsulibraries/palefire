@@ -3,7 +3,8 @@
  * Figures that count up to their number once scrolled into view, as
  * Combined Search's counts do (index-flair.js): one second, easing out,
  * from 0. "100+", "$3,000", "~250,000": only the digits count, whatever
- * stands before or after them stays. The counting copy is aria-hidden
+ * stands before or after them stays. An ordinal ("15th c.") stays as it
+ * is: it would count through "1th", "2th". The counting copy is aria-hidden
  * beside the figure as written (paragraph--tile-showcase.html.twig), so
  * screen readers hear the number once. Runs once per figure; with reduced
  * motion, or without IntersectionObserver, the figure is simply there.
@@ -21,7 +22,7 @@
     const text = element.dataset.pfCountTo || element.textContent.trim();
     const match = text.match(/^(\D*?)(\d[\d,]*)(.*)$/);
     const target = match ? parseInt(match[2].replace(/\D/g, ''), 10) : NaN;
-    if (!match || !(target > 1)) {
+    if (!match || !(target > 1) || /^(st|nd|rd|th)\b/.test(match[3])) {
       return;
     }
     const start = performance.now();
@@ -78,7 +79,7 @@
       figures.forEach((figure) => {
         const text = figure.textContent.trim();
         const match = text.match(/^(\D*?)(\d[\d,]*)(.*)$/);
-        if (!match || !(parseInt(match[2].replace(/\D/g, ''), 10) > 1)) {
+        if (!match || !(parseInt(match[2].replace(/\D/g, ''), 10) > 1) || /^(st|nd|rd|th)\b/.test(match[3])) {
           return;
         }
         figure.style.minWidth = `${text.length}ch`;
