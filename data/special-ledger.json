@@ -10,10 +10,10 @@
         "more": [["Find an interview","/v2/search?mode=special&source%5B%5D=oral_histories"]],
         "link": "Visit the Williams Center",
         "stats": [
-          ["750+","recorded interviews"],
-          ["36","series"],
-          ["123","in University History, the largest"],
-          ["Online","many in the Louisiana Digital Library"]
+          ["750+","recorded interviews","Recordings and transcripts, most with a PDF abstract."],
+          ["36","series","Each a set of interviews on one subject, from the Acadian Handicraft Project to Baton Rouge Blues."],
+          ["123","in University History, the largest","Interviews about LSU, its people and its past."],
+          ["Online","many in the Louisiana Digital Library","Listen there, or order a copy of any recording."]
         ],
         "chart": {
           "kind": "memory",
@@ -72,10 +72,10 @@
       "cabinet": {
         "more": [["Search the records","/v2/search?mode=special&source%5B%5D=archive"]],
         "stats": [
-          ["5,000+","manuscript groups"],
-          ["10 million+","manuscript items"],
-          ["250,000+","photographs"],
-          ["50,000+","books, maps, newspapers and other printed items"]
+          ["5,000+","manuscript groups","Families, plantations, merchants and banks, from Memphis to New Orleans."],
+          ["10 million+","manuscript items","Among them the papers of Huey and Russell Long and Senators J. Bennett Johnston and John Breaux."],
+          ["250,000+","photographs","Dating back to a daguerreotype from around 1845, with the Norman, Lytle, Mugnier, Winans and Donn Young studios."],
+          ["50,000+","books, maps, newspapers and other printed items","Books, maps and sheet music from the 17th century on, and Louisiana newspapers collected parish by parish."]
         ],
         "chart": {
           "unit": "catalog records",
@@ -122,10 +122,10 @@
       "cabinet": {
         "more": [["Search the catalog","/v2/search?mode=special&source%5B%5D=catalog&refine%5B%5D=catalog%3Alibrary_special"]],
         "stats": [
-          ["150,000+","books"],
-          ["25,000+","titles in the Rare Book Collection"],
-          ["15th c.","the earliest printed books"],
-          ["30,000+","books in the Laughlin Collection"]
+          ["150,000+","books","Five centuries of printing, from incunables to comic books."],
+          ["25,000+","titles in the Rare Book Collection","Shakespeare’s Second Folio (1632), the Kelmscott Chaucer and the Description de l’Égypte."],
+          ["15th c.","the earliest printed books","Incunables, printed before 1501, open the Rare Book Collection."],
+          ["30,000+","books in the Laughlin Collection","Clarence John Laughlin’s library: science fiction, surrealism, the occult."]
         ],
         "chart": {
           "unit": "catalog records",
@@ -171,10 +171,10 @@
       "cabinet": {
         "more": [["Search the record groups","/v2/search?mode=special&source%5B%5D=archive&q=%22Louisiana%20State%20University%22"]],
         "stats": [
-          ["2,559","issues of The Reveille online, from 1897"],
-          ["123","Gumbo yearbooks online, 1900 to 2025"],
-          ["16","record groups with finding aids online"],
-          ["11.25","linear feet of LSU photographs, 1862 to 1997"]
+          ["2,559","issues of The Reveille online, from 1897","The student newspaper, issue by issue."],
+          ["123","Gumbo yearbooks online, 1900 to 2025","LSU’s yearbook, its students and campus year by year."],
+          ["16","record groups with finding aids online","Office records, minutes and reports of deans, directors, departments and committees."],
+          ["11.25","linear feet of LSU photographs, 1862 to 1997","The LSU Photograph Collection: the campus and its people."]
         ],
         "chart": {
           "kind": "span",

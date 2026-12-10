@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Collections cabinet: an open drawer's row lets its figure and unit fade out (opacity .35s, then `visibility: hidden`, keeping their place so the row doesn't move), since the drawer's first figure repeats it just below; and its name grows from `clamp(1.375rem, 1.1rem + .8cqi, 1.75rem)` to `clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem)` across 14 columns, past the headline's 2.75rem, so it reads as the heading over it. Eased with the drawer; at once with reduced motion.
+
 - **2026-12-10:** Exhibitions band (online exhibitions in a Tile showcase: Special Collections' Online, Off the Walls, Oral History's Showcase): the section's rule no longer carries the showcase's link ("See all"), as the band's own index already lists every exhibition. `palefire_modular_preprocess_field()` drops it when `_palefire_exhibition_tiles()` holds; the Link field stays saved, so the change is code only.
 
 - **2026-12-10:** Collections cabinet: opening a drawer below an open one no longer leaves the reader partway through it. The shared `<details>` name closes the drawer above, and its height left the page, so the new drawer landed near its end. `js/cabinet.js` now opens that drawer itself on the row's click and, in the same frame, scrolls its row to just under the header and the breadcrumb bar (measured by their sizes, as the bar may not be pinned yet). Opening the first drawer, or one above the open drawer, doesn't move the page; without JS the native behavior stays.

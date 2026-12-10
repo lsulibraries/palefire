@@ -438,7 +438,12 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 // figures in a row of four, apart by upright hairlines only; no rule above
 // or below them. One display size per drawer (the name); the figures a
 // step down, the note another (2026-12-10).
-.pf-cabinet__band--intro { row-gap: clamp(1.5rem, 3cqi, 2.5rem); }
+// Its foot is short: the next band's top padding makes the step to the chart.
+.pf-cabinet__band--intro {
+  container-type: inline-size; // the figures' size
+  row-gap: clamp(1.5rem, 3cqi, 2.5rem);
+  padding-bottom: clamp(.5rem, 1cqi, 1rem);
+}
 
 .pf-cabinet__band--intro + .pf-cabinet__band { border-top: 0; }
 
@@ -461,7 +466,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   padding: 0;
   list-style: none;
 
-  li { padding: 1.25rem var(--pf-cabinet-gut) 1.375rem; }
+  li { padding: .25rem var(--pf-cabinet-gut) .25rem; }
 
   li:first-child { padding-inline-start: 0; }
 
@@ -471,7 +476,10 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 .pf-cabinet__value {
   display: block;
   color: var(--pf-cabinet-heading);
-  font-size: clamp(1.5rem, 1.1rem + .8cqi, 1.875rem);
+  // As large as a quarter of the band allows: "10 million+", the widest,
+  // fills its column (Time in the Archive's 3.5rem has three columns).
+  font-size: clamp(1.75rem, 3.2cqi, 3.5rem);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-weight: 300;
   letter-spacing: -.03em;
@@ -489,6 +497,18 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   font-size: .8125rem; // as .pf-programs__unit
   line-height: 1.45;
   color: var(--pf-cabinet-muted);
+}
+
+// A sentence of context under each figure, as a program column's note
+// (.pf-programs__note).
+.pf-cabinet__stat-note {
+  display: block;
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: .9375rem;
+  line-height: 1.55;
+  color: var(--pf-cabinet-muted);
+  text-wrap: pretty;
 }
 
 // The ways on: the drawer's foot, at the right, in the exhibition

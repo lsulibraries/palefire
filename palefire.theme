@@ -4623,7 +4623,16 @@ function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
   ), static fn (array $pair): bool => $pair[$a] !== ''));
 
   return [
-    'stats' => $pairs($cabinet['stats'] ?? [], 'value', 'label'),
+    // Each figure: [value, label, note]; the note, a sentence of context
+    // under the label, is optional.
+    'stats' => array_values(array_filter(array_map(
+      static fn ($stat): array => [
+        'value' => trim((string) ($stat[0] ?? '')),
+        'label' => trim((string) ($stat[1] ?? '')),
+        'note' => trim((string) ($stat[2] ?? '')),
+      ],
+      $cabinet['stats'] ?? [],
+    ), static fn (array $stat): bool => $stat['value'] !== '')),
     'photos' => $photos,
     'chart' => $chart,
     'parts' => $pairs($cabinet['parts'] ?? [], 'title', 'text'),

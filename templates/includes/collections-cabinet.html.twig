@@ -90,7 +90,7 @@
                 {% if c.stats %}
                   <ul class="pf-cabinet__stats" role="list">
                     {% for stat in c.stats %}
-                      <li><span class="pf-cabinet__value"><span class="visually-hidden">{{ stat.value }}</span><span aria-hidden="true" data-pf-count-up>{{ stat.value }}</span></span> <span class="pf-cabinet__label">{{ stat.label }}</span></li>
+                      <li><span class="pf-cabinet__value"><span class="visually-hidden">{{ stat.value }}</span><span aria-hidden="true" data-pf-count-up>{{ stat.value }}</span></span> <span class="pf-cabinet__label">{{ stat.label }}</span>{% if stat.note %} <span class="pf-cabinet__stat-note">{{ stat.note }}</span>{% endif %}</li>
                     {% endfor %}
                   </ul>
                 {% endif %}
