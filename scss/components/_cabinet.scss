@@ -494,9 +494,12 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 .pf-cabinet__label {
   display: block;
   margin-top: .5rem;
-  font-size: .8125rem; // as .pf-programs__unit
-  line-height: 1.45;
-  color: var(--pf-cabinet-muted);
+  // What is counted, named as the Inside list's titles were (dt): the
+  // figure and its label read as one, the note under them in gray.
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--pf-cabinet-heading);
 }
 
 // A sentence of context under each figure, as a program column's note
@@ -565,10 +568,17 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
   .pf-cabinet__list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    column-gap: var(--pf-cabinet-gut);
+    // Four columns, under the four figures: what the figures don't name.
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    div { display: block; }
+    // Padded as the figures' columns (.pf-cabinet__stats li), so each
+    // entry starts where the figure above it does.
+    div {
+      display: block;
+      padding-inline: var(--pf-cabinet-gut);
+    }
+
+    div:nth-child(4n + 1) { padding-inline-start: 0; }
 
     dd { margin-top: .375rem; }
   }

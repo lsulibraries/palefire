@@ -12,8 +12,8 @@
         "stats": [
           ["750+","recorded interviews","Recordings and transcripts, most with a PDF abstract."],
           ["36","series","Each a set of interviews on one subject, from the Acadian Handicraft Project to Baton Rouge Blues."],
-          ["123","in University History, the largest","Interviews about LSU, its people and its past."],
-          ["Online","many in the Louisiana Digital Library","Listen there, or order a copy of any recording."]
+          ["123","interviews in University History, the largest series","Interviews about LSU, its people and its past."],
+          ["Online","many interviews in the Louisiana Digital Library","Listen there, or order a copy of any recording."]
         ],
         "chart": {
           "kind": "memory",
@@ -51,8 +51,6 @@
           ]
         },
         "parts": [
-          ["Listen online","Many interviews in the Louisiana Digital Library, most with a PDF abstract."],
-          ["Order a copy","Recordings and transcripts, ordered like any Special Collections copy."],
           ["Record your own","Workshops, and help to start an oral history project."],
           ["What Endures","The center’s podcast."]
         ],
@@ -72,10 +70,10 @@
       "cabinet": {
         "more": [["Search the records","/v2/search?mode=special&source%5B%5D=archive"]],
         "stats": [
-          ["5,000+","manuscript groups","Families, plantations, merchants and banks, from Memphis to New Orleans."],
+          ["5,000+","manuscript groups","Families, plantations, merchants and banks, from Memphis to New Orleans; strongest for Natchez, St. Francisville, Baton Rouge and New Orleans."],
           ["10 million+","manuscript items","Among them the papers of Huey and Russell Long and Senators J. Bennett Johnston and John Breaux."],
           ["250,000+","photographs","Dating back to a daguerreotype from around 1845, with the Norman, Lytle, Mugnier, Winans and Donn Young studios."],
-          ["50,000+","books, maps, newspapers and other printed items","Books, maps and sheet music from the 17th century on, and Louisiana newspapers collected parish by parish."]
+          ["50,000+","books, maps, newspapers and other printed items","Books, maps and sheet music from the 17th century on, and Louisiana newspapers collected parish by parish since the 1930s."]
         ],
         "chart": {
           "unit": "catalog records",
@@ -94,13 +92,6 @@
             ["Other",223,"Reference works (213), electronic resources (8) and two records of unknown type."]
           ]
         },
-        "parts": [
-          ["Manuscripts","Families, plantations, merchants and banks, from Memphis to New Orleans; strongest for Natchez, St. Francisville, Baton Rouge and New Orleans."],
-          ["Photographs","Dating back to a daguerreotype from around 1845, with the work of the Norman, Lytle, Mugnier, Winans and Donn Young studios."],
-          ["Political papers","Huey and Russell Long, Senators J. Bennett Johnston and John Breaux."],
-          ["Books, maps and sheet music","The 17th century to today."],
-          ["Louisiana newspapers","Collected since the 1930s, parish by parish."]
-        ],
         "photos": [
           {"src":"public://special/collections/llmvc-mugnier-natchez.jpg","title":"The steamboat Natchez","caption":"George François Mugnier, at a New Orleans landing. Mugnier New Orleans Scenes.","source":"George François Mugnier New Orleans Scenes, Louisiana and Lower Mississippi Valley Collections","links":[["Search the collections","/v2/search?mode=special&q=Mugnier"]]},
           {"src":"public://special/collections/llmvc-delisle-map.jpg","title":"Carte de la Louisiane, 1718","caption":"Guillaume de L’Isle, hand colored. Maps of Louisiana Collection.","source":"Maps of Louisiana Collection, Louisiana and Lower Mississippi Valley Collections","links":[["Search the collections","/v2/search?mode=special&q=Carte%20de%20la%20Louisiane"]]},
@@ -144,10 +135,8 @@
           ]
         },
         "parts": [
-          ["Rare Book Collection","Incunables, Shakespeare’s Second Folio (1632), the Kelmscott Chaucer, the Description de l’Égypte."],
           ["E. A. McIlhenny Natural History","Audubon’s double elephant folio and original drawings; Catesby, Gould, Lear; Margaret Stones."],
           ["Wyatt Houston Day Collection","800+ items of poetry by African Americans, from Phillis Wheatley to the Harlem Renaissance."],
-          ["Laughlin Collection","30,000+ items from Clarence John Laughlin’s library: science fiction, surrealism, the occult."],
           ["And more","7,000+ comic books, Sherlock Holmes, chess, poker, Lincoln and four centuries of crayfish."]
         ],
         "photos": [
@@ -200,10 +189,7 @@
           ]
         },
         "parts": [
-          ["Office records","Correspondence and subject files of deans, directors and chairs."],
-          ["Minutes and reports","Departments and committees, self-studies, accreditation reports."],
-          ["Publications","Newsletters, annual reports, The Reveille and the Gumbo."],
-          ["LSU Photograph Collection","The campus and its people."]
+          ["Publications","Newsletters, annual reports, The Reveille and the Gumbo."]
         ],
         "photos": [
           {"src":"public://2022-11/02221913masthead_s.jpg","title":"The Reveille, 1913","caption":"The student newspaper’s front page, with Louisiana’s varsity basketball squad.","source":"The Reveille, University Archives","links":[["Search the collections","/v2/search?mode=special&q=Reveille"]]},
