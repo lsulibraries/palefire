@@ -921,15 +921,12 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
   .pf-cabinet__years { font-size: .8125rem; }
 
-  // Faint bands on alternate rows, a stronger one under the pointer or
-  // focus, so a name and its line read as one across the plot.
+  // Faint bands on alternate rows, so a name and its line read as one
+  // across the plot; they stay put under the pointer (no hover band).
   .pf-cabinet__year {
     min-height: 1.75rem;
-    transition: background-color .2s ease;
 
     &:nth-child(even) { background: color-mix(in srgb, currentColor 3.5%, transparent); }
-
-    &:is(:hover, :focus-within) { background: color-mix(in srgb, currentColor 8%, transparent); }
   }
 
   // Each name sits against its line. Under the year cursor the names and
@@ -1164,11 +1161,8 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   .pf-cabinet__year:not(.is-on) .pf-cabinet__track { opacity: .35; }
   .pf-cabinet__year.is-on .pf-cabinet__year-name { color: var(--pf-cabinet-heading); }
 
-  // The lit series stand out as whole rows: the alternate bands give way
-  // to a band on each lit row, and the other names dim to 80% of the muted
-  // color (4.9:1 on the section, no band under them).
-  .pf-cabinet__year { background: none; }
-  .pf-cabinet__year.is-on { background: color-mix(in srgb, var(--pf-cabinet-heading) 7%, transparent); }
+  // The other names dim to 80% of the muted color (4.9:1 on the section,
+  // 4.6:1 on a stripe); the rows themselves are not shaded.
   .pf-cabinet__year:not(.is-on) .pf-cabinet__year-name { color: color-mix(in srgb, var(--pf-cabinet-muted) 80%, transparent); }
   .pf-cabinet__year .pf-cabinet__year-name:is(:hover, :focus-visible) { color: var(--pf-cabinet-heading); }
 }
