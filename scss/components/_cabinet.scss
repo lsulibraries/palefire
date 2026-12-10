@@ -134,7 +134,7 @@
   // figure and unit, never below two thirds.
   &::after {
     position: absolute;
-    inset: 0 -100vmax 0 0;
+    inset: 0;
     z-index: -1;
     background: linear-gradient(to right, var(--pf-cabinet-bg) 4%, color-mix(in srgb, var(--pf-cabinet-bg) 84%, transparent) 36%, color-mix(in srgb, var(--pf-cabinet-bg) 66%, transparent) 58%, color-mix(in srgb, var(--pf-cabinet-bg) 74%, transparent) 76rem);
     pointer-events: none;
@@ -166,12 +166,12 @@
 }
 
 // The reel: the drawer's photos in a row of squares behind its row,
-// darkened (with the wash above), out to the screen's edge. Hovering
+// darkened (with the wash above), within the row's own width. Hovering
 // brightens it and draws it a little to the left; opening fades it while
 // the same photos drop into the drawer at full strength.
 .pf-cabinet__reel {
   position: absolute;
-  inset: 0 -100vmax 0 0;
+  inset: 0;
   z-index: -1;
   display: flex;
   gap: 4px;

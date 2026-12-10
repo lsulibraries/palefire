@@ -1999,6 +1999,7 @@ HTML),
 <li>[design] Inside an open drawer the collection’s description now reads large, with its four figures in a row beneath it.</li>
 <li>[design] The Louisiana and Lower Mississippi Valley Collections chart stands up as a column, a fine line running from each part to its row, where the count, the share and what it is are written out.</li>
 <li>[design] Book Collections’ chart shows Laughlin and the Rare Book Collection in a tall strip, then pulls the smaller collections out into a strip of their own, so none is a sliver.</li>
+<li>[fix] The closed drawers’ filmstrips stop at the edge of their rows instead of running on to the side of the screen, and the collections with fewer photos repeat them so their strips still fill the row.</li>
 <li>[content] Both collections show ten photos now, five more each from the Louisiana Digital Library: the Baton Rouge riverfront, Jackson Square, James Rivers, The New Advocate and Natchez’s Main Street; and five manuscript facsimiles, from the Ashburnham Pentateuch to the Libro de los medicamentos simples.</li>
 </ul>
 HTML),

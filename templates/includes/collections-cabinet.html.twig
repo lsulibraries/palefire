@@ -77,10 +77,12 @@
         {# The old site's tile anchor, as the spread's entries kept it. #}
         <details class="pf-cabinet__drawer" name="{{ cabinet_id }}" id="{{ (tile.anchor|default(tile.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
           <summary class="pf-cabinet__row">
-            {# The reel: every photo twice over (the same files, so no more
-               loads), enough to run the row's length. Decorative. #}
+            {# The reel: every photo twice over, three times when there are
+               fewer than eight (the same files, so no more loads), enough to
+               fill the row past its hover drift. Decorative. #}
+            {% set reel = c.photos|length < 8 ? c.photos|merge(c.photos)|merge(c.photos) : c.photos|merge(c.photos) %}
             <span class="pf-cabinet__reel" aria-hidden="true">
-              {%- for photo in c.photos|merge(c.photos) -%}
+              {%- for photo in reel -%}
                 <img src="{{ photo.thumb }}" alt="" width="192" height="192" loading="lazy" decoding="async"{% if photo.focus %} style="object-position: {{ photo.focus }}"{% endif %}>
               {%- endfor -%}
             </span>
