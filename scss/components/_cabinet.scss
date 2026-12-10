@@ -234,9 +234,11 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
 
 // Open, the row sticks under the header and the breadcrumb bar while its
 // drawer scrolls by (the drawer is its range, so it leaves with the
-// drawer's end), slimmer, on frosted glass of the section's color out to
-// the screen's edges (as the breadcrumb bar above it), so its name, figure
-// and minus stay in reach and what scrolls under it blurs away.
+// drawer's end), slimmer, on the breadcrumb bar's own glass out to the
+// screen's edges (its tint and blur, the same tokens, so the two bars read
+// as one), so its name, figure and minus stay in reach and what scrolls
+// under it blurs away. While it is stuck the reading rail starts under it
+// (below).
 .pf-cabinet__drawer[open] > .pf-cabinet__row {
   position: sticky;
   top: var(--pf-cabinet-top, calc(var(--pf-header-h, 4rem) + var(--pf-landing-bar-h, 2.25rem)));
@@ -249,10 +251,24 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
     position: absolute;
     inset: 0 -100vmax;
     z-index: -1;
-    background: color-mix(in srgb, var(--pf-section-bg, var(--bs-body-bg)) 86%, transparent);
+    background-color: var(--pf-sidebar-bg, var(--bs-body-bg));
     border-bottom: 1px solid $pf-hairline;
-    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: var(--pf-glass-filter, blur(26px));
+    backdrop-filter: var(--pf-glass-filter, blur(26px));
     content: "";
+  }
+}
+
+// The reading rail (_toc-rail.scss) starts under the stuck row, as it does
+// under the breadcrumb bar, and comes back up when the row lets go:
+// js/cabinet.js sets .pf-cabinet-stuck and the row's height on the page.
+@include media-breakpoint-up(lg) {
+  html.pf-has-cabinet:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar {
+    transition: padding-top .45s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  html.pf-cabinet-stuck:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar {
+    padding-top: calc(3.25rem + var(--pf-cabinet-stuck-h, 0px));
   }
 }
 

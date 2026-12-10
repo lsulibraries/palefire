@@ -1973,6 +1973,11 @@ HTML),
 <li>[design] The exhibitions bands no longer push their text up as they scroll into view: the words are there from the start, and only the pictures come in. This also ends the stray line that showed beside the second name in the list while it rose.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: The pinned collection name on Special Collections', <<<'HTML'
+<ul>
+<li>[design] In the Yours to Explore cabinet, the open drawer’s pinned name now has the same dark glass as the breadcrumb bar above it, and the page’s section rail on the left moves down to start under it while it is pinned, then slides back.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

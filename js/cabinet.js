@@ -9,6 +9,9 @@
  *   the pointer or focus leaves its category.
  * - A segment of the strip chart (the colored bar, hidden from screen
  *   readers) shows the tooltip of its entry in the key below.
+ * - While an open drawer's row is stuck under the breadcrumb bar, the page
+ *   gets .pf-cabinet-stuck and the row's height (--pf-cabinet-stuck-h), so
+ *   the reading rail starts under it (_cabinet.scss).
  */
 (function (Drupal, once) {
   const HOST = '.pf-cabinet__tip-host';
@@ -44,6 +47,42 @@
             });
           }
         });
+      });
+
+      once('pf-cabinet-stuck', '.pf-cabinet', context).forEach((cabinet) => {
+        const root = document.documentElement;
+        let frame = 0;
+        let was = false;
+        const check = () => {
+          frame = 0;
+          const row = cabinet.querySelector('.pf-cabinet__drawer[open] > .pf-cabinet__row');
+          let stuck = false;
+          if (row && getComputedStyle(row).position === 'sticky') {
+            const top = parseFloat(getComputedStyle(row).top) || 0;
+            const box = row.getBoundingClientRect();
+            const drawer = row.parentElement.getBoundingClientRect();
+            // Stuck: pinned at its top while the rest of its drawer runs on
+            // below it.
+            stuck = Math.abs(box.top - top) < 1 && drawer.top < top - 1 && drawer.bottom > box.bottom + 1;
+            if (stuck) {
+              root.style.setProperty('--pf-cabinet-stuck-h', Math.round(box.height) + 'px');
+            }
+          }
+          if (stuck !== was) {
+            root.classList.toggle('pf-cabinet-stuck', stuck);
+            was = stuck;
+          }
+        };
+        const queue = () => {
+          if (!frame) {
+            frame = requestAnimationFrame(check);
+          }
+        };
+        root.classList.add('pf-has-cabinet');
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue, { passive: true });
+        cabinet.addEventListener('toggle', queue, true);
+        queue();
       });
 
       // Esc with the pointer over a segment or a category, focus elsewhere.
