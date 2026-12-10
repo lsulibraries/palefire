@@ -79,7 +79,7 @@
           <summary class="pf-cabinet__row">
             {# The reel: every photo twice over, three times when there are
                fewer than eight (the same files, so no more loads), enough to
-               fill the row past its hover drift. Decorative. #}
+               fill the row. Decorative. #}
             {% set reel = c.photos|length < 8 ? c.photos|merge(c.photos)|merge(c.photos) : c.photos|merge(c.photos) %}
             <span class="pf-cabinet__reel" aria-hidden="true">
               {%- for photo in reel -%}

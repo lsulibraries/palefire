@@ -2002,6 +2002,7 @@ HTML),
 <li>[fix] The closed drawers’ filmstrips stop at the edge of their rows instead of running on to the side of the screen, and the collections with fewer photos repeat them so their strips still fill the row.</li>
 <li>[design] The closed drawers’ filmstrips run edge to edge with no gaps between photos, and the plus sign now sits a little in from the end of each row instead of against its edge.</li>
 <li>[design] The photos in an open drawer are smaller, so more of them show at once.</li>
+<li>[design] Pointing at a closed drawer now draws its filmstrip slowly a little closer, instead of sliding it to the side; with reduced motion it only brightens.</li>
 <li>[content] Both collections show ten photos now, five more each from the Louisiana Digital Library: the Baton Rouge riverfront, Jackson Square, James Rivers, The New Advocate and Natchez’s Main Street; and five manuscript facsimiles, from the Ashburnham Pentateuch to the Libro de los medicamentos simples.</li>
 </ul>
 HTML),

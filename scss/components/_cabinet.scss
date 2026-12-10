@@ -168,8 +168,10 @@
 
 // The reel: the drawer's photos in an unbroken row of squares behind it,
 // darkened (with the wash above), within the row's own width. Hovering
-// brightens it and draws it a little to the left; opening fades it while
-// the same photos drop into the drawer at full strength.
+// brightens it and draws it slowly a little closer (a 4% zoom from its
+// middle, held inside the row: a closed row clips, an open one has no reel
+// to show); opening fades it while the same photos drop into the drawer at
+// full strength. No zoom when motion is reduced.
 .pf-cabinet__reel {
   position: absolute;
   inset: 0;
@@ -178,7 +180,7 @@
   overflow: hidden;
   opacity: .3;
   pointer-events: none;
-  transition: opacity .5s ease;
+  transition: opacity .5s ease, scale 1.8s var(--pf-cabinet-ease);
 
   // Two classes: `.pf-section img { height: auto }` outweighs one.
   .pf-cabinet & img {
@@ -188,15 +190,21 @@
     height: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    transition: translate 1.4s var(--pf-cabinet-ease);
   }
 }
 
+.pf-cabinet__drawer:not([open]) > .pf-cabinet__row { overflow: clip; }
+
 .pf-cabinet__row:hover .pf-cabinet__reel {
   opacity: .4;
-
-  img { translate: -2rem 0; }
+  scale: 1.04;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-cabinet__row:hover .pf-cabinet__reel { scale: none; }
+}
+
+html.pf-a11y-motion .pf-cabinet__row:hover .pf-cabinet__reel { scale: none; }
 
 .pf-cabinet__drawer[open] > .pf-cabinet__row {
   .pf-cabinet__reel,
