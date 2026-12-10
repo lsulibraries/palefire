@@ -286,6 +286,13 @@
           remembers: Array.from(row.querySelectorAll('.pf-cabinet__remembered[data-from]')).map((bar) => [Number(bar.dataset.from), Number(bar.dataset.to)]),
           recorded: Array.from(row.querySelectorAll('.pf-cabinet__track i[data-from]')),
         }));
+        // A series lights for every year it reaches, from the first year it
+        // remembers to its last recording, the wait and the gaps between
+        // recordings included, so a row changes only at its two ends as the
+        // cursor moves, never blinking year by year.
+        rows.forEach((item) => {
+          item.reach = item.spans.length ? [Math.min(...item.spans.map((span) => span[0])), Math.max(...item.spans.map((span) => span[1]))] : [Infinity, -Infinity];
+        });
         const recorded = rows.flatMap((item) => item.recorded);
         const read = memory.querySelector('.pf-cabinet__river-read');
         const when = read ? read.querySelector('.pf-cabinet__river-when') : null;
@@ -312,7 +319,7 @@
         let lit = null;
         const clear = () => {
           lit = null;
-          memory.classList.remove('is-scrub');
+          memory.classList.remove('is-scrub', 'is-plot');
           rows.forEach((item) => item.row.classList.remove('is-on'));
           if (!memory.classList.contains('is-sweeping')) {
             tell(null);
@@ -379,19 +386,22 @@
             return;
           }
           const box = scale.getBoundingClientRect();
-          const k = (pointerX - box.left) / box.width;
-          if (k < 0 || k >= 1) {
-            if (lit !== null) {
-              clear();
-            }
+          let k = (pointerX - box.left) / box.width;
+          // Over the names the cursor holds its year (and the row's tooltip
+          // may show): only leaving the chart clears it, so going between a
+          // name and its line doesn't switch the whole chart back and forth.
+          if (k < 0) {
+            memory.classList.remove('is-plot');
             return;
           }
+          k = Math.min(k, 0.9999);
+          memory.classList.add('is-plot');
           scale.style.setProperty('--pf-cabinet-k', k.toFixed(4));
           cursor.style.setProperty('--pf-cabinet-k', k.toFixed(4));
           const year = Math.floor(from + k * (to - from));
           if (year !== lit) {
             lit = year;
-            rows.forEach((item) => item.row.classList.toggle('is-on', within(item.spans, year)));
+            rows.forEach((item) => item.row.classList.toggle('is-on', year >= item.reach[0] && year <= item.reach[1]));
             now.textContent = year;
             tell(year);
             memory.classList.add('is-scrub');

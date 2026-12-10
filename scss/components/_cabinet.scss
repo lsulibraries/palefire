@@ -1155,8 +1155,9 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 .pf-cabinet__memory.is-scrub {
   .pf-cabinet__memory-cursor::before { opacity: .9; }
   .pf-cabinet__axis-now { opacity: 1; }
-  // The cursor names the year: no row tooltip over it.
-  .pf-cabinet__tip-host:is(:hover, :focus-within, .is-tip) > .pf-cabinet__tip { display: none; }
+  // The cursor names the year: no row tooltip over the plot (over the
+  // names, where the cursor holds its year, the tooltip shows).
+  &.is-plot .pf-cabinet__tip-host:is(:hover, :focus-within, .is-tip) > .pf-cabinet__tip { display: none; }
   .pf-cabinet__year:not(.is-on) .pf-cabinet__track { opacity: .35; }
   .pf-cabinet__year.is-on .pf-cabinet__year-name { color: var(--pf-cabinet-heading); }
 
@@ -1166,6 +1167,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   .pf-cabinet__year { background: none; }
   .pf-cabinet__year.is-on { background: color-mix(in srgb, var(--pf-cabinet-heading) 7%, transparent); }
   .pf-cabinet__year:not(.is-on) .pf-cabinet__year-name { color: color-mix(in srgb, var(--pf-cabinet-muted) 80%, transparent); }
+  .pf-cabinet__year .pf-cabinet__year-name:is(:hover, :focus-visible) { color: var(--pf-cabinet-heading); }
 }
 
 // Each series is a link to Combined Search browsing it, the whole row its
