@@ -1978,6 +1978,11 @@ HTML),
 <li>[design] In the Yours to Explore cabinet, the open drawer’s pinned name now has the same dark glass as the breadcrumb bar above it, and the page’s section rail on the left moves down to start under it while it is pinned, then slides back.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: Exhibition viewer fixes', <<<'HTML'
+<ul>
+<li>[fix] The before/after slider in the Audubon exhibition names its two sides “Drawing” and “Proof” again, on screen and to screen readers, instead of running each name into “Louisiana Digital Library (opens in a new tab)”.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

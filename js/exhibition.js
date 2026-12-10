@@ -2251,9 +2251,17 @@
     };
     if (media.links.length === 2 && !turned) {
       const [a, b] = media.links;
+      // Each side's name, its caption without the links that only the
+      // View row shows (.pf-viewer-only), or it would read "Drawing" run
+      // into "Louisiana Digital Library (opens in a new tab)".
       const names = media.links.map((link) => {
         const caption = link.closest('figure').querySelector('figcaption');
-        return caption ? caption.textContent.trim() : '';
+        if (!caption) {
+          return '';
+        }
+        const copy = caption.cloneNode(true);
+        copy.querySelectorAll('.pf-viewer-only').forEach((el) => el.remove());
+        return copy.textContent.trim();
       });
       frame.classList.add('pf-exhibit-compare');
       // "k rot tx ty" on the drawing lays it over the proof: the frame takes

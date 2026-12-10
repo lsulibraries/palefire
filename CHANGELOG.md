@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-09:** Exhibition picture viewer, from lg: a zoomed photo crops at the stage's edges again, the margins and the corner under the zoom and full screen buttons included, not at its own box (the stage takes `overflow: clip` while its frame `.is-zoomed`, the frame `overflow: visible`); zooming out, both flip back only after the .5s shrink (`transition: overflow 0s .5s allow-discrete`, none with reduced motion). Why: the edge-to-edge zoom only covered photos with a caption under them (`.is-transcript`), so other pictures, such as the Warburg letter in Free People of Color, cropped inside a margin.
+
 - **2026-12-09:** Exhibitions bands' scroll-in reveal no longer pushes text up: the wall label, facts, button, object label, index, arrows and the Fellows cohort scale and plate type are in place from the start (`pf-showcase-rise` removed from `_exhibit-showcase.scss` and `_fellows-band.scss`); the plate still fades up, the canvases still slide in, the facts' hairline and the progress line still draw. Why: the rising index left a stray line beside its second entry, and the motion added little to a band that is read, not watched.
 
 - **2026-12-09:** Exhibitions band: the subtitle now sits in the title's heading and link (`<span class="pf-showcase__subtitle">` after a visually hidden colon), so clicking it opens the exhibition, as the title does; the index layout's next canvas waits 2.5rem past the rail's end (was 1rem). Why: the subtitle is part of the title, and a sliver of the next canvas (its ribbon) showed beside the second index entry like a stray active bar.
