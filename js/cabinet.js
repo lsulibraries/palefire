@@ -15,8 +15,9 @@
  *   follows the pointer, names the year and how many record groups were at
  *   work, and lights them (.is-scrub, .is-on). Reduced motion draws the
  *   bars whole and keeps the cursor.
- * - While an open drawer's row is stuck under the breadcrumb bar, the page
- *   gets .pf-cabinet-stuck and the row's height (--pf-cabinet-stuck-h), so
+ * - While an open drawer's row is stuck under the breadcrumb bar, the row
+ *   gets .is-stuck (its glass) and the reading rail .is-cabinet-stuck and
+ *   the row's height (--pf-cabinet-stuck-h), so
  *   the reading rail starts under it (_cabinet.scss).
  */
 (function (Drupal, once) {
@@ -56,27 +57,42 @@
       });
 
       once('pf-cabinet-stuck', '.pf-cabinet', context).forEach((cabinet) => {
-        const root = document.documentElement;
+        // Only the row and the rail change, never <html>: a class or a
+        // custom property there restyles every element on the page, which
+        // made switching drawers stutter.
+        const rail = document.querySelector('.pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar');
         let frame = 0;
-        let was = false;
+        let pinned = null;
+        let height = '';
         const check = () => {
           frame = 0;
           const row = cabinet.querySelector('.pf-cabinet__drawer[open] > .pf-cabinet__row');
           let stuck = false;
-          if (row && getComputedStyle(row).position === 'sticky') {
-            const top = parseFloat(getComputedStyle(row).top) || 0;
+          if (row) {
             const box = row.getBoundingClientRect();
             const drawer = row.parentElement.getBoundingClientRect();
-            // Stuck: pinned at its top while the rest of its drawer runs on
-            // below it.
-            stuck = Math.abs(box.top - top) < 1 && drawer.top < top - 1 && drawer.bottom > box.bottom + 1;
-            if (stuck) {
-              root.style.setProperty('--pf-cabinet-stuck-h', Math.round(box.height) + 'px');
+            // Stuck: held below its drawer's top edge (it has scrolled past
+            // the bars) while the rest of the drawer runs on below it.
+            // Geometry only, so nothing forces a restyle.
+            stuck = box.top > drawer.top + 1 && drawer.bottom > box.bottom + 1;
+            const h = Math.round(box.height) + 'px';
+            if (stuck && rail && h !== height) {
+              rail.style.setProperty('--pf-cabinet-stuck-h', h);
+              height = h;
             }
           }
-          if (stuck !== was) {
-            root.classList.toggle('pf-cabinet-stuck', stuck);
-            was = stuck;
+          const now = stuck ? row : null;
+          if (now !== pinned) {
+            if (pinned) {
+              pinned.classList.remove('is-stuck');
+            }
+            if (now) {
+              now.classList.add('is-stuck');
+            }
+            if (rail && !now !== !pinned) {
+              rail.classList.toggle('is-cabinet-stuck', !!now);
+            }
+            pinned = now;
           }
         };
         const queue = () => {
@@ -84,7 +100,9 @@
             frame = requestAnimationFrame(check);
           }
         };
-        root.classList.add('pf-has-cabinet');
+        if (rail) {
+          rail.classList.add('pf-has-cabinet');
+        }
         window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', queue, { passive: true });
         cabinet.addEventListener('toggle', queue, true);

@@ -1973,6 +1973,11 @@ HTML),
 <li>[design] The exhibitions bands no longer push their text up as they scroll into view: the words are there from the start, and only the pictures come in. This also ends the stray line that showed beside the second name in the list while it rose.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: Smoother drawers in Yours to Explore', <<<'HTML'
+<ul>
+<li>[performance] Opening another drawer in Yours to Explore is smooth again. Pinning a drawer’s name made the browser restyle the whole page twice on every switch; now only the name and the section rail change, a quarter of the work.</li>
+</ul>
+HTML),
   $text('Thu Dec 10: The pinned name darkens only at the top', <<<'HTML'
 <ul>
 <li>[design] In Yours to Explore, an open drawer’s name no longer sits on a dark band while it is still in its place. The band fades in only when the name reaches the top of the page and stays there as you scroll through the drawer, and fades away when it lets go.</li>

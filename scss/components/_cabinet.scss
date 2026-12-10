@@ -240,8 +240,9 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
 // under it blurs away. While it is stuck the reading rail starts under it
 // (below). The glass shows only while the row is pinned: in its place it
 // sits on the drawer like a closed row, and darkens as it reaches the top
-// (js/cabinet.js sets html.pf-cabinet-stuck; an opacity fade, so the
-// compositor does it). Without JS it is always there.
+// (js/cabinet.js sets .is-stuck on the row, never on <html>, which would
+// restyle the whole page; an opacity fade, so the compositor does it).
+// Without JS it is always there.
 .pf-cabinet__drawer[open] > .pf-cabinet__row {
   position: sticky;
   top: var(--pf-cabinet-top, calc(var(--pf-header-h, 4rem) + var(--pf-landing-bar-h, 2.25rem)));
@@ -263,17 +264,18 @@ html.pf-a11y-contrast .pf-cabinet__plate { display: none; }
   }
 }
 
-html.pf-js:not(.pf-cabinet-stuck) .pf-cabinet__drawer[open] > .pf-cabinet__row::before { opacity: 0; }
+html.pf-js .pf-cabinet__drawer[open] > .pf-cabinet__row:not(.is-stuck)::before { opacity: 0; }
 
 // The reading rail (_toc-rail.scss) starts under the stuck row, as it does
 // under the breadcrumb bar, and comes back up when the row lets go:
-// js/cabinet.js sets .pf-cabinet-stuck and the row's height on the page.
+// js/cabinet.js sets .pf-has-cabinet, .is-cabinet-stuck and the row's
+// height (--pf-cabinet-stuck-h) on the rail itself.
 @include media-breakpoint-up(lg) {
-  html.pf-has-cabinet:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar {
+  html:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar.pf-has-cabinet {
     transition: padding-top .45s cubic-bezier(.2, .7, .2, 1);
   }
 
-  html.pf-cabinet-stuck:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar {
+  html:not([data-pf-mode="guide"]) .pf-modular--toc-rail > .pf-sidebar.pf-modular__sidebar.is-cabinet-stuck {
     padding-top: calc(3.25rem + var(--pf-cabinet-stuck-h, 0px));
   }
 }
