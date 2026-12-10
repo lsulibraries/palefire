@@ -189,6 +189,59 @@ Script for the breakdown: count bytes per regex (`<svg ...</svg>`,
 `\sclass="..."`, `\sd="..."`, `<!--...-->`, `\sdata-[\w-]+="..."`) over the
 saved HTML with Python (`py`).
 
+## Client-side: scroll and restyle jank
+
+Server timing above is one half; the other is main-thread work in the
+browser. Method found on /v2/special (2026-11-12):
+
+- Headless Edge (always started through `build/preview/edge.js`) with
+  `Emulation.setCPUThrottlingRate` 4 and `Tracing.start` (categories
+  `devtools.timeline` and `disabled-by-default-devtools.timeline`), driven by
+  `Input.synthesizeScrollGesture`, which makes real frames even headless.
+  Phone traces need `gestureSourceType: mouse`; touch gestures don't scroll
+  headless.
+- Summarize the `CrRendererMain` thread (find it through `thread_name`
+  metadata events): FunctionCall by function name, UpdateLayoutTree (with
+  `args.elementCount`), Layout, Commit and IntersectionObserver. Layout or
+  style nested inside a FunctionCall is forced.
+- Compare main-thread milliseconds between variants, not fps: a hidden
+  browser pane throttles or stops `requestAnimationFrame`, and headless frame
+  timings use a software GPU.
+- To find what triggers a restyle, add the
+  `disabled-by-default-devtools.timeline.invalidationTracking` category and
+  look for `ScheduleStyleInvalidationTracking` with `changedPseudo: has` on
+  HTML or BODY.
+- To test a selector change, rewrite the CSS aggregate in flight
+  (`Fetch.fulfillRequest`) before it is parsed. Deleting rules through the
+  CSSOM after load is not a valid test, because the invalidation flags stay.
+- To prove a refactor changes nothing visible, diff the computed style of
+  every element (and its `::before`/`::after`) between the old and new CSS.
+
+### What `:has()` costs
+
+- Chrome keeps one shared invalidation set for every `:has()` used before a
+  combinator. If the subject of a `:has()` rule is `html`, `body`, `:root` or
+  `.pf-page`, or the rightmost part of the selector has no type, class or id
+  (`X:has(…) > *`, `> :nth-last-child(2)`), then a change to anything named
+  in any `:has()` argument, including `[hidden]`, restyles the whole page.
+- Focus and hover changes walk up the ancestors. Each ancestor tested by a
+  `:has()` rule picks up the shared set, which also collects bare tag names
+  (`li`, `a`, `svg`) from rules like `X:has() li`.
+- Fixes that worked:
+  - page flags on `<html>` from the inline script in `html.html.twig`;
+  - Twig modifier classes;
+  - custom properties set on the `:has()` subject;
+  - `Drupal.palefireSetText()` to change text nodes in place;
+  - a modifier class instead of `hidden` for paged lists.
+- 2026-11-12 baseline (7 s scroll, 4x CPU): the desktop main thread took
+  10.6 s, 4.6 s of it forced style and layout; the phone took 13.7 s,
+  dominated by Commit and IntersectionObserver. The stylesheet had 521
+  `:has()` rules. After the page-flag refactor, restyle time went from
+  1.7-1.9 s to 1.05 s on desktop, and from 2.8-3.0 s to 1.1-1.4 s at 390px.
+- Still open: `css/newsletter-review.css` has
+  `.pf-main:has(.pf-nla):not(:has(.pf-nlr))>*` (newsletter pages only), and
+  the guide prose tree and table rules still add `li`, `ul` and `td`.
+
 ## Measurement log
 
 | Date | Page | State | TTFB | Notes |

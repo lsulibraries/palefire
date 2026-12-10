@@ -146,6 +146,24 @@ group's rule, so it needs none of its own (Cover label inside Title page).
 - **Required fields** inside a hidden group still block saving. None are
   required today; check before making one required.
 
+## My Content and authorized editors
+
+Editors find their pages in **My Content** at `/admin/mycontent`. It is a
+View, made by hand in the production UI, of the nodes whose
+`field_authorized_editors` (a user reference) includes the current user. Add
+a person to that field to put a page in their My Content.
+
+- The `authorized_editors_access` module grants node **update** access to the
+  users in that field. It covers nodes only. When the field has users, anyone
+  not listed is refused.
+- `gin_ui_mods` sends users to `/admin/mycontent` after they log in, and adds
+  a bulk action, "Add me to authorized editors" (nodes only).
+- Items that aren't nodes, such as the Oral history series terms, need their
+  own `field_authorized_editors` on their entity type, plus a small View
+  block of those items filtered to the current user. Embed it in My Content
+  with a "Global: View area" header or footer. Edit access for terms comes
+  from role permissions, not the module.
+
 ## Which fields each mode uses
 
 From the theme code (`src/Hook/PalefireHooks.php`, `palefire.theme`):

@@ -2003,6 +2003,11 @@ HTML),
 <li>[fix] Show all under the list beside an exhibitions band’s picture opens the rest of the list again. The title and description’s area reached invisibly across the band and caught the button’s clicks; the list now sits above it.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: A handbook for the theme', <<<'HTML'
+<ul>
+<li>[staff] The theme now has a short handbook for anyone working on it: one page that shows how a page is put together and where each kind of change goes, a dated list of design and naming decisions already settled, notes on how the drawings are built, how to look up catalog and digital library records, and how to find what slows a page down in the browser. Knowledge that lived only in personal notes is now written down beside the code.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

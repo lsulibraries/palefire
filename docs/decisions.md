@@ -1,0 +1,80 @@
+# Palefire decisions
+
+Settled choices, so nobody reopens them by accident. Newest first within each
+area. Add a dated line when a choice is made; strike it through (don't delete
+it) when it is reversed, and say what replaced it.
+
+## Naming and search
+
+- **2026-11-10: the search page is "Combined Search".** The working name
+  "Index" is retired from visitor copy. Machine names keep `pf-index`, and the
+  guide node keeps its title "Index Search Project". Change the product name in
+  one place and never rename machine names to match. "Library Search" was
+  rejected because it suggests only the building's own holdings.
+- **2026-11-05: nothing new is named "bento".** The existing `bento_*` Views
+  and the `bento_search` index stay until `/bento` is retired.
+- **2026-11-05: local sources query Search API directly** on the
+  `bento_search` index, not through separate Views (Views differ in matching
+  rules, and most sources share one index).
+- **2026-11-09: the archive source searches only `finding_aid` and
+  `oral_history`**, filtered in `palefire_search` (`record_types` in
+  `SearchSources.php`). If the `bento_search` index later drops the other
+  archive record types, the module filter can stay; the index needs a reindex.
+- **2026-11-05: no vendor names in visitor labels or URL values.** Use
+  "Discovery" and "Catalog", not "EDS" or "Sirsi"; the library is moving to
+  Alma. Each external source sits behind one swappable definition. The one
+  exception is the disabled "Alma (coming soon)" source option
+  (`upcoming` in SearchSources), to be replaced once Alma is connected.
+
+## /v2/special
+
+- **2026-12-10: Collections cabinet charts.** University Archives plays its
+  years as a timeline sweep, Oral History shows one dot per interview, Book
+  Collections stands on a shelf of spines, and LLMVC keeps its photo strip.
+  Pies were rejected: the guide's figures mix units, so each chart uses one
+  unit. Studies: `docs/mockups/cabinet-drawer-charts.html`.
+- **2026-12-09: Collections (03) is the "F1 Bands" cabinet.** Four drawers,
+  one open at a time (`<details name>`). The faded lead-photo plate shows only
+  while a drawer is open, full-bleed across the section, never on closed rows.
+  Phones get a plain link menu. Every figure is sourced and recountable
+  (`docs/analytics/collection-figures.md`). Studies:
+  `docs/mockups/collections-cabinet-variations.html`,
+  `docs/mockups/collections-side-menu.html`.
+- **2026-12-07: hours fold into a row under the floor map.** The status,
+  "This week", Directions, and Parking & travel sit on one row; "This week"
+  opens a drawer with the week, all library hours, and the click-to-load mini
+  map (kept on purpose). The hours anchor id stays, so hero and TOC links land
+  on it, open the drawer, and focus the status. Unit homepages keep the
+  non-indexed aside. Reason: visitors scrolled past a section that repeated the
+  hero's hours. Mockup: `docs/mockups/visit-row-drawer.html`.
+
+## Exhibitions
+
+- **2026-12-08: newspaper front pages from NewsBank wait for permission.**
+  Four *Morning Advocate* pages are held until The Advocate grants permission
+  by email; the steps are in `docs/rpoe-advocate-pages.md`. The licensed
+  images never go in this repo.
+- **2026-12-07: the RPOE timeline is the exhibition's map.** It is a band
+  under the cover, not chapter 01: no number, no next placard. The walls stay
+  as the rooms. The Nation wall folds into the map as a muted background lane
+  (Display value `context`, "Timeline context"); a context gallery leaves the
+  page contents, count and stats. The band shows one line by default (gallery
+  lanes in Options), with one toolbar under it and an overview strip with a
+  draggable window. The event under the band uses the exhibitions carousel
+  layout. Reason: four lanes, numerals, and two ways through the same 56
+  events overwhelmed casual visitors. Plan and prototype:
+  `docs/mockups/rpoe-timeline-plan.html`, `docs/mockups/rpoe-prototype.html`.
+  Still open: the timeline gallery intro says "four galleries", and the
+  Nation's clips can't be reached once folded.
+- **Captions keep the transcript's word order.** Timing may move, words never
+  do (`docs/read-along-captions.md`).
+
+## Location pages
+
+- **2026-11-01, on hold: desktop booking dock.** Only on rooms bookable
+  through LibCal. Collapsed, it shows availability, Book, and the contents
+  ring; the booking opens in a side sheet beside the page at 1280px and up,
+  and in a drawer below that. Room facts and policy marks stay out of the
+  dock; below 1280px the sheet gets a fact strip (seats · sound · floor), and
+  step 2 lists limiting rules in words above Reserve. Rooms booked by request
+  (Lecture Hall) get no dock. **Wait until the location pages are finished.**
