@@ -2089,6 +2089,11 @@ HTML),
 <li>[fix] In an exhibition, a clip with no picture opened full screen plays on the same tape deck as Oral History’s Browse by series: its slots, sockets and counter window are left clear instead of filled in, which showed as dark spots, nearly black in the dark reading colors.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: View record under the cover', <<<'HTML'
+<ul>
+<li>[fix] In the exhibitions bands, the View record link at the end of the picture’s label, on the line under the cover, could not be clicked where it fell under the exhibition’s description. It can again.</li>
+</ul>
+HTML),
   $text('Thu Dec 10: Every exhibition beside the cover', <<<'HTML'
 <ul>
 <li>[design] On Oral History’s Showcase (and Off the Walls and Online on Special Collections), the list beside the cover now names every exhibition from the start: the cover grows to the list’s height rather than the list folding behind Show all. A much longer list, one that would make the cover taller than most of the window, still folds with Show all.</li>

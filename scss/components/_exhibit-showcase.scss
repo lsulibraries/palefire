@@ -230,8 +230,12 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
     }
 
     // The progress line is the band's one rule, full width between the
-    // canvas row and Enter and the arrows, the count at its end.
+    // canvas row and Enter and the arrows, the count at its end. Above
+    // the summaries, whose cell spans its row too (empty there), so the
+    // picture's View record link takes the pointer.
     .pf-showcase__progress {
+      position: relative;
+      z-index: 1;
       grid-column: 1 / -1;
       grid-row: 3;
     }
