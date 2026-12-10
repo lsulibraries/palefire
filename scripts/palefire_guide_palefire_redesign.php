@@ -2087,6 +2087,11 @@ HTML),
 <li>[fix] In an exhibition, a clip with no picture opened full screen plays on the same tape deck as Oral History’s Browse by series: its slots, sockets and counter window are left clear instead of filled in, which showed as dark spots, nearly black in the dark reading colors.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: The light behind an exhibition list', <<<'HTML'
+<ul>
+<li>[accessibility] Where a list of exhibitions or fellows stands beside the cover, the shown one’s picture behind the band is lit behind the cover only. Behind the list it is dimmed again as behind the text, so the list’s gray names and years keep their contrast over a light picture; before, the brightest part of the picture fell right behind the list.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
