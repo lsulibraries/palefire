@@ -1054,6 +1054,10 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 
 .pf-showcase__index {
   container: pf-showcase-index / inline-size;
+  // Over the summaries: from lg their cell spans the band (rows 2 to 4,
+  // for the button at the right end), and painted after the stage it
+  // would take Show all's clicks.
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;

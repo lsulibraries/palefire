@@ -1983,6 +1983,11 @@ HTML),
 <li>[fix] The before/after slider in the Audubon exhibition names its two sides “Drawing” and “Proof” again, on screen and to screen readers, instead of running each name into “Louisiana Digital Library (opens in a new tab)”.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: Exhibitions carousels', <<<'HTML'
+<ul>
+<li>[fix] Show all under the list beside an exhibitions band’s picture opens the rest of the list again. The title and description’s area reached invisibly across the band and caught the button’s clicks; the list now sits above it.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
