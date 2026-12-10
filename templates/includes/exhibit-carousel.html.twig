@@ -75,6 +75,9 @@
  *   picture is lazy, so none competes with the page's own first picture.
  * - rule: optional index rule: num, label, href, link (its text), more
  *   (said after the link's text to screen readers).
+ * - grow: TRUE (a tile showcase's band): beside the canvas, the canvas
+ *   grows to the whole index's height rather than the index folding, up
+ *   to a cap, past which it folds as before (js/exhibit-showcase.js).
  * - noun: 'exhibition' (default) or 'fellow' (the Faculty Fellows band,
  *   includes/fellows-band.html.twig): the arrows' names and what
  *   js/exhibit-showcase.js announces.
@@ -135,7 +138,7 @@
 {% set labeled = labeled and not captioned %}
 {% if items %}
   {{ attach_library('palefire/exhibit-showcase') }}
-  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}{{ shown > 1 ? ' pf-showcase__carousel--index' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if opening %} data-pf-showcase-opening="{{ opening }}"{% endif %}{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
+  <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}{{ shown > 1 ? ' pf-showcase__carousel--index' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if opening %} data-pf-showcase-opening="{{ opening }}"{% endif %}{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}{% if grow|default(false) %} data-pf-showcase-grow{% endif %}>
     {# The plate: two layers that crossfade, given their pictures by
        js/exhibit-showcase.js once the band nears the screen (none without
        script: it is decorative). #}

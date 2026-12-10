@@ -22,7 +22,10 @@
  *
  * The index (every item by name, beside the canvas): a click shows that
  * one at once, its canvas fading in rather than the rail gliding past the
- * others. Beside the canvas the list ends with it;
+ * others. Beside the canvas the list ends with it; in a band that grows
+ * (data-pf-showcase-grow: a tile showcase's, as on Oral History) the
+ * canvas grows instead to the whole list's height, up to a cap, and only
+ * a longer list folds;
  * under it (phones) six rows. Past that the last row is Show all, opening
  * the rest below.
  *
@@ -59,6 +62,7 @@
     const index = root.querySelector('[data-pf-showcase-index]');
     const entries = Array.from(root.querySelectorAll('[data-pf-showcase-entry]'));
     const more = root.querySelector('[data-pf-showcase-more]');
+    const grow = region && region.hasAttribute('data-pf-showcase-grow');
     const total = cards.length;
     if (total < 2 || !region || !rail || !Drupal.palefireDragGlide) {
       return;
@@ -253,6 +257,28 @@
       let needs = false;
       if (beside) {
         const top = index.getBoundingClientRect().top;
+        // A band that grows (from lg, where the stage is a size container
+        // and the canvas its height): the stage is made taller until the
+        // canvas ends with the whole list. A wider canvas narrows the list,
+        // whose names may wrap again, so a few passes. Past the cap (85%
+        // of the window, 1.6 times its own height) it stays as it was and
+        // the list folds.
+        if (grow && !open && index.offsetHeight > cards[current].getBoundingClientRect().bottom - top
+          && getComputedStyle(stage).containerType === 'size') {
+          const base = cards[current].offsetHeight;
+          const cap = Math.min(window.innerHeight * .85, base * 1.6);
+          for (let pass = 0; pass < 4; pass++) {
+            const over = index.offsetHeight - (cards[current].getBoundingClientRect().bottom - top);
+            if (over < 1) {
+              break;
+            }
+            if (cards[current].offsetHeight + over > cap) {
+              stage.style.removeProperty('min-height');
+              break;
+            }
+            stage.style.minHeight = `${Math.ceil(stage.offsetHeight + over)}px`;
+          }
+        }
         const card = cards[current].getBoundingClientRect();
         const line = card.bottom - top;
         const limit = line;
