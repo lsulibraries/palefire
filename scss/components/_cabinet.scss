@@ -1159,6 +1159,13 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   .pf-cabinet__tip-host:is(:hover, :focus-within, .is-tip) > .pf-cabinet__tip { display: none; }
   .pf-cabinet__year:not(.is-on) .pf-cabinet__track { opacity: .35; }
   .pf-cabinet__year.is-on .pf-cabinet__year-name { color: var(--pf-cabinet-heading); }
+
+  // The lit series stand out as whole rows: the alternate bands give way
+  // to a band on each lit row, and the other names dim to 80% of the muted
+  // color (4.9:1 on the section, no band under them).
+  .pf-cabinet__year { background: none; }
+  .pf-cabinet__year.is-on { background: color-mix(in srgb, var(--pf-cabinet-heading) 7%, transparent); }
+  .pf-cabinet__year:not(.is-on) .pf-cabinet__year-name { color: color-mix(in srgb, var(--pf-cabinet-muted) 80%, transparent); }
 }
 
 // Each series is a link to Combined Search browsing it, the whole row its
