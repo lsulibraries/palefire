@@ -165,14 +165,17 @@
   transition: none;
 }
 
-// Open, the name grows past the drawer's headline (.pf-cabinet__note,
-// up to 2.75rem) so it reads as the heading over it, and takes the room
-// the faded figure leaves. One element's size, eased with the drawer.
+// Open, the drawer is set as its section is (Yours to Explore's title and
+// Lede, .pf-section__title, .pf-section__lede), a step down: the name in
+// the title's weight and tracking, a little under its size, in the accent;
+// the note as the Lede (below). It takes the room the faded figure leaves.
+// One element's size, eased with the drawer.
 .pf-cabinet .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__name {
   grid-column: 1 / span 14;
-  font-size: clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem);
-  line-height: 1.05;
-  letter-spacing: -.01em;
+  font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
 }
 
 .pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__name {
@@ -196,7 +199,7 @@
 .pf-cabinet__row > :is(.pf-cabinet__name, .pf-cabinet__figure, .pf-cabinet__unit, .pf-cabinet__sign) { grid-row: 1; }
 
 .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__sign {
-  margin-top: calc(1.05 * clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem) / 2 - .75rem);
+  margin-top: calc(1.1 * clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem) / 2 - .75rem);
 }
 
 // The accent still comes at once on hover and open, as above.
@@ -428,19 +431,19 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 // figures in a row of four, apart by upright hairlines only; no rule above
 // or below them. One display size per drawer (the name); the figures a
 // step down, the note another (2026-12-10).
-.pf-cabinet__band--intro { row-gap: clamp(2rem, 3.5cqi, 3rem); }
+.pf-cabinet__band--intro { row-gap: clamp(1.5rem, 3cqi, 2.5rem); }
 
 .pf-cabinet__band--intro + .pf-cabinet__band { border-top: 0; }
 
 .pf-cabinet__note {
   grid-column: 1 / span 11;
-  max-width: 46ch;
+  max-width: 40rem;
   margin: 0;
-  font-size: clamp(1.25rem, 1rem + .6cqi, 1.5rem);
+  font-size: var(--pf-hero-text, clamp(1rem, .95rem + .2vw, 1.125rem));
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.55;
+  text-wrap: pretty;
   color: var(--pf-cabinet-muted);
-  text-wrap: balance;
 }
 
 .pf-cabinet__stats {
@@ -460,7 +463,7 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
 
 .pf-cabinet__value {
   display: block;
-  font-size: clamp(1.75rem, 1.2rem + 1.2cqi, 2.25rem);
+  font-size: clamp(1.5rem, 1.1rem + .8cqi, 1.875rem);
   font-variant-numeric: tabular-nums;
   font-weight: 300;
   line-height: 1;

@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-10:** Collections cabinet, open drawer, matched to `.pf-section__title` / `.pf-section__lede` a step down: name `clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem)` 500, -.02em, line-height 1.1; `.pf-cabinet__note` `var(--pf-hero-text)`, line-height 1.55, max 40rem, muted, `text-wrap: pretty`; `.pf-cabinet__value` `clamp(1.5rem, 1.1rem + .8cqi, 1.875rem)`; intro row gap `clamp(1.5rem, 3cqi, 2.5rem)`.
 - **2026-12-10:** Collections cabinet type scale, open drawer: name `clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem)`; `.pf-cabinet__value` `clamp(1.75rem, 1.2rem + 1.2cqi, 2.25rem)` light; `.pf-cabinet__note` `clamp(1.25rem, 1rem + .6cqi, 1.5rem)` regular, line-height 1.35, `--pf-cabinet-muted`, max 46ch; labels .9375rem. The open row aligns to its top (no min-height, .75rem foot), the minus on the name's first line; `.pf-cabinet__band--intro` row gap `clamp(2rem, 3.5cqi, 3rem)`; the row's four parts on `grid-row: 1`.
 - **2026-12-10:** Collections cabinet, open row: `.pf-cabinet__figure` and `.pf-cabinet__unit` fade out (.35s, then hidden, place kept); `.pf-cabinet__name` grows to `clamp(2.25rem, 1.4rem + 2.4cqi, 3.75rem)`, line-height 1.05, `grid-column: 1 / span 14`, over the note's 2.75rem (.45s with the cabinet's ease).
 - **2026-12-10:** Collections cabinet: switching to a drawer below the open one brings its row to 8px under the breadcrumb bar in the same frame (`js/cabinet.js`, the row's click).
