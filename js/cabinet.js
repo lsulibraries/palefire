@@ -169,9 +169,13 @@
             return;
           }
           // Open it here rather than by the summary's default, so the
-          // collapse and the scroll land before the next paint.
+          // collapse and the scroll land before the next paint. The drawer
+          // closing above goes without its fold (.is-instant), or the page
+          // would keep shrinking above the new row after the scroll.
           event.preventDefault();
+          before.classList.add('is-instant');
           row.parentElement.open = true;
+          requestAnimationFrame(() => requestAnimationFrame(() => before.classList.remove('is-instant')));
           // The header and the breadcrumb bar, by their sizes: the bar may not
           // be pinned yet when the page lands there.
           const header = document.querySelector('.pf-header');

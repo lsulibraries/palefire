@@ -110,6 +110,13 @@
   }
 
   &[open]::details-content { block-size: auto; }
+
+  // Switching drawers: the one closing above, out of view, goes at once
+  // (its fold and its row's easing back to closed), so the page can be
+  // scrolled to the new one in the same frame (js/cabinet.js, .is-instant
+  // for two frames only). !important: the row's rules are more specific.
+  &.is-instant::details-content,
+  &.is-instant > .pf-cabinet__row * { transition: none !important; }
 }
 
 // The closed row: name 6 columns, the figure 2 (from column 11), its unit
