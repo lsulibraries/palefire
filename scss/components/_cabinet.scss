@@ -543,12 +543,11 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   }
 }
 
-// The drawer's page again, beside the lede, at the band's right.
+// The drawer's page again, under the figures, on the band's left edge
+// (the foot keeps the primary one).
 .pf-cabinet .pf-cabinet__go--top {
-  grid-row: 1;
-  grid-column: 12 / -1;
-  align-self: center;
-  justify-self: end;
+  grid-column: 1 / -1;
+  justify-self: start;
   min-width: min(100%, 13rem);
 }
 

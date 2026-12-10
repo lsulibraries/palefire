@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-10:** Collections cabinet: `.pf-cabinet__go--top` now closes the intro band, `grid-column: 1 / -1`, `justify-self: start`, after `.pf-cabinet__stats`.
 - **2026-12-10:** Collections cabinet: `.pf-cabinet__go--top`, the drawer's page as a secondary `.pf-cabinet__go--more` in the intro band's first row, columns 12 to 16, centered on the lede and right-aligned; the foot's primary button stays.
 - **2026-12-10:** Combined Search: `.pf-index__series-about` under the query label when browsing an oral history series (max 40rem, 1rem / 1.6, `--pf-index-muted`, `pf-index-rise` .6s after .35s). `.is-clamped` (set by `js/index-search.js` only when it runs past three lines) clamps it until the shared `.pf-index-row__about-more` Read more adds `.is-whole`. `.pf-index__series-about-name` (heading color, 600) leads it, visually hidden from 36rem. The results bar's `.pf-index__echo + .pf-index__toolbar` rules now use `~`.
 - **2026-12-10:** Collections cabinet, memory chart: `.pf-cabinet__axis--top` (sticky under `--pf-header-h` + `--pf-landing-bar-h`, section background, hairline under it, `--pf-cabinet-axis-h` 2rem) replaces the axis at the foot; `.pf-cabinet__memory-cursor` and `.pf-cabinet__axis-now` (the year chip, a span: the theme colors every `b`) follow `--pf-cabinet-k` under `.is-scrub`; `.pf-cabinet__year-link` names a series and stretches over its row, the focus ring drawn round the row; tooltips also show on `:focus-within`.
