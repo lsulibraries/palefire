@@ -1505,6 +1505,29 @@ function _palefire_oral_history_series_terms(): array {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for palefire_search.
+ *
+ * A series browsed from Oral History's homepage (a search with no words, its
+ * series alone) gets the series' fuller description under its name: the
+ * Description of its term in the Oral history series vocabulary, else the
+ * theme's own (_palefire_oral_history_series_details()), else its short line.
+ * palefire_search's template shows it as browse_about.
+ */
+function palefire_preprocess_palefire_search(array &$variables): void {
+  $variables['browse_about'] = NULL;
+  $name = strtr(trim((string) ($variables['browse'] ?? '')), ["'" => '’']);
+  if ($name === '') {
+    return;
+  }
+  // An editor saving a series' term redraws it.
+  $variables['#cache']['tags'] = Cache::mergeTags($variables['#cache']['tags'] ?? [], ['taxonomy_term_list']);
+  $term = _palefire_oral_history_series_terms()[$name] ?? [];
+  $about = ($term['details'] ?? '') ?: (_palefire_oral_history_series_details()[$name] ?? '')
+    ?: ($term['description'] ?? '') ?: (_palefire_oral_history_series_descriptions()[$name] ?? '');
+  $variables['browse_about'] = $about !== '' ? $about : NULL;
+}
+
+/**
  * Short descriptions of the oral history series, by name.
  *
  * From the Williams Center's former series page (the line under each

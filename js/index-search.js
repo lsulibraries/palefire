@@ -1957,26 +1957,38 @@
   // four lines gets Read more, measured when the panel opens, as the page's
   // width decides what is long. One already given a button keeps it.
   let clampCount = 0;
+  const offerReadMore = (text) => {
+    if (text.scrollHeight <= text.clientHeight + 1) {
+      return;
+    }
+    clampCount += 1;
+    text.id = `pf-index-clamp-${clampCount}`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pf-index-row__about-more';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', text.id);
+    button.dataset.pfIndexUnclamp = '';
+    button.textContent = Drupal.t('Read more');
+    text.after(button);
+  };
+
+  // A browsed series' description, under its name: past its three lines,
+  // Read more, as above. Without JavaScript it shows whole.
+  const clampSeries = (text) => {
+    text.classList.add('is-clamped');
+    offerReadMore(text);
+    if (!text.id) {
+      text.classList.remove('is-clamped');
+    }
+  };
+
   const clampDetails = (event) => {
     const details = event.target;
     if (!(details instanceof HTMLDetailsElement) || !details.open) {
       return;
     }
-    details.querySelectorAll('[data-pf-index-clamp]:not([id])').forEach((text) => {
-      if (text.scrollHeight <= text.clientHeight + 1) {
-        return;
-      }
-      clampCount += 1;
-      text.id = `pf-index-clamp-${clampCount}`;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'pf-index-row__about-more';
-      button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('aria-controls', text.id);
-      button.dataset.pfIndexUnclamp = '';
-      button.textContent = Drupal.t('Read more');
-      text.after(button);
-    });
+    details.querySelectorAll('[data-pf-index-clamp]:not([id])').forEach(offerReadMore);
   };
 
   // A copies panel taller than the screen gets a second Hide at its foot.
@@ -2095,6 +2107,7 @@
       once('pf-index-thumb', '.pf-index-row__thumb img', context).forEach(checkCover);
       once('pf-index-more', '.pf-index-list__pager', context).forEach(setUpMore);
       once('pf-index-chips', '.pf-index__toolbar', context).forEach(placeChips);
+      once('pf-index-series-about', '[data-pf-index-series-about]', context).forEach(clampSeries);
     },
     detach(context, settings, trigger) {
       // Only the requests for what is going away. Signed in, BigPipe detaches

@@ -78,6 +78,54 @@
   }
 }
 
+// A browsed series' description, under its name: body text at a reading
+// measure, rising in after the name's letters. Past three lines the script
+// clamps it and adds Read more (js/index-search.js); without it, it shows
+// whole. The series' name before it is for screen readers, the label over it
+// being hidden from them, and shows only on a phone, where that label goes.
+.pf-index__series-about {
+  max-width: 40rem;
+  margin: 0 0 .5rem;
+  color: var(--pf-index-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+
+  &.is-clamped:not(.is-whole) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  @include pf-index-motion {
+    animation: pf-index-rise .6s var(--pf-index-ease) .35s backwards;
+  }
+
+  + .pf-index-row__about-more {
+    margin-bottom: .25rem;
+  }
+}
+
+.pf-index__series-about-name {
+  color: var(--pf-g-title, var(--bs-heading-color));
+  font-weight: 600;
+
+  @media (min-width: 36rem) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.pf-index__echo:has(+ .pf-index__series-about) {
+  margin-bottom: .75rem;
+}
+
 // A word moves to the next line whole; one wider than the column still breaks.
 .pf-index__echo-word {
   display: inline-block;
@@ -107,7 +155,7 @@
 // label goes (index-search.scss) and the bar says it from the start.
 @media (min-height: 30rem) and (min-width: 36rem) {
   @supports (container-type: scroll-state) {
-    .pf-index__results:not(:has(> .pf-index-empty:not([hidden]))) > .pf-index__echo + .pf-index__toolbar .pf-index__total {
+    .pf-index__results:not(:has(> .pf-index-empty:not([hidden]))) > .pf-index__echo ~ .pf-index__toolbar .pf-index__total {
       &,
       .pf-index__term {
         color: transparent;
@@ -119,7 +167,7 @@
     }
 
     @container scroll-state(stuck: top) {
-      .pf-index__results:not(:has(> .pf-index-empty:not([hidden]))) > .pf-index__echo + .pf-index__toolbar .pf-index__total {
+      .pf-index__results:not(:has(> .pf-index-empty:not([hidden]))) > .pf-index__echo ~ .pf-index__toolbar .pf-index__total {
         color: var(--pf-index-muted);
 
         .pf-index__term {
@@ -395,6 +443,8 @@
 // aside: it says the same.
 .pf-index__results:has(> .pf-index-empty:not([hidden])) {
   > .pf-index__echo,
+  > .pf-index__series-about,
+  > .pf-index__series-about + .pf-index-row__about-more,
   .pf-index__where,
   .pf-index-section:has(.pf-index-list[data-pf-index-total="0"]),
   .pf-index-list[data-pf-index-total="0"] {
@@ -409,7 +459,7 @@
     display: none;
   }
 
-  .pf-index__results > .pf-index__echo + .pf-index__toolbar .pf-index__total {
+  .pf-index__results > .pf-index__echo ~ .pf-index__toolbar .pf-index__total {
     &,
     .pf-index__term {
       color: inherit;

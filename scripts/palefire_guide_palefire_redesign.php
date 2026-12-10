@@ -2056,6 +2056,11 @@ HTML),
 <li>[content] Every exhibition cover label now follows one pattern, so dates, makers and lenders read the same way from one exhibition to the next, and seven more covers link to their records.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: A series described in search', <<<'HTML'
+<ul>
+<li>[feature] Choosing a series on Oral History opens its interviews in Combined Search, and now the series’ description sits under its name there, so you know what the series covers before browsing its interviews. A long description shows its first three lines with Read more. Editors change it in the series’ Description in the Oral history series vocabulary.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
