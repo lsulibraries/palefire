@@ -1003,7 +1003,19 @@
                   <span class="pf-series__now-label">{{ 'On the deck'|t }}</span>
                   <p class="pf-series__now-name"></p>
                   <p class="pf-series__now-text"></p>
-                  <a class="pf-series__now-open" href="/v2/search?mode=special&amp;source%5B%5D=oral_histories" tabindex="-1"><span class="pf-series__now-view">{{ 'Browse them all'|t }}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                  {# Its facts, as an exhibition's: the interviews and the
+                     years they remember and were recorded in (from
+                     Remembered and recorded, oral_history_years and each
+                     series' remembered and recorded), filled by the
+                     script. #}
+                  {% if oral_history_chart %}
+                    <dl class="pf-series__facts">
+                      <div><dt>{{ 'Interviews'|t }}</dt><dd data-pf-fact="count"></dd></div>
+                      <div><dt>{{ 'Remembered'|t }}</dt><dd data-pf-fact="remembered"></dd></div>
+                      <div><dt>{{ 'Recorded'|t }}</dt><dd data-pf-fact="recorded"></dd></div>
+                    </dl>
+                  {% endif %}
+                  <a class="pf-exhibit-button pf-exhibit-button--primary pf-series__now-open" href="/v2/search?mode=special&amp;source%5B%5D=oral_histories" tabindex="-1"><span class="pf-series__now-view">{{ 'Browse them all'|t }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5"/></svg></a>
                 </div>
               </div>
             {% endif %}
@@ -1033,7 +1045,7 @@
                 {% set series_total = oral_history_series|reduce((sum, series) => sum + series.count, 0) %}
                 {% set series_total_count = '@count interviews'|t({'@count': series_total|number_format}) %}
                 <li class="pf-series__item pf-series__item--lead">
-                  <a class="pf-series__link pf-series__link--lead" href="/v2/search?mode=special&amp;source%5B%5D=oral_histories" aria-describedby="{{ series_id }}-lead">
+                  <a class="pf-series__link pf-series__link--lead" href="/v2/search?mode=special&amp;source%5B%5D=oral_histories" aria-describedby="{{ series_id }}-lead"{% if oral_history_years.remembered %} data-pf-remembered="{{ oral_history_years.remembered }}"{% endif %}{% if oral_history_years.recorded %} data-pf-recorded="{{ oral_history_years.recorded }}"{% endif %}>
                     <span class="visually-hidden">{{ 'Browse by series: all @series series, @count'|t({'@series': oral_history_series|length, '@count': series_total_count}) }}</span>
                     {% include '@palefire/includes/series-reel.html.twig' with { name: 'Browse by series'|t, count: series_total_count, pack: 136, plate: oral_history_series|length, plate_unit: 'series'|t } only %}
                     <span class="pf-series__row" aria-hidden="true">
@@ -1056,7 +1068,7 @@
                        short; the short also kept for the deck's caption)
                        describes it. #}
                     {% set series_text_id = series_id ~ '-' ~ loop.index %}
-                    <a class="pf-series__link" href="{{ series.url }}"{% if series.description or series.details %} aria-describedby="{{ series_text_id }}"{% endif %}>
+                    <a class="pf-series__link" href="{{ series.url }}"{% if series.description or series.details %} aria-describedby="{{ series_text_id }}"{% endif %}{% if series.remembered %} data-pf-remembered="{{ series.remembered }}"{% endif %}{% if series.recorded %} data-pf-recorded="{{ series.recorded }}"{% endif %}>
                       <span class="visually-hidden">{{ series.name }}, {{ series_count }}</span>
                       {% include '@palefire/includes/series-reel.html.twig' with { name: series.name, count: series_count, pack: series.pack } only %}
                       <span class="pf-series__row" aria-hidden="true">

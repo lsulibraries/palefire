@@ -139,6 +139,16 @@ it) when it is reversed, and say what replaced it.
   so any edit shows in both. From 64rem only, as the drawers: the chart has
   no narrow form. The index beside the deck starts at the first series (no
   lead row).
+- **2026-12-10: the deck's caption ends in facts and the slab.** The caption
+  keeps its top on the line it shares with the reels and the list; its foot
+  is held level with the deck's: a facts row as an exhibition's (Interviews,
+  Remembered, Recorded) with the exhibitions' slab under it ("Browse this
+  series", `.pf-exhibit-button--primary`), so a short description leaves a
+  planned gap, not an empty corner. The years are the chart's own (each
+  series' row, matched by its search link), first to last; a series the
+  chart doesn't date shows dashes, so the row never jumps. Rejected: the
+  text column starting lower (no clean line to meet: the deck's top is in
+  perspective) and the plain text link at the foot alone.
 
 ## Exhibitions
 

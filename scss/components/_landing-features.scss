@@ -6993,51 +6993,63 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
   animation-timing-function: cubic-bezier(.2, .7, .2, 1);
 }
 
-// The label's link: a line of text under the description, "Browse this
-// series" and an arrow, in the text color, underlined at a third.
-.pf-series__now-open {
-  display: inline-flex;
-  flex: none;
-  align-self: flex-start;
-  align-items: center;
-  gap: .5rem;
-  margin-top: .5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--pf-section-fg, var(--bs-body-color));
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .3em;
-  transition: text-decoration-color $pf-hover-out ease;
+// The series' facts, as an exhibition's (_exhibit-showcase.scss): label
+// over value, three across, held at the deck's foot with the link under
+// them, a hairline over them. A long description pushes them down rather
+// than under it.
+.pf-series__facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  column-gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid $pf-hairline;
 
-  &:is(:hover, :focus-visible) {
-    text-decoration-color: currentcolor;
-    transition-duration: $pf-hover-in;
+  > div {
+    display: grid;
+    align-content: start;
+    gap: .375rem;
+    min-width: 0;
   }
 
-  > svg {
-    flex: none;
-    width: .875rem;
-    height: .875rem;
-    transition: translate $pf-hover-out ease;
+  dt {
+    @extend %pf-landing-label;
+    margin: 0;
+    color: var(--pf-toc-color);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  + .pf-series__now-open {
+    margin-top: 1rem;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.pf-a11y-motion) .pf-series__now-open:is(:hover, :focus-visible) > svg {
-    translate: .125rem 0;
-  }
+// The label's link: the exhibitions' slab (.pf-exhibit-button--primary,
+// _exhibition.scss), "Browse this series" and its arrow, at the deck's
+// foot under the facts, in the landing's mono.
+.pf-series__now-open {
+  --pf-exhibit-mono: var(--pf-landing-label, 'Consolas', 'Monaco', monospace);
+  flex: none;
+  align-self: flex-start;
+  margin-top: .5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html:not(.pf-a11y-motion) {
-    .pf-series__now :is(.pf-series__now-name, .pf-series__now-text) {
+    .pf-series__now :is(.pf-series__now-name, .pf-series__now-text, .pf-series__facts dd) {
       transition: opacity .2s ease;
     }
 
-    .pf-series__now.is-swapping :is(.pf-series__now-name, .pf-series__now-text) {
+    .pf-series__now.is-swapping :is(.pf-series__now-name, .pf-series__now-text, .pf-series__facts dd) {
       opacity: 0;
     }
 

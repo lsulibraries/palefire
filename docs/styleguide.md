@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-10:** Browse by series: `.pf-series__facts` (a `dl`, three across, `auto` columns, gap clamp(1.5rem, 3vw, 2.75rem), `margin-top: auto` to the deck's foot, 1.25rem over a `$pf-hairline`; `dt` the landing label, `dd` 1.25rem/500 tabular, fading with the caption on a swap). `.pf-series__now-open` is `.pf-exhibit-button.pf-exhibit-button--primary` (the exhibitions' slab and arrow, the landing's mono), 1rem under the facts.
 - **2026-12-10:** Browse by series: Series / Timeline switch on the index rule (`.pf-series__modes` with `.pf-tiles__views.pf-index-rule__views`, from 64rem; reel and lines icons), `index_rule()` gains an optional `views` slot. `.pf-series__timeline` (a `.pf-cabinet` figure, inline-size container) takes the cabinet's `--pf-cabinet-*` colors; each view fades in (`pf-series-mode-in`, .5s) when picked. `templates/includes/memory-chart.html.twig` is the one Remembered and recorded chart. `.pf-series__index` scrollbar thumb eases (`--pf-series-thumb`, registered `<color>`, .3s in, .6s out); no lead row.
 - **2026-12-10:** Tape deck (`.pf-deck__svg`, exhibitions' object view): `.hole` is `fill: none` (was a fill darker than the page, `oklch(from var(--pf-deck-bg) …)`), as `.pf-series__deck` already had it.
 - **2026-12-10:** Collections cabinet memory chart: `.is-plot` (the pointer over the plot, set by `js/cabinet.js`) now gates the tooltips' hiding under `.is-scrub`; over the names the cursor holds its year and a pointed name takes `--pf-cabinet-heading`.

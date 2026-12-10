@@ -780,6 +780,34 @@ function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
       if (($built['chart']['kind'] ?? '') === 'memory') {
         $variables['oral_history_chart'] = $built['chart'];
         $chart_cache->applyTo($variables);
+        // The deck's facts (js/series-deck.js): each series' years remembered
+        // and recorded, from its row in the chart (the same search link),
+        // first to last; the lead card's, every series'. A series the chart
+        // doesn't date has none (a dash).
+        $span = static fn (int $from, int $to): string => $from === $to ? (string) $from : $from . '–' . $to;
+        $dated = [];
+        $all = ['remembered' => [], 'recorded' => []];
+        foreach ($built['chart']['rows'] as $row) {
+          $recorded = [min(array_column($row['recorded'], 'from')), max(array_column($row['recorded'], 'to'))];
+          $remembers = $row['remembers'] ? [$row['remembers']['from'], $row['remembers']['to']] : NULL;
+          if ($row['url'] !== '') {
+            $dated[$row['url']] = [
+              'remembered' => $remembers ? $span(...$remembers) : '',
+              'recorded' => $span(...$recorded),
+            ];
+          }
+          array_push($all['recorded'], ...$recorded);
+          if ($remembers) {
+            array_push($all['remembered'], ...$remembers);
+          }
+        }
+        foreach ($variables['oral_history_series'] as $i => $series) {
+          $variables['oral_history_series'][$i] += $dated[$series['url']] ?? ['remembered' => '', 'recorded' => ''];
+        }
+        $variables['oral_history_years'] = [
+          'remembered' => $all['remembered'] ? $span(min($all['remembered']), max($all['remembered'])) : '',
+          'recorded' => $all['recorded'] ? $span(min($all['recorded']), max($all['recorded'])) : '',
+        ];
       }
     }
     // Part 02: the page's News and events (_palefire_hero_news_part()).

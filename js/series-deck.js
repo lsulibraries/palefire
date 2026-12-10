@@ -32,7 +32,10 @@
  * From 80rem (option 3, docs/decisions.md) the shelf gives way to an index
  * of every series to the right of the deck, as the exhibitions band's
  * beside its canvas. The caption's link is a line of text under the
- * description, "Browse this series" ("Browse them all" on the lead card);
+ * description, "Browse this series" ("Browse them all" on the lead card),
+ * held at the deck's foot under the series' facts: its interviews and the
+ * years they remember and were recorded in (Remembered and recorded's own
+ * data, palefire.theme);
  * the series' size shows on the deck itself, its reels' flanges clear
  * enough to see the tape pack grow and shrink (_landing-features.scss).
  *
@@ -89,6 +92,8 @@
       text: desc ? desc.textContent.trim() : '',
       short: desc ? desc.getAttribute('data-pf-short') || '' : '',
       url: link.href,
+      remembered: link.dataset.pfRemembered || '',
+      recorded: link.dataset.pfRecorded || '',
     };
   };
 
@@ -231,6 +236,9 @@
     const text = now.querySelector('.pf-series__now-text');
     const open = now.querySelector('.pf-series__now-open');
     const view = now.querySelector('.pf-series__now-view');
+    // The facts over the link: its interviews and the years they remember
+    // and were recorded in (a dash where the chart doesn't date it).
+    const facts = Array.from(now.querySelectorAll('[data-pf-fact]'));
     let svg = null;
     let current = null;
     let swap = 0;
@@ -429,6 +437,10 @@
           view.textContent = link === lead ? Drupal.t('Browse them all') : Drupal.t('Browse this series');
         }
         open.href = series.url;
+        facts.forEach((fact) => {
+          const key = fact.dataset.pfFact;
+          fact.textContent = key === 'count' ? number(series.count).toLocaleString() : series[key] || '\u2014';
+        });
         now.classList.remove('is-swapping');
       };
       counter();
