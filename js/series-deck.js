@@ -27,7 +27,9 @@
  * Option A2 (docs/decisions.md): on wide screens the series on the deck
  * leads, its label on the left and the deck on the right, and the series
  * run under them on one shelf (Grid, renamed Shelf here), with Previous /
- * Next and grab-and-fling. The card on the deck is lifted (.is-on).
+ * Next and grab-and-fling. The card on the deck is lifted (.is-on). From
+ * 80rem an index of every series stands to the right of the deck, as the
+ * exhibitions band's beside its canvas.
  *
  * An easter egg, for the pointer only (the deck stays hidden from assistive
  * tech and out of the tab order; nothing here is needed): its PLAY, PAUSE
@@ -395,8 +397,17 @@
         return;
       }
       current = series;
-      // The card on the deck, lifted on the shelf (_landing-features.scss).
+      // The card on the deck, lifted on the shelf (_landing-features.scss),
+      // and its row in the index marked, brought into the index's view
+      // unless the pointer is on the index.
       links.forEach((other) => other.classList.toggle('is-on', other === link));
+      rows.forEach((row, i) => {
+        const on = links[i] === link;
+        row.classList.toggle('is-active', on);
+        if (on && !onIndex && index.clientHeight && (row.offsetTop < index.scrollTop || row.offsetTop + row.offsetHeight > index.scrollTop + index.clientHeight)) {
+          index.scrollTo({ top: row.offsetTop - index.clientHeight / 3, behavior: quiet || still() ? 'auto' : 'smooth' });
+        }
+      });
       const fill = () => {
         name.textContent = series.name;
         fit(quiet);
@@ -450,6 +461,48 @@
         // No drawing: the caption still follows the series.
       });
     };
+
+    // The index beside the deck (from 80rem, as the exhibitions band's
+    // beside its canvas): every series numbered, by name, with its count,
+    // the lead card first. Pointer only, inside the deck (aria-hidden): the
+    // shelf's cards are the way in for the keyboard and screen readers.
+    // Pointing at a row puts its series on the deck; a click opens its
+    // interviews, as the card's does.
+    const index = document.createElement('ol');
+    index.className = 'pf-series__index';
+    let onIndex = false;
+    const rows = links.map((link, i) => {
+      const series = seriesOf(link);
+      const item = document.createElement('li');
+      const row = document.createElement('a');
+      row.className = 'pf-series__entry';
+      row.href = link.href;
+      row.tabIndex = -1;
+      row.innerHTML = '<span class="pf-series__entry-n"></span><span class="pf-series__entry-name"></span><span class="pf-series__entry-count"></span>';
+      row.children[0].textContent = link === lead ? '' : String(lead ? i : i + 1).padStart(2, '0');
+      row.children[1].textContent = series.name;
+      row.children[2].textContent = number(series.count).toLocaleString();
+      item.append(row);
+      index.append(item);
+      return row;
+    });
+    deck.append(index);
+    index.addEventListener('mouseover', (event) => {
+      const row = event.target.closest('.pf-series__entry');
+      if (row) {
+        put(links[rows.indexOf(row)], false);
+        if (!held || paused) {
+          paused = false;
+          hold(true);
+        }
+      }
+    });
+    index.addEventListener('pointerenter', () => {
+      onIndex = true;
+    });
+    index.addEventListener('pointerleave', () => {
+      onIndex = false;
+    });
 
     const largest = links.reduce((best, link) => (number(seriesOf(link).count) > number(seriesOf(best).count) ? link : best), links[0]);
     put(lead || largest, true);

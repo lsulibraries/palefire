@@ -101,6 +101,11 @@ it) when it is reversed, and say what replaced it.
   box label), B (today's layout, its caption moved up). Studies:
   `docs/mockups/series-reel-band.html` and the canvas "Oral History series:
   reel band with the deck".
+- **2026-12-10: the deck gets an index; the section is sans.** From 1280px
+  an index of every series stands to the right of the deck, as the
+  exhibitions band's beside its canvas. The series names, the deck label and
+  the lead card's figure moved from Playfair Display to the body sans, as
+  the bands' sans titles: the serif stood out now that the layouts match.
 
 ## Exhibitions
 

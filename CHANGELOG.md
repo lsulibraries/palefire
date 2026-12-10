@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** From the Galleries (/v2/special) and Showcase (/v2/oralhistory) open on a different exhibition each visit: `scripts/palefire_tile_opening_set.php` sets their Opening exhibition to random (content, so it ships with the drush step, not the pull).
+
 - **2026-12-10:** Collections cabinet, Oral History drawer: the fourth figure is 1870, the earliest year the interviews remember (the Michael Mulhern Centenarians Series, from the chart's own data in `data/special-ledger.json`), in place of "Online", which was not a figure; 36 reads "series of interviews, each on one subject", not the lone word "series".
 
 - **2026-12-10:** Collections cabinet: the drawer's page button moves from beside the lede to under the figures, on the left edge, as the next step after reading them; beside the lede it sat outside the reading order and next to the close sign.

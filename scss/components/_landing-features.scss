@@ -6427,7 +6427,12 @@ html.pf-a11y-motion .pf-hero-banner__map {
   display: -webkit-box;
   margin: 0 6% 6.5%;
   overflow: hidden;
-  font: 500 clamp(.9375rem, 9cqi, 1.5rem)/1.12 $pf-font-display-serif;
+  // The bands' sans titles (.pf-showcase__title--sans), as every carousel's.
+  font-family: var(--bs-body-font-family);
+  font-size: clamp(.9375rem, 9cqi, 1.5rem);
+  font-weight: $pf-display-weight;
+  line-height: 1.12;
+  letter-spacing: -.01em;
   text-wrap: balance;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
@@ -6513,7 +6518,10 @@ html.pf-a11y-motion .pf-hero-banner__map {
 
 .pf-series-reel__figure {
   color: var(--pf-g-title, var(--pf-toc-active));
-  font: 300 clamp(2.5rem, 30cqi, 5rem)/1 $pf-font-display-serif;
+  font-family: var(--bs-body-font-family);
+  font-size: clamp(2.5rem, 30cqi, 5rem);
+  font-weight: 300;
+  line-height: 1;
   letter-spacing: -.03em;
   font-variant-numeric: lining-nums;
 }
@@ -6914,7 +6922,11 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
   margin: 0;
   overflow: hidden;
   color: var(--pf-deck-gold);
-  font: 500 var(--pf-now-name)/1.15 $pf-font-display-serif;
+  font-family: var(--bs-body-font-family);
+  font-size: var(--pf-now-name);
+  font-weight: $pf-display-weight;
+  line-height: 1.15;
+  letter-spacing: -.02em;
   text-wrap: balance;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -7183,6 +7195,96 @@ html.pf-a11y-motion .pf-series__item.is-unfolding {
         height: auto;
       }
     }
+  }
+}
+
+// The index to the right of the deck (js/series-deck.js), from 80rem where
+// the label, the deck and the list all have room: as tall as the deck, its
+// rows as the exhibitions band's beside its canvas (.pf-showcase__entry):
+// the number, the name, the count in tabular figures, the row on the deck
+// in the text color with the accent's stroke drawn down its start. It
+// scrolls on its own. Not in the large deck.
+.pf-series__index {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .pf-series.has-deck:not(.is-big) {
+    .pf-series__deck {
+      gap: clamp(1.5rem, 3vw, 3.5rem);
+    }
+
+    .pf-series__now {
+      max-width: 36rem;
+    }
+
+    .pf-series__index {
+      display: block;
+      flex: 0 0 clamp(15rem, 21vw, 20rem);
+      order: 3;
+      height: var(--deck-h);
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      list-style: none;
+      border-top: 1px solid #{$pf-hairline};
+      scrollbar-width: thin;
+    }
+  }
+}
+
+.pf-series__entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .625rem;
+  min-height: 2rem;
+  padding: .375rem .75rem;
+  border-bottom: 1px solid #{$pf-hairline};
+  color: var(--pf-toc-color);
+  font-size: .875rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color $pf-hover-out ease, background-color $pf-hover-out ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: .375rem;
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold}));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  &:hover {
+    color: var(--pf-section-fg, var(--bs-body-color));
+    background: color-mix(in srgb, currentcolor 5%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+
+  &.is-active {
+    color: var(--pf-section-fg, var(--bs-body-color));
+
+    &::before {
+      transform: scaleY(1);
+    }
+  }
+}
+
+:is(.pf-series__entry-n, .pf-series__entry-count) {
+  font: .6875rem/1.2 var(--pf-landing-label, 'Consolas', 'Monaco', monospace);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) .pf-series__entry::before {
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
   }
 }
 
