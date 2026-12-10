@@ -2047,6 +2047,7 @@ HTML),
 <ul>
 <li>[feature] An exhibitions band, such as Special Collections’ From the Galleries or Oral History’s Showcase, can now open on a different exhibition each visit, so returning visitors meet more of them. Under Section options, Opening exhibition offers the first in the list (as before), a different one each visit, or a different one of those set to Featured. The last in the list is never the opening one, so Next always leads on, and coming back during the same visit shows the same one. Search engines still see the first, and the page loads no slower.</li>
 <li>[content] Special Collections’ From the Galleries and Oral History’s Showcase now open on a different exhibition each visit.</li>
+<li>[fix] Reloading the page now opens the band on another exhibition too. Before, the first pick stayed for the whole visit, so reloading always showed the same one; now only going Back to the page brings back the one it showed.</li>
 </ul>
 HTML),
   $text('Thu Dec 10: Rooms and access as a Directory', <<<'HTML'

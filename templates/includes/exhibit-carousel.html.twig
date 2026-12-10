@@ -63,7 +63,8 @@
  *   the last, so Next always has somewhere to go) or 'featured' (one of
  *   the items marked pick; none marked reads as 'random'). Chosen by
  *   js/exhibit-showcase.js, so the page cache keeps serving one copy, and
- *   kept for the visit (sessionStorage): coming back shows the same one.
+ *   a new one on every load; Back or Forward to the page shows the same one
+ *   (sessionStorage).
  *   Without script, and to search engines, the first is shown.
  * - id: the band's id (the TOC's target on the Exhibitions page).
  * - label: the carousel's accessible name.

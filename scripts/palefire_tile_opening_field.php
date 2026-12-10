@@ -25,7 +25,8 @@
  * - featured: a different one of those set to Featured under Exhibitions
  *   page (field_exhibit_showcase); with none, as random.
  * The pick is made in the browser (js/exhibit-showcase.js), so the cached
- * page stays one copy, and kept for the visit.
+ * page stays one copy: a new one on every load, the same one on Back.
+ * Re-running it updates an existing field's help text.
  */
 
 declare(strict_types=1);
@@ -52,7 +53,7 @@ $name = 'field_tile_opening';
 // The Section options field it follows: the first of these the form has.
 $anchors = ['field_section_snap', 'field_section_height', 'field_full_page'];
 $label = 'Opening exhibition';
-$help = 'For a section whose cards are all online exhibitions (shown as the exhibitions band): which one a visitor sees first. “Featured” picks from the exhibitions set to Featured under Exhibitions page, or from all of them when none is. The last in the list is never picked, so Next always leads on. A visitor who comes back during the same visit sees the same one.';
+$help = 'For a section whose cards are all online exhibitions (shown as the exhibitions band): which one a visitor sees first. “Featured” picks from the exhibitions set to Featured under Exhibitions page, or from all of them when none is. The last in the list is never picked, so Next always leads on. Each page load picks again; going Back to the page shows the one it showed.';
 $options = [
   'first' => 'The first in the list',
   'random' => 'A different one each visit',
@@ -95,7 +96,14 @@ if (!FieldConfig::loadByName('paragraph', $bundle, $name)) {
   }
 }
 else {
+  $field = FieldConfig::loadByName('paragraph', $bundle, $name);
   echo "Field paragraph.$bundle.$name already exists" . PHP_EOL;
+  if ($field->getDescription() !== $help) {
+    echo 'Help text: updated to the current wording' . PHP_EOL;
+    if ($apply) {
+      $field->setDescription($help)->save();
+    }
+  }
 }
 
 /** @var \Drupal\Core\Entity\EntityDisplayRepositoryInterface $displays */

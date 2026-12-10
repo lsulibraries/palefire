@@ -131,8 +131,10 @@ it) when it is reversed, and say what replaced it.
   Featured for the Exhibitions page. The pick is made in the browser, never
   in PHP, because Internal Page Cache would freeze a server-side pick for
   every anonymous visitor. The last item is never picked (the band does not
-  loop, so Next would be dead), the pick is kept for the visit by URL in
-  sessionStorage, and crawlers and no-JS readers get the first. Not offered
+  loop, so Next would be dead), a new one is picked on every load and
+  reload, the pick is kept by URL in sessionStorage only for Back and
+  Forward (keeping it for the whole visit made reloads look broken), and
+  crawlers and no-JS readers get the first. Not offered
   on the band that opens the Exhibitions page: its first canvas is the LCP
   image, loaded eagerly.
 - **2026-12-10: one standard for exhibition cover labels.** The label reads

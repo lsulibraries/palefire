@@ -417,12 +417,31 @@
     }
   }
 
+  // Whether this page was reached by Back or Forward: the browser's own
+  // (a full load from history) until a link is followed, or a Swup visit
+  // that a popstate began (js/palefire-swup.js swaps the page shortly
+  // after it).
+  const RETURN_MS = 5000;
+  const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  let loadedBack = !!nav && nav.type === 'back_forward';
+  let poppedAt = -Infinity;
+  window.addEventListener('popstate', () => {
+    poppedAt = performance.now();
+  });
+  document.addEventListener('click', (event) => {
+    if (event.target.closest && event.target.closest('a[href]')) {
+      loadedBack = false;
+    }
+  }, true);
+  const returning = () => loadedBack || performance.now() - poppedAt < RETURN_MS;
+
   // A band set to open on another each visit (data-pf-showcase-opening,
   // a tile showcase's Opening exhibition): 'random', any but the last, so
   // Next always leads on; 'featured', one of the canvases marked
   // data-pf-showcase-pick (none marked: as random). Chosen here, not on
-  // the server, so the cached page stays one copy. Kept for the visit, so
-  // the band a reader comes back to shows what it showed.
+  // the server, so the cached page stays one copy. A new one on every load
+  // and reload; Back or Forward to the page shows the one it showed, kept
+  // in sessionStorage.
   function opening(region, cards) {
     const all = cards.map((card, k) => k).slice(0, -1);
     const picks = region.dataset.pfShowcaseOpening === 'featured'
@@ -438,9 +457,9 @@
       kept = url ? cards.findIndex((card) => card.dataset.url === url) : -1;
     }
     catch (e) {
-      // Storage blocked: a new one each load.
+      // Storage blocked: a new one on Back too.
     }
-    if (pool.includes(kept)) {
+    if (returning() && pool.includes(kept)) {
       return kept;
     }
     const k = pool[Math.floor(Math.random() * pool.length)];
