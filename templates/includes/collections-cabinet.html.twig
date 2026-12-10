@@ -84,9 +84,12 @@
           <div class="pf-cabinet__body">
 
             {# Band 1: the note, then the four figures in a row. #}
-            {% if tile.note or c.stats %}
+            {% if tile.note or c.stats or tile.url %}
               <div class="pf-cabinet__band pf-cabinet__band--intro">
                 {% if tile.note %}<p class="pf-cabinet__note">{{ tile.note }}</p>{% endif %}
+                {# The drawer's page, beside the lede, so it is in reach
+                   without reading to the foot, where it is again. #}
+                <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more pf-cabinet__go--top" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
                 {% if c.stats %}
                   <ul class="pf-cabinet__stats" role="list">
                     {% for stat in c.stats %}

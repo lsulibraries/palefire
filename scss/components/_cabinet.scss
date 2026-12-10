@@ -543,6 +543,15 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figu
   }
 }
 
+// The drawer's page again, beside the lede, at the band's right.
+.pf-cabinet .pf-cabinet__go--top {
+  grid-row: 1;
+  grid-column: 12 / -1;
+  align-self: center;
+  justify-self: end;
+  min-width: min(100%, 13rem);
+}
+
 .pf-cabinet .pf-cabinet__go--more:not(:hover, :focus-visible) {
   background: color-mix(in srgb, currentColor 9%, transparent);
   border-color: transparent;
