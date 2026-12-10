@@ -2048,6 +2048,12 @@ HTML),
 <li>[design] On phones the Directory is easier to use: the two floors are tabs, so one floor shows at a time, and each room is a short row that opens to what is in it and a link to the room’s own page, instead of one long list with everything open.</li>
 </ul>
 HTML),
+  $text('Thu Dec 10: The picture shown, on the progress line', <<<'HTML'
+<ul>
+<li>[design] In the exhibitions bands, the label of the picture shown now runs along the progress line as one line, Picture shown and then its title, date, maker and where it is held, with View record where the picture has a record online.</li>
+<li>[content] Every exhibition cover label now follows one pattern, so dates, makers and lenders read the same way from one exhibition to the next, and seven more covers link to their records.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

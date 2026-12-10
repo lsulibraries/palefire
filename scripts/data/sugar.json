@@ -4,11 +4,11 @@
  "credit": "<p>An exhibition from LSU Libraries Special Collections for the two hundredth anniversary of commercial sugar production in Louisiana, 1995. Curated by Christina Riquelmy and Debra Currie; mounted by Emily Robison. The text is the 1995 exhibition’s, so its “today” is 1995.</p>",
  "cover": "first-sugar-kettle-1905.jpg",
  "cover_label": {
-  "maker": "LSU Photograph Collection, 1886–1926",
-  "title": "First kettle used in making sugar in Louisiana",
-  "date": "1905",
-  "medium": "Photograph. University Archives, LSU Libraries Special Collections",
-  "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2153"
+   "maker": "",
+   "title": "First kettle used in making sugar in Louisiana",
+   "date": "1905",
+   "medium": "Photograph. LSU Photograph Collection, 1886–1926, University Archives",
+   "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2153"
  },
  "year": "1995",
  "source": "https://lib.lsu.edu/sugar/introduction (Showcase nodes 274–281, from the 1995 exhibition’s website, revised 2002)",

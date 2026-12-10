@@ -334,8 +334,9 @@ $values = [
   // The cover is a portrait: shown whole over a blur, with its object label.
   'field_exhibit_cover_framed' => 1,
   'field_exhibit_cover_title' => 'Gladys Clark with handwoven towels',
-  'field_exhibit_cover_date' => 'c. 1980',
+  'field_exhibit_cover_date' => 'ca. 1980',
   'field_exhibit_cover_medium' => 'Photograph. Gladys Clark Papers, Mss. 4953',
+  'field_exhibit_cover_url' => 'https://lib.lsu.edu/sites/default/files/sc/findaid/4953.pdf',
   'path' => ['alias' => $alias],
 ];
 $node_fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'modular_page');

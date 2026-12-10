@@ -294,6 +294,7 @@ $values = [
   'field_exhibit_cover_title' => $label['title'],
   'field_exhibit_cover_date' => $label['date'],
   'field_exhibit_cover_medium' => $label['medium'],
+  'field_exhibit_cover_url' => $label['url'] ?? NULL,
 ];
 $node_fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'modular_page');
 foreach (array_keys($values) as $name) {

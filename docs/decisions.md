@@ -109,6 +109,15 @@ it) when it is reversed, and say what replaced it.
   number, a lender's "Courtesy of" included; the link the record the
   exhibition review matched. The values live in
   `scripts/palefire_exhibit_cover_labels_standard.php`.
+- **2026-12-10: one standard for exhibition cover labels.** The label reads
+  Title, date. Maker. Medium. View record, as one line on the exhibitions
+  band's progress rule. The title is the picture's own name; the date a
+  year, range or decade, with "ca." (never "c." or "About"); the maker who
+  made it, with dates when known, never a lender or collection and empty
+  when unknown; the medium what it is, then where it is held with its call
+  number, a lender's "Courtesy of" included; the link the record the
+  exhibition review matched. The values live in
+  `scripts/palefire_exhibit_cover_labels_standard.php`.
 - **Captions keep the transcript's word order.** Timing may move, words never
   do (`docs/read-along-captions.md`).
 

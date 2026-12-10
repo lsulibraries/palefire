@@ -985,6 +985,77 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   color: var(--pf-showcase-fg);
 }
 
+// The picture shown: the cover's label as one line resting on the rule,
+// the count at its end. Every item's line shares one cell (the longest
+// sets its height, so the rule never moves); the shown one crossfades in
+// as the summary does.
+.pf-showcase__progress--shown {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: end;
+
+  .pf-showcase__meter {
+    grid-column: 1 / -1;
+  }
+}
+
+.pf-showcase__shown {
+  display: grid;
+  min-width: 0;
+}
+
+.pf-showcase__shown-item {
+  grid-area: 1 / 1;
+  align-self: end; // a short one rests on the rule too
+  max-width: 56rem;
+  margin: 0;
+  color: var(--pf-showcase-muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity .35s ease,
+    visibility 0s .35s;
+
+  &.is-active {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity .5s ease .15s,
+      visibility 0s;
+  }
+}
+
+.pf-showcase__shown-label {
+  margin-inline-end: .75rem;
+  color: var(--pf-showcase-muted);
+  font: var(--pf-mono-label)/1.5 var(--pf-exhibit-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.pf-showcase__shown-title {
+  color: var(--pf-showcase-fg);
+  font-weight: 500;
+}
+
+.pf-showcase__shown-link {
+  margin-inline-start: .5rem;
+  color: var(--pf-showcase-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--pf-showcase-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+  transition: text-decoration-color $pf-hover-out ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+    transition-duration: $pf-hover-in;
+  }
+}
+
 // How far along: the band's rule, full width, filled in the text color
 // up to the shown exhibition. Decorative: the count says it, and the
 // changes are announced.

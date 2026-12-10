@@ -4,10 +4,11 @@
  "credit": "<p>An exhibition of manuscripts about the Natchez area recently acquired by LSU Libraries Special Collections, shown at the Historic Natchez Foundation from February to August 2002 as part of the Historic Natchez Conference. Texts by Tara Zachary, Assistant Curator for Manuscripts.</p>",
  "cover": "natchez-baptism-1913.jpg",
  "cover_label": {
-  "maker": "Unidentified photographer",
-  "title": "Baptism in the Mississippi River under the hill at Natchez",
-  "date": "ca. 1913",
-  "medium": "Photograph in Mary Macrery Britton Conner’s scrapbook. Lemuel P. Conner Family Papers, LSU Libraries Special Collections"
+   "maker": "",
+   "title": "Baptism in the Mississippi River under the hill at Natchez",
+   "date": "ca. 1913",
+   "medium": "Photograph in Mary Macrery Britton Conner’s scrapbook. Lemuel P. Conner Family Papers",
+   "url": "https://louisianadigitallibrary.org/islandora/object/lsu-sc-p120701coll12:27"
  },
  "year": "2002",
  "physical_note": "Shown at the Historic Natchez Foundation, Natchez, Mississippi, from February to August 2002, during the Historic Natchez Conference.",

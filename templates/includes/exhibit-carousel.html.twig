@@ -15,9 +15,13 @@
  *   round its stretcher, and the rail is seen from one point, so the
  *   canvases to the side show an edge (_exhibit-showcase.scss). Every
  *   canvas is 3:4, its picture cropped about its focus point.
- * - The footnote: under the canvas, the shown cover's object label
- *   (includes/object-label.html.twig, compact), where the exhibition's
- *   Cover label fields have a title.
+ * - The picture shown: the shown cover's object label as one line resting
+ *   on the progress rule ("Picture shown" in mono, then title, date, maker,
+ *   medium, and View record when it has a link), where the exhibition's
+ *   Cover label fields have a title (their standard:
+ *   scripts/palefire_exhibit_cover_labels_standard.php). A band of one,
+ *   with no rule, and the fellows' band keep it as a footnote under the
+ *   canvas (includes/object-label.html.twig, compact).
  * - The plate: the shown exhibition's picture (its 640px version) behind
  *   the band, faded under the band's color, crossfading as it changes.
  * - The summary, as a wall label: a line over the title (Featured and its
@@ -42,7 +46,7 @@
  *   title links to it, as Enter does (its arrow fading in on hover). The changes are announced politely.
  *   Nothing moves by itself.
  *
- * The canvases, plate and progress line are decorative (aria-hidden; the
+ * The canvases, plate, count and meter are decorative (aria-hidden; the
  * titles are in the text) and the rail is not a tab stop. Without script
  * the rail still scrolls and the first summary shows. Arrows are drawn
  * inline: Font Awesome's font isn't loaded on these pages.
@@ -121,8 +125,13 @@
 {% set start = start >= 0 and start < shown ? start : 0 %}
 {% set eager = eager|default(false) %}
 {% set opening = not eager and start == 0 and shown > 2 and opening|default('first') in ['random', 'featured'] ? opening : '' %}
-{% set captioned = items|filter(ex => ex.object)|length > 0 %}
 {% set fellows = noun|default('') == 'fellow' %}
+{% set labeled = items|filter(ex => ex.object)|length > 0 %}
+{# An exhibition's cover label rests on the rule (more than one item);
+   a band of one, or of fellows (whose label is a course), keeps it as a
+   footnote under the canvas. #}
+{% set captioned = labeled and (shown < 2 or fellows) %}
+{% set labeled = labeled and not captioned %}
 {% if items %}
   {{ attach_library('palefire/exhibit-showcase') }}
   <section class="pf-showcase__carousel{{ captioned ? ' pf-showcase__carousel--captioned' }}{{ shown > 1 ? ' pf-showcase__carousel--index' }}" id="{{ id }}" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ label }}" data-pf-showcase-carousel data-pf-showcase-start="{{ start }}"{% if opening %} data-pf-showcase-opening="{{ opening }}"{% endif %}{% if fellows %} data-pf-showcase-noun="fellow"{% endif %}>
@@ -334,9 +343,34 @@
               <span class="pf-showcase__upnext-title" data-pf-showcase-upnext>{{ start < shown - 1 ? items[start + 1].title }}</span>
             </p>
           </div>
-          <div class="pf-showcase__progress" aria-hidden="true">
-            <p class="pf-showcase__count"><span data-pf-showcase-n>{{ '%02d'|format(start + 1) }}</span> / {{ '%02d'|format(shown) }}</p>
-            <span class="pf-showcase__meter"><span class="pf-showcase__meter-fill" style="transform: scaleX({{ (start + 1) / shown }})" data-pf-showcase-meter></span></span>
+          <div class="pf-showcase__progress{{ labeled ? ' pf-showcase__progress--shown' }}">
+            {# The shown cover's label, one per item in one cell (the
+               tallest sets its height, so the rule never moves); only the
+               shown one is visible, and read. #}
+            {% if labeled %}
+              <div class="pf-showcase__shown">
+                {% for ex in items %}
+                  <p class="pf-showcase__shown-item{{ loop.index0 == start ? ' is-active' }}" data-pf-showcase-caption>
+                    {% if ex.object %}
+                      {% set o = ex.object %}
+                      <span class="pf-showcase__shown-label">{{ 'Picture shown'|t }}</span>
+                      <span class="pf-showcase__shown-text">
+                        {#- Title, date. Maker. Medium. -#}
+                        <span class="pf-showcase__shown-title">{{ o.title }}</span>
+                        {%- if o.date|default('') %}, {{ o.date }}{% endif -%}
+                        {%- if o.maker|default('') %}. {{ o.maker }}{% endif -%}
+                        {%- if o.medium|default('') %}. {{ o.medium }}{% endif -%}
+                      </span>
+                      {% if o.url|default('') %}
+                        <a class="pf-showcase__shown-link" href="{{ o.url }}" target="_blank" rel="noopener">{{ 'View record'|t }}<span class="visually-hidden">{{ ', opens in a new tab'|t }}</span></a>
+                      {% endif %}
+                    {% endif %}
+                  </p>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <p class="pf-showcase__count" aria-hidden="true"><span data-pf-showcase-n>{{ '%02d'|format(start + 1) }}</span> / {{ '%02d'|format(shown) }}</p>
+            <span class="pf-showcase__meter" aria-hidden="true"><span class="pf-showcase__meter-fill" style="transform: scaleX({{ (start + 1) / shown }})" data-pf-showcase-meter></span></span>
           </div>
         </div>
         <p class="visually-hidden" aria-live="polite" data-pf-showcase-live></p>

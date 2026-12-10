@@ -161,7 +161,7 @@ $node_values = [
   'field_exhibit_credit' => $html($data['credit']),
   'field_exhibit_physical_note' => $data['physical_note'],
   'field_exhibit_cover_title' => 'Gladys Clark with handwoven towels',
-  'field_exhibit_cover_date' => 'c. 1980',
+  'field_exhibit_cover_date' => 'ca. 1980',
 ];
 $node_changed = FALSE;
 foreach ($node_values as $name => $value) {

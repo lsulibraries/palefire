@@ -288,6 +288,7 @@ $values = [
   'field_exhibit_cover_title' => $label['title'] ?? NULL,
   'field_exhibit_cover_date' => $label['date'] ?? NULL,
   'field_exhibit_cover_medium' => $label['medium'] ?? NULL,
+  'field_exhibit_cover_url' => $label['url'] ?? NULL,
   'path' => ['alias' => $alias],
 ];
 $node_fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'modular_page');

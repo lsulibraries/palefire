@@ -242,7 +242,7 @@ $values = [
   'field_exhibit_cover_maker' => 'A. Sampson',
   'field_exhibit_cover_title' => 'Letter introducing the sculptor Eugène Warburg',
   'field_exhibit_cover_date' => '1852',
-  'field_exhibit_cover_medium' => 'Ink on paper. The Historic New Orleans Collection',
+  'field_exhibit_cover_medium' => 'Ink on paper. The Historic New Orleans Collection, 2008.0237.1',
   'field_exhibit_cover_url' => 'https://louisianadigitallibrary.org/islandora/object/fpoc-p16313coll51:32095',
 ];
 $node_fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'modular_page');
