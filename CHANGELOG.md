@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Header panels on wide screens: Ask Us now softens the page behind it with the same light wash and blur as Search, Hours, Accounts and Settings, so every panel looks the same when open. The blur stays while Ask Us is open and goes when it is closed or minimized.
+
 - **2026-12-11:** Header panels on wide screens: one backdrop look behind every panel. Search's backdrop was a heavier wash with a stronger blur over the whole screen, unlike the light veil behind Hours, Accounts and Settings; it now wears the same light wash and 10px blur (`pf-panel-veil-look` in `_utility-panels.scss`) and sits under the header as the veil does, so the header stays sharp whichever panel is open.
 
 - **2026-12-11:** Header panels on wide screens, second pass: Search's backdrop blurs more (14px, was 6px). Hours, Accounts and Settings now lay a light blurred veil over the page while open (the header stays sharp, and a click on the page still lands and closes the panel); Settings lifts the veil while a text size, color or reading option is pointed at or keyboard-focused, so the page shows plainly as the choice is made. Ask Us has Minimize beside its close button: the panel, chat and all, tucks into an Ask Us button at the bottom right that opens it again.

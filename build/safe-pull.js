@@ -12,7 +12,8 @@
  *     and changed upstream (.git/safe-pull/<time>/).
  *  3. Merges each of those three ways: local edits, HEAD, upstream.
  *     Conflicts are resolved only when both sides added lines at the same
- *     spot (two changelog lines, two Day by day entries): both are kept.
+ *     spot (two changelog lines, two Day by day entries, or whole entries
+ *     on one side beside new ones on the other): both are kept.
  *     Any other conflict stops the run with nothing changed.
  *  4. Checks the merges lost nothing: every line either side added is
  *     there, no conflict markers, no CR, and PHP passes php -l. It also
@@ -140,10 +141,30 @@ const MARK_THEIRS = /^>{7} /;
 // spot, which shows as a hunk whose sides share no line with the base there.
 function resolveHunk(file, ours, theirs, after, moved) {
   if (/\.php$/.test(file)) {
-    // Two Day by day (or similar) heredoc entries: each side opens a
-    // `$text(` block whose closing lines (</ul>, HTML),) come after the
-    // hunk. Keep ours, close it as the shared tail does, then theirs.
-    const opens = (side) => side.length && /^\s*\$text\(/.test(side[0]) && !side.some((l) => /^HTML\)/.test(l));
+    const starts = (side) => side.length > 0 && /^\s*\$text\(/.test(side[0]);
+    const count = (side, re) => side.filter((l) => re.test(l)).length;
+    // The same entry on both sides is one entry edited twice, not two
+    // additions: a person has to choose.
+    const titles = (side) => side.filter((l) => /^\s*\$text\(/.test(l)).map((l) => l.trim());
+    const theirTitles = new Set(titles(theirs));
+    if (titles(ours).some((t) => theirTitles.has(t))) {
+      return null;
+    }
+    // One side is whole Day by day entries, each opened and closed in the
+    // hunk (`$text(` ... HTML),), and the other starts an entry: keep the
+    // whole entries first, then the other side as it is.
+    const whole = (side) => starts(side) && /^HTML\),$/.test(side[side.length - 1])
+      && count(side, /^\s*\$text\(/) === count(side, /^HTML\)/);
+    if (whole(ours) && starts(theirs)) {
+      return [...ours, ...theirs];
+    }
+    if (whole(theirs) && starts(ours)) {
+      return [...theirs, ...ours];
+    }
+    // Two entries, each opened in the hunk and closed by the lines after it
+    // (</ul>, HTML),): keep ours, close it as the shared tail does, then
+    // theirs.
+    const opens = (side) => starts(side) && !side.some((l) => /^HTML\)/.test(l));
     if (!opens(ours) || !opens(theirs)) {
       return null;
     }

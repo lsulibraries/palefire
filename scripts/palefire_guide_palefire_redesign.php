@@ -2099,8 +2099,9 @@ HTML),
 <li>[staff] A new tool, build/safe-pull.js, brings the shared working copy up to date when other sessions’ unsaved edits would block it. It keeps every edit from both sides, joins two changelog lines or Day by day entries added at the same place, and stops without changing anything if a merge needs a person to decide.</li>
 </ul>
 HTML),
-  $text('Fri Dec 11: Day by day moves up', <<<'HTML'
+  $text('Fri Dec 11: Day by day moves up, and a smarter safe pull', <<<'HTML'
 <ul>
+<li>[staff] build/safe-pull.js also joins a set of finished Day by day entries from one session with new ones from another, which stopped its first real run; it still stops when two sessions changed the same entry.</li>
 <li>[staff] In this guide, Day by day and Changes by week now come right after Status at a glance, ahead of Workstreams, Analytics, Decisions, Open questions and Next steps.</li>
 </ul>
 HTML),
