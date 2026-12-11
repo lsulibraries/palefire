@@ -4,6 +4,19 @@ Settled choices, so nobody reopens them by accident. Newest first within each
 area. Add a dated line when a choice is made; strike it through (don't delete
 it) when it is reversed, and say what replaced it.
 
+## Header and utility panels
+
+- **2026-12-11: from lg up each utility panel opens where its job fits;
+  below lg they stay drawers.** Search is a centered modal (the page dimmed
+  and blurred): while searching the page behind does not matter, and Ctrl+K
+  promises a palette. Hours and Accounts are popovers under their icon (a
+  glance and a short menu need no backdrop). Settings is a popover with no
+  dimming, so the colors can be judged on the page as they change. Ask Us
+  docks on the right and is not modal, because a chat lasts minutes and its
+  links are read on the page. All five as centered modals was considered
+  and rejected for those three reasons. Below lg the drawers, and the panels
+  opening as pages inside the menu, already fit a phone, so they stay.
+
 ## Naming and search
 
 - **2026-12-11: closed cabinet rows hint at the drawer: the chart as the

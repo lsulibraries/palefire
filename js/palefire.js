@@ -875,7 +875,9 @@
     // On document, so it runs after the drawer's own hidden handlers
     // (utility-panels.js clears data-pf-panel there).
     document.addEventListener('hidden.bs.offcanvas', onHidden);
-    bs.Offcanvas.getOrCreateInstance(panel).show(tile);
+    // Through utility-panels.js where it is loaded: a panel last opened
+    // from lg up has a modeless instance, made modal again here.
+    (Drupal.palefirePanel ? Drupal.palefirePanel(panel) : bs.Offcanvas.getOrCreateInstance(panel)).show(tile);
     // Its backdrop was just added (Bootstrap appends it synchronously):
     // lift it over the menu, so the menu dims under the new layer.
     const backdrops = document.querySelectorAll('.offcanvas-backdrop');

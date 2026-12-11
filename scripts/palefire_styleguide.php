@@ -552,6 +552,14 @@ HTML),
   ]);
 }
 
+$gallery('Header panels', 'header-panels', [
+  $text(<<<'HTML'
+<p>The five icons at the right of the header each open a panel. On a wide screen each opens where its job fits. Search opens as a box in the middle of the screen, the page dimmed and softly blurred behind it, with its four places to search as a row of buttons and a line under them saying what the chosen one covers. Hours, Accounts and Settings open just under their own icon without dimming the page; a click anywhere else or Escape closes them, and Settings’ colors and text size change the page in plain view as they are picked. Ask Us docks on the right and leaves the page usable, so a chat carries on while the reader scrolls or moves to another page. Ctrl K opens Search from anywhere but Combined Search, which keeps the keys for its own field.</p>
+<p>On a phone or tablet the panels are drawers: Search from the header, the others as pages inside the menu, with Menu to go back.</p>
+HTML),
+  $note('<p><strong>Header panels</strong>: nothing to add or set. Their contents come from the theme and the Utility menu’s links; each link’s icon decides which panel it opens.</p>'),
+]);
+
 if (ParagraphsType::load('tile_showcase')) {
   $gallery('Visit row', 'visit-row', [
     $text(<<<'HTML'

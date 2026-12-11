@@ -1,5 +1,5 @@
-// Utility panels: offcanvas drawers from the left, opened by the utility
-// menu's icons (templates/includes/utility-panels.html.twig,
+// Utility panels: offcanvas drawers from the left below lg (placed from lg
+// up: see "From lg up" below), opened by the utility menu's icons (templates/includes/utility-panels.html.twig,
 // js/utility-panels.js).
 //
 // In the guides' art direction (2026-10-16): frosted glass in the guide's
@@ -601,6 +601,214 @@ html[data-pf-panel] .offcanvas-backdrop.show {
 html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
   background-color: #{$pf-black};
   opacity: $pf-panel-backdrop-dark;
+}
+
+// From lg up -----------------------------------------------------------------
+// Each panel opens where its job fits (2026-12-11), placed by
+// js/utility-panels.js (placeWide: --pf-pop-top under the bar,
+// --pf-pop-right under the icon):
+// - Search: a box in the middle, over the page dimmed and blurred.
+// - Hours, Accounts, Settings: a panel under its icon, no backdrop (the
+//   page stays in view; Settings' colors show as they are picked).
+// - Ask Us: docked on the right from the bar to the foot of the screen, no
+//   backdrop, under Search's backdrop when Search opens.
+// Each fades in and moves a few pixels; reduced motion keeps the fade
+// short and drops the movement (Bootstrap's own rule, html.pf-a11y-motion).
+// Below lg nothing changes: drawers from the left, pages inside the menu.
+@include media-breakpoint-up(lg) {
+  .pf-panel.offcanvas {
+    --bs-offcanvas-padding-x: 1.5rem;
+    --bs-offcanvas-padding-y: 1.5rem;
+    --pf-pop-shift: translateY(-.375rem);
+    bottom: auto;
+    height: auto;
+    border: 1px solid var(--pf-toc-rail);
+    box-shadow: 0 1.5rem 3.5rem -1.5rem rgba($pf-black, .45);
+    opacity: 0;
+    transform: var(--pf-pop-shift);
+
+    // Transform first: Bootstrap waits for the first duration listed.
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform .32s $pf-swup-ease-in, opacity .2s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity .15s ease;
+    }
+
+    &.showing,
+    &.show:not(.hiding) {
+      opacity: 1;
+      transform: none;
+    }
+
+    .pf-panel__body {
+      padding-block: 1.25rem;
+    }
+  }
+
+  // Under the icon.
+  :is(.pf-panel--hours, .pf-panel--accounts, .pf-panel--settings).offcanvas {
+    top: var(--pf-pop-top, 4.5rem);
+    right: var(--pf-pop-right, 1rem);
+    left: auto;
+    width: 24rem;
+    max-height: calc(100dvh - var(--pf-pop-top, 4.5rem) - 1rem);
+  }
+
+  .pf-panel--settings.offcanvas {
+    width: 26rem;
+  }
+
+  // Docked on the right. Under the offcanvas backdrop, so Search dims it.
+  .pf-panel--ask.offcanvas {
+    --pf-pop-shift: translateX(.75rem);
+    top: var(--pf-pop-top, 4.5rem);
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+    z-index: $zindex-offcanvas-backdrop - 1;
+    width: 26rem;
+    height: auto;
+  }
+
+  // In the middle, a little above center, so the box can grow downward.
+  .pf-panel--search.offcanvas {
+    --pf-pop-shift: translate(-50%, .5rem) scale(.98);
+    top: 12vh;
+    left: 50%;
+    width: min(44rem, calc(100vw - 4rem));
+    max-height: 76vh;
+
+    &.showing,
+    &.show:not(.hiding) {
+      transform: translateX(-50%);
+    }
+
+    .pf-landing__input {
+      font-size: 1.25rem;
+    }
+
+    .pf-landing__submit {
+      padding-inline: 1.25rem;
+    }
+
+    // The modes as one row of chips (as the secondary buttons: a 9% plate,
+    // no line), and under them what the chosen one covers. The rows'
+    // radios stay in the tab order, out of sight.
+    .pf-panel__modes {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.25rem;
+    }
+
+    .pf-panel__mode {
+      display: contents;
+
+      input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .pf-panel__mode-name {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 1rem;
+      background-color: color-mix(in srgb, var(--pf-toc-active) 9%, transparent);
+
+      &::after {
+        content: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-color .2s ease, color .2s ease;
+      }
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--pf-toc-active) 15%, transparent);
+      }
+    }
+
+    .pf-panel__mode input:checked ~ .pf-panel__mode-name {
+      color: rgb(var(--pf-panel-bg-rgb));
+      font-weight: 600;
+      background-color: var(--pf-toc-active);
+    }
+
+    .pf-panel__mode input:focus-visible ~ .pf-panel__mode-name {
+      outline: 2px solid var(--pf-toc-accent);
+      outline-offset: 2px;
+    }
+
+    .pf-panel__mode-about {
+      display: none;
+      order: 1;
+      flex: 0 0 100%;
+      margin-top: .25rem;
+      font-size: .875rem;
+    }
+
+    .pf-panel__mode:has(input:checked) .pf-panel__mode-about {
+      display: block;
+    }
+
+    // Go to Discovery | Go to the Catalog, side by side.
+    .pf-panel__elsewhere {
+      display: flex;
+      gap: 0 1.5rem;
+
+      .pf-panel__cta {
+        flex: 1;
+      }
+
+      .pf-panel__cta + .pf-panel__cta {
+        padding-inline-start: 1.5rem;
+        border-top: 0;
+        border-inline-start: 1px solid var(--pf-toc-rail);
+      }
+    }
+  }
+
+  // Search's backdrop: the wash at full strength in its color, with a blur
+  // (opacity on the element would fade the blur with it).
+  html[data-pf-panel="search"] .offcanvas-backdrop.show {
+    background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), $pf-panel-backdrop-light);
+    opacity: 1;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  html.pf-reading-dark[data-pf-panel="search"] .offcanvas-backdrop.show {
+    background-color: rgba($pf-black, $pf-panel-backdrop-dark);
+  }
+
+  // Reduced motion: a fade in place (Search keeps its centering).
+  @media (prefers-reduced-motion: reduce) {
+    .pf-panel.offcanvas.offcanvas {
+      --pf-pop-shift: none;
+    }
+
+    .pf-panel--search.offcanvas.offcanvas {
+      --pf-pop-shift: translateX(-50%);
+    }
+  }
+
+  html.pf-a11y-motion {
+    .pf-panel.offcanvas.offcanvas {
+      --pf-pop-shift: none;
+    }
+
+    .pf-panel--search.offcanvas.offcanvas {
+      --pf-pop-shift: translateX(-50%);
+    }
+  }
 }
 
 // Without blur, or when asked for less transparency / more contrast, the

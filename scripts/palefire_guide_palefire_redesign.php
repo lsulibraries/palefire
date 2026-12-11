@@ -2183,6 +2183,14 @@ HTML),
 <li>[feature] The viewer names each picture’s file under its credit: its size in pixels, its kind and its weight.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Each header panel opens where its job fits', <<<'HTML'
+<ul>
+<li>[design] On a wide screen the header’s Search opens as a box in the middle of the screen, the page dimmed and softly blurred behind it, instead of a drawer at the far left edge. Its four places to search are a row of buttons, with a line under them saying what the chosen one covers.</li>
+<li>[design] Hours, Accounts and Settings open just under their own icon and leave the page undimmed, so colors and text size change in plain view as they are picked. A click anywhere else or Escape closes them.</li>
+<li>[feature] Ask Us docks on the right and leaves the page usable: a chat carries on while the reader scrolls or moves to another page, and the other panels open beside it.</li>
+<li>[feature] Ctrl K opens Search from any page but Combined Search, which keeps the keys for its own field.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -1173,9 +1173,17 @@ its key in `SWITCHES` (`utility-panels.js`) and the inline script's list
   tiles, text size and reading colors (copies of the Settings tiles,
   `initMenuSetting`), and sections as disclosure toggles. Quick-link drawers
   open over the menu (`openOverMenu`); × goes back to the menu.
-- **Utility drawers** (`includes/utility-panels.html.twig`, outside the header
-  and `#swup`): Bootstrap offcanvas from the left in the reading colors'
-  glass (`$pf-panel-glass`).
+- **Utility panels** (`includes/utility-panels.html.twig`, outside the header
+  and `#swup`): Bootstrap offcanvas elements in the reading colors' glass
+  (`$pf-panel-glass`). Below lg they are drawers from the left (over the menu,
+  from the right). From lg up each opens where its job fits (`placeWide` in
+  `js/utility-panels.js`, "From lg up" in `_utility-panels.scss`): Search is a
+  box in the middle over the page dimmed and blurred; Hours, Accounts and
+  Settings open under their icon with no backdrop and close on a click or focus
+  elsewhere; Ask Us docks on the right, not modal, so a chat goes on while the
+  page is read or visited. Ctrl+K opens Search on pages without Combined
+  Search's own field. Open a panel from script with `Drupal.palefirePanel(panel)`,
+  which makes its Bootstrap instance modal or modeless for the width.
 
 | Icon | Panel | Contents |
 | --- | --- | --- |
@@ -1300,8 +1308,8 @@ and number. Add the issue to the page's list with its sent date:
 
 The newest entries only. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
+- **2026-12-11:** Utility panels on wide screens (lg and up): the five header icons no longer slide a drawer in from the left edge, far from the icon that opened it. Search opens as a box in the middle of the screen over the page dimmed and blurred (its four modes a row of chips, with what the chosen one covers under them). Hours, Accounts and Settings open just under their icon, without dimming the page, and close on a click elsewhere or Escape; Settings' colors and text size change the page in plain view as they are picked. Ask Us docks on the right and is not modal, so a chat carries on while the visitor reads, scrolls or moves to another page; the other panels open beside it. Ctrl+K opens Search on pages without Combined Search's own field. Phones and tablets are unchanged. Mockup: `docs/mockups/utility-panels-placement.html`.
 - **2026-12-11:** Exhibitions' picture viewer: the title page's View opens the cover with its object label (`field_exhibit_cover_*`, `PalefireHooks::exhibitHead()` cover.label, printed hidden as `#pf-exhibit-cover-caption` in an item's caption form), so all 24 covers show Title, date, Source and their record instead of a bare picture. View's links are slabs stacked one over another (`.pf-viewer__slabs`, js/exhibition.js `slabList()` and js/guide-gallery.js), each opening in a new tab with the arrow at its end. A File row ends the credit (`fillFile()`): the size in pixels of the file opened full screen, then its kind and weight from a HEAD request.
 - **2026-12-11:** Collections cabinet gallery: a click opened a photo from another collection, because the gallery's hidden layers (opacity 0) lay over the one shown and took the pointer. Layers not shown now have `pointer-events: none`, so the photo clicked is the one that opens.
 - **2026-12-11:** Collections cabinet (Yours to Explore, /v2/special): the gallery beside the closed rows ends at the section's margin instead of bleeding to the screen's edge, which broke the page's margins. To keep its photos a good size there it takes 7 of 16 columns (was 5), the rows are 10rem tall from 64rem (the name in 5 columns, the figure in 2, set from the right), and a fourth strand comes in once the gallery is 32rem wide (the section at its full 1280px), each strand near 8rem. Its photos open on the exhibitions' stage (`js/guide-gallery.js`, now with `Drupal.palefireGuideGallery.open()`) at their place among their drawer's photos, with title, caption and source; the drift holds under the pointer and while the viewer is open. Each open drawer has View the photos beside its page link, the keyboard's way to the same pictures, since the gallery stays hidden from screen readers. Closing on a photo whose link is hidden puts focus back on that button.
 - **2026-12-11:** Combined Search: Copy link to this item takes Full record in the catalog's outlined look, with a copy glyph (two sheets; a share glyph where it opens the share sheet) where that has its arrow, so the two read as a pair. `shareButton()` takes an `icon` function; its labels then share a cell of their own (`.pf-index-list__share-label`). Hidden in print.
-- **2026-12-11:** Exhibition and fellows carousels with an index beside the canvas, from lg: a brighter spotlight around the cover (a 26rem by 34rem ellipse, 22% wash at its heart easing to 86% in six smoothstep stops, the picture at .48 instead of .34), the original wash's curve restored over the text column (88% at 36%, 74% at the band's middle, clear 6rem past it), and the list on its own 60% band-color backing. Why: the live spotlight let light into the description column (3.6:1 on Relentless Pursuit's at 1024px, 4.1:1 on the Press label at 1920px) and left the list's numbers at 4.2:1 at 1024px; with the backing holding the list over any picture, the light around the cover could go brighter. Measured over all 25 exhibitions at 1024px and on Audubon and Relentless Pursuit at 1440 and 1920px: the list 4.7:1 or better, the text column 5.3:1 or better. A backdrop blur on the backing was tried and left out: nearly invisible over the blurred picture, and redrawn on every frame of each crossfade.

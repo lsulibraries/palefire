@@ -955,7 +955,7 @@
       ask.addEventListener('click', () => {
         closePanel(false, true);
         askBack = true;
-        window.bootstrap.Offcanvas.getOrCreateInstance(askPanel).show(ask);
+        (Drupal.palefirePanel ? Drupal.palefirePanel(askPanel) : window.bootstrap.Offcanvas.getOrCreateInstance(askPanel)).show(ask);
       });
       // Leaving for a link inside the drawer: don't reopen the week.
       askPanel.addEventListener('click', (event) => {

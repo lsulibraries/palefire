@@ -1,7 +1,19 @@
 /**
  * @file
- * Utility menu panels: Bootstrap offcanvas drawers from the left
- * (templates/includes/utility-panels.html.twig).
+ * Utility menu panels (templates/includes/utility-panels.html.twig):
+ * Bootstrap offcanvas elements, placed by the screen's width.
+ *
+ * Below lg they are drawers from the left (inside the phone menu, from the
+ * right: openOverMenu, palefire.js). From lg up each opens where its job
+ * fits (placeWide, below; _utility-panels.scss "From lg up"):
+ * - Search: a modal box in the middle, over a dimmed, blurred page.
+ * - Hours, Accounts, Settings: a panel just under its icon, not modal. A
+ *   click or focus anywhere else, Escape or its × closes it. Settings
+ *   leaves the page undimmed, so its colors show as they are picked.
+ * - Ask Us: docked on the right, not modal, so a chat goes on while the
+ *   page is read, scrolled or visited (Swup keeps it); only its × or
+ *   Escape closes it. The others open beside it, not over it.
+ * Ctrl+K (⌘K) opens Search on pages without the Index's own field.
  *
  * Bootstrap does the opening, closing, focus trap, Escape and backdrop.
  * This file only adds:
@@ -486,9 +498,167 @@
     document.addEventListener('focusout', clear);
   }
 
+  /* ---------------- Placement from lg up ---------------- */
+
+  // Bootstrap's lg breakpoint, where the bar shows every icon.
+  const WIDE = window.matchMedia('(min-width: 992px)');
+  // Opened without a backdrop or focus trap from lg up.
+  const MODELESS = ['hours', 'accounts', 'settings', 'ask'];
+  // Closed by a click or focus elsewhere (Ask Us is not: a chat stays).
+  const LIGHT = ['hours', 'accounts', 'settings'];
+  // The gap between the bar and a panel, and around a panel.
+  const GAP = 8;
+  const EDGE = 16;
+
+  // The panel's Bootstrap instance, made for the width it opens at: modal
+  // below lg (and over the phone menu), modeless from lg up for MODELESS.
+  // A closed panel whose kind no longer fits is made again. palefire.js
+  // and dock.js open panels through this too.
+  function panelInstance(panel) {
+    const bs = window.bootstrap;
+    const modeless = WIDE.matches && MODELESS.includes(panel.dataset.pfPanel)
+      && !ROOT.classList.contains('pf-over-menu');
+    let instance = bs.Offcanvas.getInstance(panel);
+    if (instance && instance.pfModeless !== modeless && !panel.classList.contains('show')) {
+      instance.dispose();
+      instance = null;
+    }
+    if (!instance) {
+      instance = new bs.Offcanvas(panel, modeless ? { backdrop: false, scroll: true } : {});
+      instance.pfModeless = modeless;
+    }
+    return instance;
+  }
+  Drupal.palefirePanel = panelInstance;
+
+  // Under its icon, the panel's right edge on the icon's, kept on screen
+  // and clear of an open Ask Us (which docks on the right).
+  function placeWide(panel, trigger) {
+    const bar = trigger.closest('.pf-header') || trigger;
+    const top = Math.round(bar.getBoundingClientRect().bottom) + GAP;
+    panel.style.setProperty('--pf-pop-top', `${top}px`);
+    if (!LIGHT.includes(panel.dataset.pfPanel)) {
+      return;
+    }
+    const width = panel.offsetWidth || 384;
+    const viewport = document.documentElement.clientWidth;
+    let right = viewport - trigger.getBoundingClientRect().right;
+    const ask = document.querySelector('[data-pf-panel="ask"].show');
+    if (ask) {
+      right = Math.max(right, viewport - ask.getBoundingClientRect().left + GAP);
+    }
+    right = Math.max(EDGE, Math.min(right, viewport - width - EDGE));
+    panel.style.setProperty('--pf-pop-right', `${right}px`);
+  }
+
+  // From lg up an icon opens its panel here, not through Bootstrap's data
+  // API (which closes any open drawer first, Ask Us too).
+  function openWide(panel, trigger) {
+    const key = panel.dataset.pfPanel;
+    if (panel.classList.contains('show')) {
+      panelInstance(panel).hide();
+      return;
+    }
+    document.querySelectorAll('[data-pf-panel].show').forEach((open) => {
+      if (open !== panel && (key !== 'ask' ? open.dataset.pfPanel !== 'ask' : LIGHT.includes(open.dataset.pfPanel))) {
+        panelInstance(open).hide();
+      }
+    });
+    const instance = panelInstance(panel);
+    placeWide(panel, trigger);
+    trigger.setAttribute('aria-expanded', 'true');
+    // Focus goes back to the icon when the panel closes from inside it
+    // (Escape, its ×), not when a click elsewhere closed it.
+    let inside = false;
+    const onHide = () => {
+      inside = panel.contains(document.activeElement);
+    };
+    panel.addEventListener('hide.bs.offcanvas', onHide);
+    panel.addEventListener('hidden.bs.offcanvas', () => {
+      panel.removeEventListener('hide.bs.offcanvas', onHide);
+      trigger.setAttribute('aria-expanded', 'false');
+      if (inside && (document.activeElement === document.body || panel.contains(document.activeElement))) {
+        trigger.focus({ preventScroll: true });
+      }
+    }, { once: true });
+    instance.show(trigger);
+    if (instance.pfModeless) {
+      // Bootstrap marks every offcanvas modal; these aren't.
+      panel.removeAttribute('aria-modal');
+      if (!panel.querySelector('[data-pf-panel-autofocus]')) {
+        panel.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function openSearch() {
+    const trigger = document.querySelector('.pf-utility-nav [data-pf-panel-trigger="search"]');
+    const panel = document.getElementById('pf-panel-search');
+    if (!trigger || !panel || !window.bootstrap) {
+      return;
+    }
+    if (WIDE.matches) {
+      if (!panel.classList.contains('show')) {
+        openWide(panel, trigger);
+      }
+      return;
+    }
+    panelInstance(panel).show(trigger);
+  }
+
+  function initWide() {
+    // On window, capturing: before Bootstrap's own handler, which listens
+    // on document in the capture phase.
+    window.addEventListener('click', (event) => {
+      const trigger = event.target.closest && event.target.closest('.pf-utility-nav [data-pf-panel-trigger]');
+      const panel = trigger && document.getElementById(`pf-panel-${trigger.dataset.pfPanelTrigger}`);
+      if (!panel || !WIDE.matches || !window.bootstrap) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      openWide(panel, trigger);
+    }, true);
+
+    // A click or focus outside a light panel (and its icon) closes it.
+    const outside = (target) => {
+      if (!WIDE.matches || !window.bootstrap || !(target instanceof Element)) {
+        return;
+      }
+      document.querySelectorAll('[data-pf-panel].show').forEach((open) => {
+        const key = open.dataset.pfPanel;
+        if (LIGHT.includes(key) && !open.contains(target)
+          && !target.closest(`[data-pf-panel-trigger="${key}"]`)) {
+          panelInstance(open).hide();
+        }
+      });
+    };
+    document.addEventListener('pointerdown', (event) => outside(event.target), true);
+    document.addEventListener('focusin', (event) => outside(event.target));
+
+    // Ctrl+K / ⌘K: Search, unless the page has the Index's own field
+    // (index-flair.js takes the keys there).
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey
+        && event.key.toLowerCase() === 'k' && !document.querySelector('[data-pf-index]')) {
+        event.preventDefault();
+        openSearch();
+      }
+    });
+
+    // Narrowed to below lg with a panel open: close the placed ones, which
+    // would otherwise sit where only a drawer should.
+    WIDE.addEventListener('change', () => {
+      if (!WIDE.matches && window.bootstrap) {
+        document.querySelectorAll('[data-pf-panel].show').forEach((open) => panelInstance(open).hide());
+      }
+    });
+  }
+
   Drupal.behaviors.palefireUtilityPanels = {
     attach(context) {
       once('pf-utility-tips', 'html').forEach(initTooltips);
+      once('pf-utility-wide', 'html').forEach(initWide);
       once('pf-utility-panels', '[data-pf-panels]', context).forEach((wrap) => {
         wrap.querySelectorAll('[data-pf-panel]').forEach((panel) => {
           const key = panel.dataset.pfPanel;

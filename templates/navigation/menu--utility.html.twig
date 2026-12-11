@@ -21,8 +21,10 @@
  * CSS or webfont. Falls back to the Bootstrap Icon when the file is missing.
  * The icon name (chat-dots) still picks the panel.
  *
- * Panels: an icon that has a panel opens it as a Bootstrap offcanvas drawer
- * from the left instead of following the link (search, hours, ask, accounts,
+ * Panels: an icon that has a panel opens it (a Bootstrap offcanvas: a drawer
+ * from the left below lg; from lg up placed by js/utility-panels.js, Search
+ * in the middle, the others under their icon or docked) instead of following
+ * the link (search, hours, ask, accounts,
  * settings; markup in
  * templates/includes/utility-panels.html.twig, printed by page.html.twig).
  * The link stays a real <a href>: without JavaScript it still goes to its
@@ -35,8 +37,8 @@
  * accessible name; it shows as a tooltip on hover and keyboard focus
  * (Origami's Bootstrap tooltips, without the tooltip JS), and Escape hides
  * it (WCAG 1.4.13, utility-panels.js). The SVG is aria-hidden. Targets are at least
- * 44x44px (exceeds WCAG 2.2 SC 2.5.8). Bootstrap's offcanvas traps focus,
- * closes on Escape and returns focus to the icon.
+ * 44x44px (exceeds WCAG 2.2 SC 2.5.8). Search and the drawers trap focus;
+ * every panel closes on Escape and returns focus to the icon.
  */
 #}
 {%
