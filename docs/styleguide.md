@@ -201,6 +201,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** `.pf-showcase__carousel--index .pf-showcase__plate::after` from lg: `linear-gradient` top and bottom fades (band color, clear 12% to 88%) over `radial-gradient(circle at calc(50% + 7.6rem) 46%)`, 81% of the band color to 14rem, then 82, 84, 88, 92, 95, 97, 99 and 100% every 3rem to 38rem (Gaussian, eight stops); from xl at `calc(50% + 9.25rem)`, 18rem to 46rem. Replaces the 26rem spotlight, the text-column layer and the side fades. `.pf-showcase__index` in an index carousel has no backing (was a 70% to 30% band-color fade).
 - **2026-12-11:** Collections cabinet gallery: the strands drift about a quarter slower, 115s, 175s, 130s and 160s a loop.
 - **2026-12-11:** `.pf-showcase__carousel--index .pf-showcase__plate::after` spotlight `radial-gradient(circle 26rem at calc(50% + 5rem) 50%)`, 22% to 86% at 6.5, 9.75, 13, 16.25, 19.5, 22.75 and 26rem (smoothstep); `.pf-showcase__plate-img.is-on` there `opacity: var(--pf-plate-op, .62)`, the custom property set per picture by `js/exhibit-showcase.js` (at most .9); `.pf-showcase__index` from lg in an index carousel `linear-gradient(to right, 70% 35%, 30%)` of the band color (`to left` in RTL), was a flat 60%.
 - **2026-12-11:** Collections cabinet gallery: the even strands drift down against the odd ones (`animation-direction: reverse`, 140s and 130s), a little slower than the strands going up.

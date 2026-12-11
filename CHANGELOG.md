@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Instagram Statistics' table marks the chart's figure: its column takes a 9% accent wash over the row's own and its header the accent (`.is-charted`, set by `markColumn()` in `js/instagram-report.js` on every change of figure, grouping, sort or period), so the chart and its numbers read together. The picked row's name takes the emphasis color, as the picked label in the chart on its side does.
+
 - **2026-12-11:** In a wide guide section the Instagram report drops its 60rem cap (`guide-wide.scss`), so on Instagram Statistics it runs the page column and ends with the guide head's rule and the footer (1608px at a 2000px window) instead of 264px short of them.
 
 - **2026-12-11:** `build/safe-pull.js`: a guide script conflict where one side is whole Day by day entries (each `$text(` closed by `HTML),` inside the hunk) and the other starts with an entry is resolved too, the whole entries first; that was the shape of the first real run, after the Palefire Redesign sections moved. It still stops when both sides hold an entry with the same title, which is one entry edited twice.

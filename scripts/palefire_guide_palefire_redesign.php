@@ -2255,6 +2255,12 @@ HTML),
 <li>[design] The Yours to Explore gallery drifts about a quarter slower, so a photo stays in view long enough to catch.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: An even light around the cover', <<<'HTML'
+<ul>
+<li>[design] The exhibitions band, where a list stands beside the cover, now has one soft, round light centered on the cover instead of a spotlight. It is even inside and fades gently toward the edges, with no ring or column of light, and the panel behind the list is gone.</li>
+<li>[accessibility] The light is set to the brightest level that keeps every word in the band, the list included, at full contrast over a pure white picture, so it holds over any picture; darker pictures still show more strongly.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

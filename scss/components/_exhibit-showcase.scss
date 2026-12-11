@@ -543,20 +543,26 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
         linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 52%, transparent) 72%, color-mix(in srgb, var(--pf-showcase-bg) 64%, transparent));
     }
 
-    // With the index beside the canvas, a round spotlight on the canvas
-    // instead of a light right edge: a 26rem circle centered a little
-    // before the canvas's middle (the stage starts at half the band at
-    // every width), open (22%) out to a quarter of its radius and eased
-    // (smoothstep, six steps) back to the near-solid wash (86%), so no edge
-    // shows where the light ends. Over the text column the wash keeps its
-    // original curve (88% at 36%, 74% at the middle, clear 6rem past it),
-    // so the light never reaches the description and figures; the list
-    // carries its own backing (below).
+    // With the index beside the canvas, a round wash centered on the
+    // cover instead of a spotlight: the cover sits 1.3rem from the text and
+    // 2.5rem from the list, so a pool lighter than the rest either reached
+    // the text or hid behind the cover. Inside the circle the wash is 81%
+    // of the band color, the least that keeps every text in the band (list
+    // included, with no backing of its own) at 4.5:1 over a pure white
+    // picture at .62; outside it eases (a Gaussian curve, eight stops) to
+    // the band color, so it shows no edge and is never lighter than 81%.
+    // The center follows the cover (7.6rem past the band's middle, 9.25rem
+    // from xl); the rtl flip of ::after mirrors it.
     .pf-showcase__carousel--index &::after {
       background:
-        linear-gradient(var(--pf-showcase-bg), transparent 18%, transparent 72%, var(--pf-showcase-bg)),
-        linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 74%, transparent) 50%, transparent calc(50% + 6rem)),
-        radial-gradient(circle 26rem at calc(50% + 5rem) 50%, color-mix(in srgb, var(--pf-showcase-bg) 22%, transparent) 6.5rem, color-mix(in srgb, var(--pf-showcase-bg) 27%, transparent) 9.75rem, color-mix(in srgb, var(--pf-showcase-bg) 39%, transparent) 13rem, color-mix(in srgb, var(--pf-showcase-bg) 54%, transparent) 16.25rem, color-mix(in srgb, var(--pf-showcase-bg) 69%, transparent) 19.5rem, color-mix(in srgb, var(--pf-showcase-bg) 81%, transparent) 22.75rem, color-mix(in srgb, var(--pf-showcase-bg) 86%, transparent) 26rem);
+        linear-gradient(var(--pf-showcase-bg), transparent 12%, transparent 88%, var(--pf-showcase-bg)),
+        radial-gradient(circle at calc(50% + 7.6rem) 46%, color-mix(in srgb, var(--pf-showcase-bg) 81%, transparent) 14rem, color-mix(in srgb, var(--pf-showcase-bg) 82%, transparent) 17rem, color-mix(in srgb, var(--pf-showcase-bg) 84%, transparent) 20rem, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 23rem, color-mix(in srgb, var(--pf-showcase-bg) 92%, transparent) 26rem, color-mix(in srgb, var(--pf-showcase-bg) 95%, transparent) 29rem, color-mix(in srgb, var(--pf-showcase-bg) 97%, transparent) 32rem, color-mix(in srgb, var(--pf-showcase-bg) 99%, transparent) 35rem, color-mix(in srgb, var(--pf-showcase-bg) 100%, transparent) 38rem);
+
+      @include media-breakpoint-up(xl) {
+        background:
+          linear-gradient(var(--pf-showcase-bg), transparent 12%, transparent 88%, var(--pf-showcase-bg)),
+          radial-gradient(circle at calc(50% + 9.25rem) 46%, color-mix(in srgb, var(--pf-showcase-bg) 81%, transparent) 18rem, color-mix(in srgb, var(--pf-showcase-bg) 82%, transparent) 21.5rem, color-mix(in srgb, var(--pf-showcase-bg) 84%, transparent) 25rem, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 28.5rem, color-mix(in srgb, var(--pf-showcase-bg) 92%, transparent) 32rem, color-mix(in srgb, var(--pf-showcase-bg) 95%, transparent) 35.5rem, color-mix(in srgb, var(--pf-showcase-bg) 97%, transparent) 39rem, color-mix(in srgb, var(--pf-showcase-bg) 99%, transparent) 42.5rem, color-mix(in srgb, var(--pf-showcase-bg) 100%, transparent) 46rem);
+      }
     }
 
     // The picture at .62 (.34 elsewhere): the most that keeps every text
@@ -1187,22 +1193,6 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 
   > li:first-child {
     border-top: 0;
-  }
-
-  // Beside the canvas the list sits over the spotlit picture: a backing of
-  // the band color, 70% over its first third (nearest the light) fading to
-  // 30% at its end (where the wash is darker again), keeps its muted
-  // numbers and year tags at 4.5:1 or more over any picture, at every
-  // width, without a hard edge. The plate is hidden in the
-  // contrast modes, where the backing only meets the solid band.
-  @include media-breakpoint-up(lg) {
-    .pf-showcase__carousel--index & {
-      background: linear-gradient(to right, color-mix(in srgb, var(--pf-showcase-bg) 70%, transparent) 35%, color-mix(in srgb, var(--pf-showcase-bg) 30%, transparent));
-    }
-
-    [dir="rtl"] .pf-showcase__carousel--index & {
-      background: linear-gradient(to left, color-mix(in srgb, var(--pf-showcase-bg) 70%, transparent) 35%, color-mix(in srgb, var(--pf-showcase-bg) 30%, transparent));
-    }
   }
 }
 

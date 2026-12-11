@@ -265,29 +265,33 @@ it) when it is reversed, and say what replaced it.
   the viewer opens full screen (not the archival original, which the site
   does not keep), as a museum's image record does. The title page's cover
   opens with its object label, as every item does.
-- **2026-12-10: with an index beside the canvas, the band's picture is lit
-  by a round spotlight on the canvas, as bright as the picture allows, and
-  the list has its own backing.** A 26rem circle, centered 5rem past the
-  band's middle (where the stage starts at every width), is open (22%) to
-  a quarter of its radius and eases back to 86% in six smoothstep stops, so
-  no edge shows; the picture is blurred 2px. Over the text column the wash
-  keeps the original curve (88% at 36%, 74% at the middle, clear 6rem past
-  it), and the list sits on a band-color backing, 70% over its first third
-  fading to 30%. The darkness is calibrated on a pure white picture, the
-  worst case: at .62 opacity every text keeps 4.5:1 over white, so over any
-  picture. `js/exhibit-showcase.js` raises the opacity per picture from
-  its brightest point under the text (a point a fraction s of the way to
-  white composites like white at s times the opacity), up to .9. Archival
-  scans nearly always have white paper under some text, so most pictures
-  stay at .62; a few dark ones go to about .7 to .76. Reason: the old wash
-  was lightest behind the list (4.1:1 over light pictures), and each
-  spotlight tuned by eye came out too dark. Tried first: a straight band of
-  light (a stripe), a small spotlight blurred 6px (too dark and blurry), a
-  wide ellipse with a straight fade (an edge, and the description at
-  3.6:1), a ramp darkening the wash before the list (it blacked out wide
-  screens' margins), and a tall ellipse (a column of light on wide
-  screens). No backdrop blur on the backing: nearly invisible over the
-  blurred picture, and redrawn on every frame of each crossfade. Picked
+- **2026-12-11: with an index beside the canvas, the band's picture sits
+  under one round, even wash, as bright as the text allows, with no
+  spotlight and no backing behind the list.** Inside a circle centered on
+  the cover (7.6rem past the band's middle, 9.25rem from xl, at 46% of the
+  height) the wash is 81% of the band color, out to 14rem (18rem from xl);
+  past that it eases on a Gaussian curve to the band color by 38rem
+  (46rem), so it shows no edge and is never lighter than 81%. Short top and
+  bottom fades join it to the bands around it; the picture is blurred 2px.
+  The darkness is calibrated on a pure white picture, the worst case: at 81%
+  and .62 opacity every text keeps 4.5:1 over white, the list included, so
+  over any picture. `js/exhibit-showcase.js` raises the opacity per picture
+  from its brightest point under the text (a point a fraction s of the way
+  to white composites like white at s times the opacity), up to .9.
+  Archival scans nearly always have white paper under some text, so most
+  pictures stay at .62. Reason: the cover sits 1.3rem from the title and
+  figures and 2.5rem from the list, so any pool lighter than the text
+  allows either reached the text or hid behind the cover. Tried first: a
+  straight band of light (a stripe), a small spotlight blurred 6px (too
+  dark and blurry), a wide ellipse with a straight fade (an edge, and the
+  description at 3.6:1), a ramp darkening the wash before the list (it
+  blacked out wide screens' margins), a tall ellipse (a column of light), a
+  26rem circle clipped by a text-column layer (still a column), a pool on
+  the cover's right edge (hidden by the cover and list), a Gaussian pool
+  with a darker 90% wash around it, a pool centered on the cover (only a
+  glow at its corners), and a flat even wash (fine, but square). No
+  backdrop blur behind the list: nearly invisible over the blurred
+  picture, and redrawn on every frame of each crossfade. Picked
   2026-12-11. Bands without an index keep the old wash.
 
 - **Captions keep the transcript's word order.** Timing may move, words never
