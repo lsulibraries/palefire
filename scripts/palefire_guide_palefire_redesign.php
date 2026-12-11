@@ -2244,6 +2244,12 @@ HTML),
 <li>[design] In the Yours to Explore gallery, every other strand of photos now drifts down while its neighbors drift up, a little slower, so the strands read as separate slides. Hovering, the pause button, the photo viewer and reduced motion still stop them all.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A brighter exhibitions band', <<<'HTML'
+<ul>
+<li>[design] The band behind an exhibition’s cover, where a list stands beside it, is brighter: the picture shows more strongly, the light around the cover is a round pool rather than a tall column, and the panel behind the list fades away toward its end instead of stopping at a hard edge.</li>
+<li>[accessibility] How bright the picture may be is worked out against a pure white picture, the worst case, so the text keeps its contrast over any picture. The page then looks at each picture and lets darker ones show more strongly, never past what the text allows.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -32,6 +32,15 @@
  * The table's switch (All, Digital, Physical) hides the other rows and
  * says how many are shown; the rows shown fade in, one after another.
  *
+ * The plate's brightness (a band with an index): the stylesheet shows the
+ * picture at the opacity that keeps every text in the band at 4.5:1 over
+ * a pure white picture (PLATE_BASE). Once a picture has loaded, plateLift()
+ * finds its brightest point under any text and raises the opacity as far
+ * as that allows: a picture whose brightest point there is a fraction s of
+ * the way from the band's color to white composites like white at s times
+ * the opacity, so PLATE_BASE / s is as safe. A picture it cannot read, or
+ * no script, keeps PLATE_BASE.
+ *
  * Reduced motion (the OS setting or the Settings drawer's
  * html.pf-a11y-motion): the rail jumps to a canvas instead of gliding, and
  * rows appear without fading.
@@ -44,6 +53,79 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reduceMotion = () => motion.matches || document.documentElement.classList.contains('pf-a11y-motion');
   const pad = (n) => String(n).padStart(2, '0');
+
+  const PLATE_BASE = 0.62; // .is-on's opacity in _exhibit-showcase.scss
+  const PLATE_MAX = 0.9; // never the bare picture
+  const PLATE_STEP = 4; // px of the plate to one pixel read
+  const PLATE_PAD = 8; // pixels read past each text box (32px: a summary still sliding in)
+
+  // How far over PLATE_BASE this picture may go, as the band now lays out.
+  const plateLift = (layer, region, picture) => {
+    const box = layer.getBoundingClientRect();
+    const w = Math.ceil(box.width / PLATE_STEP);
+    const h = Math.ceil(box.height / PLATE_STEP);
+    if (!w || !h || !picture.naturalWidth) {
+      return PLATE_BASE;
+    }
+    // Drawn as the plate shows it: covering, on its focal point.
+    const scale = Math.max(box.width / picture.naturalWidth, box.height / picture.naturalHeight) / PLATE_STEP;
+    const dw = picture.naturalWidth * scale;
+    const dh = picture.naturalHeight * scale;
+    const at = getComputedStyle(layer).backgroundPosition.split(' ').map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : 0.5));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(picture, (w - dw) * at[0], (h - dh) * (at[1] ?? 0.5), dw, dh);
+    let px;
+    try {
+      px = context.getImageData(0, 0, w, h).data;
+    }
+    catch (e) {
+      return PLATE_BASE; // a picture from another site
+    }
+    // The band's color, resolved.
+    const probe = document.createElement('i');
+    probe.style.color = 'var(--pf-showcase-bg)';
+    region.append(probe);
+    const ground = getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number);
+    probe.remove();
+    // Every shown text in the band, but on buttons with their own ground.
+    const boxes = [];
+    const walk = (el) => {
+      Array.from(el.children).forEach((child) => {
+        if (child.matches('[data-pf-showcase-plate], .pf-exhibit-button')) {
+          return;
+        }
+        const style = getComputedStyle(child);
+        if (style.display === 'none' || style.visibility === 'hidden') {
+          return;
+        }
+        if (Array.from(child.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          boxes.push(child.getBoundingClientRect());
+        }
+        walk(child);
+      });
+    };
+    walk(region);
+    let s = 0;
+    boxes.forEach((b) => {
+      const x0 = Math.max(0, Math.floor((b.left - box.left) / PLATE_STEP) - PLATE_PAD);
+      const x1 = Math.min(w, Math.ceil((b.right - box.left) / PLATE_STEP) + PLATE_PAD);
+      const y0 = Math.max(0, Math.floor((b.top - box.top) / PLATE_STEP) - PLATE_PAD);
+      const y1 = Math.min(h, Math.ceil((b.bottom - box.top) / PLATE_STEP) + PLATE_PAD);
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          const o = (y * w + x) * 4;
+          for (let c = 0; c < 3; c++) {
+            s = Math.max(s, (px[o + c] - ground[c]) / (255 - ground[c]));
+          }
+        }
+      }
+    });
+    // 5% to spare for what the reading at a quarter size smooths away.
+    return Math.min(PLATE_MAX, Math.max(PLATE_BASE, PLATE_BASE / Math.max(s * 1.05, 0.01)));
+  };
 
   function carousel(root) {
     const region = root.querySelector('[data-pf-showcase-carousel]');
@@ -106,6 +188,20 @@
     // one picture). It waits, too, until the band nears the screen, so a
     // page that never scrolls down to it never fetches one.
     let plateTimer = 0;
+    // The plate's brightness, for a band with an index (plateLift()).
+    const lit = region.classList.contains('pf-showcase__carousel--index') && plates.length === 2;
+    let picture = null;
+    const lift = () => {
+      const layer = plates[plateOn];
+      layer.style.removeProperty('--pf-plate-op');
+      if (!picture || !picture.complete) {
+        return;
+      }
+      const op = plateLift(layer, region, picture);
+      if (op > PLATE_BASE) {
+        layer.style.setProperty('--pf-plate-op', op.toFixed(3));
+      }
+    };
     const plate = () => {
       const url = cards[current].dataset.plate || '';
       if (!near || plates.length !== 2 || url === plateShown) {
@@ -119,7 +215,34 @@
       next.classList.add('is-on');
       plates[plateOn].classList.remove('is-on');
       plateOn = 1 - plateOn;
+      next.style.removeProperty('--pf-plate-op');
+      if (lit && url) {
+        const loading = new Image();
+        loading.src = url;
+        picture = null;
+        loading.decode().then(() => {
+          if (plateShown === url) {
+            picture = loading;
+            lift();
+          }
+        }, () => {});
+      }
     };
+    // At another width the text falls on other parts of the picture: back
+    // to PLATE_BASE at once, measured again once the width settles.
+    if (lit && 'ResizeObserver' in window) {
+      let width = 0;
+      let liftTimer = 0;
+      new ResizeObserver(() => {
+        if (region.clientWidth === width) {
+          return;
+        }
+        width = region.clientWidth;
+        plates[plateOn].style.removeProperty('--pf-plate-op');
+        clearTimeout(liftTimer);
+        liftTimer = setTimeout(lift, 300);
+      }).observe(region);
+    }
 
     // Each description: as many whole lines as its box holds where the
     // box is sized by the label (wide, it grows into the label), else the

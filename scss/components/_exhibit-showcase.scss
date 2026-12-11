@@ -543,26 +543,29 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
         linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 52%, transparent) 72%, color-mix(in srgb, var(--pf-showcase-bg) 64%, transparent));
     }
 
-    // With the index beside the canvas, a spotlight on the canvas instead
-    // of a light right edge: an ellipse centered a little before the
-    // canvas's middle (the stage starts at half the band at every width),
-    // open (22%) at its heart and eased (smoothstep, six steps) back to the
-    // near-solid wash (86%), so no edge shows where the light ends. Over the
-    // text column the wash keeps its original curve (88% at 36%, 74% at the
-    // middle, clear 6rem past it), so the light around the cover never
-    // reaches the description and figures: they keep 5.5:1 or more. The
-    // list carries its own backing (below).
+    // With the index beside the canvas, a round spotlight on the canvas
+    // instead of a light right edge: a 26rem circle centered a little
+    // before the canvas's middle (the stage starts at half the band at
+    // every width), open (22%) out to a quarter of its radius and eased
+    // (smoothstep, six steps) back to the near-solid wash (86%), so no edge
+    // shows where the light ends. Over the text column the wash keeps its
+    // original curve (88% at 36%, 74% at the middle, clear 6rem past it),
+    // so the light never reaches the description and figures; the list
+    // carries its own backing (below).
     .pf-showcase__carousel--index &::after {
       background:
         linear-gradient(var(--pf-showcase-bg), transparent 18%, transparent 72%, var(--pf-showcase-bg)),
         linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 74%, transparent) 50%, transparent calc(50% + 6rem)),
-        radial-gradient(ellipse 26rem 34rem at calc(50% + 5rem) 50%, color-mix(in srgb, var(--pf-showcase-bg) 22%, transparent) 25%, color-mix(in srgb, var(--pf-showcase-bg) 27%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 39%, transparent) 47%, color-mix(in srgb, var(--pf-showcase-bg) 54%, transparent) 59%, color-mix(in srgb, var(--pf-showcase-bg) 69%, transparent) 70%, color-mix(in srgb, var(--pf-showcase-bg) 81%, transparent) 81%, color-mix(in srgb, var(--pf-showcase-bg) 86%, transparent) 92%);
+        radial-gradient(circle 26rem at calc(50% + 5rem) 50%, color-mix(in srgb, var(--pf-showcase-bg) 22%, transparent) 6.5rem, color-mix(in srgb, var(--pf-showcase-bg) 27%, transparent) 9.75rem, color-mix(in srgb, var(--pf-showcase-bg) 39%, transparent) 13rem, color-mix(in srgb, var(--pf-showcase-bg) 54%, transparent) 16.25rem, color-mix(in srgb, var(--pf-showcase-bg) 69%, transparent) 19.5rem, color-mix(in srgb, var(--pf-showcase-bg) 81%, transparent) 22.75rem, color-mix(in srgb, var(--pf-showcase-bg) 86%, transparent) 26rem);
     }
 
-    // The picture a little stronger than elsewhere (.48 against .34), for a
-    // brighter room around the cover.
+    // The picture at .62 (.34 elsewhere): the most that keeps every text
+    // in the band at 4.5:1 over a pure white picture, so over any picture.
+    // js/exhibit-showcase.js raises it (--pf-plate-op) for a picture whose
+    // brightest point under the text falls short of white; without the
+    // script, or before it has measured the picture, .62 holds.
     .pf-showcase__carousel--index & .pf-showcase__plate-img.is-on {
-      opacity: .48;
+      opacity: var(--pf-plate-op, .62);
     }
 
     // Softened a little, so the lit picture reads as the room's light, not
@@ -1187,12 +1190,18 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
   }
 
   // Beside the canvas the list sits over the spotlit picture: a backing of
-  // the band color (60%) keeps its muted numbers and year tags at 4.5:1 or
-  // more over any picture, at every width. The plate is hidden in the
+  // the band color, 70% over its first third (nearest the light) fading to
+  // 30% at its end (where the wash is darker again), keeps its muted
+  // numbers and year tags at 4.5:1 or more over any picture, at every
+  // width, without a hard edge. The plate is hidden in the
   // contrast modes, where the backing only meets the solid band.
   @include media-breakpoint-up(lg) {
     .pf-showcase__carousel--index & {
-      background: color-mix(in srgb, var(--pf-showcase-bg) 60%, transparent);
+      background: linear-gradient(to right, color-mix(in srgb, var(--pf-showcase-bg) 70%, transparent) 35%, color-mix(in srgb, var(--pf-showcase-bg) 30%, transparent));
+    }
+
+    [dir="rtl"] .pf-showcase__carousel--index & {
+      background: linear-gradient(to left, color-mix(in srgb, var(--pf-showcase-bg) 70%, transparent) 35%, color-mix(in srgb, var(--pf-showcase-bg) 30%, transparent));
     }
   }
 }

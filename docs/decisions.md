@@ -266,25 +266,29 @@ it) when it is reversed, and say what replaced it.
   does not keep), as a museum's image record does. The title page's cover
   opens with its object label, as every item does.
 - **2026-12-10: with an index beside the canvas, the band's picture is lit
-  by a spotlight on the canvas, and the list has its own backing.** An
-  ellipse (26rem by 34rem, centered 5rem past the band's middle, where the
-  stage starts at every width) is open (22%) at its heart and eases back to
-  86% in six smoothstep stops, so no edge shows; the picture is at .48
-  (.34 elsewhere) and blurred 2px. Over the text column the wash keeps the
-  original curve (88% at 36%, 74% at the middle, clear 6rem past it), and
-  the list sits on a 60% band-color backing. Reason: the old wash was
-  lightest at the right edge, behind the list, and its muted gray fell to
-  about 4.1:1 over light pictures; a spotlight alone either stayed dark or
-  let light into the list and the description. With the backing the list
-  holds 4.7:1 or more over every exhibition's picture, and the text column
-  5.3:1. Tried first: a straight band of light (read as a stripe), a
-  smaller spotlight blurred 6px (too dark and blurry), a wider one with a
-  straight fade (an edge showed, and the description fell to 3.6:1), and a
-  ramp darkening the wash before the list (it blacked out the margin on
-  wide screens). No backdrop blur on the backing: nearly invisible over
-  the blurred picture, and redrawn on every frame of each crossfade.
-  Picked 2026-12-11 from rendered options. Bands without an index keep the
-  old wash.
+  by a round spotlight on the canvas, as bright as the picture allows, and
+  the list has its own backing.** A 26rem circle, centered 5rem past the
+  band's middle (where the stage starts at every width), is open (22%) to
+  a quarter of its radius and eases back to 86% in six smoothstep stops, so
+  no edge shows; the picture is blurred 2px. Over the text column the wash
+  keeps the original curve (88% at 36%, 74% at the middle, clear 6rem past
+  it), and the list sits on a band-color backing, 70% over its first third
+  fading to 30%. The darkness is calibrated on a pure white picture, the
+  worst case: at .62 opacity every text keeps 4.5:1 over white, so over any
+  picture. `js/exhibit-showcase.js` raises the opacity per picture from
+  its brightest point under the text (a point a fraction s of the way to
+  white composites like white at s times the opacity), up to .9. Archival
+  scans nearly always have white paper under some text, so most pictures
+  stay at .62; a few dark ones go to about .7 to .76. Reason: the old wash
+  was lightest behind the list (4.1:1 over light pictures), and each
+  spotlight tuned by eye came out too dark. Tried first: a straight band of
+  light (a stripe), a small spotlight blurred 6px (too dark and blurry), a
+  wide ellipse with a straight fade (an edge, and the description at
+  3.6:1), a ramp darkening the wash before the list (it blacked out wide
+  screens' margins), and a tall ellipse (a column of light on wide
+  screens). No backdrop blur on the backing: nearly invisible over the
+  blurred picture, and redrawn on every frame of each crossfade. Picked
+  2026-12-11. Bands without an index keep the old wash.
 
 - **Captions keep the transcript's word order.** Timing may move, words never
   do (`docs/read-along-captions.md`).

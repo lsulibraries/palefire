@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** `build/safe-pull.js`: a guide script conflict where one side is whole Day by day entries (each `$text(` closed by `HTML),` inside the hunk) and the other starts with an entry is resolved too, the whole entries first; that was the shape of the first real run, after the Palefire Redesign sections moved. It still stops when both sides hold an entry with the same title, which is one entry edited twice.
+
 - **2026-12-11:** Palefire Redesign Project guide: the script builds the sections in the order set by hand on the page: Purpose, Status at a glance, Day by day, Changes by week, then Workstreams, Analytics, Decisions, Open questions and Next steps. Changes by week is spliced in right after Day by day (it was before it).
 
 - **2026-12-11:** `build/safe-pull.js`: pulls the shared main checkout when other sessions' uncommitted edits block a plain `git pull`. It backs up the diff and each overlapping file under `.git/safe-pull/`, merges them three ways, keeps both sides only where both added changelog lines or Day by day entries at the same spot, and stops with nothing changed on any other conflict, a lost line, a stale copy that drops a committed entry (`--allow-local-removals` to accept), something staged, local commits, or a file another session wrote meanwhile. Then it pulls with `--ff-only`, restores the merged files, trims the README and rebuilds the CSS. Nothing is staged or committed. `--dry-run` stops before changing anything.
