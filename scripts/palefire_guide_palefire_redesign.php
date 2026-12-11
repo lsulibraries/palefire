@@ -2149,6 +2149,12 @@ HTML),
 <li>[content] The Insights timeline on Instagram Statistics now names its first marker: Social Media Committee formed, Sep 15, 2026.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: The committee’s first post', <<<'HTML'
+<ul>
+<li>[content] The Insights timeline on Instagram Statistics marks the committee’s first post, Sep 24, 2026, between the committee forming and the viral post; the names over the timeline take three rows so they don’t overlap.</li>
+<li>[fix] The Instagram Statistics page briefly showed an error after the Insights section went live: one number in its template was written in a form Twig doesn’t accept. Fixed the same hour.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [

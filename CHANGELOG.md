@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** `scripts/palefire_exhibit_pairings.php`: a merge marked `"text": "caption"` also takes an entry whose picture has a note of its own, putting the note into the picture's caption after it (left out when the caption already says it). The three Natchez merges the first run left alone (the Conner scrapbook pages, the Schwartz cashbook, the Stewart ledger) are marked, so their essays show the pictures too. Rerunning is safe: the merges already made report as done.
+
 - **2026-12-11:** Hero, Next at Hill: on a phone the Find us plate hid every contents row, so the next event was nowhere on the first screens. While the event is 14 days away or less (`_palefire_news_next()` `soon`, the row's `next`), the news row gets `.pf-hero-banner--next` and stays on the plate under Find us, on the plate's color with no number. Desktop is unchanged: the row already shows "Next · Thu, Dec 17 · 61° Sunny" over the title wherever the window is 52rem tall or more. Events stay below the Quick Start, which serves the page's research path.
 
 - **2026-12-11:** Instagram Statistics: Likes, Shares and Saves join the big numbers, the table and the chart's switch as figures like the rest, after Interactions (`InstagramStats::ORDER`), no longer a separate chart-only set; profile visits leave the page to make room (`HIDDEN`, still kept). Seven figures sit in four and three, then one row of seven from a 68rem report; the table's eight columns are 640px at their narrowest, so it still fits with its sticky header from 1024.
