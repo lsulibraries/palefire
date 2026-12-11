@@ -544,17 +544,25 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
     }
 
     // With the index beside the canvas, a spotlight on the canvas instead
-    // of a light right edge: a wide ellipse centered a little before the
+    // of a light right edge: an ellipse centered a little before the
     // canvas's middle (the stage starts at half the band at every width),
-    // open (40%) out to 40% of its radius and back to the near-solid wash
-    // (88%) by 82%, before the list, so the list's muted text keeps 4.5:1
-    // (4.6:1 at its lowest, 1024px) over a light picture. The text column's edge stays
-    // solid.
+    // open (22%) at its heart and eased (smoothstep, six steps) back to the
+    // near-solid wash (86%), so no edge shows where the light ends. Over the
+    // text column the wash keeps its original curve (88% at 36%, 74% at the
+    // middle, clear 6rem past it), so the light around the cover never
+    // reaches the description and figures: they keep 5.5:1 or more. The
+    // list carries its own backing (below).
     .pf-showcase__carousel--index &::after {
       background:
         linear-gradient(var(--pf-showcase-bg), transparent 18%, transparent 72%, var(--pf-showcase-bg)),
-        linear-gradient(to right, var(--pf-showcase-bg) 8%, transparent 32%),
-        radial-gradient(ellipse 24rem 32rem at calc(50% + 5rem) 50%, color-mix(in srgb, var(--pf-showcase-bg) 40%, transparent) 40%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 82%);
+        linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 74%, transparent) 50%, transparent calc(50% + 6rem)),
+        radial-gradient(ellipse 26rem 34rem at calc(50% + 5rem) 50%, color-mix(in srgb, var(--pf-showcase-bg) 22%, transparent) 25%, color-mix(in srgb, var(--pf-showcase-bg) 27%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 39%, transparent) 47%, color-mix(in srgb, var(--pf-showcase-bg) 54%, transparent) 59%, color-mix(in srgb, var(--pf-showcase-bg) 69%, transparent) 70%, color-mix(in srgb, var(--pf-showcase-bg) 81%, transparent) 81%, color-mix(in srgb, var(--pf-showcase-bg) 86%, transparent) 92%);
+    }
+
+    // The picture a little stronger than elsewhere (.48 against .34), for a
+    // brighter room around the cover.
+    .pf-showcase__carousel--index & .pf-showcase__plate-img.is-on {
+      opacity: .48;
     }
 
     // Softened a little, so the lit picture reads as the room's light, not
@@ -1176,6 +1184,16 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
 
   > li:first-child {
     border-top: 0;
+  }
+
+  // Beside the canvas the list sits over the spotlit picture: a backing of
+  // the band color (60%) keeps its muted numbers and year tags at 4.5:1 or
+  // more over any picture, at every width. The plate is hidden in the
+  // contrast modes, where the backing only meets the solid band.
+  @include media-breakpoint-up(lg) {
+    .pf-showcase__carousel--index & {
+      background: color-mix(in srgb, var(--pf-showcase-bg) 60%, transparent);
+    }
   }
 }
 

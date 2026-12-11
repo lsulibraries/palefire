@@ -233,15 +233,25 @@ it) when it is reversed, and say what replaced it.
   exhibition review matched. The values live in
   `scripts/palefire_exhibit_cover_labels_standard.php`.
 - **2026-12-10: with an index beside the canvas, the band's picture is lit
-  by a spotlight on the canvas.** A wide ellipse (24rem by 32rem, centered
-  5rem past the band's middle, where the stage starts at every width) is
-  open (40%) out to 40% of its radius and back to 88% by 82%, before the
-  list starts; the picture is blurred 2px. Reason: the old wash was
+  by a spotlight on the canvas, and the list has its own backing.** An
+  ellipse (26rem by 34rem, centered 5rem past the band's middle, where the
+  stage starts at every width) is open (22%) at its heart and eases back to
+  86% in six smoothstep stops, so no edge shows; the picture is at .48
+  (.34 elsewhere) and blurred 2px. Over the text column the wash keeps the
+  original curve (88% at 36%, 74% at the middle, clear 6rem past it), and
+  the list sits on a 60% band-color backing. Reason: the old wash was
   lightest at the right edge, behind the list, and its muted gray fell to
-  about 4.1:1 over light pictures. Tried first: a straight band of light
-  (read as a stripe, the picture too sharp), then a smaller, darker
-  spotlight blurred 6px (too dark and too blurry). Picked 2026-12-11 from
-  rendered options. Bands without an index keep the old wash.
+  about 4.1:1 over light pictures; a spotlight alone either stayed dark or
+  let light into the list and the description. With the backing the list
+  holds 4.7:1 or more over every exhibition's picture, and the text column
+  5.3:1. Tried first: a straight band of light (read as a stripe), a
+  smaller spotlight blurred 6px (too dark and blurry), a wider one with a
+  straight fade (an edge showed, and the description fell to 3.6:1), and a
+  ramp darkening the wash before the list (it blacked out the margin on
+  wide screens). No backdrop blur on the backing: nearly invisible over
+  the blurred picture, and redrawn on every frame of each crossfade.
+  Picked 2026-12-11 from rendered options. Bands without an index keep the
+  old wash.
 
 - **Captions keep the transcript's word order.** Timing may move, words never
   do (`docs/read-along-captions.md`).

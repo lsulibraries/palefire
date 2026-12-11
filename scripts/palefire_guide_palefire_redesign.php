@@ -2152,6 +2152,13 @@ HTML),
 <li>[design] The closed drawers of Yours to Explore on Special Collections are now a numbered index: each collection’s name large, its figure set from the right with a word over it (more than, over, exactly) instead of a plus sign, and its unit under it. Beside them on wide screens, a gallery of the collections’ photos drifts slowly upward in three strands, gray at rest; pointing at a collection brings its own photos in, in color. The gallery steps aside while a drawer is open, runs only while it is on screen, has a pause button, and stays still with reduced motion. The open drawers are unchanged.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A brighter room around the cover', <<<'HTML'
+<ul>
+<li>[design] Where a list stands beside an exhibition’s cover, the light around the cover is brighter and fades out gradually, with no edge where it ends.</li>
+<li>[design] The list sits on a soft panel of the band’s color, so it reads clearly whatever the picture behind it.</li>
+<li>[accessibility] The light no longer reaches the description and figures beside the cover, which had dropped below the contrast standard over some pictures; the description, figures and list now keep their contrast over every exhibition’s picture.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
