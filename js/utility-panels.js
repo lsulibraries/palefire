@@ -13,7 +13,8 @@
  * - Ask Us: docked on the right, not modal, so a chat goes on while the
  *   page is read, scrolled or visited (Swup keeps it); only its × or
  *   Escape closes it. The others open beside it, not over it.
- * Hours, Accounts and Settings lay a blurred veil over the page (initVeil);
+ * Hours, Accounts, Settings and Ask Us lay a blurred veil over the page
+ * (initVeil);
  * Settings lifts it while its options are pointed at. Ask Us can be
  * minimized to a button at the foot of the screen (initAskMinimize).
  * Ctrl+K (⌘K) opens Search on pages without the Index's own field.
@@ -609,9 +610,9 @@
     panelInstance(panel).show(trigger);
   }
 
-  // A veil over the page while Hours, Accounts or Settings is open from lg
-  // up: a light wash and a blur (_utility-panels.scss), under Ask Us, and
-  // never in the way (pointer-events: none), so a click on the page still
+  // A veil over the page while Hours, Accounts, Settings or Ask Us is open
+  // from lg up: a light wash and a blur (_utility-panels.scss), under the
+  // panels, and never in the way (pointer-events: none), so a click on the page still
   // lands and closes the panel. Settings lifts it while one of its options
   // is pointed at or keyboard-focused, so the page shows plainly as the
   // choice is made.
@@ -621,15 +622,18 @@
     veil.setAttribute('aria-hidden', 'true');
     document.body.append(veil);
     const veiled = (except) => [...document.querySelectorAll('[data-pf-panel].show')]
-      .some((open) => open !== except && LIGHT.includes(open.dataset.pfPanel));
+      .some((open) => open !== except && MODELESS.includes(open.dataset.pfPanel));
     document.addEventListener('show.bs.offcanvas', (event) => {
       const instance = window.bootstrap && window.bootstrap.Offcanvas.getInstance(event.target);
-      if (LIGHT.includes(event.target.dataset.pfPanel) && instance && instance.pfModeless && !event.defaultPrevented) {
+      if (MODELESS.includes(event.target.dataset.pfPanel) && instance && instance.pfModeless && !event.defaultPrevented) {
         ROOT.classList.add('pf-veiled');
       }
     });
     document.addEventListener('hide.bs.offcanvas', (event) => {
-      if (LIGHT.includes(event.target.dataset.pfPanel) && !veiled(event.target)) {
+      if (event.target.dataset.pfPanel === 'settings') {
+        ROOT.classList.remove('pf-veil-lifted');
+      }
+      if (MODELESS.includes(event.target.dataset.pfPanel) && !veiled(event.target)) {
         ROOT.classList.remove('pf-veiled', 'pf-veil-lifted');
       }
     });

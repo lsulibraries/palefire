@@ -2201,6 +2201,7 @@ HTML),
   $text('Fri Dec 11: One soft backdrop behind every panel', <<<'HTML'
 <ul>
 <li>[design] Search, Hours, Accounts and Settings now soften the page behind them the same way: a light wash and the same blur, with the header kept sharp. Search had been darker and more blurred than the others.</li>
+<li>[design] Ask Us softens the page behind it too, so every panel looks the same when open.</li>
 </ul>
 HTML),
 ]);

@@ -612,7 +612,7 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
 // - Hours, Accounts, Settings: a panel under its icon, no backdrop (the
 //   page stays in view; Settings' colors show as they are picked).
 // - Ask Us: docked on the right from the bar to the foot of the screen, no
-//   backdrop, above the wash and blur behind the other panels.
+//   backdrop, over the same wash and blur as the other panels.
 // Each fades in and moves a few pixels; reduced motion keeps the fade
 // short and drops the movement (Bootstrap's own rule, html.pf-a11y-motion).
 // Below lg nothing changes: drawers from the left, pages inside the menu.
@@ -809,9 +809,9 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
     opacity: 1;
   }
 
-  // The veil under Hours, Accounts and Settings (initVeil), the same look as
-  // Search's backdrop: over the page but under the header (its icon stays
-  // sharp over the panel it opened), Ask Us and the panels. It never takes
+  // The veil under Hours, Accounts, Settings and Ask Us (initVeil), the same
+  // look as Search's backdrop: over the page but under the header (its icon
+  // stays sharp over the panel it opened) and the panels. It never takes
   // the pointer. Settings lifts it while an option is pointed at
   // (.pf-veil-lifted), so the page shows plainly.
   .pf-panel-veil {

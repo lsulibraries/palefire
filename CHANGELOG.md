@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Collections cabinet gallery: a click opened a photo from another collection, because the gallery's hidden layers (opacity 0) lay over the one shown and took the pointer. Layers not shown now have `pointer-events: none`, so the photo clicked is the one that opens.
+
 - **2026-12-11:** Collections cabinet (Yours to Explore, /v2/special): the gallery beside the closed rows ends at the section's margin instead of bleeding to the screen's edge, which broke the page's margins. To keep its photos a good size there it takes 7 of 16 columns (was 5), the rows are 10rem tall from 64rem (the name in 5 columns, the figure in 2, set from the right), and a fourth strand comes in once the gallery is 32rem wide (the section at its full 1280px), each strand near 8rem. Its photos open on the exhibitions' stage (`js/guide-gallery.js`, now with `Drupal.palefireGuideGallery.open()`) at their place among their drawer's photos, with title, caption and source; the drift holds under the pointer and while the viewer is open. Each open drawer has View the photos beside its page link, the keyboard's way to the same pictures, since the gallery stays hidden from screen readers. Closing on a photo whose link is hidden puts focus back on that button.
 
 - **2026-12-11:** Combined Search: Copy link to this item takes Full record in the catalog's outlined look, with a copy glyph (two sheets; a share glyph where it opens the share sheet) where that has its arrow, so the two read as a pair. `shareButton()` takes an `icon` function; its labels then share a cell of their own (`.pf-index-list__share-label`). Hidden in print.
