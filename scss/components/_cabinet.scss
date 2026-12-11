@@ -168,7 +168,7 @@
   transition: color $pf-hover-out ease, translate .6s var(--pf-cabinet-ease);
 }
 
-.pf-cabinet__row:hover .pf-cabinet__name,
+.pf-cabinet__row:is(:hover, .is-current) .pf-cabinet__name,
 .pf-cabinet__drawer[open] .pf-cabinet__name {
   color: var(--pf-cabinet-accent);
   transition: none;
@@ -176,20 +176,22 @@
 
 // Pointing at a closed row: its name steps in a little, and the other
 // closed rows' names fall back to the muted color, so the index reads as
-// one choice at a time.
+// one choice at a time. The row whose photos the gallery is showing
+// (.is-current, js/cabinet.js) keeps this look while the pointer is on the
+// gallery, so it still says which collection is being browsed.
 @media (hover: hover) {
-  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:hover .pf-cabinet__name { translate: .375rem 0; }
+  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:is(:hover, .is-current) .pf-cabinet__name { translate: .375rem 0; }
 
-  .pf-cabinet__drawers:has(> .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:hover) > .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:not(:hover) .pf-cabinet__name {
+  .pf-cabinet__drawers:has(> .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:is(:hover, .is-current)) > .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:not(:hover, .is-current) .pf-cabinet__name {
     color: var(--pf-cabinet-muted);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:hover .pf-cabinet__name { translate: none; }
+  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:is(:hover, .is-current) .pf-cabinet__name { translate: none; }
 }
 
-html.pf-a11y-motion .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:hover .pf-cabinet__name { translate: none; }
+html.pf-a11y-motion .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:is(:hover, .is-current) .pf-cabinet__name { translate: none; }
 
 // Open, the drawer is set as its section is (Yours to Explore's title and
 // Lede, .pf-section__title, .pf-section__lede), a step down: the name in
@@ -238,7 +240,7 @@ html.pf-a11y-motion .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:hover .pf
 .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__sign { grid-column: 16; }
 
 // The accent still comes at once on hover and open, as above.
-.pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row:hover .pf-cabinet__name,
+.pf-cabinet .pf-cabinet__drawer > .pf-cabinet__row:is(:hover, .is-current) .pf-cabinet__name,
 .pf-cabinet .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__name {
   transition: font-size .45s var(--pf-cabinet-ease, ease), line-height .45s var(--pf-cabinet-ease, ease);
 

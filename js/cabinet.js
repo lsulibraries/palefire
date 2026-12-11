@@ -465,14 +465,18 @@
             img.removeAttribute('data-pf-src');
           });
         };
+        const rows = Array.from(list.querySelectorAll(':scope > .pf-cabinet__drawer > .pf-cabinet__row[data-pf-layer]'));
         let current = null;
         const show = (n) => {
           const next = n === null ? rest : layers.find((layer) => layer.dataset.pfLayer === n) || rest;
           current = next === rest ? null : n;
+          // The row whose photos are showing keeps its hover look while the
+          // pointer is on the gallery, so it says which collection this is.
+          rows.forEach((row) => row.classList.toggle('is-current', current !== null && row.dataset.pfLayer === current));
           load(next);
           layers.forEach((layer) => layer.classList.toggle('is-on', layer === next));
         };
-        list.querySelectorAll(':scope > .pf-cabinet__drawer > .pf-cabinet__row[data-pf-layer]').forEach((row) => {
+        rows.forEach((row) => {
           row.addEventListener('pointerenter', (event) => {
             if (event.pointerType !== 'touch') {
               show(row.dataset.pfLayer);
