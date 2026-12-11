@@ -2239,6 +2239,11 @@ $section('Next steps', [
 <li>Connect Alma when the sandbox is ready.</li>
 </ol>
 HTML),
+  $text('Fri Dec 11: Gallery strands pass each other', <<<'HTML'
+<ul>
+<li>[design] In the Yours to Explore gallery, every other strand of photos now drifts down while its neighbors drift up, a little slower, so the strands read as separate slides. Hovering, the pause button, the photo viewer and reduced motion still stop them all.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

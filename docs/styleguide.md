@@ -201,6 +201,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Collections cabinet gallery: the even strands drift down against the odd ones (`animation-direction: reverse`, 140s and 130s), a little slower than the strands going up.
 - **2026-12-11:** Instagram report table header: sticky from a 56rem container at `top: calc(var(--pf-header-h) + 3.3125rem)`, under `.pf-ig__dock-bar`; page-color cells, `inset 0 -1px 0` hairline shadow for the rule, charted header wash as a background image; the wrap drops `overflow-x: auto` there.
 - **2026-12-09:** Instagram report table: `.is-charted` on the chart figure's column, cells `color-mix(in srgb, accent 9%, transparent)` over the row wash, header text `--pf-ig-accent`; .3s fade between columns (none with reduced motion). The picked row's `th` takes `--pf-ig-strong`, like `.pf-ig__side-row.is-selected`.
 - **2026-12-09:** `.pf-guide--wide .pf-ig`: no max-width, so a report in a wide guide section runs the page column, flush with the guide head's rule.
