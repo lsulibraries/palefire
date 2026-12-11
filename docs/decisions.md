@@ -340,6 +340,8 @@ it) when it is reversed, and say what replaced it.
   life, from the post counts already kept (exports and the nightly pull).
   Meta’s per-day account totals would match Reach and Views, but Business
   Suite exports lack them and the history would hang on a two-year API
-  backfill. They are chart-only: the table stays at six columns or fewer so
-  it fits at 1024 with its sticky header. Link clicks are hidden, not
-  dropped (`InstagramStats::HIDDEN`): exports only, so mostly partial.
+  backfill. They stand with the other figures, in the big numbers and the
+  table; profile visits are hidden to make room, so the table stays at
+  eight columns and fits at 1024 with its sticky header. Hidden figures
+  (`InstagramStats::HIDDEN`: profile visits, link clicks) are still kept;
+  link clicks came from exports only, so were mostly partial.

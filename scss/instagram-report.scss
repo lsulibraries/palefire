@@ -158,25 +158,6 @@ html.pf-reading-dark .pf-ig {
   }
 }
 
-// The post figures (likes, shares, saves) in the chart's switch: one set,
-// so they wrap together, after a hairline.
-.pf-ig__switch-set {
-  position: relative;
-  display: flex;
-  gap: 0 1.25rem;
-  margin-inline-start: .25rem;
-  padding-inline-start: 1.5rem;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset-block: .85rem;
-    inset-inline-start: 0;
-    width: 1px;
-    background: var(--pf-ig-rule);
-  }
-}
-
 // The period's figures ------------------------------------------------------
 
 .pf-ig__period {
@@ -210,12 +191,14 @@ html.pf-reading-dark .pf-ig {
   gap: 0 1.5rem;
   margin: 0;
 
-  @container pf-ig (min-width: 36rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  // Seven figures: four and three, then one row once each has room for
+  // its number and its change line.
+  @container pf-ig (min-width: 40rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  @container pf-ig (min-width: 52rem) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  @container pf-ig (min-width: 68rem) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 

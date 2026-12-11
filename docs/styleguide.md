@@ -202,6 +202,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Instagram report: `.pf-ig__switch-set` is gone; the post figures are ordinary tabs, figures and columns. `.pf-ig__figures` lays out seven: 2 columns, 4 from a 40rem container, 7 from 68rem.
 - **2026-12-11:** `.pf-viewer__kicker` ("Exhibition text"): an h3 at the top of the object view's body when a picture and its label are above and text leads; `%pf-exhibit-kicker`, `margin-bottom: -0.5rem` (0.75rem to the text). Not in reading view, over a clip or a biography card.
 - **2026-12-11:** Essay set: one strip for all; every page of a book is a stop (`.pf-exhibit-set__page`, `.is-first`, `.is-last`), with a `$pf-hairline` bracket over a book's pages (`::before`, 0.375rem ticks at the ends, across the `--pf-set-gap` between); the list has 0.625rem top padding for it. `.pf-exhibit-pages` and `__status` (the "Page 1 of 3" turner) removed; `.pf-exhibit-pages__step` stays as the strip's arrows. Phone tabs `flex: 1 0 4.5rem`, so a long book scrolls.
 - **2026-12-11:** Essay set: a lone book with turned pages is a set of its pages (`pages` in `fillObject()`, names from each page's own caption, else "Page n"); `.pf-viewer__media:has(> .pf-viewer__frame.is-zoomed) > .pf-exhibit-set, > .pf-exhibit-pages` hidden (opacity .3s, then visibility); `.pf-exhibit-set__pick` 6.5rem (was 5.5rem), `__name` `overflow-wrap: break-word` (was anywhere).

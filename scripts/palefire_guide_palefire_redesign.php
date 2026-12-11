@@ -2133,6 +2133,11 @@ HTML),
 <li>[design] Happening at Hill: the large day number now uses the same lettering as every other big figure on the Special Collections page, so it no longer looks borrowed from another site. Beside it, behind a thin rule, the weekday sits over the month, most specific first, in white and gray, so gold marks only the number.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Likes, shares and saves up top', <<<'HTML'
+<ul>
+<li>[design] On Instagram Statistics, likes, shares and saves now stand with the other figures: in the big numbers, in the table and in the chart’s switch, after interactions. Profile visits are no longer shown, to make room; they are still kept.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [

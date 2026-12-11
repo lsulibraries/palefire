@@ -48,17 +48,23 @@ final class InstagramStats {
   ];
 
   /**
-   * Figures still read and kept but left off the page. Link clicks come
-   * only from Business Suite's exports, a few times a year, so they were
-   * mostly partial; listed here they stay in State, ready to show again.
+   * Figures still read and kept but left off the page, to make room for
+   * likes, shares and saves. Link clicks come only from Business Suite's
+   * exports, a few times a year, so they were mostly partial. Listed here
+   * they stay in State, ready to show again.
    */
-  public const HIDDEN = ['link_clicks'];
+  public const HIDDEN = ['visits', 'link_clicks'];
+
+  /**
+   * The shown figures' order on the page: a post figure after the
+   * interactions it is part of, follows last.
+   */
+  private const ORDER = ['reach', 'views', 'interactions', 'likes', 'shares', 'saves', 'follows'];
 
   /**
    * Figures added up from the posts kept, as key => [label, what it is],
    * each under the month its post went out, for the post's whole life so
-   * far. Stories have none. The chart and the pinned bar offer them after
-   * the account's figures; the big numbers and the table keep to those.
+   * far. Stories have none. Shown like the account's figures, in ORDER.
    */
   public const POST_METRICS = [
     'likes' => ['Likes', 'Likes on the posts that went out in the period, over each post’s life so far.'],
@@ -285,6 +291,7 @@ final class InstagramStats {
         'post' => TRUE,
       ];
     }
+    usort($metrics, fn (array $a, array $b): int => self::place($a['key']) <=> self::place($b['key']));
 
     return [
       'metrics' => $metrics,
@@ -401,6 +408,14 @@ final class InstagramStats {
     }
     unset($period);
     return array_values($periods);
+  }
+
+  /**
+   * A figure's place in ORDER; any other after them.
+   */
+  private static function place(string $key): int {
+    $at = array_search($key, self::ORDER, TRUE);
+    return $at === FALSE ? count(self::ORDER) : $at;
   }
 
   /**

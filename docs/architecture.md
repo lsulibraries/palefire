@@ -121,9 +121,9 @@ different day (reach and profile visits 2024-12-08, link clicks 2025-01-13,
 views and interactions 2025-08-22, follows 2025-12-03). Business Suite exports
 cap per-post data at one year per file, and its card CSVs are UTF-16 with a
 `sep=,` first line. Link clicks come from exports only: the API counts about
-ten times what Business Suite shows. They are kept but not shown
-(`InstagramStats::HIDDEN`). Likes, shares and saves in the chart are summed
-from the kept posts by the month each went out (`POST_METRICS`).
+ten times what Business Suite shows. They and profile visits are kept but not
+shown (`InstagramStats::HIDDEN`). Likes, shares and saves are summed from the
+kept posts by the month each went out (`POST_METRICS`), shown in `ORDER`.
 
 ## Scripts (`scripts/`)
 

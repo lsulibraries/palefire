@@ -85,13 +85,12 @@ $sections = [
 <li><strong>Reach</strong>: accounts that saw a post, story or reel. Meta counts each day on its own and the figures here add the days up, so someone who saw the library’s posts on three days in a month counts three times. Meta’s own monthly reach, which counts each account once, is lower.</li>
 <li><strong>Views</strong>: times posts, stories and reels were played or shown, counting repeat views.</li>
 <li><strong>Interactions</strong>: likes, comments, shares, saves and replies.</li>
-<li><strong>Profile visits</strong>: times someone opened the library’s profile.</li>
+<li><strong>Likes</strong>, <strong>Shares</strong> and <strong>Saves</strong>: added up from the posts that went out in each month, for each post’s whole life so far, so a post’s later saves still count under the month it went out. Stories are not counted.</li>
 <li><strong>Follows</strong>: new followers. People who stopped following are not taken away.</li>
-<li><strong>Likes</strong>, <strong>Shares</strong> and <strong>Saves</strong>, in the chart only: added up from the posts that went out in each month, for each post’s whole life so far, so a post’s later saves still count under the month it went out. Stories are not counted.</li>
 </ul>
 HTML],
       ['Where the figures come from', <<<'HTML'
-<p>Meta Business Suite, Insights, for the @lsulibraries account. Meta keeps about two years of figures and began keeping each one on a different day: reach and profile visits from December 2024, views and interactions from August 2025, and follows from December 2025. A figure has no bar before its first day, and a month it only partly covers is drawn lighter and marked as partial, as is the month under way.</p>
+<p>Meta Business Suite, Insights, for the @lsulibraries account. Meta keeps about two years of figures and began keeping each one on a different day: reach from December 2024, views and interactions from August 2025, and follows from December 2025. A figure has no bar before its first day, and a month it only partly covers is drawn lighter and marked as partial, as is the month under way.</p>
 <p>Two years of history came from Business Suite’s exports. Since December 9, 2026, the site reads the last week of figures and the recent posts’ counts from Meta each night, so the history keeps growing past what Meta keeps. Meta revises its newest days for a day or two, and each night’s read replaces them.</p>
 <p>A post’s counts are for its whole life so far, not only the month it was posted in, so older posts have had longer to gather views. Posts are ranked by views, or by reach for the few without them. Stories are not listed.</p>
 HTML],

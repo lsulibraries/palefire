@@ -116,9 +116,7 @@
     data.metrics.forEach((m) => {
       labels[m.key] = m;
     });
-    // The table's figures: the account's (the post figures are the chart's
-    // only), and each figure's name in the chart.
-    const account = data.metrics.filter((m) => !m.post);
+    // Each figure's name in the chart ("Likes on posts").
     const title = (key) => labels[key].title || labels[key].label;
 
     const periods = () => data.grains[state.grain];
@@ -295,7 +293,7 @@
         pick.setAttribute('aria-pressed', String(p.key === state.selected));
         th.append(pick);
         tr.append(th);
-        account.forEach((m) => {
+        data.metrics.forEach((m) => {
           const v = p.values[m.key];
           const td = el('td', p.partial[m.key] ? 'is-partial' : '', v === null ? '–' : number(v));
           if (p.partial[m.key]) {
@@ -431,9 +429,7 @@
 
     // The chart's figure's column in the table: its header and cells.
     function markColumn() {
-      // None while the chart shows a post figure, which has no column.
-      const found = account.findIndex((m) => m.key === state.metric);
-      const index = found === -1 ? -1 : found + 1;
+      const index = data.metrics.findIndex((m) => m.key === state.metric) + 1;
       root.querySelectorAll('.pf-ig__table tr').forEach((tr) => {
         [...tr.children].forEach((cell, i) => cell.classList.toggle('is-charted', i === index));
       });
@@ -631,17 +627,11 @@
       const label = el('label', 'pf-ig__dock-pick');
       const said = el('span', 'visually-hidden', Drupal.t('Figure in the chart'));
       const pick = el('select', 'form-select form-select-sm');
-      // The post figures in their own group, as in the switch.
-      const onPosts = el('optgroup');
-      onPosts.label = Drupal.t('On posts');
       data.metrics.forEach((m) => {
         const option = el('option', '', m.label);
         option.value = m.key;
-        (m.post ? onPosts : pick).append(option);
+        pick.append(option);
       });
-      if (onPosts.children.length) {
-        pick.append(onPosts);
-      }
       pick.addEventListener('change', () => {
         const source = metricSwitch.querySelector('[data-metric="' + pick.value + '"]');
         if (source) {
