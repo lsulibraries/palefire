@@ -2104,6 +2104,11 @@ HTML),
 <li>[accessibility] Where a list of exhibitions or fellows stands beside the cover, the shown one’s picture behind the band is lit behind the cover only. Behind the list it is dimmed again as behind the text, so the list’s gray names and years keep their contrast over a light picture; before, the brightest part of the picture fell right behind the list.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Steadier photos as a drawer opens', <<<'HTML'
+<ul>
+<li>[fix] Opening a drawer in Yours to Explore on Special Collections no longer makes the photos behind its row jump: they used to shrink to the open row’s height and shift along in the first frame, and if the pointer had drawn them slightly closer they spilled past the row’s edges while fading. They now keep their size and place, held inside the row, and fade where they are.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

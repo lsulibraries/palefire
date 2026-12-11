@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Collections cabinet: `.pf-cabinet__reel` keeps the closed row's height (`inset: 0 0 auto; height: max(100%, 8rem)`) and `.pf-cabinet__row` always clips, so opening a drawer fades the reel in place instead of shrinking it or letting the hover zoom spill out.
 - **2026-12-10:** Exhibitions band from lg: `.pf-showcase__progress` `position: relative; z-index: 1`, above `.pf-showcase__summaries` (whose cell spans its row), so the shown label's `.pf-showcase__shown-link` takes the pointer.
 - **2026-12-10:** Collections cabinet memory chart: no hover band on `.pf-cabinet__year` and no `.is-on` band under `.is-scrub`; the even-row stripe (3.5% currentColor) stays throughout.
 - **2026-12-10:** Exhibitions band, `data-pf-showcase-grow` (tile showcases): from lg the stage's `min-height` is raised until the canvas (`100cqh` less room and foot) ends with the whole index; capped at min(85vh, 1.6x the canvas), past which the index folds with `.pf-showcase__more` as before. The canvas width stays `min(h * .75, 50cqi)`, so a grown canvas may crop taller than 3:4.
