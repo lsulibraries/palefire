@@ -40,10 +40,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid $pf-hairline;
 }
 
-.pf-cabinet__menu-item { border-top: 1px solid $pf-hairline; }
+// A rule between the rows, none above the first or under the last.
+.pf-cabinet__menu-item + .pf-cabinet__menu-item { border-top: 1px solid $pf-hairline; }
 
 .pf-cabinet__link {
   display: grid;
@@ -92,7 +92,7 @@
 
 @container pf-cabinet (width >= 64rem) {
   .pf-cabinet__menu { display: none; }
-  .pf-cabinet__drawers { display: block; border-bottom: 1px solid $pf-hairline; }
+  .pf-cabinet__drawers { display: block; }
 }
 
 // Wide: the drawers -----------------------------------------------------------
@@ -104,6 +104,9 @@
   border: 0;
   border-top: 1px solid $pf-hairline;
   border-radius: 0;
+
+  // No rule above the first row: the list starts clean under the intro.
+  &:first-child { border-top: 0; }
 
   &::details-content {
     block-size: 0;
@@ -482,19 +485,10 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
   .pf-cabinet__strand:nth-child(4) { display: flex; }
 }
 
-.pf-cabinet__layer.is-rest img { filter: grayscale(1) brightness(.62); }
-
-// A photo opens in the viewer (js/cabinet.js): under the pointer it comes
-// up in full color, and the drift holds so it stays where it was aimed at.
-.pf-cabinet__strand img {
-  cursor: zoom-in;
-  transition: filter .5s ease;
-}
-
-.pf-cabinet__layer.is-rest img:hover {
-  filter: none;
-  transition-duration: $pf-hover-in;
-}
+// The photos are in full color at rest. A photo opens in the viewer
+// (js/cabinet.js), and the drift holds under the pointer so a photo stays
+// where it was aimed at.
+.pf-cabinet__strand img { cursor: zoom-in; }
 
 .pf-cabinet__gallery.is-moving:not(:hover) .pf-cabinet__strand { animation-play-state: running; }
 

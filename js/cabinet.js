@@ -75,6 +75,23 @@
         });
       });
 
+      // Each row is numbered under its section: 4.1, 4.2 ... where the
+      // section's own number (04, in the rule above its heading) is 4.
+      once('pf-cabinet-numbers', '.pf-cabinet', context).forEach((cabinet) => {
+        const rule = Array.from(document.querySelectorAll('.pf-index-rule__num'))
+          .filter((num) => num.compareDocumentPosition(cabinet) & Node.DOCUMENT_POSITION_FOLLOWING)
+          .pop();
+        const section = rule ? parseInt(rule.textContent, 10) : 0;
+        if (!section) {
+          return;
+        }
+        ['.pf-cabinet__menu-item .pf-cabinet__no', '.pf-cabinet__drawer > .pf-cabinet__row > .pf-cabinet__no'].forEach((selector) => {
+          cabinet.querySelectorAll(selector).forEach((no, i) => {
+            no.textContent = section + '.' + (i + 1);
+          });
+        });
+      });
+
       once('pf-cabinet-bar', '.pf-cabinet', context).forEach((cabinet) => {
         const bar = document.querySelector('.pf-landing__bar');
         const list = bar ? bar.querySelector('.breadcrumb') : null;
