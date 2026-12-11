@@ -106,7 +106,7 @@
       {% set c = data.compare %}
       <div class="pf-ig__table-wrap pf-igi__compare" tabindex="0" role="region" aria-labelledby="{{ uid }}-compare">
         <table class="pf-ig__table">
-          <caption id="{{ uid }}-compare" class="pf-ig__table-title">{{ 'A day, on average: since @event (@day, @n days) and before'|t({ '@event': c.event|lower, '@day': c.when, '@n': c.days }) }}</caption>
+          <caption id="{{ uid }}-compare" class="pf-ig__table-title">{{ 'A day, on average: since @event (@day, @n days) and before'|t({ '@event': c.event, '@day': c.when, '@n': c.days }) }}</caption>
           <thead>
             <tr>
               <th scope="col">{{ 'Figure'|t }}</th>

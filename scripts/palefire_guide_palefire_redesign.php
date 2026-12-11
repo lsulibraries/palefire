@@ -2144,6 +2144,11 @@ HTML),
 <li>[feature] Instagram Statistics has a new Insights section: every figure week by week, with the committee forming on Sep 15 and the Nov 22 viral post marked on the timeline, the views of the posts since Sep 15 against all of 2025’s, and a day’s average since against the days before and the same days a year earlier. It updates each night with the rest of the figures, and a new event is one dated line in the section.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: The committee by name', <<<'HTML'
+<ul>
+<li>[content] The Insights timeline on Instagram Statistics now names its first marker: Social Media Committee formed, Sep 15, 2026.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [

@@ -87,7 +87,7 @@ $sections = [
       [NULL, <<<'HTML'
 <p>[instagram-insights]</p>
 <ul>
-<li><time datetime="2026-09-15">Sep 15, 2026</time>: Committee formed</li>
+<li><time datetime="2026-09-15">Sep 15, 2026</time>: Social Media Committee formed</li>
 <li><time datetime="2026-11-22">Nov 22, 2026</time>: The Robert Pattinson post goes viral</li>
 </ul>
 <p>The Nov 22 post reached far past anything the account had posted before. Instagram likely shows @lsulibraries in more feeds since, so the posts after it may owe some of their views to it, and the most viewed post is not always the one that did the most.</p>

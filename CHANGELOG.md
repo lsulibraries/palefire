@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Exhibition object view: the entry's own text under a picture's label is headed "Exhibition text" (`h3.pf-viewer__kicker`, the label's mono style), because a set's label changes with each picture while the text stays, and read as the picture's. Strip names drop a shared opening of two or more words ("Gas stations", "Esso stations" for three of Horatio Thompson's), and names that would still repeat are numbered.
+
 - **2026-12-11:** Exhibition object view: one strip for everything. Every page of every book in an entry is a thumbnail of its own, and a hairline bracket over the strip joins a book's pages; the "Page 1 of 3" turner under the picture is gone (`pageControls()` removed), because a book in a set had both. A book's first page carries the book's name among other items; the transcription still follows the page.
 
 - **2026-12-11:** Exhibition object view: a book on its own now shows its pages in the strip (a thumbnail each, named by the page's caption or "Page 1"), where it had only "Page 1 of 3", so every page is in view at once; a manuscript's transcription still follows the page. Zoomed in, the strip and page turner fade away so they no longer sit on the picture. Strip names use a caption's bold line or quoted title ("Horticulture for the South"), not a cut at its first stop, and thumbnails are 6.5rem so a 12-letter word fits a line.
