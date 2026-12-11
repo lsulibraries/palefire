@@ -2295,6 +2295,12 @@ HTML),
 <li>[fix] Names under the thumbnails read whole: a document by its quoted title (“Horticulture for the South”), and long words no longer break in the middle.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: One strip for every page', <<<'HTML'
+<ul>
+<li>[design] The picture viewer has one way through an entry: the strip. Every page of every book has its own thumbnail, and a fine bracket over the strip groups the pages of one book, so the separate Page 1 of 3 buttons are gone.</li>
+<li>[design] A book’s first page is named for the book (“Horticulture for the South”), its other pages by number, and a manuscript’s transcription still follows the page shown.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

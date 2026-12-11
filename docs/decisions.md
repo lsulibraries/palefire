@@ -210,6 +210,10 @@ it) when it is reversed, and say what replaced it.
 
 ## Exhibitions
 
+- **2026-12-11: one strip, no page turner.** In the object view every page
+  of every book is a stop on the strip, with a hairline bracket over a
+  book's pages; the "Page 1 of 3" turner under the picture is retired, as
+  a book in a set had both. An aligned pair is still a comparison.
 - **2026-12-11: texts hang with the pictures they discuss.** The pairing
   audit (`docs/exhibition-pairing-audit/`) found essays and their pictures
   hung as separate entries. `scripts/palefire_exhibit_pairings.php` applies

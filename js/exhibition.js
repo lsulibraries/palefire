@@ -2079,8 +2079,8 @@
   }
 
   // The entry's first figure (or image group): its images and its caption.
-  // An aligned group of two is compared; any other group, its pages are
-  // turned (fillObject()).
+  // An aligned group of two is compared; any other group's pages are a
+  // set (fillObject()).
   function entryMedia(entry) {
     const block = entry.querySelector('.pf-exhibit-group, .pf-exhibit-figure');
     if (!block) {
@@ -2192,6 +2192,16 @@
       name.className = 'pf-exhibit-set__name';
       name.textContent = names[i];
       pick.append(thumb, name);
+      if (item.book) {
+        // A book's pages, side by side: a hairline bracket over them.
+        li.classList.add('pf-exhibit-set__page');
+        li.classList.toggle('is-first', item.page === 0);
+        li.classList.toggle('is-last', item.page === item.pages - 1);
+        const where = document.createElement('span');
+        where.className = 'visually-hidden';
+        where.textContent = ', ' + Drupal.t('page @n of @total', { '@n': item.page + 1, '@total': item.pages });
+        pick.append(where);
+      }
       pick.addEventListener('click', () => onPick(i, pick));
       li.append(pick);
       list.append(li);
@@ -2202,6 +2212,12 @@
     status.setAttribute('aria-live', 'polite');
     strip.append(prev, list, next, status);
     return { el: strip, picks: picks, prev: prev, next: next, status: status };
+  }
+
+  // Two stops of the strip that are the same item: the same one, or pages
+  // of one book (a name in the text stays lit as its pages turn).
+  function sameItem(items, a, b) {
+    return a === b || (!!items[a] && !!items[b] && !!items[a].book && items[a].book === items[b].book);
   }
 
   // aria-current="true" on the shown item's pick and mentions (an empty
@@ -2231,7 +2247,7 @@
     };
     const was = {};
     items.forEach((item, i) => {
-      (item.block.dataset.pfWas || '').split(/\s+/).filter(Boolean).forEach((anchor) => {
+      ((item.book ? (item.page === 0 ? item.book.block : null) : item.block)?.dataset.pfWas || '').split(/\s+/).filter(Boolean).forEach((anchor) => {
         was[anchor] = i;
       });
     });
@@ -2306,81 +2322,6 @@
     return img;
   }
 
-  // A manuscript's pages, one at a time in the frame, with Previous page /
-  // Next page under them (the viewer's own arrows and keys still step
-  // through the wall). Each turn crossfades and leaves any zoom; shown: the
-  // tile's loaded image, for the first page; onTurn(index), if given, is
-  // told of each turn.
-  function pageControls(view, frame, links, shown, onTurn) {
-    const n = links.length;
-    const control = document.createElement('div');
-    control.className = 'pf-exhibit-pages';
-    control.setAttribute('role', 'group');
-    control.setAttribute('aria-label', Drupal.t('Pages'));
-    const button = (label, path) => {
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'pf-exhibit-pages__step';
-      el.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
-      const text = document.createElement('span');
-      text.className = 'visually-hidden';
-      text.textContent = label;
-      el.append(text);
-      return el;
-    };
-    const prev = button(Drupal.t('Previous page'), 'M10 3.5 5.5 8l4.5 4.5');
-    const next = button(Drupal.t('Next page'), 'M6 3.5 10.5 8 6 12.5');
-    const status = document.createElement('p');
-    status.className = 'pf-exhibit-pages__status';
-    status.setAttribute('aria-live', 'polite');
-    control.append(prev, status, next);
-
-    let index = -1;
-    const turn = (to) => {
-      if (to < 0 || to >= n || to === index) {
-        return;
-      }
-      const first = index < 0;
-      index = to;
-      const img = mediaImg(links[to], 'pf-viewer__img pf-viewer__zoomable', to === 0 ? shown : null);
-      img.dataset.full = links[to].href;
-      frame.classList.remove('is-zoomed');
-      view.zoom.setAttribute('aria-pressed', 'false');
-      if (first) {
-        frame.append(img);
-      }
-      else {
-        frame.querySelectorAll('.pf-viewer__img:not(.is-leaving)').forEach((old) => {
-          old.classList.add('is-leaving');
-          window.setTimeout(() => old.remove(), 600);
-        });
-        img.classList.add('is-entering');
-        frame.append(img);
-        // Its hidden style read first, so the opacity transitions.
-        window.getComputedStyle(img).opacity;
-        img.classList.remove('is-entering');
-        markPage(view, to, n, true);
-      }
-      status.textContent = Drupal.t('Page @n of @total', { '@n': to + 1, '@total': n });
-      prev.disabled = to === 0;
-      next.disabled = to === n - 1;
-      if (onTurn) {
-        onTurn(to);
-      }
-      // The next page's stage size, ready for the next turn.
-      const after = links[to + 1] && linkImg(links[to + 1]);
-      if (after && after.getAttribute('srcset')) {
-        const ahead = new Image();
-        ahead.sizes = '(min-width: 62rem) 62vw, 100vw';
-        ahead.srcset = after.getAttribute('srcset');
-      }
-    };
-    prev.addEventListener('click', () => turn(index - 1));
-    next.addEventListener('click', () => turn(index + 1));
-    turn(0);
-    return [frame, control];
-  }
-
   // The transcription follows the page: its last headings, one per page,
   // the shown page's marked and, on a turn (scroll), brought to the top of
   // the panel under its pinned row. It glides only within a screen: a page
@@ -2419,46 +2360,44 @@
     const shown = tile.querySelectorAll('.pf-exhibit-wall__img');
     // Two or more figures or books in the entry: a set (entryItems()).
     let items = entryItems(entry);
-    // A book on its own whose pages turn (any but an aligned pair): its
-    // pages are the set, a thumbnail each in the strip, so every page can
-    // be seen and reached at once.
-    const pages = items.length === 1 && (items[0].links.length > 2 || (items[0].links.length === 2 && !items[0].links[0].dataset.pfAlign));
-    if (pages) {
-      const book = items[0];
-      items = book.links.map((link) => {
+    // One strip for it all: two or more items, or a book on its own whose
+    // pages turn (any but an aligned pair), and every page of every book
+    // is a stop of its own; a hairline bracket over the strip joins a
+    // book's pages (setStrip()). A page shows the book's caption, else its
+    // own.
+    const turns = (item) => item.links.length > 2 || (item.links.length === 2 && !item.links[0].dataset.pfAlign);
+    const pages = items.length === 1 && turns(items[0]);
+    if (items.length > 1 || pages) {
+      items = items.flatMap((item) => (item.links.length === 1 ? [item] : item.links.map((link, p) => {
         const own = link.closest('figure').querySelector(':scope > figcaption');
-        return { block: link.closest('figure'), links: [link], caption: own || book.caption, own: own };
-      });
+        return { block: link.closest('figure'), links: [link], caption: item.caption || own, own: own, book: item, page: p, pages: item.links.length };
+      })));
     }
     const set = items.length > 1;
     let setShow = null;
     let names = [];
 
-    // The image, or the first two as a comparison: a pair is compared only
-    // when its first image is aligned over the second (Audubon's drawing
-    // over its proof); any other pair (a title page and a plate) is turned
-    // like a manuscript's pages.
+    // The image, or the two as a comparison when the first is aligned over
+    // the second (Audubon's drawing over its proof); any other group's
+    // pages are a set, above.
     const frame = document.createElement('div');
     frame.className = 'pf-viewer__frame';
-    const turned = !set && (media.links.length > 2 || (media.links.length === 2 && !media.links[0].dataset.pfAlign));
-    // Turned pages without a caption for the group: the label under the
-    // image is the shown page's own caption (Occult's "Title page.").
-    const pageLabel = (to) => {
-      if (media.caption) {
-        return;
-      }
-      setLabel(view, media.links[to].closest('figure').querySelector(':scope > figcaption'));
-    };
     if (set) {
-      // One item at a time, its label beside it; a book's pages turn under
-      // it (pageControls()), its pages' own captions as they turn when the
-      // book has none of its own. The strip under them (setStrip()).
-      // A page is named by its own caption ("Title page"), else by its
-      // number; all by number when two would read the same.
-      names = pages ? items.map((item, i) => (item.own ? itemName({ caption: item.own, links: [] }, i) : '')) : items.map(itemName);
-      if (pages && (names.some((name) => !name || /^Picture \d/.test(name)) || new Set(names).size !== names.length)) {
-        names = items.map((item, i) => Drupal.t('Page @n', { '@n': i + 1 }));
-      }
+      // One stop at a time, its label beside it, the strip under it
+      // (setStrip()).
+      // A book's pages are named by their own captions ("Title page",
+      // "Page 718") when each has one of its own, else by number; among
+      // other things, its first page by the book itself.
+      const pageNames = new Map();
+      items.forEach((item) => {
+        if (!item.book || pageNames.has(item.book)) {
+          return;
+        }
+        const own = items.filter((page) => page.book === item.book).map((page, p) => (page.own ? itemName({ caption: page.own, links: [] }, p) : ''));
+        const byOwn = own.every((name) => name && !/^Picture \d/.test(name)) && new Set(own).size === own.length;
+        pageNames.set(item.book, own.map((name, p) => (p === 0 && !pages ? itemName(item.book, 0) : (byOwn ? name : Drupal.t('Page @n', { '@n': p + 1 })))));
+      });
+      names = items.map((item, i) => (item.book ? pageNames.get(item.book)[item.page] : itemName(item, i)));
       let now = -1;
       let strip = null;
       setShow = (i, from) => {
@@ -2471,36 +2410,23 @@
         const box = document.createElement('div');
         box.className = 'pf-viewer__frame';
         const tileImg = i === 0 ? shown[0] : null;
-        let parts;
-        if (item.links.length > 1) {
-          parts = pageControls(view, box, item.links, tileImg, (to) => {
-            if (!item.caption) {
-              setLabel(view, item.links[to].closest('figure').querySelector(':scope > figcaption'));
-            }
-          });
+        const shownImg = mediaImg(item.links[0], 'pf-viewer__img pf-viewer__zoomable', tileImg);
+        shownImg.dataset.full = item.links[0].href;
+        if (!first) {
+          shownImg.classList.add('is-entering');
         }
-        else {
-          const img = mediaImg(item.links[0], 'pf-viewer__img pf-viewer__zoomable', tileImg);
-          img.dataset.full = item.links[0].href;
-          if (!first) {
-            img.classList.add('is-entering');
-          }
-          box.append(img);
-          view.zoom.setAttribute('aria-pressed', 'false');
-          parts = [box];
-        }
-        view.media.replaceChildren(...parts, strip.el);
+        box.append(shownImg);
+        view.zoom.setAttribute('aria-pressed', 'false');
+        view.media.replaceChildren(box, strip.el);
         const img = box.querySelector('.pf-viewer__img.is-entering');
         if (img) {
           // Its hidden style read first, so the opacity transitions.
           window.getComputedStyle(img).opacity;
           img.classList.remove('is-entering');
         }
-        if (item.caption || item.links.length === 1) {
-          setLabel(view, item.caption);
-        }
+        setLabel(view, item.caption);
         strip.picks.forEach((pick, j) => markCurrent(pick, j === i));
-        view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, el.dataset.pfShow === String(i)));
+        view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, sameItem(items, +el.dataset.pfShow, i)));
         // A long strip: the shown one kept in view.
         const pick = strip.picks[i];
         const list = pick.closest('.pf-exhibit-set__list');
@@ -2509,8 +2435,8 @@
           list.scrollTo({ left: at - (list.clientWidth - pick.offsetWidth) / 2, behavior: first || reduceMotion() ? 'auto' : 'smooth' });
         }
         // A manuscript's transcription follows its pages (markPage()).
-        if (pages && !first) {
-          markPage(view, i, items.length, true);
+        if (item.book && !first) {
+          markPage(view, item.page, item.pages, true);
         }
         strip.prev.disabled = i === 0;
         strip.next.disabled = i === items.length - 1;
@@ -2529,10 +2455,10 @@
       strip.next.addEventListener('click', () => setShow(now + 1));
       // An address for one of them (a merged picture's old anchor).
       const want = wallState.want;
-      const start = want ? Math.max(0, items.findIndex((item) => item.block === want || item.block.contains(want))) : 0;
+      const start = want ? Math.max(0, items.findIndex((item) => item.block === want || item.block.contains(want) || (item.book && item.page === 0 && item.book.block.contains(want)))) : 0;
       setShow(start);
     }
-    else if (media.links.length === 2 && !turned) {
+    else if (media.links.length === 2) {
       const [a, b] = media.links;
       // Each side's name, its caption without the links that only the
       // View row shows (.pf-viewer-only), or it would read "Drawing" run
@@ -2635,9 +2561,6 @@
       fit.append(frame);
       view.media.replaceChildren(fit, control);
     }
-    else if (turned) {
-      view.media.replaceChildren(...pageControls(view, frame, media.links, shown[0], pageLabel));
-    }
     else if (media.links.length) {
       const img = mediaImg(media.links[0], 'pf-viewer__img pf-viewer__zoomable', shown[0]);
       img.dataset.full = media.links[0].href;
@@ -2677,9 +2600,6 @@
     if (!set) {
       setLabel(view, media.caption);
     }
-    if (turned) {
-      pageLabel(0);
-    }
     const copy = entry.cloneNode(true);
     copy.querySelector('.pf-exhibit-entry__title').remove();
     // The images are on the stage: drop their figures (and field wrappers).
@@ -2698,17 +2618,14 @@
     clipBio(view, copy);
     stopAudio(view);
     view.body.replaceChildren(...Array.from(copy.childNodes));
-    if (turned) {
-      markPage(view, 0, media.links.length, false);
-    }
-    if (pages) {
-      markPage(view, Math.max(0, Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).findIndex((el) => el.hasAttribute('aria-current'))), items.length, false);
-    }
-    else if (set) {
-      markMentions(view, items, names, setShow);
-      const current = view.media.querySelector('.pf-exhibit-set__pick[aria-current]');
-      const at = current ? Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).indexOf(current) : 0;
-      view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, el.dataset.pfShow === String(at)));
+    if (set) {
+      const at = Math.max(0, Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).findIndex((el) => el.hasAttribute('aria-current')));
+      if (items[at].book) {
+        markPage(view, items[at].page, items[at].pages, false);
+      }
+      // A book is named in the text by its first page.
+      markMentions(view, items, names.map((name, i) => (items[i].book && items[i].page > 0 ? '' : name)), setShow);
+      view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, sameItem(items, +el.dataset.pfShow, at)));
     }
     wallState.want = null;
     panelAudio(view);
