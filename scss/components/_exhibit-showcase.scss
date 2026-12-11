@@ -543,14 +543,23 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
         linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 52%, transparent) 72%, color-mix(in srgb, var(--pf-showcase-bg) 64%, transparent));
     }
 
-    // With the index beside the canvas, the light falls behind the canvas
-    // only: the stage starts at half the band at every width, and the list
-    // past 66% (67% at 1920px, 77% at 1024px) sits on the near-solid wash
-    // again, so its muted text keeps 4.5:1 over a light picture.
+    // With the index beside the canvas, a spotlight on the canvas instead
+    // of a light right edge: an ellipse centered a little before the
+    // canvas's middle (the stage starts at half the band at every width),
+    // open (50%) at its heart and back to the near-solid wash (90%) before
+    // the list, which starts some 13rem past it, so the list's muted text
+    // keeps 4.5:1 over a light picture. The text column's edge stays solid.
     .pf-showcase__carousel--index &::after {
       background:
         linear-gradient(var(--pf-showcase-bg), transparent 18%, transparent 72%, var(--pf-showcase-bg)),
-        linear-gradient(to right, var(--pf-showcase-bg) 8%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 36%, color-mix(in srgb, var(--pf-showcase-bg) 88%, transparent) 45%, color-mix(in srgb, var(--pf-showcase-bg) 50%, transparent) 51%, color-mix(in srgb, var(--pf-showcase-bg) 50%, transparent) 58%, color-mix(in srgb, var(--pf-showcase-bg) 90%, transparent) 65%);
+        linear-gradient(to right, var(--pf-showcase-bg) 8%, transparent 32%),
+        radial-gradient(ellipse 16rem 24rem at calc(50% + 5rem) 50%, color-mix(in srgb, var(--pf-showcase-bg) 50%, transparent) 45%, color-mix(in srgb, var(--pf-showcase-bg) 90%, transparent) 80%);
+    }
+
+    // Softened, so the lit picture reads as the room's light, not a second
+    // cover. Static: the layers only crossfade their opacity.
+    .pf-showcase__carousel--index & .pf-showcase__plate-img {
+      filter: blur(6px);
     }
   }
 }

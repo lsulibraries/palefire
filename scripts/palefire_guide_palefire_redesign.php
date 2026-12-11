@@ -2115,6 +2115,11 @@ HTML),
 <li>[design] Each row’s figure now sits over its words, set from the left like the figures inside the drawer. Pointing at a row (or reaching it with the keyboard) lifts that figure away and the drawer’s four figures rise in its place, one after another, without the row growing, so nothing below it moves.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A spotlight on the cover', <<<'HTML'
+<ul>
+<li>[design] Where a list stands beside an exhibition’s cover, the light on the picture behind the band is now a soft round spotlight on the cover rather than a straight band, and the picture is gently blurred, so it reads as the room’s light rather than a second picture. The list stays on the darker wash, keeping its contrast.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
