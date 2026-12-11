@@ -3,7 +3,8 @@
   "rows": {
     "/v2/oralhistory": {
       "title": "T. Harry Williams Center for Oral History",
-      "figure": "750+",
+      "figure": "750",
+      "qualifier": "more than",
       "unit": "recorded interviews",
       "note": "Louisiana’s largest oral history archive, and one of the largest in the South.",
       "cabinet": {
@@ -65,7 +66,8 @@
       }
     },
     "/v2/special/llmvc": {
-      "figure": "250,000+",
+      "figure": "250,000",
+      "qualifier": "more than",
       "unit": "photographs",
       "note": "Papers of families, plantations, merchants and politicians, with maps, newspapers and sheet music.",
       "cabinet": {
@@ -108,7 +110,8 @@
       }
     },
     "/v2/special/bookcollections": {
-      "figure": "150,000+",
+      "figure": "150,000",
+      "qualifier": "over",
       "unit": "books, five centuries",
       "note": "Rare books for study and teaching, from ancient history to present-day Louisiana.",
       "cabinet": {
@@ -156,6 +159,7 @@
     },
     "/v2/special/universityarchives": {
       "figure": "2,559",
+      "qualifier": "exactly",
       "unit": "issues of The Reveille, online",
       "note": "The history of LSU, told by its own records, from its offices to the Reveille.",
       "cabinet": {

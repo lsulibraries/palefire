@@ -423,6 +423,7 @@
                 {% if tile.figure %}
                   {# The first figure counts up once seen (js/count-up.js); the
                      stage is aria-hidden, the entries say the figures. #}
+                  {% if tile.qualifier %}<span class="pf-spread__unit">{{ tile.qualifier }}</span>{% endif %}
                   <span class="pf-spread__figure"{{ loop.first ? ' data-pf-count-up' }}>{{ tile.figure }}</span>
                   {% if tile.unit %}<span class="pf-spread__unit">{{ tile.unit }}</span>{% endif %}
                 {% else %}
@@ -442,7 +443,7 @@
                 {# Names only: the photo shows the chosen figure; each link
                    still says its own. #}
                 {% if tile.figure %}
-                  <span class="visually-hidden">, {{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
+                  <span class="visually-hidden">, {% if tile.qualifier %}{{ tile.qualifier }} {% endif %}{{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
                 {% endif %}
                 {% if tile.note %}
                   <span class="visually-hidden">, {{ tile.note }}</span>
@@ -500,7 +501,7 @@
                   <a class="pf-tile-line" href="{{ tile.url }}"{% if tile.backdrop %} data-ledger-photo="{{ tile.backdrop }}"{% endif %}>
                     <{{ row_heading }} class="pf-tile-line__title">{{ tile.title }}</{{ row_heading }}>
                     {% if tile.figure %}
-                      <span class="pf-tile-line__figure"><span class="visually-hidden">, </span>{{ tile.figure }}{% if tile.unit %} <span class="pf-tile-line__unit">{{ tile.unit }}</span>{% endif %}</span>
+                      <span class="pf-tile-line__figure"><span class="visually-hidden">, </span>{% if tile.qualifier %}<span class="pf-tile-line__unit">{{ tile.qualifier }}</span> {% endif %}{{ tile.figure }}{% if tile.unit %} <span class="pf-tile-line__unit">{{ tile.unit }}</span>{% endif %}</span>
                     {% endif %}
                     {% if tile.note %}
                       <span class="pf-tile-line__note"><span class="visually-hidden">, </span>{{ tile.note }}</span>

@@ -7,23 +7,28 @@
  *
  * Wide (64rem of room and up, the page grid's four-column switch): one
  * drawer per collection, a native <details> sharing a name, so opening one
- * closes the others. Closed, a drawer is a row on the page's 16 columns:
- * its name, its figure over its unit, and a plus, over a filmstrip of all
- * its photos, darkened (the reel), with its chart pressed into a band along
- * its foot (the rule). Pointing at it, its figure gives way to the drawer's
- * four (the peek). Open, the reel fades and the drawer starts
- * with the note and four figures, close under its name; then the chart
- * and what is inside (a column or zoom chart takes the full width, Inside
- * below it). The photos live only in the reel.
+ * closes the others. Closed, the drawers are an index on the first 11 of
+ * the page's 16 columns: each row's number, its name, its figure (the word
+ * that qualifies it over it, its unit under it) and a plus. Beside them,
+ * on the last 5 columns and out to the screen's edge, the gallery: every
+ * drawer's photos in a masonry of three columns drifting slowly upward,
+ * gray and mixed at rest; pointing at (or focusing) a row brings in that
+ * collection's own photos in color (js/cabinet.js). Open, the gallery
+ * steps aside and the drawer takes the full width: the note and four
+ * figures close under its name, then the chart and what is inside (a
+ * column or zoom chart takes the full width, Inside below it). The photos
+ * live only in the gallery.
  *
  * Narrower: only a menu, one row per collection (number, name, figure, an
  * arrow), each a link to the collection's own page, where the detail is.
- * The drawers are display: none there, so their photos never load.
+ * The drawers and the gallery are display: none there, so their photos
+ * never load.
  *
  * Variables:
- * - tiles: the ledger's rows: title, url, note, figure, unit, anchor
- *   (when a title in the file renamed the row) and cabinet (stats, photos,
- *   chart, parts, link).
+ * - tiles: the ledger's rows: title, url, note, figure, qualifier (a word
+ *   over the figure, such as "more than"), unit, anchor (when a title in
+ *   the file renamed the row) and cabinet (stats, photos, chart, parts,
+ *   link).
  * - cabinet_id: the drawers' shared name.
  */
 #}
@@ -50,7 +55,7 @@
             <span class="pf-cabinet__link-text">
               <span class="pf-cabinet__link-name">{{ tile.title }}</span>
               {% if tile.figure %}
-                <span class="pf-cabinet__link-figure">{{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
+                <span class="pf-cabinet__link-figure">{% if tile.qualifier %}{{ tile.qualifier }} {% endif %}{{ tile.figure }}{% if tile.unit %} {{ tile.unit }}{% endif %}</span>
               {% endif %}
             </span>
             {{ arrow }}
@@ -65,50 +70,21 @@
       {% set drawer_n = loop.index %}
         {# The old site's tile anchor, as the spread's entries kept it. #}
         <details class="pf-cabinet__drawer" name="{{ cabinet_id }}" id="{{ (tile.anchor|default(tile.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
-          <summary class="pf-cabinet__row{{ c.stats|length > 1 ? ' has-peek' }}">
-            {# The reel: every photo twice over, three times when there are
-               fewer than eight (the same files, so no more loads), enough to
-               fill the row. Decorative. #}
-            {% set reel = c.photos|length < 8 ? c.photos|merge(c.photos)|merge(c.photos) : c.photos|merge(c.photos) %}
-            <span class="pf-cabinet__reel" aria-hidden="true">
-              {%- for photo in reel -%}
-                <img src="{{ photo.thumb }}" alt="" width="192" height="192" loading="lazy" decoding="async"{% if photo.focus %} style="object-position: {{ photo.focus }}"{% endif %}>
-              {%- endfor -%}
-            </span>
+          {# The row: its number, its name, its figure (the word that qualifies
+             it over it, its unit under it) and the plus. Pointing at it or
+             focusing it brings its photos into the gallery
+             (data-pf-gallery, js/cabinet.js). #}
+          <summary class="pf-cabinet__row" data-pf-gallery="{{ loop.index0 }}">
+            <span class="pf-cabinet__no" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
             <h3 class="pf-cabinet__name">{{ tile.title }}</h3>
             {% if tile.figure %}
               <span class="pf-cabinet__count">
+                {% if tile.qualifier %}<span class="pf-cabinet__qualifier">{{ tile.qualifier }}</span>{% endif %}
                 <span class="pf-cabinet__figure">{{ tile.figure }}</span>
                 {% if tile.unit %}<span class="pf-cabinet__unit">{{ tile.unit }}</span>{% endif %}
               </span>
             {% endif %}
             <span class="pf-cabinet__sign" aria-hidden="true"></span>
-            {# The peek: pointing at a closed row (or focusing it), its one
-               figure gives way to the drawer's four, rising from the row's
-               foot within its height, so nothing below moves. A copy of the
-               drawer's figures, hidden from screen readers. #}
-            {% if c.stats|length > 1 %}
-              <span class="pf-cabinet__peek" aria-hidden="true">
-                {%- for stat in c.stats|slice(0, 4) -%}
-                  <span class="pf-cabinet__peek-stat" style="--pf-cabinet-i: {{ loop.index0 }}"><span class="pf-cabinet__peek-value">{{ stat.value }}</span><span class="pf-cabinet__peek-label">{{ stat.label }}</span></span>
-                {%- endfor -%}
-              </span>
-            {% endif %}
-            {# The rule: the drawer's chart pressed into a band along the
-               row's foot, across the full width: the timeline's record
-               groups at work each year, the river of years remembered and
-               recorded, or the parts side by side as wide as their counts.
-               Muted at rest; on hover it takes the accent and grows. #}
-            {% set chart = c.chart %}
-            {% if chart and chart.kind == 'span' and chart.density %}
-              <span class="pf-cabinet__rule" aria-hidden="true"><svg viewBox="0 0 200 40" preserveAspectRatio="none" focusable="false"><path d="{{ chart.density }}"/></svg></span>
-            {% elseif chart and chart.kind == 'memory' and chart.river %}
-              <span class="pf-cabinet__rule" aria-hidden="true"><svg viewBox="0 0 150 52" preserveAspectRatio="none" focusable="false"><path d="{{ chart.river.up }}"/><path class="is-down" d="{{ chart.river.down }}"/></svg></span>
-            {% elseif chart and chart.kind not in ['span', 'memory'] %}
-              <span class="pf-cabinet__rule pf-cabinet__rule--parts" aria-hidden="true">
-                {%- for row in chart.rows -%}<i style="flex: {{ row.weight }}; --pf-cabinet-tone: {{ row.tone }}"></i>{%- endfor -%}
-              </span>
-            {% endif %}
           </summary>
 
           <div class="pf-cabinet__body">
@@ -290,6 +266,47 @@
           </div>
         </details>
       {% endfor %}
+
+      {# The gallery, beside the closed rows (_cabinet.scss): a layer at rest
+         of the first four photos of every drawer, gray, then one layer per
+         drawer in color, shown while its row is pointed at or focused. Each
+         layer is three strands of photos at their own proportions, repeated
+         to at least twelve so a short drawer still fills the height, and
+         drawn three times over so the drift upward loops without a seam (the
+         same files, so no more loads). The drawers' own layers load on first
+         use (data-pf-src, js/cabinet.js); the drift runs only with the script,
+         in view, with its pause button, and never with reduced motion.
+         Decorative: the rows carry the words. #}
+      {% set mixed = [] %}
+      {% for tile in tiles %}
+        {% set mixed = mixed|merge(tile.cabinet.photos|slice(0, 4)) %}
+      {% endfor %}
+      <div class="pf-cabinet__gallery">
+        <div class="pf-cabinet__layers" aria-hidden="true">
+          {% for layer in [mixed]|merge(tiles|map(t => t.cabinet.photos)) %}
+            {% set lazy = not loop.first %}
+            {% set padded = layer %}
+            {% for n in 1..3 %}
+              {% if padded|length < 12 %}{% set padded = padded|merge(layer) %}{% endif %}
+            {% endfor %}
+            <div class="pf-cabinet__layer{{ loop.first ? ' is-on is-rest' }}"{% if lazy %} data-pf-gallery="{{ loop.index0 - 1 }}"{% endif %}>
+              {% for strand in 0..2 %}
+                <div class="pf-cabinet__strand">
+                  {%- for copy in 1..3 -%}
+                    {%- for photo in padded|filter((p, k) => k % 3 == strand) -%}
+                      <img {{ lazy ? 'data-pf-src' : 'src' }}="{{ photo.src }}" alt="" width="{{ photo.w_src }}" height="{{ (photo.height * photo.w_src / photo.width)|round }}" loading="lazy" decoding="async">
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        {# Shown by the script when the gallery may move (WCAG 2.2.2). #}
+        <button type="button" class="pf-cabinet__pause" aria-pressed="false" hidden>
+          <span class="visually-hidden">{{ 'Pause the gallery'|t }}</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>

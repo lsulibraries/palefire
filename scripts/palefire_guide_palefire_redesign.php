@@ -2147,6 +2147,11 @@ HTML),
 <li>[feature] In Combined Search, a catalog result’s location panel now has Copy link to this item (Share this item on a phone). Whoever opens the link lands on that book, marked Linked item with its location open, so a librarian or curator can send someone straight to it.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Yours to Explore as an index beside a gallery', <<<'HTML'
+<ul>
+<li>[design] The closed drawers of Yours to Explore on Special Collections are now a numbered index: each collection’s name large, its figure set from the right with a word over it (more than, over, exactly) instead of a plus sign, and its unit under it. Beside them on wide screens, a gallery of the collections’ photos drifts slowly upward in three strands, gray at rest; pointing at a collection brings its own photos in, in color. The gallery steps aside while a drawer is open, runs only while it is on screen, has a pause button, and stays still with reduced motion. The open drawers are unchanged.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

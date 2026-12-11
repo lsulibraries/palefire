@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yours to Explore: closed drawer studies</title>
+<meta name="claude:search" content="Seven studies for the closed rows of the Collections cabinet (Yours to Explore) on /v2/special: index with a hover plate, a ledger of large figures, a framed reel, a split plate, expanding panels, a shared timeline, and wall text. Each uses the real figures and photos, opens to a short drawer and folds to a plain list on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500&family=Roboto+Mono:wght@400;700() => '&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="collections-closed-drawers/cabinet.css">\n<script src="collections-closed-drawers/drawers.js"></script>'
+<style>
+:root{--bg:#2e2b30;--ink:#f8f7f9;--mute:#b7b3ba;--hair:rgba(248,247,249,.2);--gold:#e6c66f;--card:#3b373e;--plate:#25222a;--deep:#18120d;
+  --calm:cubic-bezier(.45,0,.15,1);--slow:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"Roboto Mono",Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(28px,4vw,64px) max(4vw,16px)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+:is(.wrap>p,.opt-head p,.rec p,.sl){margin:0 0 12px;max-width:68ch}.lede{color:var(--mute);font-size:17px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rec{margin-top:24px;padding:20px 24px;background:var(--card);border-radius:4px}.rec p{margin:0 0 8px}.rec p:last-child{margin:0}.rec b{color:var(--gold);font-weight:500}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px 18px;margin:28px 0 0;padding:6px 0;border-block:1px solid var(--hair);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.bar a{color:var(--mute);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 4px}.bar a:hover{color:var(--ink)}
+.opt{margin-top:clamp(64px,8vw,128px);scroll-margin-top:72px}
+.opt-head h2{font-size:24px;font-weight:500;line-height:1.2;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+.opt-head h2 .mono{color:var(--gold)}.opt-head p{color:var(--mute);font-size:15px;margin:0 0 4px}.opt-head .pro{color:var(--ink)}
+.demo{container-type:inline-size;margin-top:24px;padding:clamp(24px,4vw,56px) 0 8px;border-top:1px solid var(--hair)}
+.sh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--hair);margin-bottom:clamp(24px,4cqi,44px)}
+.sh .n{color:var(--gold)}.sh .k{color:var(--mute);margin-left:12px}.sh a{text-decoration:none}
+.st{font-size:clamp(30px,4.2cqi,48px);line-height:1.05;font-weight:500;letter-spacing:-.02em;margin:0 0 12px}
+.sl{color:var(--mute);font-size:clamp(17px,1.6cqi,20px);max-width:52ch;margin-bottom:clamp(28px,4cqi,48px)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Shared drawer parts */
+details{border-top:1px solid var(--hair)}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.fig{font-weight:300;letter-spacing:-.03em;line-height:.95;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.unit{color:var(--mute);font-size:14px;line-height:1.35}
+.pre{display:block;font:700 11px/1.2 "Roboto Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;white-space:nowrap}
+:is(.s3,.s6,.s7) .f .pre{margin:0}
+.s2 .fw{display:flex;flex-direction:column;align-items:flex-start}.s2 .fw .pre{margin:0 0 0 .3em}
+.s4 .over .pre,.s5 .p .pre{color:#d9d5dc}
+.idx{font-family:"Roboto Mono",Consolas,monospace;font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums}
+.pm{width:22px;height:22px;flex:none;color:var(--ink);transition:transform .6s var(--calm)}
+.pm path{stroke:currentColor;stroke-width:1.25;fill:none}
+details[open] .pm{transform:rotate(45deg)}
+/* The live open drawer: _cabinet.scss compiled (collections-closed-drawers/cabinet.css), with the section's tokens */
+.demo{--pf-section-bg:#2e2b30;--bs-body-bg:#2e2b30;--bs-body-color:#f8f7f9;--bs-heading-color:#f8f7f9;--bs-emphasis-color:#f8f7f9;--pf-section-fg:#f8f7f9;--pf-section-muted:#b7b3ba;--bs-secondary-color:#b7b3ba;--pf-ui-gold:#e6c66f;--pf-g-accent:#e6c66f;--pf-exhibit-accent:#e6c66f;--pf-section-border:#f8f7f9;--pf-toc-font:"Roboto Mono",Consolas,monospace;--pf-exhibit-mono:"Roboto Mono",Consolas,monospace;--pf-mono-label:.75rem;--pf-mono-ui:.8125rem;--pf-hero-text:clamp(1rem,.95rem + .2vw,1.125rem);--pf-grid-gutter:clamp(1.25rem,2.25vw,2rem);--pf-header-h:53px;--pf-landing-bar-h:0px}
+.live{padding-top:clamp(4px,1cqi,16px)}
+/* As live: under 64rem the rows are links to each collection; no drawer opens. */
+@container (max-width:63.99rem){.demo .pf-cabinet{display:none}.demo details[open] .pm{transform:none}}
+details[open] .body{animation:rise .7s var(--slow) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.cap{color:var(--mute);font-size:13px;line-height:1.45;margin-top:10px;min-height:2.9em}.cap b{color:var(--ink);font-weight:500;display:block}
+
+/* 01 Index and plate */
+.s1{display:grid;gap:0 clamp(24px,4cqi,64px)}
+.s1 summary{display:grid;grid-template-columns:3.5em minmax(0,1fr) auto 22px;align-items:baseline;gap:4px 20px;padding:clamp(18px,2.2cqi,28px) 0}
+.s1 .t{font-size:clamp(22px,2.9cqi,38px);font-weight:400;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;transition:color .5s var(--calm),transform .6s var(--calm)}
+.s1 .f{text-align:right}.s1 .f .fig{font-size:clamp(18px,1.9cqi,24px);display:block}.s1 .f .unit{font-size:12px}
+.s1 .pm{align-self:center}
+.s1 .list:has(summary:hover) summary:not(:hover) .t{color:var(--mute)}
+.s1 summary:hover .t,.s1 summary:focus-visible .t{transform:translateX(6px)}
+.s1 .plate{display:none}
+@container (min-width:64rem){
+  .s1{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .s1 .plate{display:block;position:sticky;top:80px;align-self:start}
+}
+.frame{position:relative;aspect-ratio:4/5;background:var(--plate);overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--calm),transform 1.6s var(--slow)}
+.frame img.on{opacity:1;transform:none}
+.frame .idle{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:24px;transition:opacity .5s}
+.frame:has(img.on) .idle{opacity:0}
+.follow{position:fixed;left:0;top:0;width:220px;aspect-ratio:4/5;pointer-events:none;z-index:30;overflow:hidden;opacity:0;transition:opacity .4s var(--calm);background:var(--plate)}
+.follow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.follow.on{opacity:1}
+.toggle{display:inline-flex;gap:0;margin:0 0 20px;border:1px solid rgba(248,247,249,.45);border-radius:2px}
+.toggle button{background:none;border:0;color:var(--mute);font:500 13px Roboto,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:rgba(248,247,249,.09);color:var(--ink)}
+.s1.follow-mode .plate{visibility:hidden}
+@container (min-width:64rem){.s1:has(details[open]),.s4:has(details[open]){grid-template-columns:minmax(0,1fr)}.s1:has(details[open]) .plate,.s4:has(details[open]) .stage{display:none}}
+
+/* 01b Index and gallery */
+@container (min-width:64rem){
+  .s1b .mplate{position:relative;top:auto;align-self:stretch;overflow:hidden;background:var(--plate);min-height:440px;margin-right:calc((100cqi - 100vw) / 2)}
+}
+.mason{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;opacity:0;transition:opacity 1.1s var(--calm)}
+.mason.on{opacity:1}
+.mason[data-k=all] img{filter:grayscale(1) brightness(.62)}
+.mcol{display:flex;flex-direction:column;gap:3px;animation:mrise 90s linear infinite}
+.mcol.c2{animation-duration:125s;margin-top:-22%}
+.mcol.c3{animation-duration:105s;margin-top:-9%}
+.mcol img{display:block;width:100%;height:auto}
+@keyframes mrise{to{transform:translateY(calc(-100% / 3 - 1px))}}
+.s1b .list:hover~.mplate .mcol,.s1b:has(summary:focus-visible) .mcol{animation-play-state:running}
+
+/* 02 Ledger of figures */
+.s2 summary{position:relative;display:grid;grid-template-columns:3.5em minmax(0,1fr) 22px;gap:6px 20px;align-items:end;padding:clamp(18px,2.4cqi,32px) 0}
+.s2 .lab{grid-column:2;display:flex;flex-direction:column;gap:4px}
+.s2 .t{font-size:clamp(16px,1.5cqi,19px);font-weight:500;line-height:1.25}
+.s2 .n{color:var(--mute);font-size:14px;max-width:38ch;line-height:1.4}
+.s2 .idx{align-self:start;padding-top:6px}
+.s2 details[open] .n{display:none}
+.s2 .big{grid-column:2;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.s2 .big .fig{font-size:clamp(56px,9.5cqi,148px);font-weight:100;letter-spacing:-.045em;transition:color .6s var(--calm)}
+.s2 .big .unit{font-family:"Roboto Mono",Consolas,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.s2 .pm{grid-column:3;grid-row:1;align-self:start}
+.s2 summary::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--calm)}
+.s2 summary:hover::after,.s2 summary:focus-visible::after{transform:none}
+.s2 summary:hover .fig,.s2 summary:focus-visible .fig{color:var(--gold)}
+@container (min-width:64rem){
+  .s2 summary{grid-template-columns:3.5em minmax(0,4fr) minmax(0,8fr) 22px}
+  .s2 .lab{grid-column:2;grid-row:1;align-self:end;padding-bottom:10px}
+  .s2 .big{grid-column:3;grid-row:1;justify-content:flex-end;flex-direction:row-reverse;flex-wrap:nowrap}
+  .s2 .big .unit{text-align:right;max-width:22ch;text-wrap:balance;padding-bottom:10px}
+  .s2 .pm{grid-column:4}
+}
+
+/* 03 Framed reel */
+.s3 summary{display:grid;grid-template-columns:3.5em minmax(0,1fr) 22px;gap:12px 20px;align-items:center;padding:clamp(16px,2cqi,24px) 0}
+.s3 .t{font-size:clamp(20px,2.3cqi,30px);font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.s3 .f{display:flex;align-items:baseline;gap:10px;margin-top:6px}.s3 .f .fig{font-size:clamp(18px,1.8cqi,22px)}
+.s3 .reel{display:none}
+@container (min-width:64rem){
+  .s3 summary{grid-template-columns:3.5em minmax(0,5fr) minmax(0,6fr) 22px;gap:12px 32px}
+  .s3 .reel{display:block;height:132px;overflow:hidden;position:relative;outline:1px solid var(--hair);outline-offset:-1px;-webkit-mask:linear-gradient(90deg,#000 80%,transparent)}
+  .s3 .reel>span{display:flex;gap:4px;height:100%;width:max-content;transition:transform 2.4s var(--slow)}
+  .s3 .reel img{height:100%;width:auto;display:block;filter:grayscale(1) brightness(.78);transition:filter .9s var(--calm)}
+  .s3 summary:hover .reel img,.s3 summary:focus-visible .reel img,.s3 details[open] .reel img{filter:none}
+  .s3 summary:hover .reel>span,.s3 summary:focus-visible .reel>span{transform:translateX(-22%)}
+}
+
+/* 04 Split plate */
+.s4{display:grid;gap:0 clamp(24px,4cqi,64px)}
+.s4 summary{display:grid;grid-template-columns:3.5em minmax(0,1fr) 22px;gap:4px 20px;align-items:center;padding:clamp(14px,1.8cqi,22px) 0}
+.s4 .t{font-size:clamp(19px,2cqi,26px);font-weight:400;line-height:1.15;transition:color .5s var(--calm)}
+.s4 .u{color:var(--mute);font-size:14px}
+.s4 summary[aria-current=true] .t{color:var(--gold)}
+.s4 .stage{display:none}
+@container (min-width:64rem){
+  .s4{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .s4 .stage{display:block;position:sticky;top:80px;align-self:start}
+}
+.s4 .frame{aspect-ratio:4/3}
+.s4 .over{position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(transparent,rgba(24,18,13,.86) 55%);z-index:2}
+.s4 .over .fig{font-size:clamp(48px,6cqi,88px);font-weight:100;display:block;transition:opacity .5s}
+.s4 .over .unit{color:#d9d5dc;font-size:15px}
+
+/* 05 Panels */
+.s5{display:flex;flex-direction:column;gap:2px}
+.s5 .p{position:relative;min-height:168px;overflow:hidden;background:var(--plate);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;transition:flex-grow .9s var(--calm)}
+.s5 .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.7);transform:scale(1.04);transition:filter .9s var(--calm),transform 2s var(--slow)}
+.s5 .p::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 20%,rgba(24,18,13,.9))}
+.s5 .p>*:not(img){position:relative;z-index:2}
+.s5 .p .idx{margin-bottom:auto}
+.s5 .p .fig{font-size:clamp(40px,4.4cqi,72px);font-weight:100;display:block}
+.s5 .p .unit{color:#d9d5dc;display:block;margin:4px 0 12px}
+.s5 .p .t{font-size:clamp(17px,1.5cqi,21px);font-weight:500;line-height:1.2;max-width:22ch}
+.s5 .p .go{display:inline-flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .6s var(--calm),transform .6s var(--calm)}
+.s5 .p:hover img,.s5 .p:focus-visible img{filter:none;transform:none}
+.s5 .p:hover .go,.s5 .p:focus-visible .go{opacity:1;transform:none}
+@container (min-width:48rem){
+  .s5{flex-direction:row;height:clamp(420px,44cqi,600px)}
+  .s5 .p{flex:1 1 0;padding:28px}
+  .s5:hover .p:hover,.s5 .p:focus-visible{flex-grow:2.4}
+  .s5 .p .t{min-height:2.4em}
+}
+
+/* 06 Shared timeline */
+.s6 .axis,.s6 summary{display:grid;grid-template-columns:3.5em minmax(0,1fr) 22px;gap:4px 20px;align-items:center}
+.s6 .axis{display:none}
+.s6 summary{padding:clamp(16px,2cqi,24px) 0}
+.s6 .t{font-size:clamp(19px,2cqi,26px);font-weight:400;line-height:1.15;text-wrap:balance}
+.s6 .f{display:flex;gap:10px;align-items:baseline;grid-column:2}.s6 .f .fig{font-size:20px}
+.s6 .pm{grid-column:3;grid-row:1}
+.s6 .tl{display:none}
+@container (min-width:64rem){
+  .s6 .axis,.s6 summary{grid-template-columns:3.5em minmax(0,4fr) minmax(0,2fr) minmax(0,6fr) 22px;gap:4px 28px}
+  .s6 .axis{display:grid;padding-bottom:10px}
+  .s6 .tl{display:block;position:relative;height:40px}
+  .s6 .f{flex-direction:column;gap:2px;grid-column:3}.s6 .f .fig{font-size:24px}.s6 .tl{grid-column:4}.s6 .pm{grid-column:5}
+}
+.s6 .ticks{grid-column:4;position:relative;height:16px}
+.s6 .ticks b{position:absolute;transform:translateX(-50%);font:400 11px "Roboto Mono",monospace;color:var(--mute)}
+.s6 .tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair)}
+.s6 .tl .g{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--c) - 1px),rgba(248,247,249,.08) calc(var(--c) - 1px) var(--c))}
+.s6 .tl i{position:absolute;top:calc(50% - 1px);height:3px;background:rgba(248,247,249,.6);transform-origin:left;transition:background .5s,height .5s var(--calm),top .5s var(--calm)}
+.s6 .tl i::before{content:"";position:absolute;left:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:inherit}
+.s6 .tl em{position:absolute;top:0;font:normal 400 11px "Roboto Mono",monospace;color:var(--mute);transform:translateX(-50%)}
+.s6 summary:hover .tl i,.s6 summary:focus-visible .tl i,.s6 details[open] .tl i{background:var(--gold);height:5px;top:calc(50% - 2px)}
+.in .s6 .tl i{animation:grow 1.4s var(--slow) both}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* 07 Wall text */
+.s7 summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:4px 20px;align-items:center;padding:clamp(6px,1cqi,12px) 0}
+.s7 .t{font-size:clamp(32px,6.4cqi,96px);font-weight:300;line-height:1;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1px rgba(248,247,249,.7);transition:color .6s var(--calm),-webkit-text-stroke-color .6s}
+.s7 .f{display:flex;gap:12px;align-items:baseline;overflow:hidden;max-height:0;opacity:0;transition:max-height .7s var(--calm),opacity .6s var(--calm)}
+.s7 .f .fig{font-size:clamp(20px,2cqi,28px);color:var(--gold)}
+.s7 summary:hover .t,.s7 summary:focus-visible .t,.s7 details[open] .t{color:var(--ink)}
+.s7 summary:hover .f,.s7 summary:focus-visible .f,.s7 details[open] .f{max-height:3em;opacity:1}
+.s7 details{border-top-color:transparent}.s7 details:last-of-type{border-bottom-color:var(--hair)}
+@media (hover:none){.s7 .t{color:var(--ink)}.s7 .f{max-height:none;opacity:1}}
+@supports not (-webkit-text-stroke:1px red){.s7 .t{color:var(--mute)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="mono" style="color:var(--gold)">/v2/special · 03 Collections · mockup</p>
+<h1>Yours to Explore: seven ways to close a drawer</h1>
+<p class="lede">The closed rows today carry a darkened photo wash, a chart band along each foot, and titles and figures at the same weight. Each study below keeps the four drawers, the real figures and photos, and the one-open-at-a-time drawer (click a row). Hover or tab through the rows; resize below 1024px to see each fall back.</p>
+<div class="rec">
+<p><b>Recommended: 01 Index and plate.</b> Quiet type at rest, one sharp photo on hover. The calmest grid, the cheapest page (one image a row, loaded late), and the closest to a museum collection index.</p>
+<p><b>01b Index and gallery</b> is 01 with a slowly moving masonry in the plate instead of one photo.</p>
+<p><b>Every open drawer is the live one:</b> the same markup and the compiled <code>_cabinet.scss</code>, drawn from <code>data/special-ledger.json</code>. Only the closed rows differ between studies.</p>
+<p><b>Most "wow": 05 Panels</b> or <b>07 Wall text</b>. 05 is image-led and immediate; 07 is pure Swiss typography. Both are bolder bets.</p>
+<p><b>Reopens 12-10 decisions:</b> every study but 03 drops the closed-row filmstrip, and none keeps the chart band along a closed row’s foot; the charts stay inside the open drawer as they are live. 05 has no drawers, so its contents would move to the collection guides. 06 adds one shared timeline across the closed rows.</p>
+</div>
+<nav class="bar" aria-label="Studies"></nav>
+<main id="studies"></main>
+</div>
+<div class="follow" aria-hidden="true"><img alt=""></div>
+
+<script>
+const P = f => 'collections-section/' + f + '.webp';
+const D = [
+  {k:'llmvc', t:'Louisiana and Lower Mississippi Valley Collections', s:'Louisiana and Lower Mississippi Valley', pre:'more than', fig:'250,000', unit:'photographs',
+   note:'Papers of families, plantations, merchants and politicians, with maps, newspapers and sheet music.',
+   stats:[['5,000+','manuscript groups'],['10 million+','manuscript items'],['250,000+','photographs'],['50,000+','books, maps, newspapers and other printed items']],
+   span:[1718,2026], spanNote:'1718 to today (placeholder: confirm earliest)',
+   ph:[['llmvc-delisle-map','Carte de la Louisiane, 1718'],['llmvc-jackson-square','Jackson Square and the river, about 1885'],['llmvc-winans-capitol','The State Capitol from the air, 1947'],['llmvc-lytle-riverfront','The Baton Rouge riverfront, about 1863'],['natchez','The steamboat Natchez'],['llmvc-long-platform','Inauguration Day, 1928'],['llmvc-cox-letter','A cotton factor’s letter, 1824'],['llmvc-new-advocate','The New Advocate, 1909']]},
+  {k:'books', t:'Book Collections', s:'Book Collections', pre:'over', fig:'150,000', unit:'books, five centuries',
+   note:'Rare books for study and teaching, from ancient history to present-day Louisiana.',
+   stats:[['150,000+','books'],['25,000+','titles in the Rare Book Collection'],['15th c.','the earliest printed books'],['30,000+','books in the Laughlin Collection']],
+   span:[1470,2026], spanNote:'15th century to today',
+   ph:[['books-audubon-crane','Whooping Crane, 1840–1844'],['books-codex-aureus','Codex Aureus, 8th century'],['flamingo','American Flamingo'],['books-ajedrez','Libro del ajedrez, 1284'],['books-stones-iris','Virginia Iris'],['books-cantigas','Cantigas de Santa María, 13th century'],['books-dioscorides','Vienna Dioscorides, about 512'],['books-ashburnham-noah','Ashburnham Pentateuch, 6th century']]},
+  {k:'ua', t:'University Archives', s:'University Archives', fig:'2,559', unit:'issues of The Reveille, online',
+   note:'The history of LSU, told by its own records, from its offices to the Reveille.',
+   stats:[['2,559','issues of The Reveille online, from 1897'],['123','Gumbo yearbooks online, 1900 to 2025'],['16','record groups with finding aids online'],['11.25','linear feet of LSU photographs, 1862 to 1997']],
+   span:[1835,2026], spanNote:'1835 to today',
+   ph:[['arch-masthead','The Reveille, 1913'],['arch-gumbo-pourciau','Kerry Pourciau, 1973'],['arch-gumbo-harambe','Members of Harambe, 1973'],['arch-gumbo-aka','Alpha Kappa Alpha, 1973'],['arch-gumbo-1965','Junior Division of 1965']]},
+  {k:'oh', t:'T. Harry Williams Center for Oral History', s:'Williams Center for Oral History', pre:'more than', fig:'750', unit:'recorded interviews',
+   note:'Louisiana’s largest oral history archive, and one of the largest in the South.',
+   stats:[['750+','recorded interviews'],['36','series of interviews, each on one subject'],['123','interviews in University History, the largest series'],['1870','the earliest year the interviews remember']],
+   span:[1870,2026], spanNote:'Remembered from 1870, recorded from 1969',
+   ph:[['oral-extension','The Train of Champions, 1949'],['oral-woven','Gladys Clark with handwoven towels, about 1980'],['oral-gu272','Healy Hall, Georgetown University'],['oral-mossville','Map of Mossville, 1932'],['oral-stadium1944','The 1944 team in action']]}
+];
+const pre = d => d.pre ? `<span class="pre">${d.pre}</span>` : '';
+const PM = '<svg class="pm" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18"/></svg>';
+const idx = i => '<span class="idx">03.' + (i+1) + '</span>';
+const body = d => `<div class="pf-cabinet"><div class="pf-cabinet__frame live">${LIVE_DRAWERS[d.k]}</div></div>`;
+const drawer = (n, i, sum) => `<details class="pf-cabinet__drawer" name="cab-${n}" data-i="${i}"><summary>${sum}</summary>${body(D[i])}</details>`;
+const img = (f, alt, cls='') => `<img src="${P(f)}" alt="${alt}" loading="lazy" decoding="async" width="800" height="1000"${cls?` class="${cls}"`:''}>`;
+
+const S = [
+ {id:'index', name:'Index and plate', d:'Type at rest, one photo on hover in a fixed plate at the right (or following the pointer); an open drawer takes the full width and the plate steps aside. Titles lead; the figure is a quiet tabular note at the end of the line.', pro:'For: calm, sharp grid, one image at a time. Against: hover-only reveal, so touch screens see no photos until a drawer opens.',
+  html:()=>`<div class="toggle" role="group" aria-label="Plate"><button type="button" aria-pressed="true" data-m="fixed">Fixed plate</button><button type="button" aria-pressed="false" data-m="follow">Follows the pointer</button></div>
+   <div class="s1"><div class="list">${D.map((d,i)=>drawer(1,i,`${idx(i)}<span class="t">${d.t}</span><span class="f">${pre(d)}<span class="fig">${d.fig}</span><span class="unit">${d.unit}</span></span>${PM}`)).join('')}</div>
+   <div class="plate" aria-hidden="true"><div class="frame">${D.map((d,i)=>img(d.ph[0][0],'')).join('')}<div class="idle">Point at a collection</div></div><p class="cap"></p></div></div>`},
+ {id:'gallery', no:'01b', name:'Index and gallery', d:'01 with a moving plate: an edge-to-edge masonry of photos in three columns, running slowly upward, bled to the screen’s right edge and as tall as the list. At rest it mixes all four collections in gray; pointing at a row brings in that collection’s photos in color.', pro:'For: the plate is alive without being pointed at, and shows the range of each collection, not one picture. Against: many images load with the section (lazy, but more than 01), and motion that never stops needs a pause for reduced motion (stopped here).',
+  html:()=>{const col=(arr,c)=>`<div class="mcol ${c}">${[...arr,...arr,...arr].map(p=>`<img src="${P(p[0])}" alt="" loading="lazy" decoding="async">`).join('')}</div>`;
+   const fill=a=>{const o=[...a];while(o.length<12)o.push(...a);return o.slice(0,Math.max(12,a.length))};
+   const layer=(k,raw)=>{const ph=fill(raw);return `<div class="mason${k==='all'?' on':''}" data-k="${k}">${col(ph.filter((_,j)=>j%3===0),'c1')}${col(ph.filter((_,j)=>j%3===1),'c2')}${col(ph.filter((_,j)=>j%3===2),'c3')}</div>`};
+   return `<div class="s1 s1b"><div class="list">${D.map((d,i)=>drawer('1b',i,`${idx(i)}<span class="t">${d.t}</span><span class="f">${pre(d)}<span class="fig">${d.fig}</span><span class="unit">${d.unit}</span></span>${PM}`)).join('')}</div>
+   <div class="plate mplate" aria-hidden="true">${layer('all',D.flatMap(d=>d.ph.slice(0,4)))}${D.map((d,i)=>layer(i,d.ph)).join('')}</div></div>`}},
+ {id:'ledger', name:'Ledger of figures', d:'The four figures are the composition: one very large hairline numeral per row on a shared right edge, counting up as the section arrives. Titles sit small, like a museum label.', pro:'For: strongest Swiss scale contrast, no images to load. Against: puts the numbers above the names; figures must stay current.',
+  html:()=>`<div class="s2">${D.map((d,i)=>drawer(2,i,`${idx(i)}<span class="lab"><span class="t">${d.t}</span><span class="n">${d.note}</span></span><span class="big"><span class="fw">${pre(d)}<span class="fig" data-count="${d.fig}">${d.fig}</span></span><span class="unit">${d.unit}</span></span>${PM}`)).join('')}</div>`},
+ {id:'reel', name:'Framed reel', d:'Keeps the 12-10 filmstrip, but in its own framed column at natural aspect ratios, never behind the type. Gray at rest; color and a slow drift on hover.', pro:'For: keeps the decision and the photos visible on every row. Against: four strips of images is the heaviest page here.',
+  html:()=>`<div class="s3">${D.map((d,i)=>drawer(3,i,`${idx(i)}<span><span class="t">${d.t}</span><span class="f">${pre(d)}<span class="fig">${d.fig}</span><span class="unit">${d.unit}</span></span></span><span class="reel" aria-hidden="true"><span>${d.ph.slice(0,6).map(p=>`<img src="${P(p[0])}" alt="" loading="lazy" height="132" width="${p[0].includes('map')||p[0].includes('river')||p[0].includes('capitol')?200:106}">`).join('')}</span></span>${PM}`)).join('')}</div>`},
+ {id:'split', name:'Split plate', d:'A large picture beside a compact list, always filled. The figure sits on the picture in hairline weight; while a row is pointed at, its photos cross-fade every few seconds.', pro:'For: image-led on arrival, like an exhibition landing. Against: the plate is a large image above the fold of the section; the list is secondary.',
+  html:()=>`<div class="s4"><div class="list">${D.map((d,i)=>drawer(4,i,`${idx(i)}<span><span class="t">${d.t}</span><br><span class="u">${d.pre ? d.pre + ' ' : ''}${d.fig} ${d.unit}</span></span>${PM}`)).join('')}</div>
+   <div class="stage" aria-hidden="true"><div class="frame">${D.map((d,i)=>img(d.ph[0][0],'',i?'':'on')).join('')}<div class="over">${pre(D[0])}<span class="fig">${D[0].fig}</span><span class="unit">${D[0].unit}</span></div></div><p class="cap"></p></div></div>`},
+ {id:'panels', name:'Panels', d:'Four tall columns of picture, each with its figure and name at the foot. The one pointed at widens and comes into color. A link to each collection rather than a drawer; the detail lives on its guide.', pro:'For: immediate, image-first, unmistakably "museum". Against: drops the drawers (a bigger change), and four large images load with the section.',
+  html:()=>`<div class="s5">${D.map((d,i)=>`<a class="p" href="#panels">${img(d.ph[d.k==='books'?1:0][0],'')}${idx(i)}${pre(d)}<span class="fig">${d.fig}</span><span class="unit">${d.unit}</span><span class="t">${d.t}</span><span class="go">Explore <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></a>`).join('')}</div>`},
+ {id:'timeline', name:'Shared timeline', d:'One chart for the whole cabinet instead of four: each row draws the years its collection covers on a common axis, 1450 to today. One unit (years), so the rows can be read against each other.', pro:'For: a single honest comparison, and the charts become the grid. Against: the dates need confirming (LLMVC is a placeholder); it says "how old", not "how big".',
+  html:()=>{const a=1450,b=2030,x=y=>((y-a)/(b-a)*100).toFixed(2)+'%';
+   return `<div class="s6"><div class="axis" aria-hidden="true"><span></span><span class="mono" style="color:var(--mute)">Collection</span><span class="mono" style="color:var(--mute)">Holds</span><span class="ticks">${[1500,1600,1700,1800,1900,2000].map(y=>`<b style="left:${x(y)}">${y}</b>`).join('')}</span><span></span></div>
+   ${D.map((d,i)=>drawer(6,i,`${idx(i)}<span class="t">${d.t}</span><span class="f">${pre(d)}<span class="fig">${d.fig}</span><span class="unit">${d.unit}</span></span><span class="tl" style="--c:${(100/(b-a)*100).toFixed(3)}%"><span class="g"></span><em style="left:${x(d.span[0])}">${d.span[0]===1470?'15th c.':d.span[0]}</em><i style="left:${x(d.span[0])};width:calc(${x(d.span[1])} - ${x(d.span[0])})"></i><span class="vh">${d.spanNote}</span></span>${PM}`)).join('')}</div>`}},
+ {id:'wall', name:'Wall text', d:'The names as gallery wall lettering, set very large in outline. The one pointed at fills in, and its figure slides out beneath it. No pictures, no charts: typography alone.', pro:'For: the boldest typographic gesture, very light to load. Against: long names wrap at large sizes (short names used here), and outline type needs care for contrast.',
+  html:()=>`<div class="s7">${D.map((d,i)=>drawer(7,i,`<span><span class="t">${d.s}</span><span class="f">${idx(i)}${pre(d)}<span class="fig">${d.fig}</span><span class="unit">${d.unit}</span></span></span>${PM}`)).join('')}</div>`}
+];
+
+const main = document.getElementById('studies'), nav = document.querySelector('.bar');
+let no=0;S.forEach((s,n)=>{const num=s.no||String(++no).padStart(2,'0');
+  nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${num} ${s.name}</a>`);
+  main.insertAdjacentHTML('beforeend',`<section class="opt" id="${s.id}"><div class="opt-head"><h2><span class="mono">${num}</span>${s.name}</h2><p>${s.d}</p><p class="pro">${s.pro}</p></div>
+  <div class="demo pf-tiles--cabinet"><div class="sh"><span class="mono"><span class="n">03</span><span class="k">Collections</span></span><a class="mono" href="#${s.id}">Search the collections →</a></div>
+  <h2 class="st">Yours to Explore</h2><p class="sl">Five centuries of books, the papers of Louisiana’s families and leaders, LSU’s own records and thousands of recorded voices.</p>${s.html()}</div></section>`);
+});
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hover = matchMedia('(hover: hover)').matches;
+
+/* 01: plate + follow */
+(()=>{const root=document.querySelector('.s1'),imgs=root.querySelectorAll('.plate img'),cap=root.querySelector('.plate .cap'),fl=document.querySelector('.follow'),fi=fl.querySelector('img');
+ let mode='fixed',tx=0,ty=0,cx=0,cy=0,raf;
+ const show=i=>{imgs.forEach((m,j)=>m.classList.toggle('on',j===i));const d=D[i];cap.innerHTML=i<0?'':`<b>${d.ph[0][1]}</b>${d.t}`;
+   if(i>=0)fi.src=P(D[i].ph[0][0]);};
+ root.querySelectorAll('summary').forEach((s,i)=>{s.addEventListener('mouseenter',()=>{show(i);if(mode==='follow')fl.classList.add('on')});s.addEventListener('focus',()=>show(i))});
+ root.querySelector('.list').addEventListener('mouseleave',()=>{fl.classList.remove('on');const o=root.querySelector('details[open]');show(o?+o.dataset.i:-1)});
+ root.querySelector('.list').addEventListener('mousemove',e=>{tx=e.clientX+24;ty=e.clientY-140;if(!raf)loop()});
+ function loop(){cx+=(tx-cx)*(still?1:.14);cy+=(ty-cy)*(still?1:.14);fl.style.transform=`translate(${cx}px,${cy}px)`;raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(loop):0}
+ document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));root.classList.toggle('follow-mode',mode==='follow')}));
+ if(!hover)document.querySelector('.toggle').hidden=true;
+})();
+
+/* 01b: gallery layers */
+(()=>{const root=document.querySelector('.s1b'),L=root.querySelectorAll('.mason');const show=k=>L.forEach(m=>m.classList.toggle('on',m.dataset.k===String(k)));
+ root.querySelectorAll('summary').forEach((s,i)=>{s.addEventListener('mouseenter',()=>show(i));s.addEventListener('focus',()=>show(i))});
+ root.querySelector('.list').addEventListener('mouseleave',()=>show('all'));
+})();
+
+/* 04: split plate with cycling photos */
+(()=>{const root=document.querySelector('.s4'),fr=root.querySelector('.frame'),cap=root.querySelector('.cap'),fig=fr.querySelector('.over .fig'),unit=fr.querySelector('.over .unit'),sums=root.querySelectorAll('summary');
+ let cur=0,k=0,t;
+ const paint=()=>{const d=D[cur],p=d.ph[k%d.ph.length];const im=fr.querySelectorAll('img');const next=im[(k+cur)%2===0?0:1];
+   const a=[...im];const on=a.find(m=>m.classList.contains('on'))||a[0];const off=a.find(m=>m!==on);
+   off.src=P(p[0]);off.onload=()=>{off.classList.add('on');on.classList.remove('on')};if(off.complete&&off.naturalWidth){off.classList.add('on');on.classList.remove('on')}
+   fig.textContent=d.fig;const pr=fr.querySelector('.over .pre');if(pr)pr.style.visibility=d.pre?'visible':'hidden';unit.textContent=d.unit;cap.innerHTML=`<b>${p[1]}</b>${d.t}`;sums.forEach((s,j)=>s.setAttribute('aria-current',j===cur))};
+ // keep two images only
+ [...fr.querySelectorAll('img')].slice(2).forEach(m=>m.remove());
+ const pick=i=>{if(i===cur&&t)return;cur=i;k=0;paint();clearInterval(t);if(!still)t=setInterval(()=>{k++;paint()},3200)};
+ sums.forEach((s,i)=>{s.addEventListener('mouseenter',()=>pick(i));s.addEventListener('focus',()=>pick(i))});
+ root.querySelector('.list').addEventListener('mouseleave',()=>{clearInterval(t);t=0});
+ cur=0;paint();
+})();
+
+/* 02: count-up, 06: draw spans when in view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');
+  if(e.target.id==='ledger'&&!still)e.target.querySelectorAll('[data-count]').forEach(el=>{const raw=el.dataset.count,n=parseFloat(raw.replace(/,/g,'')),suf=raw.replace(/[\d,.]/g,''),t0=performance.now(),dur=1600;
+   (function f(t){const p=Math.min(1,(t-t0)/dur),v=Math.round(n*(1-Math.pow(1-p,4)));el.textContent=v.toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.3});
+['ledger','timeline'].forEach(id=>io.observe(document.getElementById(id)));
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Oral History, Browse by series: the index beside the deck works as the exhibitions band's: each row (`.pf-series__entry`) is a button, and a click or Enter puts its series on the deck (`aria-current` on the row) instead of opening search; pointing at a row no longer changes the deck. From 80rem, where the index shows, the deck's caption is no longer aria-hidden and its Browse this series button is in the tab order, its name completed for screen readers with the series' name; narrower, the shelf's cards stay the links.
+
 - **2026-12-11:** Exhibition and fellows carousels from xl (1200px): the description (`.pf-showcase__blurb`) may run to `60ch` (was `44ch` at every width), still within its two columns. Why: on wide screens the 44ch measure left an empty band between the text and the cover; at about 75 characters a line more of the description shows before the clamp.
 
 - **2026-12-11:** Exhibition and fellows carousels with an index beside the canvas, from lg: the plate's light is an elliptical spotlight on the canvas (`radial-gradient(ellipse 16rem 24rem at calc(50% + 5rem) 50%)`, 50% at its heart, 90% from 80% of its radius, before the list) in place of yesterday's straight band of light, and the plate's picture is blurred 6px. Why: the band read as a stripe and showed the picture sharp, like a second cover. The list keeps 6:1 or better at 1024, 1440 and 1920px.

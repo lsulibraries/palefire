@@ -5103,11 +5103,14 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     $variables['figures'] = FALSE;
     foreach ($variables['tiles'] as $i => $tile) {
       $row = $ledger['rows'][_palefire_ledger_key($tile['url'])] ?? NULL;
-      $variables['tiles'][$i] += ['figure' => '', 'unit' => ''];
+      $variables['tiles'][$i] += ['figure' => '', 'qualifier' => '', 'unit' => ''];
       if (!is_array($row)) {
         continue;
       }
       $variables['tiles'][$i]['figure'] = trim((string) ($row['figure'] ?? ''));
+      // The word that qualifies the figure ("more than", "over",
+      // "exactly"), so the number itself carries no plus sign.
+      $variables['tiles'][$i]['qualifier'] = trim((string) ($row['qualifier'] ?? ''));
       $variables['tiles'][$i]['unit'] = trim((string) ($row['unit'] ?? ''));
       if (trim((string) ($row['note'] ?? '')) !== '') {
         $variables['tiles'][$i]['note'] = trim((string) $row['note']);
@@ -5125,9 +5128,9 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     // The Collections cabinet (Yours to Explore): when every row has a
     // cabinet in the file (_palefire_cabinet()), the ledger is drawn as one
     // drawer per row (includes/collections-cabinet.html.twig) instead of
-    // the spread: closed, a strip of its photos and its figure; open, its
-    // photos, four figures, one chart and its parts, on its lead photo
-    // faded. A row whose photos are all missing keeps the spread.
+    // the spread: closed, an index row with its figure, beside a gallery of
+    // every drawer's photos; open, four figures, one chart and its parts.
+    // A row whose photos are all missing keeps the spread.
     $variables['cabinet'] = (bool) $variables['tiles'];
     foreach ($variables['tiles'] as $i => $tile) {
       $row = $ledger['rows'][_palefire_ledger_key($tile['url'])] ?? NULL;

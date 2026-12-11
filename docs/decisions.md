@@ -38,6 +38,23 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-11: Collections cabinet closed rows are an index beside a
+  gallery (study 01b).** The filmstrip rows lacked composition and a clear
+  type hierarchy. Of seven studies plus 01b
+  (`docs/mockups/collections-closed-drawers.html`), the closed cabinet is
+  now a numbered index (name, figure, unit) on 11 of the 16 columns, beside
+  a gallery bled to the screen's edge: three strands of photos drifting
+  upward, gray at rest, the pointed-at drawer's own photos in color. It
+  supersedes the 12-10 filmstrip (the reel), the chart band at the row's
+  foot and the peek of figures. Open drawers are unchanged, and the gallery
+  steps aside while one is open. The drift runs only in view, has a pause
+  button and stops with reduced motion.
+- **2026-12-11: figures carry no plus sign; a word qualifies them.** The
+  ledger's `qualifier` sits in small mono capitals over the figure: "more
+  than" (LLMVC 250,000, Oral History 750), "over" (Book Collections
+  150,000, shorter, for variety) and "exactly" (University Archives 2,559,
+  a true count), so the numerals stay clean and the hedge lives in words.
+  The drawers keep their exact catalog-record counts.
 - **2026-12-10: an open drawer's name goes into the breadcrumb.** The
   pinned glass row under the breadcrumb bar read as a second header that
   wasn't the site's. Of six options (study C chosen), the drawer now joins

@@ -30,6 +30,11 @@
  *   and its height leaves the page above: the new drawer's row is brought
  *   to just under the breadcrumb bar in the same frame, so it opens in view
  *   instead of partway through.
+ * - The gallery beside the closed rows: pointing at a row (or focusing it)
+ *   crossfades that collection's layer in, loading its photos the first
+ *   time (data-pf-src); leaving the rows brings back the mixed layer. The
+ *   drift runs only while the gallery is on screen and the page is shown,
+ *   never with reduced motion, and its pause button holds it (WCAG 2.2.2).
  */
 (function (Drupal, once) {
   const HOST = '.pf-cabinet__tip-host';
@@ -424,6 +429,69 @@
           pending = 0;
           clear();
         });
+      });
+
+      once('pf-cabinet-gallery', '.pf-cabinet__gallery', context).forEach((gallery) => {
+        const list = gallery.closest('.pf-cabinet__drawers');
+        const layers = Array.from(gallery.querySelectorAll('.pf-cabinet__layer'));
+        const rest = gallery.querySelector('.pf-cabinet__layer.is-rest');
+        const pause = gallery.querySelector('.pf-cabinet__pause');
+        if (!list || !rest) {
+          return;
+        }
+        const load = (layer) => {
+          layer.querySelectorAll('img[data-pf-src]').forEach((img) => {
+            img.src = img.dataset.pfSrc;
+            img.removeAttribute('data-pf-src');
+          });
+        };
+        const show = (n) => {
+          const next = n === null ? rest : layers.find((layer) => layer.dataset.pfGallery === n) || rest;
+          load(next);
+          layers.forEach((layer) => layer.classList.toggle('is-on', layer === next));
+        };
+        list.querySelectorAll(':scope > .pf-cabinet__drawer > .pf-cabinet__row[data-pf-gallery]').forEach((row) => {
+          row.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'touch') {
+              show(row.dataset.pfGallery);
+            }
+          });
+          row.addEventListener('focus', () => show(row.dataset.pfGallery));
+        });
+        list.addEventListener('pointerleave', () => show(null));
+        list.addEventListener('focusout', (event) => {
+          if (!list.contains(event.relatedTarget)) {
+            show(null);
+          }
+        });
+
+        // The drift: on screen, the page shown, not held, motion allowed.
+        const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
+        let seen = false;
+        let held = false;
+        const run = () => {
+          const moving = seen && !held && !still() && !document.hidden;
+          gallery.classList.toggle('is-moving', moving);
+          if (pause) {
+            pause.hidden = still();
+          }
+        };
+        if (pause) {
+          pause.addEventListener('click', () => {
+            held = !held;
+            pause.setAttribute('aria-pressed', String(held));
+            run();
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            seen = entries[entries.length - 1].isIntersecting;
+            run();
+          }).observe(gallery);
+        }
+        document.addEventListener('visibilitychange', run);
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', run);
+        run();
       });
 
       // Esc with the pointer over a segment or a category, focus elsewhere.
