@@ -596,7 +596,10 @@
             </li>
           {% endif %}
           {% for row in toc_rows %}
-            <li class="pf-hero-banner pf-hero-banner--toc{{ row.episode ? ' pf-hero-banner--episode' }}"{% if row.num %} data-pf-num="{{ row.num }}"{% endif %}>
+            {# Next at Hill (row.next, _palefire_news_next()): the news row
+               while its event is 14 days away or less stays on a phone's
+               plate under Find us (_hero-find-us-plate.scss). #}
+            <li class="pf-hero-banner pf-hero-banner--toc{{ row.episode ? ' pf-hero-banner--episode' }}{{ row.next ? ' pf-hero-banner--next' }}"{% if row.num %} data-pf-num="{{ row.num }}"{% endif %}>
               {% if row.episode %}
                 {{ attach_library('palefire/podcast') }}
                 <button type="button" class="pf-podcast__play pf-hero-banner__play" data-pf-podcast-src="{{ row.episode.episode.mp3 }}" data-pf-podcast-title="{{ row.episode.episode.title }}" data-pf-podcast-kicker="{{ row.episode.episode.kicker }}"{% if row.episode.episode.captions %} data-pf-podcast-captions="{{ row.episode.episode.captions }}"{% endif %}>

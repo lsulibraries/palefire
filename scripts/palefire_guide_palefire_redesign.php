@@ -2127,6 +2127,7 @@ HTML),
 HTML),
   $text('Fri Dec 11: The event date in the page’s own lettering', <<<'HTML'
 <ul>
+<li>[design] On a phone, the next event now shows under Find us at the top of the Special Collections page when it is two weeks away or less, with its date and forecast; it had been hidden there with the other contents links.</li>
 <li>[staff] A read-only check of what the library calendar’s connection allows, to see whether visitors could sign up for an event without leaving the page.</li>
 <li>[design] Register is now a solid button like Enter the exhibition, so signing up stands out from the quieter Details link.</li>
 <li>[feature] The featured event now shows its details from the library calendar: who presents it, a short description, who it is for, and whether registration is required, with the seats left. An event that takes registrations links straight to Register, and its row in the Upcoming list says registration is required.</li>

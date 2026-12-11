@@ -668,6 +668,7 @@ function _palefire_hero_news_part(ParagraphInterface $hero, array &$variables): 
       'label' => $next ? $next['label'] : ($eyebrow !== '' ? $eyebrow : $title),
       'title' => $next ? $next['title'] : $title,
       'url' => '#' . $id,
+      'next' => !empty($next['soon']),
     ],
   ];
 }
@@ -1016,6 +1017,8 @@ function _palefire_hero_toc(ParagraphInterface $hero, array &$variables): array 
  * day has one), title: the event's. With no event, the section's feature:
  * "From the blog · Nov 12, 2026" or "On view · through Mar 14" and its
  * title. NULL with neither, and the row names the section as any other.
+ * soon: TRUE when the event starts 14 days from now or less (or is under
+ * way), so the row stands out as Next at Hill (landing.html.twig).
  */
 function _palefire_news_next(ParagraphInterface $section, CacheableMetadata $cache): ?array {
   $news = _palefire_news_events($section, $cache);
@@ -1034,7 +1037,9 @@ function _palefire_news_next(ParagraphInterface $section, CacheableMetadata $cac
   if ($event['weather']) {
     $parts[] = $event['weather']['high'] !== NULL ? $event['weather']['high'] . '° ' . $event['weather']['condition'] : $event['weather']['condition'];
   }
-  return ['label' => implode(' · ', array_filter($parts)), 'title' => $event['title']];
+  $starts = strtotime((string) $event['iso']);
+  $soon = $starts !== FALSE && $starts - \Drupal::time()->getRequestTime() <= 14 * 86400;
+  return ['label' => implode(' · ', array_filter($parts)), 'title' => $event['title'], 'soon' => $soon];
 }
 
 /**

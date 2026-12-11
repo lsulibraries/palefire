@@ -7,7 +7,8 @@
 // The section rows under it (Quick Start, Map, Visit, What Hill Holds) are
 // hidden here: the Contents button and the breadcrumb's Contents menu, both
 // on the first screen, lead to the same places. The podcast's row stays (its
-// Play is not in Contents). Wider screens keep the column of rows.
+// Play is not in Contents), and so does Next at Hill, an event 14 days away
+// or less (.pf-hero-banner--next). Wider screens keep the column of rows.
 // Mockup and evaluation: docs/mockups/special-mobile-hero.html (option A).
 
 $pf-plate-hero: 'html:root .pf-landing.pf-landing--cover.pf-landing--wash > .pf-landing__lead.pf-landing__lead--hero';
@@ -29,8 +30,19 @@ $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--ma
         content: none;
       }
 
-      > .pf-hero-banner--toc:not(.pf-hero-banner--episode) {
+      > .pf-hero-banner--toc:not(.pf-hero-banner--episode, .pf-hero-banner--next) {
         display: none;
+      }
+
+      // Next at Hill under Find us: on the plate's solid color out to the
+      // screen's edges (as the plate below), with no number, so the plate
+      // runs on unbroken into the band.
+      > .pf-hero-banner--next {
+        border-image: linear-gradient(var(--pf-plate-bg), var(--pf-plate-bg)) fill 0 / 0 / 0 100vmax;
+
+        &::before {
+          content: none;
+        }
       }
 
       // The plate: a fade from the film into the band's color, then the

@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** `scripts/palefire_libcal_api_probe.php`: a read-only check of what the LibCal API lets this site do with events, before building registration into the page. It prints the token's scope (never the token), one registration event's fields, and only the HTTP status and a count for its registrations. It registers no one.
+
 - **2026-12-11:** News and events: Register is the exhibitions' slab (`.pf-exhibit-button--primary`, as "Enter the exhibition" and "Browse them all"): a solid 13px mono plate with its arrow, the accent on hover, at least 12rem wide. `.pf-news__register` sets the slab's scoped `--pf-exhibit-mono` and `--pf-exhibit-accent` to the section's mono and gold. An event without registration keeps the quiet underlined Details link.
 
 - **2026-12-11:** News and events: the featured event shows its LibCal details: the presenter ("With ...") under the title, the description (plain text, 320 characters, three lines) under the time and place, and Who (audience) and Registration ("Required · 119 seats left", or "full") in the Programs tiles' facts voice (`.pf-news__facts`). An event that takes registrations links "Register" instead of "Details", and its Upcoming row says "Registration required". On a phone the pinned feature hides the presenter, description and facts to stay compact. The fields come from libcal_gantt's `NewsEvents::normalize()` (same cached request); an older module gives none and the feature looks as before.
