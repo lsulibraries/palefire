@@ -10,6 +10,8 @@
  *   the tab order; the arrow keys, Home and End move along the bars.
  * - The table sorts by any column: its headers become buttons, and the
  *   column sorted by says so (aria-sort).
+ * - The table's column for the chart's figure is washed in the accent
+ *   (is-charted), so the chart and its column read together.
  * - A row picks its period too: its name is a button (pressed for the one
  *   shown), and a click anywhere else on the row does the same, unless
  *   it ends a drag to select its numbers.
@@ -301,6 +303,7 @@
         });
         rows.append(tr);
       });
+      markColumn();
       root.querySelectorAll('.pf-ig__table thead th').forEach((th) => {
         const sorted = th.dataset.sort === state.sort;
         if (sorted) {
@@ -422,10 +425,19 @@
       sided.value.textContent = v === null || v === undefined ? '–' : number(v);
     }
 
+    // The chart's figure's column in the table: its header and cells.
+    function markColumn() {
+      const index = data.metrics.findIndex((m) => m.key === state.metric) + 1;
+      root.querySelectorAll('.pf-ig__table tr').forEach((tr) => {
+        [...tr.children].forEach((cell, i) => cell.classList.toggle('is-charted', i === index));
+      });
+    }
+
     // The pinned bar (dock()); syncDock() keeps it on the report's state.
     let docked = null;
     function syncDock() {
       drawSide();
+      markColumn();
       if (!docked) {
         return;
       }

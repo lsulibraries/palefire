@@ -22,8 +22,11 @@
   max-width: none;
 }
 
-// The Instagram report sits in a text block ([instagram]); the block lets
-// it reach its own 60rem cap, room for the chart on its side.
-.pf-guide--wide > .pf-guide-block:has(> .pf-ig) {
+// The Instagram report sits in a text block ([instagram]). In a wide
+// section the block and the report both drop their caps, so the report runs
+// the page column: on a guide without a TOC, from the head's rule to its
+// end, the footer's edges (_layout.scss).
+.pf-guide--wide > .pf-guide-block:has(> .pf-ig),
+.pf-guide--wide .pf-ig {
   max-width: none;
 }

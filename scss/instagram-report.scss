@@ -781,6 +781,30 @@ html.pf-ig-docked {
     > :first-child {
       box-shadow: inset 3px 0 0 var(--pf-ig-accent);
     }
+
+    // Its name in the emphasis color, as the picked bar's label in the
+    // chart on its side: the two are the same pick.
+    > th {
+      color: var(--pf-ig-strong);
+    }
+  }
+
+  // The chart's figure's column (js/instagram-report.js): a faint accent
+  // wash over the row's own, and its header in the accent (6:1 and over on
+  // every reading color).
+  .is-charted {
+    background: color-mix(in srgb, var(--pf-ig-accent) 9%, transparent);
+  }
+
+  thead .is-charted {
+    color: var(--pf-ig-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    th,
+    td {
+      transition: background-color .3s ease, color .3s ease;
+    }
   }
 }
 
