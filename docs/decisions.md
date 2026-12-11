@@ -216,14 +216,16 @@ it) when it is reversed, and say what replaced it.
   exhibition review matched. The values live in
   `scripts/palefire_exhibit_cover_labels_standard.php`.
 - **2026-12-10: with an index beside the canvas, the band's picture is lit
-  by a spotlight on the canvas.** An ellipse (16rem by 24rem, centered 5rem
-  past the band's middle, where the stage starts at every width) is open
-  (50%) at its heart and back to 90% by 80% of its radius, before the list
-  starts; the picture is blurred 6px. Reason: the old wash was lightest at
-  the right edge, behind the list, and its muted gray fell to about 4.1:1
-  over light pictures. A straight band of light (the first fix, 12-10) read
-  as a stripe and showed the picture too sharp. Bands without an index
-  keep the old wash.
+  by a spotlight on the canvas.** A wide ellipse (24rem by 32rem, centered
+  5rem past the band's middle, where the stage starts at every width) is
+  open (40%) out to 40% of its radius and back to 88% by 82%, before the
+  list starts; the picture is blurred 2px. Reason: the old wash was
+  lightest at the right edge, behind the list, and its muted gray fell to
+  about 4.1:1 over light pictures. Tried first: a straight band of light
+  (read as a stripe, the picture too sharp), then a smaller, darker
+  spotlight blurred 6px (too dark and too blurry). Picked 2026-12-11 from
+  rendered options. Bands without an index keep the old wash.
+
 - **Captions keep the transcript's word order.** Timing may move, words never
   do (`docs/read-along-captions.md`).
 

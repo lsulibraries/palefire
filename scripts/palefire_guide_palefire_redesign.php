@@ -2131,6 +2131,11 @@ HTML),
 <li>[design] In the exhibition and fellows carousels on wide screens, the description beside the cover now runs further across the empty space before it, about 75 characters a line, so more of it shows before it is cut off.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A wider, clearer spotlight', <<<'HTML'
+<ul>
+<li>[design] The spotlight on an exhibition’s cover, where a list stands beside it, is wider and brighter, and the picture behind the band is only lightly softened, so the band no longer looks dark or blurry. The list keeps its contrast.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

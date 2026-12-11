@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Collections cabinet, closed rows: the drawer's chart is pressed into a 12px band along each row's foot (`.pf-cabinet__rule`; University Archives' density steps, Oral History's river, the other kinds' parts as a stepped skyline), faint at rest, the accent and 60% taller on hover or focus. The figure now sits over its unit from the left (`.pf-cabinet__count`), and pointing at or focusing a closed row lifts it away as the drawer's four figures rise in its place (`.pf-cabinet__peek`, aria-hidden, staggered after a 150ms rest). The peek stays within the row's 128px, so hovering moves nothing below (a hover-grown row would count as layout shift). Built in `collections-cabinet.html.twig` from the chart data `_palefire_cabinet()` already returns; no PHP or data change.
+
 - **2026-12-11:** Collections cabinet: opening a drawer no longer jolts the row's reel. The open row shrinks to its name (128px to about 65px) in one frame, so the reel's `height: 100%` squares shrank and slid along, and the open row dropped its `overflow: clip` while a hovered reel was still at `scale: 1.04`, so it spilled past the row while fading. `.pf-cabinet__reel` is now `inset: 0 0 auto; height: max(100%, 8rem)` (the closed row's height) and every `.pf-cabinet__row` clips.
 
 - **2026-12-10:** Exhibitions band, from lg: the picture's View record link on the progress rule can be clicked again. The summaries' cell (`.pf-showcase__summaries`, rows 2 to 4) spans the rule's row too, empty there, and painted over it, so it took the pointer over the left half of the rule. `.pf-showcase__progress` is now `position: relative; z-index: 1`.
