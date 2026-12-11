@@ -2127,6 +2127,7 @@ HTML),
 HTML),
   $text('Fri Dec 11: The event date in the page’s own lettering', <<<'HTML'
 <ul>
+<li>[feature] The featured event now shows its details from the library calendar: who presents it, a short description, who it is for, and whether registration is required, with the seats left. An event that takes registrations links straight to Register, and its row in the Upcoming list says registration is required.</li>
 <li>[design] Happening at Hill: the large day number now uses the same lettering as every other big figure on the Special Collections page, so it no longer looks borrowed from another site. Beside it, behind a thin rule, the weekday sits over the month, most specific first, in white and gray, so gold marks only the number.</li>
 </ul>
 HTML),

@@ -16,6 +16,13 @@
  * reader users meet one feature and the list. The list names every event
  * in full by itself.
  *
+ * Under the title, the event's details from LibCal when it has them: the
+ * presenter, the description (three lines), and Who (audience) and
+ * Registration (with seats left) in the Programs tiles' facts voice. An
+ * event that takes registrations links "Register" in place of "Details".
+ * On a phone the pinned feature keeps to the essentials; the row there
+ * says registration is required.
+ *
  * Cached with the page for a day: each event carries its start and end,
  * and the script drops any that has ended and writes "in N days".
  *
@@ -69,8 +76,20 @@
               <p class="pf-news__day" aria-hidden="true">{{ event.n }}</p>
               <p class="pf-news__month"><span class="visually-hidden">{{ event.date }}</span><span aria-hidden="true"><span class="pf-news__weekday">{{ event.weekday }}</span> <span class="pf-news__month-name">{{ event.month }}</span></span></p>
               <h3 class="pf-news__title" id="{{ news_id }}-f{{ event.i }}">{{ event.title }}</h3>
+              {% if event.presenter %}
+                <p class="pf-news__presenter">{{ 'With @name'|t({'@name': event.presenter}) }}</p>
+              {% endif %}
               {% if event.meta %}
                 <p class="pf-news__meta">{{ event.meta }}</p>
+              {% endif %}
+              {% if event.description %}
+                <p class="pf-news__text pf-news__desc">{{ event.description }}</p>
+              {% endif %}
+              {% if event.audience or event.registration %}
+                <dl class="pf-news__facts">
+                  {% if event.audience %}<div><dt>{{ 'Who'|t }}</dt><dd>{{ event.audience }}</dd></div>{% endif %}
+                  {% if event.registration %}<div><dt>{{ 'Registration'|t }}</dt><dd>{{ event.registration }}</dd></div>{% endif %}
+                </dl>
               {% endif %}
               {% if event.weather %}
                 {% set w = event.weather %}
@@ -89,7 +108,7 @@
               {% endif %}
               {% if event.url %}
                 <p class="pf-news__actions">
-                  <a class="pf-news__action" href="{{ event.url }}">{{ 'Details'|t }}<span class="visually-hidden">: {{ event.title }}</span> <span aria-hidden="true">→</span></a>
+                  <a class="pf-news__action" href="{{ event.url }}">{{ event.register ? 'Register'|t : 'Details'|t }}<span class="visually-hidden">: {{ event.title }}</span> <span aria-hidden="true">→</span></a>
                 </p>
               {% endif %}
             </article>
@@ -106,7 +125,7 @@
                   <span class="pf-news__row-body">
                     <span class="visually-hidden">{{ event.date }}: </span>
                     <span class="pf-news__row-title">{{ event.title }}</span>
-                    <span class="pf-news__row-meta">{{ event.kind }}{% if event.time %} · {{ event.time }}{% endif %}</span>
+                    <span class="pf-news__row-meta">{{ event.kind }}{% if event.time %} · {{ event.time }}{% endif %}{% if event.registration %} · {{ 'Registration required'|t }}{% endif %}</span>
                   </span>
                   {% if event.weather and event.weather.high is not null %}
                     <span class="pf-news__row-wx">

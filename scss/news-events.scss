@@ -313,6 +313,41 @@ $pf-news-wash: var(--bs-body-bg);
   color: $pf-news-muted;
 }
 
+// The event's details from LibCal: who presents, under the title; then the
+// description (.pf-news__text, three lines) and Who and Registration in the
+// Programs tiles' facts voice (_tile-showcase.scss), on a hairline.
+.pf-news__presenter {
+  margin-top: .4rem !important;
+  font-size: 1rem;
+  color: var(--bs-body-color);
+}
+
+.pf-news__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .25rem 1rem;
+  max-width: 52ch;
+  margin: .9rem 0 0;
+  padding-top: .75rem;
+  border-top: 1px solid $pf-hairline;
+  font-size: .8125rem;
+  line-height: 1.45;
+
+  div {
+    display: contents;
+  }
+
+  dt {
+    font-weight: 500;
+    color: var(--bs-emphasis-color, var(--bs-body-color));
+  }
+
+  dd {
+    margin: 0;
+    color: $pf-news-muted;
+  }
+}
+
 // The forecast: icon, high / low, condition (and when rain starts, for
 // today and tomorrow), and the Open-Meteo credit for days 8 to 16.
 .pf-news__wx {
@@ -784,7 +819,10 @@ $pf-news-wash: var(--bs-body-bg);
       font-size: 1rem;
     }
 
-    .pf-news__actions {
+    .pf-news__actions,
+    .pf-news__presenter,
+    .pf-news__desc,
+    .pf-news__facts {
       display: none !important;
     }
   }

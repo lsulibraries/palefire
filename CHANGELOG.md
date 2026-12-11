@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Exhibitions: essays hang with the pictures they discuss. `scripts/palefire_exhibit_pairings.php` applies the pairing audit (`scripts/data/exhibit-pairings.json`, 26 exhibitions: 57 opening essays onto their galleries, 86 essays taking the figures and books of 134 entries), because essays and their pictures hung as separate tiles. Two or more pictures open as a set, one at a time with a strip of thumbnails and names under it, and names in the essay show their picture; the wall shows "×3" after the picture mark and the reading time. Old anchors keep working through State `palefire.exhibit_was` (`data-pf-was`).
+
 - **2026-12-11:** Exhibition and fellows carousels with an index beside the canvas, from lg: a round, even wash instead of a spotlight. The cover sits 1.3rem from the text and 2.5rem from the list, so a pool of light either reached the text or hid behind the cover, and every version read as a column or a ring. Now the wash is 81% of the band color inside a circle centered on the cover (to 14rem, 18rem from xl), easing on a Gaussian curve to the band color by 38rem (46rem), so it never shows an edge and is never lighter than 81%. The list has no backing of its own any more; at 81% every text in the band keeps 4.5:1 over a pure white picture at .62, and the per-picture sampler still raises darker pictures.
 
 - **2026-12-11:** Collections cabinet gallery: the strands drift about a quarter slower (115s, 175s, 130s and 160s a loop), so the motion stays in the background and a photo stays in view long enough to catch.

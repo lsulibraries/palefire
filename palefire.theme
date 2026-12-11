@@ -1113,6 +1113,22 @@ function _palefire_news_events(ParagraphInterface $paragraph, CacheableMetadata 
           'source' => (string) ($w['source'] ?? ''),
         ];
       }
+      // The event's details (libcal_gantt 2026-12-11; an older module
+      // gives none, and the feature shows as before).
+      $description = (string) ($event['description'] ?? '');
+      if ($description !== '') {
+        $description = Unicode::truncate($description, 320, TRUE, TRUE);
+      }
+      $audience = implode(', ', (array) ($event['audience'] ?? []));
+      $left = isset($event['seatsLeft']) && is_numeric($event['seatsLeft']) ? (int) $event['seatsLeft'] : NULL;
+      $register = '';
+      if (!empty($event['registration'])) {
+        $register = match (TRUE) {
+          $left === 0 => (string) t('Required · full'),
+          $left !== NULL => (string) \Drupal::translation()->formatPlural($left, 'Required · 1 seat left', 'Required · @count seats left'),
+          default => (string) t('Required'),
+        };
+      }
       $data['events'][] = [
         'i' => $i,
         'title' => $event['title'],
@@ -1133,6 +1149,11 @@ function _palefire_news_events(ParagraphInterface $paragraph, CacheableMetadata 
         'image' => $event['image'],
         'image_alt' => $event['imageAlt'],
         'weather' => $weather,
+        'description' => $description,
+        'presenter' => (string) ($event['presenter'] ?? ''),
+        'audience' => $audience,
+        'registration' => $register,
+        'register' => $register !== '' && $left !== 0,
       ];
     }
   }
