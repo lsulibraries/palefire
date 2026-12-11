@@ -20,6 +20,7 @@
  *   field_cp_caption    plain text, one or two sentences
  *   field_cp_source     the collection or record it comes from
  *   field_cp_call       call number, Mss. number or record group
+ *   field_cp_record     catalog record number: the viewer's Catalog record button
  *   field_cp_links      up to three links, on /v2 or https
  *   field_cp_focus      crop center, e.g. "50% 25%"
  *   field_cp_weight     Order (lower first)
@@ -95,6 +96,9 @@ $fields = [
   'field_cp_call' => ['Call number', 'string', ['max_length' => 128], 1,
     'The call number, Mss. number or record group, copied from the catalog or finding aid, e.g. "Mss. 4953", "QL616 .R46 1719 VAULT" or "RG A5000". Every photo should have one; the Staff notes below say where you found it.',
     [], ['type' => 'string_textfield', 'weight' => 5, 'settings' => ['size' => 40]]],
+  'field_cp_record' => ['Catalog record number', 'string', ['max_length' => 16], 1,
+    'The number of the photo’s record in the LSU catalog (the digits after SD_LSU: in the record’s address, or shown on the row in Combined Search). With it, the viewer shows a Catalog record button that opens Combined Search on this record. Leave empty when the item has no catalog record: no button is shown.',
+    [], ['type' => 'string_textfield', 'weight' => 5.5, 'settings' => ['size' => 16]]],
   'field_cp_links' => ['Links', 'link', [], 3,
     'Up to three links shown with the photo, each with link text, e.g. "Search the collections". Use a page on this site (start with /, such as /v2/search?mode=special&q=Gladys%20Clark%20Papers) or an https address. Keep links on /v2: do not link to the Louisiana Digital Library, the Scholarly Repository or a PDF.',
     ['settings' => ['link_type' => 17, 'title' => 2]], ['type' => 'link_default', 'weight' => 6]],

@@ -4438,6 +4438,14 @@ function _palefire_collection_photos(string $row_key, CacheableMetadata $cache):
       continue;
     }
     $links = [];
+    // Catalog record: the call number searched in Combined Search, the record
+    // marked as the Linked item (field_cp_record), only where the record is
+    // known, so the button never lands on an empty search.
+    $call = trim((string) $node->get('field_cp_call')->value);
+    $record = preg_replace('/\D/', '', (string) ($node->hasField('field_cp_record') ? $node->get('field_cp_record')->value : ''));
+    if ($call !== '' && $record !== '') {
+      $links[] = ['Catalog record', '/v2/search?q=' . rawurlencode('"' . $call . '"') . '&source%5B0%5D=catalog&record=' . $record];
+    }
     foreach ($node->get('field_cp_links') as $item) {
       $uri = (string) $item->uri;
       $links[] = [(string) $item->title, str_starts_with($uri, 'internal:') ? substr($uri, 9) : $uri];

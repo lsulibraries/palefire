@@ -25,6 +25,11 @@
  * images are <images>/<drawer>/<file>, copied to public://special/gallery/.
  * They are created unpublished, so an editor looks each over, then
  * publishes it. Add publish=1 to publish them as they come in.
+ *
+ * Either way, a photo's Catalog record number (field_cp_record) is filled
+ * from data/collection-photo-records.json (call number => the catalog's
+ * record number) where it is empty, also on photos already there, so the
+ * viewer's Catalog record button appears. A number an editor entered is kept.
  */
 
 use Drupal\Core\File\FileExists;
@@ -103,6 +108,10 @@ else {
   $folder = 'public://special/collections';
 }
 
+$records_file = $theme . '/data/collection-photo-records.json';
+$records = is_readable($records_file) ? (json_decode((string) file_get_contents($records_file), TRUE) ?: []) : [];
+$linked = 0;
+
 $nodes = \Drupal::entityTypeManager()->getStorage('node');
 $fs = \Drupal::service('file_system');
 $made = 0;
@@ -116,6 +125,14 @@ foreach ($todo as $item) {
     ->condition('field_cp_drawer', $item['drawer'])->condition('title', $title)->range(0, 1)->execute();
   if ($exists) {
     $kept++;
+    $node = $nodes->load((int) reset($exists));
+    $call = trim((string) $node->get('field_cp_call')->value);
+    if ($node->hasField('field_cp_record') && $node->get('field_cp_record')->isEmpty() && $call !== '' && !empty($records[$call])) {
+      if ($apply) {
+        $node->set('field_cp_record', (string) $records[$call])->save();
+      }
+      $linked++;
+    }
     continue;
   }
   if (!$apply) {
@@ -177,6 +194,7 @@ foreach ($todo as $item) {
     'field_cp_caption' => trim((string) ($photo['caption'] ?? '')),
     'field_cp_source' => trim((string) ($photo['source'] ?? '')),
     'field_cp_call' => trim((string) ($photo['call'] ?? '')),
+    'field_cp_record' => (string) ($records[trim((string) ($photo['call'] ?? ''))] ?? ''),
     'field_cp_links' => $links,
     'field_cp_focus' => trim((string) ($photo['focus'] ?? '')),
     'field_cp_weight' => $item['weight'],
@@ -187,7 +205,7 @@ foreach ($todo as $item) {
   $made++;
 }
 
-echo ($apply ? 'Added' : 'Would add') . " $made, left $kept that were already there.\n";
+echo ($apply ? 'Added' : 'Would add') . " $made, left $kept that were already there; " . ($apply ? 'gave' : 'would give') . " $linked of them a catalog record number.\n";
 foreach ($skipped as $line) {
   echo "Skipped: $line\n";
 }
