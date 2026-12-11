@@ -2121,6 +2121,11 @@ HTML),
 <li>[design] Where a list stands beside an exhibition’s cover, the light on the picture behind the band is now a soft round spotlight on the cover rather than a straight band, and the picture is gently blurred, so it reads as the room’s light rather than a second picture. The list stays on the darker wash, keeping its contrast.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Sugar at LSU opens on the P.O.J. cane bulletin', <<<'HTML'
+<ul>
+<li>[content] Sugar at LSU’s title page now shows the American Sugar Cane League’s Bulletin of March 1, 1925, announcing P.O.J. cane, in place of the 1905 sugar kettle. The scan is small, so it is shown whole over a blur of itself, with its label and a link to the finding aid. The Introduction’s text and About the Exhibition’s credits now sit over each gallery’s opening picture with Read more, instead of hanging as a tile below. The kettle now hangs in History to the 1700s, beside case 1.</li>
+</ul>
+HTML),
   $text('Fri Dec 11: Longer lines on wide screens', <<<'HTML'
 <ul>
 <li>[design] In the exhibition and fellows carousels on wide screens, the description beside the cover now runs further across the empty space before it, about 75 characters a line, so more of it shows before it is cut off.</li>

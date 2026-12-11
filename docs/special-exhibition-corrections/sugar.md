@@ -17,7 +17,8 @@ Each picture’s source, best copy first.
 
 | Picture | Old file | Now from |
 |---|---|---|
-| Cover: first kettle used in making sugar in Louisiana, 1905 | none (case 1 listed a modern photo of the kettle) | LDL lsu-ua-uap:2153, JP2 master 4345px, as 2560px |
+| Cover (from 2026-12-11): American Sugar Cane League, *Bulletin*, March 1, 1925, P.O.J. cane announcement (also in The 1900s) | sug7b.jpg, 444×600 | old file, framed |
+| First kettle used in making sugar in Louisiana, 1905 (the cover until 2026-12-11; now in History to the 1700s) | none (case 1 listed a modern photo of the kettle) | LDL lsu-ua-uap:2153, JP2 master 4345px, as 2560px |
 | Introduction lead: Audubon Sugar Factory, Baton Rouge, 1926 | none (listed in case 9) | LDL lsu-ua-uap:2129, JP2 master 2941px, as 2560px |
 | History to the 1700s lead: Sugar Kettle marker, 1970 | none | LDL lsu-ua-uap:2347, JP2 master 6179px, as 2560px |
 | The 1800s lead: Mugnier, No. 518, Levee, Sugar Sheds, & Refinery | sug3.jpg, 600px | LDL lsu-sc-gfm:10, 2560px (the same glass negative) |
@@ -32,7 +33,7 @@ Each picture’s source, best copy first.
 
 - No rescans of the other old pictures were found. Searched: R:\SpecialCollections\Exhibitions (Completed Exhibitions, Online_Exhibitions, the top-level folders; the only sugar-related scans are in EXHIB_Of Kin and Cane_spring2013, which has other Gay family pictures, not sug6b), and the LDL export’s MODS for every LSU collection (Harper’s, Waud, Davidson, Rillieux, Porter, Rochefort, Dureau, Silliman, Hollywood, Southdown, P.O.J., sugar mill, sugarhouse and more). The Coates, Minor and Gay papers’ photographs, the Harper’s engravings and the book illustrations are not in the LDL.
 - The Mugnier negative is wider than the old crop; it is used uncropped.
-- Framing: every lead and the cover is 1280×720 or larger except Also on Display’s, the old 447×600 file (no larger copy found), so that gallery has Show whole image set: the picture whole over a blur of itself, not enlarged. The cover (2560px) is not framed.
+- Framing: every lead and the cover is 1280×720 or larger except Also on Display’s, the old 447×600 file (no larger copy found), so that gallery has Show whole image set: the picture whole over a blur of itself, not enlarged. The cover, the 444×600 Bulletin, is framed (Frame the cover).
 - The old caption dates the laboratory photograph 1899; the LDL has two prints, uap:553 (1899) and uap:2340 (1909, larger). The 1899 record is used.
 
 ## Corrected

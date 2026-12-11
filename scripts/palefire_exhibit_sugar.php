@@ -27,7 +27,10 @@
  * each case’s essay is a text plate (heading, written Summary, its
  * paragraphs, then the case’s other items as a list), and its pictures
  * hang after it as entries, so the object view reads plate, pictures,
- * next plate. Bibliography is a Sources list.
+ * next plate. Bibliography is a Sources list. A gallery’s "intro" is its
+ * own opening text, before its entries: shown over its lead with
+ * "Read more" (Introduction, a story with the cover opening, and About
+ * the Exhibition, a wall).
  *
  * Images: the old pages had 29, at 600 px. Three are replaced by better
  * scans of the same items in the Louisiana Digital Library (the levee,
@@ -231,7 +234,10 @@ $has = fn (string $name) => (bool) FieldConfig::loadByName('paragraph', 'exhibit
 $plates = 0;
 $pictures = 0;
 foreach ($data['pages'] as $n => $page) {
-  echo sprintf('%d. %s (wall, lead %s%s)', $n + 1, $page['title'], $page['lead'], empty($page['lead_whole']) ? '' : ', shown whole') . PHP_EOL;
+  echo sprintf('%d. %s (%s, lead %s%s)', $n + 1, $page['title'], $page['display'] ?? 'wall', $page['lead'], empty($page['lead_whole']) ? '' : ', shown whole') . PHP_EOL;
+  if (!empty($page['intro'])) {
+    echo '     intro: ' . count($page['intro']) . ' paragraphs' . PHP_EOL;
+  }
   foreach ($page['blocks'] as $b) {
     if ($b['type'] === 'plate') {
       $plates++;
@@ -252,14 +258,20 @@ if (!$apply) {
 $fs->prepareDirectory($destination, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
 $sections = [];
 foreach ($data['pages'] as $page) {
+  // The gallery's opening text, then its entries.
+  $intro = array_map(fn ($part) => Paragraph::create([
+    'type' => 'guide_text',
+    'field_block_body' => $html(is_array($part) ? $part['html'] : $part),
+    'field_text_style' => is_array($part) ? ($part['style'] ?? 'default') : 'default',
+  ]), $page['intro'] ?? []);
   $values = [
     'type' => 'exhibit_page',
     'field_section_title' => $page['title'],
     'field_section_anchor' => $page['anchor'],
     'field_exhibit_lead' => ['target_id' => $media($page['lead'])],
     'field_exhibit_lead_focus' => $page['focus'] ?? 'center',
-    'field_exhibit_display' => 'wall',
-    'field_guide_blocks' => array_map($entry, $page['blocks']),
+    'field_exhibit_display' => $page['display'] ?? 'wall',
+    'field_guide_blocks' => array_merge($intro, array_map($entry, $page['blocks'])),
   ];
   // Only a lead under 1280×720 is shown whole, framed over a blur of itself;
   // larger leads fill the screen.
@@ -283,8 +295,9 @@ $values = [
   'field_exhibit_credit' => $html($data['credit']),
   'field_exhibit_cover' => ['target_id' => $media($data['cover'])],
   'field_exhibit_year' => $data['year'],
-  // The cover is the LDL master at 2560px, so it fills the screen (not
-  // framed), with its object label.
+  // The cover is the 1925 Bulletin at 444×600, so it is framed (shown
+  // whole over a blur of itself), with its object label.
+  'field_exhibit_cover_framed' => empty($data['cover_framed']) ? 0 : 1,
   'field_exhibit_cover_maker' => $label['maker'],
   'field_exhibit_cover_title' => $label['title'],
   'field_exhibit_cover_date' => $label['date'],

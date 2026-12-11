@@ -2,13 +2,14 @@
  "title": "Sugar at LSU",
  "subtitle": "A Chronology",
  "credit": "<p>An exhibition from LSU Libraries Special Collections for the two hundredth anniversary of commercial sugar production in Louisiana, 1995. Curated by Christina Riquelmy and Debra Currie; mounted by Emily Robison. The text is the 1995 exhibition’s, so its “today” is 1995.</p>",
- "cover": "first-sugar-kettle-1905.jpg",
+ "cover": "sug7b.jpg",
+ "cover_framed": true,
  "cover_label": {
-   "maker": "",
-   "title": "First kettle used in making sugar in Louisiana",
-   "date": "1905",
-   "medium": "Photograph. LSU Photograph Collection, 1886–1926, University Archives",
-   "url": "https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2153"
+   "maker": "American Sugar Cane League of the U.S.A.",
+   "title": "P.O.J. cane: an important announcement",
+   "date": "March 1, 1925",
+   "medium": "Bulletin, vol. 3, no. 11. Henry C. Minor Estate Partnership Papers, Mss. 1509, Louisiana and Lower Mississippi Valley Collections",
+   "url": "https://lib.lsu.edu/sites/default/files/sc/findaid/1509m.pdf"
  },
  "year": "1995",
  "source": "https://lib.lsu.edu/sugar/introduction (Showcase nodes 274–281, from the 1995 exhibition’s website, revised 2002)",
@@ -57,18 +58,12 @@
    "lead": "audubon-sugar-factory-1926.jpg",
    "focus": "center",
    "lead_caption": "<p><strong>The Audubon Sugar Factory on the new LSU campus in Baton Rouge, 1926, the year after the sugar school moved there from Audubon Park.</strong><br>LSU Photograph Collection, 1886–1926, University Archives, LSU Libraries Special Collections. <a href=\"https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2129\">Louisiana Digital Library</a></p>",
-   "blocks": [
-    {
-     "type": "plate",
-     "title": "Two Hundred Years of Louisiana Sugar",
-     "anchor": "two-hundred-years",
-     "summary": "LSU’s part in preserving the history of Louisiana’s sugar industry, told in a chronological panorama of the artifacts and techniques of sugar production.",
-     "body": [
-      "<p>Celebrating the 200th anniversary of commercial sugar production in Louisiana (1995), this exhibition highlights the role and contributions of Louisiana State University in preserving the vital history of the sugar industry in our state. The extensive holdings in the LSU Libraries’ Special Collections, supplemented by materials from the Libraries’ general collection, the LSU Rural Life Museum, the Audubon Sugar Institute, the LSU Agricultural Center, and generous individuals, offer a chronological panorama of the artifacts and techniques of sugar production in Louisiana and the Lower Mississippi Valley.</p>",
-      "<p>The online exhibition is based on the 1995 physical exhibition curated by LSU librarians Christina Riquelmy and Debra Currie and mounted by Emily Robison. Its thirteen cases follow the industry from the first cane in Asia to the research stations of the 1990s; the pictures here are those of the cases, with the items shown in each listed after its text.</p>"
-     ]
-    }
-   ]
+   "display": "story",
+   "intro": [
+    "<p>Celebrating the 200th anniversary of commercial sugar production in Louisiana (1995), this exhibition highlights the role and contributions of Louisiana State University in preserving the vital history of the sugar industry in our state. The extensive holdings in the LSU Libraries’ Special Collections, supplemented by materials from the Libraries’ general collection, the LSU Rural Life Museum, the Audubon Sugar Institute, the LSU Agricultural Center, and generous individuals, offer a chronological panorama of the artifacts and techniques of sugar production in Louisiana and the Lower Mississippi Valley.</p>",
+    "<p>The online exhibition is based on the 1995 physical exhibition curated by LSU librarians Christina Riquelmy and Debra Currie and mounted by Emily Robison. Its thirteen cases follow the industry from the first cane in Asia to the research stations of the 1990s; the pictures here are those of the cases, with the items shown in each listed after its text.</p>"
+   ],
+   "blocks": []
   },
   {
    "title": "History to the 1700s",
@@ -85,7 +80,7 @@
      "body": [
       "<p>The sugarcane plant, indigenous to southern Asia, was first used for the production of sugar between the 7th and 4th century B.C. in northern India. Cane cultivation eventually spread westward to the Near East and was introduced to the Mediterranean region by the Arabs, giving rise to a cane sugar industry that flourished there until the late 1500s. Columbus introduced sugarcane to the New World on his second voyage in 1493, when it was first planted on the island of Hispaniola. During the 16th and 17th centuries, the Spanish, English, and French established sugar production in their Caribbean Island colonies. The French colony of St. Domingue (present-day Haiti) was, by the late 18th century, one of the most important sugar producers in the Caribbean at a time when world demand for sugar was rising rapidly. Shipments of raw sugar from St. Domingue such as those recorded on the displayed bills of lading were destined for the European market by way of refineries in France.</p>",
       "<p>In the early 1700s, Pierre Le Moyne d’Iberville had sugarcane from St. Domingue planted along the lower Mississippi, but his attempt to cultivate it failed. A little over a decade later, Jean-Baptiste Le Moyne de Bienville, the first administrator of France’s Louisiana colony, succeeded in growing sugarcane brought from Martinique in his garden at New Orleans. Cane from St. Domingue was introduced anew by the French Jesuits, who raised several crops of it at their New Orleans plantation (today the site of the Central Business District) during the 1750s. A few colonists successfully produced sugar commercially in the New Orleans area in the late 1750s and early 1760s, having planted cane brought from St. Domingue or obtained from the Jesuits. After the transfer of Louisiana to Spain, indigo became the favored cash crop, and although some planters continued cultivating sugarcane, there is no evidence of further attempts to produce sugar in Louisiana until the 1790s. In 1791, slaves and free people of color in St. Domingue launched a violent revolt against the French planters. Many sugar plantations were destroyed, and thousands of colonists ultimately fled the island. Some of the exiles sought refuge in New Orleans, and the experienced sugarmakers among them brought valuable knowledge and skills to the nascent Louisiana sugar industry. One of these sugarmakers was employed by Étienne de Boré at his plantation located in the area of present-day Audubon Park, where in 1795 the cane crop produced about 100,000 pounds of sugar. Encouraged by Boré’s success, more Louisiana planters undertook cane cultivation, and as early as 1797 more than 550,000 pounds of sugar were shipped from New Orleans. By 1801 there were 75 sugar mills in Louisiana, and the region was well on its way to becoming a significant producer of cane sugar on the North American continent.</p>",
-      "<p><strong>Also in case 1</strong></p><ul><li>Diagram of sugar kettles with furnace; implements used in sugarmaking; sugarcane plant and seed cane; animal-powered cane mill; sugarhouse interior and plan. Reproduced from 18th-century engravings probably extracted from <em>Recueil de planches pour la nouvelle édition du Dictionnaire raisonné des sciences, des arts et des métiers, avec leur explication</em>. Neufchâtel, Société Typographique, 1779. Sugar Imprints Collection, Louisiana and Lower Mississippi Valley Collections</li><li>Jacques-François Dutrône de La Couture. <em>Histoire de la canne et précis sur les moyens de la cultiver et d’en extraire le sucre</em>. Paris, Brochot, 1801. Rare TP375.7 D87</li><li>Plan of New Orleans. Lt. Dumont de Montigny. <em>Mémoires historiques sur la Louisiane</em>. Paris, C.J.B. Bauche, 1753. Louisiana Collection Rare F372 D89 v.2, c.2</li><li>Photograph of the sugar kettle used on Étienne de Boré’s plantation, now on the LSU campus near the Chemical Engineering Building. Photo courtesy LSU Agricultural Center. (The exhibition’s cover shows the same kettle on the old downtown campus in 1905.)</li></ul>"
+      "<p><strong>Also in case 1</strong></p><ul><li>Diagram of sugar kettles with furnace; implements used in sugarmaking; sugarcane plant and seed cane; animal-powered cane mill; sugarhouse interior and plan. Reproduced from 18th-century engravings probably extracted from <em>Recueil de planches pour la nouvelle édition du Dictionnaire raisonné des sciences, des arts et des métiers, avec leur explication</em>. Neufchâtel, Société Typographique, 1779. Sugar Imprints Collection, Louisiana and Lower Mississippi Valley Collections</li><li>Jacques-François Dutrône de La Couture. <em>Histoire de la canne et précis sur les moyens de la cultiver et d’en extraire le sucre</em>. Paris, Brochot, 1801. Rare TP375.7 D87</li><li>Plan of New Orleans. Lt. Dumont de Montigny. <em>Mémoires historiques sur la Louisiane</em>. Paris, C.J.B. Bauche, 1753. Louisiana Collection Rare F372 D89 v.2, c.2</li><li>Photograph of the sugar kettle used on Étienne de Boré’s plantation, now on the LSU campus near the Chemical Engineering Building. Photo courtesy LSU Agricultural Center. (The same kettle on the old downtown campus in 1905 hangs in this gallery.)</li></ul>"
      ]
     },
     {
@@ -101,6 +96,13 @@
      "anchor": "west-indies-mill",
      "image": "sug1b.jpg",
      "caption": "<p><strong>Sugar mill, West Indies, 17th century.</strong><br>Reproduced from Charles de Rochefort, <em>Histoire naturelle et morale des îles Antilles de l’Amérique</em>. Rotterdam, A. Leers, 1665. Rare F2001 R62 c.2</p>"
+    },
+    {
+     "type": "picture",
+     "title": "First kettle used in making sugar in Louisiana",
+     "anchor": "first-kettle",
+     "image": "first-sugar-kettle-1905.jpg",
+     "caption": "<p><strong>First kettle used in making sugar in Louisiana, 1905.</strong> Étienne de Boré’s kettle on the old downtown LSU campus; case 1 showed a modern photograph of it.<br>LSU Photograph Collection, 1886–1926, University Archives, LSU Libraries Special Collections. <a href=\"https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:2153\">Louisiana Digital Library</a></p>"
     }
    ]
   },
@@ -484,6 +486,11 @@
    "lead": "sugar-students-1902.jpg",
    "focus": "center",
    "lead_caption": "<p><strong>Sugar students at work, Audubon Park, November 1902.</strong> Shown in case 8.<br>LSU Photograph Collection, 1886–1926, University Archives, LSU Libraries Special Collections. <a href=\"https://louisianadigitallibrary.org/islandora/object/lsu-ua-uap:1091\">Louisiana Digital Library</a></p>",
+   "intro": [
+    "<p>Exhibition curated by Christina Riquelmy (Special Collections Rare Book Cataloger) and Debra Currie (Reference Librarian, Middleton Library). Exhibition mounted by Emily Robison, assisted by Special Collections staff and student assistants.</p>",
+    "<p>The original website was created by Tatiana Shabelnik and Chuck Thomas with the assistance of Elaine Smyth; the 2002 revision was designed by Matt Mullenix, Special Collections Web Administrator. Special thanks to Mr. Jean-Guillaume Dumas for use of his sugar cane image in the production of that site.</p>",
+    "<p>This page (2026) keeps the 1995 text and the pictures of the online exhibition. Where the LSU Libraries hold a better scan of the same item, it is used instead: the levee, the experiment station laboratory and the 1907 harvester come from the Louisiana Digital Library. A few items the cases showed without a picture online are added from the same sources: the 1905 kettle, the Audubon Sugar Factory in 1926, the sugar students of 1902, the chemistry laboratory of 1899, the first seedling cane and the Thornton cane storage derrick.</p>"
+   ],
    "blocks": [
     {
      "type": "plate",
@@ -505,17 +512,6 @@
      "body": [
       "<p><em>The curators are grateful to the following people and institutions for assistance and cooperation in preparing the exhibition:</em></p><ul><li>Freddie Martin, Audubon Sugar Institute</li><li>Wade F. Faw, Sugarcane Specialist, Louisiana Cooperative Extension Service</li><li>John Dutton and David Floyd, LSU Rural Life Museum</li><li>John Wozniak, LSU Agricultural Center</li><li>Jim Zietz, LSU Public Relations</li><li>Cile B. Schmidt, Ashland Plantation, Bunkie</li><li>Jeffrey W. Hoy, LSU Dept. of Plant Pathology &amp; Crop Physiology</li><li>T. Eugene Reagan, LSU Dept. of Entomology</li><li>Mr. W.H. “Bill” Lee</li><li>Mr. Don Morrison</li><li>and the American Sugar Cane League.</li></ul>",
       "<p><em>The curators also thank their (present and former) colleagues in the LSU Libraries for invaluable assistance:</em></p><ul><li>Judy Bolton, Head, Special Collections Public Services</li><li>Reni Zietz, Merle Suhayda, and Sissy Albertine, Special Collections/Image Resources</li><li>Mitchell Brown, Chemistry Library</li><li>David Wuolu and Colleen Wiseman, Electronic Reference, Middleton Library</li><li>Kim Tran, Acquisitions, Middleton Library</li><li>and Pat Havard, Access Services, Special Collections.</li></ul>"
-     ]
-    },
-    {
-     "type": "plate",
-     "title": "The Exhibition",
-     "anchor": "the-exhibition",
-     "summary": "Curated in 1995 by Christina Riquelmy and Debra Currie, mounted by Emily Robison; online since, its website made by Tatiana Shabelnik and Chuck Thomas and redesigned in 2002.",
-     "body": [
-      "<p>Exhibition curated by Christina Riquelmy (Special Collections Rare Book Cataloger) and Debra Currie (Reference Librarian, Middleton Library). Exhibition mounted by Emily Robison, assisted by Special Collections staff and student assistants.</p>",
-      "<p>The original website was created by Tatiana Shabelnik and Chuck Thomas with the assistance of Elaine Smyth; the 2002 revision was designed by Matt Mullenix, Special Collections Web Administrator. Special thanks to Mr. Jean-Guillaume Dumas for use of his sugar cane image in the production of that site.</p>",
-      "<p>This page (2026) keeps the 1995 text and the pictures of the online exhibition. Where the LSU Libraries hold a better scan of the same item, it is used instead: the levee, the experiment station laboratory and the 1907 harvester come from the Louisiana Digital Library. A few items the cases showed without a picture online are added from the same sources: the 1905 kettle, the Audubon Sugar Factory in 1926, the sugar students of 1902, the chemistry laboratory of 1899, the first seedling cane and the Thornton cane storage derrick.</p>"
      ]
     }
    ]
