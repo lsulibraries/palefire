@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Combined Search: `.pf-index-row__item-link` (added by `js/index-search.js` to a Catalog location panel's `.pf-index-row__foot`): Hide's underlined text-button look (.875rem, 500, 2.75rem tall), first of the foot's actions so it takes the push to the end; Hide and Full record in the catalog follow it. Its two labels share one cell, as `.pf-index-list__share`.
 - **2026-12-11:** Combined Search: `.pf-index-row.is-sought` (set by `js/index-search.js` from `record=`): `padding-inline-start: 1rem`, a 4% text-color wash fading out by 70%, and a 2px `--pf-index-highlight` stroke down its start (`::before`, drawn with `scaleY` over .7s, still under reduced motion), `scroll-margin-top: 8rem`; `.pf-index-row__sought` “Linked item” leads its tags, mono .8125rem in the highlight color with a 1px border of the same. Its `details` opens, so the location shows.
 - **2026-12-11:** Browse by series: `.pf-series__entry` is a `button` (reset: full width, no border but its hairline, no background, `text-align: start`), current row `aria-current="true"`, as `.pf-showcase__entry`.
 - **2026-12-11:** Exhibitions and fellows band: `.pf-showcase__blurb` `max-width: 60ch` from xl (44ch below), so the description reaches into the room beside it on wide screens.

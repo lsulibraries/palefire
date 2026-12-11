@@ -47,6 +47,9 @@
  *   sends) marks that row as the linked item, brings it into view and opens
  *   its location, once its holdings arrive. The server ignores it, and the
  *   next search's address leaves it out.
+ * - A Catalog row's location panel ends with Copy link to this item (Share
+ *   this item on a touch screen): this search, narrowed to the Catalog, with
+ *   record= for that row, so whoever opens it lands on the item.
  */
 (function (Drupal, drupalSettings, once) {
   'use strict';
@@ -158,6 +161,7 @@
       meta.textContent = meta.textContent.slice(0, -first.length) + call;
     }
     fillSummary(place, found.dataset.pfIndexSummary);
+    addItemLink(place);
     return true;
   };
 
@@ -338,17 +342,24 @@
   // a cell sized to the longer of the two, so nothing beside it moves. None
   // where the browser can do neither: the address bar still works.
   const COPIED_MS = 2000;
-  const shareButton = () => {
+  // Options, for another link than the page's: url (a function, read on the
+  // click), words and shareWords (the two labels), className.
+  const shareButton = ({
+    url: urlOf = () => window.location.href,
+    words: copyWords = Drupal.t('Copy link'),
+    shareWords = Drupal.t('Share'),
+    className = 'pf-index-list__jump pf-index-list__share',
+  } = {}) => {
     const share = typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
     if (!share && !(navigator.clipboard && window.isSecureContext)) {
       return null;
     }
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'pf-index-list__jump pf-index-list__share';
+    button.className = className;
     const words = document.createElement('span');
     words.className = 'pf-index-list__share-words';
-    words.textContent = share ? Drupal.t('Share') : Drupal.t('Copy link');
+    words.textContent = share ? shareWords : copyWords;
     button.append(words);
     let timer;
     if (!share) {
@@ -359,7 +370,7 @@
       button.append(done);
     }
     button.addEventListener('click', async () => {
-      const url = window.location.href;
+      const url = urlOf();
       if (share) {
         try {
           await navigator.share({ title: document.title, url });
@@ -382,6 +393,35 @@
       timer = window.setTimeout(() => button.classList.remove('is-copied'), COPIED_MS);
     });
     return button;
+  };
+
+  // The address that opens this search on one Catalog row: its filters and
+  // pages kept, the Catalog its only source, and record= its id.
+  const itemAddress = (id) => {
+    const url = new URL(window.location.href);
+    [...url.searchParams.keys()].filter((name) => name === 'source' || name.startsWith('source[')).forEach((name) => url.searchParams.delete(name));
+    url.searchParams.set('source[0]', 'catalog');
+    url.searchParams.set('record', id);
+    url.hash = '';
+    return url.href;
+  };
+
+  // Copy link to this item, in a filled location panel's foot, before Hide.
+  const addItemLink = (place) => {
+    const id = place.dataset.pfIndexHoldings;
+    const foot = place.querySelector('.pf-index-row__foot');
+    if (!id || !/^\d+$/.test(id) || !foot || foot.querySelector('.pf-index-row__item-link')) {
+      return;
+    }
+    const button = shareButton({
+      url: () => itemAddress(id),
+      words: Drupal.t('Copy link to this item'),
+      shareWords: Drupal.t('Share this item'),
+      className: 'pf-index-row__item-link pf-index-list__share',
+    });
+    if (button) {
+      foot.querySelector('.pf-index-row__foot-count')?.after(button);
+    }
   };
 
   const setUpMore = (pager) => {

@@ -2142,6 +2142,11 @@ HTML),
 <li>[content] All 284 Catalog record links in the exhibitions now name their record, each checked against the call number found when the links were researched; two that had stopped finding anything now search by call number.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Copy a link to one item', <<<'HTML'
+<ul>
+<li>[feature] In Combined Search, a catalog result’s location panel now has Copy link to this item (Share this item on a phone). Whoever opens the link lands on that book, marked Linked item with its location open, so a librarian or curator can send someone straight to it.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

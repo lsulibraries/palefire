@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Exhibition and fellows carousels from xl (1200px): the description (`.pf-showcase__blurb`) may run to `60ch` (was `44ch` at every width), still within its two columns. Why: on wide screens the 44ch measure left an empty band between the text and the cover; at about 75 characters a line more of the description shows before the clamp.
+
 - **2026-12-11:** Exhibition and fellows carousels with an index beside the canvas, from lg: the plate's light is an elliptical spotlight on the canvas (`radial-gradient(ellipse 16rem 24rem at calc(50% + 5rem) 50%)`, 50% at its heart, 90% from 80% of its radius, before the list) in place of yesterday's straight band of light, and the plate's picture is blurred 6px. Why: the band read as a stripe and showed the picture sharp, like a second cover. The list keeps 6:1 or better at 1024, 1440 and 1920px.
 
 - **2026-12-11:** Collections cabinet, closed rows: the drawer's chart is pressed into a 12px band along each row's foot (`.pf-cabinet__rule`; University Archives' density steps, Oral History's river, the other kinds' parts as a stepped skyline), faint at rest, the accent and 60% taller on hover or focus. The figure now sits over its unit from the left (`.pf-cabinet__count`), and pointing at or focusing a closed row lifts it away as the drawer's four figures rise in its place (`.pf-cabinet__peek`, aria-hidden, staggered after a 150ms rest). The peek stays within the row's 128px, so hovering moves nothing below (a hover-grown row would count as layout shift). Built in `collections-cabinet.html.twig` from the chart data `_palefire_cabinet()` already returns; no PHP or data change.

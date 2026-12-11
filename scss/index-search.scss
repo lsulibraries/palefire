@@ -3755,6 +3755,41 @@ html.pf-index-docked {
   margin-inline-start: 0;
 }
 
+// Copy link to this item (index-search.js): Hide's text-button look, first of
+// the foot's actions, so it takes the push to the end and the rest follow.
+// Its two labels share one cell (.pf-index-list__share).
+.pf-index-row__item-link {
+  min-height: 2.75rem;
+  margin-inline-start: auto;
+  padding: .375rem .25rem;
+  border: 0;
+  background: none;
+  color: var(--pf-index-fg);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--pf-index-control);
+  text-underline-offset: .2em;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-color: var(--pf-index-highlight);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-index-fg);
+    outline-offset: 2px;
+  }
+
+  ~ .pf-index-row__close {
+    margin-inline-start: 0;
+  }
+}
+
+.pf-main .pf-index .pf-index-row__item-link ~ a.pf-index-row__full {
+  margin-inline-start: 0;
+}
+
 .pf-main .pf-index a.pf-index-row__full {
   display: inline-flex;
   align-items: center;

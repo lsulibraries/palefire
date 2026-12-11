@@ -482,6 +482,11 @@ HTML),
 <li>A link can now point at one Catalog record within a search: with record= and the title’s number, that row is marked Linked item, brought into view and its location opened. The exhibitions’ Catalog record links use it, so a reader lands on the book itself.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Copy a link to one item', <<<'HTML'
+<ul>
+<li>A catalog result’s location panel ends with Copy link to this item (Share this item on a touch screen). The link is this search, narrowed to the Catalog, naming that record, so it opens on the item with its location showing.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------
