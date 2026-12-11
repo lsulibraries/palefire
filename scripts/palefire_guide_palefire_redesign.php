@@ -163,133 +163,6 @@ HTML, 'callout'),
   ]),
 ]);
 
-$section('Workstreams', [
-  $status('Where each part stands', [
-    ['done', 'Theme foundations', 'Modular pages with scroll sections, the table of contents and reading rail, the header, menus and drawers, page transitions, reading colors (Twilight by default) and text size, print styles, and cache busting.'],
-    ['done', 'Special Collections landing', '/v2/special: the hero with its search, Highlights and today\'s hours, the Quick Start Guide with request paths and section tabs (Research, Study, Ask us), the Hill Memorial building map, From the stacks, Written at Hill, partnerships and program pages, and the Special Collections footer.'],
-    ['running', 'Mobile dock', 'Below 768px on Special Collections pages: Hill\'s hours, the section\'s next step and Contents, one thumb away. A desktop booking dock for rooms booked through LibCal is designed and waits until the location pages are done.'],
-    ['done', 'Exhibitions', 'Exhibition pages with title pages, galleries, walls, an object viewer, readings and oral history clips with transcripts. AVES, Audubon, Occult Science, Mossville, the Union Art Gallery and A New Look for LSU Libraries are built, with an Exhibitions page listing digital and physical shows.'],
-    ['running', 'Combined Search', 'The new search page at /v2/search, replacing /bento. Running on production in four modes, opened by the Special Collections hero and the header\'s Search drawer. Detail in the <a href="/node/133022">Combined Search Project</a> guide.'],
-    ['running', 'Locations and hours', 'Location pages led by the building map, with today\'s hours, policy marks, facts, house rules, photos and booking. The Lecture Hall and Quiet Study pages are the first two. Hours come from LibCal in the hero, footer, dock, Hours drawer and Combined Search.'],
-    ['done', 'Staff directory', '/v2/staff: the directory, profiles, and a Who to ask section on Special Collections pages.'],
-    ['running', 'Guides', 'Guide pages in the LibGuides model, with flow charts, status boards, figures, code, field crosswalks and glossary terms. How to Use Special Collections (now holding copy prices), Research Help, Louisiana Newspapers, Parking and Travel, Donating Materials, the Glossary and the MODS crosswalk are built, plus the project guides above.'],
-    ['running', 'Style guide', 'A living style guide at <a href="/v2/special/internal/styleguide">/v2/special/internal/styleguide</a>, with plates drawn from the theme\'s own tokens and a written source of rules. It is updated with every new component or token.'],
-    ['running', 'Analytics', 'GA4 through Google Tag Manager, with every page labeled by section and kind rather than by address. Live since Thu 12 Nov, with a staff-only Website Analytics page. Key event and annotation to come. See Analytics below.'],
-    ['todo', 'Move from /v2/special to /special', 'Drop /v2 from the addresses once the section is ready to replace the old pages, with redirects so old links and bookmarks still work.'],
-    ['todo', 'Alma', 'The Libraries are moving from Discovery and the current catalog to Alma. Combined Search is ready for it, with vendor names kept out of labels and each source swappable. Waiting on the sandbox.'],
-  ]),
-  $accordion('Notes on each workstream', [
-    ['Special Collections', <<<'HTML'
-<p>The first section rebuilt, and the model for the rest. The landing went through several hero designs (a video cover, banners, a split cover with Highlights) before settling on the current one, and its Quick Start became section tabs for Research, Study and Ask us. The Ask us form posts questions through LibAnswers. Ordering Copies was merged into How to Use Special Collections on Thu 12 Nov, so copy requests live in the guide patrons already use.</p>
-HTML],
-    ['Combined Search', <<<'HTML'
-<p>Searches the catalog, Discovery, journals, databases, e-textbooks, research guides, finding aids, oral histories and the site in one page, in All, Research, Special Collections and Website modes. Its status board, findings and daily log are in the <a href="/node/133022">Combined Search Project</a> guide. Still to do there: point the other search forms at it, add Palefire pages to the search index, and connect Alma.</p>
-HTML],
-    ['Locations and hours', <<<'HTML'
-<p>Each room or space gets a page built like /v2/special: one section per part (the room, photos, hours and directions, house rules, booking), numbered and banded, with the map at the top. The Lecture Hall (booked by request) and Quiet Study (walk-in) were built first to test both kinds. The desktop booking dock waits until these pages settle.</p>
-HTML],
-    ['Staff directory', <<<'HTML'
-<p>Staff profiles and a directory at /v2/staff, and Who to ask contact rows on Special Collections pages. Combined Search's Staff source reads the same records.</p>
-HTML],
-    ['Guides', <<<'HTML'
-<p>Guides keep LibGuides' content model so editors can move pages across, and add blocks LibGuides can't do: request paths, flow charts, status boards, figures with progress bars, code boxes, the field crosswalk, glossary terms and related guide cards. Guide text uses the WYSIWYG format. Project guides like this one are built by scripts so they can be rebuilt as the work moves.</p>
-HTML],
-    ['Style guide', <<<'HTML'
-<p>Started Sat 31 Oct. Records the palette and why it is softer than the university brand, type, buttons, hairlines, motion and each component, with notes for editors. Every change to a component or token updates it in the same change.</p>
-HTML],
-    ['Move from /v2/special to /special', <<<'HTML'
-<p>The new pages live under /v2 so they can be built beside the old site. Moving them means changing the section's root address in the theme, the page aliases, links written into templates and guide scripts, and adding redirects from every /v2 address. Analytics already label pages by kind rather than address, so reports continue across the move. No date yet.</p>
-HTML],
-  ]),
-]);
-
-$section('Analytics', [
-  $text(NULL, <<<'HTML'
-<p><strong>Live since Thu 12 Nov 2026.</strong> The site reports to the GA4 property "LSU Libraries" (G-LDZDEE43H3) through the Google Tag Manager container GTM-NWRXN8P4, loaded by Drupal's Google Tag module.</p>
-HTML, 'callout'),
-  $text('Pages are labeled by what they are', <<<'HTML'
-<p>Reports group pages by what they are, not by their address, so they keep working when /v2 is dropped. Every Palefire page's <code>&lt;html&gt;</code> element carries two labels:</p>
-<ul>
-<li><code>data-pf-section</code>: <em>special</em> (Special Collections) or <em>library</em> (everything else).</li>
-<li><code>data-pf-type</code>: the kind of page, such as search, guide, exhibition, landing, location, staff-profile or not-found.</li>
-</ul>
-<p>Both go to GA4 as <code>pf_section</code> and <code>pf_type</code>, with matching custom dimensions: Page section, Page type and Search mode.</p>
-HTML),
-  $text('Events', <<<'HTML'
-<ul>
-<li><strong>Page views between pages:</strong> Palefire moves between pages without a full reload, so it sends a <code>pf_page_view</code> event once each new page is in. GA4's own history-based page views are turned off, so nothing is counted twice.</li>
-<li><strong>Searches:</strong> each new Combined Search sends <code>pf_search</code> with the words searched (email addresses removed) and the mode. Filters, sorting, paging, Back and reloads don't count again.</li>
-<li><strong>The old site:</strong> its pages open some content in pop-ups that change the address. Since GTM version 11 (Thu 12 Nov), the "Old site - GA4 page_view (history)" tag counts those, on pages without the Palefire labels only.</li>
-<li><strong>Controls:</strong> <code>pf_interaction</code> records which tabs, buttons and settings are used in the section tabs, Ask us, reading settings, the phone dock and the building map. Text that visitors type is never sent.</li>
-<li><strong>Filters:</strong> <code>pf_search_filter</code> each time a source, filter, year range or sort order is added to a Combined Search, with the mode.</li>
-<li><strong>Search outcomes:</strong> <code>pf_search_empty</code> when every source comes back empty, and <code>pf_search_result</code> with the source and position when a result is opened.</li>
-<li><strong>Feedback:</strong> <code>pf_search_feedback</code> when someone opens Combined Search's feedback form, and <code>pf_search_feedback_sent</code> when it is sent.</li>
-</ul>
-HTML),
-  $text('Website Analytics page', <<<'HTML'
-<p>A staff-only guide page, <a href="/v2/internal/analytics">Website Analytics</a>, shows the last 28 days: page views and visitors with the change since the 28 days before, views by part of the site and kind of page, twelve weeks of views, the most viewed pages, Combined Searches by mode, the most frequent search terms with the mode each was searched in, the filters chosen, searches that found nothing, results opened, the most used controls, and the Combined Search feedback with its latest comments. Figures are fetched from GA4 each night. While /v2 is being tested it counts the new site only, and its figures show only to signed-in staff, even if the page is published by mistake.</p>
-HTML),
-  $status('Analytics checklist', [
-    ['done', 'Page labels', 'data-pf-section and data-pf-type on every Palefire page, kept in step between pages.'],
-    ['done', 'Palefire tags', 'Published in GTM version 10, with custom dimensions Page section, Page type and Search mode in GA4.'],
-    ['done', 'No double counting', 'GA4\'s history-based page views turned off; Palefire sends its own.'],
-    ['done', 'Old site page views', 'GTM version 11 (Thu 12 Nov) counts the old site\'s pop-up pages.'],
-    ['done', 'Controls and search outcomes', 'GTM version 12 (Thu 12 Nov) sends controls used, searches that found nothing and results opened.'],
-    ['running', 'Filters', 'Combined Search sends each filter chosen (Fri 13 Nov). Waiting on a GTM tag and the Search filter custom dimension in GA4.'],
-    ['done', 'Feedback events', 'GTM version 13 (Thu 12 Nov) sends Combined Search feedback opened and sent.'],
-    ['done', 'Website Analytics page', 'A staff-only page with the last 28 days, updated each night.'],
-    ['todo', 'Search as a key event', 'Star search as a key event once GA4 lists it, a day or so after the first searches arrive.'],
-    ['todo', 'Annotation', 'Add a GA4 annotation for Thu 12 Nov 2026, so the change in counting is explained in every report.'],
-    ['todo', 'More reports', 'Explorations in GA4 by Page section, Page type and Search mode, for questions the Website Analytics page can\'t answer.'],
-  ]),
-]);
-
-$section('Decisions', [
-  $text(NULL, <<<'HTML'
-<ul>
-<li><strong>Build in place.</strong> The new pages are built on the live site under /v2, beside the old ones, and reach visitors section by section.</li>
-<li><strong>Accessibility is not optional.</strong> WCAG 2.2 AA everywhere: contrast measured for every reading color, visible focus, reduced motion respected, and pages checked at 320, 768, 1024 and 1440 pixels with no sideways scrolling.</li>
-<li><strong>A calm palette.</strong> Palefire is the Libraries' coordinated design package, with soft contrast for long reading sessions, Twilight as the default and twelve reading colors to choose from. Purple and gold are kept for meaning. The reasons are in the style guide.</li>
-<li><strong>Hairlines.</strong> Every line and border uses the same soft 20% hairline.</li>
-<li><strong>Combined Search</strong> is the search page's name for visitors (Index was its working name). Nothing new is named "bento".</li>
-<li><strong>No vendor names in labels.</strong> Visitors see Discovery and Catalog, not the products behind them, so the move to Alma changes nothing they see.</li>
-<li><strong>Analytics by page kind, not address.</strong> So reports survive the move from /v2.</li>
-<li><strong>Configuration by hand.</strong> Drupal settings are changed in the production interface; the theme and its scripts come through the repository.</li>
-<li><strong>Scripts as the source of project pages.</strong> Guides like this one are rebuilt by a script, so their history is in the repository.</li>
-<li><strong>One guide for copies.</strong> Ordering Copies was merged into How to Use Special Collections.</li>
-<li><strong>American spelling</strong> in all theme copy: color, gray, center, catalog.</li>
-<li><strong>Desktop booking dock waits</strong> until the location pages are finished.</li>
-</ul>
-HTML),
-]);
-
-$section('Open questions', [
-  $text(NULL, <<<'HTML'
-<ul>
-<li>When does /v2/special become /special, and does the rest of the site follow at the same time or section by section?</li>
-<li>When will the Alma sandbox be ready to connect, and what will requesters sign in with once requests move to Alma?</li>
-<li>Which design will Combined Search's result rows use?</li>
-<li>When do the header, landing and 404 searches move to Combined Search, and when does /bento get its redirect?</li>
-<li>Which location pages come next after the Lecture Hall and Quiet Study, and when are they settled enough for the desktop booking dock?</li>
-<li>Which reports do staff need first from the new analytics?</li>
-<li>Should this guide be published, or stay a staff page?</li>
-</ul>
-HTML),
-]);
-
-$section('Next steps', [
-  $text(NULL, <<<'HTML'
-<ol>
-<li>Star search as a key event in GA4 and add the 12 Nov annotation.</li>
-<li>Share Combined Search with testers and read their feedback on the Website Analytics page.</li>
-<li>Finish testing Combined Search and move the site's other search forms to it.</li>
-<li>Build the next location pages, then the desktop booking dock.</li>
-<li>Plan the move from /v2/special to /special: a list of addresses, redirects and the date.</li>
-<li>Connect Alma when the sandbox is ready.</li>
-</ol>
-HTML),
-]);
-
 $section('Day by day', [
   $text(NULL, <<<'HTML'
 <p>What was done on each working day, newest first. Each day with work is shaded by how much changed; pick one to read that day’s changes. Combined Search and the LDL migration keep fuller logs in their own guides.</p>
@@ -2226,6 +2099,138 @@ HTML),
 <li>[staff] A new tool, build/safe-pull.js, brings the shared working copy up to date when other sessions’ unsaved edits would block it. It keeps every edit from both sides, joins two changelog lines or Day by day entries added at the same place, and stops without changing anything if a merge needs a person to decide.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Day by day moves up', <<<'HTML'
+<ul>
+<li>[staff] In this guide, Day by day and Changes by week now come right after Status at a glance, ahead of Workstreams, Analytics, Decisions, Open questions and Next steps.</li>
+</ul>
+HTML),
+]);
+
+$section('Workstreams', [
+  $status('Where each part stands', [
+    ['done', 'Theme foundations', 'Modular pages with scroll sections, the table of contents and reading rail, the header, menus and drawers, page transitions, reading colors (Twilight by default) and text size, print styles, and cache busting.'],
+    ['done', 'Special Collections landing', '/v2/special: the hero with its search, Highlights and today\'s hours, the Quick Start Guide with request paths and section tabs (Research, Study, Ask us), the Hill Memorial building map, From the stacks, Written at Hill, partnerships and program pages, and the Special Collections footer.'],
+    ['running', 'Mobile dock', 'Below 768px on Special Collections pages: Hill\'s hours, the section\'s next step and Contents, one thumb away. A desktop booking dock for rooms booked through LibCal is designed and waits until the location pages are done.'],
+    ['done', 'Exhibitions', 'Exhibition pages with title pages, galleries, walls, an object viewer, readings and oral history clips with transcripts. AVES, Audubon, Occult Science, Mossville, the Union Art Gallery and A New Look for LSU Libraries are built, with an Exhibitions page listing digital and physical shows.'],
+    ['running', 'Combined Search', 'The new search page at /v2/search, replacing /bento. Running on production in four modes, opened by the Special Collections hero and the header\'s Search drawer. Detail in the <a href="/node/133022">Combined Search Project</a> guide.'],
+    ['running', 'Locations and hours', 'Location pages led by the building map, with today\'s hours, policy marks, facts, house rules, photos and booking. The Lecture Hall and Quiet Study pages are the first two. Hours come from LibCal in the hero, footer, dock, Hours drawer and Combined Search.'],
+    ['done', 'Staff directory', '/v2/staff: the directory, profiles, and a Who to ask section on Special Collections pages.'],
+    ['running', 'Guides', 'Guide pages in the LibGuides model, with flow charts, status boards, figures, code, field crosswalks and glossary terms. How to Use Special Collections (now holding copy prices), Research Help, Louisiana Newspapers, Parking and Travel, Donating Materials, the Glossary and the MODS crosswalk are built, plus the project guides above.'],
+    ['running', 'Style guide', 'A living style guide at <a href="/v2/special/internal/styleguide">/v2/special/internal/styleguide</a>, with plates drawn from the theme\'s own tokens and a written source of rules. It is updated with every new component or token.'],
+    ['running', 'Analytics', 'GA4 through Google Tag Manager, with every page labeled by section and kind rather than by address. Live since Thu 12 Nov, with a staff-only Website Analytics page. Key event and annotation to come. See Analytics below.'],
+    ['todo', 'Move from /v2/special to /special', 'Drop /v2 from the addresses once the section is ready to replace the old pages, with redirects so old links and bookmarks still work.'],
+    ['todo', 'Alma', 'The Libraries are moving from Discovery and the current catalog to Alma. Combined Search is ready for it, with vendor names kept out of labels and each source swappable. Waiting on the sandbox.'],
+  ]),
+  $accordion('Notes on each workstream', [
+    ['Special Collections', <<<'HTML'
+<p>The first section rebuilt, and the model for the rest. The landing went through several hero designs (a video cover, banners, a split cover with Highlights) before settling on the current one, and its Quick Start became section tabs for Research, Study and Ask us. The Ask us form posts questions through LibAnswers. Ordering Copies was merged into How to Use Special Collections on Thu 12 Nov, so copy requests live in the guide patrons already use.</p>
+HTML],
+    ['Combined Search', <<<'HTML'
+<p>Searches the catalog, Discovery, journals, databases, e-textbooks, research guides, finding aids, oral histories and the site in one page, in All, Research, Special Collections and Website modes. Its status board, findings and daily log are in the <a href="/node/133022">Combined Search Project</a> guide. Still to do there: point the other search forms at it, add Palefire pages to the search index, and connect Alma.</p>
+HTML],
+    ['Locations and hours', <<<'HTML'
+<p>Each room or space gets a page built like /v2/special: one section per part (the room, photos, hours and directions, house rules, booking), numbered and banded, with the map at the top. The Lecture Hall (booked by request) and Quiet Study (walk-in) were built first to test both kinds. The desktop booking dock waits until these pages settle.</p>
+HTML],
+    ['Staff directory', <<<'HTML'
+<p>Staff profiles and a directory at /v2/staff, and Who to ask contact rows on Special Collections pages. Combined Search's Staff source reads the same records.</p>
+HTML],
+    ['Guides', <<<'HTML'
+<p>Guides keep LibGuides' content model so editors can move pages across, and add blocks LibGuides can't do: request paths, flow charts, status boards, figures with progress bars, code boxes, the field crosswalk, glossary terms and related guide cards. Guide text uses the WYSIWYG format. Project guides like this one are built by scripts so they can be rebuilt as the work moves.</p>
+HTML],
+    ['Style guide', <<<'HTML'
+<p>Started Sat 31 Oct. Records the palette and why it is softer than the university brand, type, buttons, hairlines, motion and each component, with notes for editors. Every change to a component or token updates it in the same change.</p>
+HTML],
+    ['Move from /v2/special to /special', <<<'HTML'
+<p>The new pages live under /v2 so they can be built beside the old site. Moving them means changing the section's root address in the theme, the page aliases, links written into templates and guide scripts, and adding redirects from every /v2 address. Analytics already label pages by kind rather than address, so reports continue across the move. No date yet.</p>
+HTML],
+  ]),
+]);
+
+$section('Analytics', [
+  $text(NULL, <<<'HTML'
+<p><strong>Live since Thu 12 Nov 2026.</strong> The site reports to the GA4 property "LSU Libraries" (G-LDZDEE43H3) through the Google Tag Manager container GTM-NWRXN8P4, loaded by Drupal's Google Tag module.</p>
+HTML, 'callout'),
+  $text('Pages are labeled by what they are', <<<'HTML'
+<p>Reports group pages by what they are, not by their address, so they keep working when /v2 is dropped. Every Palefire page's <code>&lt;html&gt;</code> element carries two labels:</p>
+<ul>
+<li><code>data-pf-section</code>: <em>special</em> (Special Collections) or <em>library</em> (everything else).</li>
+<li><code>data-pf-type</code>: the kind of page, such as search, guide, exhibition, landing, location, staff-profile or not-found.</li>
+</ul>
+<p>Both go to GA4 as <code>pf_section</code> and <code>pf_type</code>, with matching custom dimensions: Page section, Page type and Search mode.</p>
+HTML),
+  $text('Events', <<<'HTML'
+<ul>
+<li><strong>Page views between pages:</strong> Palefire moves between pages without a full reload, so it sends a <code>pf_page_view</code> event once each new page is in. GA4's own history-based page views are turned off, so nothing is counted twice.</li>
+<li><strong>Searches:</strong> each new Combined Search sends <code>pf_search</code> with the words searched (email addresses removed) and the mode. Filters, sorting, paging, Back and reloads don't count again.</li>
+<li><strong>The old site:</strong> its pages open some content in pop-ups that change the address. Since GTM version 11 (Thu 12 Nov), the "Old site - GA4 page_view (history)" tag counts those, on pages without the Palefire labels only.</li>
+<li><strong>Controls:</strong> <code>pf_interaction</code> records which tabs, buttons and settings are used in the section tabs, Ask us, reading settings, the phone dock and the building map. Text that visitors type is never sent.</li>
+<li><strong>Filters:</strong> <code>pf_search_filter</code> each time a source, filter, year range or sort order is added to a Combined Search, with the mode.</li>
+<li><strong>Search outcomes:</strong> <code>pf_search_empty</code> when every source comes back empty, and <code>pf_search_result</code> with the source and position when a result is opened.</li>
+<li><strong>Feedback:</strong> <code>pf_search_feedback</code> when someone opens Combined Search's feedback form, and <code>pf_search_feedback_sent</code> when it is sent.</li>
+</ul>
+HTML),
+  $text('Website Analytics page', <<<'HTML'
+<p>A staff-only guide page, <a href="/v2/internal/analytics">Website Analytics</a>, shows the last 28 days: page views and visitors with the change since the 28 days before, views by part of the site and kind of page, twelve weeks of views, the most viewed pages, Combined Searches by mode, the most frequent search terms with the mode each was searched in, the filters chosen, searches that found nothing, results opened, the most used controls, and the Combined Search feedback with its latest comments. Figures are fetched from GA4 each night. While /v2 is being tested it counts the new site only, and its figures show only to signed-in staff, even if the page is published by mistake.</p>
+HTML),
+  $status('Analytics checklist', [
+    ['done', 'Page labels', 'data-pf-section and data-pf-type on every Palefire page, kept in step between pages.'],
+    ['done', 'Palefire tags', 'Published in GTM version 10, with custom dimensions Page section, Page type and Search mode in GA4.'],
+    ['done', 'No double counting', 'GA4\'s history-based page views turned off; Palefire sends its own.'],
+    ['done', 'Old site page views', 'GTM version 11 (Thu 12 Nov) counts the old site\'s pop-up pages.'],
+    ['done', 'Controls and search outcomes', 'GTM version 12 (Thu 12 Nov) sends controls used, searches that found nothing and results opened.'],
+    ['running', 'Filters', 'Combined Search sends each filter chosen (Fri 13 Nov). Waiting on a GTM tag and the Search filter custom dimension in GA4.'],
+    ['done', 'Feedback events', 'GTM version 13 (Thu 12 Nov) sends Combined Search feedback opened and sent.'],
+    ['done', 'Website Analytics page', 'A staff-only page with the last 28 days, updated each night.'],
+    ['todo', 'Search as a key event', 'Star search as a key event once GA4 lists it, a day or so after the first searches arrive.'],
+    ['todo', 'Annotation', 'Add a GA4 annotation for Thu 12 Nov 2026, so the change in counting is explained in every report.'],
+    ['todo', 'More reports', 'Explorations in GA4 by Page section, Page type and Search mode, for questions the Website Analytics page can\'t answer.'],
+  ]),
+]);
+
+$section('Decisions', [
+  $text(NULL, <<<'HTML'
+<ul>
+<li><strong>Build in place.</strong> The new pages are built on the live site under /v2, beside the old ones, and reach visitors section by section.</li>
+<li><strong>Accessibility is not optional.</strong> WCAG 2.2 AA everywhere: contrast measured for every reading color, visible focus, reduced motion respected, and pages checked at 320, 768, 1024 and 1440 pixels with no sideways scrolling.</li>
+<li><strong>A calm palette.</strong> Palefire is the Libraries' coordinated design package, with soft contrast for long reading sessions, Twilight as the default and twelve reading colors to choose from. Purple and gold are kept for meaning. The reasons are in the style guide.</li>
+<li><strong>Hairlines.</strong> Every line and border uses the same soft 20% hairline.</li>
+<li><strong>Combined Search</strong> is the search page's name for visitors (Index was its working name). Nothing new is named "bento".</li>
+<li><strong>No vendor names in labels.</strong> Visitors see Discovery and Catalog, not the products behind them, so the move to Alma changes nothing they see.</li>
+<li><strong>Analytics by page kind, not address.</strong> So reports survive the move from /v2.</li>
+<li><strong>Configuration by hand.</strong> Drupal settings are changed in the production interface; the theme and its scripts come through the repository.</li>
+<li><strong>Scripts as the source of project pages.</strong> Guides like this one are rebuilt by a script, so their history is in the repository.</li>
+<li><strong>One guide for copies.</strong> Ordering Copies was merged into How to Use Special Collections.</li>
+<li><strong>American spelling</strong> in all theme copy: color, gray, center, catalog.</li>
+<li><strong>Desktop booking dock waits</strong> until the location pages are finished.</li>
+</ul>
+HTML),
+]);
+
+$section('Open questions', [
+  $text(NULL, <<<'HTML'
+<ul>
+<li>When does /v2/special become /special, and does the rest of the site follow at the same time or section by section?</li>
+<li>When will the Alma sandbox be ready to connect, and what will requesters sign in with once requests move to Alma?</li>
+<li>Which design will Combined Search's result rows use?</li>
+<li>When do the header, landing and 404 searches move to Combined Search, and when does /bento get its redirect?</li>
+<li>Which location pages come next after the Lecture Hall and Quiet Study, and when are they settled enough for the desktop booking dock?</li>
+<li>Which reports do staff need first from the new analytics?</li>
+<li>Should this guide be published, or stay a staff page?</li>
+</ul>
+HTML),
+]);
+
+$section('Next steps', [
+  $text(NULL, <<<'HTML'
+<ol>
+<li>Star search as a key event in GA4 and add the 12 Nov annotation.</li>
+<li>Share Combined Search with testers and read their feedback on the Website Analytics page.</li>
+<li>Finish testing Combined Search and move the site's other search forms to it.</li>
+<li>Build the next location pages, then the desktop booking dock.</li>
+<li>Plan the move from /v2/special to /special: a list of addresses, redirects and the date.</li>
+<li>Connect Alma when the sandbox is ready.</li>
+</ol>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
@@ -2344,7 +2349,8 @@ foreach ($sections as $i => $item) {
 HTML);
   }
 }
-array_splice($sections, $days_index, 0, [$chart]);
+// Right after Day by day, whose entries it counts.
+array_splice($sections, $days_index + 1, 0, [$chart]);
 if ($untagged) {
   echo 'Changes by week: ' . count($untagged) . ' Day by day bullets have no kind of work and are not counted, under: ' . implode('; ', array_unique($untagged)) . PHP_EOL;
 }
