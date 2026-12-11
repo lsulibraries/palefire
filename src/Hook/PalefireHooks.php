@@ -852,6 +852,26 @@ class PalefireHooks {
       // not blown up to fill the screen (exhibit-cover.html.twig).
       if ($cover) {
         $cover['framed'] = $node->hasField('field_exhibit_cover_framed') && (bool) $node->get('field_exhibit_cover_framed')->value;
+        // Its object label (field_exhibit_cover_*), the caption View opens
+        // it with: Title, date, then Maker. Medium as its source, and its
+        // record's link named as the items' are (Catalog record, Finding
+        // aid, Louisiana Digital Library).
+        $label = _palefire_cover_object_label($node);
+        if ($label) {
+          $url = $label['url'] ?? '';
+          $label['link_text'] = match (TRUE) {
+            $url === '' => '',
+            str_contains($url, '/v2/search') => (string) $this->t('Catalog record'),
+            str_contains($url, '/findaid/') => (string) $this->t('Finding aid'),
+            str_contains($url, 'louisianadigitallibrary.org') => (string) $this->t('Louisiana Digital Library'),
+            default => (string) $this->t('View record'),
+          };
+          $label['source'] = trim(implode(' ', array_filter([
+            isset($label['maker']) ? rtrim($label['maker'], '.') . '.' : '',
+            isset($label['medium']) ? rtrim($label['medium'], '.') . '.' : '',
+          ])));
+        }
+        $cover['label'] = $label;
       }
     }
 

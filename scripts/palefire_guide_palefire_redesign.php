@@ -2176,6 +2176,13 @@ HTML),
 <li>[fix] Clicking a photo in the Yours to Explore gallery now opens that photo. It used to open one from another collection, because the collections’ hidden photo layers lay over the one shown and took the click.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Every cover with its label, links as slabs', <<<'HTML'
+<ul>
+<li>[fix] View on an exhibition’s title page opened the cover with no words beside it, on all 24 exhibitions. It now shows the cover’s label: what the picture is, its date, where it is held and a link to its record.</li>
+<li>[design] In the picture viewer, the links to an item’s record, finding aid or Louisiana Digital Library page are slabs stacked one over another, each with an arrow, and open in a new tab.</li>
+<li>[feature] The viewer names each picture’s file under its credit: its size in pixels, its kind and its weight.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

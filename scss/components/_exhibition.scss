@@ -7362,6 +7362,103 @@ html.pf-a11y-motion .pf-exhibit-object__body :is(.pf-audio, .pf-audio__now) {
   }
 }
 
+// View's links (js/exhibition.js slabList(), js/guide-gallery.js): slabs
+// stacked one over another, the full width of the row, each the secondary
+// button's 9% plate (no line) with its words at the start and the arrow at
+// the end, for a new tab. Hovered, the plate deepens, a 2px accent rule
+// draws along its foot and the arrow steps out.
+.pf-viewer__slabs {
+  display: grid;
+  align-content: start;
+  gap: .375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+}
+
+// The panel is prose (.pf-guide-prose), whose list items are spaced.
+.pf-viewer__credit .pf-viewer__slabs > li {
+  margin: 0;
+  padding: 0;
+}
+
+.pf-viewer__credit a.pf-viewer__slab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem .875rem;
+  background-color: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: normal;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background-color: var(--pf-ui-gold, var(--pf-g-accent, #{$pf-gold}));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: color-mix(in srgb, currentColor 13%, transparent);
+
+    &::after {
+      transform: none;
+    }
+
+    .pf-viewer__slab-out {
+      transform: translate(.125rem, -.125rem);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @include pf-viewer-motion {
+    transition: background-color .2s ease;
+
+    &::after,
+    .pf-viewer__slab-out {
+      transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+    }
+  }
+
+  html.pf-a11y-contrast & {
+    box-shadow: inset 0 0 0 1px #{$pf-hairline};
+  }
+}
+
+.pf-viewer__slab-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pf-viewer__slab-out {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+[dir="rtl"] .pf-viewer__slab-out {
+  scale: -1 1;
+}
+
+// File: the picture's size and file, plain figures (js/exhibition.js
+// fillFile()).
+.pf-viewer__file dd {
+  font-variant-numeric: tabular-nums;
+}
+
 // On the stage its hairlines draw with the label's rule (.is-in).
 .pf-viewer--exhibit.is-staged {
   @include pf-viewer-motion {

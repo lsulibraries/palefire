@@ -3077,13 +3077,110 @@
 
   // A caption in the panel: what it shows, then where it is from as rows
   // (.pf-viewer__credit, a <dl>): Source (the credit as written), Call
-  // no. (a call number in brackets at its end) and View (the links at its
-  // end, to the catalog). Only where the caption marks its credit off
+  // no. (a call number in brackets at its end), View (the links at its
+  // end, to the catalog, as stacked slabs: slabList()) and File (the
+  // picture's size and file: fillFile()). Only where the caption marks its credit off
   // itself, with a line break after the description; anything else shows
   // as written, nothing guessed.
   function setLabel(view, caption) {
     fillLabel(view, caption);
     underLabel(view);
+    fillFile(view);
+  }
+
+  // Where an item can be found, as slabs stacked one over another (there
+  // is room in the panel, and a row of them wraps unevenly), each opening
+  // in a new tab with the arrow at its end.
+  const SLAB_ARROW = '<svg class="pf-viewer__slab-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+  function slabList(links) {
+    const list = document.createElement('ul');
+    list.className = 'pf-viewer__slabs';
+    links.forEach((link) => {
+      const item = document.createElement('li');
+      const text = document.createElement('span');
+      text.className = 'pf-viewer__slab-text';
+      text.append(...Array.from(link.childNodes));
+      const note = document.createElement('span');
+      note.className = 'visually-hidden';
+      note.textContent = ' ' + Drupal.t('(opens in a new tab)');
+      link.className = 'pf-viewer__slab';
+      link.target = '_blank';
+      link.relList.add('noopener');
+      link.replaceChildren(text, note);
+      link.insertAdjacentHTML('beforeend', SLAB_ARROW);
+      item.append(link);
+      list.append(item);
+    });
+    return list;
+  }
+
+  // The picture's file, the credit's last row: the size in pixels of the
+  // file the viewer opens full screen (the original's, scaled to the
+  // exhibit_<width> style it comes from, never up), then its kind and
+  // weight from a HEAD request, so nothing is fetched twice. Only for one
+  // picture on the stage with a caption beside it.
+  const FILE_KINDS = { 'image/webp': 'WebP', 'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/gif': 'GIF', 'image/tiff': 'TIFF', 'image/avif': 'AVIF' };
+  function fillFile(view) {
+    view.fileAsk = (view.fileAsk || 0) + 1;
+    const ask = view.fileAsk;
+    const imgs = view.media.querySelectorAll('.pf-viewer__img');
+    if (view.label.hidden || imgs.length !== 1) {
+      return;
+    }
+    const img = imgs[0];
+    const url = img.dataset.full || img.getAttribute('src');
+    if (!url) {
+      return;
+    }
+    const number = new Intl.NumberFormat(document.documentElement.lang || undefined);
+    const parts = [];
+    let width = img.getAttribute('width') ? parseInt(img.getAttribute('width'), 10) : 0;
+    let height = img.getAttribute('height') ? parseInt(img.getAttribute('height'), 10) : 0;
+    const style = url.match(/\/styles\/exhibit_(\d+)\//);
+    if (style && width > parseInt(style[1], 10)) {
+      height = Math.round(height * parseInt(style[1], 10) / width);
+      width = parseInt(style[1], 10);
+    }
+    if (width && height) {
+      parts.push(Drupal.t('@width × @height px', { '@width': number.format(width), '@height': number.format(height) }));
+    }
+    let list = view.label.querySelector('.pf-viewer__credit');
+    if (!list) {
+      list = document.createElement('dl');
+      list.className = 'pf-viewer__credit';
+    }
+    const item = document.createElement('div');
+    item.className = 'pf-viewer__file';
+    const term = document.createElement('dt');
+    const value = document.createElement('dd');
+    term.textContent = Drupal.t('File');
+    item.append(term, value);
+    const show = () => {
+      value.textContent = parts.join(' · ');
+      if (parts.length && !item.isConnected) {
+        list.append(item);
+        if (!list.isConnected) {
+          view.label.append(list);
+        }
+      }
+    };
+    show();
+    fetch(url, { method: 'HEAD' }).then((response) => {
+      if (!response.ok || ask !== view.fileAsk) {
+        return;
+      }
+      const kind = FILE_KINDS[(response.headers.get('content-type') || '').split(';')[0].trim()];
+      const bytes = parseInt(response.headers.get('content-length') || '', 10);
+      if (kind) {
+        parts.push(kind);
+      }
+      if (bytes > 0) {
+        parts.push(bytes < 1e6
+          ? Drupal.t('@size KB', { '@size': number.format(Math.max(1, Math.round(bytes / 1e3))) })
+          : Drupal.t('@size MB', { '@size': new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 }).format(bytes / 1e6) }));
+      }
+      show();
+    }).catch(() => {});
   }
 
   // The caption again, under a single picture on the stage
@@ -3209,7 +3306,7 @@
       row(Drupal.t('Call no.'), [document.createTextNode(call)]);
     }
     if (links.length) {
-      row(Drupal.t('View'), links.flatMap((link, i) => (i ? [document.createTextNode(', '), link] : [link])));
+      row(Drupal.t('View'), [slabList(links)]);
     }
     if (!list.children.length) {
       return;

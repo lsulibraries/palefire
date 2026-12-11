@@ -64,8 +64,8 @@
   // Where a picture is from (data-source, data-call, data-links: its
   // record, finding aid or exhibition), as the rows an exhibition's
   // caption gives in the panel (fillLabel() in js/exhibition.js): Source,
-  // Call no. and View, a link to another site opening in a new tab with
-  // the arrow beside it.
+  // Call no. and View, its links as stacked slabs, each opening in a new
+  // tab with the arrow at its end (.pf-viewer__slabs, as an exhibition's).
   function creditList(link) {
     let links = [];
     try {
@@ -91,23 +91,28 @@
     if (link.dataset.call) {
       row(Drupal.t('Call no.'), [document.createTextNode(link.dataset.call)]);
     }
-    const anchors = links.filter((item) => item && item.text && item.url).map((item) => {
+    const slabs = document.createElement('ul');
+    slabs.className = 'pf-viewer__slabs';
+    links.filter((item) => item && item.text && item.url).forEach((item) => {
+      const li = document.createElement('li');
       const a = document.createElement('a');
+      a.className = 'pf-viewer__slab';
       a.href = item.url;
-      a.textContent = item.text;
-      if (a.host !== window.location.host) {
-        a.target = '_blank';
-        a.relList.add('noopener');
-        const note = document.createElement('span');
-        note.className = 'visually-hidden';
-        note.textContent = ' ' + Drupal.t('(opens in a new tab)');
-        a.insertAdjacentHTML('beforeend', OUT);
-        a.append(note);
-      }
-      return a;
+      a.target = '_blank';
+      a.relList.add('noopener');
+      const text = document.createElement('span');
+      text.className = 'pf-viewer__slab-text';
+      text.textContent = item.text;
+      const note = document.createElement('span');
+      note.className = 'visually-hidden';
+      note.textContent = ' ' + Drupal.t('(opens in a new tab)');
+      a.append(text, note);
+      a.insertAdjacentHTML('beforeend', OUT.replace('pf-exhibit-out', 'pf-viewer__slab-out'));
+      li.append(a);
+      slabs.append(li);
     });
-    if (anchors.length) {
-      row(Drupal.t('View'), anchors.flatMap((a, i) => (i ? [document.createTextNode(', '), a] : [a])));
+    if (slabs.children.length) {
+      row(Drupal.t('View'), [slabs]);
     }
     return list.children.length ? list : null;
   }

@@ -243,6 +243,15 @@ it) when it is reversed, and say what replaced it.
   number, a lender's "Courtesy of" included; the link the record the
   exhibition review matched. The values live in
   `scripts/palefire_exhibit_cover_labels_standard.php`.
+- **2026-12-11: the picture viewer's links are stacked slabs, and each
+  picture names its file.** View's links (catalog record, finding aid,
+  Louisiana Digital Library) are full-width slabs one over another, each
+  opening in a new tab with an arrow, rather than underlined words in a row:
+  the panel has the room, and a row of two or three wrapped unevenly. A
+  File row ends the credit with the pixel size, kind and weight of the file
+  the viewer opens full screen (not the archival original, which the site
+  does not keep), as a museum's image record does. The title page's cover
+  opens with its object label, as every item does.
 - **2026-12-10: with an index beside the canvas, the band's picture is lit
   by a spotlight on the canvas, and the list has its own backing.** An
   ellipse (26rem by 34rem, centered 5rem past the band's middle, where the
