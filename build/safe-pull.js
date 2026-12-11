@@ -353,7 +353,11 @@ const node = process.execPath;
 if (overlap.includes('README.md') && fs.existsSync(path.join(checkout, 'build', 'changelog-trim.js'))) {
   spawnSync(node, [path.join(checkout, 'build', 'changelog-trim.js')], { cwd: checkout, stdio: 'inherit' });
 }
-const css = spawnSync(node, [path.join(checkout, 'build', 'rebuild-css.js'), checkout], { cwd: checkout, stdio: 'inherit' });
+// rebuild-css.js takes Sass from the folder it sits in, and a worktree has no
+// node_modules: run the main checkout's copy (the common .git's parent).
+const mainCheckout = path.dirname(gitDir);
+const rebuild = [mainCheckout, checkout].map((d) => path.join(d, 'build', 'rebuild-css.js')).find((p) => fs.existsSync(p));
+const css = spawnSync(node, [rebuild, checkout], { cwd: checkout, stdio: 'inherit' });
 if (css.status !== 0) {
   console.error('safe-pull: the CSS rebuild failed; run node build/rebuild-css.js.');
 }

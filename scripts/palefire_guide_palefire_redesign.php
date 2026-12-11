@@ -2330,6 +2330,13 @@ HTML),
 <li>[content] In Natchez, the Conner scrapbook pages, the Schwartz cashbook and the Stewart ledger now open with the essays that discuss them. Each picture’s own note moved into its caption, so nothing was lost, and a note that only repeated its caption was left out.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Header Search matches the page search bars', <<<'HTML'
+<ul>
+<li>[design] On a wide screen, Search in the header now looks like the search bars on Special Collections and Oral History: a filled field with no frame, a line in the accent drawing along it on hover, and a Search button in the accent with the word on it.</li>
+<li>[design] Its four places to search are tabs like Combined Search’s, in small capitals, the chosen one underlined in the accent, instead of a white button.</li>
+<li>[fix] This guide’s newest entries had landed under Next steps after the sections were reordered; every dated entry now goes to Day by day and is counted in Changes by week.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
@@ -2351,6 +2358,34 @@ $kinds = [
   'content' => ['Content', 'Words, pictures, records and people added to or corrected on pages.'],
   'staff' => ['Staff tools and records', 'Editing forms, staff pages, analytics, guides like this one and the scripts behind them.'],
 ];
+// Day by day entries ("Fri Dec 11: ...") written into a later section go
+// back to the end of Day by day, in the order written. Entries are added at
+// the end of this file, which has not been Day by day since the sections
+// were reordered (Day by day and Changes by week now follow Status at a
+// glance).
+$dated = '/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} \d{1,2}: /';
+$strays = [];
+$days_at = NULL;
+foreach ($sections as $i => $item) {
+  if ($item['title'] === 'Day by day') {
+    $days_at = $i;
+    continue;
+  }
+  $kept = [];
+  foreach ($item['blocks'] as $block) {
+    if (($block['kind'] ?? '') === 'text' && is_string($block['heading']) && preg_match($dated, $block['heading'])) {
+      $strays[] = $block;
+    }
+    else {
+      $kept[] = $block;
+    }
+  }
+  $sections[$i]['blocks'] = $kept;
+}
+if ($strays && $days_at !== NULL) {
+  array_push($sections[$days_at]['blocks'], ...$strays);
+}
+
 $days_index = NULL;
 foreach ($sections as $i => $item) {
   if ($item['title'] === 'Day by day') {

@@ -2,6 +2,12 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Instagram Statistics: Likes, Shares and Saves join the big numbers, the table and the chart's switch as figures like the rest, after Interactions (`InstagramStats::ORDER`), no longer a separate chart-only set; profile visits leave the page to make room (`HIDDEN`, still kept). Seven figures sit in four and three, then one row of seven from a 68rem report; the table's eight columns are 640px at their narrowest, so it still fits with its sticky header from 1024.
+
+- **2026-12-11:** Palefire Redesign guide script: a dated entry ("Fri Dec 11: ...") written into any section after Day by day is moved back to the end of Day by day when the guide is built. Since the sections were reordered, the end of the file is Next steps, and ten entries added there since would have shown under Next steps and been left out of Changes by week. Entries can still be added at the end of the file.
+
+- **2026-12-11:** Header Search on wide screens now looks like the search bars on Special Collections and Oral History and like Combined Search: a filled field with no frame and an accent line drawing along its foot on hover, a solid Search button in the accent with the word (it was an outlined arrow), and the four places to search as Combined Search's mono tabs, the chosen one over an accent rule (it was a white chip). Below lg the drawer is unchanged.
+
 - **2026-12-11:** Exhibition object view: the entry's own text under a picture's label is headed "Exhibition text" (`h3.pf-viewer__kicker`, the label's mono style), because a set's label changes with each picture while the text stays, and read as the picture's. Strip names drop a shared opening of two or more words ("Gas stations", "Esso stations" for three of Horatio Thompson's), and names that would still repeat are numbered.
 
 - **2026-12-11:** Exhibition object view: one strip for everything. Every page of every book in an entry is a thumbnail of its own, and a hairline bracket over the strip joins a book's pages; the "Page 1 of 3" turner under the picture is gone (`pageControls()` removed), because a book in a set had both. A book's first page carries the book's name among other items; the transcription still follows the page.
