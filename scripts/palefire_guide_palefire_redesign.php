@@ -2125,6 +2125,11 @@ HTML),
 <li>[fix] In the Upcoming list, a forecast no longer touches the edge of the selected row.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: The event date in the page’s own lettering', <<<'HTML'
+<ul>
+<li>[design] Happening at Hill: the large day number now uses the same lettering as every other big figure on the Special Collections page, so it no longer looks borrowed from another site. Beside it, behind a thin rule, the weekday sits over the month, most specific first, in white and gray, so gold marks only the number.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [

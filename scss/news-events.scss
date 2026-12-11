@@ -155,7 +155,7 @@ $pf-news-wash: var(--bs-body-bg);
   position: absolute;
   right: -.04em;
   bottom: -.18em;
-  font: 300 clamp(10rem, 40cqi, 26rem) / 1 $pf-font-readable;
+  font: 300 clamp(10rem, 40cqi, 26rem) / 1 var(--bs-body-font-family);
   letter-spacing: -.06em;
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, #{$pf-news-accent} 28%, transparent);
@@ -230,10 +230,13 @@ $pf-news-wash: var(--bs-body-bg);
   }
 }
 
+// The page's face, as every large figure on the page (Programs, the
+// cabinet, the Showcase); the body font variable, so the Easy-to-read
+// setting still swaps it.
 .pf-news__day {
   margin: 1.25rem 0 0 -.06em !important;
-  font: 300 clamp(6rem, 3rem + 14cqi, 11rem) / .78 $pf-font-readable;
-  letter-spacing: -.055em;
+  font: 300 clamp(6rem, 3rem + 13cqi, 10.5rem) / .74 var(--bs-body-font-family);
+  letter-spacing: -.05em;
   color: $pf-news-accent;
   font-variant-numeric: tabular-nums;
 }
@@ -243,10 +246,10 @@ $pf-news-wash: var(--bs-body-bg);
   letter-spacing: .2em;
 }
 
-// From 44rem the month and weekday stand beside the day, in its light
-// face and accent, a calendar leaf: the month at the top of the numeral's
-// lower half, the weekday under it, both on the numeral's foot. Both stay
-// at 1.5rem or more, large text, so the accent needs 3:1 as the day does.
+// From 44rem a calendar leaf beside the day, behind a hairline: the
+// weekday (500, emphasis color) over the month (300, muted), most specific
+// first, hung from the numeral's cap height. Gold stays on the day alone;
+// both words are body-size text, at 4.5:1 in either color.
 @container pf-news (min-width: 44rem) {
   .pf-news__stack .pf-news__feature {
     grid-template-columns: auto minmax(0, 1fr);
@@ -262,24 +265,29 @@ $pf-news-wash: var(--bs-body-bg);
 
     > .pf-news__month {
       grid-column: 2;
-      align-self: end;
-      margin: 0 !important;
-      font: 300 clamp(1.75rem, 1rem + 2.4cqi, 2.75rem) / 1.05 $pf-font-readable;
-      letter-spacing: -.015em;
+      align-self: stretch;
+      margin: 1.25rem 0 0 !important; // the day's, so both start on one line
+      padding: .3em 0 0 clamp(.875rem, .4rem + 1.4cqi, 1.375rem);
+      font: 300 clamp(1.25rem, .9rem + 1.1cqi, 1.5rem) / 1.15 var(--bs-body-font-family);
+      letter-spacing: 0;
       text-transform: none;
-      color: $pf-news-accent;
+      color: $pf-news-muted;
+      border-left: 1px solid $pf-hairline;
+    }
+
+    > .pf-news__title {
+      margin-top: 1.5rem;
     }
   }
 
-  .pf-news__month-name,
-  .pf-news__weekday {
+  .pf-news__weekday,
+  .pf-news__month-name {
     display: block;
   }
 
   .pf-news__weekday {
-    margin-top: .3rem;
-    font-size: 1.5rem;
-    letter-spacing: 0;
+    font-weight: 500;
+    color: var(--bs-emphasis-color, var(--bs-body-color));
   }
 }
 
@@ -744,7 +752,7 @@ $pf-news-wash: var(--bs-body-bg);
       letter-spacing: .16em;
     }
 
-    .pf-news__weekday::before {
+    .pf-news__month-name::before {
       content: "· ";
     }
 
