@@ -122,8 +122,8 @@
   &.is-instant > .pf-cabinet__row * { transition: none !important; }
 }
 
-// The closed row: name 6 columns, the figure 2 (from column 11), its unit
-// 3, the sign 1, over the reel. The end keeps a margin so the sign sits
+// The closed row: name 6 columns, the figure over its unit 4 (from column
+// 11), the sign 1, over the reel and the rule. The end keeps a margin so the sign sits
 // inside the photos rather than on their edge.
 .pf-cabinet__row {
   position: relative;
@@ -206,7 +206,7 @@
 // One grid row: the wider open name shares its columns with the hidden
 // figure and unit, which would otherwise wrap to a second row, and the
 // minus with them.
-.pf-cabinet__row > :is(.pf-cabinet__name, .pf-cabinet__figure, .pf-cabinet__unit, .pf-cabinet__sign) { grid-row: 1; }
+.pf-cabinet__row > :is(.pf-cabinet__name, .pf-cabinet__count, .pf-cabinet__peek, .pf-cabinet__sign) { grid-row: 1; }
 
 .pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__sign {
   margin-top: calc(1.1 * clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem) / 2 - .75rem);
@@ -268,14 +268,50 @@ html.pf-a11y-motion .pf-cabinet__row:hover .pf-cabinet__reel { scale: none; }
 
 .pf-cabinet__drawer[open] > .pf-cabinet__row {
   .pf-cabinet__reel,
+  .pf-cabinet__rule,
   &::after { opacity: 0; }
 }
 
 @media (prefers-contrast: more), (forced-colors: active) {
-  .pf-cabinet__reel { display: none; }
+  .pf-cabinet__reel,
+  .pf-cabinet__rule { display: none; }
 }
 
-html.pf-a11y-contrast .pf-cabinet__reel { display: none; }
+html.pf-a11y-contrast :is(.pf-cabinet__reel, .pf-cabinet__rule) { display: none; }
+
+// The rule: the drawer's chart pressed into a 12px band along the row's
+// foot, across its full width, over the wash and under the words (the
+// template). The parts side by side, each as tall and as strong as its
+// tone (squared, so neighbors part), a skyline stepping down; the timeline
+// and the river as filled shapes. A fifth of the heading color at rest;
+// pointing at the row, the accent, 60% taller (below).
+.pf-cabinet__rule {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 2px;
+  height: .75rem;
+  color: color-mix(in srgb, var(--pf-cabinet-heading) 18%, transparent);
+  pointer-events: none;
+  transform-origin: bottom;
+  transition: color .5s ease, scale .6s var(--pf-cabinet-ease), opacity .5s ease;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .is-down { opacity: .55; }
+
+  i {
+    height: calc(var(--pf-cabinet-tone) * 100%);
+    background: color-mix(in srgb, currentColor calc(var(--pf-cabinet-tone) * var(--pf-cabinet-tone) * 100%), transparent);
+  }
+}
+
+.pf-cabinet__rule--parts { align-items: flex-end; }
 
 // Open, the drawer's row scrolls with the page. Once it has gone under the
 // header and the breadcrumb bar, the bar carries the drawer instead
@@ -362,18 +398,25 @@ html.pf-a11y-motion {
   .pf-cabinet-close { animation: none; }
 }
 
+// The figure over its words, set from the left as the drawer's own
+// figures are, so the eye finds each row's count at the same edge.
+.pf-cabinet__count {
+  display: flex;
+  flex-direction: column;
+  grid-column: 11 / span 4;
+  gap: .3rem;
+  min-width: 0;
+}
+
 .pf-cabinet__figure {
-  grid-column: 11 / span 2;
   font-size: clamp(1.5rem, 1.1rem + 1cqi, 2rem);
   font-variant-numeric: tabular-nums;
   font-weight: 300;
   line-height: 1.1;
-  text-align: right;
   white-space: nowrap;
 }
 
 .pf-cabinet__unit {
-  grid-column: 13 / span 3;
   font-size: .8125rem;
   line-height: 1.35;
   color: var(--pf-cabinet-muted);
@@ -382,14 +425,13 @@ html.pf-a11y-motion {
 // Open, the row's figure and its words fade away: the drawer's first
 // figure says it again, large, just below. They keep their place, so the
 // row doesn't move, and leave the summary's name with them.
-.pf-cabinet__figure,
-.pf-cabinet__unit {
-  transition: opacity .35s ease, visibility 0s;
+.pf-cabinet__count {
+  transition: opacity .35s ease, translate .45s var(--pf-cabinet-ease), visibility 0s;
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
-.pf-cabinet__drawer[open] > .pf-cabinet__row :is(.pf-cabinet__figure, .pf-cabinet__unit) {
+.pf-cabinet__drawer[open] > .pf-cabinet__row .pf-cabinet__count {
   opacity: 0;
   visibility: hidden;
   transition: opacity .35s ease, visibility 0s .35s;
@@ -397,7 +439,75 @@ html.pf-a11y-motion {
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
-html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row :is(.pf-cabinet__figure, .pf-cabinet__unit) { transition: none; }
+html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { transition: none; }
+
+// The peek: the drawer's four figures, set as the row's one (its value
+// over its words), on 9 columns from column 7, hidden under the row's foot
+// until the row is pointed at or focused (below). The words take the
+// heading color: they cross the wash where it is thinnest.
+.pf-cabinet__peek {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-column: 7 / span 9;
+  column-gap: var(--pf-cabinet-gut);
+  align-items: start;
+  pointer-events: none;
+}
+
+.pf-cabinet__peek-stat {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  min-width: 0;
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity .2s ease, translate .2s ease;
+}
+
+.pf-cabinet__peek-value {
+  font-size: clamp(1.125rem, .8rem + .9cqi, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--pf-cabinet-heading);
+  white-space: nowrap;
+}
+
+.pf-cabinet__peek-label {
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--pf-cabinet-heading);
+}
+
+// Ajar: after a 150ms rest (passing over the rows doesn't ripple them),
+// the one figure lifts away and the four rise in its place, one after
+// another, and the rule takes the accent and grows. Within the row's
+// height: nothing below moves. Pointers that hover, and keyboard focus.
+@mixin pf-cabinet-ajar {
+  &.has-peek .pf-cabinet__count {
+    opacity: 0;
+    translate: 0 -1rem;
+    transition: opacity .25s ease .15s, translate .45s var(--pf-cabinet-ease) .15s, visibility 0s;
+  }
+
+  .pf-cabinet__peek-stat {
+    opacity: 1;
+    translate: none;
+    transition: opacity .4s ease calc(.2s + var(--pf-cabinet-i) * 60ms), translate .6s var(--pf-cabinet-ease) calc(.2s + var(--pf-cabinet-i) * 60ms);
+  }
+
+  .pf-cabinet__rule {
+    color: var(--pf-cabinet-accent);
+    scale: 1 1.6;
+  }
+}
+
+@media (hover: hover) {
+  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row:hover { @include pf-cabinet-ajar; }
+}
+
+.pf-cabinet__drawer:not([open]) > .pf-cabinet__row:focus-visible { @include pf-cabinet-ajar; }
 
 // The plus, turning to a minus as the drawer opens.
 .pf-cabinet__sign {
@@ -1659,6 +1769,8 @@ html.pf-a11y-motion {
 
 @media print {
   .pf-cabinet__reel,
+  .pf-cabinet__rule,
+  .pf-cabinet__peek,
   .pf-cabinet__menu { display: none; }
   .pf-cabinet__drawers { display: block; }
 }

@@ -8,8 +8,10 @@
  * Wide (64rem of room and up, the page grid's four-column switch): one
  * drawer per collection, a native <details> sharing a name, so opening one
  * closes the others. Closed, a drawer is a row on the page's 16 columns:
- * its name, its figure and unit, and a plus, over a filmstrip of all its
- * photos, darkened (the reel). Open, the reel fades and the drawer starts
+ * its name, its figure over its unit, and a plus, over a filmstrip of all
+ * its photos, darkened (the reel), with its chart pressed into a band along
+ * its foot (the rule). Pointing at it, its figure gives way to the drawer's
+ * four (the peek). Open, the reel fades and the drawer starts
  * with the note and four figures, close under its name; then the chart
  * and what is inside (a column or zoom chart takes the full width, Inside
  * below it). The photos live only in the reel.
@@ -63,7 +65,7 @@
       {% set drawer_n = loop.index %}
         {# The old site's tile anchor, as the spread's entries kept it. #}
         <details class="pf-cabinet__drawer" name="{{ cabinet_id }}" id="{{ (tile.anchor|default(tile.title))|clean_class|replace({'-': '', '_': ''}) }}" data-toc data-toc-label="{{ tile.title }}">
-          <summary class="pf-cabinet__row">
+          <summary class="pf-cabinet__row{{ c.stats|length > 1 ? ' has-peek' }}">
             {# The reel: every photo twice over, three times when there are
                fewer than eight (the same files, so no more loads), enough to
                fill the row. Decorative. #}
@@ -75,10 +77,38 @@
             </span>
             <h3 class="pf-cabinet__name">{{ tile.title }}</h3>
             {% if tile.figure %}
-              <span class="pf-cabinet__figure">{{ tile.figure }}</span>
-              {% if tile.unit %}<span class="pf-cabinet__unit">{{ tile.unit }}</span>{% endif %}
+              <span class="pf-cabinet__count">
+                <span class="pf-cabinet__figure">{{ tile.figure }}</span>
+                {% if tile.unit %}<span class="pf-cabinet__unit">{{ tile.unit }}</span>{% endif %}
+              </span>
             {% endif %}
             <span class="pf-cabinet__sign" aria-hidden="true"></span>
+            {# The peek: pointing at a closed row (or focusing it), its one
+               figure gives way to the drawer's four, rising from the row's
+               foot within its height, so nothing below moves. A copy of the
+               drawer's figures, hidden from screen readers. #}
+            {% if c.stats|length > 1 %}
+              <span class="pf-cabinet__peek" aria-hidden="true">
+                {%- for stat in c.stats|slice(0, 4) -%}
+                  <span class="pf-cabinet__peek-stat" style="--pf-cabinet-i: {{ loop.index0 }}"><span class="pf-cabinet__peek-value">{{ stat.value }}</span><span class="pf-cabinet__peek-label">{{ stat.label }}</span></span>
+                {%- endfor -%}
+              </span>
+            {% endif %}
+            {# The rule: the drawer's chart pressed into a band along the
+               row's foot, across the full width: the timeline's record
+               groups at work each year, the river of years remembered and
+               recorded, or the parts side by side as wide as their counts.
+               Muted at rest; on hover it takes the accent and grows. #}
+            {% set chart = c.chart %}
+            {% if chart and chart.kind == 'span' and chart.density %}
+              <span class="pf-cabinet__rule" aria-hidden="true"><svg viewBox="0 0 200 40" preserveAspectRatio="none" focusable="false"><path d="{{ chart.density }}"/></svg></span>
+            {% elseif chart and chart.kind == 'memory' and chart.river %}
+              <span class="pf-cabinet__rule" aria-hidden="true"><svg viewBox="0 0 150 52" preserveAspectRatio="none" focusable="false"><path d="{{ chart.river.up }}"/><path class="is-down" d="{{ chart.river.down }}"/></svg></span>
+            {% elseif chart and chart.kind not in ['span', 'memory'] %}
+              <span class="pf-cabinet__rule pf-cabinet__rule--parts" aria-hidden="true">
+                {%- for row in chart.rows -%}<i style="flex: {{ row.weight }}; --pf-cabinet-tone: {{ row.tone }}"></i>{%- endfor -%}
+              </span>
+            {% endif %}
           </summary>
 
           <div class="pf-cabinet__body">

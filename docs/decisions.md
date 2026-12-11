@@ -6,6 +6,16 @@ it) when it is reversed, and say what replaced it.
 
 ## Naming and search
 
+- **2026-12-11: closed cabinet rows hint at the drawer: the chart as the
+  row's rule, and a peek on hover.** Study B (the drawer's chart pressed
+  into a 12px band along the row's foot) with study D (the drawer's first
+  figures shown on hover), chosen over mini charts in a column (A: a fourth
+  layer in the row, and four chart shapes stacked read busy) and one specimen
+  photo per row (C: loses the reel). D's mockup grew the row on hover; built
+  instead within the row's 128px (the one figure gives way to the four), as
+  a hover that moves the rows below counts against real visitors' layout
+  shift. The figure sits over its unit, set from the left, as the drawer's
+  own figures are.
 - **2026-11-10: the search page is "Combined Search".** The working name
   "Index" is retired from visitor copy. Machine names keep `pf-index`, and the
   guide node keeps its title "Index Search Project". Change the product name in

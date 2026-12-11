@@ -2109,6 +2109,12 @@ HTML),
 <li>[fix] Opening a drawer in Yours to Explore on Special Collections no longer makes the photos behind its row jump: they used to shrink to the open row’s height and shift along in the first frame, and if the pointer had drawn them slightly closer they spilled past the row’s edges while fading. They now keep their size and place, held inside the row, and fade where they are.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Closed drawers that hint at what is inside', <<<'HTML'
+<ul>
+<li>[design] Each closed drawer in Yours to Explore on Special Collections now has its chart pressed into a thin band along its foot: University Archives’ years of record groups, Oral History’s river of years remembered and recorded, and the other two drawers’ parts as a skyline stepping down. At rest the band is faint; pointing at a row turns it gold and lifts it.</li>
+<li>[design] Each row’s figure now sits over its words, set from the left like the figures inside the drawer. Pointing at a row (or reaching it with the keyboard) lifts that figure away and the drawer’s four figures rise in its place, one after another, without the row growing, so nothing below it moves.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
