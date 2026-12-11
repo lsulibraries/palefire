@@ -26,7 +26,7 @@
   {% endfor %}
   {% set metric_label = '' %}
   {% for m in data.metrics %}{% if m.key == metric %}{% set metric_label = m.label %}{% endif %}{% endfor %}
-  {% set after = data.events ? data.events|first.week : data.weeks|length %}
+  {% set after = data.events ? (data.events|first).week : data.weeks|length %}
   {% set payload = { weeks: data.weeks, metrics: data.metrics, metric: metric } %}
   <section class="pf-ig pf-igi" id="{{ uid }}" aria-label="{{ 'Insights'|t }}" data-pf-igi="{{ payload|json_encode }}">
 
@@ -75,7 +75,7 @@
         </ol>
         <ol class="pf-igi__marks">
           {% for e in data.events %}
-            <li class="pf-igi__mark{{ e.week / data.weeks|length > .6 ? ' is-late' }}" style="--pf-igi-i: {{ e.week }}"><span class="pf-igi__mark-no">{{ loop.index }}</span><span class="pf-igi__mark-label">{{ e.label }}</span></li>
+            <li class="pf-igi__mark{{ e.week / data.weeks|length > 0.6 ? ' is-late' }}" style="--pf-igi-i: {{ e.week }}"><span class="pf-igi__mark-no">{{ loop.index }}</span><span class="pf-igi__mark-label">{{ e.label }}</span></li>
           {% endfor %}
         </ol>
         <ol class="pf-igi__axis">
@@ -87,7 +87,7 @@
         </ol>
       </div>
       <p class="pf-ig__key">
-        <span class="pf-ig__swatch pf-igi__swatch--before" aria-hidden="true"></span>{{ 'Before @event'|t({ '@event': data.events ? data.events|first.when : '' }) }}
+        <span class="pf-ig__swatch pf-igi__swatch--before" aria-hidden="true"></span>{{ 'Before @event'|t({ '@event': data.events ? (data.events|first).when : '' }) }}
         <span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Since'|t }}
         <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the week'|t }}
         {% if peak %}<span class="pf-ig__hint" data-pf-igi-peak>{{ 'Highest week: @n, from @day'|t({ '@n': peak.values[metric]|number_format, '@day': peak.when }) }}</span>{% endif %}
