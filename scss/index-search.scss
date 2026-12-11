@@ -3755,25 +3755,33 @@ html.pf-index-docked {
   margin-inline-start: 0;
 }
 
-// Copy link to this item (index-search.js): Hide's text-button look, first of
-// the foot's actions, so it takes the push to the end and the rest follow.
-// Its two labels share one cell (.pf-index-list__share).
-.pf-index-row__item-link {
+// Copy link to this item (index-search.js): Full record in the catalog's
+// outlined look, with a copy glyph where that has its arrow. First of the
+// foot's actions, so it takes the push to the end and the rest follow. Its
+// two labels share one cell (.pf-index-list__share-label), so Link copied
+// moves nothing.
+.pf-main .pf-index .pf-index-row__item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .375em;
   min-height: 2.75rem;
   margin-inline-start: auto;
-  padding: .375rem .25rem;
-  border: 0;
+  padding: .375rem .875rem;
+  border: 1px solid var(--pf-index-line);
   background: none;
   color: var(--pf-index-fg);
   font-size: .875rem;
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--pf-index-control);
-  text-underline-offset: .2em;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 
+  @include pf-index-motion {
+    transition: border-color .2s var(--pf-index-ease);
+  }
+
   &:hover {
-    text-decoration-color: var(--pf-index-highlight);
+    border-color: currentColor;
   }
 
   &:focus-visible {
@@ -3781,13 +3789,30 @@ html.pf-index-docked {
     outline-offset: 2px;
   }
 
-  ~ .pf-index-row__close {
+  ~ .pf-index-row__close,
+  ~ a.pf-index-row__full {
     margin-inline-start: 0;
   }
 }
 
-.pf-main .pf-index .pf-index-row__item-link ~ a.pf-index-row__full {
-  margin-inline-start: 0;
+.pf-index-list__share-label {
+  display: inline-grid;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+
+  @include pf-index-motion {
+    > span {
+      transition: opacity $pf-hover-out ease;
+    }
+  }
+}
+
+.pf-index-row__glyph {
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 
 .pf-main .pf-index a.pf-index-row__full {
@@ -4842,6 +4867,7 @@ html.pf-index-docked {
   .pf-index-list__pager,
   .pf-index-row__thumb,
   .pf-index-row__out,
+  .pf-index-row__item-link,
   .pf-index-row .pf-button--secondary,
   .pf-index-row__login,
   .pf-index-feedback {

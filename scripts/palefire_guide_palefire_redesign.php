@@ -2159,6 +2159,11 @@ HTML),
 <li>[accessibility] The light no longer reaches the description and figures beside the cover, which had dropped below the contrast standard over some pictures; the description, figures and list now keep their contrast over every exhibition’s picture.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Copy link beside Full record', <<<'HTML'
+<ul>
+<li>[design] Copy link to this item now matches Full record in the catalog beside it: the same outlined button, with a copy icon where the other has its arrow (a share icon on phones).</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -343,12 +343,15 @@
   // where the browser can do neither: the address bar still works.
   const COPIED_MS = 2000;
   // Options, for another link than the page's: url (a function, read on the
-  // click), words and shareWords (the two labels), className.
+  // click), words and shareWords (the two labels), className, and icon: a
+  // function given share, returning an SVG's markup to follow the labels,
+  // which then share a cell of their own.
   const shareButton = ({
     url: urlOf = () => window.location.href,
     words: copyWords = Drupal.t('Copy link'),
     shareWords = Drupal.t('Share'),
     className = 'pf-index-list__jump pf-index-list__share',
+    icon = null,
   } = {}) => {
     const share = typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
     if (!share && !(navigator.clipboard && window.isSecureContext)) {
@@ -357,17 +360,25 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = className;
+    const label = icon ? document.createElement('span') : button;
+    if (icon) {
+      label.className = 'pf-index-list__share-label';
+      button.append(label);
+    }
     const words = document.createElement('span');
     words.className = 'pf-index-list__share-words';
     words.textContent = share ? shareWords : copyWords;
-    button.append(words);
+    label.append(words);
     let timer;
     if (!share) {
       const done = document.createElement('span');
       done.className = 'pf-index-list__share-done';
       done.setAttribute('aria-hidden', 'true');
       done.textContent = Drupal.t('Link copied');
-      button.append(done);
+      label.append(done);
+    }
+    if (icon) {
+      button.insertAdjacentHTML('beforeend', icon(share));
     }
     button.addEventListener('click', async () => {
       const url = urlOf();
@@ -406,6 +417,12 @@
     return url.href;
   };
 
+  // Full record in the catalog's line icons, with a copy glyph (two sheets)
+  // or, where it shares, a share glyph (an arrow out of a tray).
+  const itemLinkIcon = (share) => `<svg class="pf-index-row__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${share
+    ? '<path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>'
+    : '<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="1.5"/><path d="M15.5 8.5V5.5A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3"/>'}</svg>`;
+
   // Copy link to this item, in a filled location panel's foot, before Hide.
   const addItemLink = (place) => {
     const id = place.dataset.pfIndexHoldings;
@@ -418,6 +435,7 @@
       words: Drupal.t('Copy link to this item'),
       shareWords: Drupal.t('Share this item'),
       className: 'pf-index-row__item-link pf-index-list__share',
+      icon: itemLinkIcon,
     });
     if (button) {
       foot.querySelector('.pf-index-row__foot-count')?.after(button);
