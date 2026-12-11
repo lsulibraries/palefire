@@ -2261,6 +2261,14 @@ HTML),
 <li>[accessibility] The light is set to the brightest level that keeps every word in the band, the list included, at full contrast over a pure white picture, so it holds over any picture; darker pictures still show more strongly.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Exhibition texts beside their pictures', <<<'HTML'
+<ul>
+<li>[content] Across 26 exhibitions, an essay and the pictures it discusses now hang as one entry: the women journalists’ essay opens on Eliza Nicholson, Henrietta Brock and Mattie McGrath, and a gallery’s opening essay moves onto the gallery, beside its title, folded under Read more.</li>
+<li>[feature] An essay with several pictures shows one at a time, with a strip of thumbnails and names under it, and the names in the essay show their picture when clicked. On a phone the names alone, as tabs.</li>
+<li>[design] On the wall, such an essay is its first picture, with “×3” beside the picture mark and its reading time at the right.</li>
+<li>[accessibility] The strip and the names in the text are buttons that say which picture is shown, and a picture’s old link still opens the essay on that picture.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

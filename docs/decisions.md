@@ -210,6 +210,17 @@ it) when it is reversed, and say what replaced it.
 
 ## Exhibitions
 
+- **2026-12-11: texts hang with the pictures they discuss.** The pairing
+  audit (`docs/exhibition-pairing-audit/`) found essays and their pictures
+  hung as separate entries. `scripts/palefire_exhibit_pairings.php` applies
+  `scripts/data/exhibit-pairings.json`: an essay takes the figures and books
+  of the entries it names, and a gallery's opening essay moves onto the
+  gallery. Two or more pictures open as a set with a strip (one at a time,
+  names in the text show theirs); a big group of photographs stays its own
+  entry. Old anchors live in State `palefire.exhibit_was` and print as
+  `data-pf-was`, so links keep working. On the wall the count is "×3" after
+  the picture mark, not words, and the chip keeps the reading time.
+  Skipped rows and why are in the JSON.
 - **2026-12-08: newspaper front pages from NewsBank wait for permission.**
   Four *Morning Advocate* pages are held until The Advocate grants permission
   by email; the steps are in `docs/rpoe-advocate-pages.md`. The licensed

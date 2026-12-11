@@ -57,7 +57,11 @@
       return null;
     }
     try {
-      return document.getElementById(decodeURIComponent(hash.slice(1)));
+      const id = decodeURIComponent(hash.slice(1));
+      // A picture's old address, from before it joined the essay about it
+      // (data-pf-was, scripts/palefire_exhibit_pairings.php): the picture
+      // in that essay, or the gallery an opening essay moved onto.
+      return document.getElementById(id) || document.querySelector('[data-pf-was~="' + CSS.escape(id) + '"]');
     }
     catch (e) {
       return null;
@@ -497,8 +501,10 @@
   // Back and Forward: an address for a wall's entry opens it; any other
   // closes the object view (the browser scrolls to the anchor itself).
   function onPopState() {
-    const entry = wallEntry(targetOf(location.hash));
+    const target = targetOf(location.hash);
+    const entry = wallEntry(target);
     if (entry) {
+      wallState.want = target;
       openObject(entry, false);
     }
     else {
@@ -547,6 +553,7 @@
         if (tile) {
           tile.scrollIntoView({ block: 'center', behavior: 'instant' });
         }
+        wallState.want = target;
         openObject(entry, false);
       });
     }
@@ -591,7 +598,9 @@
   // data-pf-exhibit-stay, the timeline's stage) keeps the page where it is;
   // it grows out of home (the picture in the link's [data-pf-exhibit-from])
   // and closes back to it, focus on the opener.
-  const wallState = { view: null, tiles: [], index: 0, tile: null, quiet: false, compare: 'wipe', loose: null, opener: null, home: null };
+  // want: the element an address named inside the entry being opened (a
+  // merged picture's old anchor), so a set opens on that item.
+  const wallState = { view: null, tiles: [], index: 0, tile: null, quiet: false, compare: 'wipe', loose: null, opener: null, home: null, want: null };
   // The full-screen viewer (js/viewer.js) the object view is shown in.
   const viewer = Drupal.palefireViewer;
 
@@ -2083,6 +2092,163 @@
     return { block: block, links: links, caption: caption };
   }
 
+  // An essay with the things it discusses: each figure or image group of
+  // the entry's own (not one inside a group, nor a reading list), in order.
+  // Two or more make a set (fillObject()): one at a time on the stage, a
+  // strip of them under it (setStrip()), the names in the essay showing
+  // theirs (markMentions()).
+  function entryItems(root) {
+    return Array.from(root.querySelectorAll('.pf-exhibit-group, .pf-exhibit-figure'))
+      .filter((block) => !block.parentElement.closest('.pf-exhibit-group') && block.querySelector('a.pf-exhibit-figure__link'))
+      .map((block) => {
+        const links = Array.from(block.querySelectorAll('a.pf-exhibit-figure__link'));
+        const caption = block.querySelector(':scope > figcaption')
+          || (links.length === 1 ? links[0].closest('figure').querySelector(':scope > figcaption') : null);
+        return { block: block, links: links, caption: caption };
+      });
+  }
+
+  // An item's name for the strip: its caption's bold opening ("Eliza
+  // Nicholson (1849–1896). From …" is "Eliza Nicholson"), else its
+  // picture's alt text, cut at its dates or first stop.
+  function itemName(item, i) {
+    let text = '';
+    if (item.caption) {
+      const copy = item.caption.cloneNode(true);
+      copy.querySelectorAll('.pf-viewer-only').forEach((el) => el.remove());
+      text = (copy.querySelector('strong, b') || copy).textContent;
+    }
+    const img = item.links[0] ? linkImg(item.links[0]) : null;
+    text = (text.trim() || (img ? img.alt : '')).replace(/\s+/g, ' ').trim();
+    text = text.split(/\s\(|\.\s|,\s|:\s|\s[–—]\s/)[0].replace(/[.,;:]+$/, '').trim();
+    if (text.length > 48) {
+      text = text.slice(0, 46).replace(/\s+\S*$/, '') + '…';
+    }
+    return text || Drupal.t('Picture @n', { '@n': i + 1 });
+  }
+
+  // The strip under the stage: Previous, a thumbnail and name for each
+  // item, Next (on a phone the names alone, as tabs: _exhibition.scss),
+  // and the shown one said to screen readers.
+  function setStrip(items, names, onPick) {
+    const strip = document.createElement('div');
+    strip.className = 'pf-exhibit-set';
+    strip.setAttribute('role', 'group');
+    strip.setAttribute('aria-label', Drupal.t('In this entry'));
+    const step = (cls, label, path) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'pf-exhibit-pages__step pf-exhibit-set__' + cls;
+      el.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+      const text = document.createElement('span');
+      text.className = 'visually-hidden';
+      text.textContent = label;
+      el.append(text);
+      return el;
+    };
+    const prev = step('prev', Drupal.t('Previous picture'), 'M10 3.5 5.5 8l4.5 4.5');
+    const next = step('next', Drupal.t('Next picture'), 'M6 3.5 10.5 8 6 12.5');
+    const list = document.createElement('ol');
+    list.className = 'pf-exhibit-set__list';
+    const picks = items.map((item, i) => {
+      const li = document.createElement('li');
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'pf-exhibit-set__pick';
+      const thumb = document.createElement('span');
+      thumb.className = 'pf-exhibit-set__thumb';
+      const source = linkImg(item.links[0]);
+      if (source) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.loading = 'lazy';
+        if (source.getAttribute('srcset')) {
+          img.sizes = '6rem';
+          img.srcset = source.getAttribute('srcset');
+        }
+        img.src = source.getAttribute('src');
+        thumb.append(img);
+      }
+      const name = document.createElement('span');
+      name.className = 'pf-exhibit-set__name';
+      name.textContent = names[i];
+      pick.append(thumb, name);
+      pick.addEventListener('click', () => onPick(i, pick));
+      li.append(pick);
+      list.append(li);
+      return pick;
+    });
+    const status = document.createElement('p');
+    status.className = 'visually-hidden';
+    status.setAttribute('aria-live', 'polite');
+    strip.append(prev, list, next, status);
+    return { el: strip, picks: picks, prev: prev, next: next, status: status };
+  }
+
+  // aria-current="true" on the shown item's pick and mentions (an empty
+  // value reads as false).
+  function markCurrent(el, on) {
+    if (on) {
+      el.setAttribute('aria-current', 'true');
+    }
+    else {
+      el.removeAttribute('aria-current');
+    }
+  }
+
+  // The names in the essay that show an item: each item's name, its first
+  // and last words with up to three between ("Eliza Nicholson" finds
+  // "Eliza Jane Poitevent Nicholson"), at its first mention; and any link
+  // an editor wrote to a merged picture's old anchor (#eliza-nicholson).
+  function markMentions(view, items, names, onPick) {
+    const make = (i, text) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pf-exhibit-mention';
+      button.dataset.pfShow = String(i);
+      button.textContent = text;
+      button.addEventListener('click', () => onPick(i, button));
+      return button;
+    };
+    const was = {};
+    items.forEach((item, i) => {
+      (item.block.dataset.pfWas || '').split(/\s+/).filter(Boolean).forEach((anchor) => {
+        was[anchor] = i;
+      });
+    });
+    view.body.querySelectorAll('a[href^="#"]').forEach((link) => {
+      const i = was[decodeURIComponent(link.getAttribute('href').slice(1))];
+      if (i !== undefined) {
+        link.replaceWith(make(i, link.textContent));
+      }
+    });
+    const esc = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    names.forEach((name, i) => {
+      if (name.length < 5 || view.body.querySelector('.pf-exhibit-mention[data-pf-show="' + i + '"]')) {
+        return;
+      }
+      const words = name.replace(/…$/, '').split(' ').filter(Boolean);
+      const pattern = words.length > 1
+        ? new RegExp('(?<![\\p{L}])' + esc(words[0]) + '(?:\\s+[^\\s,;:]+){0,3}?\\s+' + esc(words[words.length - 1]) + '(?![\\p{L}])', 'u')
+        : new RegExp('(?<![\\p{L}])' + esc(words[0]) + '(?![\\p{L}])', 'u');
+      const walker = document.createTreeWalker(view.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => (node.parentElement.closest('.pf-guide-prose') && !node.parentElement.closest('a, button, h4, figcaption')
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+      });
+      let node;
+      while ((node = walker.nextNode())) {
+        const match = pattern.exec(node.data);
+        if (match) {
+          const hit = node.splitText(match.index);
+          hit.splitText(match[0].length);
+          hit.replaceWith(make(i, hit.data));
+          return;
+        }
+      }
+    });
+  }
+
   // A lightbox link's picture: its own <img>, or the one it names
   // (data-pf-img: a lead's View link, beside the picture it opens).
   function linkImg(link) {
@@ -2233,6 +2399,11 @@
     view.title.hidden = false;
     const media = entryMedia(entry);
     const shown = tile.querySelectorAll('.pf-exhibit-wall__img');
+    // Two or more figures or books in the entry: a set (entryItems()).
+    const items = entryItems(entry);
+    const set = items.length > 1;
+    let setShow = null;
+    let names = [];
 
     // The image, or the first two as a comparison: a pair is compared only
     // when its first image is aligned over the second (Audubon's drawing
@@ -2240,7 +2411,7 @@
     // like a manuscript's pages.
     const frame = document.createElement('div');
     frame.className = 'pf-viewer__frame';
-    const turned = media.links.length > 2 || (media.links.length === 2 && !media.links[0].dataset.pfAlign);
+    const turned = !set && (media.links.length > 2 || (media.links.length === 2 && !media.links[0].dataset.pfAlign));
     // Turned pages without a caption for the group: the label under the
     // image is the shown page's own caption (Occult's "Title page.").
     const pageLabel = (to) => {
@@ -2249,7 +2420,74 @@
       }
       setLabel(view, media.links[to].closest('figure').querySelector(':scope > figcaption'));
     };
-    if (media.links.length === 2 && !turned) {
+    if (set) {
+      // One item at a time, its label beside it; a book's pages turn under
+      // it (pageControls()), its pages' own captions as they turn when the
+      // book has none of its own. The strip under them (setStrip()).
+      names = items.map(itemName);
+      let now = -1;
+      let strip = null;
+      setShow = (i, from) => {
+        if (i < 0 || i >= items.length || i === now) {
+          return;
+        }
+        const first = now < 0;
+        now = i;
+        const item = items[i];
+        const box = document.createElement('div');
+        box.className = 'pf-viewer__frame';
+        const tileImg = i === 0 ? shown[0] : null;
+        let parts;
+        if (item.links.length > 1) {
+          parts = pageControls(view, box, item.links, tileImg, (to) => {
+            if (!item.caption) {
+              setLabel(view, item.links[to].closest('figure').querySelector(':scope > figcaption'));
+            }
+          });
+        }
+        else {
+          const img = mediaImg(item.links[0], 'pf-viewer__img pf-viewer__zoomable', tileImg);
+          img.dataset.full = item.links[0].href;
+          if (!first) {
+            img.classList.add('is-entering');
+          }
+          box.append(img);
+          view.zoom.setAttribute('aria-pressed', 'false');
+          parts = [box];
+        }
+        view.media.replaceChildren(...parts, strip.el);
+        const img = box.querySelector('.pf-viewer__img.is-entering');
+        if (img) {
+          // Its hidden style read first, so the opacity transitions.
+          window.getComputedStyle(img).opacity;
+          img.classList.remove('is-entering');
+        }
+        if (item.caption || item.links.length === 1) {
+          setLabel(view, item.caption);
+        }
+        strip.picks.forEach((pick, j) => markCurrent(pick, j === i));
+        view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, el.dataset.pfShow === String(i)));
+        strip.prev.disabled = i === 0;
+        strip.next.disabled = i === items.length - 1;
+        strip.status.textContent = first ? '' : Drupal.t('@n of @total: @name', { '@n': i + 1, '@total': items.length, '@name': names[i] });
+        // A name low in the essay (a phone, where the picture is above it):
+        // the picture brought back into view.
+        if (from && from.classList.contains('pf-exhibit-mention')) {
+          const rect = box.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) {
+            box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+          }
+        }
+      };
+      strip = setStrip(items, names, setShow);
+      strip.prev.addEventListener('click', () => setShow(now - 1));
+      strip.next.addEventListener('click', () => setShow(now + 1));
+      // An address for one of them (a merged picture's old anchor).
+      const want = wallState.want;
+      const start = want ? Math.max(0, items.findIndex((item) => item.block === want || item.block.contains(want))) : 0;
+      setShow(start);
+    }
+    else if (media.links.length === 2 && !turned) {
       const [a, b] = media.links;
       // Each side's name, its caption without the links that only the
       // View row shows (.pf-viewer-only), or it would read "Drawing" run
@@ -2391,18 +2629,20 @@
 
     // The entry's heading, caption and the rest of its content.
     view.title.textContent = heading.textContent.trim();
-    setLabel(view, media.caption);
+    if (!set) {
+      setLabel(view, media.caption);
+    }
     if (turned) {
       pageLabel(0);
     }
     const copy = entry.cloneNode(true);
     copy.querySelector('.pf-exhibit-entry__title').remove();
-    if (media.block) {
-      // The image is on the stage: drop its figure (and its field wrapper).
-      const twin = copy.querySelector('.pf-exhibit-group, .pf-exhibit-figure');
+    // The images are on the stage: drop their figures (and field wrappers).
+    const twins = set ? entryItems(copy).map((item) => item.block) : (media.block ? [copy.querySelector('.pf-exhibit-group, .pf-exhibit-figure')] : []);
+    twins.forEach((twin) => {
       const wrap = twin.parentElement;
       (wrap && wrap !== copy && wrap.classList.contains('field__item') && wrap.children.length === 1 ? wrap : twin).remove();
-    }
+    });
     copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
     copy.querySelectorAll('.pf-exhibit-bio__toggle').forEach((el) => el.remove());
     copy.querySelectorAll('.pf-exhibit-bio, .pf-exhibit-fold').forEach((el) => el.classList.remove('is-folded'));
@@ -2416,6 +2656,13 @@
     if (turned) {
       markPage(view, 0, media.links.length, false);
     }
+    if (set) {
+      markMentions(view, items, names, setShow);
+      const current = view.media.querySelector('.pf-exhibit-set__pick[aria-current]');
+      const at = current ? Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).indexOf(current) : 0;
+      view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, el.dataset.pfShow === String(at)));
+    }
+    wallState.want = null;
     panelAudio(view);
     setWash(view, entry.querySelector('.pf-exhibit-audio') && shown[0] ? (shown[0].currentSrc || shown[0].getAttribute('src')) : null);
     // Copied before the page's links were marked (an entry opened from the

@@ -1,0 +1,2607 @@
+{
+  "about": "Text and picture pairings from docs/exhibition-pairing-audit/, applied by scripts/palefire_exhibit_pairings.php. intros: an entry whose text speaks for its whole gallery, moved onto the gallery (the wall hangs it beside the title). merges: an essay entry (into) takes the figures and books of the entries it discusses (take), which then go. skipped: left as they are, with why. Anchors as on the live page, without #.",
+  "exhibitions": {
+    "audubon": {
+      "path": "/v2/special/exhibitions/audubon",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Elephant Folio, Octavo Edition, Drawings and Proofs, Manuscripts",
+          "entries": [],
+          "why": "already one entry: every bird or manuscript holds its own plate and text; all four galleries already have their own text"
+        },
+        {
+          "gallery": "Elephant Folio / Manuscripts",
+          "entries": [
+            "childrens-warbler",
+            "childrens-warbler-manuscript",
+            "mocking-bird",
+            "common-mocking-bird"
+          ],
+          "why": "cross-gallery; should-not-merge note (same bird in two galleries, deliberate second showing)"
+        }
+      ]
+    },
+    "aves": {
+      "path": "/v2/special/exhibitions/aves",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Collecting by Individuals",
+          "entries": [
+            "schomburgk",
+            "the-interior-of-guiana"
+          ],
+          "why": "cross-gallery (People and Places); should-not-merge note"
+        },
+        {
+          "gallery": "Collecting by Museums",
+          "entries": [
+            "beebe",
+            "the-beebes-at-the-barranca",
+            "blair-beebe’s-tent",
+            "two-castles"
+          ],
+          "why": "cross-gallery (People and Places); should-not-merge note"
+        },
+        {
+          "gallery": "Opening Scientific Exploration",
+          "entries": [
+            "wied",
+            "wied-on-the-rio-doce",
+            "spix",
+            "spix-and-a-ritual-drink"
+          ],
+          "why": "cross-gallery second pictures (People and Places); should-not-merge note"
+        },
+        {
+          "gallery": "Collecting by Individuals",
+          "entries": [
+            "charles-darwin-1809-1882",
+            "gould"
+          ],
+          "why": "low confidence; reference only, not a merge"
+        },
+        {
+          "gallery": "Birds in the New World to Life Histories",
+          "entries": [],
+          "why": "already one entry: 29 biography cards with their own picture; 14 cards have no picture anywhere; all galleries but People and Places already have their own text"
+        }
+      ]
+    },
+    "blue-and-grey": {
+      "path": "/v2/special/exhibitions/blue-and-grey",
+      "intros": [
+        {
+          "gallery": "Introduction",
+          "entry": "about",
+          "confidence": "high",
+          "why": "introduces the whole exhibition; gallery has lead only"
+        },
+        {
+          "gallery": "Case 1",
+          "entry": "case-1-text",
+          "confidence": "high",
+          "why": "period essay for 1860-1865; its one named book is the gallery lead"
+        },
+        {
+          "gallery": "Case 2",
+          "entry": "case-2-text",
+          "confidence": "high",
+          "why": "period essay; names no book"
+        },
+        {
+          "gallery": "Case 3",
+          "entry": "case-3-text",
+          "confidence": "high",
+          "why": "magazines and dime novels after the war; names no book"
+        },
+        {
+          "gallery": "Case 4",
+          "entry": "case-4-text",
+          "confidence": "high",
+          "why": "post-Reconstruction period essay"
+        },
+        {
+          "gallery": "Case 5",
+          "entry": "case-5-text",
+          "confidence": "medium",
+          "why": "names the authors of all four books, so it introduces the whole wall"
+        },
+        {
+          "gallery": "Case 6",
+          "entry": "case-6-text",
+          "confidence": "high",
+          "why": "period essay (brothers divided)"
+        },
+        {
+          "gallery": "Case 7",
+          "entry": "case-7-text",
+          "confidence": "medium",
+          "why": "period essay; also names one tile (The Brownies' Book)"
+        },
+        {
+          "gallery": "Case 8",
+          "entry": "case-8-text",
+          "confidence": "high",
+          "why": "one-sentence period essay for 1930-1953"
+        },
+        {
+          "gallery": "Case 10",
+          "entry": "case-10-text",
+          "confidence": "high",
+          "why": "period essay (more realistic books)"
+        },
+        {
+          "gallery": "Case 11",
+          "entry": "case-11-text",
+          "confidence": "high",
+          "why": "period essay (multiple perspectives)"
+        },
+        {
+          "gallery": "Case 12",
+          "entry": "case-12-text",
+          "confidence": "high",
+          "why": "period essay; the books it names hang in Cases 3-5"
+        }
+      ],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Introduction",
+          "entries": [
+            "williamson-collection"
+          ],
+          "why": "second intro text; could follow about under Show more, not its own intro"
+        },
+        {
+          "gallery": "Case 1",
+          "entries": [
+            "drummer-boy"
+          ],
+          "why": "gallery intro supersedes the essay pairing; the book stays a tile"
+        },
+        {
+          "gallery": "Case 2",
+          "entries": [
+            "boys-and-girls-stories",
+            "kate-morgan",
+            "dora-darling",
+            "cudjos-cave"
+          ],
+          "why": "gallery intro supersedes the essay pairing; should-not-merge note (case essays and their books)"
+        },
+        {
+          "gallery": "Case 3",
+          "entries": [
+            "little-corporal"
+          ],
+          "why": "gallery intro supersedes the essay pairing"
+        },
+        {
+          "gallery": "Case 5",
+          "entries": [
+            "on-the-blockade",
+            "frank-before-vicksburg",
+            "general-nelsons-scout",
+            "on-the-wing-of-occasions"
+          ],
+          "why": "gallery intro supersedes the essay pairing; books stay tiles"
+        },
+        {
+          "gallery": "Case 7",
+          "entries": [
+            "brownies-book"
+          ],
+          "why": "gallery intro supersedes the essay pairing"
+        },
+        {
+          "gallery": "Case 10",
+          "entries": [
+            "sojourner-truth"
+          ],
+          "why": "gallery intro supersedes the essay pairing"
+        },
+        {
+          "gallery": "Case 12",
+          "entries": [
+            "general-lee-and-santa-claus",
+            "on-the-blockade",
+            "two-little-confederates"
+          ],
+          "why": "cross-gallery (Cases 3, 4, 5); cross-reference, not a merge"
+        },
+        {
+          "gallery": "Cases 1, 3, 4, 6, 7, 8, 10, 11",
+          "entries": [
+            "sailor-boy",
+            "youths-history",
+            "hero-boy",
+            "young-lieutenant",
+            "myriopticon",
+            "winning-his-way",
+            "stonewall",
+            "backwoods-boy",
+            "sherman",
+            "diddie-dumps-and-tot",
+            "littlest-rebel",
+            "before-the-dawn",
+            "prisoners-of-war",
+            "yankee-girl-at-shiloh",
+            "abe-lincoln-grows-up",
+            "boy-campaigners",
+            "boy-for-the-ages",
+            "rifles-for-watie",
+            "ulysses-s-ant",
+            "road-of-honor",
+            "picture-story-confederacy",
+            "tate-jefferson-davis",
+            "woman-against-slavery",
+            "a-girl-called-boy",
+            "follow-the-drinking-gourd"
+          ],
+          "why": "low confidence (essay framing unnamed books)"
+        },
+        {
+          "gallery": "Cases 1-12",
+          "entries": [
+            "case-1-display",
+            "case-2-display",
+            "case-3-display",
+            "case-4-display",
+            "case-5-display",
+            "case-6-display",
+            "case-7-display",
+            "case-8-display",
+            "case-9-display",
+            "case-10-display",
+            "case-11-display",
+            "case-12-display",
+            "case-4-also",
+            "case-6-also",
+            "case-7-also",
+            "case-8-also",
+            "case-9-also",
+            "case-10-also",
+            "case-12-also"
+          ],
+          "why": "should-not-merge note: case photographs and Also in the case lists belong to the case"
+        }
+      ]
+    },
+    "boycott": {
+      "path": "/v2/oralhistory/exhibitions/boycott",
+      "intros": [
+        {
+          "gallery": "Our Thanks",
+          "entry": "our-thanks",
+          "confidence": "high",
+          "why": "same title as the gallery; introduces the credits that follow; no wall intro now"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "Background",
+          "into": "mass-meetings",
+          "take": [
+            "station-15",
+            "station-23",
+            "station-24"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "Chronology's gasoline event also points at these stations (timeline, other gallery); nothing taken from there"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Background",
+          "entries": [
+            "boycott-begins",
+            "free-ride-sign",
+            "free-ride-02",
+            "free-ride-03",
+            "free-ride-06",
+            "free-ride-08",
+            "free-ride-10",
+            "free-ride-11",
+            "free-ride-30",
+            "free-ride-31",
+            "free-ride-32",
+            "free-ride-33"
+          ],
+          "why": "1 text + 11 pictures: too many for a strip, needs a photo-sequence layout; not a qualifying shape"
+        },
+        {
+          "gallery": "Background",
+          "entries": [
+            "drivers-strike",
+            "strike"
+          ],
+          "why": "cross-gallery (headline is Chronology's only picture); should-not-merge note"
+        },
+        {
+          "gallery": "Background",
+          "entries": [
+            "reserved-seats"
+          ],
+          "why": "low confidence as gallery intro; better kept as the essay's first part"
+        },
+        {
+          "gallery": "Chronology",
+          "entries": [
+            "black-owned-buses",
+            "fares",
+            "city-council",
+            "test",
+            "called-off",
+            "dismissed",
+            "ordinance-222",
+            "ignored",
+            "suspended",
+            "comply",
+            "organized",
+            "announced",
+            "free-rides",
+            "gasoline",
+            "stadium",
+            "ordinance-251",
+            "howard",
+            "king"
+          ],
+          "why": "timeline events; link or borrow a portrait, do not merge"
+        },
+        {
+          "gallery": "The People",
+          "entries": [
+            "jones"
+          ],
+          "why": "cross-exhibition (clips in RPOE)"
+        },
+        {
+          "gallery": "The People / Our Thanks",
+          "entries": [
+            "jemison",
+            "anderson",
+            "spooner",
+            "reed",
+            "freeman",
+            "laborde",
+            "tansil",
+            "greene",
+            "the-class",
+            "mckinley-project",
+            "taylor-matthews"
+          ],
+          "why": "already one entry"
+        }
+      ]
+    },
+    "brhistory": {
+      "path": "/v2/special/exhibitions/brhistory",
+      "intros": [
+        {
+          "gallery": "Introduction",
+          "entry": "three-centuries",
+          "confidence": "high",
+          "why": "explores how the city's history shaped it; names no picture; lead only"
+        },
+        {
+          "gallery": "Histories of Baton Rouge",
+          "entry": "river-capital",
+          "confidence": "medium",
+          "why": "introduces the gallery's theme through the exhibition's source book; gallery has no pictures"
+        },
+        {
+          "gallery": "City Politics",
+          "entry": "town-and-capital",
+          "confidence": "medium",
+          "why": "overview from 1817 incorporation to the Bourbons; names no picture"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "Native Americans and Colonial Origins",
+          "into": "fort-san-carlos",
+          "take": [
+            "gayosos-land-grant-1797"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "River Port",
+          "into": "floods",
+          "take": [
+            "convicts-building-a-levee"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium",
+          "note": "subject matches but the text names a different photographer"
+        },
+        {
+          "gallery": "River Port",
+          "into": "steamboat-town",
+          "take": [
+            "the-j-m-white"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium"
+        },
+        {
+          "gallery": "Civil War and Aftermath",
+          "into": "occupation",
+          "take": [
+            "after-the-attack-1862"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Civil War and Aftermath",
+          "into": "lytles-camera",
+          "take": [
+            "officers-in-camp",
+            "federal-encampment-1862"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Social History",
+          "into": "schools",
+          "take": [
+            "st-josephs-convent",
+            "the-high-school"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "medium"
+        },
+        {
+          "gallery": "Social History",
+          "into": "societies-and-lodges",
+          "take": [
+            "dance-card-1884",
+            "dance-card-the-back",
+            "masonic-temple"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "the two dance-card tiles are one object (front and back)"
+        },
+        {
+          "gallery": "Social History",
+          "into": "firemen",
+          "take": [
+            "fire-company-notice-1843"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Transportation and Progress",
+          "into": "oil-on-the-river",
+          "take": [
+            "standard-oils-plant"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Transportation and Progress",
+          "into": "fresh-water-harbor",
+          "take": [
+            "greatest-of-fresh-water-harbors"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Transportation and Progress",
+          "into": "railroads",
+          "take": [
+            "railroad-stock-1867"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Transportation and Progress",
+          "into": "taking-to-the-air",
+          "take": [
+            "aviation-meeting-1911"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Baton Rouge Women",
+          "into": "schooling",
+          "take": [
+            "female-institute-1837"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Baton Rouge Women",
+          "into": "women-at-lsu",
+          "take": [
+            "comus-edic"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "The Changing Face of Baton Rouge",
+          "into": "a-town-of-682",
+          "take": [
+            "plan-of-beauregard-town-1806"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "African-Americans in Baton Rouge",
+          "into": "slavery-and-segregation",
+          "take": [
+            "bill-of-sale-1844",
+            "longwood-plantation-advertisement"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "African-Americans in Baton Rouge",
+          "into": "integrating-lsu",
+          "take": [
+            "lora-hinton"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "The Businesses of Baton Rouge",
+          "into": "third-street",
+          "take": [
+            "sugar-refinery-1901"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium"
+        },
+        {
+          "gallery": "LSU in Baton Rouge",
+          "into": "from-pineville-to-baton-rouge",
+          "take": [
+            "dedicating-the-new-campus",
+            "dedication-program-1926"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "LSU in Baton Rouge",
+          "into": "tigers",
+          "take": [
+            "the-new-stadium"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium"
+        },
+        {
+          "gallery": "LSU in Baton Rouge",
+          "into": "hill-memorial-library",
+          "take": [
+            "hill-memorial-library-1905",
+            "lsu-calendar-1913"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "City Politics",
+          "into": "earl-and-russell-long",
+          "take": [
+            "earl-k-long"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "City Politics",
+          "into": "the-capitols",
+          "take": [
+            "the-capitol-1904"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "City Politics",
+          "entries": [
+            "huey-longs-funeral-1935"
+          ],
+          "why": "shared picture: claimed by huey-long and the-capitols (notes lean toward the-capitols)"
+        },
+        {
+          "gallery": "Transportation and Progress",
+          "entries": [
+            "electric-streetcar-1898"
+          ],
+          "why": "low confidence; shared picture (railroads, or paving-the-town in another gallery)"
+        },
+        {
+          "gallery": "Civil War and Aftermath",
+          "entries": [
+            "baton-rouge-dollar-bill",
+            "another-baton-rouge-dollar"
+          ],
+          "why": "low confidence; essay never mentions currency (the two tiles are one object)"
+        },
+        {
+          "gallery": "The Businesses of Baton Rouge",
+          "entries": [
+            "merchants-and-lawmakers",
+            "tunnards-carriage-factory"
+          ],
+          "why": "low confidence"
+        },
+        {
+          "gallery": "Baton Rouge Women",
+          "entries": [
+            "voices-and-pens",
+            "orene-muse-billboard"
+          ],
+          "why": "cross-gallery (billboard is in Other Photographs)"
+        },
+        {
+          "gallery": "Social History",
+          "entries": [
+            "playbill-1864"
+          ],
+          "why": "no essay mentions it"
+        },
+        {
+          "gallery": "Civil War and Aftermath / Transportation and Progress",
+          "entries": [
+            "occupation",
+            "oil-on-the-river"
+          ],
+          "why": "'maybe' gallery intros; each is the into of a merge instead"
+        },
+        {
+          "gallery": "Introduction",
+          "entries": [
+            "the-red-stick-1699",
+            "the-west-florida-republic",
+            "war-and-recovery",
+            "in-memoriam",
+            "about-the-exhibition",
+            "credits"
+          ],
+          "why": "further Introduction texts; could follow three-centuries under Show more"
+        },
+        {
+          "gallery": "all",
+          "entries": [
+            "in-the-case",
+            "in-the-case-2",
+            "in-the-case-3",
+            "in-the-case-4",
+            "in-the-case-5",
+            "in-the-case-6",
+            "in-the-case-7",
+            "in-the-case-8",
+            "in-the-case-9",
+            "in-the-case-10",
+            "in-the-case-11",
+            "in-the-case-12",
+            "not-pictured"
+          ],
+          "why": "should-not-merge note: In the case lists and Not pictured"
+        },
+        {
+          "gallery": "Other Photographs",
+          "entries": [
+            "national-cemetery",
+            "gas-powered-tractor",
+            "cars-on-the-capitol-steps",
+            "webb-moss-gin",
+            "bus-boycott-1953",
+            "peace-rally-1970",
+            "steele-burden",
+            "rural-life-museum"
+          ],
+          "why": "should-not-merge note: self-captioned Other Photographs"
+        }
+      ]
+    },
+    "british-voices": {
+      "path": "/v2/special/exhibitions/british-voices",
+      "intros": [
+        {
+          "gallery": "Introduction",
+          "entry": "colonial-subculture",
+          "confidence": "high",
+          "why": "introduces the exhibition; the-exhibition and acknowledgments can follow under Show more"
+        },
+        {
+          "gallery": "The Passage to India",
+          "entry": "different-world",
+          "confidence": "high",
+          "why": "section essay; names no object",
+          "note": "gallery already has its own text (short epigraph); essay would follow it"
+        },
+        {
+          "gallery": "Running Your Little Empire",
+          "entry": "work-of-empire",
+          "confidence": "high",
+          "why": "overview of the services and armies whose pictures follow",
+          "note": "gallery already has its own text (short epigraph); essay would follow it"
+        },
+        {
+          "gallery": "Life in the Bungalows",
+          "entry": "contented-difficult",
+          "confidence": "high",
+          "why": "section essay on domestic life",
+          "note": "gallery already has its own text (short epigraph); essay would follow it"
+        },
+        {
+          "gallery": "Imperial Diversions",
+          "entry": "joys",
+          "confidence": "high",
+          "why": "introduces the three groups that follow (field sports, hill stations, club)",
+          "note": "gallery already has its own text (short epigraph); essay would follow it"
+        },
+        {
+          "gallery": "Never the Twain?",
+          "entry": "problematic",
+          "confidence": "high",
+          "why": "section essay on British-Indian relations",
+          "note": "gallery already has its own text (short epigraph); essay would follow it"
+        },
+        {
+          "gallery": "No More India to Go To",
+          "entry": "independence",
+          "confidence": "high",
+          "why": "section essay introducing four groups of objects; long, a test for Show more",
+          "note": "gallery already has its own text (short epigraph); essay would follow it"
+        }
+      ],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "object galleries",
+          "entries": [
+            "pocket-book",
+            "himalaya-spoon",
+            "voyage-postcards",
+            "family-tradition",
+            "tour-surat",
+            "royal-visit",
+            "mapping",
+            "practice-firing",
+            "frontier-postcards",
+            "constabulary",
+            "ranchi",
+            "tea-bungalow",
+            "tea-bungalow-interior",
+            "murree",
+            "simla-mall",
+            "simla",
+            "dandis",
+            "club-scene",
+            "two-clubs",
+            "gour",
+            "plate",
+            "clerk",
+            "mica",
+            "khansamah",
+            "basket-makers",
+            "photo-album",
+            "camp-coffee",
+            "cadet-corps"
+          ],
+          "why": "should-not-merge note: objects already carry their own note; section essays become gallery intros"
+        },
+        {
+          "gallery": "object galleries",
+          "entries": [
+            "bastar",
+            "hill-states",
+            "canal",
+            "garden-party",
+            "red-cross-fete",
+            "maharajah-dinner",
+            "shepherd"
+          ],
+          "why": "low confidence"
+        },
+        {
+          "gallery": "Imperial Diversions",
+          "entries": [
+            "beaters",
+            "tiger",
+            "over-ridden",
+            "hog-hunting",
+            "line-of-beaters"
+          ],
+          "why": "should-not-merge note; five pictures, more than a strip"
+        },
+        {
+          "gallery": "interview galleries",
+          "entries": [
+            "lure-family-tradition",
+            "lure-the-voyage",
+            "empire-interviews-a-trial-an-earthquake-a",
+            "empire-interviews-riots-and-touring",
+            "bungalows-interviews-dhobis-and-bearers",
+            "bungalows-interviews-punkahs-and-ice",
+            "bungalows-interviews-the-hot-weather",
+            "travel-kashmir-and-simla",
+            "travel-pigsticking-and-shooting",
+            "travel-tigers-and-hounds",
+            "twain-interviews-the-club"
+          ],
+          "why": "cross-gallery (interviews naming objects in object galleries); should-not-merge note, link instead"
+        }
+      ]
+    },
+    "creole": {
+      "path": "/v2/special/exhibitions/creole",
+      "intros": [
+        {
+          "gallery": "Introduction",
+          "entry": "the-cradle-of-french-culture-in-america",
+          "confidence": "high",
+          "why": "the exhibition's introduction; gallery has no pictures",
+          "note": "gallery already has its own text (byline); intro would follow it"
+        },
+        {
+          "gallery": "The City of the Belle Créole",
+          "entry": "a-creole-mythology",
+          "confidence": "high",
+          "why": "only text; introduces the theme and names its pictures"
+        },
+        {
+          "gallery": "Diverse Origins",
+          "entry": "europe-west-africa-and-the-caribbean",
+          "confidence": "high",
+          "why": "only text; gallery essay"
+        },
+        {
+          "gallery": "The Creole Family",
+          "entry": "a-coherent-creole-population",
+          "confidence": "high",
+          "why": "only text; introduces the pictures by theme"
+        },
+        {
+          "gallery": "Conflicting Myths and Loyalties",
+          "entry": "two-foundation-myths",
+          "confidence": "high",
+          "why": "only text; names all 7 pictures"
+        },
+        {
+          "gallery": "The View From Outside",
+          "entry": "given-as-novels-taken-for-history",
+          "confidence": "high",
+          "why": "only text; names all 8 pictures"
+        },
+        {
+          "gallery": "The View From Inside",
+          "entry": "materials-for-romance",
+          "confidence": "high",
+          "why": "only text; gallery essay"
+        },
+        {
+          "gallery": "The Free People of Color",
+          "entry": "a-tenuous-middle-status",
+          "confidence": "high",
+          "why": "only text; gallery essay"
+        },
+        {
+          "gallery": "The Latin Race in Louisiana",
+          "entry": "a-strict-color-line",
+          "confidence": "high",
+          "why": "only text; gallery essay"
+        },
+        {
+          "gallery": "The Doctor, the Priest and the Dandy",
+          "entry": "side-by-side",
+          "confidence": "high",
+          "why": "joint introduction to the gallery's three subjects",
+          "note": "gallery already has its own text (one-line subtitle); intro would follow it"
+        },
+        {
+          "gallery": "Armand Lanusse and Les Cenelles",
+          "entry": "les-cenelles-1845",
+          "confidence": "medium",
+          "why": "general history and the 1845 anthology; not pictured",
+          "note": "gallery already has its own text (one-line subtitle); intro would follow it"
+        },
+        {
+          "gallery": "Beyond the \"Belle Créole\"",
+          "entry": "in-a-man’s-world",
+          "confidence": "high",
+          "why": "joint introduction to Queyrouze and de la Houssaye",
+          "note": "gallery already has its own text (one-line subtitle); intro would follow it"
+        },
+        {
+          "gallery": "Crossing the Musical Color Line",
+          "entry": "two-models-of-creolization",
+          "confidence": "high",
+          "why": "joint introduction to Gottschalk and Barès",
+          "note": "gallery already has its own text (one-line subtitle); intro would follow it"
+        },
+        {
+          "gallery": "L'Abeille and L'Athénée louisianais",
+          "entry": "swords-and-pens",
+          "confidence": "high",
+          "why": "only text; names all 6 pictures",
+          "note": "gallery already has its own text (one-line subtitle); intro would follow it"
+        },
+        {
+          "gallery": "The Free Black Press",
+          "entry": "l’union-and-la-tribune",
+          "confidence": "high",
+          "why": "only text; names all 4 pictures",
+          "note": "gallery already has its own text (one-line subtitle); intro would follow it"
+        },
+        {
+          "gallery": "Opera in New Orleans",
+          "entry": "the-first-opera-houses",
+          "confidence": "medium",
+          "why": "introduces the gallery and its first half; the second essay stays on the wall"
+        },
+        {
+          "gallery": "For Teachers",
+          "entry": "dear-educator",
+          "confidence": "high",
+          "why": "introduces the lesson plans that follow"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "The Doctor, the Priest and the Dandy",
+          "into": "louis-placide-canonge-1822–1893",
+          "take": [
+            "le-comte-de-carmagnola-1856",
+            "louis-placide-canonge",
+            "“à-l’opéra”-by-léona-queyrouze",
+            "canonge-to-henri-vignaud-1869"
+          ],
+          "shape": "text + portrait",
+          "confidence": "high",
+          "note": "portrait + 3 items; the portrait is also named by the side-by-side intro, which takes nothing"
+        },
+        {
+          "gallery": "Armand Lanusse and Les Cenelles",
+          "into": "armand-lanusse-1812–1867",
+          "take": [
+            "victoria-lecène-1867",
+            "the-mayhaw"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "medium"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Introduction",
+          "entries": [],
+          "why": "no anchor: the 3 Introduction essays after the-cradle-of-french-culture-in-america are not named by anchor"
+        },
+        {
+          "gallery": "The Doctor, the Priest and the Dandy",
+          "entries": [
+            "alfred-mercier-1816–1894",
+            "adrien-rouquette-1813–1887"
+          ],
+          "why": "should-not-merge note: biography with 5-8 items, more than a strip; stays a plate at the head of its run"
+        },
+        {
+          "gallery": "Beyond the \"Belle Créole\"",
+          "entries": [
+            "léona-queyrouze-1861–1938",
+            "sidonie-de-la-houssaye-1820–1894"
+          ],
+          "why": "should-not-merge note: biography with 5-8 items, more than a strip"
+        },
+        {
+          "gallery": "Crossing the Musical Color Line",
+          "entries": [
+            "louis-moreau-gottschalk-1829–1869",
+            "basile-barès-1845–1902"
+          ],
+          "why": "should-not-merge note: biography with 5-8 items, more than a strip"
+        },
+        {
+          "gallery": "Opera in New Orleans",
+          "entries": [
+            "the-french-opera-house"
+          ],
+          "why": "essay + 7 pictures, more than a strip; duplicate anchor (essay and photograph share the id), fix first"
+        },
+        {
+          "gallery": "gallery essays (12 galleries)",
+          "entries": [],
+          "why": "should-not-merge note: galleries are not folded into their essays; essays go to the cover, pictures stay tiles"
+        }
+      ]
+    },
+    "dntume": {
+      "path": "/v2/oralhistory/exhibitions/dntume",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Awakening, Hysterical Housewives, Why Women?",
+          "entries": [
+            "the-same-family",
+            "we-deserve-better",
+            "running-from-the-plant",
+            "david-and-the-goliaths",
+            "hysterical-housewives-raving-idiots",
+            "a-meddlesome-housewife",
+            "a-mother-s-child",
+            "don-t-tear-up-my-earth",
+            "i-wasn-t-backing-off"
+          ],
+          "why": "already one entry (clip and portrait in place)"
+        },
+        {
+          "gallery": "About the Project",
+          "entries": [],
+          "why": "already one entry (text beside its lead); should-not-merge note (About texts)"
+        }
+      ]
+    },
+    "football": {
+      "path": "/v2/oralhistory/exhibitions/football",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Facilities",
+          "entries": [
+            "hamilton-johnston-and-the-design-of-tiger-stadium",
+            "picture-17299"
+          ],
+          "why": "cross-gallery (Lagniappe); should-not-merge note (Lagniappe is a curated set)"
+        },
+        {
+          "gallery": "Facilities",
+          "entries": [
+            "where-mike-came-from-and-a-prank-by-tulane",
+            "picture-17305",
+            "picture-17300",
+            "picture-17307",
+            "picture-17298",
+            "picture-17306"
+          ],
+          "why": "cross-gallery (Lagniappe); should-not-merge note"
+        },
+        {
+          "gallery": "Facilities",
+          "entries": [
+            "alvin-roy-brings-weight-training-to-lsu",
+            "ray-roy"
+          ],
+          "why": "shared picture across galleries (The Narrators); share, don't move"
+        },
+        {
+          "gallery": "Culture",
+          "entries": [
+            "the-genesis-of-hey-fightin-tigers",
+            "picture-17302",
+            "picture-17304"
+          ],
+          "why": "low confidence; cross-gallery (Lagniappe)"
+        },
+        {
+          "gallery": "Players & Teams / Coaching & Practice / Culture",
+          "entries": [
+            "the-origin-of-the-chinese-bandits",
+            "coach-moores-scrimmages",
+            "fan-support-after-a-loss",
+            "football-players-in-ballroom-dance-class"
+          ],
+          "why": "caption conflicts or weak picture matches; already one entry, check pictures first"
+        },
+        {
+          "gallery": "The Narrators",
+          "entries": [
+            "roger--carrie-richardson"
+          ],
+          "why": "low confidence; cross-gallery; should-not-merge note (narrators into clips)"
+        },
+        {
+          "gallery": "Lagniappe",
+          "entries": [
+            "picture-17297",
+            "picture-17308",
+            "picture-17301",
+            "picture-17295",
+            "picture-17296",
+            "picture-17303"
+          ],
+          "why": "low confidence or no text names them; Lagniappe already has its own intro"
+        },
+        {
+          "gallery": "Big Games, Players & Teams, Coaching & Practice, Facilities, Culture",
+          "entries": [],
+          "why": "already one entry: every clip holds its picture"
+        }
+      ]
+    },
+    "fpoc": {
+      "path": "/v2/special/exhibitions/fpoc",
+      "intros": [
+        {
+          "gallery": "Golden Age",
+          "entry": "statehood",
+          "confidence": "high",
+          "why": "frames the arts, business and beyond-New-Orleans essays; names no document"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "Golden Age",
+          "into": "arts",
+          "take": [
+            "warburg-letter"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Decline and Civil War",
+          "into": "laws",
+          "take": [
+            "register-page"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium",
+          "note": "laws is also a medium gallery intro candidate; kept as merge since its last sentence describes register-page"
+        },
+        {
+          "gallery": "Decline and Civil War",
+          "into": "leaving",
+          "take": [
+            "sheriffs-sale"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Golden Age",
+          "entries": [
+            "beyond-new-orleans",
+            "durnford-book"
+          ],
+          "why": "low confidence; should-not-merge note"
+        },
+        {
+          "gallery": "The Collections",
+          "entries": [
+            "nopl"
+          ],
+          "why": "should-not-merge note: a list entry should not absorb register-page"
+        },
+        {
+          "gallery": "Introduction, Contexts, Early Days, Transition, Legacies, About",
+          "entries": [],
+          "why": "already one entry: cover essay beside its lead"
+        }
+      ]
+    },
+    "graphicdesign": {
+      "path": "/v2/oralhistory/exhibitions/graphicdesign",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "The Interviews",
+          "entries": [
+            "mary-borne",
+            "tom-varisco",
+            "kenny-harrison",
+            "michael-deas",
+            "kathy-cain-and-paulette-hurdlik",
+            "peter-a-mayer",
+            "don-smith",
+            "justin-shiels",
+            "byron-levy",
+            "gus-levy"
+          ],
+          "why": "already one entry (gus-levy's six figures should become one book, not a merge)"
+        },
+        {
+          "gallery": "About the Project",
+          "entries": [
+            "gus-levy",
+            "don-smith"
+          ],
+          "why": "shared picture (About lead = Gus Levy page 1); low confidence for Don Smith; should-not-merge note (About texts)"
+        }
+      ]
+    },
+    "gu272": {
+      "path": "/v2/oralhistory/exhibitions/gu272",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "all themed galleries",
+          "entries": [],
+          "why": "already one entry: every entry holds photo, bio and clip; no text-only or picture-only entries"
+        },
+        {
+          "gallery": "Civil Rights / Future Hopes",
+          "entries": [
+            "attempted-lynching-and-escape-of-james-farmer",
+            "we-need-to-open-up-critical-research"
+          ],
+          "why": "already one entry; picture is not the speaker (caption fix, not a merge)"
+        },
+        {
+          "gallery": "across galleries",
+          "entries": [],
+          "why": "clip and narrator: repeated biographies across theme galleries; narrator card, not a merge"
+        }
+      ]
+    },
+    "jf": {
+      "path": "/v2/oralhistory/exhibitions/jf",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Voices of the Festival",
+          "entries": [
+            "joseph-cool-davis",
+            "in-the-field-field-notes-reflections-on-oral-history-with-jo-cool-davis"
+          ],
+          "why": "cross-gallery (In the Field); clip and essay; notes say link, don't merge"
+        },
+        {
+          "gallery": "In the Field",
+          "entries": [
+            "in-the-field-questions-for-dwayne-breashears",
+            "in-the-field-interview-reflections-a-review-of-number-our-days"
+          ],
+          "why": "should-not-merge note: about no picture or clip on the page"
+        },
+        {
+          "gallery": "Voices of the Festival",
+          "entries": [
+            "geraldine-vaucresson",
+            "patrick-gallagher",
+            "tanya-huang",
+            "philip-giroir",
+            "terrence-osborne",
+            "wynoka-boudreaux"
+          ],
+          "why": "already one entry"
+        },
+        {
+          "gallery": "Memory Maps",
+          "entries": [
+            "memory-map-1",
+            "memory-map-2",
+            "memory-map-3"
+          ],
+          "why": "pictures with no text; notes say leave as they are"
+        }
+      ]
+    },
+    "klsu": {
+      "path": "/v2/oralhistory/exhibitions/klsu",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "all",
+          "entries": [],
+          "why": "already one entry: every dated entry already holds its text, clippings and clips (in place)"
+        },
+        {
+          "gallery": "KLSU, 1983–present",
+          "entries": [
+            "fall-1994",
+            "december-1994"
+          ],
+          "why": "timeline: two dated entries; notes say use a see-also, do not merge"
+        },
+        {
+          "gallery": "WJBO, 1936–1947",
+          "entries": [
+            "fall-1938",
+            "september-1938"
+          ],
+          "why": "low confidence; timeline"
+        },
+        {
+          "gallery": "KLSU, 1983–present",
+          "entries": [
+            "_997",
+            "february-8-2008"
+          ],
+          "why": "clip with no picture; nothing to take"
+        },
+        {
+          "gallery": "all",
+          "entries": [],
+          "why": "shared clippings cited by several dates: should-not-merge note (timeline)"
+        }
+      ]
+    },
+    "lady": {
+      "path": "/v2/oralhistory/exhibitions/lady",
+      "intros": [
+        {
+          "gallery": "History",
+          "entry": "vocational-education-and-the-home",
+          "confidence": "high",
+          "why": "general essay framing the whole History wall; names no pictured person or building"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "History",
+          "into": "schools-in-the-depression",
+          "take": [
+            "ironing-in-a-sunlit-room",
+            "ironing-linens-1939"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "medium",
+          "note": "audit shape is other (1 text + 5 pictures in two sets); FSA pair is low and at-the-rolling-ironer is shared with a clip in another gallery, so both left out; batch C calls the split a judgment call"
+        },
+        {
+          "gallery": "History",
+          "into": "home-economics-at-lsu",
+          "take": [
+            "at-the-sewing-machine-1939",
+            "in-the-living-room-1939",
+            "the-cottage-in-the-gumbo-1939",
+            "“all-feminine-reign-ends-at-morris-house”"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "stays an essay (exhibition cover quotes it); last anchor has curly quotes in its id, copy byte for byte"
+        },
+        {
+          "gallery": "History",
+          "into": "huey-long-builds-a-campus",
+          "take": [
+            "huey-long-at-homecoming-1933",
+            "campus-map-1939",
+            "the-campus-from-the-air-1939",
+            "the-original-cottage-1934"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "stays an essay (exhibition cover quotes it)"
+        },
+        {
+          "gallery": "History",
+          "into": "federal-and-state-money",
+          "take": [
+            "finding-the-agnes-morris-house-1939"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "History",
+          "into": "living-in-the-houses",
+          "take": [
+            "the-agnes-morris-house",
+            "laundry-day-ca-1943"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "the-helen-carter-house-before-2011 left out: shared with home-economics-at-lsu"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "History",
+          "entries": [
+            "the-helen-carter-house-before-2011"
+          ],
+          "why": "shared picture: claimed by home-economics-at-lsu and living-in-the-houses"
+        },
+        {
+          "gallery": "History",
+          "entries": [
+            "at-the-rolling-ironer"
+          ],
+          "why": "shared picture: same machine as Howell's the-rolling-ironer clip (cross-gallery)"
+        },
+        {
+          "gallery": "History",
+          "entries": [
+            "hoeing-the-rows",
+            "a-family-meal"
+          ],
+          "why": "low confidence (read as the tail of the previous essay's canning set)"
+        },
+        {
+          "gallery": "History",
+          "entries": [
+            "home-economics-club-1933"
+          ],
+          "why": "low confidence: not tied to federal-and-state-money"
+        },
+        {
+          "gallery": "History",
+          "entries": [
+            "pressure-canning",
+            "around-the-wood-stove",
+            "canning-at-the-sink"
+          ],
+          "why": "picture with no text once the intro moves to the cover; no essay names them"
+        },
+        {
+          "gallery": "Dorothy Colvin Howell / A.B. Clark",
+          "entries": [
+            "dorothy-colvin-howell",
+            "ab-clark"
+          ],
+          "why": "cross-gallery: narrator bios sit in About; clip and narrator"
+        },
+        {
+          "gallery": "Dorothy Colvin Howell / A.B. Clark",
+          "entries": [],
+          "why": "already one entry: every clip already holds its pictures"
+        },
+        {
+          "gallery": "About the Exhibition",
+          "entries": [
+            "in-their-words"
+          ],
+          "why": "text quoting clips in two galleries; do not merge"
+        },
+        {
+          "gallery": "From the Scrapbook",
+          "entries": [
+            "picture-16910",
+            "picture-16911",
+            "picture-16912"
+          ],
+          "why": "picture with no text; gallery has its own intro"
+        },
+        {
+          "gallery": "About the Exhibition",
+          "entries": [
+            "acknowledgments"
+          ],
+          "why": "already one entry"
+        }
+      ]
+    },
+    "louisiana-for-bibliophiles": {
+      "path": "/v2/special/exhibitions/louisiana-for-bibliophiles",
+      "intros": [
+        {
+          "gallery": "Creole Authors",
+          "entry": "forgotten-literature",
+          "confidence": "high",
+          "why": "introduces the whole gallery; names no pictured author, no picture of its own"
+        },
+        {
+          "gallery": "Newspapers",
+          "entry": "libraries-for-the-masses",
+          "confidence": "high",
+          "why": "introduces newspapers in general; names none of the gallery's pictures"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "Early Days",
+          "into": "philosophy-southern-frontier",
+          "take": [
+            "helvetius-de-l-homme"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Early Days",
+          "into": "french-colonial-library",
+          "take": [
+            "laussat-memoires"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Early Days",
+          "into": "favrot-family-library",
+          "take": [
+            "du-gour-collection"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high",
+          "note": "laussat-bookplate is shared with dear-and-faithful-companion and not taken"
+        },
+        {
+          "gallery": "Early Days",
+          "into": "starving-booksellers",
+          "take": [
+            "berquin-duvallon-vue"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Early Days",
+          "into": "subscription-library",
+          "take": [
+            "st-francisville-bookplate"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Early Days",
+          "into": "library-company-members",
+          "take": [
+            "st-francisville-receipt"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Early Days",
+          "into": "books-by-mail",
+          "take": [
+            "lavie-catalogue"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Creole Authors",
+          "into": "alfred-mercier",
+          "take": [
+            "mercier-portrait",
+            "habitation-saint-ybars"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Creole Authors",
+          "into": "adrien-rouquette",
+          "take": [
+            "rouquette-portrait",
+            "nouvelle-atala"
+          ],
+          "shape": "other",
+          "confidence": "high",
+          "note": "text + portrait + book (2 pages)"
+        },
+        {
+          "gallery": "Creole Authors",
+          "into": "leona-queyrouze",
+          "take": [
+            "queyrouze-photograph",
+            "queyrouze-vision"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "queyrouze-vision is medium (text does not name the poem)"
+        },
+        {
+          "gallery": "Creole Authors",
+          "into": "sidonie-de-la-houssaye",
+          "take": [
+            "de-la-houssaye-portrait"
+          ],
+          "shape": "text + portrait",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Creole Authors",
+          "into": "grandmothers-diary",
+          "take": [
+            "cable-manuscripts"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "African Americans",
+          "into": "roots-of-illiteracy",
+          "take": [
+            "police-code"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "African Americans",
+          "into": "moral-dilemma",
+          "take": [
+            "fisher-concessions"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "African Americans",
+          "into": "southern-uncle-toms-cabin",
+          "take": [
+            "testut-vieux-salomon"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "African Americans",
+          "into": "crusade-against-illiteracy",
+          "take": [
+            "colored-teachers-journal"
+          ],
+          "shape": "1 text + book",
+          "confidence": "medium",
+          "note": "black-libraries also names the Journal (low); audit says keep it with this essay, where it hangs"
+        },
+        {
+          "gallery": "African Americans",
+          "into": "black-libraries",
+          "take": [
+            "negro-librarian"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Women's Reading and Novels",
+          "into": "trash",
+          "take": [
+            "picken-waltham"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Women's Reading and Novels",
+          "into": "what-not-to-read",
+          "take": [
+            "young-ladys-guide"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Women's Reading and Novels",
+          "into": "reading-and-repentance",
+          "take": [
+            "esther-wright-letter"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Women's Reading and Novels",
+          "into": "books-read-and-finished",
+          "take": [
+            "mary-cornelia-wright-list"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Women's Reading and Novels",
+          "into": "ladies-join-the-club",
+          "take": [
+            "pan-gnostics-minute-book"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "southern-rural-almanac",
+          "take": [
+            "affleck-almanac"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "southern-nationalism",
+          "take": [
+            "affleck-list",
+            "affleck-debows-review"
+          ],
+          "shape": "other",
+          "confidence": "high",
+          "note": "text + two books; affleck-list hangs out of order, two entries earlier after thomas-affleck"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "every-man-his-own-doctor",
+          "take": [
+            "ewell-medical-companion"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "popular-science-for-ladies",
+          "take": [
+            "marcet-conversations-on-chemistry"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "land-of-many-tongues",
+          "take": [
+            "abrege-grammaire-espagnole",
+            "cherbonnier-alphabet",
+            "granet-latin-grammar"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "wartime-education",
+          "take": [
+            "confederate-speller",
+            "louisiana-english-grammar"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Practical Reading",
+          "into": "huey-long-bible",
+          "take": [
+            "huey-long-bible-endpapers"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high",
+          "note": "both entries carry the same title"
+        },
+        {
+          "gallery": "Newspapers",
+          "into": "women-in-journalism",
+          "take": [
+            "eliza-nicholson",
+            "henrietta-brock",
+            "mattie-mcgrath"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Newspapers",
+          "into": "black-journalism",
+          "take": [
+            "concordia-eagle"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Newspapers",
+          "into": "students-fight-censorship",
+          "take": [
+            "student-journalists"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "medium",
+          "note": "photo is 1932, essay is 1934: keep the caption's date"
+        },
+        {
+          "gallery": "Louisiana Libraries",
+          "into": "sherman-librarian",
+          "take": [
+            "sherman-books-list"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Louisiana Libraries",
+          "into": "library-lost-twice",
+          "take": [
+            "sherman-letter"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Louisiana Libraries",
+          "into": "hill-memorial-library",
+          "take": [
+            "hill-memorial-library-1902",
+            "hill-reading-room"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Louisiana Libraries",
+          "into": "path-to-public-libraries",
+          "take": [
+            "lyceum-society-notice"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Louisiana Libraries",
+          "into": "carnegie-libraries",
+          "take": [
+            "alexandria-postcard"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Louisiana Libraries",
+          "into": "books-for-our-boys",
+          "take": [
+            "camp-claiborne-library"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Early Days",
+          "entries": [
+            "laussat-bookplate"
+          ],
+          "why": "shared picture: claimed by dear-and-faithful-companion and favrot-family-library"
+        },
+        {
+          "gallery": "Early Days",
+          "entries": [
+            "dear-and-faithful-companion"
+          ],
+          "why": "its only picture is the shared laussat-bookplate; nothing to take"
+        },
+        {
+          "gallery": "Early Days",
+          "entries": [
+            "british-west-florida",
+            "hume-history-of-england"
+          ],
+          "why": "should-not-merge note: placement-only pair (medium) until the physical case list is checked (batch A summary)"
+        },
+        {
+          "gallery": "Practical Reading",
+          "entries": [
+            "thomas-affleck"
+          ],
+          "why": "text with no picture; the list after it belongs to southern-nationalism"
+        },
+        {
+          "gallery": "About the Exhibition",
+          "entries": [
+            "credits",
+            "index"
+          ],
+          "why": "not a pairing"
+        }
+      ]
+    },
+    "lsuag": {
+      "path": "/v2/oralhistory/exhibitions/lsuag",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Oral Histories / Pictures",
+          "entries": [
+            "extension-work-in-the-1920s",
+            "hog-cholera"
+          ],
+          "why": "cross-gallery: the photo hangs in Pictures; the clip already holds its own picture"
+        },
+        {
+          "gallery": "Oral Histories / Pictures",
+          "entries": [
+            "agents-genuinely-helpful",
+            "train-of-champions"
+          ],
+          "why": "shared picture (duplicate file); editorial call, not a merge"
+        },
+        {
+          "gallery": "Oral Histories / Pictures",
+          "entries": [
+            "lsu-training-and-home-demonstrations",
+            "home-demonstration-class"
+          ],
+          "why": "shared picture (same file); editorial call, not a merge"
+        },
+        {
+          "gallery": "Oral Histories / Pictures",
+          "entries": [
+            "clyde-mobley",
+            "mary-mims"
+          ],
+          "why": "low confidence; cross-gallery"
+        },
+        {
+          "gallery": "Narrators",
+          "entries": [
+            "robert-badon",
+            "dorothy-howell",
+            "william-richardson",
+            "denver-loupe",
+            "gina-e-eubanks",
+            "bill-cochran",
+            "paul-coreil",
+            "kenneth-roberts"
+          ],
+          "why": "clip and narrator; notes say do not merge Narrators into Oral Histories"
+        },
+        {
+          "gallery": "all",
+          "entries": [],
+          "why": "already one entry: every clip and caption-biography holds its picture"
+        }
+      ]
+    },
+    "made-in-america": {
+      "path": "/v2/special/exhibitions/made-in-america",
+      "intros": [
+        {
+          "gallery": "Introduction",
+          "entry": "world-of-print",
+          "confidence": "medium",
+          "why": "general picture of print in 1810; names no object",
+          "note": "gallery already has its own text"
+        },
+        {
+          "gallery": "Printing and Printers",
+          "entry": "overview",
+          "confidence": "high",
+          "why": "titled Overview; introduces the printer profiles and names no object"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "Introduction",
+          "into": "printers-and-commerce",
+          "take": [
+            "erie-canal"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Introduction",
+          "entries": [
+            "constitutionalist",
+            "partisan-presses",
+            "print-and-slavery",
+            "printing-boom"
+          ],
+          "why": "shared picture: constitutionalist claimed by partisan-presses and print-and-slavery (and possibly printing-boom)"
+        },
+        {
+          "gallery": "Introduction",
+          "entries": [
+            "founded-with-print",
+            "thomas-paine",
+            "independent-in-literature"
+          ],
+          "why": "text with no picture; notes say do not invent pictures"
+        },
+        {
+          "gallery": "Printing and Printers",
+          "entries": [
+            "isaiah-thomas"
+          ],
+          "why": "its picture is the gallery lead, not an entry; nothing to take"
+        },
+        {
+          "gallery": "Printing and Printers",
+          "entries": [
+            "caslon"
+          ],
+          "why": "text note on another text, not a picture pairing"
+        },
+        {
+          "gallery": "Printing and Printers",
+          "entries": [
+            "positions"
+          ],
+          "why": "text with no picture (glossary; could follow overview under Show more)"
+        },
+        {
+          "gallery": "Printing and Printers / Louisiana",
+          "entries": [
+            "benjamin-levy",
+            "darby-map"
+          ],
+          "why": "cross-gallery; both already one entry"
+        },
+        {
+          "gallery": "all",
+          "entries": [
+            "benjamin-franklin",
+            "mathew-carey",
+            "darby-map",
+            "american-medical-botany"
+          ],
+          "why": "already one entry"
+        },
+        {
+          "gallery": "Printing and Printers / Louisiana / Natural History and Science",
+          "entries": [
+            "moreau-de-saint-mery",
+            "batture",
+            "battle-of-new-orleans",
+            "american-ornithology",
+            "american-entomology",
+            "bartram",
+            "elements-of-surgery",
+            "telegraph"
+          ],
+          "why": "picture with no text"
+        }
+      ]
+    },
+    "mossvilleexhibit": {
+      "path": "/v2/oralhistory/exhibitions/mossvilleexhibit",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "all themed galleries",
+          "entries": [],
+          "why": "already one entry: all 69 entries are a picture plus a clip"
+        },
+        {
+          "gallery": "across galleries",
+          "entries": [],
+          "why": "clip and narrator: repeated narrator portraits; narrator card, do not move clips"
+        },
+        {
+          "gallery": "The Full Interviews",
+          "entries": [
+            "interviews"
+          ],
+          "why": "clip and narrator: interview cards are links, not merges"
+        }
+      ]
+    },
+    "natchez": {
+      "path": "/v2/special/exhibitions/natchez",
+      "intros": [
+        {
+          "gallery": "Introduction",
+          "entry": "introduction-alie-mcmurran",
+          "confidence": "medium",
+          "why": "introduces the exhibition; opens with a quotation from a letter shown in the McMurran gallery"
+        },
+        {
+          "gallery": "Lemuel P. Conner Family Papers",
+          "entry": "conner-family",
+          "confidence": "high",
+          "why": "family history and collection extent; names no document"
+        },
+        {
+          "gallery": "B. G. Farrar Papers",
+          "entry": "farrar-farrar",
+          "confidence": "high",
+          "why": "collection overview"
+        },
+        {
+          "gallery": "David Hunt Letters",
+          "entry": "hunt-hunt",
+          "confidence": "high",
+          "why": "collection overview"
+        },
+        {
+          "gallery": "McMurran-Austen Family Papers",
+          "entry": "mcmurran-family",
+          "confidence": "high",
+          "why": "family history; names no single letter"
+        },
+        {
+          "gallery": "McMurran-Austen Family Papers",
+          "entry": "mcmurran-papers",
+          "confidence": "high",
+          "why": "collection overview; audit says the gallery intro is both entries",
+          "note": "follows mcmurran-family on the cover"
+        },
+        {
+          "gallery": "Muggah-Glover-Guyther Family Papers",
+          "entry": "muggah-glover",
+          "confidence": "high",
+          "why": "collection overview"
+        },
+        {
+          "gallery": "Peirce-Haralson-Rumble Family Papers",
+          "entry": "peirce-family",
+          "confidence": "high",
+          "why": "collection overview"
+        },
+        {
+          "gallery": "John C. Schwartz Papers",
+          "entry": "schwartz-schwartz",
+          "confidence": "high",
+          "why": "Schwartz's life and the collection's volumes"
+        },
+        {
+          "gallery": "Robert H. Stewart Family Account Books",
+          "entry": "stewart-stewart",
+          "confidence": "high",
+          "why": "the firm and the account books"
+        },
+        {
+          "gallery": "About the Exhibition",
+          "entry": "about-llmvc",
+          "confidence": "medium",
+          "why": "about the LSU collections the exhibition draws on"
+        }
+      ],
+      "merges": [
+        {
+          "gallery": "Lemuel P. Conner Family Papers",
+          "into": "conner-papers",
+          "take": [
+            "conner-scrapbook-1",
+            "conner-scrapbook-2",
+            "conner-scrapbook-3",
+            "conner-scrapbook-4"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "each page already has a one-line caption"
+        },
+        {
+          "gallery": "John C. Schwartz Papers",
+          "into": "schwartz-occupation",
+          "take": [
+            "schwartz-cashbook"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        },
+        {
+          "gallery": "Robert H. Stewart Family Account Books",
+          "into": "stewart-books",
+          "take": [
+            "stewart-ledger-1825"
+          ],
+          "shape": "1 text + book",
+          "confidence": "high"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Introduction",
+          "entries": [
+            "introduction-exhibition",
+            "introduction-baptism",
+            "introduction-la-belle-talton"
+          ],
+          "why": "should-not-merge note: Introduction pictures repeat later pages and work as an overture; leave them (audit also says introduction-exhibition could join the intro)"
+        },
+        {
+          "gallery": "Introduction",
+          "entries": [
+            "introduction-shenak-letter"
+          ],
+          "why": "duplicate of page 2 of hunt-shenak-1822; should-not-merge note"
+        },
+        {
+          "gallery": "Introduction / McMurran",
+          "entries": [
+            "mcmurran-1856-11"
+          ],
+          "why": "cross-gallery: quoted by introduction-alie-mcmurran"
+        },
+        {
+          "gallery": "Farrar, Hunt, McMurran, Muggah, Peirce",
+          "entries": [
+            "farrar-special-order-1863",
+            "farrar-surham-1864",
+            "farrar-tensas-1864",
+            "hunt-loring-1817",
+            "hunt-shenak-1822",
+            "hunt-reply-1822",
+            "hunt-brady-1823",
+            "hunt-dickerson-1830",
+            "mcmurran-1856-08-29",
+            "mcmurran-1856-11-12",
+            "mcmurran-1857-02-21",
+            "mcmurran-1858-03-09",
+            "mcmurran-1866-02-10",
+            "muggah-anderson-1844",
+            "muggah-glover-1848",
+            "muggah-glover-1850",
+            "peirce-minor-1856",
+            "peirce-minor-1857",
+            "peirce-rumble-1888"
+          ],
+          "why": "should-not-merge note: documents keep their own transcriptions; overview goes to the cover instead"
+        },
+        {
+          "gallery": "About the Exhibition",
+          "entries": [
+            "about-credits",
+            "about-bibliography"
+          ],
+          "why": "not a pairing"
+        }
+      ]
+    },
+    "occult": {
+      "path": "/v2/special/exhibitions/occult",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "The Objects",
+          "entries": [],
+          "why": "already one entry: all 22 objects hold picture and essay together; 8 empty headings are group titles"
+        },
+        {
+          "gallery": "The Objects",
+          "entries": [
+            "zahn",
+            "zahn-creatures"
+          ],
+          "why": "should-not-merge note: two deliberate showings of one book"
+        }
+      ]
+    },
+    "rpoe": {
+      "path": "/v2/oralhistory/exhibitions/rpoe",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "Integrating LSU",
+          "entries": [],
+          "why": "no anchor: gallery intro candidate is the chapter label The lawsuits, 1946–1953 (medium), which has no anchor"
+        },
+        {
+          "gallery": "all walls",
+          "entries": [
+            "hatfield-sues-lsu-law",
+            "southern-university-law-school-opens",
+            "ordinance-222",
+            "law-tested",
+            "drivers-suspended",
+            "mass-meetings",
+            "ordinance-251",
+            "boycott-ends",
+            "kress-sit-in",
+            "capitol-march",
+            "garner-v-louisiana",
+            "core-sit-ins",
+            "_5-core-arrests",
+            "cox-v-louisiana",
+            "pool-closed",
+            "city-park-pool-integration",
+            "firebombing",
+            "voluntary-curfew",
+            "king-assassinated",
+            "mourning-kings-murder"
+          ],
+          "why": "timeline: dated events keep their own anchors on the timeline band"
+        },
+        {
+          "gallery": "The 1953 Bus Boycott",
+          "entries": [
+            "strike-ends-boycott-begins",
+            "mass-meetings"
+          ],
+          "why": "misplaced picture (Esso photo): a figure move, not a merge; timeline"
+        },
+        {
+          "gallery": "The 1953 Bus Boycott",
+          "entries": [
+            "jemison-files-complaint",
+            "compliance-ordered",
+            "struggle-continues"
+          ],
+          "why": "shared portraits across timeline events; clip and narrator"
+        },
+        {
+          "gallery": "all walls",
+          "entries": [
+            "wilson-sues-lsu-law",
+            "undergraduates-sue-to-integrate-lsu",
+            "discrimination-in-world-war-ii",
+            "white-only-golf-courses",
+            "boycott-ends",
+            "struggle-continues",
+            "backlashes-against-activists",
+            "police-shoot-youth"
+          ],
+          "why": "clip and narrator (portrait elsewhere, cross-exhibition, or none)"
+        },
+        {
+          "gallery": "all walls",
+          "entries": [
+            "first-black-graduate",
+            "boycott-announced",
+            "naacp-branch-founded",
+            "su-students-expelled",
+            "department-store-integration"
+          ],
+          "why": "text with no picture"
+        },
+        {
+          "gallery": "all walls",
+          "entries": [],
+          "why": "chapter labels: headings, do not merge"
+        },
+        {
+          "gallery": "all walls",
+          "entries": [],
+          "why": "already one entry: most events hold picture, text and clip"
+        }
+      ]
+    },
+    "storm": {
+      "path": "/v2/oralhistory/exhibitions/storm",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "all",
+          "entries": [],
+          "why": "already one entry: 40 of 41 clips hold their picture"
+        },
+        {
+          "gallery": "Katrina and Rita",
+          "entries": [
+            "bonding-with-fellow-new-orleans-residents"
+          ],
+          "why": "clip with no picture; nothing to take"
+        },
+        {
+          "gallery": "Audrey and the Marsh",
+          "entries": [
+            "red-cross-relief-work-after-hurricane-audrey"
+          ],
+          "why": "already one entry; empty caption is a caption fix"
+        }
+      ]
+    },
+    "sugar": {
+      "path": "/v2/special/exhibitions/sugar",
+      "intros": [],
+      "merges": [
+        {
+          "gallery": "History to the 1700s",
+          "into": "antecedents-and-beginnings",
+          "take": [
+            "bills-of-lading",
+            "west-indies-mill",
+            "first-kettle"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "west-indies-mill is medium"
+        },
+        {
+          "gallery": "The 1800s",
+          "into": "early-sugar-plantations",
+          "take": [
+            "sugarhouse",
+            "cutting-sugarcane"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "medium",
+          "note": "placement and subject; neither picture is named"
+        },
+        {
+          "gallery": "The 1800s",
+          "into": "beginnings-of-technological-change",
+          "take": [
+            "rillieux",
+            "rillieux-patents",
+            "steam-mill"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "The 1900s",
+          "into": "birth-of-the-modern-industry",
+          "take": [
+            "experiment-station-1894"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high",
+          "note": "st-louis-plantation-mill (low) left as its own tile; it hangs between the essay and this picture"
+        },
+        {
+          "gallery": "The 1900s",
+          "into": "an-industry-under-siege",
+          "take": [
+            "poj-213",
+            "poj-announcement",
+            "thornton-derrick"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "The 1900s",
+          "into": "lsu-steps-in",
+          "take": [
+            "effects-and-pan",
+            "chemistry-lab-1899"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        },
+        {
+          "gallery": "The 1900s",
+          "into": "changing-with-the-times",
+          "take": [
+            "field-day-tram",
+            "sugar-bulletin-1929"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "medium"
+        },
+        {
+          "gallery": "Today and Tomorrow",
+          "into": "a-tradition-of-research",
+          "take": [
+            "crossing-sugarcane",
+            "field-day-1986",
+            "new-variety"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high",
+          "note": "fire-ant is shared with overcoming-adversity and not taken"
+        },
+        {
+          "gallery": "Today and Tomorrow",
+          "into": "technology-and-growth",
+          "take": [
+            "manual-harvest",
+            "harvester-1907",
+            "harvester-1940s",
+            "harvester-modern"
+          ],
+          "shape": "1 text + 2-4 pictures",
+          "confidence": "high"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "Today and Tomorrow",
+          "entries": [
+            "fire-ant",
+            "overcoming-adversity"
+          ],
+          "why": "shared picture: fire-ant named in a-tradition-of-research's case list and discussed by overcoming-adversity (audit prefers overcoming-adversity)"
+        },
+        {
+          "gallery": "The 1800s",
+          "entries": [
+            "devastation-and-transition",
+            "cane-transfer",
+            "sugar-harvest"
+          ],
+          "why": "low confidence; should-not-merge note (placement only)"
+        },
+        {
+          "gallery": "Today and Tomorrow",
+          "entries": [
+            "the-cane-in-louisiana",
+            "sugar-crystals"
+          ],
+          "why": "low confidence; should-not-merge note (placement only)"
+        },
+        {
+          "gallery": "The 1900s",
+          "entries": [
+            "st-louis-plantation-mill"
+          ],
+          "why": "low confidence"
+        },
+        {
+          "gallery": "The 1800s",
+          "entries": [
+            "sugar-and-money"
+          ],
+          "why": "text with no picture"
+        },
+        {
+          "gallery": "Also on Display",
+          "entries": [
+            "rural-life-museum-loans",
+            "other-items",
+            "cane-wagons"
+          ],
+          "why": "lists with no picture; picture with no text"
+        },
+        {
+          "gallery": "About the Exhibition",
+          "entries": [
+            "bibliography",
+            "acknowledgments"
+          ],
+          "why": "not a pairing"
+        }
+      ]
+    },
+    "unionartgallery": {
+      "path": "/v2/special/exhibitions/unionartgallery",
+      "intros": [],
+      "merges": [],
+      "skipped": [
+        {
+          "gallery": "all",
+          "entries": [],
+          "why": "page answers 404 on lib and libstage (not built); audit from build data only, and there is no text to merge into: show headings over untexted pictures and split documents (a page-folding job, not a merge)"
+        }
+      ]
+    },
+    "woven": {
+      "path": "/v2/oralhistory/exhibitions/woven",
+      "intros": [],
+      "merges": [
+        {
+          "gallery": "In Their Words",
+          "into": "the-acadian-handicraft-project",
+          "take": [
+            "an-acadian-handicraft-display-in-new-york"
+          ],
+          "shape": "1 text + 1 picture",
+          "confidence": "high"
+        }
+      ],
+      "skipped": [
+        {
+          "gallery": "In Their Words",
+          "entries": [
+            "gladys-clark",
+            "laura-mae-romero"
+          ],
+          "why": "already one entry (clip and narrator)"
+        },
+        {
+          "gallery": "In Their Words",
+          "entries": [
+            "the-hill-memorial-library-exhibition"
+          ],
+          "why": "text with no picture"
+        },
+        {
+          "gallery": "In Their Words",
+          "entries": [
+            "about-the-interviews"
+          ],
+          "why": "source note for both clips; do not merge"
+        }
+      ]
+    }
+  }
+}

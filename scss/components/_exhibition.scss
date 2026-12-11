@@ -5496,6 +5496,16 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   fill: currentColor;
 }
 
+// An essay's pictures, how many ("×3"), right after the picture mark.
+.pf-exhibit-wall__count {
+  flex: none;
+  margin-left: -0.25rem;
+  font: var(--pf-mono-label)/1.5 var(--pf-exhibit-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--pf-exhibit-muted);
+}
+
 .pf-exhibit-wall__mark--audio {
   color: var(--pf-exhibit-accent);
 
@@ -6346,6 +6356,171 @@ $pf-deck-strokes: 15, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90;
   &:disabled {
     opacity: 0.35;
     cursor: default;
+  }
+}
+
+// An essay with the things it discusses (js/exhibition.js setStrip()):
+// under the stage, Previous, a thumbnail and name for each, Next. The shown
+// one is lit and carries the wall plates' gold rule; the rest wait at half
+// strength. On a phone the names alone, as tabs, so the picture keeps its
+// size; the bar's arrows step through the wall.
+.pf-exhibit-set {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 100%;
+
+  > .pf-exhibit-pages__step {
+    flex: none;
+    // Centered on the thumbnails (5.5rem wide, 4:5).
+    margin-top: calc(5.5rem * 1.25 / 2 - 1.375rem);
+  }
+}
+
+.pf-exhibit-set__list {
+  display: flex;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.pf-exhibit-set__pick {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  width: 5.5rem;
+  padding: 0;
+  color: var(--pf-exhibit-muted);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-viewer-accent);
+    outline-offset: 3px;
+  }
+
+  &[aria-current="true"] {
+    color: var(--bs-emphasis-color);
+  }
+}
+
+.pf-exhibit-set__thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  opacity: 0.5;
+
+  @include pf-exhibit-motion {
+    transition: opacity .4s ease;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+
+  .pf-exhibit-set__pick:hover & {
+    opacity: 0.8;
+  }
+
+  .pf-exhibit-set__pick[aria-current="true"] & {
+    opacity: 1;
+  }
+}
+
+.pf-exhibit-set__name {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-top: 0.5rem;
+  font: var(--pf-mono-label)/1.4 var(--pf-exhibit-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  border-top: 1px solid $pf-hairline;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  @include pf-exhibit-motion {
+    transition: color .4s ease, box-shadow .4s ease;
+  }
+
+  .pf-exhibit-set__pick[aria-current="true"] & {
+    border-top-color: transparent;
+    box-shadow: inset 0 2px 0 var(--pf-exhibit-accent);
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  .pf-exhibit-set {
+    width: 100%;
+
+    > .pf-exhibit-pages__step {
+      display: none;
+    }
+  }
+
+  .pf-exhibit-set__thumb {
+    display: none;
+  }
+
+  .pf-exhibit-set__list {
+    flex: 1;
+    gap: 0.5rem;
+
+    > li {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  .pf-exhibit-set__pick {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+}
+
+// A name in the essay that shows its picture (markMentions()): the text's
+// own color over a hairline, the shown one in the accent.
+.pf-exhibit-mention {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  @include pf-exhibit-motion {
+    transition: color .4s ease, text-decoration-color .4s ease;
+  }
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-viewer-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-current="true"] {
+    color: var(--pf-exhibit-accent);
+    text-decoration-color: currentColor;
   }
 }
 

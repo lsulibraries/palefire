@@ -385,10 +385,12 @@
                   {% set when = not tile.audio ? tile.tag %}
                   <span class="pf-exhibit-wall__meta">
                     {{ mark }}
+                    {# An essay with more than one picture: how many, by the mark. #}
+                    {% if tile.essay and tile.essay.count %}<span class="pf-exhibit-wall__count"><span aria-hidden="true">×{{ tile.essay.count }}</span><span class="visually-hidden">{{ '@count pictures'|t({'@count': tile.essay.count}) }}</span></span>{% endif %}
                     {% if who %}<span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--speaker">{{ who }}</span>{% endif %}
                     {% if tile.length %}
                       <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when pf-exhibit-wall__tag--long"><span class="visually-hidden">{{ 'Audio, listening time'|t }} </span>{{ tile.length }}</span>
-                    {% elseif when and tile.text %}
+                    {% elseif when and (tile.text or tile.essay) %}
                       <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when pf-exhibit-wall__tag--long"><span class="visually-hidden">{{ 'Reading time'|t }} </span>{{ when }}</span>
                     {% elseif when %}
                       <span class="pf-exhibit-wall__tag pf-exhibit-wall__tag--when">{{ when }}</span>

@@ -6635,6 +6635,7 @@ function _palefire_exhibit_whole(ParagraphInterface $page, ?array $lead, Cacheab
  */
 function palefire_preprocess_paragraph__exhibit_page(array &$variables): void {
   $paragraph = $variables['paragraph'];
+  _palefire_exhibit_was($variables);
   $cache = CacheableMetadata::createFromRenderArray($variables);
   $variables['lead'] = NULL;
   if ($paragraph->hasField('field_exhibit_lead') && !$paragraph->get('field_exhibit_lead')->isEmpty()) {
@@ -7040,13 +7041,43 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
         $when .= '–' . $date['end'][0];
       }
     }
+    // An essay with the things it discusses (put together by
+    // scripts/palefire_exhibit_pairings.php): its text first, then its
+    // figures or books. The tile shows the first picture, how many there
+    // are by the mark ("×3") when more than one, and the reading time where
+    // a date would be (exhibit-page.html.twig).
+    $essay = NULL;
+    $published = array_values(array_filter($entry->get('field_guide_blocks')->referencedEntities(), fn ($block) => $block->isPublished()));
+    if ($images && $speaker === NULL && !$bio && $when === '' && $published && $published[0]->bundle() === 'guide_text') {
+      $essay_words = 0;
+      $pictures = 0;
+      foreach ($published as $block) {
+        if ($block->bundle() === 'guide_text') {
+          $essay_words += str_word_count(strip_tags((string) $block->get('field_block_body')->value));
+        }
+        elseif ($block->bundle() === 'exhibit_figure' && !$block->get('field_figure_image')->isEmpty()) {
+          $pictures++;
+        }
+        elseif ($block->bundle() === 'exhibit_gallery') {
+          $pictures += count(array_filter($block->get('field_gallery_items')->referencedEntities(), fn ($item) => $item->hasField('field_figure_image') && !$item->get('field_figure_image')->isEmpty()));
+        }
+      }
+      if ($essay_words >= 80) {
+        $essay = [
+          'time' => (string) t('@n min', ['@n' => max(1, (int) round($essay_words / 200))]),
+          'count' => $pictures > 1 ? $pictures : 0,
+        ];
+      }
+    }
     $tiles[] = [
+      // An essay's: ['time', 'count'] (above), or NULL.
+      'essay' => $essay,
       'anchor' => _palefire_exhibit_entry_anchor($entry),
       'title' => trim((string) $entry->get('field_block_title')->value),
       'plate' => preg_match('/\bplate\s+(\d+)/i', $caption, $m) ? (int) $m[1] : NULL,
       // A portrait of a person with a card: their life dates (a name tile
       // has them on its plate).
-      'tag' => $plate ? $plate['time'] : ($pages ? implode(' · ', array_filter([$when, (string) \Drupal::translation()->formatPlural($pages, '1 page', '@count pages')])) : (count($tags) === 2 ? implode(' · ', $tags) : (string) ($speaker_name ?? ($bio && !$person ? $bio['life'] : $when)))),
+      'tag' => $plate ? $plate['time'] : ($essay ? $essay['time'] : ($pages ? implode(' · ', array_filter([$when, (string) \Drupal::translation()->formatPlural($pages, '1 page', '@count pages')])) : (count($tags) === 2 ? implode(' · ', $tags) : (string) ($speaker_name ?? ($bio && !$person ? $bio['life'] : $when))))),
       'audio' => $speaker !== NULL,
       'person' => $person,
       // A person's picture is a plate or page from their own book: the
@@ -7623,6 +7654,7 @@ function _palefire_viewer_only_links(string $html): ?string {
  */
 function palefire_preprocess_paragraph__exhibit_figure(array &$variables): void {
   $paragraph = $variables['paragraph'];
+  _palefire_exhibit_was($variables);
   $cache = CacheableMetadata::createFromRenderArray($variables);
   $layout = (string) ($paragraph->get('field_figure_layout')->value ?? '');
   $layout = in_array($layout, ['side_start', 'side_end', 'center', 'wide'], TRUE) ? $layout : 'side_start';
@@ -7664,6 +7696,25 @@ function palefire_preprocess_paragraph__exhibit_figure(array &$variables): void 
   $access = $paragraph->access('update', NULL, TRUE);
   $variables['can_edit'] = $access->isAllowed();
   $cache->addCacheableDependency($access)->applyTo($variables);
+}
+
+/**
+ * The old anchors of a paragraph moved by the pairing merge, as data-pf-was.
+ *
+ * scripts/palefire_exhibit_pairings.php keeps them in State
+ * (palefire.exhibit_was: paragraph id => space-separated anchors): a
+ * picture's entry it took into an essay, on the picture's figure or book;
+ * an opening essay it moved onto a gallery, on the gallery. Old links
+ * (#eliza-nicholson) then open the essay on that picture
+ * (js/exhibition.js targetOf()). The script runs drush cr after it.
+ */
+function _palefire_exhibit_was(array &$variables): void {
+  static $was = NULL;
+  $was ??= (array) \Drupal::state()->get('palefire.exhibit_was', []);
+  $id = $variables['paragraph']->id();
+  if ($id && !empty($was[$id])) {
+    $variables['attributes']['data-pf-was'] = (string) $was[$id];
+  }
 }
 
 /**
@@ -7710,6 +7761,7 @@ function _palefire_exhibit_focus(ParagraphInterface $figure): ?array {
  * give it on an exhibition.
  */
 function palefire_preprocess_paragraph__exhibit_gallery(array &$variables): void {
+  _palefire_exhibit_was($variables);
   $parent = $variables['paragraph']->getParentEntity();
   $variables['in_guide'] = $parent instanceof ParagraphInterface && $parent->bundle() === 'guide_section';
   $variables['readings'] = FALSE;
