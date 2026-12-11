@@ -130,15 +130,18 @@ $pf-news-wash: var(--bs-body-bg);
     opacity: 1;
   }
 
+  // Softened as the Showcase plate is (blur(2px), _exhibit-showcase.scss),
+  // so a flyer's lettering reads as light, not as a second text. A little
+  // larger than the section, so the blur leaves no soft edge.
   img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -3%;
+    width: 106%;
+    height: 106%;
     object-fit: cover;
     object-position: 50% 35%;
     opacity: .42;
-    filter: saturate(.75) contrast(.95);
+    filter: blur(2px) saturate(.75) contrast(.95);
     transform: scale(1.06);
     transition: transform 7s cubic-bezier(.2, .6, .2, 1);
   }
@@ -238,6 +241,46 @@ $pf-news-wash: var(--bs-body-bg);
 .pf-news__month {
   margin-top: 1.1rem !important;
   letter-spacing: .2em;
+}
+
+// From 44rem the month and weekday stand beside the day, in its light
+// face and accent, a calendar leaf: the month at the top of the numeral's
+// lower half, the weekday under it, both on the numeral's foot. Both stay
+// at 1.5rem or more, large text, so the accent needs 3:1 as the day does.
+@container pf-news (min-width: 44rem) {
+  .pf-news__stack .pf-news__feature {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(1rem, .5rem + 1.6cqi, 1.75rem);
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    > .pf-news__day {
+      grid-column: 1;
+    }
+
+    > .pf-news__month {
+      grid-column: 2;
+      align-self: end;
+      margin: 0 !important;
+      font: 300 clamp(1.75rem, 1rem + 2.4cqi, 2.75rem) / 1.05 $pf-font-readable;
+      letter-spacing: -.015em;
+      text-transform: none;
+      color: $pf-news-accent;
+    }
+  }
+
+  .pf-news__month-name,
+  .pf-news__weekday {
+    display: block;
+  }
+
+  .pf-news__weekday {
+    margin-top: .3rem;
+    font-size: 1.5rem;
+    letter-spacing: 0;
+  }
 }
 
 .pf-news__title {
@@ -342,7 +385,7 @@ $pf-news-wash: var(--bs-body-bg);
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
   gap: 1rem;
-  padding: .95rem 0 .95rem .75rem;
+  padding: .95rem .75rem;
   color: var(--bs-body-color);
   text-decoration: none;
   border-bottom: 1px solid $pf-hairline;
@@ -699,6 +742,10 @@ $pf-news-wash: var(--bs-body-bg);
     .pf-news__month {
       margin-top: .55rem !important;
       letter-spacing: .16em;
+    }
+
+    .pf-news__weekday::before {
+      content: "· ";
     }
 
     .pf-news__title {

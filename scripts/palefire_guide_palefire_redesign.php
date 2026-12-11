@@ -2118,6 +2118,13 @@ HTML),
 <li>[content] Link clicks are no longer shown: they only came in a few times a year from Meta’s exports, so most months were incomplete. They are still kept, so they can come back.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A softer events backdrop and a larger date', <<<'HTML'
+<ul>
+<li>[design] Happening at Hill: the event’s picture behind the section is softly blurred, as the exhibition carousels’ pictures are, so the lettering on an event flyer reads as light rather than a second line of text.</li>
+<li>[design] The month and weekday now stand beside the large day number, in the same gold and light lettering, like a leaf from a desk calendar. On a phone they keep their small line.</li>
+<li>[fix] In the Upcoming list, a forecast no longer touches the edge of the selected row.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [
