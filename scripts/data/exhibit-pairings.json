@@ -1,5 +1,5 @@
 {
-  "about": "Text and picture pairings from docs/exhibition-pairing-audit/, applied by scripts/palefire_exhibit_pairings.php. intros: an entry whose text speaks for its whole gallery, moved onto the gallery (the wall hangs it beside the title). merges: an essay entry (into) takes the figures and books of the entries it discusses (take), which then go. skipped: left as they are, with why. Anchors as on the live page, without #.",
+  "about": "Text and picture pairings from docs/exhibition-pairing-audit/, applied by scripts/palefire_exhibit_pairings.php. intros: an entry whose text speaks for its whole gallery, moved onto the gallery (the wall hangs it beside the title). merges: an essay entry (into) takes the figures and books of the entries it discusses (take), which then go (with \"text\": \"caption\", a taken entry’s own note goes into its picture’s caption). skipped: left as they are, with why. Anchors as on the live page, without #.",
   "exhibitions": {
     "audubon": {
       "path": "/v2/special/exhibitions/audubon",
@@ -2173,7 +2173,8 @@
           ],
           "shape": "1 text + 2-4 pictures",
           "confidence": "high",
-          "note": "each page already has a one-line caption"
+          "note": "each page already has a one-line caption; the taken entries’ notes go into their pictures’ captions (2026-12-11)",
+          "text": "caption"
         },
         {
           "gallery": "John C. Schwartz Papers",
@@ -2182,7 +2183,9 @@
             "schwartz-cashbook"
           ],
           "shape": "1 text + book",
-          "confidence": "high"
+          "confidence": "high",
+          "text": "caption",
+          "note": "the taken entries’ notes go into their pictures’ captions (2026-12-11)"
         },
         {
           "gallery": "Robert H. Stewart Family Account Books",
@@ -2191,7 +2194,9 @@
             "stewart-ledger-1825"
           ],
           "shape": "1 text + book",
-          "confidence": "high"
+          "confidence": "high",
+          "text": "caption",
+          "note": "the taken entries’ notes go into their pictures’ captions (2026-12-11)"
         }
       ],
       "skipped": [

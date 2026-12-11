@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Exhibition object view: a book on its own now shows its pages in the strip (a thumbnail each, named by the page's caption or "Page 1"), where it had only "Page 1 of 3", so every page is in view at once; a manuscript's transcription still follows the page. Zoomed in, the strip and page turner fade away so they no longer sit on the picture. Strip names use a caption's bold line or quoted title ("Horticulture for the South"), not a cut at its first stop, and thumbnails are 6.5rem so a 12-letter word fits a line.
+
 - **2026-12-11:** `scripts/palefire_libcal_api_probe.php`: a read-only check of what the LibCal API lets this site do with events, before building registration into the page. It prints the token's scope (never the token), one registration event's fields, and only the HTTP status and a count for its registrations. It registers no one.
 
 - **2026-12-11:** News and events: Register is the exhibitions' slab (`.pf-exhibit-button--primary`, as "Enter the exhibition" and "Browse them all"): a solid 13px mono plate with its arrow, the accent on hover, at least 12rem wide. `.pf-news__register` sets the slab's scoped `--pf-exhibit-mono` and `--pf-exhibit-accent` to the section's mono and gold. An event without registration keeps the quiet underlined Details link.

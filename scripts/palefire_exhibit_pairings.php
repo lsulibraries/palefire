@@ -17,7 +17,10 @@
  *   (the strip under the picture); the wall shows the essay as its first
  *   picture, "×3" and its reading time.
  * A taken entry’s date moves to the essay when the essay has none, so the
- * timeline keeps it. Anything that would lose content is left alone and
+ * timeline keeps it. A merge marked "text": "caption" also takes an entry
+ * whose picture has a note of its own (a text block): the note goes into
+ * the picture’s caption, after it, unless the caption already says it
+ * (the object view shows it under the label’s Source and Call no.). Anything that would lose content is left alone and
  * reported: a taken entry with text, a clip or a biography of its own, an
  * essay that already has a picture, an intro with anything but text.
  *
@@ -72,6 +75,20 @@ $anchor_of = function (ParagraphInterface $entry): string {
 };
 $filled = fn (ParagraphInterface $p, string $field) => $p->hasField($field) && trim(strip_tags((string) ($p->get($field)->value ?? ''))) !== '';
 $media_bundles = ['exhibit_figure', 'exhibit_gallery'];
+
+// A caption’s words, for telling whether it already says what a note says.
+$words = fn (string $html) => trim(preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower(preg_replace('/\[[^\]]*\]/', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5)))));
+// Where a picture’s caption lives: the figure’s, or a book’s own; a book
+// with none, its first page’s.
+$caption_of = function (ParagraphInterface $block): ParagraphInterface {
+  if ($block->bundle() === 'exhibit_gallery' && trim((string) $block->get('field_figure_caption')->value) === '') {
+    $first = $block->get('field_gallery_items')->entity;
+    if ($first instanceof ParagraphInterface && $first->hasField('field_figure_caption')) {
+      return $first;
+    }
+  }
+  return $block;
+};
 
 $state = \Drupal::state();
 $was = (array) $state->get('palefire.exhibit_was', []);
@@ -154,6 +171,8 @@ foreach ($data['exhibitions'] as $key => $plan) {
       }
     }
     $moving = [];
+    // Notes going into captions: anchor => text blocks.
+    $carry = [];
     foreach ($takes as $anchor => $take) {
       if ($take['page']->id() !== $into['page']->id()) {
         $why[] = "#$anchor hangs in another gallery";
@@ -170,6 +189,10 @@ foreach ($data['exhibitions'] as $key => $plan) {
         elseif ($block->bundle() === 'guide_text' && !$filled($block, 'field_block_body')) {
           // An empty text block: nothing lost.
           continue;
+        }
+        elseif ($block->bundle() === 'guide_text' && ($merge['text'] ?? '') === 'caption') {
+          // The picture’s note: into its caption (below).
+          $carry[$anchor][] = $block;
         }
         else {
           $why[] = "#$anchor has a {$block->bundle()} of its own";
@@ -190,6 +213,23 @@ foreach ($data['exhibitions'] as $key => $plan) {
     echo "  {$prefix}Merge [{$merge['confidence']}] $label: $count block(s) after the essay$note" . PHP_EOL;
     $totals['merges']++;
     $totals['taken'] += count($moving);
+    // Each note, into its picture’s caption, or left out as said already.
+    $add = [];
+    foreach ($carry as $anchor => $texts) {
+      $target = $caption_of($moving[$anchor][0]);
+      $has = $words((string) $target->get('field_figure_caption')->value);
+      foreach ($texts as $text) {
+        $body = trim((string) $text->get('field_block_body')->value);
+        $said = $words($body);
+        $short = mb_strimwidth(trim(preg_replace('/\s+/', ' ', strip_tags($body))), 0, 70, '…');
+        if ($said === '' || ($has !== '' && str_contains($has, $said))) {
+          echo "    {$prefix}#$anchor: its note repeats the caption, left out: “{$short}”" . PHP_EOL;
+          continue;
+        }
+        echo "    {$prefix}#$anchor: its note goes into the caption: “{$short}”" . PHP_EOL;
+        $add[$anchor][] = $body;
+      }
+    }
     // The timeline keeps a taken entry’s date when the essay has none.
     $has_date = $essay->hasField('field_entry_date') && trim((string) $essay->get('field_entry_date')->value) !== '';
     foreach (array_keys($moving) as $anchor) {
@@ -208,6 +248,15 @@ foreach ($data['exhibitions'] as $key => $plan) {
     foreach ($moving as $anchor => $blocks) {
       foreach ($blocks as $i => $block) {
         $copy = $block->createDuplicate();
+        if ($i === 0 && !empty($add[$anchor])) {
+          // The duplicate’s own caption (a book’s first page is its own
+          // duplicate too), its format kept; a caption that was empty takes
+          // the text block’s.
+          $target = $caption_of($copy);
+          $caption = $target->get('field_figure_caption');
+          $format = $caption->format ?: $carry[$anchor][0]->get('field_block_body')->format;
+          $target->set('field_figure_caption', ['value' => trim(trim((string) $caption->value) . "\n" . implode("\n", $add[$anchor])), 'format' => $format]);
+        }
         $essay->get('field_guide_blocks')->appendItem($copy);
         if ($i === 0) {
           $notes[] = [$copy, $anchor];

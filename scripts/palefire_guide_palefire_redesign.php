@@ -2315,6 +2315,11 @@ HTML),
 <li>[fix] Names under the thumbnails leave off the words they all share, so three of Horatio Thompson’s gas stations read Gas stations, Esso stations and Esso stations at night.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: The last Natchez pictures join their essays', <<<'HTML'
+<ul>
+<li>[content] In Natchez, the Conner scrapbook pages, the Schwartz cashbook and the Stewart ledger now open with the essays that discuss them. Each picture’s own note moved into its caption, so nothing was lost, and a note that only repeated its caption was left out.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
