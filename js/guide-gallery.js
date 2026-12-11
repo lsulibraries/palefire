@@ -16,6 +16,12 @@
  *
  * Without the script, or with a modifier key, the link opens the picture's
  * largest version.
+ *
+ * Drupal.palefireGuideGallery.open(link, from) opens a link from another
+ * script, grown out of the picture given (the Collections cabinet's
+ * gallery, js/cabinet.js). Closing on a link that is hidden (the
+ * cabinet's drawers keep all but the first so) puts focus back on the
+ * group's first link.
  */
 (function (Drupal, once) {
   'use strict';
@@ -153,12 +159,13 @@
       const link = state && state.links[state.index];
       state = null;
       if (link && link.isConnected) {
-        link.focus({ preventScroll: true });
+        const shown = link.closest('[hidden]') ? link.closest(GROUP).querySelector('a[data-pf-lightbox]') : link;
+        shown.focus({ preventScroll: true });
       }
     },
   };
 
-  function open(link) {
+  function open(link, from = null) {
     const group = link.closest(GROUP);
     state = {
       links: Array.from(group.querySelectorAll('a[data-pf-lightbox]')),
@@ -171,8 +178,10 @@
       const title = section && section.querySelector('.pf-section__title');
       state.name = (group.dataset.pfGalleryName || (title ? title.textContent : '')).replace(/\s+/g, ' ').trim();
     }
-    viewer.show(handler, () => fill(state.links.indexOf(link)), { from: link.querySelector('img'), kind: state.staged ? 'exhibit' : '' });
+    viewer.show(handler, () => fill(state.links.indexOf(link)), { from: from || link.querySelector('img'), kind: state.staged ? 'exhibit' : '' });
   }
+
+  Drupal.palefireGuideGallery = { open };
 
   Drupal.behaviors.palefireGuideGallery = {
     attach(context) {

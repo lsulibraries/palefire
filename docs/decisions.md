@@ -38,6 +38,17 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-11: the cabinet's gallery is wider, inside the margins, and
+  its photos open in the viewer.** Bled to the screen's edge, it broke the
+  section's margins; it now ends where the section does. To keep its photos
+  a size worth looking at there, it takes 7 of the 16 columns (was 5), the
+  rows are 10rem tall (a long name wraps in its 5 columns), and a fourth
+  strand comes in once the gallery is 32rem wide, so each strand stays
+  near 8rem. A photo clicked opens on the exhibitions' stage among its
+  drawer's photos, with their titles, captions and sources. The gallery
+  stays hidden from screen readers; each open drawer's View the photos
+  button is the same way in for the keyboard. The drift holds under the
+  pointer, so a photo stays where it was aimed at.
 - **2026-12-11: Collections cabinet closed rows are an index beside a
   gallery (study 01b).** The filmstrip rows lacked composition and a clear
   type hierarchy. Of seven studies plus 01b

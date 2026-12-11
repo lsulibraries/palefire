@@ -22,8 +22,7 @@
   interpolate-size: allow-keywords;
 }
 
-// The section is the frame of the gallery, which runs out to the screen's
-// edge: clipped here (clip, not hidden, so the breadcrumb bar and the
+// Clipped sideways (clip, not hidden, so the breadcrumb bar and the
 // memory chart's axis still stick to the page).
 .pf-section:has(.pf-tiles--cabinet) {
   position: relative;
@@ -122,10 +121,11 @@
   &.is-instant > .pf-cabinet__row * { transition: none !important; }
 }
 
-// The closed row, an index entry on the first 11 of the 16 columns (the
-// gallery takes the last 5): its number 1, its name 6, its figure 3 (set
-// from the right, the word that qualifies it over it, its unit under it),
-// the sign 1. Open, the row runs the full width (below).
+// The closed row, an index entry on the first 9 of the 16 columns (the
+// gallery takes the last 7): its number 1, its name 5 (a long one wraps to
+// three lines in the taller row), its figure 2 (set from the right, free
+// to reach left past them, the word that qualifies it over it, its unit
+// under it), the sign 1. Open, the row runs the full width (below).
 .pf-cabinet__row {
   position: relative;
   display: grid;
@@ -154,9 +154,9 @@
 }
 
 .pf-cabinet .pf-cabinet__name {
-  grid-column: 2 / span 6;
+  grid-column: 2 / span 5;
   margin: 0;
-  font-size: clamp(1.5rem, 1.05rem + 1.3cqi, 2.25rem);
+  font-size: clamp(1.375rem, .95rem + 1.1cqi, 2rem);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -.015em;
@@ -338,10 +338,11 @@ html.pf-a11y-motion {
 .pf-cabinet__count {
   display: flex;
   flex-direction: column;
-  grid-column: 8 / span 3;
+  grid-column: 7 / span 2;
+  justify-self: end;
   align-items: flex-end;
   gap: .3rem;
-  min-width: 0;
+  width: max-content;
   text-align: right;
 }
 
@@ -387,10 +388,12 @@ html.pf-a11y-motion {
 
 html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { transition: none; }
 
-// The gallery: on the last 5 columns of the closed index and out to the
-// screen's right edge (the section clips, above), as tall as the rows.
-// Three strands of photos at their own proportions, edge to edge with a
-// 3px seam, drifting upward at three speeds (js/cabinet.js runs it in view
+// The gallery: on the last 7 columns of the closed index, inside the
+// section's margins like everything else in it, as tall as the rows (each
+// 10rem here). Three strands of photos, four once the gallery is 32rem
+// wide (the section at its full width), so each stays near 8rem; at their
+// own proportions, edge to edge with a 3px seam, drifting upward at their
+// own speeds (js/cabinet.js runs it in view
 // only, with its pause button). At rest the mixed layer, gray and dimmed;
 // a row pointed at or focused crossfades its own layer in, in color. While
 // a drawer is open the gallery steps aside at once and the drawer takes the
@@ -400,12 +403,15 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
 @container pf-cabinet (width >= 64rem) {
   .pf-cabinet__drawers { position: relative; }
 
+  .pf-cabinet__row { min-height: 10rem; }
+
   .pf-cabinet__gallery {
+    container: pf-cabinet-gallery / inline-size;
     position: absolute;
     top: 0;
-    right: min(0px, calc((100cqi - 100vw) / 2));
+    right: 0;
     bottom: 0;
-    left: calc((100% - 15 * var(--pf-cabinet-gut)) / 16 * 11 + 11 * var(--pf-cabinet-gut));
+    left: calc((100% - 15 * var(--pf-cabinet-gut)) / 16 * 9 + 9 * var(--pf-cabinet-gut));
     display: block;
     overflow: hidden;
     background: color-mix(in srgb, var(--pf-cabinet-heading) 6%, transparent);
@@ -418,8 +424,8 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
     transition: none;
   }
 
-  // The closed rows end at column 11; the gallery's edge holds a gutter.
-  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row .pf-cabinet__sign { grid-column: 11; }
+  // The closed rows end at column 9; the gallery's edge holds a gutter.
+  .pf-cabinet__drawer:not([open]) > .pf-cabinet__row .pf-cabinet__sign { grid-column: 9; }
 }
 
 .pf-cabinet__layer {
@@ -450,6 +456,12 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
     animation-duration: 105s;
   }
 
+  &:nth-child(4) {
+    display: none;
+    margin-top: -16%;
+    animation-duration: 115s;
+  }
+
   // Two classes: `.pf-section img { height: auto }` outweighs one.
   .pf-cabinet & img {
     display: block;
@@ -459,9 +471,29 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
   }
 }
 
+// A fourth strand where the gallery is wide enough for photos of a size
+// worth looking at.
+@container pf-cabinet-gallery (width >= 32rem) {
+  .pf-cabinet__layer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .pf-cabinet__strand:nth-child(4) { display: flex; }
+}
+
 .pf-cabinet__layer.is-rest img { filter: grayscale(1) brightness(.62); }
 
-.pf-cabinet__gallery.is-moving .pf-cabinet__strand { animation-play-state: running; }
+// A photo opens in the viewer (js/cabinet.js): under the pointer it comes
+// up in full color, and the drift holds so it stays where it was aimed at.
+.pf-cabinet__strand img {
+  cursor: zoom-in;
+  transition: filter .5s ease;
+}
+
+.pf-cabinet__layer.is-rest img:hover {
+  filter: none;
+  transition-duration: $pf-hover-in;
+}
+
+.pf-cabinet__gallery.is-moving:not(:hover) .pf-cabinet__strand { animation-play-state: running; }
 
 // Three copies of each strand, 3px apart: one copy and one seam is a third
 // of the strand and a pixel.
@@ -676,12 +708,27 @@ html.pf-a11y-contrast .pf-cabinet__gallery { display: none !important; }
 }
 
 // The drawer's page again, under the figures, on the band's left edge
-// (the foot keeps the primary one).
-.pf-cabinet .pf-cabinet__go--top {
+// (the foot keeps the primary one), and View the photos beside it.
+.pf-cabinet__actions {
+  display: flex;
+  flex-wrap: wrap;
   grid-column: 1 / -1;
-  justify-self: start;
-  min-width: min(100%, 13rem);
+  gap: .75rem;
 }
+
+.pf-cabinet .pf-cabinet__go--top { min-width: min(100%, 13rem); }
+
+.pf-cabinet__photos { display: contents; }
+
+.pf-cabinet .pf-cabinet__go--photos {
+  justify-content: flex-start;
+  gap: .625rem;
+
+  .pf-cabinet__arrow { margin-inline-start: auto; }
+}
+
+// The count of photos, in figures that keep their width.
+.pf-cabinet__go-count { font-variant-numeric: tabular-nums; }
 
 .pf-cabinet .pf-cabinet__go--more:not(:hover, :focus-visible) {
   background: color-mix(in srgb, currentColor 9%, transparent);

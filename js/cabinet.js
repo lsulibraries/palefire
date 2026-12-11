@@ -34,7 +34,10 @@
  *   crossfades that collection's layer in, loading its photos the first
  *   time (data-pf-src); leaving the rows brings back the mixed layer. The
  *   drift runs only while the gallery is on screen and the page is shown,
- *   never with reduced motion, and its pause button holds it (WCAG 2.2.2).
+ *   never with reduced motion, and its pause button holds it (WCAG 2.2.2);
+ *   it also holds under the pointer and while the viewer is open. A photo
+ *   clicked opens on the exhibitions' stage, at its place among its
+ *   drawer's photos (the drawer's View the photos links, guide-gallery.js).
  */
 (function (Drupal, once) {
   const HOST = '.pf-cabinet__tip-host';
@@ -446,17 +449,17 @@
           });
         };
         const show = (n) => {
-          const next = n === null ? rest : layers.find((layer) => layer.dataset.pfGallery === n) || rest;
+          const next = n === null ? rest : layers.find((layer) => layer.dataset.pfLayer === n) || rest;
           load(next);
           layers.forEach((layer) => layer.classList.toggle('is-on', layer === next));
         };
-        list.querySelectorAll(':scope > .pf-cabinet__drawer > .pf-cabinet__row[data-pf-gallery]').forEach((row) => {
+        list.querySelectorAll(':scope > .pf-cabinet__drawer > .pf-cabinet__row[data-pf-layer]').forEach((row) => {
           row.addEventListener('pointerenter', (event) => {
             if (event.pointerType !== 'touch') {
-              show(row.dataset.pfGallery);
+              show(row.dataset.pfLayer);
             }
           });
-          row.addEventListener('focus', () => show(row.dataset.pfGallery));
+          row.addEventListener('focus', () => show(row.dataset.pfLayer));
         });
         list.addEventListener('pointerleave', () => show(null));
         list.addEventListener('focusout', (event) => {
@@ -469,8 +472,9 @@
         const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
         let seen = false;
         let held = false;
+        let viewing = false;
         const run = () => {
-          const moving = seen && !held && !still() && !document.hidden;
+          const moving = seen && !held && !viewing && !still() && !document.hidden;
           gallery.classList.toggle('is-moving', moving);
           if (pause) {
             pause.hidden = still();
@@ -490,6 +494,32 @@
           }).observe(gallery);
         }
         document.addEventListener('visibilitychange', run);
+
+        // A photo clicked: its drawer's link at the same place, grown out
+        // of the photo; the drift holds until the viewer closes.
+        gallery.addEventListener('click', (event) => {
+          const shot = event.target.closest('img[data-pf-shot]');
+          const open = Drupal.palefireGuideGallery && Drupal.palefireGuideGallery.open;
+          if (!shot || !open || !window.HTMLDialogElement) {
+            return;
+          }
+          const [d, k] = shot.dataset.pfShot.split('-');
+          const links = list.querySelectorAll('.pf-cabinet__photos[data-pf-drawer="' + d + '"] a[data-pf-lightbox]');
+          const link = links[parseInt(k, 10)];
+          if (!link) {
+            return;
+          }
+          viewing = true;
+          run();
+          open(link, shot);
+          const dialog = document.querySelector('dialog.pf-viewer');
+          if (dialog) {
+            dialog.addEventListener('close', () => {
+              viewing = false;
+              run();
+            }, { once: true });
+          }
+        });
         window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', run);
         run();
       });

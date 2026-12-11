@@ -2164,6 +2164,13 @@ HTML),
 <li>[design] Copy link to this item now matches Full record in the catalog beside it: the same outlined button, with a copy icon where the other has its arrow (a share icon on phones).</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: The gallery’s photos open large', <<<'HTML'
+<ul>
+<li>[feature] In Yours to Explore on Special Collections, a photo in the gallery beside the collections now opens large on the same stage as an exhibition’s pictures, with its title, caption and source, and the arrows step through that collection’s photos. The gallery holds still under the pointer so a photo is easy to click. Each open drawer has a View the photos button that opens the same pictures from the keyboard.</li>
+<li>[fix] The gallery now stays inside the section’s margins instead of running out to the edge of the screen.</li>
+<li>[design] The gallery is wider and the collections’ rows taller, so its photos stay a good size inside the margins; on a wide screen it shows four strands of photos instead of three.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

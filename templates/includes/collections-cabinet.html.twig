@@ -42,9 +42,13 @@
   {%- endif -%}
 {% endmacro %}
 {{ attach_library('palefire/cabinet') }}
+{# The drawers' photos on the exhibitions' stage. #}
+{{ attach_library('palefire/guide-gallery') }}
 {# The drawers' figures count up once seen, as Time in the Archive's do. #}
 {{ attach_library('palefire/count-up') }}
 {% set arrow %}<svg class="pf-cabinet__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>{% endset %}
+{# View the photos: the viewer's full-screen corners. #}
+{% set expand %}<svg class="pf-cabinet__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>{% endset %}
 <div class="pf-cabinet">
   <div class="pf-cabinet__frame">
     <ul class="pf-cabinet__menu" role="list">
@@ -73,8 +77,8 @@
           {# The row: its number, its name, its figure (the word that qualifies
              it over it, its unit under it) and the plus. Pointing at it or
              focusing it brings its photos into the gallery
-             (data-pf-gallery, js/cabinet.js). #}
-          <summary class="pf-cabinet__row" data-pf-gallery="{{ loop.index0 }}">
+             (data-pf-layer, js/cabinet.js). #}
+          <summary class="pf-cabinet__row" data-pf-layer="{{ loop.index0 }}">
             <span class="pf-cabinet__no" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
             <h3 class="pf-cabinet__name">{{ tile.title }}</h3>
             {% if tile.figure %}
@@ -103,7 +107,27 @@
                 {# The drawer's page, after the lede and the figures, so it
                    is in reach without reading to the foot, where it is
                    again. #}
-                <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more pf-cabinet__go--top" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
+                <div class="pf-cabinet__actions">
+                  <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more pf-cabinet__go--top" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
+                  {% if c.photos %}
+                    {# The drawer's photos on the exhibitions' stage
+                       (js/guide-gallery.js, data-pf-gallery="exhibit"): the
+                       first is this button, the others hidden links the
+                       viewer's arrows step through. The gallery's photos
+                       open the same links (data-pf-shot, js/cabinet.js). #}
+                    <div class="pf-cabinet__photos" data-pf-gallery="exhibit" data-pf-gallery-name="{{ tile.title }}" data-pf-drawer="{{ loop.index0 }}">
+                      {% for photo in c.photos %}
+                        {% if loop.first %}
+                          <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more pf-cabinet__go--photos" href="{{ photo.full }}" data-pf-lightbox data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-title="{{ photo.title }}" data-caption="{{ photo.caption }}"{% if photo.source %} data-source="{{ photo.source }}"{% endif %}{% if photo.call %} data-call="{{ photo.call }}"{% endif %}{% if photo.links %} data-links="{{ photo.links|json_encode }}"{% endif %}>{{ 'View the photos'|t }}<span class="visually-hidden">: {{ tile.title }}</span> <span class="pf-cabinet__go-count">{{ c.photos|length }}</span>{{ expand }}</a>
+                          <span hidden>
+                        {% else %}
+                          <a href="{{ photo.full }}" data-pf-lightbox data-width="{{ photo.width }}" data-height="{{ photo.height }}" data-title="{{ photo.title }}" data-caption="{{ photo.caption }}"{% if photo.source %} data-source="{{ photo.source }}"{% endif %}{% if photo.call %} data-call="{{ photo.call }}"{% endif %}{% if photo.links %} data-links="{{ photo.links|json_encode }}"{% endif %}>{{ photo.title }}</a>
+                        {% endif %}
+                        {% if loop.last %}</span>{% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
               </div>
             {% endif %}
 
@@ -270,31 +294,39 @@
       {# The gallery, beside the closed rows (_cabinet.scss): a layer at rest
          of the first four photos of every drawer, gray, then one layer per
          drawer in color, shown while its row is pointed at or focused. Each
-         layer is three strands of photos at their own proportions, repeated
-         to at least twelve so a short drawer still fills the height, and
+         layer is four strands of photos at their own proportions (the fourth
+         shown only on a wide gallery, _cabinet.scss), repeated to at least
+         sixteen so a short drawer still fills the height, and
          drawn three times over so the drift upward loops without a seam (the
          same files, so no more loads). The drawers' own layers load on first
          use (data-pf-src, js/cabinet.js); the drift runs only with the script,
-         in view, with its pause button, and never with reduced motion.
-         Decorative: the rows carry the words. #}
+         in view, with its pause button, and never with reduced motion; it
+         holds while the pointer is over it. A photo clicked opens on the
+         exhibitions' stage, as its drawer's View the photos does: the
+         pointer's shortcut to what the keyboard reaches there, so the
+         gallery stays hidden from screen readers. #}
       {% set mixed = [] %}
+      {% set own = [] %}
       {% for tile in tiles %}
-        {% set mixed = mixed|merge(tile.cabinet.photos|slice(0, 4)) %}
+        {% set d = loop.index0 %}
+        {% set marked = tile.cabinet.photos|map((p, k) => p|merge({d: d, k: k})) %}
+        {% set mixed = mixed|merge(marked|slice(0, 4)) %}
+        {% set own = own|merge([marked]) %}
       {% endfor %}
       <div class="pf-cabinet__gallery">
         <div class="pf-cabinet__layers" aria-hidden="true">
-          {% for layer in [mixed]|merge(tiles|map(t => t.cabinet.photos)) %}
+          {% for layer in [mixed]|merge(own) %}
             {% set lazy = not loop.first %}
             {% set padded = layer %}
-            {% for n in 1..3 %}
-              {% if padded|length < 12 %}{% set padded = padded|merge(layer) %}{% endif %}
+            {% for n in 1..4 %}
+              {% if padded|length < 16 %}{% set padded = padded|merge(layer) %}{% endif %}
             {% endfor %}
-            <div class="pf-cabinet__layer{{ loop.first ? ' is-on is-rest' }}"{% if lazy %} data-pf-gallery="{{ loop.index0 - 1 }}"{% endif %}>
-              {% for strand in 0..2 %}
+            <div class="pf-cabinet__layer{{ loop.first ? ' is-on is-rest' }}"{% if lazy %} data-pf-layer="{{ loop.index0 - 1 }}"{% endif %}>
+              {% for strand in 0..3 %}
                 <div class="pf-cabinet__strand">
                   {%- for copy in 1..3 -%}
-                    {%- for photo in padded|filter((p, k) => k % 3 == strand) -%}
-                      <img {{ lazy ? 'data-pf-src' : 'src' }}="{{ photo.src }}" alt="" width="{{ photo.w_src }}" height="{{ (photo.height * photo.w_src / photo.width)|round }}" loading="lazy" decoding="async">
+                    {%- for photo in padded|filter((p, k) => k % 4 == strand) -%}
+                      <img {{ lazy ? 'data-pf-src' : 'src' }}="{{ photo.src }}" data-pf-shot="{{ photo.d }}-{{ photo.k }}" alt="" width="{{ photo.w_src }}" height="{{ (photo.height * photo.w_src / photo.width)|round }}" loading="lazy" decoding="async">
                     {%- endfor -%}
                   {%- endfor -%}
                 </div>
