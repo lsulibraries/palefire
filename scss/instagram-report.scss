@@ -883,6 +883,31 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
   color: var(--pf-ig-muted);
 }
 
+// Sticky headers: from a 56rem report the table fits its column (629px at
+// its narrowest, 672px and over there), so its box need not scroll sideways
+// and the header row can stick under the site header and the pinned
+// controls. Collapsed borders don't travel with a sticky cell, so its rule
+// is a shadow; the cells take the page color over the rows passing under.
+@container pf-ig (min-width: 56rem) {
+  .pf-ig__table-wrap {
+    overflow-x: visible;
+  }
+
+  .pf-ig__table thead th {
+    position: sticky;
+    top: calc(var(--pf-header-h, 49px) + 3.3125rem);
+    z-index: 1;
+    background-color: var(--pf-ig-page);
+    border-bottom-color: transparent;
+    box-shadow: inset 0 -1px 0 var(--pf-ig-rule);
+  }
+
+  .pf-ig__table thead th.is-charted {
+    background-color: var(--pf-ig-page);
+    background-image: linear-gradient(color-mix(in srgb, var(--pf-ig-accent) 9%, transparent), color-mix(in srgb, var(--pf-ig-accent) 9%, transparent));
+  }
+}
+
 // The chart on its side ------------------------------------------------------
 
 // Built by the script around the table and its note. Under a 56rem report it

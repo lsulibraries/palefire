@@ -2107,6 +2107,11 @@ HTML),
 <li>[staff] In this guide, Day by day and Changes by week now come right after Status at a glance, ahead of Workstreams, Analytics, Decisions, Open questions and Next steps.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Column names that stay in view', <<<'HTML'
+<ul>
+<li>[design] On a wide screen the Instagram Statistics table keeps its column names in view: the header row stays under the controls pinned at the top while the months scroll by, so every number keeps its label.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [
