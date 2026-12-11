@@ -11,11 +11,11 @@
  *   click or focus anywhere else, Escape or its × closes it. Settings
  *   leaves the page undimmed, so its colors show as they are picked.
  * - Ask Us: docked on the right, not modal, so a chat goes on while the
- *   page is read, scrolled or visited (Swup keeps it); only its × or
- *   Escape closes it. The others open beside it, not over it.
+ *   page is read or visited (Swup keeps it). A click or focus on the page,
+ *   Escape or its × closes it; the others open beside it, not over it, and
+ *   leave it open.
  * Hours, Accounts, Settings and Ask Us lay a blurred veil over the page
- * (initVeil);
- * Settings lifts it while its options are pointed at. Ask Us can be
+ * (initVeil); Settings lifts it while its options are pointed at. Ask Us can be
  * minimized to a button at the foot of the screen (initAskMinimize).
  * Ctrl+K (⌘K) opens Search on pages without the Index's own field.
  *
@@ -621,7 +621,9 @@
     veil.className = 'pf-panel-veil';
     veil.setAttribute('aria-hidden', 'true');
     document.body.append(veil);
-    const veiled = (except) => [...document.querySelectorAll('[data-pf-panel].show')]
+    // A panel on its way out (.hiding) keeps .show until it is gone; it no
+    // longer counts, so two closing at once clear the veil.
+    const veiled = (except) => [...document.querySelectorAll('[data-pf-panel].show:not(.hiding)')]
       .some((open) => open !== except && MODELESS.includes(open.dataset.pfPanel));
     document.addEventListener('show.bs.offcanvas', (event) => {
       const instance = window.bootstrap && window.bootstrap.Offcanvas.getInstance(event.target);
@@ -728,15 +730,20 @@
       openWide(panel, trigger);
     }, true);
 
-    // A click or focus outside a light panel (and its icon) closes it.
+    // A click or focus outside a light panel (and its icon) closes it. Ask
+    // Us closes the same way, but not for another panel or a header icon:
+    // Hours or Settings can be open beside it.
     const outside = (target) => {
       if (!WIDE.matches || !window.bootstrap || !(target instanceof Element)) {
         return;
       }
       document.querySelectorAll('[data-pf-panel].show').forEach((open) => {
         const key = open.dataset.pfPanel;
-        if (LIGHT.includes(key) && !open.contains(target)
-          && !target.closest(`[data-pf-panel-trigger="${key}"]`)) {
+        if (open.contains(target) || target.closest(`[data-pf-panel-trigger="${key}"]`)) {
+          return;
+        }
+        if (LIGHT.includes(key)
+          || (key === 'ask' && !target.closest('.offcanvas[data-pf-panel], .pf-utility-nav, .pf-ask-pill'))) {
           panelInstance(open).hide();
         }
       });

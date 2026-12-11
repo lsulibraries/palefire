@@ -2204,6 +2204,13 @@ HTML),
 <li>[design] Ask Us softens the page behind it too, so every panel looks the same when open.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A gentler blur, and Ask Us closes like the rest', <<<'HTML'
+<ul>
+<li>[design] The blur behind the header panels is gentler, and it fades in and out more slowly and evenly, so the page settles out of focus and back in calmly.</li>
+<li>[feature] A click on the page now closes Ask Us, as it does Hours, Accounts and Settings. Opening another panel or clicking a header icon leaves it open, so Settings can still sit beside a chat.</li>
+<li>[fix] Closing Ask Us and Settings with one click now clears the blur; it used to stay.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

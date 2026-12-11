@@ -617,13 +617,18 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
 // short and drops the movement (Bootstrap's own rule, html.pf-a11y-motion).
 // Below lg nothing changes: drawers from the left, pages inside the menu.
 // One look behind every panel from lg up: a light wash of the page color
-// (black on the dark swatches) and a 10px blur. Search's backdrop and the
+// (black on the dark swatches) and a 6px blur. Search's backdrop and the
 // veil under Hours, Accounts and Settings both wear it.
 @mixin pf-panel-veil-look {
   background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), .2);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
+
+// The veil's fade: slow and eased at both ends, so the page settles out of
+// focus and back in calmly. Reduced motion keeps it short (below).
+$pf-veil-fade: .6s;
+$pf-veil-ease: cubic-bezier(.45, 0, .25, 1);
 
 @include media-breakpoint-up(lg) {
   .pf-panel.offcanvas {
@@ -790,7 +795,7 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
   // (opacity on the element would fade the blur with it).
   html[data-pf-panel="search"] .offcanvas-backdrop {
     z-index: $zindex-sticky - 1;
-    transition: opacity .3s ease;
+    transition: opacity $pf-veil-fade $pf-veil-ease;
   }
 
   html[data-pf-panel="search"] .offcanvas-backdrop.show {
@@ -823,19 +828,19 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
     @include pf-panel-veil-look;
     opacity: 0;
     visibility: hidden;
-    transition: opacity .3s ease, visibility 0s linear .3s;
+    transition: opacity $pf-veil-fade $pf-veil-ease, visibility 0s linear $pf-veil-fade;
   }
 
 
   html.pf-veiled .pf-panel-veil {
     opacity: 1;
     visibility: visible;
-    transition: opacity .3s ease, visibility 0s;
+    transition: opacity $pf-veil-fade $pf-veil-ease, visibility 0s;
   }
 
   html.pf-veiled.pf-veil-lifted .pf-panel-veil {
     opacity: 0;
-    transition-duration: .2s, 0s;
+    transition-duration: .4s, 0s;
   }
 
   // Ask Us: Minimize, beside the ×; and the button it leaves at the foot of
@@ -932,8 +937,15 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
     }
   }
 
-  // Reduced motion: a fade in place (Search keeps its centering).
+  // Reduced motion: a fade in place (Search keeps its centering), and a
+  // quick fade for the veil.
   @media (prefers-reduced-motion: reduce) {
+    .pf-panel-veil,
+    html.pf-veiled .pf-panel-veil,
+    html[data-pf-panel="search"] .offcanvas-backdrop {
+      transition-duration: .2s, 0s;
+    }
+
     .pf-panel.offcanvas.offcanvas {
       --pf-pop-shift: none;
     }
@@ -944,6 +956,12 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
   }
 
   html.pf-a11y-motion {
+    .pf-panel-veil,
+    &.pf-veiled .pf-panel-veil,
+    &[data-pf-panel="search"] .offcanvas-backdrop {
+      transition-duration: .2s, 0s;
+    }
+
     .pf-panel.offcanvas.offcanvas {
       --pf-pop-shift: none;
     }
