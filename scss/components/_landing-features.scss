@@ -7348,9 +7348,18 @@ html.pf-a11y-motion .pf-series > :is(.pf-series__split, .pf-series__timeline) {
   initial-value: transparent;
 }
 
+// A row is a button (js/series-deck.js): a click puts its series on the
+// deck, as the exhibitions band's index.
 .pf-series__entry {
   position: relative;
   display: grid;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
   grid-template-columns: 1.75rem minmax(0, 1fr) auto;
   align-items: baseline;
   column-gap: .625rem;

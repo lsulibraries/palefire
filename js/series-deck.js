@@ -31,7 +31,8 @@
  *
  * From 80rem (option 3, docs/decisions.md) the shelf gives way to an index
  * of every series to the right of the deck, as the exhibitions band's
- * beside its canvas. The caption's link is a line of text under the
+ * beside its canvas; as there, a click on a row (not pointing at it) puts
+ * its series on the deck. The caption's link is a line of text under the
  * description, "Browse this series" ("Browse them all" on the lead card),
  * held at the deck's foot under the series' facts: its interviews and the
  * years they remember and were recorded in (Remembered and recorded's own
@@ -236,6 +237,13 @@
     const text = now.querySelector('.pf-series__now-text');
     const open = now.querySelector('.pf-series__now-open');
     const view = now.querySelector('.pf-series__now-view');
+    // The button's name for screen readers: which series it opens.
+    let named = null;
+    if (view) {
+      named = document.createElement('span');
+      named.className = 'visually-hidden';
+      view.after(named);
+    }
     // The facts over the link: its interviews and the years they remember
     // and were recorded in (a dash where the chart doesn't date it).
     const facts = Array.from(now.querySelectorAll('[data-pf-fact]'));
@@ -424,6 +432,12 @@
       rows.forEach((row, i) => {
         const on = listed[i] === link;
         row.classList.toggle('is-active', on);
+        if (on) {
+          row.setAttribute('aria-current', 'true');
+        }
+        else {
+          row.removeAttribute('aria-current');
+        }
         if (on && !onIndex && index.clientHeight && (row.offsetTop < index.scrollTop || row.offsetTop + row.offsetHeight > index.scrollTop + index.clientHeight)) {
           index.scrollTo({ top: row.offsetTop - index.clientHeight / 3, behavior: quiet || still() ? 'auto' : 'smooth' });
         }
@@ -435,6 +449,9 @@
         // the lead card).
         if (view) {
           view.textContent = link === lead ? Drupal.t('Browse them all') : Drupal.t('Browse this series');
+        }
+        if (named) {
+          named.textContent = link === lead ? Drupal.t(': every oral history') : ': ' + series.name;
         }
         open.href = series.url;
         facts.forEach((fact) => {
@@ -490,11 +507,11 @@
     // The index beside the deck (from 80rem, as the exhibitions band's
     // beside its canvas): every series numbered, by name, with its count,
     // from the first series (the lead card stays the deck's rest, not a
-    // row), named for screen readers by how many. There the shelf
-    // is hidden, so its rows are the links for the keyboard and screen
-    // readers: each named and described as its card is. Pointing at a row
-    // or tabbing to it puts its series on the deck; a click opens its
-    // interviews.
+    // row), named for screen readers by how many. As the exhibitions
+    // band's index, a row is a button: a click (or Enter) puts its series
+    // on the deck, marked as current, and the caption's button under the
+    // facts opens its interviews. There the shelf is hidden, so the caption
+    // is read and its button is in the tab order (wideIndex below).
     const browse = document.createElement('div');
     browse.className = 'pf-series__browse';
     const index = document.createElement('ol');
@@ -506,9 +523,9 @@
     const rows = listed.map((link, i) => {
       const series = seriesOf(link);
       const item = document.createElement('li');
-      const row = document.createElement('a');
+      const row = document.createElement('button');
+      row.type = 'button';
       row.className = 'pf-series__entry';
-      row.href = link.href;
       const called = link.querySelector(':scope > .visually-hidden');
       if (called) {
         row.setAttribute('aria-label', called.textContent.trim());
@@ -535,8 +552,24 @@
         }
       }
     };
-    index.addEventListener('mouseover', pick);
-    index.addEventListener('focusin', pick);
+    index.addEventListener('click', pick);
+    // Where the index shows (80rem, _landing-features.scss), the caption
+    // is the series' page in brief, as an exhibition's summary: read, and
+    // its button reached by Tab, named for its series. Narrower, the shelf's
+    // cards are the links and the caption stays a picture.
+    const wideIndex = window.matchMedia('(min-width: 80rem)');
+    const caption = () => {
+      if (wideIndex.matches) {
+        now.removeAttribute('aria-hidden');
+        open.removeAttribute('tabindex');
+      }
+      else {
+        now.setAttribute('aria-hidden', 'true');
+        open.tabIndex = -1;
+      }
+    };
+    wideIndex.addEventListener('change', caption);
+    caption();
     index.addEventListener('pointerenter', () => {
       onIndex = true;
     });

@@ -159,6 +159,13 @@ it) when it is reversed, and say what replaced it.
   chart doesn't date shows dashes, so the row never jumps. Rejected: the
   text column starting lower (no clean line to meet: the deck's top is in
   perspective) and the plain text link at the foot alone.
+- **2026-12-11: the series index selects on click.** As the exhibitions
+  band's index, a row is a button: a click (or Enter) puts its series on
+  the deck and marks it current; pointing at a row no longer changes the
+  deck, and the caption's Browse this series button opens the interviews.
+  Where the index shows (80rem) the caption is read and its button is in
+  the tab order, named for its series. The shelf's cards (64 to 80rem) stay
+  links that put their series on the deck when pointed at.
 
 ## Exhibitions
 

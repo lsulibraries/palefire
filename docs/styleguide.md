@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Browse by series: `.pf-series__entry` is a `button` (reset: full width, no border but its hairline, no background, `text-align: start`), current row `aria-current="true"`, as `.pf-showcase__entry`.
 - **2026-12-11:** Exhibitions and fellows band: `.pf-showcase__blurb` `max-width: 60ch` from xl (44ch below), so the description reaches into the room beside it on wide screens.
 - **2026-12-11:** Collections cabinet closed row: `.pf-cabinet__count` (figure over unit, from column 11, left), `.pf-cabinet__rule` (the drawer's chart as a band at the row's foot: `span` density, `memory` river, other kinds `.pf-cabinet__rule--parts` segments as tall and strong as their tone; 18% heading color at rest, accent and `scale: 1 1.6` on hover or focus) and `.pf-cabinet__peek` (the first four stats, aria-hidden, rising staggered after 150ms within the 128px row; `.has-peek` lets the figure lift away). Hidden open, in high contrast and in print.
 - **2026-12-11:** Collections cabinet: `.pf-cabinet__reel` keeps the closed row's height (`inset: 0 0 auto; height: max(100%, 8rem)`) and `.pf-cabinet__row` always clips, so opening a drawer fades the reel in place instead of shrinking it or letting the hover zoom spill out.

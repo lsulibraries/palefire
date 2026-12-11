@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-10:** Exhibitions band, from lg: the picture's View record link on the progress rule can be clicked again. The summaries' cell (`.pf-showcase__summaries`, rows 2 to 4) spans the rule's row too, empty there, and painted over it, so it took the pointer over the left half of the rule. `.pf-showcase__progress` is now `position: relative; z-index: 1`.
+
 - **2026-12-10:** Collections cabinet, Oral History's Remembered and recorded chart: Baton Rouge Blues (1960-1997), Baton Rouge History and Culture (1940-1989), Brusly Centennial (1940-1979) and Perique Tobacco (1918-2000) now draw the years they remember. The former series list gave none; the ranges are the focus dates in their interview abstracts on Combined Search, and for Perique the transcripts from the Louisiana Digital Library migration (Percy Martin, born 1918). United Houma Nation stays dated by its recordings: none of its interviews are online. The chart note says so; how each range was found, and how to recheck them, is in `docs/analytics/oral-history-chart.md`.
 
 - **2026-12-10:** Collections cabinet, Remembered and recorded: no row shading on hover. The band under the pointed row and the bands on the series the year cursor lights are gone; the faint alternate stripes stay put. Under the cursor the lit series still show by their names (the heading color) and lines (full strength), the others dimmed (names 80% of the muted color, 4.6:1 or more; lines .35). Why: the shading changing as the pointer moved was too busy.
