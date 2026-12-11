@@ -56,6 +56,9 @@
  *   newsletter-archive.html.twig).
  * - page_review_hub: the text had a "[page-review-hub]" paragraph; the list
  *   of links after it is the review mode hub (includes/page-review-hub.html.twig).
+ * - day_grid: the text had a "[day-grid]" paragraph; the section's dated
+ *   blocks follow it as a planner grid, a row per month, each day with
+ *   entries opening them in a popover (includes/day-grid.html.twig, DayGrid).
  * - pr_timeline: the text had a "[pr-timeline]" paragraph; the list after it
  *   is a timeline readers can leave notes on (includes/pr-timeline.html.twig).
  */
@@ -128,6 +131,9 @@
   {% endif %}
   {% if change_chart %}
     {% include '@palefire/includes/change-chart.html.twig' with change_chart|merge({ uid: 'pf-cc-' ~ paragraph.id() }) only %}
+  {% endif %}
+  {% if day_grid %}
+    {% include '@palefire/includes/day-grid.html.twig' with day_grid|merge({ uid: 'pf-dg-' ~ paragraph.id() }) only %}
   {% endif %}
   {% if pr_timeline %}
     {% include '@palefire/includes/pr-timeline.html.twig' with pr_timeline|merge({ uid: 'prt-' ~ paragraph.id() }) only %}

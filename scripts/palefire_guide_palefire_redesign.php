@@ -27,7 +27,9 @@
  * "Workstreams", and each working day's work goes in "Day by day" at the end.
  * Each Day by day bullet starts with its kind of work, such as
  * "<li>[design] …" (the keys in $kinds below); the build counts them into
- * "Changes by week" and takes the tags out of the page.
+ * "Changes by week" and takes the tags out of the page. The log is written
+ * oldest first, but "[day-grid:2026]" in its first text makes the page show
+ * it only as a calendar, newest month first (Drupal\palefire\DayGrid).
  * This page may be published, so security findings and server details stay
  * out of it.
  */
@@ -290,7 +292,8 @@ HTML),
 
 $section('Day by day', [
   $text(NULL, <<<'HTML'
-<p>What was done on each working day, newest last. Combined Search and the LDL migration keep fuller logs in their own guides.</p>
+<p>What was done on each working day, newest first. Each day with work is shaded by how much changed; pick one to read that day’s changes. Combined Search and the LDL migration keep fuller logs in their own guides.</p>
+<p>[day-grid:2026]</p>
 HTML),
   $text('Sun Sep 27: The theme starts', <<<'HTML'
 <ul>
@@ -2209,6 +2212,13 @@ HTML),
 <li>[design] The blur behind the header panels is gentler, and it fades in and out more slowly and evenly, so the page settles out of focus and back in calmly.</li>
 <li>[feature] A click on the page now closes Ask Us, as it does Hours, Accounts and Settings. Opening another panel or clicking a header icon leaves it open, so Settings can still sit beside a chat.</li>
 <li>[fix] Closing Ask Us and Settings with one click now clears the blur; it used to stay.</li>
+</ul>
+HTML),
+  $text('Fri Dec 11: Day by day as a calendar', <<<'HTML'
+<ul>
+<li>[feature] The Day by day log in this guide, the Combined Search guide and the LDL migration guide is now a calendar laid out like a printed year planner, in place of the long list of days: a row for each month the log covers, newest first, a column for each day, Sundays shaded. A day with work is filled, deeper the more changed, with its number of changes written in it. Picking a day opens that day’s entries beside it, newest first; on a phone they rise from the bottom of the screen.</li>
+<li>[accessibility] Each day in the calendar is a button named with its full date and number of changes, and it opens even without JavaScript. Escape closes the entries and returns to the day, and on a narrow screen each month splits into two or four rows of days so no day is too small to tap.</li>
+<li>[staff] The guide scripts still write Day by day oldest first, one block a day; the page draws the calendar from those blocks and no longer shows them as a list.</li>
 </ul>
 HTML),
 ]);

@@ -717,6 +717,20 @@ change-chart:
     - core/drupal
     - core/once
 
+# Day by day as a year planner (includes/day-grid.html.twig,
+# Drupal\palefire\DayGrid). Attached by that template. Styles: its own entry
+# (scss/day-grid.scss).
+day-grid:
+  version: 1.0.0
+  css:
+    component:
+      css/day-grid.css: {}
+  js:
+    js/day-grid.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Instagram figures by month, quarter and year (includes/instagram-report.html.twig,
 # Drupal\palefire\InstagramStats). Attached by that template. Styles: its own
 # entry (scss/instagram-report.scss).

@@ -287,7 +287,8 @@ HTML),
 
 $section('Day by day', [
   $text(NULL, <<<'HTML'
-<p>What was done on each working day. File counts include replacements and small text files, and a run counts on the day it started, so an overnight run can appear under the day before.</p>
+<p>What was done on each working day. File counts include replacements and small text files, and a run counts on the day it started, so an overnight run can appear under the day before. Each day with work is shaded by how much was done, newest month first; pick one to read it.</p>
+<p>[day-grid:2026]</p>
 HTML),
   $progress('Share of the LDL downloaded each day', [
     ['Before Oct 29', 0.0, 44.7],

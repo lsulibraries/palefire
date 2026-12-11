@@ -1,0 +1,429 @@
+// Palefire — Day by day as a year planner (includes/day-grid.html.twig,
+// js/day-grid.js, Drupal\palefire\DayGrid). Its own entry point
+// (css/day-grid.css, library palefire/day-grid), so only a guide with the
+// grid loads it.
+//
+// A printed year schedule: day numbers across the top, a month per row,
+// hairline rules, Sundays in a faint gray wash. A day with entries is
+// filled in four steps by how many changes it had, and its count is written
+// in it, so the fill never carries the number alone. Text on the deepest
+// fill keeps 4.5:1 in the reading color's own ink.
+//
+// Each cell carries its month (--m) and day (--d). The days fall into bands
+// of --b columns: one band of 31 on a wide block, two of 16 (the planner's
+// two pages) on a narrower one, four of 8 on a phone, so a day is never
+// under 24px wide (WCAG 2.5.8). round() and mod() place each cell.
+
+@import "variables";
+
+$pf-dg-ease: $pf-swup-ease-in;
+$pf-dg-label: 2.75rem;
+
+.pf-day-grid {
+  --pf-dg-heat: #c4683c; // terracotta, Changes by week's Design
+  --pf-dg-ink: var(--bs-body-color);
+  --pf-dg-muted: var(--pf-guide-muted, var(--bs-secondary-color));
+  --pf-dg-rule: #{$pf-hairline};
+  --pf-dg-page: var(--bs-body-bg);
+  --pf-dg-l1: 16%;
+  --pf-dg-l2: 28%;
+  --pf-dg-l3: 42%;
+  --pf-dg-l4: 58%;
+  --pf-dg-sunday: 5%;
+  margin: 1.5rem 0 0;
+  container: pf-day-grid / inline-size;
+}
+
+// Lighter steps on the dark reading colors, so their light ink keeps 4.5:1.
+html.pf-reading-dark .pf-day-grid {
+  --pf-dg-heat: #d27a4c;
+  --pf-dg-l1: 16%;
+  --pf-dg-l2: 27%;
+  --pf-dg-l3: 38%;
+  --pf-dg-l4: 48%;
+  --pf-dg-sunday: 6%;
+}
+
+.pf-day-grid__title {
+  margin: 0 0 1rem;
+  font: 700 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-dg-ink);
+}
+
+.pf-day-grid__sum {
+  display: block;
+  font-weight: 400;
+  color: var(--pf-dg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-day-grid__plot {
+  --b: 31;
+  display: grid;
+  grid-template-columns: $pf-dg-label repeat(var(--b), minmax(0, 1fr));
+  border-block-start: 1px solid var(--pf-dg-rule);
+}
+
+@container pf-day-grid (max-width: 49.99rem) {
+  .pf-day-grid__plot {
+    --b: 16;
+  }
+
+  .pf-day-grid__month[data-band="1"] {
+    display: flex;
+  }
+}
+
+@container pf-day-grid (max-width: 27.99rem) {
+  .pf-day-grid__plot {
+    --b: 8;
+  }
+
+  .pf-day-grid__month:is([data-band="2"], [data-band="3"]) {
+    display: flex;
+  }
+}
+
+// Every placed piece: its band, then the row in that band and the column.
+.pf-day-grid__num,
+.pf-day-grid__day {
+  --band: round(down, calc((var(--d) - 1) / var(--b)), 1);
+  grid-column: calc(mod(calc(var(--d) - 1), var(--b)) + 2);
+}
+
+.pf-day-grid__num {
+  grid-row: calc(var(--band) * (var(--pf-dg-months) + 1) + 1);
+  // A gap above every band after the first, as between the planner's pages.
+  padding: calc(min(1, var(--band)) * 1.5rem + .375rem) 0 .375rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-dg-ink);
+  border-block-end: 1px solid var(--pf-dg-rule);
+}
+
+.pf-day-grid__month {
+  display: none;
+  grid-column: 1;
+  grid-row: calc(var(--mb) * (var(--pf-dg-months) + 1) + var(--m) + 1);
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: .3rem .375rem .3rem 0;
+  border-block-end: 1px solid var(--pf-dg-rule);
+
+  &[data-band="0"] {
+    display: flex;
+  }
+}
+
+.pf-day-grid__month-name {
+  font: 700 .5625rem/1.2 var(--pf-guide-mono, monospace);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--pf-dg-muted);
+}
+
+.pf-day-grid__year {
+  display: block;
+  font-weight: 400;
+}
+
+.pf-day-grid__month-n {
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--pf-dg-ink);
+}
+
+.pf-day-grid__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-row: calc(var(--band) * (var(--pf-dg-months) + 1) + var(--m) + 1);
+  min-width: 0;
+  min-height: 3rem;
+  padding: .3rem 0 .25rem;
+  overflow: hidden;
+  text-align: center;
+  color: var(--pf-dg-ink);
+  text-decoration: none;
+  border-block-end: 1px solid var(--pf-dg-rule);
+  border-inline-start: 1px solid var(--pf-dg-rule);
+
+  &.is-sunday {
+    background: color-mix(in srgb, var(--pf-dg-ink) var(--pf-dg-sunday), transparent);
+  }
+}
+
+.pf-day-grid__wd {
+  font: 400 .5rem/1 var(--pf-guide-mono, monospace);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--pf-dg-muted);
+}
+
+// A day with entries: a button for its popover.
+.pf-day-grid__day.is-on {
+  --fill: var(--pf-dg-l1);
+  align-items: stretch;
+  margin: 0;
+  font: inherit;
+  border-block-start: 0;
+  border-inline-end: 0;
+  border-radius: 0;
+  appearance: none;
+  background: color-mix(in srgb, var(--pf-dg-heat) var(--fill), transparent);
+  cursor: pointer;
+  transition: background-color $pf-hover-out ease, box-shadow $pf-hover-out ease;
+
+  &[data-level="2"] {
+    --fill: var(--pf-dg-l2);
+  }
+
+  &[data-level="3"] {
+    --fill: var(--pf-dg-l3);
+  }
+
+  &[data-level="4"] {
+    --fill: var(--pf-dg-l4);
+  }
+
+  .pf-day-grid__wd {
+    color: var(--pf-dg-ink);
+  }
+
+  &:hover,
+  &.is-open {
+    box-shadow: inset 0 0 0 1px var(--pf-dg-ink);
+    transition-duration: $pf-hover-in;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-dg-ink);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px var(--pf-dg-page);
+  }
+}
+
+.pf-day-grid__n {
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+// Key: the four fills, from fewer changes to more.
+.pf-day-grid__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  margin: .75rem 0 0;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--pf-dg-muted);
+}
+
+.pf-day-grid__key-words:first-child {
+  margin-inline-end: .25rem;
+}
+
+.pf-day-grid__swatch {
+  width: .875rem;
+  height: .875rem;
+  background: color-mix(in srgb, var(--pf-dg-heat) var(--pf-dg-l1), transparent);
+
+  &[data-level="2"] {
+    background: color-mix(in srgb, var(--pf-dg-heat) var(--pf-dg-l2), transparent);
+  }
+
+  &[data-level="3"] {
+    background: color-mix(in srgb, var(--pf-dg-heat) var(--pf-dg-l3), transparent);
+  }
+
+  &[data-level="4"] {
+    background: color-mix(in srgb, var(--pf-dg-heat) var(--pf-dg-l4), transparent);
+  }
+
+  + .pf-day-grid__key-words {
+    margin-inline-start: .25rem;
+  }
+}
+
+.pf-day-grid__hint {
+  flex-basis: 100%;
+  margin-top: .25rem;
+}
+
+@container pf-day-grid (min-width: 36rem) {
+  .pf-day-grid__hint {
+    flex-basis: auto;
+    margin: 0 0 0 auto;
+  }
+}
+
+// The day's entries: a native popover, centered without JavaScript, beside
+// its day once day-grid.js places it, or a sheet along the bottom of a
+// phone's screen.
+.pf-day-grid__pop {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  height: fit-content;
+  width: min(26rem, calc(100vw - 1.5rem));
+  max-height: min(32rem, calc(100vh - 1.5rem));
+  margin: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--pf-dg-ink);
+  background: var(--pf-dg-page);
+  border: 1px solid var(--pf-dg-rule);
+  box-shadow: 0 1.25rem 3rem -1.5rem rgba(24, 18, 13, .45);
+
+  &:popover-open {
+    display: block;
+  }
+
+  .pf-day-grid.is-placed & {
+    inset: auto;
+    margin: 0;
+  }
+
+  @media (max-width: 35.99rem) {
+    inset: auto 0 0 !important; // Over the placement day-grid.js leaves.
+    width: 100%;
+    margin: 0 !important;
+    max-height: 70vh;
+    border-width: 1px 0 0;
+  }
+}
+
+.pf-day-grid__pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pf-day-grid__pop-date {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+
+  &:focus {
+    outline: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-dg-ink);
+    outline-offset: 2px;
+  }
+}
+
+.pf-day-grid__pop-count {
+  margin: .125rem 0 0;
+  font: 400 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pf-dg-muted);
+}
+
+// A secondary button with words: a 9% plate, no line.
+.pf-day-grid__close {
+  flex: none;
+  min-height: 2.75rem;
+  padding: .5rem .875rem;
+  font: 700 var(--pf-mono-label, .75rem)/1.2 var(--pf-guide-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-dg-ink);
+  background: color-mix(in srgb, var(--pf-dg-ink) 9%, transparent);
+  border: 0;
+  cursor: pointer;
+  transition: background-color $pf-hover-out ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--pf-dg-ink) 16%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-dg-ink);
+    outline-offset: 2px;
+  }
+}
+
+.pf-day-grid__entry {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pf-dg-rule);
+
+  ul {
+    margin: .5rem 0 0;
+    padding-inline-start: 1.1rem;
+  }
+
+  li + li {
+    margin-top: .375rem;
+  }
+
+  p {
+    margin: .5rem 0 0;
+  }
+}
+
+.pf-day-grid__entry-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pf-day-grid__entry-span {
+  display: block;
+  font: 400 var(--pf-mono-label, .75rem)/1.5 var(--pf-guide-mono, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pf-dg-muted);
+}
+
+.pf-day-grid__pop-body {
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // The filled days come in one after another the first time the grid is
+  // seen (day-grid.js holds them in is-waiting until then).
+  .pf-day-grid__day.is-on {
+    transition: background-color .6s ease calc(min(var(--i), 60) * 12ms), box-shadow $pf-hover-out ease;
+  }
+
+  .pf-day-grid.is-waiting .pf-day-grid__day.is-on {
+    background-color: transparent;
+  }
+
+  .pf-day-grid__pop {
+    opacity: 0;
+    transform: translateY(.375rem);
+    transition: opacity .25s ease, transform .4s $pf-dg-ease, overlay .25s allow-discrete, display .25s allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      transform: none;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(.375rem);
+      }
+    }
+  }
+}

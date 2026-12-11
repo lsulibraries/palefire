@@ -143,6 +143,13 @@ Run on production from the theme folder:
   updates `palefire_guide_index_search.php` (Status at a glance plus a Day by
   day entry). The redesign guide stays an overview; detail goes in the
   project guide.
+- Day by day is written oldest first, one dated guide text a day ("Fri Dec
+  11: …" or "Tue Oct 13 to Wed Oct 14: …"), but a section whose first text
+  holds `[day-grid:<year>]` shows it only as a planner calendar, newest month
+  first (`src/DayGrid.php`, `includes/day-grid.html.twig`, library
+  `palefire/day-grid`). `palefire_preprocess_field()` drops the dated blocks
+  from that section; each day's entries print in its own native popover. A
+  heading without that date pattern stays on the page as a normal block.
 - A page saved in the UI after its script ran needs `force=1` on the next run.
 - A content change does not ship with `git pull`. It needs its script run.
 

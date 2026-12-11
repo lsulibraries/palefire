@@ -298,3 +298,12 @@ it) when it is reversed, and say what replaced it.
   dock; below 1280px the sheet gets a fact strip (seats · sound · floor), and
   step 2 lists limiting rules in words above Reserve. Rooms booked by request
   (Lecture Hall) get no dock. **Wait until the location pages are finished.**
+
+## Guides
+
+- **2026-12-11: Day by day is a calendar, not a list.** A guide’s log shows as a
+  planner grid (a row a month, newest first; a column a day), and a day’s
+  entries open in a popover, newest first. The list of dated blocks no
+  longer prints: both at once doubled a page that was already the longest on
+  the site, and every dated heading was an "On this page" link. The scripts
+  keep writing the log oldest first, since Changes by week counts from it.

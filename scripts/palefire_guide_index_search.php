@@ -21,7 +21,8 @@
  * path=<alias> (default /v2/guides/index-search-project).
  *
  * Status changes go in the "Status at a glance" section below, and each working
- * day's work goes in "Day by day" at the end. This page may be published, so
+ * day's work goes in "Day by day" at the end, oldest first; the page shows
+ * it as a calendar ("[day-grid:2026]", Drupal\palefire\DayGrid). This page may be published, so
  * security findings and server details stay out of it.
  */
 declare(strict_types=1);
@@ -263,7 +264,8 @@ HTML),
 
 $section('Day by day', [
   $text(NULL, <<<'HTML'
-<p>What was done on each working day, newest last.</p>
+<p>What was done on each working day, newest first. Each day with work is shaded by how much changed; pick one to read that day’s changes.</p>
+<p>[day-grid:2026]</p>
 HTML),
   $text('Thu Nov 5: First build', <<<'HTML'
 <ul>
@@ -485,6 +487,11 @@ HTML),
   $text('Fri Dec 11: Copy a link to one item', <<<'HTML'
 <ul>
 <li>A catalog result’s location panel ends with Copy link to this item (Share this item on a touch screen). The link is this search, narrowed to the Catalog, naming that record, so it opens on the item with its location showing.</li>
+</ul>
+HTML),
+  $text('Fri Dec 11: Day by day as a calendar', <<<'HTML'
+<ul>
+<li>This log is now a calendar in place of the list of days: a row for each month, newest first, a column for each day, each day with work shaded by how much changed. Pick a day to read its entries.</li>
 </ul>
 HTML),
 ]);

@@ -1,0 +1,93 @@
+{#
+/**
+ * @file
+ * Day by day as a year planner (Drupal\palefire\DayGrid): a row for each
+ * month the log covers, newest first, a column for each day of the month,
+ * as a printed year schedule. It replaces the log's dated blocks, which
+ * the page leaves out; each day's entries are in that day's popover.
+ *
+ * - months: name ("Dec"), number (12), year (beside the first month and
+ *   wherever the year changes, else empty) and days. Each day: day, weekday
+ *   ("Fri"), sunday, and on a day with entries also date ("2026-12-11"),
+ *   label ("Friday, December 11, 2026"), changes (list items that day),
+ *   level (1 to 4, its fill) and entries, newest first: title, span (its
+ *   dates when it ran over several days, else empty) and body (its text).
+ * - working_days, changes, from, to: for the caption.
+ * - uid: unique to the paragraph (the figure's id).
+ *
+ * Each cell carries its month row (--m) and day (--d); day-grid.scss places
+ * it, in one band of 31 days on a wide block, two of 16 on a narrower one
+ * (as the planner's two pages) and four of 8 on a phone. Month labels are
+ * printed once per possible band and hidden where that band does not exist.
+ *
+ * A day with entries is a button for its native popover, so it opens
+ * without JavaScript (centered on the screen); day-grid.js sets it beside
+ * its day and moves focus into it. Empty days are hidden from screen readers.
+ * The popover's date is a paragraph, not an h3, so the guide's "On this
+ * page" (modular-toc.js lists every h3) does not list each day.
+ */
+#}
+{{ attach_library('palefire/day-grid') }}
+<figure class="pf-day-grid" id="{{ uid }}" data-pf-day-grid>
+  <figcaption class="pf-day-grid__title">
+    {{ 'Day by day, as a calendar'|t }}
+    <span class="pf-day-grid__sum">{{ '@days working days and @changes changes, @from to @to'|t({ '@days': working_days, '@changes': changes|number_format, '@from': from, '@to': to }) }}</span>
+  </figcaption>
+  <div class="pf-day-grid__plot" style="--pf-dg-months: {{ months|length }}">
+    {% for d in 1..31 %}
+      <span class="pf-day-grid__num" style="--d: {{ d }}" aria-hidden="true">{{ d }}</span>
+    {% endfor %}
+    {% set n = 0 %}
+    {% for month in months %}
+      {% set m = loop.index %}
+      {% for band in 0..3 %}
+        <span class="pf-day-grid__month" data-band="{{ band }}" style="--m: {{ m }}; --mb: {{ band }}" aria-hidden="true">
+          <span class="pf-day-grid__month-name">{{ month.name }}{% if month.year %} <span class="pf-day-grid__year">{{ month.year }}</span>{% endif %}</span>
+          <span class="pf-day-grid__month-n">{{ month.number }}</span>
+        </span>
+      {% endfor %}
+      {% for cell in month.days %}
+        {% if cell.changes is defined %}
+          {% set n = n + 1 %}
+          {% set count = cell.changes == 1 ? '1 change'|t : '@count changes'|t({ '@count': cell.changes }) %}
+          <button type="button" class="pf-day-grid__day is-on{{ cell.sunday ? ' is-sunday' }}" popovertarget="{{ uid }}-{{ cell.date }}" style="--m: {{ m }}; --d: {{ cell.day }}; --i: {{ n }}" data-level="{{ cell.level }}" aria-label="{{ cell.label }}: {{ count }}">
+            <span class="pf-day-grid__wd" aria-hidden="true">{{ cell.weekday }}</span>
+            <span class="pf-day-grid__n" aria-hidden="true">{{ cell.changes }}</span>
+          </button>
+        {% else %}
+          <span class="pf-day-grid__day{{ cell.sunday ? ' is-sunday' }}" style="--m: {{ m }}; --d: {{ cell.day }}" aria-hidden="true">
+            <span class="pf-day-grid__wd">{{ cell.weekday }}</span>
+          </span>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+  <p class="pf-day-grid__key">
+    <span class="pf-day-grid__key-words">{{ 'Fewer changes'|t }}</span>
+    {% for level in 1..4 %}
+      <span class="pf-day-grid__swatch" data-level="{{ level }}" aria-hidden="true"></span>
+    {% endfor %}
+    <span class="pf-day-grid__key-words">{{ 'More'|t }}</span>
+    <span class="pf-day-grid__hint">{{ 'Pick a day to read what changed.'|t }}</span>
+  </p>
+  {% for month in months %}
+    {% for cell in month.days|filter(cell => cell.changes is defined) %}
+      {% set pop = uid ~ '-' ~ cell.date %}
+      <div class="pf-day-grid__pop" id="{{ pop }}" popover role="dialog" aria-labelledby="{{ pop }}-date">
+        <div class="pf-day-grid__pop-head">
+          <p class="pf-day-grid__pop-date" id="{{ pop }}-date" tabindex="-1">{{ cell.label }}</p>
+          <button type="button" class="pf-day-grid__close" popovertarget="{{ pop }}" popovertargetaction="hide">{{ 'Close'|t }}</button>
+        </div>
+        <p class="pf-day-grid__pop-count">{{ cell.changes == 1 ? '1 change'|t : '@count changes'|t({ '@count': cell.changes }) }}</p>
+        <div class="pf-day-grid__pop-body">
+          {% for entry in cell.entries %}
+            <article class="pf-day-grid__entry">
+              <h4 class="pf-day-grid__entry-title">{{ entry.title }}{% if entry.span %} <span class="pf-day-grid__entry-span">{{ entry.span }}</span>{% endif %}</h4>
+              {{ entry.body }}
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endfor %}
+</figure>
