@@ -107,7 +107,8 @@ parties. They are pulled on the server into Drupal State, or kept in the repo.
 | PageSpeed / lint scores | State `palefire.quality_report` | `scripts/palefire_quality_pull.php` (nightly) |
 | Newsletter figures | State `palefire.newsletter_stats` | `scripts/palefire_newsletter_pull.php` (nightly) |
 | Instagram figures | State `palefire.instagram_stats` | `scripts/palefire_instagram_import.php` (seed), `palefire_instagram_pull.php` (nightly) |
-| /v2/special ledger and cabinet | `data/special-ledger.json` | edited by hand |
+| /v2/special ledger and cabinet figures | `data/special-ledger.json` | edited by hand |
+| /v2/special cabinet photos | Collection photo nodes (`field_cp_*`) | editors, in Drupal; `scripts/palefire_collection_photos_setup.php`, `_import.php`. A drawer with none uses `cabinet.photos` in the ledger file |
 | Faculty fellows | `data/faculty-fellows.json` | edited by hand |
 | Interviews, search showcase | `data/mossville-interviews.json`, `data/search-showcase.json` | build scripts |
 

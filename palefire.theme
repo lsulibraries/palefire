@@ -776,7 +776,7 @@ function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
     if ($variables['oral_history_series']) {
       $ledger_row = _palefire_ledger_data()['rows'][_palefire_ledger_key('/v2/oralhistory')] ?? NULL;
       $chart_cache = CacheableMetadata::createFromRenderArray($variables);
-      $built = is_array($ledger_row['cabinet'] ?? NULL) ? _palefire_cabinet($ledger_row['cabinet'], $chart_cache) : NULL;
+      $built = is_array($ledger_row['cabinet'] ?? NULL) ? _palefire_cabinet($ledger_row['cabinet'], $chart_cache, '/v2/oralhistory') : NULL;
       if (($built['chart']['kind'] ?? '') === 'memory') {
         $variables['oral_history_chart'] = $built['chart'];
         $chart_cache->applyTo($variables);
@@ -4375,6 +4375,63 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
 }
 
 /**
+ * The photos an editor keeps for a Collections cabinet drawer, as the file's
+ * "photos" entries (src, title, caption, focus, source, call, links).
+ *
+ * They are Collection photo nodes (palefire_collection_photos_setup.php),
+ * published ones only, by Order then title. The drawer is the row's path in
+ * data/special-ledger.json. An empty list means the file's own photos are used.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function _palefire_collection_photos(string $row_key, CacheableMetadata $cache): array {
+  $drawers = [
+    '/v2/special/llmvc' => 'llmvc',
+    '/v2/special/bookcollections' => 'books',
+    '/v2/special/universityarchives' => 'ua',
+    '/v2/oralhistory' => 'oh',
+  ];
+  if (!isset($drawers[$row_key]) || !\Drupal::entityTypeManager()->getStorage('node_type')->load('collection_photo')) {
+    return [];
+  }
+  $cache->addCacheTags(['node_list:collection_photo']);
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $ids = $storage->getQuery()->accessCheck(FALSE)
+    ->condition('type', 'collection_photo')->condition('status', 1)
+    ->condition('field_cp_drawer', $drawers[$row_key])
+    ->sort('field_cp_weight')->sort('title')->execute();
+  $photos = [];
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $cache->addCacheableDependency($node);
+    $media = $node->get('field_cp_image')->entity;
+    if (!$media) {
+      continue;
+    }
+    $cache->addCacheableDependency($media);
+    $field = $media->getSource()->getConfiguration()['source_field'] ?? '';
+    $file = $field !== '' && $media->hasField($field) ? $media->get($field)->entity : NULL;
+    if (!$file) {
+      continue;
+    }
+    $links = [];
+    foreach ($node->get('field_cp_links') as $item) {
+      $uri = (string) $item->uri;
+      $links[] = [(string) $item->title, str_starts_with($uri, 'internal:') ? substr($uri, 9) : $uri];
+    }
+    $photos[] = [
+      'src' => $file->getFileUri(),
+      'title' => (string) $node->label(),
+      'caption' => (string) $node->get('field_cp_caption')->value,
+      'focus' => (string) $node->get('field_cp_focus')->value,
+      'source' => (string) $node->get('field_cp_source')->value,
+      'call' => (string) $node->get('field_cp_call')->value,
+      'links' => $links,
+    ];
+  }
+  return $photos;
+}
+
+/**
  * One drawer of the Collections cabinet (Yours to Explore on /v2/special),
  * from a row's "cabinet" in data/special-ledger.json, or NULL when none of
  * its photos can be found.
@@ -4432,7 +4489,10 @@ function _palefire_ledger_programs(ParagraphInterface $paragraph, ?CacheableMeta
  * - link: the main link's words (default "Open the guide"); more: further
  *   links (text, url), a search of the collection.
  */
-function _palefire_cabinet(array $cabinet, CacheableMetadata $cache): ?array {
+function _palefire_cabinet(array $cabinet, CacheableMetadata $cache, string $row_key = ''): ?array {
+  // Collection photo nodes (palefire_collection_photos_setup.php) replace the
+  // file's photos once a drawer has any published; until then the file's stay.
+  $cabinet['photos'] = _palefire_collection_photos($row_key, $cache) ?: ($cabinet['photos'] ?? []);
   static $styles = NULL;
   if ($styles === NULL) {
     $styles = \Drupal::entityTypeManager()->getStorage('image_style')->loadMultiple(['exhibit_640', 'exhibit_1280', 'pf_staff_thumb']);
@@ -5134,7 +5194,7 @@ function palefire_preprocess_paragraph__tile_showcase(array &$variables): void {
     $variables['cabinet'] = (bool) $variables['tiles'];
     foreach ($variables['tiles'] as $i => $tile) {
       $row = $ledger['rows'][_palefire_ledger_key($tile['url'])] ?? NULL;
-      $built = is_array($row['cabinet'] ?? NULL) ? _palefire_cabinet($row['cabinet'], $cache) : NULL;
+      $built = is_array($row['cabinet'] ?? NULL) ? _palefire_cabinet($row['cabinet'], $cache, _palefire_ledger_key($tile['url'])) : NULL;
       $variables['tiles'][$i]['cabinet'] = $built;
       $variables['cabinet'] = $variables['cabinet'] && $built !== NULL;
     }
