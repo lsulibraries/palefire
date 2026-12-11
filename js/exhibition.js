@@ -2398,6 +2398,20 @@
         pageNames.set(item.book, own.map((name, p) => (p === 0 && !pages ? itemName(item.book, 0) : (byOwn ? name : Drupal.t('Page @n', { '@n': p + 1 })))));
       });
       names = items.map((item, i) => (item.book ? pageNames.get(item.book)[item.page] : itemName(item, i)));
+      // Names that open the same way ("One of Horatio Thompson’s gas
+      // stations", "… Esso stations"): the shared words, two or more, left
+      // off, so the strip shows what tells them apart.
+      const words = names.map((name) => name.split(' '));
+      let shared = 0;
+      while (names.length > 1 && words.every((w) => w.length > shared + 1 && w[shared] === words[0][shared])) {
+        shared++;
+      }
+      if (shared >= 2) {
+        names = words.map((w) => { const rest = w.slice(shared).join(' '); return rest.charAt(0).toUpperCase() + rest.slice(1); });
+      }
+      // Pictures that would share a name (one caption for three gas
+      // stations): numbered instead, so each thumbnail can be told apart.
+      names = names.map((name, i) => (names.indexOf(name) !== names.lastIndexOf(name) ? Drupal.t('Picture @n', { '@n': i + 1 }) : name));
       let now = -1;
       let strip = null;
       setShow = (i, from) => {
@@ -2618,6 +2632,17 @@
     clipBio(view, copy);
     stopAudio(view);
     view.body.replaceChildren(...Array.from(copy.childNodes));
+    // The entry's own words under a picture and its label, headed
+    // "Exhibition text" so they read as the entry's, not the picture's (a
+    // set's label changes with each picture; the text stays). Not over a
+    // clip's transcript or a biography card.
+    const lead = view.body.firstElementChild;
+    if ((set || media.links.length) && lead && lead.querySelector('.pf-guide-prose') && !lead.querySelector('.pf-exhibit-audio, .pf-exhibit-card')) {
+      const kicker = document.createElement('h3');
+      kicker.className = 'pf-viewer__kicker';
+      kicker.textContent = Drupal.t('Exhibition text');
+      view.body.prepend(kicker);
+    }
     if (set) {
       const at = Math.max(0, Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).findIndex((el) => el.hasAttribute('aria-current')));
       if (items[at].book) {

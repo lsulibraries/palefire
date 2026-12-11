@@ -210,6 +210,10 @@ it) when it is reversed, and say what replaced it.
 
 ## Exhibitions
 
+- **2026-12-11: "Exhibition text" heads the entry's text in the object view.**
+  Chosen over "Curators' text" (wrong where students or fellows wrote it)
+  and "Panel text" (the viewer's column is already called the panel, and a
+  museum panel is a room's wall text, like the gallery intros).
 - **2026-12-11: one strip, no page turner.** In the object view every page
   of every book is a stop on the strip, with a hairline bracket over a
   book's pages; the "Page 1 of 3" turner under the picture is retired, as

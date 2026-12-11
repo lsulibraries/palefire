@@ -6526,6 +6526,14 @@ $pf-deck-strokes: 15, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90;
   }
 }
 
+// "Exhibition text" over an entry's own words in the object view, under
+// the label's hairline (js/exhibition.js fillObject()): the label's mono
+// voice, a little closer to the text it heads than the body's gap.
+.pf-viewer__kicker {
+  @extend %pf-exhibit-kicker;
+  margin-bottom: -0.5rem;
+}
+
 // A name in the essay that shows its picture (markMentions()): the text's
 // own color over a hairline, the shown one in the accent.
 .pf-exhibit-mention {

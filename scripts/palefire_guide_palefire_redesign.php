@@ -2303,6 +2303,12 @@ HTML),
 <li>[design] A book’s first page is named for the book (“Horticulture for the South”), its other pages by number, and a manuscript’s transcription still follows the page shown.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Exhibition text', <<<'HTML'
+<ul>
+<li>[design] In the picture viewer, the entry’s own words under a picture’s label now have a small heading, Exhibition text, so they read as the entry’s and not the picture’s as the pictures change. It is set like the label’s Source and Call no.</li>
+<li>[fix] Names under the thumbnails leave off the words they all share, so three of Horatio Thompson’s gas stations read Gas stations, Esso stations and Esso stations at night.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
