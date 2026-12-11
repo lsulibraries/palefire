@@ -162,7 +162,11 @@ Run on production from the theme folder:
   so `drush cr` is the whole cache-busting step. Don't bump the versions in
   `palefire.libraries.yml`.
 - `build/` holds Node tools: `copy-assets.js` (vendor JS, icons),
-  `changelog-trim.js` (README keeps the 5 newest entries), drawing generators
+  `changelog-trim.js` (README keeps the 5 newest entries), `safe-pull.js`
+  (pulls into a checkout holding other sessions' uncommitted edits: backs up,
+  merges each overlapping file three ways, keeps both sides only where both
+  added changelog lines or Day by day entries at one spot, checks nothing was
+  lost, then pulls and restores; `--dry-run` changes nothing), drawing generators
   (`recorder-mark.js`, `still-life.js`, `hill-campus-map/`), mockup builders,
   and `preview/` (headless Edge harness; always start Edge through
   `build/preview/edge.js`).

@@ -2221,6 +2221,11 @@ HTML),
 <li>[staff] The guide scripts still write Day by day oldest first, one block a day; the page draws the calendar from those blocks and no longer shows them as a list.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Pulling past other sessions’ work', <<<'HTML'
+<ul>
+<li>[staff] A new tool, build/safe-pull.js, brings the shared working copy up to date when other sessions’ unsaved edits would block it. It keeps every edit from both sides, joins two changelog lines or Day by day entries added at the same place, and stops without changing anything if a merge needs a person to decide.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
