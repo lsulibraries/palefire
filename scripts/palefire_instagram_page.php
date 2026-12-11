@@ -78,6 +78,23 @@ $sections = [
     ],
   ],
   [
+    'title' => 'Insights',
+    // Wide like Month by month. Each dated list item is an event marked on
+    // the timeline (InstagramStats::events()); the first is the one the
+    // comparisons weigh. To add one, add an item: <time datetime="Y-m-d">.
+    'wide' => TRUE,
+    'blocks' => [
+      [NULL, <<<'HTML'
+<p>[instagram-insights]</p>
+<ul>
+<li><time datetime="2026-09-15">Sep 15, 2026</time>: Committee formed</li>
+<li><time datetime="2026-11-22">Nov 22, 2026</time>: The Robert Pattinson post goes viral</li>
+</ul>
+<p>The Nov 22 post reached far past anything the account had posted before. Instagram likely shows @lsulibraries in more feeds since, so the posts after it may owe some of their views to it, and the most viewed post is not always the one that did the most.</p>
+HTML],
+    ],
+  ],
+  [
     'title' => 'About these figures',
     'blocks' => [
       ['What each figure counts', <<<'HTML'

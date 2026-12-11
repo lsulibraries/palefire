@@ -3965,6 +3965,20 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
         ->addCacheTags([InstagramStats::CACHE_TAG])
         ->applyTo($variables);
     }
+    // "[instagram-insights]": the Instagram figures week by week follow, the
+    // block's dated list items (<time datetime>) taken out as the events
+    // marked on them. Guarded like "[instagram]".
+    if (class_exists(InstagramStats::class) && method_exists(InstagramStats::class, 'insights') && isset($item['#text']) && preg_match(InstagramStats::INSIGHTS_MARKER, (string) $item['#text'])) {
+      [$insights_text, $events] = InstagramStats::events(preg_replace(InstagramStats::INSIGHTS_MARKER, '', (string) $item['#text']));
+      $item['#text'] = $insights_text;
+      $variables['instagram_insights'] = [
+        'data' => InstagramStats::insights($events),
+        'uid' => 'pf-igi-' . $variables['paragraph']->id(),
+      ];
+      CacheableMetadata::createFromRenderArray($variables)
+        ->addCacheTags([InstagramStats::CACHE_TAG])
+        ->applyTo($variables);
+    }
     // "[newsletter-stats]": the email newsletter figures follow, redrawn when
     // the nightly pull saves. Guarded, so this file never needs
     // src/NewsletterStats.php deployed with it.

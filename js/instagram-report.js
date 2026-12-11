@@ -764,9 +764,62 @@
     }
   }
 
+  // Insights (includes/instagram-insights.html.twig): the figure switch
+  // redraws the weekly bars, the title and the highest week.
+  function insights(root) {
+    let data;
+    try {
+      data = JSON.parse(root.dataset.pfIgi || '{}');
+    }
+    catch (e) {
+      return;
+    }
+    const metricSwitch = root.querySelector('[data-pf-igi-metrics]');
+    const bars = [...root.querySelectorAll('[data-pf-igi-weeks] > li')];
+    const title = root.querySelector('[data-pf-igi-title]');
+    const peak = root.querySelector('[data-pf-igi-peak]');
+    if (!metricSwitch || !data.weeks || bars.length !== data.weeks.length) {
+      return;
+    }
+    const labels = {};
+    data.metrics.forEach((m) => {
+      labels[m.key] = m.label;
+    });
+    function draw(metric) {
+      let top = 1;
+      let best = null;
+      data.weeks.forEach((w) => {
+        const v = w.values[metric];
+        if (v !== null && v !== undefined && v > top) {
+          top = v;
+          best = w;
+        }
+      });
+      data.weeks.forEach((w, i) => {
+        const v = w.values[metric];
+        const empty = v === null || v === undefined;
+        bars[i].classList.toggle('is-empty', empty);
+        bars[i].classList.toggle('is-partial', !!w.partial[metric]);
+        bars[i].firstElementChild.style.setProperty('--pf-igi-h', empty ? 0 : Math.round(v / top * 10000) / 10000);
+      });
+      title.textContent = labels[metric];
+      if (peak) {
+        peak.textContent = best ? Drupal.t('Highest week: @n, from @day', { '@n': number(best.values[metric]), '@day': best.when }) : '';
+      }
+    }
+    metricSwitch.hidden = false;
+    metricSwitch.querySelectorAll('[data-metric]').forEach((button) => {
+      button.addEventListener('click', () => {
+        metricSwitch.querySelectorAll('[data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        draw(button.dataset.metric);
+      });
+    });
+  }
+
   Drupal.behaviors.pfInstagramReport = {
     attach(context) {
       once('pf-ig', '[data-pf-ig]', context).forEach(report);
+      once('pf-igi', '[data-pf-igi]', context).forEach(insights);
     },
   };
 })(Drupal, once);

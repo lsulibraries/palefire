@@ -46,7 +46,7 @@ $pf-ig-ease: $pf-swup-ease-in;
 // The report opening its page (scripts/palefire_instagram_page.php): its
 // section's heading leaves the screen but stays for the page's contents
 // list and screen readers, so the figures sit right under the page title.
-.pf-section__inner:has(> .pf-guide > .pf-guide-block:first-child > .pf-ig) {
+.pf-section__inner:has(> .pf-guide > .pf-guide-block:first-child > .pf-ig:not(.pf-igi)) {
   padding-top: 1.5rem;
 
   > .pf-section__title {
@@ -1212,4 +1212,284 @@ html.pf-a11y-motion .pf-ig__side-bar {
 html.pf-a11y-motion .pf-ig__dock-bar {
   transform: none;
   transition: none;
+}
+
+// Insights ([instagram-insights], includes/instagram-insights.html.twig) ----
+// The figures week by week, the weeks since the first event in the whole
+// accent and those before in the bars' 65%; each event a numbered line
+// over its week, named beside it when there is room, and listed below.
+
+.pf-igi__figures {
+  @container pf-ig (min-width: 40rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pf-ig__change strong {
+    color: var(--pf-ig-strong);
+  }
+
+  .pf-ig__change a {
+    color: inherit;
+  }
+}
+
+.pf-igi__chart {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+
+  @container pf-ig (min-width: 52rem) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .25rem 2rem;
+    align-items: center;
+
+    > :not(.pf-ig__chart-title, .pf-ig__switch--metrics) {
+      grid-column: 1 / -1;
+    }
+
+    .pf-ig__switch--metrics {
+      justify-content: end;
+    }
+  }
+}
+
+.pf-igi__plot {
+  position: relative;
+  margin-top: .5rem;
+  padding-top: 2.25rem;
+}
+
+.pf-igi__weeks {
+  display: grid;
+  grid-template-columns: repeat(var(--pf-igi-n, 1), minmax(0, 1fr));
+  gap: 0 1px;
+  align-items: end;
+  height: 10rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--pf-ig-rule);
+
+  @container pf-ig (min-width: 40rem) {
+    height: 14rem;
+    gap: 0 2px;
+  }
+}
+
+.pf-igi__week {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.pf-igi__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--pf-ig-bar);
+  border-radius: 1px 1px 0 0;
+  transform: scaleY(var(--pf-igi-h, 0));
+  transform-origin: bottom;
+}
+
+.pf-igi__week.is-after .pf-igi__bar {
+  background: var(--pf-ig-accent);
+}
+
+.pf-igi__week.is-partial .pf-igi__bar {
+  background: repeating-linear-gradient(135deg, var(--pf-ig-bar) 0 2px, transparent 2px 5px);
+  box-shadow: inset 0 0 0 1px var(--pf-ig-bar);
+}
+
+.pf-igi__week.is-after.is-partial .pf-igi__bar {
+  background: repeating-linear-gradient(135deg, var(--pf-ig-accent) 0 2px, transparent 2px 5px);
+  box-shadow: inset 0 0 0 1px var(--pf-ig-accent);
+}
+
+// An event: a line from the top of the plot down over its week, its number
+// at the top, its name beside it from a 48rem report.
+.pf-igi__marks {
+  position: absolute;
+  inset: 0 0 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.pf-igi__mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--pf-igi-i) + .5) / var(--pf-igi-n) * 100%);
+  display: flex;
+  align-items: flex-start;
+  gap: .375rem;
+  border-inline-start: 1px dashed color-mix(in srgb, var(--pf-ig-ink) 55%, transparent);
+
+  &:nth-child(even) {
+    padding-top: 1.125rem;
+  }
+
+  // Past the plot's 60%: the name on the line's left, inside the plot.
+  &.is-late {
+    flex-direction: row-reverse;
+    border-inline-start: 0;
+    border-inline-end: 1px dashed color-mix(in srgb, var(--pf-ig-ink) 55%, transparent);
+    transform: translateX(-100%);
+
+    .pf-igi__mark-no {
+      margin-inline: 0 -.5625rem;
+    }
+
+    .pf-igi__mark-label {
+      padding-inline: .25rem 0;
+    }
+  }
+}
+
+.pf-igi__mark-no {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-start: -.5625rem;
+  font: 700 .6875rem/1 var(--pf-guide-mono, monospace);
+  color: var(--pf-ig-page);
+  background: var(--pf-ig-strong);
+  border-radius: 50%;
+}
+
+.pf-igi__mark-label {
+  display: none;
+  font-size: .8125rem;
+  line-height: 1.125rem;
+  color: var(--pf-ig-ink);
+  white-space: nowrap;
+  background: var(--pf-ig-page);
+  padding-inline-end: .25rem;
+}
+
+// Names beside their lines: right of the line, or left of it past the
+// plot's middle so a late event's name stays inside.
+@container pf-ig (min-width: 48rem) {
+  .pf-igi__mark-label {
+    display: block;
+  }
+}
+
+.pf-igi__axis {
+  position: relative;
+  height: 2.25rem;
+  margin: .25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: absolute;
+    left: calc(var(--pf-igi-i) / var(--pf-igi-n) * 100%);
+    display: grid;
+    padding-inline-start: .25rem;
+    border-inline-start: 1px solid var(--pf-ig-rule);
+    font-size: .75rem;
+    line-height: 1.4;
+    color: var(--pf-ig-muted);
+    white-space: nowrap;
+  }
+}
+
+.pf-igi .pf-ig__swatch {
+  background: var(--pf-ig-accent);
+}
+
+.pf-igi .pf-ig__swatch.pf-igi__swatch--before {
+  margin-inline-end: 0;
+  background: var(--pf-ig-bar);
+}
+
+.pf-igi .pf-ig__swatch--partial {
+  background: repeating-linear-gradient(135deg, var(--pf-ig-bar) 0 2px, transparent 2px 5px);
+}
+
+.pf-igi .pf-ig__key .pf-ig__swatch:not(:first-child) {
+  margin-inline-start: .75rem;
+}
+
+.pf-igi__events {
+  display: grid;
+  gap: .5rem;
+  margin: -1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  .pf-igi__mark-no {
+    margin: 0 .375rem 0 0;
+    vertical-align: .1em;
+  }
+
+  time {
+    font-weight: 600;
+    color: var(--pf-ig-strong);
+  }
+}
+
+// The comparison: narrow enough to fit any column, so no sticky header.
+.pf-igi__compare {
+  .pf-ig__table thead th {
+    position: static;
+    box-shadow: none;
+    border-bottom-color: var(--pf-ig-rule);
+  }
+
+  td {
+    white-space: nowrap;
+  }
+}
+
+.pf-igi__span {
+  display: block;
+  font-weight: 400;
+  font-size: .75rem;
+  color: var(--pf-ig-muted);
+}
+
+.pf-igi__change {
+  display: block;
+  font-size: .75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-igi__bar {
+    transition: transform .6s $pf-ig-ease;
+  }
+}
+
+html.pf-a11y-motion .pf-igi__bar {
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .pf-igi__bar,
+  .pf-igi .pf-ig__swatch {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .pf-igi__week.is-after .pf-igi__bar {
+    background: Highlight;
+  }
+
+  .pf-igi__week.is-partial .pf-igi__bar {
+    background: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 5px);
+  }
+
+  .pf-igi__mark {
+    border-color: CanvasText;
+  }
+
+  .pf-igi__mark-no {
+    color: Canvas;
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
 }

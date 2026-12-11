@@ -1,0 +1,140 @@
+{#
+/**
+ * @file
+ * Instagram insights: the account's figures week by week, with the events
+ * listed in its text block marked on the timeline, and the first event
+ * weighed against the days before it and a year before
+ * (Drupal\palefire\InstagramStats::insights(), js/instagram-report.js).
+ *
+ * Available variables:
+ * - data: InstagramStats::insights(), or NULL before any figures are loaded:
+ *   metrics, metric, weeks, events, compare (or NULL) and posts (or NULL).
+ * - uid: a unique id for the section.
+ *
+ * Shares the report's library and its pf-ig container and colors. Weeks
+ * since the first event take the whole accent. The timeline is drawn for
+ * sight only; its peak, the events and the comparisons are in words.
+ */
+#}
+{{ attach_library('palefire/instagram-report') }}
+{% if data %}
+  {% set metric = data.metric %}
+  {% set top = 1 %}
+  {% set peak = null %}
+  {% for w in data.weeks %}
+    {% if (w.values[metric] ?? 0) > top %}{% set top = w.values[metric] %}{% set peak = w %}{% endif %}
+  {% endfor %}
+  {% set metric_label = '' %}
+  {% for m in data.metrics %}{% if m.key == metric %}{% set metric_label = m.label %}{% endif %}{% endfor %}
+  {% set after = data.events ? data.events|first.week : data.weeks|length %}
+  {% set payload = { weeks: data.weeks, metrics: data.metrics, metric: metric } %}
+  <section class="pf-ig pf-igi" id="{{ uid }}" aria-label="{{ 'Insights'|t }}" data-pf-igi="{{ payload|json_encode }}">
+
+    {% if data.posts %}
+      {% set p = data.posts %}
+      {% set first = data.events|first %}
+      {% set rest = p.views - p.top.views %}
+      <dl class="pf-ig__figures pf-igi__figures">
+        <div class="pf-ig__figure">
+          <dt>{{ 'Post views since @day'|t({ '@day': first.when }) }}</dt>
+          <dd>
+            <span class="pf-ig__number">{{ p.views|number_format }}</span>
+            <span class="pf-ig__change"><strong>{{ (p.views / p.year_views * 100)|round }}%</strong> {{ 'of the views of all @year posts (@views), from @n posts against @m'|t({ '@year': p.year, '@views': p.year_views|number_format, '@n': p.count, '@m': p.year_count }) }}</span>
+          </dd>
+        </div>
+        <div class="pf-ig__figure">
+          <dt>{{ 'Views per post'|t }}</dt>
+          <dd>
+            <span class="pf-ig__number">{{ (p.views / p.count)|round|number_format }}</span>
+            <span class="pf-ig__change"><strong>{{ ((p.views / p.count) / (p.year_views / p.year_count))|round(1) }}×</strong> {{ 'the @year average of @n'|t({ '@year': p.year, '@n': (p.year_views / p.year_count)|round|number_format }) }}</span>
+          </dd>
+        </div>
+        <div class="pf-ig__figure">
+          <dt>{{ 'Without the most viewed post'|t }}</dt>
+          <dd>
+            <span class="pf-ig__number">{{ rest|number_format }}</span>
+            <span class="pf-ig__change"><strong>{{ (rest / p.year_views * 100)|round }}%</strong> {{ 'of @year, from the other @n posts. The most viewed'|t({ '@year': p.year, '@n': p.count - 1 }) }} {% if p.top.url %}<a href="{{ p.top.url }}" target="_blank" rel="noopener">{{ '(@day, @views views)'|t({ '@day': p.top.when, '@views': p.top.views|number_format }) }}<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a>{% else %}{{ '(@day, @views views)'|t({ '@day': p.top.when, '@views': p.top.views|number_format }) }}{% endif %}</span>
+          </dd>
+        </div>
+      </dl>
+    {% endif %}
+
+    <figure class="pf-igi__chart">
+      <figcaption class="pf-ig__chart-title"><span data-pf-igi-title>{{ metric_label }}</span> <span class="pf-ig__chart-by">{{ 'by week'|t }}</span></figcaption>
+      <div class="pf-ig__switch pf-ig__switch--metrics" role="group" aria-label="{{ 'Figure in the timeline'|t }}" data-pf-igi-metrics hidden>
+        {% for m in data.metrics %}
+          <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}</button>
+        {% endfor %}
+      </div>
+      <div class="pf-igi__plot" style="--pf-igi-n: {{ data.weeks|length }}" aria-hidden="true">
+        <ol class="pf-igi__weeks" data-pf-igi-weeks>
+          {% for w in data.weeks %}
+            {% set v = w.values[metric] %}
+            <li class="pf-igi__week{{ loop.index0 >= after ? ' is-after' }}{{ w.partial[metric] ? ' is-partial' }}{{ v is null ? ' is-empty' }}"><span class="pf-igi__bar" style="--pf-igi-h: {{ v is null ? 0 : (v / top)|round(4) }}"></span></li>
+          {% endfor %}
+        </ol>
+        <ol class="pf-igi__marks">
+          {% for e in data.events %}
+            <li class="pf-igi__mark{{ e.week / data.weeks|length > .6 ? ' is-late' }}" style="--pf-igi-i: {{ e.week }}"><span class="pf-igi__mark-no">{{ loop.index }}</span><span class="pf-igi__mark-label">{{ e.label }}</span></li>
+          {% endfor %}
+        </ol>
+        <ol class="pf-igi__axis">
+          {% for w in data.weeks %}
+            {% if w.tick or w.year %}
+              <li style="--pf-igi-i: {{ loop.index0 }}"><span class="pf-igi__tick">{{ w.tick ?: '' }}</span><span class="pf-ig__group">{{ w.year }}</span></li>
+            {% endif %}
+          {% endfor %}
+        </ol>
+      </div>
+      <p class="pf-ig__key">
+        <span class="pf-ig__swatch pf-igi__swatch--before" aria-hidden="true"></span>{{ 'Before @event'|t({ '@event': data.events ? data.events|first.when : '' }) }}
+        <span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Since'|t }}
+        <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the week'|t }}
+        {% if peak %}<span class="pf-ig__hint" data-pf-igi-peak>{{ 'Highest week: @n, from @day'|t({ '@n': peak.values[metric]|number_format, '@day': peak.when }) }}</span>{% endif %}
+      </p>
+    </figure>
+
+    {% if data.events %}
+      <ol class="pf-igi__events">
+        {% for e in data.events %}
+          <li><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ e.day }}">{{ e.when }}</time>: {{ e.label }}</li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    {% if data.compare %}
+      {% set c = data.compare %}
+      <div class="pf-ig__table-wrap pf-igi__compare" tabindex="0" role="region" aria-labelledby="{{ uid }}-compare">
+        <table class="pf-ig__table">
+          <caption id="{{ uid }}-compare" class="pf-ig__table-title">{{ 'A day, on average: since @event (@day, @n days) and before'|t({ '@event': c.event|lower, '@day': c.when, '@n': c.days }) }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'Figure'|t }}</th>
+              <th scope="col">{{ 'Since'|t }}</th>
+              <th scope="col">{{ 'The days before'|t }}<span class="pf-igi__span">{{ c.before }}</span></th>
+              <th scope="col">{{ 'A year before'|t }}<span class="pf-igi__span">{{ c.ago }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in c.rows %}
+              <tr>
+                <th scope="row">{{ r.label }}</th>
+                <td><strong>{{ r.since is null ? '–' : (r.since >= 100 ? r.since|round|number_format : r.since|number_format(1)) }}</strong></td>
+                {% for was in [r.before, r.ago] %}
+                  <td>
+                    {{- was is null ? '–' : (was >= 100 ? was|round|number_format : was|number_format(1)) -}}
+                    {% if was is not null and was > 0 and r.since is not null %}
+                      {% set pct = ((r.since - was) / was * 100)|round %}
+                      <span class="pf-igi__change pf-ig__delta{{ pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '') }}"><span aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs|number_format }}%</span>
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="pf-ig__note">{{ 'Likes, shares and saves count the posts that went out in each span, over each post’s life so far, so newer posts have had less time to gather them. Changes compare a day’s average since with the same span’s.'|t }}</p>
+    {% endif %}
+  </section>
+{% endif %}

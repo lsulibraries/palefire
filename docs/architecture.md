@@ -58,6 +58,7 @@ draws a data-driven block instead of text. The dispatch is in
 | `[research:<part>]` | `ResearchFigures` | `research-figures` |
 | `[quality:scores\|fixes\|checks]` | `QualityReport` | `quality-report` |
 | `[instagram]` | `InstagramStats` | `instagram-report` |
+| `[instagram-insights]` (with dated `<li><time datetime>` events) | `InstagramStats::insights()` | `instagram-insights` |
 | `[newsletter-stats]`, `[newsletter-archive]`, `[newsletter-compare]` | `NewsletterStats`, `NewsletterReview` | `newsletter-*` |
 | `[podcast]` | `PodcastFeed` | `podcast` |
 | `[pr-timeline]` | `PrTimeline` | `pr-timeline` |

@@ -31,6 +31,9 @@
  * - instagram: the text had an "[instagram]" paragraph; the Instagram
  *   figures by month, quarter and year follow it
  *   (includes/instagram-report.html.twig, InstagramStats).
+ * - instagram_insights: the text had an "[instagram-insights]" paragraph;
+ *   the Instagram figures week by week follow it, with the text's dated
+ *   list items as events (includes/instagram-insights.html.twig).
  * - newsletter_stats: the text had a "[newsletter-stats]" paragraph; the
  *   email newsletter figures follow it (includes/newsletter-stats.html.twig,
  *   NewsletterStats).
@@ -98,6 +101,9 @@
   {% endif %}
   {% if instagram %}
     {% include '@palefire/includes/instagram-report.html.twig' with instagram only %}
+  {% endif %}
+  {% if instagram_insights %}
+    {% include '@palefire/includes/instagram-insights.html.twig' with instagram_insights only %}
   {% endif %}
   {% if newsletter_stats %}
     {% include '@palefire/includes/newsletter-stats.html.twig' with newsletter_stats only %}

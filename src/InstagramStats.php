@@ -33,6 +33,19 @@ final class InstagramStats {
 
   public const MARKER = '#<p>\s*\[instagram\]\s*</p>#i';
 
+  /**
+   * A text block's "[instagram-insights]" paragraph: the week-by-week
+   * timeline and the comparisons follow the block (insights()).
+   */
+  public const INSIGHTS_MARKER = '#<p>\s*\[instagram-insights\]\s*</p>#i';
+
+  /**
+   * An event in the same block: a list item holding a <time> with its day,
+   * as "<li><time datetime="2026-09-15">Sep 15, 2026</time>: Committee
+   * formed</li>".
+   */
+  private const EVENT = '#<li[^>]*>((?:(?!</li>).)*?<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"[^>]*>.*?</time>(?:(?!</li>).)*)</li>#is';
+
   public const PROFILE = 'https://www.instagram.com/lsulibraries/';
 
   /**
@@ -266,32 +279,7 @@ final class InstagramStats {
       }
     }
 
-    // title: the chart's name for the figure; post: added up from posts.
-    $metrics = [];
-    foreach (self::METRICS as $key => [$label, $help]) {
-      if (in_array($key, self::HIDDEN, TRUE)) {
-        continue;
-      }
-      $metrics[] = [
-        'key' => $key,
-        'label' => $label,
-        'title' => $label,
-        'help' => $help,
-        'since' => isset($first[$key]) ? self::day($first[$key]) : '',
-        'post' => FALSE,
-      ];
-    }
-    foreach (self::POST_METRICS as $key => [$label, $help]) {
-      $metrics[] = [
-        'key' => $key,
-        'label' => $label,
-        'title' => (string) t('@figure on posts', ['@figure' => $label]),
-        'help' => $help,
-        'since' => isset($first[$key]) ? self::day($first[$key]) : '',
-        'post' => TRUE,
-      ];
-    }
-    usort($metrics, fn (array $a, array $b): int => self::place($a['key']) <=> self::place($b['key']));
+    $metrics = self::metricList($first);
 
     return [
       'metrics' => $metrics,
@@ -408,6 +396,268 @@ final class InstagramStats {
     }
     unset($period);
     return array_values($periods);
+  }
+
+  /**
+   * Takes the events out of a text block's HTML.
+   *
+   * @return array
+   *   The HTML without the events' list items (and any list left empty),
+   *   and the events, oldest first: day (Y-m-d) and label, the item's words
+   *   after its <time>.
+   */
+  public static function events(string $html): array {
+    $events = [];
+    if (preg_match_all(self::EVENT, $html, $matches, PREG_SET_ORDER)) {
+      foreach ($matches as [, $inner, $ymd]) {
+        $words = preg_replace('#<time[^>]*>.*?</time>#is', '', $inner);
+        $label = trim(html_entity_decode(strip_tags((string) $words), ENT_QUOTES | ENT_HTML5), " \t\n\r\0\x0B:–—-");
+        if ($label !== '' && strtotime($ymd)) {
+          $events[] = ['day' => $ymd, 'label' => $label];
+        }
+      }
+      $html = preg_replace(self::EVENT, '', $html);
+      $html = preg_replace('#<ul[^>]*>\s*</ul>#i', '', (string) $html);
+    }
+    usort($events, fn (array $a, array $b): int => $a['day'] <=> $b['day']);
+    return [(string) $html, $events];
+  }
+
+  /**
+   * The week-by-week timeline and the comparisons, or NULL with no figures.
+   *
+   * @param array $events
+   *   From events(), oldest first. The first is the one compared against:
+   *   its days since against as many days before it and the same days a
+   *   year earlier, and its posts' views against the whole year before its
+   *   own.
+   *
+   * @return array|null
+   *   metrics (as view()), metric (the chart's first figure), weeks (oldest
+   *   first: key, the Monday; label; when, the Monday in words; tick, a quarter's first month it holds;
+   *   year, set on a year's first week; values and partial by metric),
+   *   events (day, label, when in words, week: its index), compare (or
+   *   NULL) and posts (or NULL).
+   */
+  public static function insights(array $events, ?array $data = NULL): ?array {
+    $data ??= \Drupal::state()->get(self::STATE);
+    if (!is_array($data) || empty($data['daily'])) {
+      return NULL;
+    }
+    // Every shown figure by day; a post figure under its post's day.
+    $daily = [];
+    $first = [];
+    $last = [];
+    foreach (array_diff(array_keys(self::METRICS), self::HIDDEN) as $key) {
+      $days = $data['daily'][$key] ?? [];
+      if ($days) {
+        ksort($days);
+        $daily[$key] = $days;
+        $first[$key] = (string) array_key_first($days);
+        $last[$key] = (string) array_key_last($days);
+      }
+    }
+    if (!$first) {
+      return NULL;
+    }
+    $start = min($first);
+    $end = max($last);
+    $posts = [];
+    foreach ($data['posts'] ?? [] as $post) {
+      $day = substr((string) ($post['published'] ?? ''), 0, 10);
+      if ($day >= $start && $day <= $end) {
+        $posts[] = $post + ['day' => $day];
+      }
+    }
+    if ($posts) {
+      $posted = min(array_column($posts, 'day'));
+      foreach (array_keys(self::POST_METRICS) as $key) {
+        $daily[$key] = [];
+        foreach ($posts as $post) {
+          $daily[$key][$post['day']] = ($daily[$key][$post['day']] ?? 0) + (int) ($post[$key] ?? 0);
+        }
+        $first[$key] = $posted;
+        $last[$key] = $end;
+      }
+    }
+
+    // A figure's total over days it covers whole, or NULL.
+    $sum = function (string $key, string $from, string $to) use ($daily, $first, $last): ?int {
+      if (!isset($first[$key]) || $first[$key] > $from || $last[$key] < $to) {
+        return NULL;
+      }
+      $total = 0;
+      foreach ($daily[$key] as $day => $count) {
+        if ($day >= $from && $day <= $to) {
+          $total += (int) $count;
+        }
+      }
+      return $total;
+    };
+
+    // Weeks, Monday to Sunday. A figure is partial in a week it starts or
+    // stops inside, and NULL in one it has no days in.
+    $weeks = [];
+    $cursor = new \DateTimeImmutable($start);
+    $cursor = $cursor->modify('-' . ((int) $cursor->format('N') - 1) . ' days');
+    while ($cursor->format('Y-m-d') <= $end) {
+      $monday = $cursor->format('Y-m-d');
+      $sunday = $cursor->modify('+6 days')->format('Y-m-d');
+      $values = [];
+      $partial = [];
+      foreach (array_keys($daily) as $key) {
+        if (!isset($first[$key]) || $first[$key] > $sunday || $last[$key] < $monday) {
+          $values[$key] = NULL;
+          $partial[$key] = FALSE;
+          continue;
+        }
+        $from = max($first[$key], $monday);
+        $to = min($last[$key], $sunday);
+        $total = 0;
+        foreach ($daily[$key] as $day => $count) {
+          if ($day >= $from && $day <= $to) {
+            $total += (int) $count;
+          }
+        }
+        $values[$key] = $total;
+        $partial[$key] = $from > $monday || $to < $sunday;
+      }
+      $tick = '';
+      for ($d = $cursor; $d->format('Y-m-d') <= $sunday; $d = $d->modify('+1 day')) {
+        if ($d->format('j') === '1' && in_array($d->format('n'), ['1', '4', '7', '10'], TRUE)) {
+          $tick = $d->format('M');
+        }
+      }
+      $weeks[] = [
+        'key' => $monday,
+        'label' => (string) t('Week of @day', ['@day' => self::day($monday)]),
+        'when' => self::day($monday),
+        'tick' => $tick,
+        // Under each January's tick only, so a first part-year never crowds it.
+        'year' => $tick === 'Jan' ? $cursor->modify('+6 days')->format('Y') : '',
+        'values' => $values,
+        'partial' => $partial,
+      ];
+      $cursor = $cursor->modify('+7 days');
+    }
+
+    $shown = [];
+    foreach ($events as $event) {
+      if ($event['day'] < $weeks[0]['key'] || $event['day'] > $end) {
+        continue;
+      }
+      $index = 0;
+      foreach ($weeks as $i => $week) {
+        if ($week['key'] <= $event['day']) {
+          $index = $i;
+        }
+      }
+      $shown[] = $event + ['when' => self::day($event['day']), 'week' => $index];
+    }
+
+    // The first event against the days before it and a year before.
+    $compare = NULL;
+    $post_figures = NULL;
+    $event = $shown[0] ?? NULL;
+    if ($event && $event['day'] < $end) {
+      $since = new \DateTimeImmutable($event['day']);
+      $until = new \DateTimeImmutable($end);
+      $days = (int) $since->diff($until)->days + 1;
+      $before_from = $since->modify('-' . $days . ' days')->format('Y-m-d');
+      $before_to = $since->modify('-1 day')->format('Y-m-d');
+      $ago_from = $since->modify('-1 year')->format('Y-m-d');
+      $ago_to = $until->modify('-1 year')->format('Y-m-d');
+      // Each figure up to its own newest day (follows come a day later),
+      // so its windows are as long as its days since.
+      $rows = [];
+      foreach (self::metricList($first) as $metric) {
+        $key = $metric['key'];
+        $to = min($end, $last[$key] ?? $end);
+        $n = $to >= $event['day'] ? (int) $since->diff(new \DateTimeImmutable($to))->days + 1 : 0;
+        $per = fn (?int $total): ?float => $total === NULL || $n === 0 ? NULL : round($total / $n, 1);
+        $rows[] = [
+          'key' => $key,
+          'label' => $metric['label'],
+          'since' => $n ? $per($sum($key, $event['day'], $to)) : NULL,
+          'before' => $n ? $per($sum($key, $since->modify('-' . $n . ' days')->format('Y-m-d'), $before_to)) : NULL,
+          'ago' => $n ? $per($sum($key, $ago_from, (new \DateTimeImmutable($to))->modify('-1 year')->format('Y-m-d'))) : NULL,
+        ];
+      }
+      $compare = [
+        'event' => $event['label'],
+        'when' => $event['when'],
+        'days' => $days,
+        'before' => self::day($before_from) . ' – ' . self::day($before_to),
+        'ago' => self::day($ago_from) . ' – ' . self::day($ago_to),
+        'rows' => $rows,
+      ];
+
+      // Its posts' views against all the posts of the year before its own.
+      $base = (string) ((int) substr($event['day'], 0, 4) - 1);
+      $after = array_values(array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day']));
+      $year_posts = array_values(array_filter($posts, fn (array $p): bool => substr($p['day'], 0, 4) === $base));
+      $views = fn (array $list): int => array_sum(array_map(fn (array $p): int => (int) ($p['views'] ?? 0), $list));
+      if ($after && $year_posts && $views($year_posts) > 0 && ($first['views'] ?? $first[array_key_last($first)]) !== '' && min(array_column($posts, 'day')) <= $base . '-01-01') {
+        usort($after, fn (array $a, array $b): int => (int) ($b['views'] ?? 0) <=> (int) ($a['views'] ?? 0));
+        $top = $after[0];
+        $post_figures = [
+          'year' => $base,
+          'count' => count($after),
+          'views' => $views($after),
+          'year_count' => count($year_posts),
+          'year_views' => $views($year_posts),
+          'top' => [
+            'views' => (int) ($top['views'] ?? 0),
+            'when' => self::day($top['day']),
+            'caption' => mb_strimwidth(trim((string) ($top['caption'] ?? '')), 0, 90, '…'),
+            'url' => (string) ($top['url'] ?? ''),
+          ],
+        ];
+      }
+    }
+
+    return [
+      'metrics' => self::metricList($first),
+      'metric' => isset($first['views']) ? 'views' : self::DEFAULT_METRIC,
+      'weeks' => $weeks,
+      'events' => $shown,
+      'compare' => $compare,
+      'posts' => $post_figures,
+    ];
+  }
+
+  /**
+   * The shown figures, in ORDER: key, label, title (the chart's name for
+   * it), help, since (its first day in words) and post (added up from
+   * posts).
+   */
+  private static function metricList(array $first): array {
+    $metrics = [];
+    foreach (self::METRICS as $key => [$label, $help]) {
+      if (in_array($key, self::HIDDEN, TRUE)) {
+        continue;
+      }
+      $metrics[] = [
+        'key' => $key,
+        'label' => $label,
+        'title' => $label,
+        'help' => $help,
+        'since' => isset($first[$key]) ? self::day($first[$key]) : '',
+        'post' => FALSE,
+      ];
+    }
+    foreach (self::POST_METRICS as $key => [$label, $help]) {
+      $metrics[] = [
+        'key' => $key,
+        'label' => $label,
+        'title' => (string) t('@figure on posts', ['@figure' => $label]),
+        'help' => $help,
+        'since' => isset($first[$key]) ? self::day($first[$key]) : '',
+        'post' => TRUE,
+      ];
+    }
+    usort($metrics, fn (array $a, array $b): int => self::place($a['key']) <=> self::place($b['key']));
+    return $metrics;
   }
 
   /**

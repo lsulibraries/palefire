@@ -345,3 +345,9 @@ it) when it is reversed, and say what replaced it.
   eight columns and fits at 1024 with its sticky header. Hidden figures
   (`InstagramStats::HIDDEN`: profile visits, link clicks) are still kept;
   link clicks came from exports only, so were mostly partial.
+
+- **2026-12-11: Instagram insights weigh events by a day’s average.**
+  The first dated event is set against as many days before it and the same
+  days a year earlier, so spans of any length compare, and the year before
+  shows the season (the fall semester) the days just before cannot. Events
+  are dated list items in the block, not code, so editors add them.

@@ -2139,6 +2139,11 @@ HTML),
 <li>[design] On Instagram Statistics, likes, shares and saves now stand with the other figures: in the big numbers, in the table and in the chart’s switch, after interactions. Profile visits are no longer shown, to make room; they are still kept.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Insights on Instagram Statistics', <<<'HTML'
+<ul>
+<li>[feature] Instagram Statistics has a new Insights section: every figure week by week, with the committee forming on Sep 15 and the Nov 22 viral post marked on the timeline, the views of the posts since Sep 15 against all of 2025’s, and a day’s average since against the days before and the same days a year earlier. It updates each night with the rest of the figures, and a new event is one dated line in the section.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [
