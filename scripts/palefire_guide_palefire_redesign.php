@@ -2171,6 +2171,11 @@ HTML),
 <li>[design] The gallery is wider and the collections’ rows taller, so its photos stay a good size inside the margins; on a wide screen it shows four strands of photos instead of three.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: The photo clicked is the one shown', <<<'HTML'
+<ul>
+<li>[fix] Clicking a photo in the Yours to Explore gallery now opens that photo. It used to open one from another collection, because the collections’ hidden photo layers lay over the one shown and took the click.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

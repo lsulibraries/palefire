@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Combined Search: a Catalog row's location panel has Copy link to this item (Share this item on a touch screen) in its foot, after the copy count. It copies this search narrowed to the Catalog with `record=<title id>`, so whoever opens it lands on that row, marked Linked item with its location open. It reuses the list's Copy link (`shareButton()` now takes the address, labels and class), with the same Link copied swap and announcement.
+
 - **2026-12-11:** Combined Search: a link with `record=<catalog title id>` marks that row as the Linked item (a tag in the highlight color and a 2px stroke drawn down its start), brings it into view and opens its Show location, so an exhibition's Catalog record link lands on the book itself rather than a list. The exhibitions' 284 Catalog record links now carry their record (`source[]=catalog&record=`), each checked against the call number the research recorded (`docs/exhibition-links/_catalog-records.json`); two searches that no longer found anything search by call number instead. The Sugar cover label in the label standard follows Sugar's new cover, so a re-run can't bring the kettle back.
 
 - **2026-12-11:** Exhibition and fellows carousels with an index beside the canvas, from lg: the plate's spotlight is wider and brighter (`radial-gradient(ellipse 24rem 32rem at calc(50% + 5rem) 50%)`, 40% wash out to 40% of its radius, 88% from 82%, was 16rem by 24rem, 50% to 90%) and the picture is blurred 2px instead of 6px. Why: the smaller spotlight made the band look dark and the picture too blurry. Picked from six rendered variations; the list measures 4.6:1 at its lowest (1024px) and 5.8:1 or better at 1440 and 1920px.

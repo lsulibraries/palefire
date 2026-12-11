@@ -437,6 +437,9 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
   opacity: 0;
   transition: opacity 1.1s var(--pf-cabinet-ease);
 
+  // Only the layer shown takes the pointer: the hidden ones lie over it.
+  &:not(.is-on) { pointer-events: none; }
+
   &.is-on { opacity: 1; }
 }
 
