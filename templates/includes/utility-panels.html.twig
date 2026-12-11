@@ -266,6 +266,11 @@
     <div class="pf-panel__header">
       {{ back_button }}
       <h2 class="pf-panel__title" id="pf-panel-ask-title">{{ 'Ask Us'|t }}</h2>
+      {# From lg up (docked): tucks the panel away, chat and all, into a
+         button at the foot of the screen (utility-panels.js initAskMinimize). #}
+      <button type="button" class="pf-panel__minimize" data-pf-panel-minimize>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="visually-hidden">{{ 'Minimize Ask Us'|t }}</span>
+      </button>
       <button type="button" class="pf-panel__close" data-bs-dismiss="offcanvas">
         {{ close_icon }}<span class="visually-hidden">{{ 'Close Ask Us'|t }}</span>
       </button>

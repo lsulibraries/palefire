@@ -781,12 +781,139 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
   html[data-pf-panel="search"] .offcanvas-backdrop.show {
     background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), $pf-panel-backdrop-light);
     opacity: 1;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 
   html.pf-reading-dark[data-pf-panel="search"] .offcanvas-backdrop.show {
     background-color: rgba($pf-black, $pf-panel-backdrop-dark);
+  }
+
+  // The veil under Hours, Accounts and Settings (initVeil): a lighter wash
+  // than Search's, with a blur, over the page but under the header (its
+  // icon stays sharp over the panel it opened), Ask Us and the panels. It never takes the pointer. Settings lifts it while an
+  // option is pointed at (.pf-veil-lifted), so the page shows plainly.
+  .pf-panel-veil {
+    position: fixed;
+    inset: 0;
+    z-index: $zindex-sticky - 1;
+    display: block;
+    pointer-events: none;
+    background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), .2);
+    opacity: 0;
+    visibility: hidden;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+
+  html.pf-reading-dark .pf-panel-veil {
+    background-color: rgba($pf-black, .25);
+  }
+
+  html.pf-veiled .pf-panel-veil {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease, visibility 0s;
+  }
+
+  html.pf-veiled.pf-veil-lifted .pf-panel-veil {
+    opacity: 0;
+    transition-duration: .2s, 0s;
+  }
+
+  // Ask Us: Minimize, beside the ×; and the button it leaves at the foot of
+  // the screen, in the panels' glass and label voice.
+  .pf-panel__minimize {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-inline-start: auto;
+    padding: 0;
+    color: var(--pf-toc-color);
+    background-color: transparent;
+    border: 0;
+    transition: color $pf-hover-out ease;
+
+    svg {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--pf-g-hover, var(--pf-toc-accent));
+      transition-duration: $pf-hover-in;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-toc-accent);
+      outline-offset: -2px;
+    }
+
+    + .pf-panel__close {
+      margin-inline-start: 0;
+    }
+  }
+
+  .pf-ask-pill:not([hidden]) {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: $zindex-offcanvas-backdrop - 1;
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    color: var(--pf-g-panel-text, #1f1e1c);
+    font-family: var(--bs-font-monospace);
+    font-size: .75rem;
+    font-weight: $font-weight-bold;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), .9);
+    border: 1px solid var(--pf-g-rule, #e2ddd1);
+    box-shadow: 0 1rem 2.5rem -1rem rgba($pf-black, .45);
+    -webkit-backdrop-filter: blur(26px);
+    backdrop-filter: blur(26px);
+    transition: color $pf-hover-out ease;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pf-ask-pill-in .32s $pf-swup-ease-in;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--pf-g-hover, var(--pf-g-accent, #{$pf-purple}));
+      transition-duration: $pf-hover-in;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-g-accent, #{$pf-purple});
+      outline-offset: 2px;
+    }
+  }
+
+  html.pf-reading-dark .pf-ask-pill:not([hidden]) {
+    background-color: color-mix(in srgb, color-mix(in srgb, var(--pf-g-bg) 80%, #000) 90%, transparent);
+  }
+
+  .pf-ask-pill__dot {
+    width: .5rem;
+    height: .5rem;
+    background-color: var(--pf-g-accent, #{$pf-purple});
+    border-radius: 50%;
+  }
+
+  @keyframes pf-ask-pill-in {
+    from {
+      opacity: 0;
+      transform: translateY(.5rem);
+    }
   }
 
   // Reduced motion: a fade in place (Search keeps its centering).
@@ -811,6 +938,15 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
   }
 }
 
+// Below lg the panels are drawers: no Minimize, veil or Ask Us button.
+@include media-breakpoint-down(lg) {
+  .pf-panel__minimize,
+  .pf-panel-veil,
+  .pf-ask-pill {
+    display: none;
+  }
+}
+
 // Without blur, or when asked for less transparency / more contrast, the
 // drawer is solid: its page color (a shade darker on the dark swatches).
 // The mobile dock (_dock.scss) does the same in its chrome color, on every
@@ -829,6 +965,12 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
 }
 
 @include pf-solid-chrome {
+  .pf-panel-veil,
+  .pf-ask-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .pf-panel.offcanvas,
   .pf-menu-drawer {
     --bs-offcanvas-bg: rgb(var(--pf-panel-bg-rgb));

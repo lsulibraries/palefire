@@ -13,6 +13,9 @@
  * - Ask Us: docked on the right, not modal, so a chat goes on while the
  *   page is read, scrolled or visited (Swup keeps it); only its × or
  *   Escape closes it. The others open beside it, not over it.
+ * Hours, Accounts and Settings lay a blurred veil over the page (initVeil);
+ * Settings lifts it while its options are pointed at. Ask Us can be
+ * minimized to a button at the foot of the screen (initAskMinimize).
  * Ctrl+K (⌘K) opens Search on pages without the Index's own field.
  *
  * Bootstrap does the opening, closing, focus trap, Escape and backdrop.
@@ -606,7 +609,108 @@
     panelInstance(panel).show(trigger);
   }
 
+  // A veil over the page while Hours, Accounts or Settings is open from lg
+  // up: a light wash and a blur (_utility-panels.scss), under Ask Us, and
+  // never in the way (pointer-events: none), so a click on the page still
+  // lands and closes the panel. Settings lifts it while one of its options
+  // is pointed at or keyboard-focused, so the page shows plainly as the
+  // choice is made.
+  function initVeil() {
+    const veil = document.createElement('div');
+    veil.className = 'pf-panel-veil';
+    veil.setAttribute('aria-hidden', 'true');
+    document.body.append(veil);
+    const veiled = (except) => [...document.querySelectorAll('[data-pf-panel].show')]
+      .some((open) => open !== except && LIGHT.includes(open.dataset.pfPanel));
+    document.addEventListener('show.bs.offcanvas', (event) => {
+      const instance = window.bootstrap && window.bootstrap.Offcanvas.getInstance(event.target);
+      if (LIGHT.includes(event.target.dataset.pfPanel) && instance && instance.pfModeless && !event.defaultPrevented) {
+        ROOT.classList.add('pf-veiled');
+      }
+    });
+    document.addEventListener('hide.bs.offcanvas', (event) => {
+      if (LIGHT.includes(event.target.dataset.pfPanel) && !veiled(event.target)) {
+        ROOT.classList.remove('pf-veiled', 'pf-veil-lifted');
+      }
+    });
+
+    const settings = document.getElementById('pf-panel-settings');
+    if (!settings) {
+      return;
+    }
+    let hovered = false;
+    let focused = false;
+    const lift = () => ROOT.classList.toggle('pf-veil-lifted', hovered || focused);
+    settings.addEventListener('pointerover', (event) => {
+      hovered = !!event.target.closest('.pf-settings__group');
+      lift();
+    });
+    settings.addEventListener('pointerleave', () => {
+      hovered = false;
+      lift();
+    });
+    settings.addEventListener('focusin', (event) => {
+      focused = !!event.target.closest('.pf-settings__group') && event.target.matches(':focus-visible');
+      lift();
+    });
+    settings.addEventListener('focusout', (event) => {
+      if (!settings.contains(event.relatedTarget)) {
+        focused = false;
+        lift();
+      }
+    });
+  }
+
+  // Ask Us from lg up: Minimize tucks the docked panel away (its chat stays
+  // loaded) into a button at the foot of the screen, which opens it again.
+  function initAskMinimize() {
+    const panel = document.getElementById('pf-panel-ask');
+    const minimize = panel && panel.querySelector('[data-pf-panel-minimize]');
+    if (!minimize) {
+      return;
+    }
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'pf-ask-pill';
+    pill.hidden = true;
+    const dot = document.createElement('span');
+    dot.className = 'pf-ask-pill__dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = Drupal.t('Ask Us');
+    const more = document.createElement('span');
+    more.className = 'visually-hidden';
+    more.textContent = Drupal.t(', minimized. Open it again.');
+    pill.append(dot, label, more);
+    document.body.append(pill);
+
+    minimize.addEventListener('click', () => {
+      pill.hidden = false;
+      // Focus first, so the panel's own close doesn't send it to the icon.
+      pill.focus({ preventScroll: true });
+      panelInstance(panel).hide();
+    });
+    pill.addEventListener('click', () => {
+      const trigger = document.querySelector('.pf-utility-nav [data-pf-panel-trigger="ask"]');
+      pill.hidden = true;
+      if (trigger && WIDE.matches && window.bootstrap) {
+        openWide(panel, trigger);
+      }
+    });
+    panel.addEventListener('show.bs.offcanvas', () => {
+      pill.hidden = true;
+    });
+    WIDE.addEventListener('change', () => {
+      if (!WIDE.matches) {
+        pill.hidden = true;
+      }
+    });
+  }
+
   function initWide() {
+    initVeil();
+    initAskMinimize();
+
     // On window, capturing: before Bootstrap's own handler, which listens
     // on document in the capture phase.
     window.addEventListener('click', (event) => {

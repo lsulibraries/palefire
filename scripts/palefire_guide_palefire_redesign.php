@@ -2191,6 +2191,13 @@ HTML),
 <li>[feature] Ctrl K opens Search from any page but Combined Search, which keeps the keys for its own field.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A softer page behind the panels, and Ask Us tucks away', <<<'HTML'
+<ul>
+<li>[design] The page behind Search is more blurred. Hours, Accounts and Settings now soften the page behind them too, while the header stays sharp; a click on the page still closes them.</li>
+<li>[design] In Settings, pointing at a text size, a color or a reading option clears the page behind for a moment, so the change can be seen plainly before choosing.</li>
+<li>[feature] Ask Us has a Minimize button beside its close button. The panel tucks into an Ask Us button at the bottom right of the screen, and the chat is still there when it opens again.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
