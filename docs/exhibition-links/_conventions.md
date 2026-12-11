@@ -38,8 +38,14 @@ Rotterdam, A. Leers, 1665. [Rare F2001 R62 c.2]
    (`/islandora/search/…`) only when there is no single record, and the
    table marks it **search**.
 2. **Catalog record**: the LSU catalog record, linked through Combined
-   Search (`/v2/search?q=<title or call number>`), never a vendor address
-   (the catalog is moving to Alma). Check that the item comes up first.
+   Search, never a vendor address (the catalog is moving to Alma):
+   `/v2/search?q=<title or call number>&source%5B0%5D=catalog&record=<id>`.
+   The id is the catalog title's number (the `SD_LSU:` number in its record
+   address, `data-pf-index-holdings` on its row); with it Combined Search
+   marks that row as the Linked item, scrolls to it and opens its location
+   (`js/index-search.js`). The search must still bring it up on the first
+   page. `_catalog-records.json` holds the id found for each search, checked
+   against the call number the research recorded.
    Use it for a book, printed item or a collection without a digitized
    copy.
 3. **Finding aid**: the collection’s finding aid, for a manuscript item

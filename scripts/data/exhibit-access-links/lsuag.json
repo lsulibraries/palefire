@@ -36,7 +36,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=S544.3%20.L7%20M33"
+          "url": "/v2/search?q=S544.3%20.L7%20M33&source%5B0%5D=catalog&record=2265648"
         }
       ]
     },

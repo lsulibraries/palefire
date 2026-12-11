@@ -2136,6 +2136,12 @@ HTML),
 <li>[design] The spotlight on an exhibition’s cover, where a list stands beside it, is wider and brighter, and the picture behind the band is only lightly softened, so the band no longer looks dark or blurry. The list keeps its contrast.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Catalog links that land on the item', <<<'HTML'
+<ul>
+<li>[feature] A Catalog record link from an exhibition now opens Combined Search on that very book or collection: it is marked Linked item, scrolled into view and its location opened, instead of leaving the reader to find it in a list.</li>
+<li>[content] All 284 Catalog record links in the exhibitions now name their record, each checked against the call number found when the links were researched; two that had stopped finding anything now search by call number.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

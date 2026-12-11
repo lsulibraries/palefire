@@ -477,6 +477,11 @@ HTML),
 <li>See all Special Collections guides opens the guides site’s search within that group.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A link to one record', <<<'HTML'
+<ul>
+<li>A link can now point at one Catalog record within a search: with record= and the title’s number, that row is marked Linked item, brought into view and its location opened. The exhibitions’ Catalog record links use it, so a reader lands on the book itself.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

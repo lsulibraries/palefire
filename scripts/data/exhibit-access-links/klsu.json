@@ -62,7 +62,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO"
+          "url": "/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO&source%5B0%5D=catalog&record=935671"
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO"
+          "url": "/v2/search?q=Colbert%20History%20of%20Radio%20Station%20WJBO&source%5B0%5D=catalog&record=935671"
         }
       ]
     },

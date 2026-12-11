@@ -9,7 +9,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Litera%20Pythagorae"
+          "url": "/v2/search?q=Litera%20Pythagorae&source%5B0%5D=catalog&record=52687"
         }
       ]
     },
@@ -21,7 +21,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Iamblichus%20De%20mysteriis"
+          "url": "/v2/search?q=Iamblichus%20De%20mysteriis&source%5B0%5D=catalog&record=1109285"
         }
       ]
     },
@@ -33,7 +33,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Sylva%20sylvarum%201651"
+          "url": "/v2/search?q=Sylva%20sylvarum%201651&source%5B0%5D=catalog&record=1080092"
         }
       ]
     },
@@ -45,7 +45,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Sylva%20sylvarum%201651"
+          "url": "/v2/search?q=Sylva%20sylvarum%201651&source%5B0%5D=catalog&record=1080092"
         }
       ]
     },
@@ -57,7 +57,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=George%20De%20Forest%20collection"
+          "url": "/v2/search?q=George%20De%20Forest%20collection&source%5B0%5D=catalog&record=2741358"
         }
       ]
     },
@@ -69,7 +69,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Phytognomonica"
+          "url": "/v2/search?q=Phytognomonica&source%5B0%5D=catalog&record=1081225"
         }
       ]
     },
@@ -81,7 +81,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Specula%20physico-mathematico-historica"
+          "url": "/v2/search?q=Specula%20physico-mathematico-historica&source%5B0%5D=catalog&record=111052"
         }
       ]
     },
@@ -93,7 +93,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Bibliotheque%20des%20philosophes%20chymiques"
+          "url": "/v2/search?q=Bibliotheque%20des%20philosophes%20chymiques&source%5B0%5D=catalog&record=10202"
         }
       ]
     },
@@ -105,7 +105,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Bibliotheque%20des%20philosophes%20chymiques"
+          "url": "/v2/search?q=Bibliotheque%20des%20philosophes%20chymiques&source%5B0%5D=catalog&record=10202"
         }
       ]
     },
@@ -117,7 +117,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=QC161%20.B79"
+          "url": "/v2/search?q=QC161%20.B79&source%5B0%5D=catalog&record=1278396"
         }
       ]
     },
@@ -129,7 +129,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Alchemy%20and%20the%20occult%20Macphail"
+          "url": "/v2/search?q=Alchemy%20and%20the%20occult%20Macphail&source%5B0%5D=catalog&record=1398987"
         }
       ]
     },
@@ -141,7 +141,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=BF1601%20.D3%201840"
+          "url": "/v2/search?q=BF1601%20.D3%201840&source%5B0%5D=catalog&record=1215592"
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Sadducismus%20triumphatus"
+          "url": "/v2/search?q=Sadducismus%20triumphatus&source%5B0%5D=catalog&record=1215432"
         }
       ]
     },
@@ -165,7 +165,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=BF1812%20.E6%20L7"
+          "url": "/v2/search?q=BF1812%20.E6%20L7&source%5B0%5D=catalog&record=3292621"
         }
       ]
     },
@@ -177,7 +177,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Manilius%20Astronomicon%20Scaliger"
+          "url": "/v2/search?q=Manilius%20Astronomicon%20Scaliger&source%5B0%5D=catalog&record=693942"
         }
       ]
     },
@@ -189,7 +189,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Manilius%20Astronomicon%20Scaliger"
+          "url": "/v2/search?q=Manilius%20Astronomicon%20Scaliger&source%5B0%5D=catalog&record=693942"
         }
       ]
     },
@@ -201,7 +201,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Physique%20occulte%20baguette%20divinatoire"
+          "url": "/v2/search?q=Physique%20occulte%20baguette%20divinatoire&source%5B0%5D=catalog&record=1859603"
         }
       ]
     },
@@ -213,7 +213,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Curiosa%20y%20oculta%20filosofia"
+          "url": "/v2/search?q=Curiosa%20y%20oculta%20filosofia&source%5B0%5D=catalog&record=1081278"
         }
       ]
     },
@@ -225,7 +225,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Curiosa%20y%20oculta%20filosofia"
+          "url": "/v2/search?q=Curiosa%20y%20oculta%20filosofia&source%5B0%5D=catalog&record=1081278"
         }
       ]
     },
@@ -237,7 +237,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Specula%20physico-mathematico-historica"
+          "url": "/v2/search?q=Specula%20physico-mathematico-historica&source%5B0%5D=catalog&record=111052"
         }
       ]
     },
@@ -249,7 +249,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=QL41%20.G37"
+          "url": "/v2/search?q=QL41%20.G37&source%5B0%5D=catalog&record=1459539"
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Des%20monstres%20des%20prodiges%20des%20voyages"
+          "url": "/v2/search?q=Des%20monstres%20des%20prodiges%20des%20voyages&source%5B0%5D=catalog&record=1547085"
         }
       ]
     },
@@ -273,7 +273,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Des%20monstres%20des%20prodiges%20des%20voyages"
+          "url": "/v2/search?q=Des%20monstres%20des%20prodiges%20des%20voyages&source%5B0%5D=catalog&record=1547085"
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Beschrijving%20van%20de%20natuur%20der%20viervoetige%20dieren"
+          "url": "/v2/search?q=Beschrijving%20van%20de%20natuur%20der%20viervoetige%20dieren&source%5B0%5D=catalog&record=7993331"
         }
       ]
     },
@@ -297,7 +297,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Encyclopedic%20outline%20of%20masonic%20hermetic"
+          "url": "/v2/search?q=Encyclopedic%20outline%20of%20masonic%20hermetic&source%5B0%5D=catalog&record=2246543"
         }
       ]
     },
@@ -309,7 +309,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Lust-%20und%20Stats-Garten"
+          "url": "/v2/search?q=Lust-%20und%20Stats-Garten&source%5B0%5D=catalog&record=1122566"
         }
       ]
     }

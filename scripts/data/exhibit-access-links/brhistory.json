@@ -122,7 +122,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=%22F379%20.B33%20B36%22"
+          "url": "/v2/search?q=%22F379%20.B33%20B36%22&source%5B0%5D=catalog&record=437480"
         }
       ]
     },

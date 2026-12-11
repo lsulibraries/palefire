@@ -3896,6 +3896,56 @@ html.pf-index-docked {
   line-height: 1.5;
 }
 
+// The linked item (record=, js/index-search.js): a tag in the highlight
+// color, a 2px stroke drawn down its start and the faintest wash, so the
+// row an exhibition's link meant is found at a glance. Its location opens.
+.pf-index-row.is-sought {
+  position: relative;
+  padding-inline-start: 1rem;
+  scroll-margin-top: 8rem;
+  background: linear-gradient(to right, color-mix(in srgb, var(--pf-index-fg) 4%, transparent), transparent 70%);
+
+  &::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--pf-index-highlight);
+    content: "";
+    transform-origin: top;
+    animation: pf-index-sought .7s cubic-bezier(.2, .7, .2, 1) .2s both;
+  }
+}
+
+[dir="rtl"] .pf-index-row.is-sought {
+  background: linear-gradient(to left, color-mix(in srgb, var(--pf-index-fg) 4%, transparent), transparent 70%);
+}
+
+@keyframes pf-index-sought {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-index-row.is-sought::before {
+    animation: none;
+  }
+}
+
+.pf-a11y-motion .pf-index-row.is-sought::before {
+  animation: none;
+}
+
+.pf-index-row__sought {
+  padding: .1em .45em;
+  border: 1px solid currentColor;
+  color: var(--pf-index-highlight);
+  font-family: var(--pf-guide-mono, var(--pf-landing-label));
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
 // The highlight color and a lock, so it's told apart without the color. Once the
 // proxy knows this browser, a quieter tick and Signed in (js/index-search.js).
 .pf-index-row__login {

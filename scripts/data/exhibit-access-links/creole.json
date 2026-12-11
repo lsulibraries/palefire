@@ -8,7 +8,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS%201244%20G6%201899"
+          "url": "/v2/search?q=PS%201244%20G6%201899&source%5B0%5D=catalog&record=98545"
         }
       ]
     },
@@ -19,7 +19,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20379%20N543%20G76"
+          "url": "/v2/search?q=F%20379%20N543%20G76&source%5B0%5D=catalog&record=454494"
         }
       ]
     },
@@ -30,7 +30,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=%22M1%20.M86%22"
+          "url": "/v2/search?q=%22M1%20.M86%22&source%5B0%5D=catalog&record=53410"
         }
       ]
     },
@@ -41,7 +41,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20380%20C9%20P63"
+          "url": "/v2/search?q=F%20380%20C9%20P63&source%5B0%5D=catalog&record=437386"
         }
       ]
     },
@@ -52,7 +52,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20369%20F74%201904a"
+          "url": "/v2/search?q=F%20369%20F74%201904a&source%5B0%5D=catalog&record=1942343"
         }
       ]
     },
@@ -63,7 +63,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20375%20L868"
+          "url": "/v2/search?q=F%20375%20L868&source%5B0%5D=catalog&record=437419"
         }
       ]
     },
@@ -74,7 +74,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20369%20F74%201904a"
+          "url": "/v2/search?q=F%20369%20F74%201904a&source%5B0%5D=catalog&record=1942343"
         }
       ]
     },
@@ -85,7 +85,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Facsimile%20collection"
+          "url": "/v2/search?q=Facsimile%20collection&source%5B0%5D=catalog&record=2735800"
         }
       ]
     },
@@ -96,7 +96,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=%22M1%20.M86%22"
+          "url": "/v2/search?q=%22M1%20.M86%22&source%5B0%5D=catalog&record=53410"
         }
       ]
     },
@@ -107,7 +107,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20L87%20F3"
+          "url": "/v2/search?q=PQ%203939%20L87%20F3&source%5B0%5D=catalog&record=59992"
         }
       ]
     },
@@ -129,7 +129,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=George%20Fran%C3%A7ois%20Mugnier%20stereographs%20and%20photographs"
+          "url": "/v2/search?q=George%20Fran%C3%A7ois%20Mugnier%20stereographs%20and%20photographs&source%5B0%5D=catalog&record=1255181"
         },
         {
           "kind": "findingaid",
@@ -178,7 +178,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=AY%2072%20N4%20A54"
+          "url": "/v2/search?q=AY%2072%20N4%20A54&source%5B0%5D=catalog&record=69808"
         }
       ]
     },
@@ -189,7 +189,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20379%20N5%20C7"
+          "url": "/v2/search?q=F%20379%20N5%20C7&source%5B0%5D=catalog&record=514159"
         }
       ]
     },
@@ -200,7 +200,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20369%20F74%201904a"
+          "url": "/v2/search?q=F%20369%20F74%201904a&source%5B0%5D=catalog&record=1942343"
         }
       ]
     },
@@ -211,7 +211,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%202203%20C47%20F7"
+          "url": "/v2/search?q=PQ%202203%20C47%20F7&source%5B0%5D=catalog&record=81606"
         }
       ]
     },
@@ -222,7 +222,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20369%20F74%201904a"
+          "url": "/v2/search?q=F%20369%20F74%201904a&source%5B0%5D=catalog&record=1942343"
         }
       ]
     },
@@ -233,7 +233,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=E%20355.6%20M37"
+          "url": "/v2/search?q=E%20355.6%20M37&source%5B0%5D=catalog&record=412382"
         }
       ]
     },
@@ -244,7 +244,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20L87%20M3"
+          "url": "/v2/search?q=PQ%203939%20L87%20M3&source%5B0%5D=catalog&record=59698"
         }
       ]
     },
@@ -255,7 +255,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20369%20F74%201904a"
+          "url": "/v2/search?q=F%20369%20F74%201904a&source%5B0%5D=catalog&record=1942343"
         }
       ]
     },
@@ -266,7 +266,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=E%20356%20N5%20S2"
+          "url": "/v2/search?q=E%20356%20N5%20S2&source%5B0%5D=catalog&record=417340"
         }
       ]
     },
@@ -277,7 +277,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS%201244%20G7%20R6"
+          "url": "/v2/search?q=PS%201244%20G7%20R6&source%5B0%5D=catalog&record=982652"
         }
       ]
     },
@@ -288,7 +288,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=George%20Washington%20Cable%20miscellany"
+          "url": "/v2/search?q=George%20Washington%20Cable%20miscellany&source%5B0%5D=catalog&record=2651712"
         }
       ]
     },
@@ -299,7 +299,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Titcomb%20papers%20and%20picture%20collection"
+          "url": "/v2/search?q=Titcomb%20papers%20and%20picture%20collection&source%5B0%5D=catalog&record=1254694"
         }
       ]
     },
@@ -310,7 +310,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS1917%20.C5%20LARA"
+          "url": "/v2/search?q=PS1917%20.C5%20LARA&source%5B0%5D=catalog&record=983317"
         }
       ]
     },
@@ -321,7 +321,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS%201244%20G6%201880"
+          "url": "/v2/search?q=PS%201244%20G6%201880&source%5B0%5D=catalog&record=1955622"
         }
       ]
     },
@@ -332,7 +332,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS1244%20.O6%20LARA"
+          "url": "/v2/search?q=PS1244%20.O6%20LARA&source%5B0%5D=catalog&record=982655"
         }
       ]
     },
@@ -343,7 +343,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20R62%20M4"
+          "url": "/v2/search?q=PQ%203939%20R62%20M4&source%5B0%5D=catalog&record=91062"
         }
       ]
     },
@@ -354,7 +354,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20R6%20A65"
+          "url": "/v2/search?q=PQ%203939%20R6%20A65&source%5B0%5D=catalog&record=173841"
         }
       ]
     },
@@ -365,7 +365,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=M%2020%20G687%20M5"
+          "url": "/v2/search?q=M%2020%20G687%20M5&source%5B0%5D=catalog&record=85004"
         }
       ]
     },
@@ -376,7 +376,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20380%20C9%20D47"
+          "url": "/v2/search?q=F%20380%20C9%20D47&source%5B0%5D=catalog&record=515411"
         }
       ]
     },
@@ -387,7 +387,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PR%204161%20B2%20O3"
+          "url": "/v2/search?q=PR%204161%20B2%20O3&source%5B0%5D=catalog&record=52321"
         }
       ]
     },
@@ -398,7 +398,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20S3%20R5"
+          "url": "/v2/search?q=PQ%203939%20S3%20R5&source%5B0%5D=catalog&record=61894"
         }
       ]
     },
@@ -409,7 +409,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Crescent%20City%20illustrated%20prospectus"
+          "url": "/v2/search?q=Crescent%20City%20illustrated%20prospectus&source%5B0%5D=catalog&record=1199358"
         }
       ]
     },
@@ -420,7 +420,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Hart-Bonnecaze-Duncan%20family%20papers"
+          "url": "/v2/search?q=Hart-Bonnecaze-Duncan%20family%20papers&source%5B0%5D=catalog&record=1171556"
         },
         {
           "kind": "findingaid",
@@ -436,7 +436,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Pecquet%20du%20Bellet%20de%20Verton%20and%20Kariouk%20family%20papers"
+          "url": "/v2/search?q=Pecquet%20du%20Bellet%20de%20Verton%20and%20Kariouk%20family%20papers&source%5B0%5D=catalog&record=1619725"
         },
         {
           "kind": "findingaid",
@@ -452,7 +452,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Pecquet%20du%20Bellet%20de%20Verton%20and%20Kariouk%20family%20papers"
+          "url": "/v2/search?q=Pecquet%20du%20Bellet%20de%20Verton%20and%20Kariouk%20family%20papers&source%5B0%5D=catalog&record=1619725"
         },
         {
           "kind": "findingaid",
@@ -468,7 +468,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20M5%20A6"
+          "url": "/v2/search?q=PQ%203939%20M5%20A6&source%5B0%5D=catalog&record=63986"
         }
       ]
     },
@@ -479,7 +479,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20M5%20A6"
+          "url": "/v2/search?q=PQ%203939%20M5%20A6&source%5B0%5D=catalog&record=63986"
         }
       ]
     },
@@ -490,7 +490,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20369%20F74%201904a"
+          "url": "/v2/search?q=F%20369%20F74%201904a&source%5B0%5D=catalog&record=1942343"
         }
       ]
     },
@@ -501,7 +501,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20T4%20V5"
+          "url": "/v2/search?q=PQ%203939%20T4%20V5&source%5B0%5D=catalog&record=81302"
         }
       ]
     },
@@ -512,7 +512,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20M5%20H3"
+          "url": "/v2/search?q=PQ%203939%20M5%20H3&source%5B0%5D=catalog&record=169152"
         }
       ]
     },
@@ -523,7 +523,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Adrien%20Rouquette%20papers"
+          "url": "/v2/search?q=Adrien%20Rouquette%20papers&source%5B0%5D=catalog&record=3353497"
         },
         {
           "kind": "findingaid",
@@ -539,7 +539,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=N%206435%20N65%20F75"
+          "url": "/v2/search?q=N%206435%20N65%20F75&source%5B0%5D=catalog&record=75996"
         }
       ]
     },
@@ -550,7 +550,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Titcomb%20papers%20and%20picture%20collection"
+          "url": "/v2/search?q=Titcomb%20papers%20and%20picture%20collection&source%5B0%5D=catalog&record=1254694"
         }
       ]
     },
@@ -561,7 +561,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20R6%20E53"
+          "url": "/v2/search?q=PQ%203939%20R6%20E53&source%5B0%5D=catalog&record=102544"
         }
       ]
     },
@@ -572,7 +572,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20R6%20E53"
+          "url": "/v2/search?q=PQ%203939%20R6%20E53&source%5B0%5D=catalog&record=102544"
         }
       ]
     },
@@ -583,7 +583,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Emmanuel%20Chol%20papers"
+          "url": "/v2/search?q=Emmanuel%20Chol%20papers&source%5B0%5D=catalog&record=2653581"
         },
         {
           "kind": "findingaid",
@@ -599,7 +599,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%202203%20C47%20C6"
+          "url": "/v2/search?q=PQ%202203%20C47%20C6&source%5B0%5D=catalog&record=81605"
         }
       ]
     },
@@ -610,7 +610,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Crescent%20City%20illustrated%20prospectus"
+          "url": "/v2/search?q=Crescent%20City%20illustrated%20prospectus&source%5B0%5D=catalog&record=1199358"
         }
       ]
     },
@@ -621,7 +621,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -637,7 +637,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Henry%20Vignaud%20papers"
+          "url": "/v2/search?q=Henry%20Vignaud%20papers&source%5B0%5D=catalog&record=2787090"
         },
         {
           "kind": "findingaid",
@@ -653,7 +653,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20380%20C9%20D47"
+          "url": "/v2/search?q=F%20380%20C9%20D47&source%5B0%5D=catalog&record=515411"
         }
       ]
     },
@@ -664,7 +664,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=QK%20481%20S24"
+          "url": "/v2/search?q=QK%20481%20S24&source%5B0%5D=catalog&record=600413"
         }
       ]
     },
@@ -675,7 +675,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -691,7 +691,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20B27%20D4"
+          "url": "/v2/search?q=PQ%203939%20B27%20D4&source%5B0%5D=catalog&record=60501"
         }
       ]
     },
@@ -702,7 +702,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -718,7 +718,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -734,7 +734,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -750,7 +750,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS%201244%20S8%201889"
+          "url": "/v2/search?q=PS%201244%20S8%201889&source%5B0%5D=catalog&record=1932722"
         }
       ]
     },
@@ -794,7 +794,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20D35%20Q3"
+          "url": "/v2/search?q=PQ%203939%20D35%20Q3&source%5B0%5D=catalog&record=60994"
         }
       ]
     },
@@ -827,7 +827,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=M%2020%20G687%20M5"
+          "url": "/v2/search?q=M%2020%20G687%20M5&source%5B0%5D=catalog&record=85004"
         }
       ]
     },
@@ -838,7 +838,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=M%2020%20G687%20M5"
+          "url": "/v2/search?q=M%2020%20G687%20M5&source%5B0%5D=catalog&record=85004"
         }
       ]
     },
@@ -849,7 +849,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=M%2020%20G687%20M5"
+          "url": "/v2/search?q=M%2020%20G687%20M5&source%5B0%5D=catalog&record=85004"
         }
       ]
     },
@@ -860,7 +860,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Creole%20songs%20from%20New%20Orleans%20in%20the%20negro%20dialect"
+          "url": "/v2/search?q=Creole%20songs%20from%20New%20Orleans%20in%20the%20negro%20dialect&source%5B0%5D=catalog&record=4020337"
         }
       ]
     },
@@ -871,7 +871,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=%22M1%20.M86%22"
+          "url": "/v2/search?q=%22M1%20.M86%22&source%5B0%5D=catalog&record=53410"
         }
       ]
     },
@@ -882,7 +882,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=M%2032%20B37%20L68"
+          "url": "/v2/search?q=M%2032%20B37%20L68&source%5B0%5D=catalog&record=75483"
         }
       ]
     },
@@ -893,7 +893,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20380%20C9%20D47"
+          "url": "/v2/search?q=F%20380%20C9%20D47&source%5B0%5D=catalog&record=515411"
         }
       ]
     },
@@ -904,7 +904,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=%22M1%20.M86%22"
+          "url": "/v2/search?q=%22M1%20.M86%22&source%5B0%5D=catalog&record=53410"
         }
       ]
     },
@@ -915,7 +915,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Hart-Bonnecaze-Duncan%20family%20papers"
+          "url": "/v2/search?q=Hart-Bonnecaze-Duncan%20family%20papers&source%5B0%5D=catalog&record=1171556"
         },
         {
           "kind": "findingaid",
@@ -931,7 +931,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Southern%20scenes%20engravings"
+          "url": "/v2/search?q=Southern%20scenes%20engravings&source%5B0%5D=catalog&record=3364786"
         }
       ]
     },
@@ -942,7 +942,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=L'Ath%C3%A9n%C3%A9e%20Louisianais%20papers"
+          "url": "/v2/search?q=L%27Ath%C3%A9n%C3%A9e%20Louisianais%20papers&source%5B0%5D=catalog&record=2145795"
         }
       ]
     },
@@ -953,7 +953,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=AS%2036%20L85"
+          "url": "/v2/search?q=AS%2036%20L85&source%5B0%5D=catalog&record=271047"
         }
       ]
     },
@@ -964,7 +964,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PC%202073%20H8"
+          "url": "/v2/search?q=PC%202073%20H8&source%5B0%5D=catalog&record=75437"
         }
       ]
     },
@@ -975,7 +975,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F%20380%20C9%20D47"
+          "url": "/v2/search?q=F%20380%20C9%20D47&source%5B0%5D=catalog&record=515411"
         }
       ]
     },
@@ -986,7 +986,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=ML%2050%20H566%20P73"
+          "url": "/v2/search?q=ML%2050%20H566%20P73&source%5B0%5D=catalog&record=78110"
         }
       ]
     },
@@ -997,7 +997,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=ML%2050%20M623%20R62%201858"
+          "url": "/v2/search?q=ML%2050%20M623%20R62%201858&source%5B0%5D=catalog&record=953631"
         }
       ]
     },
@@ -1008,7 +1008,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=848%20M345s"
+          "url": "/v2/search?q=848%20M345s&source%5B0%5D=catalog&record=691085"
         }
       ]
     },
@@ -1019,7 +1019,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=George%20Fran%C3%A7ois%20Mugnier%20photographs%20and%20exhibit%20catalog"
+          "url": "/v2/search?q=George%20Fran%C3%A7ois%20Mugnier%20photographs%20and%20exhibit%20catalog&source%5B0%5D=catalog&record=1255180"
         },
         {
           "kind": "findingaid",
@@ -1035,7 +1035,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Charles%20Clark%20and%20family%20papers"
+          "url": "/v2/search?q=Charles%20Clark%20and%20family%20papers&source%5B0%5D=catalog&record=1254792"
         },
         {
           "kind": "findingaid",
@@ -1051,7 +1051,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -1067,7 +1067,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=L'opera%20et%20ses%20hotes"
+          "url": "/v2/search?q=L%27opera%20et%20ses%20hotes&source%5B0%5D=catalog&record=78957"
         }
       ]
     },
@@ -1078,7 +1078,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PN%202638%20B5%20C7"
+          "url": "/v2/search?q=PN%202638%20B5%20C7&source%5B0%5D=catalog&record=63468"
         }
       ]
     }
@@ -1091,7 +1091,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PS%203019%20T5%20V3"
+          "url": "/v2/search?q=PS%203019%20T5%20V3&source%5B0%5D=catalog&record=983452"
         }
       ]
     },
@@ -1102,7 +1102,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=M%203.1%20F68"
+          "url": "/v2/search?q=M%203.1%20F68&source%5B0%5D=catalog&record=29207"
         }
       ]
     },
@@ -1113,7 +1113,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=E%20185.61%20H485"
+          "url": "/v2/search?q=E%20185.61%20H485&source%5B0%5D=catalog&record=404221"
         }
       ]
     },
@@ -1124,7 +1124,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20R6%20A66"
+          "url": "/v2/search?q=PQ%203939%20R6%20A66&source%5B0%5D=catalog&record=60304"
         }
       ]
     },
@@ -1135,7 +1135,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=PQ%203939%20R6%20A72"
+          "url": "/v2/search?q=PQ%203939%20R6%20A72&source%5B0%5D=catalog&record=173858"
         }
       ]
     },
@@ -1146,7 +1146,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -1162,7 +1162,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -1178,7 +1178,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Queyrouze%20Barel%20papers"
+          "url": "/v2/search?q=Queyrouze%20Barel%20papers&source%5B0%5D=catalog&record=1533120"
         },
         {
           "kind": "findingaid",
@@ -1194,7 +1194,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=L'Ath%C3%A9n%C3%A9e%20Louisianais%20papers"
+          "url": "/v2/search?q=L%27Ath%C3%A9n%C3%A9e%20Louisianais%20papers&source%5B0%5D=catalog&record=2145795"
         }
       ]
     },
@@ -1205,7 +1205,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Spiritualiste%20de%20la%20Nouvelle-Orleans"
+          "url": "/v2/search?q=Spiritualiste%20de%20la%20Nouvelle-Orleans&source%5B0%5D=catalog&record=1559636"
         }
       ]
     }

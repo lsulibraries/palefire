@@ -200,6 +200,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Combined Search: `.pf-index-row.is-sought` (set by `js/index-search.js` from `record=`): `padding-inline-start: 1rem`, a 4% text-color wash fading out by 70%, and a 2px `--pf-index-highlight` stroke down its start (`::before`, drawn with `scaleY` over .7s, still under reduced motion), `scroll-margin-top: 8rem`; `.pf-index-row__sought` “Linked item” leads its tags, mono .8125rem in the highlight color with a 1px border of the same. Its `details` opens, so the location shows.
 - **2026-12-11:** Browse by series: `.pf-series__entry` is a `button` (reset: full width, no border but its hairline, no background, `text-align: start`), current row `aria-current="true"`, as `.pf-showcase__entry`.
 - **2026-12-11:** Exhibitions and fellows band: `.pf-showcase__blurb` `max-width: 60ch` from xl (44ch below), so the description reaches into the room beside it on wide screens.
 - **2026-12-11:** Collections cabinet closed row: `.pf-cabinet__count` (figure over unit, from column 11, left), `.pf-cabinet__rule` (the drawer's chart as a band at the row's foot: `span` density, `memory` river, other kinds `.pf-cabinet__rule--parts` segments as tall and strong as their tone; 18% heading color at rest, accent and `scale: 1 1.6` on hover or focus) and `.pf-cabinet__peek` (the first four stats, aria-hidden, rising staggered after 150ms within the 128px row; `.has-peek` lets the figure lift away). Hidden open, in high contrast and in print.

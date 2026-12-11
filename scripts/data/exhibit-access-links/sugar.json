@@ -9,7 +9,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Sugar%20imprints%20collection"
+          "url": "/v2/search?q=Sugar%20imprints%20collection&source%5B0%5D=catalog&record=1709284"
         }
       ]
     },
@@ -21,7 +21,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Histoire%20naturelle%20et%20morale%20des%20iles%20Antilles"
+          "url": "/v2/search?q=Histoire%20naturelle%20et%20morale%20des%20iles%20Antilles&source%5B0%5D=catalog&record=421452"
         }
       ]
     },
@@ -33,7 +33,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=TP379%20.U5%20D87"
+          "url": "/v2/search?q=TP379%20.U5%20D87&source%5B0%5D=catalog&record=664453"
         }
       ]
     },
@@ -45,7 +45,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=TP140%20.R55%20N67"
+          "url": "/v2/search?q=TP140%20.R55%20N67&source%5B0%5D=catalog&record=648997"
         }
       ]
     },
@@ -57,7 +57,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=TP375.7%20.D4"
+          "url": "/v2/search?q=TP375.7%20.D4&source%5B0%5D=catalog&record=622397"
         }
       ]
     },
@@ -69,7 +69,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=TP377%20.P83"
+          "url": "/v2/search?q=TP377%20.P83&source%5B0%5D=catalog&record=660921"
         }
       ]
     },
@@ -81,7 +81,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Louisiana%20planter%20and%20sugar%20manufacturer"
+          "url": "/v2/search?q=Louisiana%20planter%20and%20sugar%20manufacturer&source%5B0%5D=catalog&record=910239"
         }
       ]
     },
@@ -188,7 +188,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=SB228%20.A73"
+          "url": "/v2/search?q=SB228%20.A73&source%5B0%5D=catalog&record=1391016"
         }
       ]
     },

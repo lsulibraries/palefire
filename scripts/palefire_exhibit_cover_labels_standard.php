@@ -9,8 +9,8 @@
  * It reads: Title, date. Maker. Medium. View record. So each field holds
  * one kind of thing:
  * - title: the picture's own name, as its exhibition gives it.
- * - date: a year, a range (1903–1904), a decade (1930s), or “ca.” before
- *   either. Never “c.” or “About”.
+ * - date: a day (March 1, 1925), a year, a range (1903–1904), a decade
+ *   (1930s), or “ca.” before a year or range. Never “c.” or “About”.
  * - maker: who made it, with their dates in brackets when known. Never a
  *   lender or a collection, and left empty when unknown.
  * - medium: what it is (Photograph, Engraving, Map…), then where it is
@@ -49,7 +49,6 @@ $say = fn (string $line) => print(($apply ? '' : '[dry run] ') . $line . PHP_EOL
 $sc = '/v2/special/exhibitions/';
 $oh = '/v2/oralhistory/exhibitions/';
 $ldl = 'https://louisianadigitallibrary.org/islandora/object/';
-$search = 'https://lib.lsu.edu/v2/search?q=';
 // Path => [title, date, maker, medium, url].
 $labels = [
   $oh . 'woven' => ['Gladys Clark with handwoven towels', 'ca. 1980', '', 'Photograph. Gladys Clark Papers, Mss. 4953', 'https://lib.lsu.edu/sites/default/files/sc/findaid/4953.pdf'],
@@ -66,15 +65,16 @@ $labels = [
   $oh . 'rpoe' => ['Members of Alpha Kappa Alpha at LSU', '', '', 'Photograph', ''],
   $oh . 'football' => ['The 1944 team in action', '1944', '', 'Photograph in the Gumbo, 1944. University Archives, LD3118 .G8', ''],
   $oh . 'boycott' => ['A man directs riders to a car marked “Free Ride”', 'June 1953', '', 'Photograph. Courtesy of Ernest Ritchie', ''],
-  $sc . 'blue-and-grey' => ['General Lee and Santa Claus', '1867', 'Louise Clack', 'Printed paper cover. Williamson Collection, PS1299 .C1515 G45 1867', $search . 'PS1299%20.C1515%20G45%201867'],
+  $sc . 'blue-and-grey' => ['General Lee and Santa Claus', '1867', 'Louise Clack', 'Printed paper cover. Williamson Collection, PS1299 .C1515 G45 1867', 'https://lib.lsu.edu/v2/search?q=PS1299%20.C1515%20G45%201867&source%5B0%5D=catalog&record=1424714'],
   $sc . 'aves' => ['Curl-crested Aracari', '', 'John Gould (1804–1881)', 'Hand-colored lithograph. E. A. McIlhenny Natural History Collection', ''],
   $sc . 'louisiana-for-bibliophiles' => ['Reading Room, Hill Memorial Library', '1903–1904', '', 'Photograph. LSU Photograph Collection, RG A5000', $ldl . 'lsu-ua-uap:476'],
-  $sc . 'occult' => ['The Sunflower', '1668', 'Erasmus Francisci (1627–1694)', 'Engraving, plate 796, from Lust- und Stats-Garten. Rare G480 .F7 Flat', $search . 'Lust-%20und%20Stats-Garten'],
+  $sc . 'occult' => ['The Sunflower', '1668', 'Erasmus Francisci (1627–1694)', 'Engraving, plate 796, from Lust- und Stats-Garten. Rare G480 .F7 Flat', 'https://lib.lsu.edu/v2/search?q=Lust-%20und%20Stats-Garten&source%5B0%5D=catalog&record=1122566'],
   $sc . 'natchez' => ['Baptism in the Mississippi River under the hill at Natchez', 'ca. 1913', '', 'Photograph in Mary Macrery Britton Conner’s scrapbook. Lemuel P. Conner Family Papers', $ldl . 'lsu-sc-p120701coll12:27'],
   $sc . 'creole' => ['Old Spanish House, Royal Street (no. 374)', 'ca. 1880–1910', 'George François Mugnier (1855–1936)', 'Stereograph, albumen prints. George François Mugnier New Orleans Scenes, Mss. 1089, 1552', $ldl . 'lsu-sc-gfm:31'],
   $sc . 'brhistory' => ['The Old State Capitol', '', 'Andrew D. Lytle (1834–1917)', 'Photograph. Andrew D. Lytle Collection', $ldl . 'lsu-sc-p15140coll12:267'],
   $sc . 'british-voices' => ['An officer of the Survey of India mapping in the Himalayas', '1930s', '', 'Photograph. Courtesy of Major General R.C.A. Edge', ''],
-  $sc . 'sugar' => ['First kettle used in making sugar in Louisiana', '1905', '', 'Photograph. LSU Photograph Collection, 1886–1926, University Archives', $ldl . 'lsu-ua-uap:2153'],
+  // Its cover since 2026-12-11 (palefire_exhibit_sugar_cover_intros.php).
+  $sc . 'sugar' => ['P.O.J. cane: an important announcement', 'March 1, 1925', 'American Sugar Cane League of the U.S.A.', 'Bulletin, vol. 3, no. 11. Henry C. Minor Estate Partnership Papers, Mss. 1509', 'https://lib.lsu.edu/sites/default/files/sc/findaid/1509m.pdf'],
 ];
 
 $storage = \Drupal::entityTypeManager()->getStorage('node');

@@ -9,7 +9,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Mexicanorum%20historia%20Hernandez"
+          "url": "/v2/search?q=Mexicanorum%20historia%20Hernandez&source%5B0%5D=catalog&record=104491"
         }
       ]
     },
@@ -21,7 +21,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=QH117%20.P67"
+          "url": "/v2/search?q=QH117%20.P67&source%5B0%5D=catalog&record=3467165"
         }
       ]
     },
@@ -33,7 +33,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Oiseaux%20dores%20ou%20a%20reflets%20metalliques"
+          "url": "/v2/search?q=Oiseaux%20dores%20ou%20a%20reflets%20metalliques&source%5B0%5D=catalog&record=1303562"
         }
       ]
     },
@@ -45,7 +45,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F2671%20.A99%201809"
+          "url": "/v2/search?q=F2671%20.A99%201809&source%5B0%5D=catalog&record=3460732"
         }
       ]
     },
@@ -57,7 +57,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Reise%20nach%20Brasilien%20Wied"
+          "url": "/v2/search?q=Reise%20nach%20Brasilien%20Wied&source%5B0%5D=catalog&record=450713"
         }
       ]
     },
@@ -69,7 +69,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Avium%20species%20novae"
+          "url": "/v2/search?q=Avium%20species%20novae&source%5B0%5D=catalog&record=1458849"
         }
       ]
     },
@@ -81,7 +81,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Historia%20fisica%20y%20politica%20de%20Chile"
+          "url": "/v2/search?q=Historia%20fisica%20y%20politica%20de%20Chile&source%5B0%5D=catalog&record=591037"
         }
       ]
     },
@@ -93,7 +93,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Gosse%20Birds%20of%20Jamaica"
+          "url": "/v2/search?q=Gosse%20Birds%20of%20Jamaica&source%5B0%5D=catalog&record=1303691"
         }
       ]
     },
@@ -105,7 +105,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Untersuchungen%20uber%20die%20Fauna%20Peruana"
+          "url": "/v2/search?q=Untersuchungen%20uber%20die%20Fauna%20Peruana&source%5B0%5D=catalog&record=3460741"
         }
       ]
     },
@@ -117,7 +117,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=F2513%20.C33"
+          "url": "/v2/search?q=F2513%20.C33&source%5B0%5D=catalog&record=456520"
         }
       ]
     },
@@ -129,7 +129,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Tanagrine%20genus%20Calliste"
+          "url": "/v2/search?q=Tanagrine%20genus%20Calliste&source%5B0%5D=catalog&record=1305407"
         }
       ]
     },
@@ -141,7 +141,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Biologia%20Centrali-Americana%20Aves"
+          "url": "/v2/search?q=Biologia%20Centrali-Americana%20Aves&source%5B0%5D=catalog&record=1267838"
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Biologia%20Centrali-Americana%20Aves"
+          "url": "/v2/search?q=Biologia%20Centrali-Americana%20Aves&source%5B0%5D=catalog&record=1267838"
         }
       ]
     },
@@ -165,7 +165,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Birds%20of%20Haiti%20and%20San%20Domingo"
+          "url": "/v2/search?q=Birds%20of%20Haiti%20and%20San%20Domingo&source%5B0%5D=catalog&record=1303685"
         }
       ]
     },
@@ -177,7 +177,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Argentine%20ornithology"
+          "url": "/v2/search?q=Argentine%20ornithology&source%5B0%5D=catalog&record=638981"
         }
       ]
     },
@@ -189,7 +189,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Life%20in%20an%20air%20castle"
+          "url": "/v2/search?q=Life%20in%20an%20air%20castle&source%5B0%5D=catalog&record=1267864"
         }
       ]
     },
@@ -201,7 +201,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=In%20the%20wilds%20of%20South%20America%20Miller"
+          "url": "/v2/search?q=In%20the%20wilds%20of%20South%20America%20Miller&source%5B0%5D=catalog&record=510839"
         }
       ]
     },
@@ -213,7 +213,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Catalogo%20das%20aves%20amazonicas"
+          "url": "/v2/search?q=Catalogo%20das%20aves%20amazonicas&source%5B0%5D=catalog&record=1458848"
         }
       ]
     },
@@ -225,7 +225,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Oceanic%20birds%20of%20South%20America"
+          "url": "/v2/search?q=Oceanic%20birds%20of%20South%20America&source%5B0%5D=catalog&record=1303708"
         }
       ]
     },
@@ -237,7 +237,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Z5335%20.F45"
+          "url": "/v2/search?q=Z5335%20.F45&source%5B0%5D=catalog&record=1369990"
         }
       ]
     },
@@ -249,7 +249,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Haverschmidt%20Birds%20of%20Surinam"
+          "url": "/v2/search?q=Haverschmidt%20Birds%20of%20Surinam&source%5B0%5D=catalog&record=1303753"
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Las%20aves%20del%20departamento%20de%20Lima"
+          "url": "/v2/search?q=Las%20aves%20del%20departamento%20de%20Lima&source%5B0%5D=catalog&record=3529970"
         }
       ]
     },
@@ -273,7 +273,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Sick%20Birds%20in%20Brazil"
+          "url": "/v2/search?q=Sick%20Birds%20in%20Brazil&source%5B0%5D=catalog&record=1214930"
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=QL689%20.P5%20B57%202007"
+          "url": "/v2/search?q=QL689%20.P5%20B57%202007&source%5B0%5D=catalog&record=3311452"
         }
       ]
     },
@@ -297,7 +297,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Las%20aves%20de%20Chiapas"
+          "url": "/v2/search?q=Las%20aves%20de%20Chiapas&source%5B0%5D=catalog&record=3538795"
         }
       ]
     },
@@ -309,7 +309,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Twelve%20views%20in%20the%20interior%20of%20Guiana"
+          "url": "/v2/search?q=Twelve%20views%20in%20the%20interior%20of%20Guiana&source%5B0%5D=catalog&record=434623"
         }
       ]
     },
@@ -321,7 +321,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Chubb%20Birds%20of%20British%20Guiana"
+          "url": "/v2/search?q=Chubb%20Birds%20of%20British%20Guiana&source%5B0%5D=catalog&record=1303744"
         }
       ]
     },
@@ -333,7 +333,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Two%20bird-lovers%20in%20Mexico"
+          "url": "/v2/search?q=Two%20bird-lovers%20in%20Mexico&source%5B0%5D=catalog&record=1267834"
         }
       ]
     },
@@ -345,7 +345,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Two%20bird-lovers%20in%20Mexico"
+          "url": "/v2/search?q=Two%20bird-lovers%20in%20Mexico&source%5B0%5D=catalog&record=1267834"
         }
       ]
     }
@@ -359,7 +359,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Oiseaux%20remarquables%20du%20Bresil"
+          "url": "/v2/search?q=Oiseaux%20remarquables%20du%20Bresil&source%5B0%5D=catalog&record=1464247"
         }
       ]
     },
@@ -371,7 +371,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Monograph%20of%20the%20Ramphastidae"
+          "url": "/v2/search?q=Monograph%20of%20the%20Ramphastidae&source%5B0%5D=catalog&record=1959633"
         }
       ]
     }

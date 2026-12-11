@@ -8,7 +8,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=David%20Hunt%20letters"
+          "url": "/v2/search?q=David%20Hunt%20letters&source%5B0%5D=catalog&record=3390048"
         },
         {
           "kind": "findingaid",
@@ -90,7 +90,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=B.G.%20Farrar%20papers"
+          "url": "/v2/search?q=B.G.%20Farrar%20papers&source%5B0%5D=catalog&record=1810034"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=David%20Hunt%20letters"
+          "url": "/v2/search?q=David%20Hunt%20letters&source%5B0%5D=catalog&record=3390048"
         },
         {
           "kind": "findingaid",
@@ -117,7 +117,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=David%20Hunt%20letters"
+          "url": "/v2/search?q=David%20Hunt%20letters&source%5B0%5D=catalog&record=3390048"
         },
         {
           "kind": "findingaid",
@@ -133,7 +133,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers"
+          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers&source%5B0%5D=catalog&record=2128556"
         }
       ]
     }
@@ -146,7 +146,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=B.G.%20Farrar%20papers"
+          "url": "/v2/search?q=B.G.%20Farrar%20papers&source%5B0%5D=catalog&record=1810034"
         }
       ]
     },
@@ -157,7 +157,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=B.G.%20Farrar%20papers"
+          "url": "/v2/search?q=B.G.%20Farrar%20papers&source%5B0%5D=catalog&record=1810034"
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=David%20Hunt%20letters"
+          "url": "/v2/search?q=David%20Hunt%20letters&source%5B0%5D=catalog&record=3390048"
         },
         {
           "kind": "findingaid",
@@ -184,7 +184,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=David%20Hunt%20letters"
+          "url": "/v2/search?q=David%20Hunt%20letters&source%5B0%5D=catalog&record=3390048"
         },
         {
           "kind": "findingaid",
@@ -200,7 +200,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=David%20Hunt%20letters"
+          "url": "/v2/search?q=David%20Hunt%20letters&source%5B0%5D=catalog&record=3390048"
         },
         {
           "kind": "findingaid",
@@ -249,7 +249,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=McMurran-Austen%20family%20papers"
+          "url": "/v2/search?q=McMurran-Austen%20family%20papers&source%5B0%5D=catalog&record=2004633"
         },
         {
           "kind": "findingaid",
@@ -265,7 +265,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=McMurran-Austen%20family%20papers"
+          "url": "/v2/search?q=McMurran-Austen%20family%20papers&source%5B0%5D=catalog&record=2004633"
         },
         {
           "kind": "findingaid",
@@ -281,7 +281,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=McMurran-Austen%20family%20papers"
+          "url": "/v2/search?q=McMurran-Austen%20family%20papers&source%5B0%5D=catalog&record=2004633"
         },
         {
           "kind": "findingaid",
@@ -297,7 +297,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers"
+          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers&source%5B0%5D=catalog&record=2128556"
         }
       ]
     },
@@ -308,7 +308,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers"
+          "url": "/v2/search?q=Muggah-Glover-Guyther%20family%20papers&source%5B0%5D=catalog&record=2128556"
         }
       ]
     },
@@ -319,7 +319,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers"
+          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers&source%5B0%5D=catalog&record=2139256"
         },
         {
           "kind": "findingaid",
@@ -335,7 +335,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers"
+          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers&source%5B0%5D=catalog&record=2139256"
         },
         {
           "kind": "findingaid",
@@ -351,7 +351,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers"
+          "url": "/v2/search?q=Peirce-Haralson-Rumble%20family%20papers&source%5B0%5D=catalog&record=2139256"
         },
         {
           "kind": "findingaid",
@@ -367,7 +367,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=John%20C.%20Schwartz%20papers"
+          "url": "/v2/search?q=John%20C.%20Schwartz%20papers&source%5B0%5D=catalog&record=1255141"
         },
         {
           "kind": "findingaid",
@@ -383,7 +383,7 @@
         {
           "kind": "catalog",
           "text": "Catalog record",
-          "url": "/v2/search?q=Robert%20H.%20Stewart%20family%20account%20books"
+          "url": "/v2/search?q=Robert%20H.%20Stewart%20family%20account%20books&source%5B0%5D=catalog&record=1254681"
         },
         {
           "kind": "findingaid",

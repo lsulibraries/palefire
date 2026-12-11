@@ -43,6 +43,10 @@
  *   on.
  * - On a phone the chosen filters leave the held results bar for a line of
  *   their own under it, which scrolls away with the page.
+ * - record= (a Catalog title's id, as an exhibition's Catalog record link
+ *   sends) marks that row as the linked item, brings it into view and opens
+ *   its location, once its holdings arrive. The server ignores it, and the
+ *   next search's address leaves it out.
  */
 (function (Drupal, drupalSettings, once) {
   'use strict';
@@ -157,6 +161,36 @@
     return true;
   };
 
+  // The row a link asked for (record=): marked, in view, its location open.
+  // Once a page: a row already marked means it's done.
+  const showSought = (rows) => {
+    const id = new URLSearchParams(window.location.search).get('record');
+    if (!id || !/^\d+$/.test(id) || document.querySelector('.pf-index-row.is-sought')) {
+      return;
+    }
+    const place = rows.querySelector(`[data-pf-index-holdings="${id}"]`);
+    const row = (place || rows.querySelector(`a[href*="SD_LSU:${id}/"]`))?.closest('.pf-index-row');
+    if (!row) {
+      return;
+    }
+    row.classList.add('is-sought');
+    const tag = document.createElement('span');
+    tag.className = 'pf-index-row__sought';
+    tag.textContent = Drupal.t('Linked item');
+    let tags = row.querySelector('.pf-index-row__tags');
+    if (!tags) {
+      tags = document.createElement('p');
+      tags.className = 'pf-index-row__tags';
+      row.querySelector('.pf-index-row__text')?.prepend(tags);
+    }
+    tags.prepend(tag);
+    const details = place?.querySelector('details.pf-index-row__details');
+    if (details) {
+      details.open = true;
+    }
+    row.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' });
+  };
+
   // Fills each row's place from one answer, and removes the places left empty.
   // pending: an answer already asked for (load() starts it early).
   const loadHoldings = async (rows, pending = null) => {
@@ -179,6 +213,7 @@
         place.remove();
       }
     });
+    showSought(rows);
   };
 
   // An outside source's count in the Source filter, from its section's heading
