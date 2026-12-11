@@ -2198,6 +2198,11 @@ HTML),
 <li>[feature] Ask Us has a Minimize button beside its close button. The panel tucks into an Ask Us button at the bottom right of the screen, and the chat is still there when it opens again.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: One soft backdrop behind every panel', <<<'HTML'
+<ul>
+<li>[design] Search, Hours, Accounts and Settings now soften the page behind them the same way: a light wash and the same blur, with the header kept sharp. Search had been darker and more blurred than the others.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

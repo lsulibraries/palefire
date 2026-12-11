@@ -607,14 +607,24 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
 // Each panel opens where its job fits (2026-12-11), placed by
 // js/utility-panels.js (placeWide: --pf-pop-top under the bar,
 // --pf-pop-right under the icon):
-// - Search: a box in the middle, over the page dimmed and blurred.
+// - Search: a box in the middle, over the page washed and blurred as
+//   under the other panels (pf-panel-veil-look), the header kept sharp.
 // - Hours, Accounts, Settings: a panel under its icon, no backdrop (the
 //   page stays in view; Settings' colors show as they are picked).
 // - Ask Us: docked on the right from the bar to the foot of the screen, no
-//   backdrop, under Search's backdrop when Search opens.
+//   backdrop, above the wash and blur behind the other panels.
 // Each fades in and moves a few pixels; reduced motion keeps the fade
 // short and drops the movement (Bootstrap's own rule, html.pf-a11y-motion).
 // Below lg nothing changes: drawers from the left, pages inside the menu.
+// One look behind every panel from lg up: a light wash of the page color
+// (black on the dark swatches) and a 10px blur. Search's backdrop and the
+// veil under Hours, Accounts and Settings both wear it.
+@mixin pf-panel-veil-look {
+  background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), .2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
 @include media-breakpoint-up(lg) {
   .pf-panel.offcanvas {
     --bs-offcanvas-padding-x: 1.5rem;
@@ -660,7 +670,7 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
     width: 26rem;
   }
 
-  // Docked on the right. Under the offcanvas backdrop, so Search dims it.
+  // Docked on the right, above the backdrop and veil behind the others.
   .pf-panel--ask.offcanvas {
     --pf-pop-shift: translateX(.75rem);
     top: var(--pf-pop-top, 4.5rem);
@@ -778,38 +788,44 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
 
   // Search's backdrop: the wash at full strength in its color, with a blur
   // (opacity on the element would fade the blur with it).
+  html[data-pf-panel="search"] .offcanvas-backdrop {
+    z-index: $zindex-sticky - 1;
+    transition: opacity .3s ease;
+  }
+
   html[data-pf-panel="search"] .offcanvas-backdrop.show {
-    background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), $pf-panel-backdrop-light);
+    @include pf-panel-veil-look;
     opacity: 1;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+  }
+
+  // Dark swatches: the wash in black (and full opacity over the drawers'
+  // dark backdrop rule, which outranks the one above).
+  html.pf-reading-dark .pf-panel-veil,
+  html.pf-reading-dark[data-pf-panel="search"] .offcanvas-backdrop.show {
+    background-color: rgba($pf-black, .25);
   }
 
   html.pf-reading-dark[data-pf-panel="search"] .offcanvas-backdrop.show {
-    background-color: rgba($pf-black, $pf-panel-backdrop-dark);
+    opacity: 1;
   }
 
-  // The veil under Hours, Accounts and Settings (initVeil): a lighter wash
-  // than Search's, with a blur, over the page but under the header (its
-  // icon stays sharp over the panel it opened), Ask Us and the panels. It never takes the pointer. Settings lifts it while an
-  // option is pointed at (.pf-veil-lifted), so the page shows plainly.
+  // The veil under Hours, Accounts and Settings (initVeil), the same look as
+  // Search's backdrop: over the page but under the header (its icon stays
+  // sharp over the panel it opened), Ask Us and the panels. It never takes
+  // the pointer. Settings lifts it while an option is pointed at
+  // (.pf-veil-lifted), so the page shows plainly.
   .pf-panel-veil {
     position: fixed;
     inset: 0;
     z-index: $zindex-sticky - 1;
     display: block;
     pointer-events: none;
-    background-color: rgba(var(--pf-g-bg-rgb, 247, 244, 236), .2);
+    @include pf-panel-veil-look;
     opacity: 0;
     visibility: hidden;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
     transition: opacity .3s ease, visibility 0s linear .3s;
   }
 
-  html.pf-reading-dark .pf-panel-veil {
-    background-color: rgba($pf-black, .25);
-  }
 
   html.pf-veiled .pf-panel-veil {
     opacity: 1;
