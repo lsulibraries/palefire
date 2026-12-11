@@ -19,7 +19,8 @@
  * Under the title, the event's details from LibCal when it has them: the
  * presenter, the description (three lines), and Who (audience) and
  * Registration (with seats left) in the Programs tiles' facts voice. An
- * event that takes registrations links "Register" in place of "Details".
+ * event that takes registrations links "Register" in place of "Details",
+ * as the exhibitions' slab (.pf-exhibit-button--primary).
  * On a phone the pinned feature keeps to the essentials; the row there
  * says registration is required.
  *
@@ -108,7 +109,11 @@
               {% endif %}
               {% if event.url %}
                 <p class="pf-news__actions">
-                  <a class="pf-news__action" href="{{ event.url }}">{{ event.register ? 'Register'|t : 'Details'|t }}<span class="visually-hidden">: {{ event.title }}</span> <span aria-hidden="true">→</span></a>
+                  {% if event.register %}
+                    <a class="pf-exhibit-button pf-exhibit-button--primary pf-news__register" href="{{ event.url }}">{{ 'Register'|t }}<span class="visually-hidden">: {{ event.title }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+                  {% else %}
+                    <a class="pf-news__action" href="{{ event.url }}">{{ 'Details'|t }}<span class="visually-hidden">: {{ event.title }}</span> <span aria-hidden="true">→</span></a>
+                  {% endif %}
                 </p>
               {% endif %}
             </article>

@@ -396,6 +396,17 @@ $pf-news-wash: var(--bs-body-bg);
   margin-top: 1.25rem !important;
 }
 
+// Register: the exhibitions' slab (.pf-exhibit-button--primary,
+// _exhibition.scss), a solid plate in the body color with its arrow, the
+// accent on hover; its variables are scoped to the exhibition parts, so
+// set here in this section's mono and gold.
+.pf-news__register {
+  --pf-exhibit-mono: #{$pf-news-mono};
+  --pf-exhibit-accent: #{$pf-news-accent};
+  min-width: 12rem;
+  justify-content: space-between;
+}
+
 .pf-news__action {
   padding: .55rem 0;
   font: 500 .6875rem / 1.4 $pf-news-mono;
