@@ -452,25 +452,25 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
   display: flex;
   flex-direction: column;
   gap: 3px;
-  animation: pf-cabinet-drift 90s linear infinite paused;
+  animation: pf-cabinet-drift 115s linear infinite paused;
 
   // The even strands drift down against the odd ones, a little slower, so
   // the strands read as separate slides and never shear in step.
   &:nth-child(2) {
     margin-top: -22%;
-    animation-duration: 140s;
+    animation-duration: 175s;
     animation-direction: reverse;
   }
 
   &:nth-child(3) {
     margin-top: -9%;
-    animation-duration: 105s;
+    animation-duration: 130s;
   }
 
   &:nth-child(4) {
     display: none;
     margin-top: -16%;
-    animation-duration: 130s;
+    animation-duration: 160s;
     animation-direction: reverse;
   }
 

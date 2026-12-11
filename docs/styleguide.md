@@ -201,6 +201,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Collections cabinet gallery: the strands drift about a quarter slower, 115s, 175s, 130s and 160s a loop.
 - **2026-12-11:** `.pf-showcase__carousel--index .pf-showcase__plate::after` spotlight `radial-gradient(circle 26rem at calc(50% + 5rem) 50%)`, 22% to 86% at 6.5, 9.75, 13, 16.25, 19.5, 22.75 and 26rem (smoothstep); `.pf-showcase__plate-img.is-on` there `opacity: var(--pf-plate-op, .62)`, the custom property set per picture by `js/exhibit-showcase.js` (at most .9); `.pf-showcase__index` from lg in an index carousel `linear-gradient(to right, 70% 35%, 30%)` of the band color (`to left` in RTL), was a flat 60%.
 - **2026-12-11:** Collections cabinet gallery: the even strands drift down against the odd ones (`animation-direction: reverse`, 140s and 130s), a little slower than the strands going up.
 - **2026-12-11:** Instagram report table header: sticky from a 56rem container at `top: calc(var(--pf-header-h) + 3.3125rem)`, under `.pf-ig__dock-bar`; page-color cells, `inset 0 -1px 0` hairline shadow for the rule, charted header wash as a background image; the wrap drops `overflow-x: auto` there.

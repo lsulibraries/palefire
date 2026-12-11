@@ -2250,6 +2250,11 @@ HTML),
 <li>[accessibility] How bright the picture may be is worked out against a pure white picture, the worst case, so the text keeps its contrast over any picture. The page then looks at each picture and lets darker ones show more strongly, never past what the text allows.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: A slower gallery', <<<'HTML'
+<ul>
+<li>[design] The Yours to Explore gallery drifts about a quarter slower, so a photo stays in view long enough to catch.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

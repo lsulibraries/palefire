@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** In a wide guide section the Instagram report drops its 60rem cap (`guide-wide.scss`), so on Instagram Statistics it runs the page column and ends with the guide head's rule and the footer (1608px at a 2000px window) instead of 264px short of them.
+
 - **2026-12-11:** `build/safe-pull.js`: a guide script conflict where one side is whole Day by day entries (each `$text(` closed by `HTML),` inside the hunk) and the other starts with an entry is resolved too, the whole entries first; that was the shape of the first real run, after the Palefire Redesign sections moved. It still stops when both sides hold an entry with the same title, which is one entry edited twice.
 
 - **2026-12-11:** Palefire Redesign Project guide: the script builds the sections in the order set by hand on the page: Purpose, Status at a glance, Day by day, Changes by week, then Workstreams, Analytics, Decisions, Open questions and Next steps. Changes by week is spliced in right after Day by day (it was before it).
