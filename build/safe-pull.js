@@ -269,7 +269,8 @@ for (const f of Object.keys(merged)) {
   const theirSet = lineSet(theirs);
   const log = f === 'README.md' ? lineSet(changelogAfter()) : new Set();
   for (const l of localSet) {
-    if (!baseSet.has(l) && !have.has(l)) {
+    // A README changelog line already moved to CHANGELOG.md is not lost.
+    if (!baseSet.has(l) && !have.has(l) && !log.has(l)) {
       problems.push(`${f}: a local addition went missing: ${l.slice(0, 100)}`);
     }
   }
