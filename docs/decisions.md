@@ -326,3 +326,12 @@ it) when it is reversed, and say what replaced it.
   longer prints: both at once doubled a page that was already the longest on
   the site, and every dated heading was an "On this page" link. The scripts
   keep writing the log oldest first, since Changes by week counts from it.
+
+- **2026-12-11: Likes, shares and saves on Instagram Statistics count per post.**
+  Each month adds up the posts that went out in it, over each post’s whole
+  life, from the post counts already kept (exports and the nightly pull).
+  Meta’s per-day account totals would match Reach and Views, but Business
+  Suite exports lack them and the history would hang on a two-year API
+  backfill. They are chart-only: the table stays at six columns or fewer so
+  it fits at 1024 with its sticky header. Link clicks are hidden, not
+  dropped (`InstagramStats::HIDDEN`): exports only, so mostly partial.

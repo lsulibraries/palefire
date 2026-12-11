@@ -48,6 +48,25 @@ final class InstagramStats {
   ];
 
   /**
+   * Figures still read and kept but left off the page. Link clicks come
+   * only from Business Suite's exports, a few times a year, so they were
+   * mostly partial; listed here they stay in State, ready to show again.
+   */
+  public const HIDDEN = ['link_clicks'];
+
+  /**
+   * Figures added up from the posts kept, as key => [label, what it is],
+   * each under the month its post went out, for the post's whole life so
+   * far. Stories have none. The chart and the pinned bar offer them after
+   * the account's figures; the big numbers and the table keep to those.
+   */
+  public const POST_METRICS = [
+    'likes' => ['Likes', 'Likes on the posts that went out in the period, over each post’s life so far.'],
+    'shares' => ['Shares', 'Shares of the posts that went out in the period, over each post’s life so far.'],
+    'saves' => ['Saves', 'Saves of the posts that went out in the period, over each post’s life so far.'],
+  ];
+
+  /**
    * The figure the chart opens on: the one kept longest.
    */
   public const DEFAULT_METRIC = 'reach';
@@ -139,7 +158,7 @@ final class InstagramStats {
     $first = [];
     $last = [];
     $sums = [];
-    foreach (array_keys(self::METRICS) as $key) {
+    foreach (array_diff(array_keys(self::METRICS), self::HIDDEN) as $key) {
       $days = $data['daily'][$key] ?? [];
       if (!$days) {
         continue;
@@ -158,6 +177,26 @@ final class InstagramStats {
     $start = min($first);
     $end = max($last);
 
+    // The post figures, under the month each post went out: kept from the
+    // first post's day, so the months before it show none.
+    $posted = '';
+    foreach ($data['posts'] ?? [] as $post) {
+      $day = substr((string) ($post['published'] ?? ''), 0, 10);
+      if ($day < $start || $day > $end) {
+        continue;
+      }
+      $posted = $posted === '' ? $day : min($posted, $day);
+      foreach (array_keys(self::POST_METRICS) as $key) {
+        $sums[$key][substr($day, 0, 7)] = ($sums[$key][substr($day, 0, 7)] ?? 0) + (int) ($post[$key] ?? 0);
+      }
+    }
+    if ($posted !== '') {
+      foreach (array_keys(self::POST_METRICS) as $key) {
+        $first[$key] = $posted;
+        $last[$key] = $end;
+      }
+    }
+
     // Months, oldest first. A metric is partial in a month it starts or
     // stops inside; NULL in a month it has no days in.
     $months = [];
@@ -169,7 +208,7 @@ final class InstagramStats {
       $month_last = $cursor->format('Y-m-t');
       $values = [];
       $partial = [];
-      foreach (array_keys(self::METRICS) as $metric) {
+      foreach (self::keys() as $metric) {
         $covered = isset($first[$metric]) && $first[$metric] <= $month_last && $last[$metric] >= $month_first;
         $values[$metric] = $covered ? ($sums[$metric][$key] ?? 0) : NULL;
         $partial[$metric] = $covered && ($first[$metric] > $month_first || $last[$metric] < $month_last);
@@ -221,13 +260,29 @@ final class InstagramStats {
       }
     }
 
+    // title: the chart's name for the figure; post: added up from posts.
     $metrics = [];
     foreach (self::METRICS as $key => [$label, $help]) {
+      if (in_array($key, self::HIDDEN, TRUE)) {
+        continue;
+      }
       $metrics[] = [
         'key' => $key,
         'label' => $label,
+        'title' => $label,
         'help' => $help,
         'since' => isset($first[$key]) ? self::day($first[$key]) : '',
+        'post' => FALSE,
+      ];
+    }
+    foreach (self::POST_METRICS as $key => [$label, $help]) {
+      $metrics[] = [
+        'key' => $key,
+        'label' => $label,
+        'title' => (string) t('@figure on posts', ['@figure' => $label]),
+        'help' => $help,
+        'since' => isset($first[$key]) ? self::day($first[$key]) : '',
+        'post' => TRUE,
       ];
     }
 
@@ -336,7 +391,7 @@ final class InstagramStats {
     }
     foreach ($periods as &$period) {
       $short = count($period['months']) < $size;
-      foreach (array_keys(self::METRICS) as $metric) {
+      foreach (self::keys() as $metric) {
         $has = isset($period['values'][$metric]);
         $period['values'][$metric] = $has ? $period['values'][$metric] : NULL;
         $period['partial'][$metric] = $has && ($period['partial'][$metric] || $short || !empty($period['missing'][$metric]));
@@ -346,6 +401,13 @@ final class InstagramStats {
     }
     unset($period);
     return array_values($periods);
+  }
+
+  /**
+   * Every shown figure's key: the account's, then the posts'.
+   */
+  private static function keys(): array {
+    return array_merge(array_values(array_diff(array_keys(self::METRICS), self::HIDDEN)), array_keys(self::POST_METRICS));
   }
 
   /**

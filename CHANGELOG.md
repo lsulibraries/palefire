@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Collections cabinet gallery: the even strands now drift down against the odd ones, at 140s and 130s a loop, so the strands read as separate slides rather than one sheet moving up. Hover, pause, the viewer and reduced motion still hold them all.
+
 - **2026-12-11:** Instagram Statistics: the table's header row sticks under the site header and the pinned controls while the rows scroll by, so the numbers keep their column names. From a 56rem report only, where the table fits its column (629px at its narrowest) and its box can drop `overflow-x: auto`, which would otherwise stop a sticky cell; narrower, the table still scrolls sideways and the header scrolls with it. The sticky cells take the page color, a 1px shadow for their rule (collapsed borders don't stick), and the charted column's wash as a gradient over it.
 
 - **2026-12-11:** Instagram Statistics' table marks the chart's figure: its column takes a 9% accent wash over the row's own and its header the accent (`.is-charted`, set by `markColumn()` in `js/instagram-report.js` on every change of figure, grouping, sort or period), so the chart and its numbers read together. The picked row's name takes the emphasis color, as the picked label in the chart on its side does.

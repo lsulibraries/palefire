@@ -202,6 +202,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-11:** Instagram report: `.pf-ig__switch-set` holds the post figures (Likes, Shares, Saves) in the chart's switch, one flex set after a 1px hairline (`--pf-ig-rule`) so they wrap together; the pinned bar's menu puts them in an On posts optgroup. Metrics carry `title` (the chart's name, "Saves on posts") and `post`.
 - **2026-12-11:** Essay set: `.pf-exhibit-set` (`__list`, `__pick` 5.5rem, `__thumb` 4:5 at .5, .8 on hover, 1 shown; `__name` mono over `$pf-hairline`, the shown one an inset 2px `--pf-exhibit-accent` rule; arrows are `.pf-exhibit-pages__step`), names as tabs below sm; `.pf-exhibit-mention` (underline at 40% of the text color, the shown one in the accent); `.pf-exhibit-wall__count` (mono, muted, after the mark).
 - **2026-12-11:** `.pf-showcase__carousel--index .pf-showcase__plate::after` from lg: `linear-gradient` top and bottom fades (band color, clear 12% to 88%) over `radial-gradient(circle at calc(50% + 7.6rem) 46%)`, 81% of the band color to 14rem, then 82, 84, 88, 92, 95, 97, 99 and 100% every 3rem to 38rem (Gaussian, eight stops); from xl at `calc(50% + 9.25rem)`, 18rem to 46rem. Replaces the 26rem spotlight, the text-column layer and the side fades. `.pf-showcase__index` in an index carousel has no backing (was a 70% to 30% band-color fade).
 - **2026-12-11:** Collections cabinet gallery: the strands drift about a quarter slower, 115s, 175s, 130s and 160s a loop.

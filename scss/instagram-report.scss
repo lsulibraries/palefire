@@ -158,6 +158,25 @@ html.pf-reading-dark .pf-ig {
   }
 }
 
+// The post figures (likes, shares, saves) in the chart's switch: one set,
+// so they wrap together, after a hairline.
+.pf-ig__switch-set {
+  position: relative;
+  display: flex;
+  gap: 0 1.25rem;
+  margin-inline-start: .25rem;
+  padding-inline-start: 1.5rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: .85rem;
+    inset-inline-start: 0;
+    width: 1px;
+    background: var(--pf-ig-rule);
+  }
+}
+
 // The period's figures ------------------------------------------------------
 
 .pf-ig__period {

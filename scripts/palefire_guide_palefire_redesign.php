@@ -2112,6 +2112,12 @@ HTML),
 <li>[design] On a wide screen the Instagram Statistics table keeps its column names in view: the header row stays under the controls pinned at the top while the months scroll by, so every number keeps its label.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Likes, shares and saves on Instagram Statistics', <<<'HTML'
+<ul>
+<li>[feature] The Instagram Statistics chart can now show likes, shares and saves, picked from the switch above it or the menu in the pinned bar. Each month counts the posts that went out that month, over each post’s whole life so far, back to December 2024.</li>
+<li>[content] Link clicks are no longer shown: they only came in a few times a year from Meta’s exports, so most months were incomplete. They are still kept, so they can come back.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [

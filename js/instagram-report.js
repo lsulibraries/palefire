@@ -116,6 +116,10 @@
     data.metrics.forEach((m) => {
       labels[m.key] = m;
     });
+    // The table's figures: the account's (the post figures are the chart's
+    // only), and each figure's name in the chart.
+    const account = data.metrics.filter((m) => !m.post);
+    const title = (key) => labels[key].title || labels[key].label;
 
     const periods = () => data.grains[state.grain];
     const current = () => periods().find((p) => p.key === state.selected) || periods()[periods().length - 1];
@@ -197,7 +201,7 @@
     // A bar's words for screen readers.
     function words(p) {
       const v = p.values[state.metric];
-      const label = labels[state.metric].label;
+      const label = title(state.metric);
       if (v === null) {
         return Drupal.t('@period: @figure not kept yet', { '@period': p.label, '@figure': label });
       }
@@ -291,7 +295,7 @@
         pick.setAttribute('aria-pressed', String(p.key === state.selected));
         th.append(pick);
         tr.append(th);
-        data.metrics.forEach((m) => {
+        account.forEach((m) => {
           const v = p.values[m.key];
           const td = el('td', p.partial[m.key] ? 'is-partial' : '', v === null ? '–' : number(v));
           if (p.partial[m.key]) {
@@ -380,7 +384,7 @@
 
     function titles() {
       const by = Drupal.t(BY[state.grain]);
-      q('[data-pf-ig-chart-title]').textContent = labels[state.metric].label;
+      q('[data-pf-ig-chart-title]').textContent = title(state.metric);
       q('[data-pf-ig-chart-by]').textContent = by;
       q('[data-pf-ig-table-by]').textContent = by;
       q('[data-pf-ig-period-head]').textContent = Drupal.t(HEAD[state.grain]);
@@ -399,7 +403,7 @@
       }
       const list = periods().slice().reverse();
       const top = Math.max(1, ...list.map((p) => p.values[state.metric] || 0));
-      sided.title.textContent = labels[state.metric].label + ' ';
+      sided.title.textContent = title(state.metric) + ' ';
       sided.title.append(el('span', '', Drupal.t(BY[state.grain])));
       if (sided.list.children.length !== list.length || sided.grain !== state.grain) {
         sided.list.textContent = '';
@@ -427,7 +431,9 @@
 
     // The chart's figure's column in the table: its header and cells.
     function markColumn() {
-      const index = data.metrics.findIndex((m) => m.key === state.metric) + 1;
+      // None while the chart shows a post figure, which has no column.
+      const found = account.findIndex((m) => m.key === state.metric);
+      const index = found === -1 ? -1 : found + 1;
       root.querySelectorAll('.pf-ig__table tr').forEach((tr) => {
         [...tr.children].forEach((cell, i) => cell.classList.toggle('is-charted', i === index));
       });
@@ -451,7 +457,7 @@
       docked.grains.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grain === state.grain)));
       docked.pick.value = state.metric;
       const v = current().values[state.metric];
-      docked.name.textContent = labels[state.metric].label;
+      docked.name.textContent = title(state.metric);
       docked.value.textContent = v === null || v === undefined ? '–' : number(v);
     }
 
@@ -510,7 +516,7 @@
         metricSwitch.querySelectorAll('[data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         titles();
         paintBars();
-        live.textContent = Drupal.t('The chart shows @figure.', { '@figure': labels[state.metric].label });
+        live.textContent = Drupal.t('The chart shows @figure.', { '@figure': title(state.metric) });
         syncDock();
       });
     });
@@ -625,11 +631,17 @@
       const label = el('label', 'pf-ig__dock-pick');
       const said = el('span', 'visually-hidden', Drupal.t('Figure in the chart'));
       const pick = el('select', 'form-select form-select-sm');
+      // The post figures in their own group, as in the switch.
+      const onPosts = el('optgroup');
+      onPosts.label = Drupal.t('On posts');
       data.metrics.forEach((m) => {
         const option = el('option', '', m.label);
         option.value = m.key;
-        pick.append(option);
+        (m.post ? onPosts : pick).append(option);
       });
+      if (onPosts.children.length) {
+        pick.append(onPosts);
+      }
       pick.addEventListener('change', () => {
         const source = metricSwitch.querySelector('[data-metric="' + pick.value + '"]');
         if (source) {

@@ -41,7 +41,10 @@
     {% if (p.values[metric] ?? 0) > top %}{% set top = p.values[metric] %}{% endif %}
   {% endfor %}
   {% set metric_label = '' %}
-  {% for m in data.metrics %}{% if m.key == metric %}{% set metric_label = m.label %}{% endif %}{% endfor %}
+  {% for m in data.metrics %}{% if m.key == metric %}{% set metric_label = m.title ?? m.label %}{% endif %}{% endfor %}
+  {# The big numbers and the table keep to the account's figures; the post
+     figures (likes, shares, saves) are the chart's only. #}
+  {% set account = data.metrics|filter(m => not (m.post ?? false)) %}
   {% set payload = {
     grains: data.grains,
     posts: data.posts,
@@ -63,7 +66,7 @@
 
     <div class="pf-ig__period" data-pf-ig-stats>
       <dl class="pf-ig__figures">
-        {% for m in data.metrics %}
+        {% for m in account %}
           {% set v = sel.values[m.key] %}
           {% set pv = prev ? prev.values[m.key] : null %}
           <div class="pf-ig__figure" data-metric="{{ m.key }}">
@@ -91,9 +94,19 @@
     <figure class="pf-ig__chart">
       <figcaption class="pf-ig__chart-title"><span data-pf-ig-chart-title>{{ metric_label }}</span> <span class="pf-ig__chart-by" data-pf-ig-chart-by>{{ 'by month'|t }}</span></figcaption>
       <div class="pf-ig__switch pf-ig__switch--metrics" role="group" aria-label="{{ 'Figure in the chart'|t }}" data-pf-ig-metrics hidden>
-        {% for m in data.metrics %}
+        {% for m in account %}
           <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}</button>
         {% endfor %}
+        {# The post figures as one set, so they wrap together, after a
+           hairline. #}
+        {% set on_posts = data.metrics|filter(m => m.post ?? false) %}
+        {% if on_posts %}
+          <span class="pf-ig__switch-set">
+            {% for m in on_posts %}
+              <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}<span class="visually-hidden"> {{ 'on posts'|t }}</span></button>
+            {% endfor %}
+          </span>
+        {% endif %}
       </div>
       <ol class="pf-ig__bars" style="--pf-ig-n: {{ periods|length }}" data-pf-ig-bars aria-hidden="true">
         {% for p in periods %}
@@ -117,7 +130,7 @@
         <thead>
           <tr>
             <th scope="col" aria-sort="descending" data-sort="period"><span class="pf-ig__th" data-pf-ig-period-head>{{ 'Month'|t }}</span></th>
-            {% for m in data.metrics %}
+            {% for m in account %}
               <th scope="col" data-sort="{{ m.key }}"><span class="pf-ig__th">{{ m.label }}</span></th>
             {% endfor %}
           </tr>
@@ -126,7 +139,7 @@
           {% for p in periods|reverse %}
             <tr data-key="{{ p.key }}"{{ p.key == data.selected ? ' class="is-selected"' }}>
               <th scope="row">{{ p.label }}</th>
-              {% for m in data.metrics %}
+              {% for m in account %}
                 {% set v = p.values[m.key] %}
                 <td{{ p.partial[m.key] ? ' class="is-partial"' }}>{{ v is null ? '–' : v|number_format }}{% if p.partial[m.key] %}<span class="pf-ig__mark" aria-hidden="true">*</span><span class="visually-hidden"> {{ '(part of the period)'|t }}</span>{% endif %}</td>
               {% endfor %}
