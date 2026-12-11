@@ -142,6 +142,12 @@ else {
   $type->set('name', 'Collection photo')->set('description', $type_help)->set('display_submitted', FALSE)->save();
 }
 
+// Photos are not pages: no menu entry for them.
+if (\Drupal::moduleHandler()->moduleExists('menu_ui')) {
+  $type = NodeType::load('collection_photo');
+  $type->setThirdPartySetting('menu_ui', 'available_menus', [])->setThirdPartySetting('menu_ui', 'parent', '')->save();
+}
+
 // The title's label and help text, for this type only.
 $definitions = \Drupal::service('entity_field.manager')->getBaseFieldDefinitions('node');
 $override = BaseFieldOverride::loadByName('node', 'collection_photo', 'title')
