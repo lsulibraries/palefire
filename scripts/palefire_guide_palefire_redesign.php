@@ -2282,6 +2282,13 @@ HTML),
 <li>[accessibility] The strip and the names in the text are buttons that say which picture is shown, and a picture’s old link still opens the essay on that picture.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Every page of a book in view', <<<'HTML'
+<ul>
+<li>[design] A book shown on its own now has the strip too: a thumbnail for each page under the picture, named by the page’s caption, so every page can be seen and reached at once. A manuscript’s transcription still follows the page shown.</li>
+<li>[fix] Zoomed in, the strip and the page buttons fade away instead of sitting on the picture, and come back on zoom out.</li>
+<li>[fix] Names under the thumbnails read whole: a document by its quoted title (“Horticulture for the South”), and long words no longer break in the middle.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -6373,8 +6373,30 @@ $pf-deck-strokes: 15, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90;
 
   > .pf-exhibit-pages__step {
     flex: none;
-    // Centered on the thumbnails (5.5rem wide, 4:5).
-    margin-top: calc(5.5rem * 1.25 / 2 - 1.375rem);
+    // Centered on the thumbnails (6.5rem wide, 4:5: a 12-letter word
+    // fits a name's line).
+    margin-top: calc(6.5rem * 1.25 / 2 - 1.375rem);
+  }
+}
+
+// Zoomed, the picture runs over the stage: the strip (and a book's page
+// turner) steps aside, as the caption does, and comes back on zoom out.
+.pf-viewer__media {
+  > .pf-exhibit-set,
+  > .pf-exhibit-pages {
+    @include pf-exhibit-motion {
+      transition: opacity .3s ease;
+    }
+  }
+
+  &:has(> .pf-viewer__frame.is-zoomed) > .pf-exhibit-set,
+  &:has(> .pf-viewer__frame.is-zoomed) > .pf-exhibit-pages {
+    visibility: hidden;
+    opacity: 0;
+
+    @include pf-exhibit-motion {
+      transition: opacity .3s ease, visibility 0s .3s;
+    }
   }
 }
 
@@ -6393,7 +6415,7 @@ $pf-deck-strokes: 15, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90;
   display: grid;
   align-content: start;
   gap: 0.5rem;
-  width: 5.5rem;
+  width: 6.5rem;
   padding: 0;
   color: var(--pf-exhibit-muted);
   text-align: left;
@@ -6445,7 +6467,7 @@ $pf-deck-strokes: 15, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 90;
   font: var(--pf-mono-label)/1.4 var(--pf-exhibit-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   border-top: 1px solid $pf-hairline;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;

@@ -2113,10 +2113,28 @@
   // picture's alt text, cut at its dates or first stop.
   function itemName(item, i) {
     let text = '';
+    let bold = '';
     if (item.caption) {
       const copy = item.caption.cloneNode(true);
       copy.querySelectorAll('.pf-viewer-only').forEach((el) => el.remove());
-      text = (copy.querySelector('strong, b') || copy).textContent;
+      // Its first line ("Engraved title page<br>Harvey Newcomb, …").
+      copy.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+      const strong = copy.querySelector('strong, b');
+      text = (strong || copy).textContent.trim().split('\n')[0];
+      bold = strong ? text.replace(/\s+/g, ' ').trim() : '';
+    }
+    // A bold line names it whole: a document by its quoted title (“List of
+    // Unbound Agric. + Papers,” ca. 1867), anything else without its dates.
+    if (bold) {
+      const quoted = bold.match(/“([^”]{3,})”/);
+      text = quoted ? quoted[1] : bold.split(/\s\(/)[0].replace(/,?\s+(ca\.\s*)?\d{3,4}(s|\s*[–-]\s*\d{2,4})?\.?$/, '');
+      text = text.replace(/[.,;:]+$/, '').trim();
+      if (text.length > 48) {
+        text = text.slice(0, 46).replace(/\s+\S*$/, '') + '…';
+      }
+      if (text) {
+        return text;
+      }
     }
     const img = item.links[0] ? linkImg(item.links[0]) : null;
     text = (text.trim() || (img ? img.alt : '')).replace(/\s+/g, ' ').trim();
@@ -2400,7 +2418,18 @@
     const media = entryMedia(entry);
     const shown = tile.querySelectorAll('.pf-exhibit-wall__img');
     // Two or more figures or books in the entry: a set (entryItems()).
-    const items = entryItems(entry);
+    let items = entryItems(entry);
+    // A book on its own whose pages turn (any but an aligned pair): its
+    // pages are the set, a thumbnail each in the strip, so every page can
+    // be seen and reached at once.
+    const pages = items.length === 1 && (items[0].links.length > 2 || (items[0].links.length === 2 && !items[0].links[0].dataset.pfAlign));
+    if (pages) {
+      const book = items[0];
+      items = book.links.map((link) => {
+        const own = link.closest('figure').querySelector(':scope > figcaption');
+        return { block: link.closest('figure'), links: [link], caption: own || book.caption, own: own };
+      });
+    }
     const set = items.length > 1;
     let setShow = null;
     let names = [];
@@ -2424,7 +2453,12 @@
       // One item at a time, its label beside it; a book's pages turn under
       // it (pageControls()), its pages' own captions as they turn when the
       // book has none of its own. The strip under them (setStrip()).
-      names = items.map(itemName);
+      // A page is named by its own caption ("Title page"), else by its
+      // number; all by number when two would read the same.
+      names = pages ? items.map((item, i) => (item.own ? itemName({ caption: item.own, links: [] }, i) : '')) : items.map(itemName);
+      if (pages && (names.some((name) => !name || /^Picture \d/.test(name)) || new Set(names).size !== names.length)) {
+        names = items.map((item, i) => Drupal.t('Page @n', { '@n': i + 1 }));
+      }
       let now = -1;
       let strip = null;
       setShow = (i, from) => {
@@ -2467,6 +2501,17 @@
         }
         strip.picks.forEach((pick, j) => markCurrent(pick, j === i));
         view.body.querySelectorAll('.pf-exhibit-mention').forEach((el) => markCurrent(el, el.dataset.pfShow === String(i)));
+        // A long strip: the shown one kept in view.
+        const pick = strip.picks[i];
+        const list = pick.closest('.pf-exhibit-set__list');
+        if (list.scrollWidth > list.clientWidth) {
+          const at = list.scrollLeft + pick.getBoundingClientRect().left - list.getBoundingClientRect().left;
+          list.scrollTo({ left: at - (list.clientWidth - pick.offsetWidth) / 2, behavior: first || reduceMotion() ? 'auto' : 'smooth' });
+        }
+        // A manuscript's transcription follows its pages (markPage()).
+        if (pages && !first) {
+          markPage(view, i, items.length, true);
+        }
         strip.prev.disabled = i === 0;
         strip.next.disabled = i === items.length - 1;
         strip.status.textContent = first ? '' : Drupal.t('@n of @total: @name', { '@n': i + 1, '@total': items.length, '@name': names[i] });
@@ -2656,7 +2701,10 @@
     if (turned) {
       markPage(view, 0, media.links.length, false);
     }
-    if (set) {
+    if (pages) {
+      markPage(view, Math.max(0, Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).findIndex((el) => el.hasAttribute('aria-current'))), items.length, false);
+    }
+    else if (set) {
       markMentions(view, items, names, setShow);
       const current = view.media.querySelector('.pf-exhibit-set__pick[aria-current]');
       const at = current ? Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).indexOf(current) : 0;

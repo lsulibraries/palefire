@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Collections cabinet gallery: the strands drift about a quarter slower (115s, 175s, 130s and 160s a loop), so the motion stays in the background and a photo stays in view long enough to catch.
+
 - **2026-12-11:** Exhibition and fellows carousels with an index beside the canvas, from lg: a brighter band. The spotlight is a 26rem circle (was a 26rem by 34rem ellipse, which read as a column of light on wide screens); the picture shows at .62 (was .48), the most that keeps every text in the band at 4.5:1 over a pure white picture, so over any picture; and the list's backing is 70% over its first third, fading to 30% at its end (was a flat 60%), so it has no hard edge. `js/exhibit-showcase.js` (`plateLift()`) then reads each picture into a quarter-size canvas once it has loaded, finds its brightest point under any text in the band, and raises the opacity (`--pf-plate-op`, at most .9) as far as that allows: a point a fraction s of the way from the band's color to white composites like white at s times the opacity. After a resize it drops back to .62 and measures again; a picture it cannot read keeps .62. Why: the band read too dark, and calibrated on a white picture the live band was darker than any picture needs. Measured with the real script over all 25 exhibitions at 1024 and 1440px: opacity 0.62 to 0.75, the list 4.67:1 or better, the text column 4.92:1 or better.
 
 - **2026-12-11:** Collections cabinet gallery: the even strands now drift down against the odd ones, at 140s and 130s a loop, so the strands read as separate slides rather than one sheet moving up. Hover, pause, the viewer and reduced motion still hold them all.
