@@ -2120,6 +2120,11 @@ HTML),
 <li>[design] Where a list stands beside an exhibition’s cover, the light on the picture behind the band is now a soft round spotlight on the cover rather than a straight band, and the picture is gently blurred, so it reads as the room’s light rather than a second picture. The list stays on the darker wash, keeping its contrast.</li>
 </ul>
 HTML),
+  $text('Fri Dec 11: Longer lines on wide screens', <<<'HTML'
+<ul>
+<li>[design] In the exhibition and fellows carousels on wide screens, the description beside the cover now runs further across the empty space before it, about 75 characters a line, so more of it shows before it is cut off.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

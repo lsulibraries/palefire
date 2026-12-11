@@ -876,6 +876,13 @@ html#{$pf-themed}[data-pf-mode="showcase"] {
     // Chrome paints the lines past the clamp into the spare room: cut them.
     clip-path: inset(0 0 calc(100% - var(--pf-showcase-lines, 3) * 1.6em) 0);
   }
+
+  // On wide screens the summary's two columns leave room beside a 44ch
+  // measure: the description runs further into it, to about 75 characters
+  // a line, so more of it shows before the clamp.
+  @include media-breakpoint-up(xl) {
+    max-width: 60ch;
+  }
 }
 
 // Enter (or Read about it): a slab the label's full width, as tall as
