@@ -465,8 +465,10 @@
             img.removeAttribute('data-pf-src');
           });
         };
+        let current = null;
         const show = (n) => {
           const next = n === null ? rest : layers.find((layer) => layer.dataset.pfLayer === n) || rest;
+          current = next === rest ? null : n;
           load(next);
           layers.forEach((layer) => layer.classList.toggle('is-on', layer === next));
         };
@@ -478,7 +480,13 @@
           });
           row.addEventListener('focus', () => show(row.dataset.pfLayer));
         });
-        list.addEventListener('pointerleave', () => show(null));
+        // Leaving the rows and gallery doesn't reset them at once: see the
+        // cushion below.
+        list.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'touch') {
+            cushion.move(event);
+          }
+        });
         list.addEventListener('focusout', (event) => {
           if (!list.contains(event.relatedTarget)) {
             show(null);
@@ -511,6 +519,68 @@
           }).observe(gallery);
         }
         document.addEventListener('visibilitychange', run);
+
+        // A cushion round the panel, so a pointer that wanders a little off
+        // it while aiming at a photo doesn't lose it: the drift stays held
+        // within HOLD_PAD of the gallery, and a drawer's photos stay up
+        // within LIST_PAD of the rows and gallery; each lets go only after
+        // the pointer has been clear of its zone for GRACE ms. Mouse and pen
+        // only; touch and the keyboard are as before.
+        const HOLD_PAD = 48;
+        const LIST_PAD = 24;
+        const GRACE = 350;
+        let at = null;
+        let frame = 0;
+        let letGo = 0;
+        let putBack = 0;
+        const within = (el, pad) => {
+          const box = el.getBoundingClientRect();
+          return at.x >= box.left - pad && at.x <= box.right + pad && at.y >= box.top - pad && at.y <= box.bottom + pad;
+        };
+        const settle = () => {
+          frame = 0;
+          if (!at) {
+            return;
+          }
+          if (within(gallery, HOLD_PAD)) {
+            window.clearTimeout(letGo);
+            letGo = 0;
+            gallery.classList.add('is-near');
+          }
+          else if (gallery.classList.contains('is-near') && !letGo) {
+            letGo = window.setTimeout(() => {
+              letGo = 0;
+              gallery.classList.remove('is-near');
+            }, GRACE);
+          }
+          if (within(list, LIST_PAD)) {
+            window.clearTimeout(putBack);
+            putBack = 0;
+          }
+          else if (current !== null && !putBack) {
+            putBack = window.setTimeout(() => {
+              putBack = 0;
+              show(null);
+            }, GRACE);
+          }
+        };
+        const cushion = {
+          move(event) {
+            at = { x: event.clientX, y: event.clientY };
+            if (!frame) {
+              frame = window.requestAnimationFrame(settle);
+            }
+          },
+        };
+        document.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'touch' && (seen || gallery.classList.contains('is-near') || current !== null)) {
+            cushion.move(event);
+          }
+        }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', () => {
+          at = { x: -9999, y: -9999 };
+          settle();
+        });
 
         // A photo clicked: its drawer's link at the same place, grown out
         // of the photo; the drift holds until the viewer closes.

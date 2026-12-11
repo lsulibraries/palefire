@@ -490,7 +490,10 @@ html.pf-a11y-motion .pf-cabinet__drawer > .pf-cabinet__row .pf-cabinet__count { 
 // where it was aimed at.
 .pf-cabinet__strand img { cursor: zoom-in; }
 
-.pf-cabinet__gallery.is-moving:not(:hover) .pf-cabinet__strand { animation-play-state: running; }
+// Held while the pointer is on the gallery or within the cushion round it
+// (.is-near, js/cabinet.js), so a pointer wandering a little off it doesn't
+// let the photo it was aimed at drift away.
+.pf-cabinet__gallery.is-moving:not(:hover, .is-near) .pf-cabinet__strand { animation-play-state: running; }
 
 // Three copies of each strand, 3px apart: one copy and one seam is a third
 // of the strand and a pixel.
