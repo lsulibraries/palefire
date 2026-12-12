@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[design] The Insights per-day row now sticks to the same weeks a year before, without its “before Nov 22” lines, and every large multiple shows one decimal.</li>
 <li>[design] Long-term reach cards now lead with a multiple like the rest of the page: what the committee’s 40 posts earned against all 429 posts before them.</li>
 <li>[design] Long-term reach now uses the same cards as Insights: each total shows the committee’s share large, then the 40 posts against the 429 before them as two bars on one scale. The Insights intro ends with its last figure.</li>
 <li>[design] Insights no longer draws rulers of the posts before and after the Nov 22 viral post; the rows above them already give those figures in plain numbers.</li>

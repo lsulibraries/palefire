@@ -68,7 +68,7 @@
             <dt>{{ r.label }}</dt>
             <dd>
               {% if r.year %}
-                <span class="pf-ig__number">{{ (r.since / r.year.total)|round(1) }}×</span>
+                <span class="pf-ig__number">{{ (r.since / r.year.total)|number_format(1) }}×</span>
                 {{ _self.pair('@n posts since @day'|t({ '@n': o.count, '@day': (data.events|first).when|split(',')|first }), r.since, '@m posts of @year'|t({ '@m': r.year.count, '@year': o.base }), r.year.total) }}
               {% else %}
                 <span class="pf-ig__number">{{ r.since|number_format }}</span>
@@ -87,7 +87,7 @@
           <div class="pf-ig__figure">
             <dt>{{ r.label }}</dt>
             <dd>
-              <span class="pf-ig__number">{{ r.times }}×</span>
+              <span class="pf-ig__number">{{ r.times|number_format(1) }}×</span>
               {{ _self.pair('Since @day'|t({ '@day': (data.events|first).when|split(',')|first }), r.since, c.key == 'ago' ? 'Same weeks, @year'|t({ '@year': c.from|slice(-4) }) : 'Earlier in @year'|t({ '@year': c.from|slice(-4) }), r.before) }}
               {% if r.rest is not null %}
                 <span class="pf-ig__change pf-igi__also"><strong>{{ r.rest }}×</strong> {{ 'without the 2 most viewed posts'|t }}</span>
@@ -113,18 +113,14 @@
             <div class="pf-ig__figure">
               <dt>{{ r.label }}</dt>
               <dd>
-                <span class="pf-ig__number">{{ r.times }}×</span>
+                <span class="pf-ig__number">{{ r.times|number_format(1) }}×</span>
                 {{ _self.pair('Since @day'|t({ '@day': c.when|split(',')|first }), r.since, 'Same weeks, @year'|t({ '@year': c.year }), r.ago, r.ago < 100 ? 1 : 0) }}
-                {% if r.early is not null %}
-                  <span class="pf-ig__change pf-igi__also"><strong>{{ r.early }}×</strong> {{ 'before @day'|t({ '@day': c.split|split(',')|first }) }}</span>
-                {% endif %}
               </dd>
             </div>
           {% endfor %}
         </dl>
         <p class="pf-ig__note">
           {% if posts and posts.since is not null and posts.ago %}{{ 'The account posted @a a day against @b a year before (@t×), so these day totals weigh how often it posted as well as how each post did.'|t({ '@a': posts.since|number_format(1), '@b': posts.ago|number_format(1), '@t': posts.times }) }}{% endif %}
-          {% if c.split %}{{ 'Since @split the viral posts carry most of the reach and views; before it, a typical post still did better than a year before, from fewer posts.'|t({ '@split': c.split }) }}{% endif %}
           {% if follows and follows.since is not null and follows.ago is null %}{{ 'Follows: @n a day, none on record a year before.'|t({ '@n': follows.since|number_format(1) }) }}{% endif %}
           {{ 'Likes, shares and saves count the posts that went out in each span, over each post’s life so far.'|t }}
         </p>

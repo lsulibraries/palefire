@@ -1314,8 +1314,8 @@ and number. Add the issue to the page's list with its sent date:
 
 The newest entries only. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
+- **2026-12-12:** Instagram Statistics Insights: the per-day row keeps to its same-weeks comparison, dropping each card's "before Nov 22" line and the note's sentence about it. Every large multiple in Insights shows one decimal (4.0x, 10.0x), as Long-term reach does.
 - **2026-12-12:** Instagram Statistics Long-term reach cards lead with a multiple, as the rest of the page does: the 40 posts' total against the 429 posts' before it (1.0x reach, 1.1x likes), one decimal always shown. The share-of-total line under the bars is removed.
 - **2026-12-12:** Instagram Statistics Long-term reach uses the Insights card layout: one card a total with the 40 posts' share as the large figure and the two sums (40 posts since Sep 15, the 429 before) as bars on one scale, so it reads like the rows above it. The bar-and-tick strips and their styles are removed. The Insights intro drops its two closing sentences, which had no figures.
 - **2026-12-12:** Instagram Statistics Insights drops its rulers of the posts before and after the Nov 22 viral post: log spacing and labels on both sides took explaining, and the typical-post and per-day rows already give the without-the-viral-posts and before-Nov-22 figures. Their styles are removed.
 - **2026-12-12:** Instagram Statistics Insights intro: each count is bold with its noun ("12 weeks", "40 times", "40 posts", "235 posts"); the multiples stay as they were.
-- **2026-12-12:** Instagram Statistics Insights intro: the words are body text and only the figures bold and bright; the empty text block left above a section once its dated list is read no longer leaves a gap under the heading.

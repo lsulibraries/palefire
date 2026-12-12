@@ -391,6 +391,10 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: The per-day row compares the same weeks only.** Its
+  "before Nov 22" lines split the row's one comparison in two; the
+  typical-post rows already set the viral posts aside.
+
 - **2026-12-12: Long-term reach cards lead with sum against sum.** The
   committee's 40 posts against the 429 before, as a multiple like every
   other card (1.0x reach), over the two sums as bars. Per-post multiples
