@@ -2157,6 +2157,8 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[content] Insights was checked for fairness. The totals now also show the 38 posts without the two viral ones (39% of 2025’s reach from 16% as many posts), the per-day table compares with the same weeks a year before rather than the summer just before, and the notes say which way each comparison leans.</li>
+<li>[content] Long-term reach adds October 2023, March 2024 and April 2024, from exports found on the Libraries Communication site and in the Giving Day 2024 postmortem. The months with no records left are hatched and named on the chart, so the blank reads as missing, not as no posts.</li>
 <li>[feature] Instagram Statistics has a Long-term reach section. The 40 posts since the committee formed on Sep 15 are 9% of the 469 posts since Dec 2024, and they earned 45% of those posts’ views and 52% of their likes. A typical post’s reach is set against every period and month since September 2021, back to the communications team’s first exports: October 2026 is the highest month on record.</li>
 <li>[feature] Insights adds rulers that split the committee’s run at Nov 22, so the committee’s own lift shows apart from the viral post: before it, a typical post already had 2.6 times the views and 2.8 times the likes of earlier in 2026.</li>
 <li>[fix] The Insights figures showed about three seconds late; they now fade in as they come into view.</li>

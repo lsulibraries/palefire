@@ -95,6 +95,9 @@
       <figure class="pf-igr__months">
         <figcaption class="pf-ig__chart-title">{{ 'A typical post’s reach'|t }} <span class="pf-ig__chart-by">{{ 'month by month, since @first'|t({ '@first': m.first }) }}</span></figcaption>
         <div class="pf-igr__plot" aria-hidden="true">
+          {% for gap in m.gaps %}
+            <span class="pf-igr__gap" style="--pf-igr-from: {{ gap.from }}%; --pf-igr-to: {{ gap.to }}%">{% if gap.to - gap.from >= 15 %}<span>{{ gap.label }}</span>{% endif %}</span>
+          {% endfor %}
           {% for g in m.grid %}
             <span class="pf-igr__grid" style="--pf-igr-y: {{ g / m.top * 100 }}%">{{ g|number_format }}</span>
           {% endfor %}
@@ -106,6 +109,9 @@
           {% endfor %}
         </div>
         <ul class="visually-hidden">
+          {% for gap in m.gaps %}
+            <li>{{ gap.label }}</li>
+          {% endfor %}
           {% for row in m.rows|filter(row => row.value is not null) %}
             <li>{{ '@month: @value (@n posts)'|t({ '@month': row.label, '@value': row.value|number_format, '@n': row.count }) }}</li>
           {% endfor %}
@@ -115,12 +121,12 @@
             <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--year" aria-hidden="true"></span>{{ 'Before @month'|t({ '@month': m.from }) }}</span>
             <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--run" aria-hidden="true"></span>{{ 'From @month'|t({ '@month': m.from }) }}</span>
           {% endif %}
-          <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--partial" aria-hidden="true"></span>{{ 'This month, so far'|t }}</span>
+          <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--partial" aria-hidden="true"></span>{{ 'This month, so far'|t }}</span>{% if m.gaps %} <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--gap" aria-hidden="true"></span>{{ 'No records kept'|t }}</span>{% endif %}
           {% if m.best %}<span class="pf-ig__hint">{{ 'Highest month: @month, @value'|t({ '@month': m.best.label, '@value': m.best.value|number_format }) }}</span>{% endif %}
         </p>
       </figure>
     {% endif %}
 
-    <p class="pf-ig__note">{{ 'A typical post is the median: half the posts reached more and half fewer, so one post that spreads far moves it little. Posts before @day come from the communications team’s monthly exports, each taken early the month after; later ones from the nightly pull, over each post’s life so far. Months without a dot had no export. Collaborations hosted on another account have no reach and are left out.'|t({ '@day': data.facts ? data.facts.from : '' }) }}</p>
+    <p class="pf-ig__note">{{ 'A typical post is the median: half the posts reached more and half fewer, so one post that spreads far moves it little. Posts before @day come from the communications team’s monthly exports, each taken early the month after; later ones from the nightly pull, over each post’s life so far. Hatched months have no records kept. Collaborations hosted on another account have no reach and are left out.'|t({ '@day': data.facts ? data.facts.from : '' }) }}</p>
   </section>
 {% endif %}

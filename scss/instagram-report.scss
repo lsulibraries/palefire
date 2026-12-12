@@ -1480,6 +1480,36 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   background: var(--pf-ig-accent);
 }
 
+// Months without records: a faint hatch, so a blank reads as missing.
+.pf-igr .pf-ig__swatch.pf-igr__swatch--gap,
+.pf-igr__gap {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--pf-ig-ink) 12%, transparent) 0 1px, transparent 1px 6px);
+}
+
+.pf-igr .pf-ig__swatch.pf-igr__swatch--gap {
+  box-shadow: inset 0 0 0 1px $pf-hairline;
+}
+
+.pf-igr__gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pf-igr-from);
+  right: calc(100% - var(--pf-igr-to));
+  display: grid;
+  place-items: center;
+  padding: 0 .5rem;
+  font-size: .75rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--pf-ig-muted);
+
+  span {
+    padding: .125rem .375rem;
+    background: var(--pf-ig-page);
+  }
+}
+
 .pf-igr .pf-ig__swatch.pf-igr__swatch--partial {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--pf-ig-accent);

@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** `build/safe-pull.js`: a local README changelog line that is in CHANGELOG.md upstream (one checkout trimmed it, the other not yet) no longer counts as a lost local addition, as was already so for incoming lines.
+
 - **2026-12-11:** Instagram Statistics Insights: the first event is named, Social Media Committee formed (`scripts/palefire_instagram_page.php`), and the comparison's caption keeps an event's capitals (`includes/instagram-insights.html.twig`).
 
 - **2026-12-11:** `build/safe-pull.js` runs the main checkout's `rebuild-css.js` (the one beside `node_modules`), so it rebuilds the CSS when run in a worktree too.

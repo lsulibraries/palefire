@@ -51,6 +51,12 @@ final class InstagramStats {
   private const HISTORY = 'scripts/data/instagram-history.json';
 
   /**
+   * How many of the most viewed posts Insights also sets aside in its sums,
+   * so a sum that rests on a post or two shows it.
+   */
+  private const OUTLIERS = 2;
+
+  /**
    * An event in the same block: a list item holding a <time> with its day,
    * as "<li><time datetime="2026-09-15">Sep 15, 2026</time>: Committee
    * formed</li>".
@@ -753,6 +759,11 @@ final class InstagramStats {
       $pull_from = min(array_column($posts, 'day'));
       $old = array_values(array_filter($history['posts'] ?? [], fn ($row): bool => is_array($row) && isset($row[0], $row[1]) && $row[0] < $pull_from && (int) $row[1] > 0));
       $total = fn (array $list, string $key): int => array_sum(array_map(fn (array $p): int => max(0, (int) ($p[$key] ?? 0)), $list));
+      // The same posts without their most viewed (OUTLIERS), so a reader can
+      // see how much of the sum rests on them.
+      $ranked = array_values($after);
+      usort($ranked, fn (array $a, array $b): int => (int) ($b['views'] ?? 0) <=> (int) ($a['views'] ?? 0));
+      $rest = array_slice($ranked, self::OUTLIERS);
       $rows = [];
       foreach (['reach' => t('Reach'), 'views' => t('Views'), 'likes' => t('Likes'), 'shares' => t('Shares')] as $key => $label) {
         $since = $total($after, $key);
@@ -780,11 +791,16 @@ final class InstagramStats {
             'total' => $in_year,
             'count' => count($year),
             'times' => round($since / $in_year, 1),
+            // Without the most viewed: their share of the year's figure, and
+            // the posts' share of the year's posts.
+            'rest' => count($rest) > 0 ? round($total($rest, $key) / $in_year * 100) : NULL,
+            'rest_posts' => count($year) ? round(count($rest) / count($year) * 100) : NULL,
           ] : NULL,
         ];
       }
       $overall = $rows ? [
         'count' => count($after),
+        'outliers' => min(self::OUTLIERS, count($after)),
         'base' => $base,
         'rows' => $rows,
       ] : NULL;
@@ -943,8 +959,27 @@ final class InstagramStats {
           $best = $row;
         }
       }
+      // Three months or more without records, named on the plot so a blank
+      // reads as missing exports, not as no posts.
+      $gaps = [];
+      $run = [];
+      foreach (array_merge($rows, [['value' => 0]]) as $row) {
+        if ($row['value'] === NULL) {
+          $run[] = $row;
+          continue;
+        }
+        if (count($run) >= 3) {
+          $gaps[] = [
+            'from' => $run[0]['x'],
+            'to' => end($run)['x'],
+            'label' => (string) t('No records, @from – @to', ['@from' => $run[0]['label'], '@to' => end($run)['label']]),
+          ];
+        }
+        $run = [];
+      }
       $months = [
         'rows' => $rows,
+        'gaps' => $gaps,
         'grid' => range($step, $top, $step),
         'top' => $top,
         'best' => $best,
@@ -983,6 +1018,10 @@ final class InstagramStats {
         }
         elseif (substr($from, 5, 2) === '01' && substr($to, 5, 2) === '12') {
           $label = $key;
+        }
+        elseif (substr($from, 0, 7) === substr($to, 0, 7)) {
+          // One month's posts: Oct 2023.
+          $label = date('M', strtotime($from)) . ' ' . $key;
         }
         else {
           $label = date('M', strtotime($from)) . ' – ' . date('M', strtotime($to)) . ' ' . $key;

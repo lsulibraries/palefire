@@ -46,7 +46,10 @@
               {% else %}
                 <span class="pf-ig__number">{{ r.since|number_format }}</span>
               {% endif %}
-              <span class="pf-ig__change pf-igi__also">{{ _self.times(r.since, r.before) }} {{ 'all @n posts since @from got'|t({ '@n': r.count, '@from': r.from }) }}</span>
+              {% if r.year and r.year.rest is not null %}
+                <span class="pf-ig__change pf-igi__also">{{ 'Without the @k most viewed, the other @n posts got'|t({ '@k': o.outliers, '@n': o.count - o.outliers }) }} <strong>{{ r.year.rest }}%</strong> {{ 'of @year’s, from @p% as many posts'|t({ '@year': o.base, '@p': r.year.rest_posts }) }}</span>
+              {% endif %}
+              <span class="pf-ig__change pf-igi__also">{{ _self.times(r.since, r.before) }} {{ 'the @n posts on record since @from got'|t({ '@n': r.count, '@from': r.from }) }}</span>
             </dd>
           </div>
         {% endfor %}
@@ -68,7 +71,7 @@
       </dl>
     {% endfor %}
     {% if data.compared %}
-      <p class="pf-ig__note">{{ 'A typical post is the median: half the posts did better and half worse, so the one post that spread far barely moves it. Averages, which it does move, run higher still.'|t }}</p>
+      <p class="pf-ig__note">{{ 'A typical post is the median: half the posts did better and half worse, so a post that spreads far barely moves it. Views, likes and shares keep adding up over a post’s life, so the earlier periods have had longer to gather theirs: each comparison leans toward the past. Records are missing for May 2022 to April 2024.'|t }}</p>
     {% endif %}
 
     {% if data.events %}
@@ -82,7 +85,7 @@
     {% if data.steps %}
       {% set st = data.steps %}
       <figure class="pf-igr__steps">
-        <figcaption class="pf-ig__chart-title">{{ 'Before @event and since'|t({ '@event': st.split_when }) }} <span class="pf-ig__chart-by">{{ 'log scale; after @day past the break'|t({ '@day': st.split_when }) }}</span></figcaption>
+        <figcaption class="pf-ig__chart-title">{{ 'The committee’s posts before the viral post on @event, and after'|t({ '@event': st.split_when }) }} <span class="pf-ig__chart-by">{{ 'spaced by how many times larger; the weeks since sit past the break'|t }}</span></figcaption>
         {% for r in st.rulers %}
           <div class="pf-igr__step">
             <span class="pf-igr__name">{{ r.label }}<small>{{ r.how }}</small></span>
@@ -100,12 +103,11 @@
       {% set c = data.compare %}
       <div class="pf-ig__table-wrap pf-igi__compare" tabindex="0" role="region" aria-labelledby="{{ uid }}-compare">
         <table class="pf-ig__table">
-          <caption id="{{ uid }}-compare" class="pf-ig__table-title">{{ 'A day, on average: since @event (@day, @n days) and before'|t({ '@event': c.event, '@day': c.when, '@n': c.days }) }}</caption>
+          <caption id="{{ uid }}-compare" class="pf-ig__table-title">{{ 'A day, on average: the @n days since @day, against the same weeks a year before'|t({ '@n': c.days, '@day': c.when }) }}</caption>
           <thead>
             <tr>
               <th scope="col">{{ 'Figure'|t }}</th>
               <th scope="col">{{ 'Since'|t }}</th>
-              <th scope="col">{{ 'The days before'|t }}<span class="pf-igi__span">{{ c.before }}</span></th>
               <th scope="col">{{ 'A year before'|t }}<span class="pf-igi__span">{{ c.ago }}</span></th>
             </tr>
           </thead>
@@ -114,7 +116,7 @@
               <tr>
                 <th scope="row">{{ r.label }}</th>
                 <td><strong>{{ r.since is null ? '–' : (r.since >= 100 ? r.since|round|number_format : r.since|number_format(1)) }}</strong></td>
-                {% for was in [r.before, r.ago] %}
+                {% for was in [r.ago] %}
                   <td>
                     {{- was is null ? '–' : (was >= 100 ? was|round|number_format : was|number_format(1)) -}}
                     {% if was is not null and was > 0 and r.since is not null %}
@@ -128,7 +130,7 @@
           </tbody>
         </table>
       </div>
-      <p class="pf-ig__note">{{ 'Likes, shares and saves count the posts that went out in each span, over each post’s life so far, so newer posts have had less time to gather them. Changes compare a day’s average since with the same span’s.'|t }}</p>
+      <p class="pf-ig__note">{{ 'Set against the same weeks of the school year, not the summer just before. Since @split the viral posts carry most of the reach and views. Likes, shares and saves count the posts that went out in each span, over each post’s life so far.'|t({ '@split': data.steps ? data.steps.split_when : c.when }) }}</p>
     {% endif %}
   </section>
 {% endif %}

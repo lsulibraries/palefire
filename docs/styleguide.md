@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram long-term reach: months without records are a band (`.pf-igr__gap`) in a 12% ink hatch at 1px every 6px, named on the plot when at least 15% wide, with a hatched, hairline-outlined key swatch.
 - **2026-12-12:** Instagram insights: a row of figures takes as many columns as it has (`--pf-igi-cols`, four at most) from a 60rem container.
 - **2026-12-12:** Instagram report: a Posts figure leads the figures, chart and table; a figure marked `neutral` shows its change in the ink color, without `is-up` or `is-down`. The event line takes the wide plot's 13rem from a 40rem container. Instagram insights: under each multiple a pair (`.pf-igi__pair`), name, bar and value a row, 0.625rem bars in `--pf-ig-accent` (since) and `--pf-ig-bar`, the longer full width, growing in with the figures; names on their own line under a 40rem container; figures two a row until 60rem.
 - **2026-12-12:** Instagram insights at a glance: the weekly timeline is gone; rows of four figures (two under 40rem) each lead with one multiple at the figure size, its raw numbers under it, under a 1rem title with its comparison in muted 0.875rem. On the report's chart an event is a dashed 55% ink line through the plot at its place in the bar's period, with the numbered dot at its top, named in the key. Long-term reach keeps two headline figures.

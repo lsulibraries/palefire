@@ -384,3 +384,10 @@ it) when it is reversed, and say what replaced it.
   went from a median of 2 to 7, and "3.5×" from single digits overstates
   it in a meeting. Below 10 the figure is left out of the typical-post rows;
   totals keep it, being in the thousands.
+
+- **2026-12-12: Insights says what each sum rests on, and compares like
+  seasons.** A total that rests on two viral posts also shows the other 38
+  posts alone; the per-day table drops "the days before" (mostly summer
+  break) for the same weeks a year before; older totals say "on record",
+  since exports are missing. Gaps in the record are drawn and named rather
+  than left blank.
