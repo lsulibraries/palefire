@@ -191,14 +191,14 @@ html.pf-reading-dark .pf-ig {
   gap: 0 1.5rem;
   margin: 0;
 
-  // Seven figures: four and three, then one row once each has room for
+  // Nine figures: three rows of three, then one row once each has room for
   // its number and its change line.
   @container pf-ig (min-width: 40rem) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  @container pf-ig (min-width: 68rem) {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+  @container pf-ig (min-width: 84rem) {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
 }
 

@@ -2,7 +2,7 @@
 
 /**
  * @file
- * Keeps the posts made and their likes by month, back to the first post.
+ * Keeps posts, likes and comments by month, back to the first post.
  *
  *   drush php:script scripts/palefire_instagram_post_counts.php
  *   drush php:script scripts/palefire_instagram_post_counts.php -- apply=1
@@ -12,8 +12,9 @@
  * which miss whole months (May 2022 to September 2023, November 2023 to
  * February 2024, September 2024) and everything before September 2021. The
  * Instagram API still lists every post the account has kept, with its day
- * and its likes, so this reads that list once and keeps, by month (Pacific
- * time, as the exports and the pull do), the posts made and their likes.
+ * and its likes and comments, so this reads that list once and keeps, by
+ * month (Pacific time, as the exports and the pull do), the posts made and
+ * their likes and comments.
  * The report uses them only for months the exports don't cover whole.
  *
  * Reach, views, shares and saves are not read: Meta no longer keeps them for
@@ -84,7 +85,7 @@ if ($account === '') {
 // Every post the API lists, by month.
 $monthly = [];
 $count = 0;
-$query = ['fields' => 'id,timestamp,like_count', 'limit' => 100];
+$query = ['fields' => 'id,timestamp,like_count,comments_count', 'limit' => 100];
 $pages = 0;
 do {
   $page = $get($account . '/media', $query);
@@ -95,6 +96,7 @@ do {
     $month = (new \DateTimeImmutable((string) $media['timestamp']))->setTimezone($tz)->format('Y-m');
     $monthly[$month]['posts'] = ($monthly[$month]['posts'] ?? 0) + 1;
     $monthly[$month]['likes'] = ($monthly[$month]['likes'] ?? 0) + max(0, (int) ($media['like_count'] ?? 0));
+    $monthly[$month]['comments'] = ($monthly[$month]['comments'] ?? 0) + max(0, (int) ($media['comments_count'] ?? 0));
     $count++;
   }
   $after = (string) ($page['paging']['cursors']['after'] ?? '');
@@ -107,9 +109,9 @@ if (!$monthly) {
   return;
 }
 ksort($monthly);
-printf("%-8s %6s %8s\n", 'Month', 'Posts', 'Likes');
+printf("%-8s %6s %8s %9s\n", 'Month', 'Posts', 'Likes', 'Comments');
 foreach ($monthly as $month => $m) {
-  printf("%-8s %6d %8d\n", $month, $m['posts'], $m['likes']);
+  printf("%-8s %6d %8d %9d\n", $month, $m['posts'], $m['likes'], $m['comments']);
 }
 print "\n$count posts in " . count($monthly) . ' months, ' . array_key_first($monthly) . ' to ' . array_key_last($monthly) . ".\n";
 

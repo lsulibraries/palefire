@@ -391,6 +391,11 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: Comments is a figure of its own.** Like likes, a post's
+  comment count is a live counter Meta keeps for every post, so it reaches
+  back to 2014 where reach and the rest cannot. It sits after Likes; the
+  nine figures are three rows of three from 40rem.
+
 - **2026-12-12: Posts and likes reach back to 2014; by month the chart
   shows two years at a time.** The exports' gaps were missing files, not a
   quiet account: the API lists every post, so posts and likes by month come

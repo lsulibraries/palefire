@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics Long-term reach drops its typical-post part: the month-by-month chart and its two figures (a typical post since Sep 15, the best month). The section is the 40 posts against the 429 before, with a note that the earlier posts have had longer to gather their figures. The chart's styles are removed.
+
 - **2026-12-12:** Instagram Statistics Insights: the per-day row keeps to its same-weeks comparison, dropping each card's "before Nov 22" line and the note's sentence about it. Every large multiple in Insights shows one decimal (4.0x, 10.0x), as Long-term reach does.
 
 - **2026-12-12:** Instagram Statistics Long-term reach cards lead with a multiple, as the rest of the page does: the 40 posts' total against the 429 posts' before it (1.0x reach, 1.1x likes), one decimal always shown. The share-of-total line under the bars is removed.

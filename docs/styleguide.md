@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram report figures: nine with Comments, so `.pf-ig__figures` is three across from 40rem (was four) and nine across from 84rem (was seven from 68rem); two across below 40rem.
 - **2026-12-12:** Instagram report chart, by month: two years at a time, the last two first, with a Years list after its title (`.pf-ig__years`, a small form select at 44px, shown by the script by month only); a picked month outside them moves the chart. Two years without the figure say so in the plot's place (`.pf-ig__none`). By quarter over many years, a chart under 40rem names every other year (`.pf-ig__col.is-alt-group`).
 - **2026-12-12:** Instagram report chart: a run of periods without the shown figure is one break column (`.pf-ig__col--gap`, a muted mono `//` on the baseline on the page color, its span in its title and for screen readers); each figure starts at its own first period. Over 30 bars (`.pf-ig__bars.is-many`): only the picked or hovered bar shows its value, only quarter months and years are named, and under 40rem only years.
 - **2026-12-12:** Instagram long-term reach: the month chart and its styles are removed (`.pf-igr__figures`, `__months`, `__plot`, `__grid`, `__gap`, `__year`, `__month`, `__tip`, `__key-item` and the `.pf-igr` swatches); the section uses only the Insights card styles.

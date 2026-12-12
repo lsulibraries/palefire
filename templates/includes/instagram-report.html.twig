@@ -172,7 +172,7 @@
     {% for d in days %}
       {% set starts = starts|merge(['@figures @day'|t({ '@figures': late|filter(m => m.since == d)|map(m => m.label|lower)|join(' and '), '@day': d })]) %}
     {% endfor %}
-    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}{% if starts %} {{ 'Instagram’s account-wide daily totals are on record only from these days: @starts.'|t({ '@starts': starts|join('; ') }) }}{% endif %}{% if data.exported %} {{ 'Posts, likes, shares and saves before @day come from the communications team’s monthly exports, each taken early the month after, so those posts had less time to gather likes and shares. A month with no export, or one whose export left a figure blank, is stepped over (//).'|t({ '@day': data.exported }) }}{% endif %}</p>
+    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}{% if starts %} {{ 'Instagram’s account-wide daily totals are on record only from these days: @starts.'|t({ '@starts': starts|join('; ') }) }}{% endif %}{% if data.exported %} {{ 'Shares and saves before @day come from the communications team’s monthly exports, each taken early the month after, so those posts had less time to gather them. Posts, likes and comments come from the same exports where a month has one, and otherwise from Instagram’s list of every post, back to December 2014. A month with no record of a figure is stepped over (//).'|t({ '@day': data.exported }) }}{% endif %}</p>
 
     <div class="pf-ig__posts">
       <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>

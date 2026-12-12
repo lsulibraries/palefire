@@ -84,7 +84,7 @@ final class InstagramStats {
    * others come from them; a post figure after the interactions it is part
    * of, follows last.
    */
-  private const ORDER = ['posts', 'reach', 'views', 'interactions', 'likes', 'shares', 'saves', 'follows'];
+  private const ORDER = ['posts', 'reach', 'views', 'interactions', 'likes', 'comments', 'shares', 'saves', 'follows'];
 
   /**
    * Figures added up from the posts kept, as key => [label, what it is],
@@ -95,6 +95,7 @@ final class InstagramStats {
   public const POST_METRICS = [
     'posts' => ['Posts', 'Photos, carousels and reels that went out in the period. Stories are not counted.'],
     'likes' => ['Likes', 'Likes on the posts that went out in the period, over each post’s life so far.'],
+    'comments' => ['Comments', 'Comments on the posts that went out in the period, over each post’s life so far.'],
     'shares' => ['Shares', 'Shares of the posts that went out in the period, over each post’s life so far.'],
     'saves' => ['Saves', 'Saves of the posts that went out in the period, over each post’s life so far.'],
   ];
@@ -245,7 +246,7 @@ final class InstagramStats {
     $kept = [];
     if ($posted !== '') {
       $history ??= self::history();
-      $columns = ['posts' => NULL, 'likes' => 2, 'shares' => 3, 'saves' => 4];
+      $columns = ['posts' => NULL, 'likes' => 2, 'shares' => 3, 'saves' => 4, 'comments' => 5];
       $old = [];
       foreach ($history['posts'] ?? [] as $row) {
         if (!is_array($row) || !isset($row[0]) || (string) $row[0] >= $posted) {
@@ -269,14 +270,14 @@ final class InstagramStats {
       }
 
       // Then, for the months the exports don't cover whole, the posts made
-      // and their likes as the API lists them now
+      // and their likes and comments as the API lists them now
       // (scripts/palefire_instagram_post_counts.php), back to the first
       // post. Reach and the rest Meta no longer keeps for old posts.
       foreach ($data['monthly'] ?? [] as $month => $m) {
         if (!is_array($m) || !preg_match('/^\d{4}-\d{2}$/', (string) $month) || $month . '-01' >= $posted || substr($posted, 0, 7) === $month) {
           continue;
         }
-        foreach (['posts', 'likes'] as $key) {
+        foreach (['posts', 'likes', 'comments'] as $key) {
           if (isset($m[$key]) && !isset($kept[$key][$month])) {
             $sums[$key][$month] = (int) $m[$key];
             $kept[$key][$month] = TRUE;
