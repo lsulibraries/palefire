@@ -391,6 +391,12 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: Long-term reach cards lead with sum against sum.** The
+  committee's 40 posts against the 429 before, as a multiple like every
+  other card (1.0x reach), over the two sums as bars. Per-post multiples
+  were offered and declined: the section is about the 40 against the 429.
+  This replaces the share as the large figure in the entry below.
+
 - **2026-12-12: Long-term reach shares are Insights cards.** One way to
   read a comparison across the page: a large figure over two labeled bars.
   The share is the large figure, not a multiple: the 40 posts' totals sit

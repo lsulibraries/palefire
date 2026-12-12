@@ -40,16 +40,17 @@
       {% set rows = s.rows|filter(r => r.key != 'posts') %}
       {% set since = '@n posts since @day'|t({ '@n': data.facts.posts, '@day': e.when|split(',')|first }) %}
       {% set before = posts ? '@n posts before'|t({ '@n': (posts.total - posts.since)|number_format }) : 'Before'|t %}
-      {# As in Insights: each total's share earned by the posts since the
-         event, over the two sums as bars on one scale. #}
+      {# As in Insights: the posts since the event against all the posts
+         before, sum against sum, as a multiple over the two as bars on one
+         scale. #}
       <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: 3">
         {% for row in rows %}
           <div class="pf-ig__figure">
             <dt>{{ row.label }}</dt>
             <dd>
-              <span class="pf-ig__number">{{ row.share }}%</span>
-              {{ _self.pair(since, row.since, before, row.total - row.since) }}
-              {% if posts %}<span class="pf-ig__change">{{ 'of the total, from'|t }} <strong>{{ posts.share }}%</strong> {{ 'of the posts'|t }}</span>{% endif %}
+              {% set then = row.total - row.since %}
+              <span class="pf-ig__number">{{ then > 0 ? (row.since / then)|number_format(1) ~ '×' : row.since|number_format }}</span>
+              {{ _self.pair(since, row.since, before, then) }}
               {% if row.note %}<span class="pf-ig__change">{{ row.note|capitalize }}</span>{% endif %}
             </dd>
           </div>
