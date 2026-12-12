@@ -103,7 +103,6 @@ HTML],
     'wide' => TRUE,
     'blocks' => [
       [NULL, <<<'HTML'
-<p>Every post since Dec 9, 2024 is on record in full, from the nightly pull: reach, views, likes, shares, saves and comments. Here the posts since the committee formed are set against the 429 before them, and a typical post’s reach is followed month by month.</p>
 <p>[instagram-reach]</p>
 <ul>
 <li><time datetime="2026-09-15">Sep 15, 2026</time>: Social Media Committee formed</li>

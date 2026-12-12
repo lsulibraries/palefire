@@ -21,6 +21,40 @@
   {% set e = data.event %}
   <section class="pf-ig pf-igr" id="{{ uid }}" aria-label="{{ 'Long-term reach'|t }}" data-pf-igr>
 
+    {% if data.shares %}
+      <h3 class="pf-igi__row-title">{{ '@n posts vs. the @m months before'|t({ '@n': data.facts.posts, '@m': data.shares.months }) }} <span>{{ 'Every post since @from, on record in full: reach, views, likes, shares, saves and comments'|t({ '@from': data.shares.from }) }}</span></h3>
+    {% endif %}
+    {% if data.shares %}
+      {% set s = data.shares %}
+      <figure class="pf-igr__shares">
+        <figcaption class="pf-ig__chart-title">{{ 'What the @n posts since @day earned'|t({ '@n': data.facts.posts, '@day': e.when }) }} <span class="pf-ig__chart-by">{{ 'of all @total since @from'|t({ '@total': (data.facts.posts + data.facts.before)|number_format, '@from': s.from }) }}</span></figcaption>
+        <ul class="pf-igr__rows" role="list" style="--pf-igr-at: {{ s.at }}%">
+          {% for row in s.rows %}
+            <li class="pf-igr__row{{ loop.first ? ' pf-igr__row--scale' }}">
+              <span class="pf-igr__name">{{ row.label }}{% if row.note %}<small>{{ row.note }}</small>{% endif %}</span>
+              <span class="pf-igr__strip" aria-hidden="true">
+                {%- for seg in row.segments -%}
+                  <i class="is-{{ seg.tone }}" style="flex-grow: {{ seg.value }}"></i>
+                {%- endfor -%}
+                <b class="pf-igr__mark"></b>
+              </span>
+              <span class="pf-igr__share"><strong>{{ row.share }}%</strong><span>{{ '@since of @total'|t({ '@since': row.since|number_format, '@total': row.total|number_format }) }}</span></span>
+            </li>
+            {% if loop.first and s.rows|length > 1 %}
+              <li class="pf-igr__funnel" aria-hidden="true" style="--pf-igr-to: {{ 100 - (s.rows[1].share) }}%"></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <p class="pf-ig__key">
+          {% for k in s.keys %}<span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--{{ k.tone }}" aria-hidden="true"></span>{{ k.label }}</span> {% endfor %}
+          <span class="pf-igr__key-item"><span class="pf-igr__swatch-mark" aria-hidden="true"></span>{{ 'Where the posts since @day begin in the count'|t({ '@day': e.when }) }}</span>
+        </p>
+      </figure>
+    {% endif %}
+
+    {% if data.ladder or data.months %}
+      <h3 class="pf-igi__row-title">{{ 'A typical post vs. every month since @first'|t({ '@first': data.months ? data.months.first : data.ladder.first }) }} <span>{{ 'The median post’s reach, from the team’s exports and the nightly pull'|t }}</span></h3>
+    {% endif %}
     {% if data.ladder or data.months %}
       <dl class="pf-ig__figures pf-igr__figures">
         {% if data.ladder and data.ladder.times %}
@@ -48,34 +82,6 @@
           </div>
         {% endif %}
       </dl>
-    {% endif %}
-
-    {% if data.shares %}
-      {% set s = data.shares %}
-      <figure class="pf-igr__shares">
-        <figcaption class="pf-ig__chart-title">{{ 'What the @n posts since @day earned'|t({ '@n': data.facts.posts, '@day': e.when }) }} <span class="pf-ig__chart-by">{{ 'of all @total since @from'|t({ '@total': (data.facts.posts + data.facts.before)|number_format, '@from': s.from }) }}</span></figcaption>
-        <ul class="pf-igr__rows" role="list" style="--pf-igr-at: {{ s.at }}%">
-          {% for row in s.rows %}
-            <li class="pf-igr__row{{ loop.first ? ' pf-igr__row--scale' }}">
-              <span class="pf-igr__name">{{ row.label }}{% if row.note %}<small>{{ row.note }}</small>{% endif %}</span>
-              <span class="pf-igr__strip" aria-hidden="true">
-                {%- for seg in row.segments -%}
-                  <i class="is-{{ seg.tone }}" style="flex-grow: {{ seg.value }}"></i>
-                {%- endfor -%}
-                <b class="pf-igr__mark"></b>
-              </span>
-              <span class="pf-igr__share"><strong>{{ row.share }}%</strong><span>{{ '@since of @total'|t({ '@since': row.since|number_format, '@total': row.total|number_format }) }}</span></span>
-            </li>
-            {% if loop.first and s.rows|length > 1 %}
-              <li class="pf-igr__funnel" aria-hidden="true" style="--pf-igr-to: {{ 100 - (s.rows[1].share) }}%"></li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-        <p class="pf-ig__key">
-          {% for k in s.keys %}<span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--{{ k.tone }}" aria-hidden="true"></span>{{ k.label }}</span> {% endfor %}
-          <span class="pf-igr__key-item"><span class="pf-igr__swatch-mark" aria-hidden="true"></span>{{ 'Where the posts since @day begin in the count'|t({ '@day': e.when }) }}</span>
-        </p>
-      </figure>
     {% endif %}
 
     {% if data.ladder %}

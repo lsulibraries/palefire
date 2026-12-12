@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[content] Long-term reach now opens with “40 posts vs. the 21 months before” over its share strips, then “A typical post vs. every month since Sep 2021” over the figures and charts, in place of its intro paragraph.</li>
 <li>[content] Insights no longer lists its dated events in a numbered list, a leftover from the weekly timeline; the intro, headers and rulers already name the days that matter.</li>
 <li>[content] The “40 posts vs. all 235 of 2025” row no longer adds a line against every post on record since 2021 or 2024, a second comparison under a header about 2025; Long-term reach already shows that share.</li>
 <li>[fix] On phones, the typical-post subheaders no longer start a line with their dot.</li>

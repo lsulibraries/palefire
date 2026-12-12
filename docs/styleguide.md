@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram long-term reach uses the Insights row title (`.pf-igi__row-title`) for its two parts; the share strips come first.
 - **2026-12-12:** Instagram Insights: the numbered events list (`.pf-igi__events`) is removed; `.pf-igi__mark-no` stays for the report chart's event lines.
 - **2026-12-12:** Instagram Insights row titles (`.pf-igi__row-title`): 1.25rem, 1.5rem from a 40rem container, 600 weight, -0.01em tracking, 1.25 leading; the subheader under them .9375rem muted, .375rem below; 3rem above each row.
 - **2026-12-12:** Instagram Insights: `.pf-igi__pair-value` is 600 weight in `--pf-ig-strong` on both bars, and `strong` inside `.pf-ig__change` likewise; the large multiples keep their weight. Never use Drupal `%` placeholders in these lines: Bootstrap's `.placeholder` turns their `em` into a gray block.

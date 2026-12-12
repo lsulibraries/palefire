@@ -1116,7 +1116,9 @@ final class InstagramStats {
           ];
         }
         $keys[] = ['tone' => 'run', 'label' => (string) t('Since @day', ['@day' => $event['when']])];
-        $shares = ['rows' => $rows, 'at' => $at, 'from' => self::day($post_from), 'keys' => $keys];
+        // Whole months from the first pulled post to the event, for the title.
+        $span = (new \DateTimeImmutable($post_from))->diff(new \DateTimeImmutable($event['day']));
+        $shares = ['rows' => $rows, 'at' => $at, 'from' => self::day($post_from), 'keys' => $keys, 'months' => $span->y * 12 + $span->m];
         $facts = [
           'posts' => $rows[0]['since'],
           'before' => $rows[0]['total'] - $rows[0]['since'],

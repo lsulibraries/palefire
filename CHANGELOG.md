@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics Insights: Likes leads the totals on a row of its own across the full width, with Reach, Views and Shares in three columns under it (`.pf-igi__figures--one`).
+
 - **2026-12-12:** Instagram Statistics Insights: the per-day table becomes a row of multiples with paired bars against the same weeks a year before, each also measured up to the day before the viral post (`InstagramStats::insights()` `compare` `times`, `early`), with the posting rate and follows in the note. The per-day gains are mostly the viral weeks (reach 8.3x overall, 1.3x before Nov 22, from 0.7x as many posts a day), and the row says so. The totals row is "compared to the entire year of 2025 combined", with Likes on a row of its own. Long-term reach's month dots name their month, figure and post count on hover.
 
 - **2026-12-12:** Instagram Statistics Insights opens with the committee's results in a few sentences, drawn from the live figures (weeks since it formed, posts, typical-post multiples, the total against 2025 and what the two most viewed posts add). The "without the 2 most viewed" caveat moves from the four totals to the typical-post figures (`InstagramStats::multiples()` `rest`), where it shows the median barely moves: 2.5x becomes 2.4x. Long-term reach's intro now speaks of the full record that begins Dec 9, 2024, and its legends space each swatch from its label.
