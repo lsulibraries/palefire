@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics Insights drops its rulers of the posts before and after the Nov 22 viral post: log spacing and labels on both sides took explaining, and the typical-post and per-day rows already give the without-the-viral-posts and before-Nov-22 figures. Their styles are removed.
+
 - **2026-12-12:** Instagram Statistics Insights intro: each count is bold with its noun ("12 weeks", "40 times", "40 posts", "235 posts"); the multiples stay as they were.
 
 - **2026-12-12:** Instagram Statistics Insights intro: the words are body text and only the figures bold and bright; the empty text block left above a section once its dated list is read no longer leaves a gap under the heading.

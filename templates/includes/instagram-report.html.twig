@@ -135,7 +135,16 @@
         </tbody>
       </table>
     </div>
-    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}</p>
+    {# The account-wide daily figures on record from a later day than the
+       report, each day once with the figures that start on it. #}
+    {% set late = data.metrics|filter(m => not m.post and m.since and m.since != data.first) %}
+    {% set days = [] %}
+    {% for m in late %}{% if m.since not in days %}{% set days = days|merge([m.since]) %}{% endif %}{% endfor %}
+    {% set starts = [] %}
+    {% for d in days %}
+      {% set starts = starts|merge(['@figures @day'|t({ '@figures': late|filter(m => m.since == d)|map(m => m.label|lower)|join(' and '), '@day': d })]) %}
+    {% endfor %}
+    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}{% if starts %} {{ 'Instagram’s account-wide daily totals are on record only from these days: @starts.'|t({ '@starts': starts|join('; ') }) }}{% endif %}</p>
 
     <div class="pf-ig__posts">
       <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>
