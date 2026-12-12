@@ -2164,6 +2164,7 @@ HTML),
 <li>[feature] The report’s chart marks the committee’s first post, Sep 24, with a numbered line in its bar.</li>
 <li>[feature] The Instagram report adds a Posts figure, the posts made each month, so the chart shows that the committee posted less (15, 15 and 11 a month, against about 20 earlier in 2026) while its reach grew. Its change from a year before is left uncolored: fewer posts is neither good nor bad.</li>
 <li>[design] Each figure in Insights now has two labeled bars under its multiple, the committee’s period against the one it is set against, so the difference shows before anyone reads a number.</li>
+<li>[content] Long-term reach’s best month is now “Best month for a typical post, whole months” (October 2026), with December so far shown under it. The chart at the top counts the whole account’s reach, where December leads, so the two no longer seem to disagree.</li>
 <li>[fix] The Sep 24 line on the report’s chart stopped short of the bars on wide screens; it now runs the full height.</li>
 </ul>
 HTML),

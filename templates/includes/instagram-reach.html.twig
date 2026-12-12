@@ -36,10 +36,14 @@
         {% if data.months and data.months.best %}
           {% set best = data.months.best %}
           <div class="pf-ig__figure">
-            <dt>{{ 'The best month since @first'|t({ '@first': data.months.first }) }}</dt>
+            <dt>{{ 'Best month for a typical post, whole months since @first'|t({ '@first': data.months.first }) }}</dt>
             <dd>
               <span class="pf-ig__number">{{ best.label }}</span>
               <span class="pf-ig__change">{{ 'A typical post reached @value, from @n posts'|t({ '@value': best.value|number_format, '@n': best.count }) }}</span>
+              {% set running = data.months.rows|last %}
+              {% if running.partial and running.value is not null %}
+                <span class="pf-ig__change">{{ '@month so far: @value, from @n posts. It joins when the month ends.'|t({ '@month': running.label|split(' ')|first, '@value': running.value|number_format, '@n': running.count }) }}</span>
+              {% endif %}
             </dd>
           </div>
         {% endif %}
