@@ -55,6 +55,7 @@
     metrics: data.metrics,
     selected: data.selected,
     recent: data.recent,
+    listed: data.listed,
     metric: metric,
   } %}
   <section class="pf-ig" id="{{ uid }}" aria-labelledby="{{ uid }}-title" data-pf-ig="{{ payload|json_encode }}"{% if marks %} data-pf-ig-marks="{{ marks|json_encode }}"{% endif %}>
@@ -97,7 +98,7 @@
     </div>
 
     <figure class="pf-ig__chart">
-      <figcaption class="pf-ig__chart-title"><span data-pf-ig-chart-title>{{ metric_label }}</span> <span class="pf-ig__chart-by" data-pf-ig-chart-by>{{ 'by month'|t }}</span> <label class="pf-ig__years" data-pf-ig-years hidden><span class="visually-hidden">{{ 'Years in the chart'|t }}</span><select class="form-select form-select-sm"></select></label></figcaption>
+      <figcaption class="pf-ig__chart-title"><span data-pf-ig-chart-title>{{ metric_label }}</span> <span class="pf-ig__chart-by" data-pf-ig-chart-by>{{ 'by month'|t }}</span></figcaption>
       <div class="pf-ig__switch pf-ig__switch--metrics" role="group" aria-label="{{ 'Figure in the chart'|t }}" data-pf-ig-metrics hidden>
         {% for m in data.metrics %}
           <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}</button>
@@ -136,7 +137,7 @@
           {% endif %}
         {% endfor %}
       </ol>
-      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}{% for mk in marks %} <span class="pf-ig__mark-key"><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ mk.day }}">{{ mk.when }}</time>: {{ mk.label }}</span>{% endfor %}<span class="pf-ig__hint" data-pf-ig-hint hidden>{{ 'Pick a bar or a row to see its month'|t }}</span></p>
+      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}{% for mk in marks %} <span class="pf-ig__mark-key"><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ mk.day }}">{{ mk.when }}</time>: {{ mk.label }}</span>{% endfor %}<span class="pf-ig__hint" data-pf-ig-hint hidden>{{ 'Pick a bar or a row to see its month'|t }}</span>{# Under the chart, apart from its title: which two years it shows. #}<label class="pf-ig__years" data-pf-ig-years hidden>{{ 'Years'|t }} <select class="form-select form-select-sm"></select></label></p>
     </figure>
 
     <div class="pf-ig__table-wrap" tabindex="0" role="region" aria-labelledby="{{ uid }}-table-title">
@@ -175,7 +176,8 @@
     </p>
 
     <div class="pf-ig__posts">
-      <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>
+      {% set liked = (data.posts[data.selected] ?? [])|filter(p => not p.liked)|length == 0 and (data.posts[data.selected] ?? [])|length > 0 %}
+      <p class="pf-ig__posts-title"><span data-pf-ig-posts-by>{{ liked ? 'Most liked posts'|t : 'Most viewed posts'|t }}</span> <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>
       {# A thumbnail column only once some post in the list has one
          (InstagramStats::thumbUri(), saved by the nightly pull). The picture
          repeats the caption's link, so it is left out of the tab order and
@@ -198,12 +200,15 @@
               <p class="pf-ig__caption"><a href="{{ post.url }}" target="_blank" rel="noopener">{{ post.caption }}<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a></p>
               <p class="pf-ig__post-figures">
                 {%- if post.views %}{{ '@n views'|t({ '@n': post.views|number_format }) }} · {% endif -%}
-                {{ '@n reached'|t({ '@n': post.reach|number_format }) }} · {{ '@n likes'|t({ '@n': post.likes|number_format }) }} · {{ '@n comments'|t({ '@n': post.comments|number_format }) }} · {{ '@n shares'|t({ '@n': post.shares|number_format }) }} · {{ '@n saves'|t({ '@n': post.saves|number_format }) }}
+                {%- if not post.liked %}{{ '@n reached'|t({ '@n': post.reach|number_format }) }} · {% endif -%}
+                {{ '@n likes'|t({ '@n': post.likes|number_format }) }} · {{ '@n comments'|t({ '@n': post.comments|number_format }) }}
+                {%- if not post.liked %} · {{ '@n shares'|t({ '@n': post.shares|number_format }) }} · {{ '@n saves'|t({ '@n': post.saves|number_format }) }}{% endif %}
               </p>
             </div>
           </li>
         {% else %}
-          <li class="pf-ig__post pf-ig__post--none">{{ 'No posts in this period.'|t }}</li>
+          {# Before the pull, months have counts but no single posts. #}
+          <li class="pf-ig__post pf-ig__post--none">{{ data.listed and data.recent and sel and sel.months|last < data.recent ? 'Posts are listed one by one from @month.'|t({ '@month': data.listed }) : 'No posts in this period.'|t }}</li>
         {% endfor %}
       </ol>
     </div>

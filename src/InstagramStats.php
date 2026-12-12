@@ -31,6 +31,15 @@ final class InstagramStats {
 
   public const CACHE_TAG = 'palefire_instagram_stats';
 
+  /**
+   * Where palefire_instagram_post_counts.php keeps every post the API lists,
+   * by month (Y-m): id, published (Y-m-d H:i, Pacific), type, caption, url,
+   * likes and comments. Kept apart from STATE, which the nightly pull reads
+   * and writes, so that stays small. The report lists a month's most liked
+   * from it where the pull has no posts.
+   */
+  public const OLDER = 'palefire.instagram_older_posts';
+
   public const MARKER = '#<p>\s*\[instagram\]\s*</p>#i';
 
   /**
@@ -117,7 +126,7 @@ final class InstagramStats {
    */
   public const THUMBS = 'public://instagram';
 
-  private const TYPES = ['reel' => 'Reel', 'carousel' => 'Carousel', 'image' => 'Photo'];
+  private const TYPES = ['reel' => 'Reel', 'carousel' => 'Carousel', 'image' => 'Photo', 'video' => 'Video'];
 
   /**
    * Adds days and posts to what is kept.
@@ -396,10 +405,39 @@ final class InstagramStats {
     }
     unset($at);
 
+    // Each month's top posts: the pull's, most viewed; before them, the
+    // API list's, most liked (liked: TRUE), as older posts have no views.
+    $listed = self::topPosts($data['posts'] ?? []);
+    $older = \Drupal::state()->get(self::OLDER);
+    $older = is_array($older) ? $older : [];
+    foreach ($older as $month => $list) {
+      if (isset($listed[$month]) || !is_array($list) || !preg_match('/^\d{4}-\d{2}$/', (string) $month)) {
+        continue;
+      }
+      $list = array_filter($list, fn ($p): bool => is_array($p) && isset($p['published'], $p['url']) && str_starts_with((string) $p['url'], 'https://www.instagram.com/'));
+      usort($list, fn (array $a, array $b): int => [(int) ($b['likes'] ?? 0), (int) ($b['comments'] ?? 0)] <=> [(int) ($a['likes'] ?? 0), (int) ($a['comments'] ?? 0)]);
+      foreach (array_slice($list, 0, self::TOP_POSTS) as $post) {
+        $caption = mb_substr(trim((string) ($post['caption'] ?? '')), 0, 160);
+        $listed[$month][] = [
+          'date' => self::day(substr((string) $post['published'], 0, 10)),
+          'sort' => (string) $post['published'],
+          'type' => self::TYPES[$post['type'] ?? ''] ?? 'Post',
+          'caption' => $caption !== '' ? $caption : (string) t('No caption'),
+          'url' => (string) $post['url'],
+          'thumb' => '',
+          'score' => (int) ($post['likes'] ?? 0),
+          'likes' => (int) ($post['likes'] ?? 0),
+          'comments' => (int) ($post['comments'] ?? 0),
+          'liked' => TRUE,
+        ];
+      }
+    }
+    ksort($listed);
+
     return [
       'metrics' => $metrics,
       'grains' => $grains,
-      'posts' => self::topPosts($data['posts'] ?? []),
+      'posts' => $listed,
       'selected' => $selected,
       'metric' => self::DEFAULT_METRIC,
       'first' => self::day($start),
@@ -410,6 +448,9 @@ final class InstagramStats {
       // The pull's first month when earlier ones are kept (Y-m), else '':
       // the table opens on the periods from it, the rest a click away.
       'recent' => $kept ? substr($posted, 0, 7) : '',
+      // That month in words while no older posts are kept: posts are listed
+      // one by one only from it. '' once they are.
+      'listed' => $kept && !$older ? date('M Y', strtotime($posted)) : '',
       // Each figure's first period on record, oldest first: since (in
       // words) and figures ("Posts, likes and comments").
       'record' => array_values($record),

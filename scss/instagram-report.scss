@@ -289,11 +289,18 @@ html.pf-reading-dark .pf-ig {
   color: var(--pf-ig-muted);
 }
 
-// The two years shown by month (shown by the script), after the title.
+// The two years shown by month (shown by the script), at the end of the
+// key under the chart, after the hint where it shows.
 .pf-ig__years {
-  display: inline-block;
-  margin-inline-start: .5rem;
-  vertical-align: middle;
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--pf-ig-ink);
+
+  .pf-ig__hint:not([hidden]) + & {
+    margin-inline-start: .75rem;
+  }
 
   &[hidden] {
     display: none;

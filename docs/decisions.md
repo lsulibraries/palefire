@@ -403,6 +403,16 @@ it) when it is reversed, and say what replaced it.
   code, so it can move, and it is not marked: the wording stays "since
   Sep 15" and the weekly chart runs on.
 
+- **2026-12-12: Older months list their most liked posts.** The API's
+  list of every post gives caption, link, likes and comments but no views
+  or reach for posts over about two years old, so months before the pull
+  rank by likes, and the box says "Most liked posts" there. They are kept
+  in their own State key so the nightly pull's stays small.
+
+- **2026-12-12: The Years list sits under the chart.** Beside the title it
+  read as part of it ("Reach by month 2025–2026"); at the end of the key,
+  labeled "Years", it reads as a control.
+
 - **2026-12-12: The table opens on the pull's months, and its note is two
   lines.** With rows back to 2014 the table ran to 136 months; it opens on
   Dec 2024 onward, the rest behind Show earlier months. The note had grown

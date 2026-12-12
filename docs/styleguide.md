@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram report: the Years list (`.pf-ig__years`) moves from the chart title to the end of the key under the chart, with a visible "Years" label, pushed right (after the hint where it shows). The posts box title's first words are their own span, "Most liked posts" for months ranked by likes.
 - **2026-12-12:** Instagram report table: rows before the pull (`tr.is-older`) hidden under `html.pf-js` until `.pf-ig__table.is-all`; a secondary Show button with words (`.pf-ig__more`, 9% plate, no line, 44px) under the table. The note's second line is `.pf-ig__note-line` (block).
 - **2026-12-12:** Instagram report figures: nine with Comments, so `.pf-ig__figures` is three across from 40rem (was four) and nine across from 84rem (was seven from 68rem); two across below 40rem.
 - **2026-12-12:** Instagram report chart, by month: two years at a time, the last two first, with a Years list after its title (`.pf-ig__years`, a small form select at 44px, shown by the script by month only); a picked month outside them moves the chart. Two years without the figure say so in the plot's place (`.pf-ig__none`). By quarter over many years, a chart under 40rem names every other year (`.pf-ig__col.is-alt-group`).

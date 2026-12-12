@@ -448,9 +448,12 @@
       const list = postsFor(period);
       const ol = q('[data-pf-ig-posts]');
       q('[data-pf-ig-posts-when]').textContent = period.label;
+      // Older posts have no views on record, so they are ranked by likes.
+      q('[data-pf-ig-posts-by]').textContent = list.length && list.every((post) => post.liked) ? Drupal.t('Most liked posts') : Drupal.t('Most viewed posts');
       ol.textContent = '';
       if (!list.length) {
-        ol.append(el('li', 'pf-ig__post pf-ig__post--none', Drupal.t('No posts in this period.')));
+        // Before the pull, months have counts but no single posts.
+        ol.append(el('li', 'pf-ig__post pf-ig__post--none', older(period) && data.listed ? Drupal.t('Posts are listed one by one from @month.', { '@month': data.listed }) : Drupal.t('No posts in this period.')));
         return;
       }
       // A thumbnail column only once some post in the list has one; the
@@ -493,13 +496,20 @@
         if (post.views) {
           figures.push(Drupal.t('@n views', { '@n': number(post.views) }));
         }
+        // Older posts carry likes and comments only.
+        if (!post.liked) {
+          figures.push(Drupal.t('@n reached', { '@n': number(post.reach) }));
+        }
         figures.push(
-          Drupal.t('@n reached', { '@n': number(post.reach) }),
           Drupal.t('@n likes', { '@n': number(post.likes) }),
           Drupal.t('@n comments', { '@n': number(post.comments) }),
-          Drupal.t('@n shares', { '@n': number(post.shares) }),
-          Drupal.t('@n saves', { '@n': number(post.saves) }),
         );
+        if (!post.liked) {
+          figures.push(
+            Drupal.t('@n shares', { '@n': number(post.shares) }),
+            Drupal.t('@n saves', { '@n': number(post.saves) }),
+          );
+        }
         body.append(el('p', 'pf-ig__post-meta', post.type + ' · ' + post.date), caption, el('p', 'pf-ig__post-figures', figures.join(' · ')));
         li.append(...[rank, thumb, body].filter(Boolean));
         ol.append(li);

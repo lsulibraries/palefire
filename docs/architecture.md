@@ -128,7 +128,10 @@ shown (`InstagramStats::HIDDEN`). Likes, comments, shares and saves are summed f
 kept posts by the month each went out (`POST_METRICS`), shown in `ORDER`.
 For months the exports don't cover whole, posts, likes and comments come from State
 `monthly` (`palefire_instagram_post_counts.php`: the API's list of every
-post, back to Dec 2014). The API's reach, views, shares and saves for posts
+post, back to Dec 2014); the same script keeps each post's caption, link,
+type, likes and comments in State `palefire.instagram_older_posts`
+(`InstagramStats::OLDER`), apart from the pull's State, for the months'
+Most liked posts before the pull. The API's reach, views, shares and saves for posts
 over about two years old are not usable (a handful where the exports had
 hundreds), and it doesn't list posts deleted or archived since, so 2021-22
 counts can run under their exports. A Meta "API access blocked" (code 200)

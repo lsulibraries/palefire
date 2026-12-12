@@ -2160,6 +2160,9 @@ HTML),
 <li>[fix] On the Instagram chart, a month with no posts (July 2019, for one) now shows as zero instead of a // break, which is kept for months with no record.</li>
 <li>[design] The Instagram report’s table now opens on December 2024 onward, with a button to show the earlier months, and its note is two short lines: what the marks mean, and the month or day each figure is on record from.</li>
 <li>[content] Instagram Insights counts only the committee’s own posts, 40 of them.</li>
+<li>[fix] On the Instagram report, a month before December 2024 no longer says it had no posts under Most viewed posts: it says posts are listed one by one from December 2024, as earlier months have counts only.</li>
+<li>[content] Months before December 2024 now list their most liked posts, with caption, link, likes and comments, read once from Instagram’s list of every post.</li>
+<li>[design] The Instagram chart’s Years list moved from beside its title to the key under the chart, labeled Years, so it no longer reads as part of the title.</li>
 <li>[feature] The Instagram report has a Comments figure, after Likes: comments on the posts that went out in each period, back to December 2014 like posts and likes. The figures above the chart now sit three across.</li>
 <li>[feature] The Instagram report now counts posts and their likes back to the account’s first post in December 2014, filling the months the communications team’s exports missed. Reach and the other figures stay blank there, as Instagram no longer keeps them for old posts.</li>
 <li>[design] By month, the Instagram chart now shows two years at a time, the last two first, with a Years list beside its title to pick earlier ones; picking a month in the table moves the chart to its years.</li>

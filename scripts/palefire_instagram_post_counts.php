@@ -16,6 +16,9 @@
  * month (Pacific time, as the exports and the pull do), the posts made and
  * their likes and comments.
  * The report uses them only for months the exports don't cover whole.
+ * It also keeps each post itself (its day, type, caption, link, likes and
+ * comments) under InstagramStats::OLDER, so the report can list a month's
+ * most liked posts before the nightly pull has any.
  *
  * Reach, views, shares and saves are not read: Meta no longer keeps them for
  * posts more than about two years old, and gives a handful where the exports
@@ -85,7 +88,9 @@ if ($account === '') {
 // Every post the API lists, by month.
 $monthly = [];
 $count = 0;
-$query = ['fields' => 'id,timestamp,like_count,comments_count', 'limit' => 100];
+$older = [];
+$types = ['CAROUSEL_ALBUM' => 'carousel', 'IMAGE' => 'image'];
+$query = ['fields' => 'id,timestamp,like_count,comments_count,caption,permalink,media_type,media_product_type', 'limit' => 100];
 $pages = 0;
 do {
   $page = $get($account . '/media', $query);
@@ -93,7 +98,20 @@ do {
     if (empty($media['timestamp'])) {
       continue;
     }
-    $month = (new \DateTimeImmutable((string) $media['timestamp']))->setTimezone($tz)->format('Y-m');
+    $at = (new \DateTimeImmutable((string) $media['timestamp']))->setTimezone($tz);
+    $month = $at->format('Y-m');
+    $url = (string) ($media['permalink'] ?? '');
+    if (str_starts_with($url, 'https://www.instagram.com/')) {
+      $older[$month][] = [
+        'id' => preg_replace('/\D/', '', (string) ($media['id'] ?? '')),
+        'published' => $at->format('Y-m-d H:i'),
+        'type' => $types[$media['media_type'] ?? ''] ?? (($media['media_product_type'] ?? '') === 'REELS' ? 'reel' : 'video'),
+        'caption' => mb_substr(trim((string) ($media['caption'] ?? '')), 0, 160),
+        'url' => $url,
+        'likes' => max(0, (int) ($media['like_count'] ?? 0)),
+        'comments' => max(0, (int) ($media['comments_count'] ?? 0)),
+      ];
+    }
     $monthly[$month]['posts'] = ($monthly[$month]['posts'] ?? 0) + 1;
     $monthly[$month]['likes'] = ($monthly[$month]['likes'] ?? 0) + max(0, (int) ($media['like_count'] ?? 0));
     $monthly[$month]['comments'] = ($monthly[$month]['comments'] ?? 0) + max(0, (int) ($media['comments_count'] ?? 0));
@@ -113,9 +131,19 @@ printf("%-8s %6s %8s %9s\n", 'Month', 'Posts', 'Likes', 'Comments');
 foreach ($monthly as $month => $m) {
   printf("%-8s %6d %8d %9d\n", $month, $m['posts'], $m['likes'], $m['comments']);
 }
+// Each month's most liked, as the report will list them.
+ksort($older);
+print "\nMost liked post each month:\n";
+foreach ($older as $month => $list) {
+  usort($list, fn (array $a, array $b): int => [$b['likes'], $b['comments']] <=> [$a['likes'], $a['comments']]);
+  $top = $list[0];
+  printf("%-8s %5d  %s\n", $month, $top['likes'], mb_strimwidth(preg_replace('/\s+/', ' ', $top['caption']) ?: '(no caption)', 0, 70, '...'));
+}
+$listed = array_sum(array_map('count', $older));
 print "\n$count posts in " . count($monthly) . ' months, ' . array_key_first($monthly) . ' to ' . array_key_last($monthly) . ".\n";
 
 if (!$apply) {
+  print "$listed posts with a link, kept one by one.\n";
   print "[dry run] Nothing kept. Run again with apply=1 to keep it.\n";
   return;
 }
@@ -125,5 +153,6 @@ $data = \Drupal::state()->get(InstagramStats::STATE);
 $data = is_array($data) ? $data : [];
 $data['monthly'] = $monthly;
 $data['monthly_read'] = (new \DateTimeImmutable('now', $tz))->format('Y-m-d');
+\Drupal::state()->set(InstagramStats::OLDER, $older);
 InstagramStats::save($data);
-print 'Kept ' . count($monthly) . " months.\n";
+print 'Kept ' . count($monthly) . " months and $listed posts.\n";
