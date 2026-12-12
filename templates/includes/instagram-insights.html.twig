@@ -1,13 +1,14 @@
 {#
 /**
  * @file
- * Instagram insights: the posts since the text block's first dated event
- * added up against every post before them and the year before's; a
- * typical post against earlier in the year and the same weeks a year
- * before; the events numbered in a list, rulers
- * before and after the last event, and the first event weighed a day at a
- * time against the days before it and a year before
+ * Instagram insights: a few sentences on the committee's results; the
+ * posts since the text block's first dated event added up against the
+ * whole year before; a typical post against earlier in the year and the
+ * same weeks a year before; rulers before and after the last event; and
+ * the first event's days on average against the same weeks a year before
  * (Drupal\palefire\InstagramStats::insights(), js/instagram-report.js).
+ * The dated events are read from the text block but not listed here:
+ * the headers and the rulers name the days they turn on.
  *
  * Available variables:
  * - data: InstagramStats::insights(), or NULL before any figures are loaded:
@@ -95,14 +96,6 @@
     {% endfor %}
     {% if data.compared %}
       <p class="pf-ig__note">{{ 'A typical post is the median: half the posts did better and half worse, so a post that spreads far barely moves it. Views, likes and shares keep adding up over a post’s life, so the earlier periods have had longer to gather theirs: each comparison leans toward the past. Records are missing for most of May 2022 to February 2024.'|t }}</p>
-    {% endif %}
-
-    {% if data.events %}
-      <ol class="pf-igi__events">
-        {% for e in data.events %}
-          <li><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ e.day }}">{{ e.when }}</time>: {{ e.label }}</li>
-        {% endfor %}
-      </ol>
     {% endif %}
 
     {% if data.steps %}

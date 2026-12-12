@@ -1304,19 +1304,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   border-radius: 50%;
 }
 
-.pf-igi__events {
-  display: grid;
-  gap: .5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  time {
-    font-weight: 600;
-    color: var(--pf-ig-strong);
-  }
-}
-
 @media (forced-colors: active) {
   .pf-igi__mark-no {
     color: Canvas;
