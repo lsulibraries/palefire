@@ -34,6 +34,9 @@
  * - instagram_insights: the text had an "[instagram-insights]" paragraph;
  *   the Instagram figures week by week follow it, with the text's dated
  *   list items as events (includes/instagram-insights.html.twig).
+ * - instagram_reach: the text had an "[instagram-reach]" paragraph; the
+ *   long-term reach section follows it, split at the text's first dated list
+ *   item (includes/instagram-reach.html.twig).
  * - newsletter_stats: the text had a "[newsletter-stats]" paragraph; the
  *   email newsletter figures follow it (includes/newsletter-stats.html.twig,
  *   NewsletterStats).
@@ -104,6 +107,9 @@
   {% endif %}
   {% if instagram_insights %}
     {% include '@palefire/includes/instagram-insights.html.twig' with instagram_insights only %}
+  {% endif %}
+  {% if instagram_reach %}
+    {% include '@palefire/includes/instagram-reach.html.twig' with instagram_reach only %}
   {% endif %}
   {% if newsletter_stats %}
     {% include '@palefire/includes/newsletter-stats.html.twig' with newsletter_stats only %}

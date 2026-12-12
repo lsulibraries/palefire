@@ -59,6 +59,7 @@ draws a data-driven block instead of text. The dispatch is in
 | `[quality:scores\|fixes\|checks]` | `QualityReport` | `quality-report` |
 | `[instagram]` | `InstagramStats` | `instagram-report` |
 | `[instagram-insights]` (with dated `<li><time datetime>` events) | `InstagramStats::insights()` | `instagram-insights` |
+| `[instagram-reach]` (split at its first dated `<li>`; older posts from `scripts/data/instagram-history.json`) | `InstagramStats::reach()` | `instagram-reach` |
 | `[newsletter-stats]`, `[newsletter-archive]`, `[newsletter-compare]` | `NewsletterStats`, `NewsletterReview` | `newsletter-*` |
 | `[podcast]` | `PodcastFeed` | `podcast` |
 | `[pr-timeline]` | `PrTimeline` | `pr-timeline` |

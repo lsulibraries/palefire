@@ -2155,6 +2155,13 @@ HTML),
 <li>[fix] The Instagram Statistics page briefly showed an error after the Insights section went live: one number in its template was written in a form Twig doesn’t accept. Fixed the same hour.</li>
 </ul>
 HTML),
+  $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
+<ul>
+<li>[feature] Instagram Statistics has a Long-term reach section. The 40 posts since the committee formed on Sep 15 are 9% of the 469 posts since Dec 2024, and they earned 45% of those posts’ views and 52% of their likes. A typical post’s reach is set against every period and month since September 2021, back to the communications team’s first exports: October 2026 is the highest month on record.</li>
+<li>[feature] Insights adds rulers that split the committee’s run at Nov 22, so the committee’s own lift shows apart from the viral post: before it, a typical post already had 2.6 times the views and 2.8 times the likes of earlier in 2026.</li>
+<li>[fix] The Insights figures showed about three seconds late; they now fade in as they come into view.</li>
+</ul>
+HTML),
 ]);
 
 $section('Workstreams', [

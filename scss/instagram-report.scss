@@ -1498,3 +1498,479 @@ html.pf-a11y-motion .pf-igi__bar {
     forced-color-adjust: none;
   }
 }
+
+// Long-term reach ([instagram-reach], includes/instagram-reach.html.twig)
+// and the Insights rulers (.pf-igr__steps) --------------------------------
+// The posts since the first event against every pulled post, one strip a
+// figure under the posts-made strip that sets the scale; a typical post's
+// reach on a log ruler since the first exports, and month by month.
+
+.pf-igr__figures {
+  @container pf-ig (min-width: 68rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pf-ig__change strong {
+    color: var(--pf-ig-strong);
+  }
+}
+
+.pf-igr__shares,
+.pf-igr__ladder,
+.pf-igr__months,
+.pf-igr__steps {
+  margin: 0;
+}
+
+.pf-igr__rows {
+  display: grid;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-igr__row,
+.pf-igr__step {
+  display: grid;
+  gap: .375rem;
+  padding: .875rem 0;
+  border-bottom: 1px solid var(--pf-ig-rule);
+
+  @container pf-ig (min-width: 44rem) {
+    grid-template-columns: 11rem minmax(0, 1fr) 8rem;
+    gap: 1.25rem;
+    align-items: center;
+  }
+}
+
+.pf-igr__step {
+  @container pf-ig (min-width: 44rem) {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+.pf-igr__name {
+  font-weight: 600;
+  color: var(--pf-ig-strong);
+
+  small {
+    display: block;
+    font-size: .75rem;
+    font-weight: 400;
+    color: var(--pf-ig-muted);
+  }
+}
+
+.pf-igr__strip {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 1.75rem;
+
+  i {
+    flex-basis: 0;
+    min-width: 0;
+    background: var(--pf-ig-bar);
+  }
+
+  .is-old {
+    background: color-mix(in srgb, var(--pf-ig-bar) 45%, transparent);
+  }
+
+  .is-run {
+    background: var(--pf-ig-accent);
+  }
+}
+
+// Where the event's posts begin in the count, on every strip but the scale.
+.pf-igr__mark {
+  position: absolute;
+  top: -.375rem;
+  bottom: -.375rem;
+  left: var(--pf-igr-at);
+  border-inline-start: 1.5px dashed var(--pf-ig-strong);
+}
+
+.pf-igr__row--scale {
+  .pf-igr__strip i {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--pf-ig-rule);
+  }
+
+  .pf-igr__strip .is-run {
+    background: repeating-linear-gradient(135deg, var(--pf-ig-accent) 0 2px, transparent 2px 5px);
+    box-shadow: inset 0 0 0 1px var(--pf-ig-accent);
+  }
+
+  .pf-igr__mark {
+    display: none;
+  }
+}
+
+// From the scale's slice to the first figure's: the few posts, the large part.
+.pf-igr__funnel {
+  display: none;
+
+  @container pf-ig (min-width: 44rem) {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) 8rem;
+    gap: 1.25rem;
+    height: 1.75rem;
+    margin: -.875rem 0;
+
+    &::before {
+      content: "";
+      grid-column: 2;
+      background: color-mix(in srgb, var(--pf-ig-accent) 12%, transparent);
+      clip-path: polygon(var(--pf-igr-at) 0, 100% 0, 100% 100%, var(--pf-igr-to) 100%);
+    }
+  }
+}
+
+.pf-igr__share {
+  font-variant-numeric: tabular-nums;
+
+  @container pf-ig (min-width: 44rem) {
+    text-align: end;
+  }
+
+  strong {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--pf-ig-strong);
+  }
+
+  span {
+    display: block;
+    font-size: .75rem;
+    color: var(--pf-ig-muted);
+  }
+}
+
+.pf-igr .pf-ig__swatch.pf-igr__swatch--old {
+  background: color-mix(in srgb, var(--pf-ig-bar) 45%, transparent);
+}
+
+.pf-igr .pf-ig__swatch.pf-igr__swatch--year {
+  background: var(--pf-ig-bar);
+}
+
+.pf-igr .pf-ig__swatch.pf-igr__swatch--run {
+  background: var(--pf-ig-accent);
+}
+
+.pf-igr .pf-ig__swatch.pf-igr__swatch--partial {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
+  border-radius: 50%;
+}
+
+.pf-igr__swatch-mark {
+  display: inline-block;
+  height: .875rem;
+  margin-inline: .75rem .375rem;
+  vertical-align: -.125em;
+  border-inline-start: 1.5px dashed var(--pf-ig-strong);
+}
+
+.pf-igr .pf-ig__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .375rem .375rem;
+
+  .pf-ig__swatch {
+    margin-inline-start: .5rem;
+  }
+
+  .pf-ig__swatch:first-child {
+    margin-inline-start: 0;
+  }
+}
+
+// A ruler: dots on a log scale, names above and below by turns, the lift
+// from the earlier figure to the event's as an accent line with its multiple.
+.pf-igr__ruler {
+  position: relative;
+  height: 1px;
+  margin: 3.25rem 0 3.5rem;
+  padding: 0;
+  list-style: none;
+  background: var(--pf-ig-rule);
+
+  &::before {
+    content: attr(data-times);
+    position: absolute;
+    left: var(--pf-igr-from);
+    width: calc(var(--pf-igr-to) - var(--pf-igr-from));
+    bottom: 0;
+    height: 2px;
+    padding-bottom: .375rem;
+    font: 700 .7rem/1 var(--pf-guide-mono, monospace);
+    color: var(--pf-ig-accent);
+    text-align: center;
+    border-bottom: 2px solid var(--pf-ig-accent);
+    box-sizing: content-box;
+    transform: translateY(1px);
+    line-height: 0;
+  }
+}
+
+// Past the break: the figures after the last event stand off the scale.
+.pf-igr__ruler--break::after {
+  content: "";
+  position: absolute;
+  left: 84%;
+  top: -.4rem;
+  width: .5rem;
+  height: .8rem;
+  border-inline: 1.5px solid var(--pf-ig-muted);
+  background: var(--pf-ig-page);
+  transform: skewX(-20deg);
+}
+
+.pf-igr__dot {
+  position: absolute;
+  left: var(--pf-igr-x);
+  top: -.3125rem;
+  width: .625rem;
+  height: .625rem;
+  margin-inline-start: -.3125rem;
+  border-radius: 50%;
+  background: var(--pf-ig-bar);
+
+  &.is-run {
+    background: var(--pf-ig-accent);
+  }
+
+  &.is-after {
+    background: var(--pf-ig-page);
+    box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
+  }
+
+  span {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .72rem;
+    line-height: 1.25;
+    color: var(--pf-ig-muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  &:nth-child(even) span {
+    top: 1rem;
+    bottom: auto;
+  }
+
+  // The first and last names keep inside the ruler.
+  &:first-child span {
+    left: 0;
+    transform: none;
+    text-align: start;
+  }
+
+  &:last-child span {
+    left: auto;
+    right: 0;
+    transform: none;
+    text-align: end;
+  }
+
+  strong {
+    display: block;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--pf-ig-strong);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Month by month: one dot a month, on a grid from zero.
+.pf-igr__plot {
+  position: relative;
+  height: 12rem;
+  margin: 2rem 3rem 2.5rem 0;
+  border-bottom: 1px solid var(--pf-ig-rule);
+
+  @container pf-ig (min-width: 40rem) {
+    height: 16rem;
+  }
+}
+
+.pf-igr__grid {
+  position: absolute;
+  left: 0;
+  right: -3rem;
+  bottom: var(--pf-igr-y);
+  padding-bottom: .125rem;
+  font: .65rem/1 var(--pf-guide-mono, monospace);
+  color: var(--pf-ig-muted);
+  text-align: end;
+  border-top: 1px dashed var(--pf-ig-rule);
+  transform: translateY(100%);
+}
+
+.pf-igr__year {
+  position: absolute;
+  top: 100%;
+  left: var(--pf-igr-x);
+  padding: .375rem 0 0 .25rem;
+  font: .7rem/1 var(--pf-guide-mono, monospace);
+  color: var(--pf-ig-muted);
+  border-inline-start: 1px solid var(--pf-ig-rule);
+}
+
+.pf-igr__month {
+  position: absolute;
+  left: var(--pf-igr-x);
+  bottom: var(--pf-igr-y);
+  width: .5rem;
+  height: .5rem;
+  margin: 0 0 -.25rem -.25rem;
+  border-radius: 50%;
+  background: var(--pf-ig-bar);
+
+  &.is-run {
+    width: .75rem;
+    height: .75rem;
+    margin: 0 0 -.375rem -.375rem;
+    background: var(--pf-ig-accent);
+  }
+
+  &.is-partial {
+    background: var(--pf-ig-page);
+    box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
+  }
+
+  // Past the top of the scale: a short arrow over the dot.
+  &.is-over::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    height: .625rem;
+    border-inline-start: 1.5px solid var(--pf-ig-accent);
+  }
+
+  em {
+    position: absolute;
+    bottom: .875rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 600 .72rem/1 system-ui, sans-serif;
+    font-style: normal;
+    color: var(--pf-ig-strong);
+    white-space: nowrap;
+    display: none;
+
+    @container pf-ig (min-width: 40rem) {
+      display: block;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .pf-igr__strip i,
+  .pf-igr__dot,
+  .pf-igr__month,
+  .pf-igr .pf-ig__swatch {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .pf-igr__strip .is-run,
+  .pf-igr__dot.is-run,
+  .pf-igr__month.is-run,
+  .pf-igr .pf-ig__swatch.pf-igr__swatch--run {
+    background: Highlight;
+  }
+
+  .pf-igr__mark,
+  .pf-igr__swatch-mark {
+    border-color: CanvasText;
+  }
+}
+
+// A narrow report: each ruler as a ruled list, dot, figure and name on a
+// line, the event's period in the accent.
+@container pf-ig (max-width: 39.99rem) {
+  .pf-igr__ruler {
+    display: grid;
+    gap: .375rem;
+    height: auto;
+    margin: .75rem 0 1rem;
+    background: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .pf-igr__dot {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: none;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      background: var(--pf-ig-bar);
+    }
+
+    &.is-run {
+      background: none;
+    }
+
+    &.is-run::before {
+      background: var(--pf-ig-accent);
+    }
+
+    &.is-after {
+      background: none;
+      box-shadow: none;
+    }
+
+    &.is-after::before {
+      background: var(--pf-ig-page);
+      box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
+    }
+
+    &,
+    &:nth-child(even),
+    &:first-child,
+    &:last-child {
+      span {
+        position: static;
+        display: flex;
+        align-items: baseline;
+        gap: .5rem;
+        transform: none;
+        text-align: start;
+        white-space: normal;
+      }
+    }
+
+    strong {
+      display: inline;
+      min-width: 3.5rem;
+    }
+  }
+}
+
+.pf-igr__key-item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}

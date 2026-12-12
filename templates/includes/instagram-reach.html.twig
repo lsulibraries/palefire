@@ -1,0 +1,138 @@
+{#
+/**
+ * @file
+ * Instagram long-term reach: what the posts since the block's first dated
+ * event earned against every post since the nightly pull began, a typical
+ * post's reach period by period since the team's first exports, and month
+ * by month (Drupal\palefire\InstagramStats::reach()).
+ *
+ * Available variables:
+ * - data: InstagramStats::reach(), or NULL before any figures are loaded:
+ *   event, facts, shares, ladder, months and source (each may be NULL).
+ * - uid: a unique id for the section.
+ *
+ * Shares the report's library, its pf-ig container and colors. The strips,
+ * the ruler and the months are drawn for sight; every figure they carry is
+ * also in words beside them or in the hidden list under the months.
+ */
+#}
+{{ attach_library('palefire/instagram-report') }}
+{% if data %}
+  {% set e = data.event %}
+  <section class="pf-ig pf-igr" id="{{ uid }}" aria-label="{{ 'Long-term reach'|t }}" data-pf-igr>
+
+    {% if data.facts %}
+      {% set f = data.facts %}
+      <dl class="pf-ig__figures pf-igr__figures">
+        <div class="pf-ig__figure">
+          <dt>{{ 'Posts since @day'|t({ '@day': e.when }) }}</dt>
+          <dd>
+            <span class="pf-ig__number">{{ f.posts|number_format }}</span>
+            <span class="pf-ig__change">{{ '@share% of the @total posts since @from'|t({ '@share': f.posts_share, '@total': (f.posts + f.before)|number_format, '@from': f.from }) }}</span>
+          </dd>
+        </div>
+        {% if f.views is not null %}
+          <div class="pf-ig__figure">
+            <dt>{{ 'Their share of the views'|t }}</dt>
+            <dd>
+              <span class="pf-ig__number">{{ f.views }}%</span>
+              <span class="pf-ig__change">{{ 'of the views of all @total posts since @from'|t({ '@total': (f.posts + f.before)|number_format, '@from': f.from }) }}</span>
+            </dd>
+          </div>
+        {% endif %}
+        {% if f.likes is not null %}
+          <div class="pf-ig__figure">
+            <dt>{{ 'Their share of the likes'|t }}</dt>
+            <dd>
+              <span class="pf-ig__number">{{ f.likes }}%</span>
+              <span class="pf-ig__change">{{ 'of the likes of all @total posts since @from'|t({ '@total': (f.posts + f.before)|number_format, '@from': f.from }) }}</span>
+            </dd>
+          </div>
+        {% endif %}
+        {% if data.ladder and data.ladder.times %}
+          {% set top = data.ladder.rungs|last %}
+          <div class="pf-ig__figure">
+            <dt>{{ 'A typical post’s reach'|t }}</dt>
+            <dd>
+              <span class="pf-ig__number">{{ top.value|number_format }}</span>
+              <span class="pf-ig__change"><strong>{{ data.ladder.times }}×</strong> {{ 'the @value of @period'|t({ '@value': data.ladder.before_value|number_format, '@period': data.ladder.before }) }}{% if data.ladder.highest %}{{ ', and above every period since @first'|t({ '@first': data.ladder.first }) }}{% endif %}</span>
+            </dd>
+          </div>
+        {% endif %}
+      </dl>
+    {% endif %}
+
+    {% if data.shares %}
+      {% set s = data.shares %}
+      <figure class="pf-igr__shares">
+        <figcaption class="pf-ig__chart-title">{{ 'What the @n posts since @day earned'|t({ '@n': data.facts.posts, '@day': e.when }) }} <span class="pf-ig__chart-by">{{ 'of all @total since @from'|t({ '@total': (data.facts.posts + data.facts.before)|number_format, '@from': s.from }) }}</span></figcaption>
+        <ul class="pf-igr__rows" role="list" style="--pf-igr-at: {{ s.at }}%">
+          {% for row in s.rows %}
+            <li class="pf-igr__row{{ loop.first ? ' pf-igr__row--scale' }}">
+              <span class="pf-igr__name">{{ row.label }}{% if row.note %}<small>{{ row.note }}</small>{% endif %}</span>
+              <span class="pf-igr__strip" aria-hidden="true">
+                {%- for seg in row.segments -%}
+                  <i class="is-{{ seg.tone }}" style="flex-grow: {{ seg.value }}"></i>
+                {%- endfor -%}
+                <b class="pf-igr__mark"></b>
+              </span>
+              <span class="pf-igr__share"><strong>{{ row.share }}%</strong><span>{{ '@since of @total'|t({ '@since': row.since|number_format, '@total': row.total|number_format }) }}</span></span>
+            </li>
+            {% if loop.first and s.rows|length > 1 %}
+              <li class="pf-igr__funnel" aria-hidden="true" style="--pf-igr-to: {{ 100 - (s.rows[1].share) }}%"></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <p class="pf-ig__key">
+          {% for k in s.keys %}<span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--{{ k.tone }}" aria-hidden="true"></span>{{ k.label }}</span> {% endfor %}
+          <span class="pf-igr__key-item"><span class="pf-igr__swatch-mark" aria-hidden="true"></span>{{ 'Where the posts since @day begin in the count'|t({ '@day': e.when }) }}</span>
+        </p>
+      </figure>
+    {% endif %}
+
+    {% if data.ladder %}
+      {% set l = data.ladder %}
+      <figure class="pf-igr__ladder">
+        <figcaption class="pf-ig__chart-title">{{ 'A typical post’s reach'|t }} <span class="pf-ig__chart-by">{{ 'the median, @first to now'|t({ '@first': l.first }) }}</span></figcaption>
+        <ol class="pf-igr__ruler" style="--pf-igr-from: {{ l.from }}%; --pf-igr-to: {{ l.to }}%" data-times="{{ l.times }}×">
+          {% for r in l.rungs %}
+            <li class="pf-igr__dot{{ r.run ? ' is-run' }}" style="--pf-igr-x: {{ r.x }}%"><span><strong>{{ r.value|number_format }}</strong>{{ r.label }}</span></li>
+          {% endfor %}
+        </ol>
+      </figure>
+    {% endif %}
+
+    {% if data.months %}
+      {% set m = data.months %}
+      <figure class="pf-igr__months">
+        <figcaption class="pf-ig__chart-title">{{ 'A typical post’s reach'|t }} <span class="pf-ig__chart-by">{{ 'month by month, since @first'|t({ '@first': m.first }) }}</span></figcaption>
+        <div class="pf-igr__plot" aria-hidden="true">
+          {% for g in m.grid %}
+            <span class="pf-igr__grid" style="--pf-igr-y: {{ g / m.top * 100 }}%">{{ g|number_format }}</span>
+          {% endfor %}
+          {% for row in m.rows %}
+            {% if row.year %}<span class="pf-igr__year" style="--pf-igr-x: {{ row.x }}%">{{ row.year }}</span>{% endif %}
+            {% if row.value is not null %}
+              <b class="pf-igr__month{{ row.after ? ' is-run' }}{{ row.partial ? ' is-partial' }}{{ row.over ? ' is-over' }}" style="--pf-igr-x: {{ row.x }}%; --pf-igr-y: {{ row.y }}%">{% if row.after and not row.partial %}<em>{{ row.value|number_format }}</em>{% endif %}</b>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <ul class="visually-hidden">
+          {% for row in m.rows|filter(row => row.value is not null) %}
+            <li>{{ '@month: @value (@n posts)'|t({ '@month': row.label, '@value': row.value|number_format, '@n': row.count }) }}</li>
+          {% endfor %}
+        </ul>
+        <p class="pf-ig__key">
+          {% if m.from %}
+            <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--year" aria-hidden="true"></span>{{ 'Before @month'|t({ '@month': m.from }) }}</span>
+            <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--run" aria-hidden="true"></span>{{ 'From @month'|t({ '@month': m.from }) }}</span>
+          {% endif %}
+          <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--partial" aria-hidden="true"></span>{{ 'This month, so far'|t }}</span>
+          {% if m.best %}<span class="pf-ig__hint">{{ 'Highest month: @month, @value'|t({ '@month': m.best.label, '@value': m.best.value|number_format }) }}</span>{% endif %}
+        </p>
+      </figure>
+    {% endif %}
+
+    <p class="pf-ig__note">{{ 'A typical post is the median: half the posts reached more and half fewer, so one post that spreads far moves it little. Posts before @day come from the communications team’s monthly exports, each taken early the month after; later ones from the nightly pull, over each post’s life so far. Months without a dot had no export. Collaborations hosted on another account have no reach and are left out.'|t({ '@day': data.facts ? data.facts.from : '' }) }}</p>
+  </section>
+{% endif %}

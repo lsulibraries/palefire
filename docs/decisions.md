@@ -351,3 +351,14 @@ it) when it is reversed, and say what replaced it.
   days a year earlier, so spans of any length compare, and the year before
   shows the season (the fall semester) the days just before cannot. Events
   are dated list items in the block, not code, so editors add them.
+
+- **2026-12-12: Instagram long-term reach is measured in posts, not days.**
+  The committee's share is read against its share of the posts made (40 of
+  469), not of the days, since the posts are what it changed. A typical post
+  is the median, so one post that spreads far moves it little. Posts before
+  the nightly pull (Dec 9, 2024) come from the team's monthly exports as day
+  and reach only (`scripts/data/instagram-history.json`); a post's lifetime
+  reach lands within about 5% of its export's, so the two make one line.
+  Totals are not added across the exports' gaps (May 2022 to April 2024,
+  September 2024): the strips start with the pull. Collaborations hosted on
+  another account have no reach and are left out, not counted as zero.

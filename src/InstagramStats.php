@@ -40,6 +40,17 @@ final class InstagramStats {
   public const INSIGHTS_MARKER = '#<p>\s*\[instagram-insights\]\s*</p>#i';
 
   /**
+   * A text block's "[instagram-reach]" paragraph: the long-term reach
+   * section follows the block (reach()).
+   */
+  public const REACH_MARKER = '#<p>\s*\[instagram-reach\]\s*</p>#i';
+
+  /**
+   * The posts before the nightly pull, from the team's exports.
+   */
+  private const HISTORY = 'scripts/data/instagram-history.json';
+
+  /**
    * An event in the same block: a list item holding a <time> with its day,
    * as "<li><time datetime="2026-09-15">Sep 15, 2026</time>: Committee
    * formed</li>".
@@ -437,7 +448,8 @@ final class InstagramStats {
    *   first: key, the Monday; label; when, the Monday in words; tick, a quarter's first month it holds;
    *   year, set on a year's first week; values and partial by metric),
    *   events (day, label, when in words, week: its index), compare (or
-   *   NULL) and posts (or NULL).
+   *   NULL), posts (or NULL) and steps (or NULL: with two events or more,
+   *   rulers of a typical post and a day's reach before and after the last).
    */
   public static function insights(array $events, ?array $data = NULL): ?array {
     $data ??= \Drupal::state()->get(self::STATE);
@@ -616,6 +628,104 @@ final class InstagramStats {
       }
     }
 
+    // The first event's lift apart from the last one's: a typical post (the
+    // median) and a day's reach, earlier in the first event's year, the same
+    // weeks a year before, from the first event to the last, and since the
+    // last, which stands off the scale.
+    $steps = NULL;
+    $split = count($shown) > 1 ? end($shown) : NULL;
+    if ($event && $split && $split['day'] > $event['day'] && $split['day'] <= $end) {
+      $day_before = fn (string $ymd): string => (new \DateTimeImmutable($ymd))->modify('-1 day')->format('Y-m-d');
+      $year_back = fn (string $ymd): string => (new \DateTimeImmutable($ymd))->modify('-1 year')->format('Y-m-d');
+      $periods = [
+        'earlier' => [substr($event['day'], 0, 4) . '-01-01', $day_before($event['day'])],
+        'ago' => [$year_back($event['day']), $year_back($day_before($split['day']))],
+        'run' => [$event['day'], $day_before($split['day'])],
+        'after' => [$split['day'], $end],
+      ];
+      $names = [
+        'earlier' => (string) t('Jan 1 – @day', ['@day' => self::day($periods['earlier'][1])]),
+        'ago' => (string) t('Same weeks, @year', ['@year' => substr($periods['ago'][0], 0, 4)]),
+        'run' => self::day($periods['run'][0]) . ' – ' . self::day($periods['run'][1]),
+        'after' => self::day($periods['after'][0]) . ' – ' . self::day($periods['after'][1]),
+      ];
+      $middle = function (array $values): ?float {
+        if (!$values) {
+          return NULL;
+        }
+        sort($values);
+        $n = count($values);
+        return $n % 2 ? (float) $values[intdiv($n, 2)] : ($values[$n / 2 - 1] + $values[$n / 2]) / 2;
+      };
+      $typical = function (string $key, bool $positive) use ($posts, $periods, $middle): array {
+        $out = [];
+        foreach ($periods as $name => [$a, $b]) {
+          $values = [];
+          foreach ($posts as $post) {
+            $v = (int) ($post[$key] ?? 0);
+            if ($post['day'] >= $a && $post['day'] <= $b && (!$positive || $v > 0)) {
+              $values[] = $v;
+            }
+          }
+          $out[$name] = count($values) >= 3 ? $middle($values) : NULL;
+        }
+        return $out;
+      };
+      $per_day = function (string $key) use ($sum, $periods, $first): array {
+        $out = [];
+        foreach ($periods as $name => [$a, $b]) {
+          $total = isset($first[$key]) ? $sum($key, $a, $b) : NULL;
+          $n = (int) (new \DateTimeImmutable($a))->diff(new \DateTimeImmutable($b))->days + 1;
+          $out[$name] = $total === NULL ? NULL : $total / $n;
+        }
+        return $out;
+      };
+      $rulers = [];
+      foreach ([
+        ['views', (string) t('A typical post’s views'), (string) t('median'), $typical('views', TRUE)],
+        ['likes', (string) t('A typical post’s likes'), (string) t('median'), $typical('likes', FALSE)],
+        ['reach', (string) t('Reach a day'), (string) t('average'), $per_day('reach')],
+      ] as [$key, $label, $how, $values]) {
+        if ($values['earlier'] === NULL || $values['run'] === NULL || $values['after'] === NULL) {
+          continue;
+        }
+        $on = array_filter(['earlier' => $values['earlier'], 'ago' => $values['ago'], 'run' => $values['run']], fn ($v) => $v !== NULL && $v > 0);
+        $logs = array_map('log', $on);
+        $lo = min($logs);
+        $hi = max($logs);
+        $dots = [];
+        foreach ($values as $name => $value) {
+          if ($value === NULL) {
+            continue;
+          }
+          $dots[] = [
+            'key' => $name,
+            'label' => $names[$name],
+            'value' => (int) round($value),
+            // On a log scale over the dots before the last event, inset;
+            // the dot after it past a break at the right.
+            'x' => $name === 'after' ? 95 : ($hi > $lo && $value > 0 ? round(6 + (log($value) - $lo) / ($hi - $lo) * 66, 2) : 6),
+          ];
+        }
+        $at = array_column($dots, 'x', 'key');
+        $rulers[] = [
+          'key' => $key,
+          'label' => $label,
+          'how' => $how,
+          'dots' => $dots,
+          'times' => $values['earlier'] > 0 ? round($values['run'] / $values['earlier'], 1) : NULL,
+          'from' => $at['earlier'],
+          'to' => $at['run'],
+        ];
+      }
+      $steps = $rulers ? [
+        'split' => $split['label'],
+        'split_when' => $split['when'],
+        'event' => $event['label'],
+        'rulers' => $rulers,
+      ] : NULL;
+    }
+
     return [
       'metrics' => self::metricList($first),
       'metric' => isset($first['views']) ? 'views' : self::DEFAULT_METRIC,
@@ -623,7 +733,295 @@ final class InstagramStats {
       'events' => $shown,
       'compare' => $compare,
       'posts' => $post_figures,
+      'steps' => $steps,
     ];
+  }
+
+  /**
+   * The long-term reach section: the first event's share of each record,
+   * a typical post's reach period by period, and month by month, or NULL
+   * with no figures.
+   *
+   * @param array $events
+   *   From events(), oldest first. The first splits the record.
+   * @param array|null $data
+   *   The stored figures; State when NULL.
+   * @param array|null $history
+   *   Posts before the nightly pull as [day, reach] pairs; HISTORY when NULL.
+   *
+   * @return array|null
+   *   event (day, when, label, or NULL), facts (headline figures, or NULL),
+   *   shares (the pulled posts' figures split by year and the event, the
+   *   posts made first; at, where the event's posts begin, in percent),
+   *   ladder (a typical post's reach by period, with each dot's place on a
+   *   log scale), months (month by month, with the scale's grid) and
+   *   source (the older posts' source, or '').
+   */
+  public static function reach(array $events, ?array $data = NULL, ?array $history = NULL): ?array {
+    $data ??= \Drupal::state()->get(self::STATE);
+    $history ??= self::history();
+    $daily = is_array($data) ? ($data['daily']['reach'] ?? []) : [];
+    if (!$daily) {
+      return NULL;
+    }
+    ksort($daily);
+    $start = (string) array_key_first($daily);
+    $end = (string) array_key_last($daily);
+    $event = NULL;
+    foreach ($events as $candidate) {
+      if ($candidate['day'] > $start && $candidate['day'] <= $end) {
+        $event = $candidate + ['when' => self::day($candidate['day'])];
+        break;
+      }
+    }
+
+    // Every post's day and reach: the older exports, then the nightly pull.
+    // A post without a reach (a collaboration hosted elsewhere) is left out.
+    $posts = [];
+    $pulled = [];
+    foreach ($data['posts'] ?? [] as $post) {
+      $day = substr((string) ($post['published'] ?? ''), 0, 10);
+      if ($day !== '' && $day <= $end) {
+        $pulled[] = $post + ['day' => $day];
+      }
+    }
+    $pull_from = $pulled ? min(array_column($pulled, 'day')) : $end;
+    foreach ($history['posts'] ?? [] as $row) {
+      if (is_array($row) && isset($row[0], $row[1]) && $row[0] < $pull_from && (int) $row[1] > 0) {
+        $posts[] = [(string) $row[0], (int) $row[1]];
+      }
+    }
+    foreach ($pulled as $post) {
+      if ((int) ($post['reach'] ?? 0) > 0) {
+        $posts[] = [$post['day'], (int) $post['reach']];
+      }
+    }
+    sort($posts);
+
+    $median = function (array $values): ?float {
+      if (!$values) {
+        return NULL;
+      }
+      sort($values);
+      $n = count($values);
+      return $n % 2 ? (float) $values[intdiv($n, 2)] : ($values[$n / 2 - 1] + $values[$n / 2]) / 2;
+    };
+
+    // Month by month: a typical post's reach (the median), NULL where no
+    // post was recorded. The month still running is marked partial.
+    $months = NULL;
+    if ($posts) {
+      $by = [];
+      foreach ($posts as [$day, $reach]) {
+        $by[substr($day, 0, 7)][] = $reach;
+      }
+      $cursor = new \DateTimeImmutable(substr($posts[0][0], 0, 7) . '-01');
+      $last = substr($end, 0, 7);
+      $rows = [];
+      while ($cursor->format('Y-m') <= $last) {
+        $key = $cursor->format('Y-m');
+        $value = isset($by[$key]) ? $median($by[$key]) : NULL;
+        $rows[] = [
+          'key' => $key,
+          'label' => $cursor->format('M Y'),
+          'value' => $value === NULL ? NULL : (int) round($value),
+          'count' => count($by[$key] ?? []),
+          'after' => $event && $key >= substr($event['day'], 0, 7),
+          'partial' => $key === $last && $end < $cursor->modify('last day of this month')->format('Y-m-d'),
+          'year' => $cursor->format('n') === '1' ? $cursor->format('Y') : '',
+        ];
+        $cursor = $cursor->modify('+1 month');
+      }
+      // The scale fits the whole months; the month still running can pass
+      // it and is drawn at the top, marked.
+      $peak = max(array_column(array_filter($rows, fn (array $r): bool => $r['value'] !== NULL && !$r['partial']), 'value') ?: [1]);
+      $step = 1;
+      for ($scale = 1; $scale <= 1000000; $scale *= 10) {
+        foreach ([1, 2, 5] as $base) {
+          if ($peak / ($base * $scale) <= 5) {
+            $step = $base * $scale;
+            break 2;
+          }
+        }
+      }
+      $top = (int) (ceil($peak / $step) * $step);
+      $best = NULL;
+      foreach ($rows as $i => $row) {
+        $rows[$i]['x'] = count($rows) > 1 ? round($i / (count($rows) - 1) * 100, 2) : 50;
+        $rows[$i]['y'] = $row['value'] === NULL ? NULL : round(min($row['value'], $top) / $top * 100, 2);
+        $rows[$i]['over'] = $row['value'] !== NULL && $row['value'] > $top;
+        if ($row['value'] !== NULL && !$row['partial'] && ($best === NULL || $row['value'] > $best['value'])) {
+          $best = $row;
+        }
+      }
+      $months = [
+        'rows' => $rows,
+        'grid' => range($step, $top, $step),
+        'top' => $top,
+        'best' => $best,
+        'first' => $rows[0]['label'],
+        'from' => $event ? date('M Y', strtotime($event['day'])) : '',
+      ];
+    }
+
+    // A typical post's reach by period: each calendar year before the
+    // event's, its year up to it, and since. Periods under ten posts are
+    // left out; a period's name says which months it covers.
+    $ladder = NULL;
+    if ($posts && $event) {
+      $groups = [];
+      $event_year = substr($event['day'], 0, 4);
+      foreach ($posts as [$day, $reach]) {
+        $key = $day >= $event['day'] ? 'since' : (substr($day, 0, 4) === $event_year ? 'before' : substr($day, 0, 4));
+        $groups[$key][] = [$day, $reach];
+      }
+      $order = array_values(array_filter(array_keys($groups), fn ($key): bool => (bool) preg_match('/^\d{4}$/', (string) $key)));
+      sort($order);
+      $order = array_merge($order, array_intersect(['before', 'since'], array_keys($groups)));
+      $rungs = [];
+      foreach ($order as $key) {
+        $list = $groups[$key];
+        if (count($list) < 10) {
+          continue;
+        }
+        $from = $list[0][0];
+        $to = end($list)[0];
+        if ($key === 'since') {
+          $label = (string) t('Since @day', ['@day' => self::day($event['day'])]);
+        }
+        elseif ($key === 'before') {
+          $label = (string) t('Jan 1 – @day', ['@day' => self::day((new \DateTimeImmutable($event['day']))->modify('-1 day')->format('Y-m-d'))]);
+        }
+        elseif (substr($from, 5, 2) === '01' && substr($to, 5, 2) === '12') {
+          $label = $key;
+        }
+        else {
+          $label = date('M', strtotime($from)) . ' – ' . date('M', strtotime($to)) . ' ' . $key;
+        }
+        $rungs[] = [
+          'key' => $key,
+          'label' => $label,
+          'value' => (int) round($median(array_column($list, 1))),
+          'count' => count($list),
+          'run' => $key === 'since',
+        ];
+      }
+      if (count($rungs) > 1 && end($rungs)['run']) {
+        $logs = array_map(fn (array $r): float => log(max(1, $r['value'])), $rungs);
+        $lo = min($logs);
+        $hi = max($logs);
+        foreach ($rungs as $i => $rung) {
+          $rungs[$i]['x'] = $hi > $lo ? round(6 + ($logs[$i] - $lo) / ($hi - $lo) * 88, 2) : 50;
+        }
+        $n = count($rungs);
+        $ladder = [
+          'rungs' => $rungs,
+          'times' => $rungs[$n - 2]['value'] > 0 ? round($rungs[$n - 1]['value'] / $rungs[$n - 2]['value'], 1) : NULL,
+          'from' => $rungs[$n - 2]['x'],
+          'to' => $rungs[$n - 1]['x'],
+          'first' => $rungs[0]['label'],
+          'before' => $rungs[$n - 2]['label'],
+          'before_value' => $rungs[$n - 2]['value'],
+          'highest' => $rungs[$n - 1]['value'] >= max(array_column($rungs, 'value')),
+        ];
+      }
+    }
+
+    // The posts split by year and the event: the posts made first, as the
+    // scale, then what they earned, each the posts' own figures added up.
+    // Every row marks where the event's posts begin in the count, so a
+    // larger share than that is earned past their number.
+    $shares = NULL;
+    $facts = NULL;
+    if ($event && $pulled) {
+      $post_from = min(array_column($pulled, 'day'));
+      $years = [];
+      for ($year = (int) substr($post_from, 0, 4); $year <= (int) substr($event['day'], 0, 4); $year++) {
+        $years[] = (string) $year;
+      }
+      $part = fn (string $day): string => $day >= $event['day'] ? 'since' : substr($day, 0, 4);
+      $rows = [];
+      foreach ([
+        'posts' => [t('Posts made'), ''],
+        'reach' => [t('Reach'), t('accounts each post reached, added up')],
+        'views' => [t('Views'), ''],
+        'likes' => [t('Likes'), ''],
+        'shares' => [t('Shares'), ''],
+        'saves' => [t('Saves'), ''],
+        'comments' => [t('Comments'), ''],
+      ] as $key => [$label, $note]) {
+        $totals = array_fill_keys(array_merge($years, ['since']), 0);
+        foreach ($pulled as $post) {
+          $totals[$part($post['day'])] += $key === 'posts' ? 1 : max(0, (int) ($post[$key] ?? 0));
+        }
+        $all = array_sum($totals);
+        if ($all <= 0) {
+          continue;
+        }
+        $segments = [];
+        foreach ($totals as $name => $value) {
+          $segments[] = ['value' => $value, 'tone' => $name === 'since' ? 'run' : ($name === $years[0] && count($years) > 2 ? 'old' : 'year')];
+        }
+        $rows[] = [
+          'key' => $key,
+          'label' => (string) $label,
+          'note' => (string) $note,
+          'segments' => $segments,
+          'since' => $totals['since'],
+          'total' => $all,
+          'share' => round($totals['since'] / $all * 100),
+        ];
+      }
+      if ($rows && $rows[0]['key'] === 'posts' && $rows[0]['since'] > 0) {
+        $at = round((1 - $rows[0]['since'] / $rows[0]['total']) * 100, 2);
+        $by = array_column($rows, NULL, 'key');
+        // The key: each year by name, the event's own year up to it, then since.
+        $keys = [];
+        foreach ($years as $i => $year) {
+          $keys[] = [
+            'tone' => $i === 0 && count($years) > 2 ? 'old' : 'year',
+            'label' => $year === substr($event['day'], 0, 4) ? (string) t('Jan 1 – @day', ['@day' => self::day((new \DateTimeImmutable($event['day']))->modify('-1 day')->format('Y-m-d'))]) : ($i === 0 ? date('M j', strtotime($post_from)) . ' – Dec 31, ' . $year : $year),
+          ];
+        }
+        $keys[] = ['tone' => 'run', 'label' => (string) t('Since @day', ['@day' => $event['when']])];
+        $shares = ['rows' => $rows, 'at' => $at, 'from' => self::day($post_from), 'keys' => $keys];
+        $facts = [
+          'posts' => $rows[0]['since'],
+          'before' => $rows[0]['total'] - $rows[0]['since'],
+          'posts_share' => $rows[0]['share'],
+          'views' => $by['views']['share'] ?? NULL,
+          'likes' => $by['likes']['share'] ?? NULL,
+          'reach' => $by['reach']['share'] ?? NULL,
+          'from' => self::day($post_from),
+        ];
+      }
+    }
+
+    return [
+      'event' => $event,
+      'facts' => $facts,
+      'shares' => $shares,
+      'ladder' => $ladder,
+      'months' => $months,
+      'source' => (string) ($history['source'] ?? ''),
+    ];
+  }
+
+  /**
+   * The posts before the nightly pull, from the team's exports
+   * (scripts/data/instagram-history.json in the theme), or [].
+   */
+  private static function history(): array {
+    static $history;
+    if ($history === NULL) {
+      $history = [];
+      $path = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.theme')->getPath('palefire') . '/' . self::HISTORY;
+      $json = is_readable($path) ? json_decode((string) file_get_contents($path), TRUE) : NULL;
+      if (is_array($json)) {
+        $history = $json;
+      }
+    }
+    return $history;
   }
 
   /**

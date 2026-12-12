@@ -96,6 +96,22 @@ HTML],
     ],
   ],
   [
+    'title' => 'Long-term reach',
+    // The record split at the list's dated item, the committee forming
+    // (InstagramStats::reach()); posts before Dec 9, 2024 come from the
+    // team's exports in scripts/data/instagram-history.json.
+    'wide' => TRUE,
+    'blocks' => [
+      [NULL, <<<'HTML'
+<p>What the posts since the committee formed earned against the 429 posts from December 2024 until then, and where a typical post’s reach stands against every month since September 2021.</p>
+<p>[instagram-reach]</p>
+<ul>
+<li><time datetime="2026-09-15">Sep 15, 2026</time>: Social Media Committee formed</li>
+</ul>
+HTML],
+    ],
+  ],
+  [
     'title' => 'About these figures',
     'blocks' => [
       ['What each figure counts', <<<'HTML'

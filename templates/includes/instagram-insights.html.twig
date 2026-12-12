@@ -8,7 +8,8 @@
  *
  * Available variables:
  * - data: InstagramStats::insights(), or NULL before any figures are loaded:
- *   metrics, metric, weeks, events, compare (or NULL) and posts (or NULL).
+ *   metrics, metric, weeks, events, compare, posts and steps (each may be
+ *   NULL).
  * - uid: a unique id for the section.
  *
  * Shares the report's library and its pf-ig container and colors. Weeks
@@ -100,6 +101,23 @@
           <li><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ e.day }}">{{ e.when }}</time>: {{ e.label }}</li>
         {% endfor %}
       </ol>
+    {% endif %}
+
+    {% if data.steps %}
+      {% set st = data.steps %}
+      <figure class="pf-igr__steps">
+        <figcaption class="pf-ig__chart-title">{{ 'Before @event and since'|t({ '@event': st.split_when }) }} <span class="pf-ig__chart-by">{{ 'log scale; after @day past the break'|t({ '@day': st.split_when }) }}</span></figcaption>
+        {% for r in st.rulers %}
+          <div class="pf-igr__step">
+            <span class="pf-igr__name">{{ r.label }}<small>{{ r.how }}</small></span>
+            <ol class="pf-igr__ruler pf-igr__ruler--break" style="--pf-igr-from: {{ r.from }}%; --pf-igr-to: {{ r.to }}%" data-times="{{ r.times ? r.times ~ '×' : '' }}">
+              {% for d in r.dots %}
+                <li class="pf-igr__dot is-{{ d.key }}" style="--pf-igr-x: {{ d.x }}%"><span><strong>{{ d.value|number_format }}</strong>{{ d.label }}</span></li>
+              {% endfor %}
+            </ol>
+          </div>
+        {% endfor %}
+      </figure>
     {% endif %}
 
     {% if data.compare %}

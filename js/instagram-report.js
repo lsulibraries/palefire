@@ -764,9 +764,27 @@
     }
   }
 
+  // Insights and long-term reach: their figures fade in the first time
+  // they come into view, where the report counts its own up.
+  function fade(root) {
+    const figures = root.querySelector('.pf-ig__figures');
+    if (!figures || reduced() || !('IntersectionObserver' in window)) {
+      root.classList.add('is-counted');
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        root.classList.add('is-counted');
+      }
+    });
+    observer.observe(figures);
+  }
+
   // Insights (includes/instagram-insights.html.twig): the figure switch
   // redraws the weekly bars, the title and the highest week.
   function insights(root) {
+    fade(root);
     let data;
     try {
       data = JSON.parse(root.dataset.pfIgi || '{}');
@@ -820,6 +838,7 @@
     attach(context) {
       once('pf-ig', '[data-pf-ig]', context).forEach(report);
       once('pf-igi', '[data-pf-igi]', context).forEach(insights);
+      once('pf-igr', '[data-pf-igr]', context).forEach(fade);
     },
   };
 })(Drupal, once);
