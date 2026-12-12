@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram Insights lead (`.pf-igi__lead`, 1.125rem, up to 46rem wide) above the figures; Long-term reach legends: swatch to label .4375rem, items 1.25rem apart.
 - **2026-12-12:** Instagram long-term reach: months without records are a band (`.pf-igr__gap`) in a 12% ink hatch at 1px every 6px, named on the plot when at least 15% wide, with a hatched, hairline-outlined key swatch.
 - **2026-12-12:** Instagram insights: a row of figures takes as many columns as it has (`--pf-igi-cols`, four at most) from a 60rem container.
 - **2026-12-12:** Instagram report: a Posts figure leads the figures, chart and table; a figure marked `neutral` shows its change in the ink color, without `is-up` or `is-down`. The event line takes the wide plot's 13rem from a 40rem container. Instagram insights: under each multiple a pair (`.pf-igi__pair`), name, bar and value a row, 0.625rem bars in `--pf-ig-accent` (since) and `--pf-ig-bar`, the longer full width, growing in with the figures; names on their own line under a 40rem container; figures two a row until 60rem.

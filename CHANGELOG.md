@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Instagram Statistics Insights: a third event, the committee’s first post on Sep 24, 2026 (`scripts/palefire_instagram_page.php`). Event names now take three rows over the timeline, so events a week apart don't overlap (`scss/instagram-report.scss`). Earlier the same day, a Twig number written `.6` stopped the page from rendering; it is now `0.6` (`includes/instagram-insights.html.twig`).
+
 - **2026-12-11:** `build/safe-pull.js`: a local README changelog line that is in CHANGELOG.md upstream (one checkout trimmed it, the other not yet) no longer counts as a lost local addition, as was already so for incoming lines.
 
 - **2026-12-11:** Instagram Statistics Insights: the first event is named, Social Media Committee formed (`scripts/palefire_instagram_page.php`), and the comparison's caption keeps an event's capitals (`includes/instagram-insights.html.twig`).

@@ -385,9 +385,12 @@ it) when it is reversed, and say what replaced it.
   it in a meeting. Below 10 the figure is left out of the typical-post rows;
   totals keep it, being in the thousands.
 
-- **2026-12-12: Insights says what each sum rests on, and compares like
-  seasons.** A total that rests on two viral posts also shows the other 38
-  posts alone; the per-day table drops "the days before" (mostly summer
+- **2026-12-12: Insights compares like seasons and says what is on
+  record.** The "two lucky posts" objection is answered on the
+  typical-post figures (the median without the two most viewed), not on
+  the totals, where it repeated four times. Insights opens with a
+  few sentences on the committee's results, written from the live figures
+  so they never go stale. The per-day table drops "the days before" (mostly summer
   break) for the same weeks a year before; older totals say "on record",
   since exports are missing. Gaps in the record are drawn and named rather
   than left blank.

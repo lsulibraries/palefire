@@ -92,7 +92,6 @@ $sections = [
 <li><time datetime="2026-09-24">Sep 24, 2026</time>: The committee’s first post</li>
 <li><time datetime="2026-11-22">Nov 22, 2026</time>: The Robert Pattinson post goes viral</li>
 </ul>
-<p>The Nov 22 post reached far past anything the account had posted before. Instagram likely shows @lsulibraries in more feeds since, so the posts after it may owe some of their views to it, and the most viewed post is not always the one that did the most.</p>
 HTML],
     ],
   ],
@@ -104,7 +103,7 @@ HTML],
     'wide' => TRUE,
     'blocks' => [
       [NULL, <<<'HTML'
-<p>What the posts since the committee formed earned against the 429 posts from December 2024 until then, and where a typical post’s reach stands against every month since September 2021.</p>
+<p>Every post since Dec 9, 2024 is on record in full, from the nightly pull: reach, views, likes, shares, saves and comments. Here the posts since the committee formed are set against the 429 before them, and a typical post’s reach is followed month by month.</p>
 <p>[instagram-reach]</p>
 <ul>
 <li><time datetime="2026-09-15">Sep 15, 2026</time>: Social Media Committee formed</li>

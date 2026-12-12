@@ -51,12 +51,6 @@ final class InstagramStats {
   private const HISTORY = 'scripts/data/instagram-history.json';
 
   /**
-   * How many of the most viewed posts Insights also sets aside in its sums,
-   * so a sum that rests on a post or two shows it.
-   */
-  private const OUTLIERS = 2;
-
-  /**
    * An event in the same block: a list item holding a <time> with its day,
    * as "<li><time datetime="2026-09-15">Sep 15, 2026</time>: Committee
    * formed</li>".
@@ -759,11 +753,6 @@ final class InstagramStats {
       $pull_from = min(array_column($posts, 'day'));
       $old = array_values(array_filter($history['posts'] ?? [], fn ($row): bool => is_array($row) && isset($row[0], $row[1]) && $row[0] < $pull_from && (int) $row[1] > 0));
       $total = fn (array $list, string $key): int => array_sum(array_map(fn (array $p): int => max(0, (int) ($p[$key] ?? 0)), $list));
-      // The same posts without their most viewed (OUTLIERS), so a reader can
-      // see how much of the sum rests on them.
-      $ranked = array_values($after);
-      usort($ranked, fn (array $a, array $b): int => (int) ($b['views'] ?? 0) <=> (int) ($a['views'] ?? 0));
-      $rest = array_slice($ranked, self::OUTLIERS);
       $rows = [];
       foreach (['reach' => t('Reach'), 'views' => t('Views'), 'likes' => t('Likes'), 'shares' => t('Shares')] as $key => $label) {
         $since = $total($after, $key);
@@ -791,16 +780,11 @@ final class InstagramStats {
             'total' => $in_year,
             'count' => count($year),
             'times' => round($since / $in_year, 1),
-            // Without the most viewed: their share of the year's figure, and
-            // the posts' share of the year's posts.
-            'rest' => count($rest) > 0 ? round($total($rest, $key) / $in_year * 100) : NULL,
-            'rest_posts' => count($year) ? round(count($rest) / count($year) * 100) : NULL,
           ] : NULL,
         ];
       }
       $overall = $rows ? [
         'count' => count($after),
-        'outliers' => min(self::OUTLIERS, count($after)),
         'base' => $base,
         'rows' => $rows,
       ] : NULL;
@@ -1325,17 +1309,26 @@ final class InstagramStats {
       $n = count($values);
       return $n % 2 ? (float) $values[intdiv($n, 2)] : ($values[$n / 2 - 1] + $values[$n / 2]) / 2;
     };
+    // The two most viewed posts of the span, set aside once more so a reader
+    // can see the typical post does not rest on them.
+    $ranked = array_filter($posts, fn (array $p): bool => $p['day'] >= $now[0] && $p['day'] <= $now[1]);
+    uasort($ranked, fn (array $a, array $b): int => (int) ($b['views'] ?? 0) <=> (int) ($a['views'] ?? 0));
+    $top = array_slice(array_keys($ranked), 0, 2);
     $rows = [];
     foreach (['reach' => t('Reach'), 'views' => t('Views'), 'likes' => t('Likes'), 'shares' => t('Shares')] as $key => $label) {
       $was = [];
       $is = [];
-      foreach ($posts as $post) {
+      $rest = [];
+      foreach ($posts as $i => $post) {
         $v = (int) ($post[$key] ?? 0);
         if ($key === 'reach' && $v <= 0) {
           continue;
         }
         if ($post['day'] >= $now[0] && $post['day'] <= $now[1]) {
           $is[] = $v;
+          if (!in_array($i, $top, TRUE)) {
+            $rest[] = $v;
+          }
         }
         elseif ($post['day'] >= $then[0] && $post['day'] <= $then[1]) {
           $was[] = $v;
@@ -1356,6 +1349,7 @@ final class InstagramStats {
         'since' => (int) round($b),
         'before' => (int) round($a),
         'average' => $mean_was > 0 ? round((array_sum($is) / count($is)) / $mean_was, 1) : NULL,
+        'rest' => count($rest) >= 5 && count($rest) < count($is) ? round($median($rest) / $a, 1) : NULL,
       ];
     }
     return $rows;

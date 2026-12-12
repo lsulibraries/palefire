@@ -1218,6 +1218,19 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 // Three figures, the events numbered in a list, the rulers (.pf-igr__steps,
 // with the long-term reach styles) and a day's averages in a table.
 
+// The committee's results in a few sentences, read before the figures.
+.pf-igi__lead {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--pf-ig-strong);
+
+  strong {
+    font-weight: 600;
+  }
+}
+
 .pf-igi__row-title {
   margin: 2.5rem 0 .75rem;
   font-size: 1rem;
@@ -1519,7 +1532,7 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 .pf-igr__swatch-mark {
   display: inline-block;
   height: .875rem;
-  margin-inline: .75rem .375rem;
+  margin-inline-start: .5rem;
   vertical-align: -.125em;
   border-inline-start: 1.5px dashed var(--pf-ig-strong);
 }
@@ -1820,8 +1833,14 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   }
 }
 
+// A swatch a little apart from its label, the items well apart.
+.pf-igr .pf-ig__key {
+  column-gap: 1.25rem;
+}
+
 .pf-igr__key-item {
   display: inline-flex;
+  gap: .4375rem;
   align-items: center;
   white-space: nowrap;
 }
