@@ -397,6 +397,7 @@ it) when it is reversed, and say what replaced it.
   the totals, where it repeated four times. Insights opens with a
   few sentences on the committee's results, written from the live figures
   so they never go stale. The per-day table drops "the days before" (mostly summer
-  break) for the same weeks a year before; older totals say "on record",
-  since exports are missing. Gaps in the record are drawn and named rather
+  break) for the same weeks a year before. Each row holds one comparison,
+  the one its header names: the totals row no longer adds a line against
+  every post on record. Gaps in the record are drawn and named rather
   than left blank.

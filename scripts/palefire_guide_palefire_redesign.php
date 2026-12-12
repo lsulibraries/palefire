@@ -2157,6 +2157,8 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[content] The “40 posts vs. all 235 of 2025” row no longer adds a line against every post on record since 2021 or 2024, a second comparison under a header about 2025; Long-term reach already shows that share.</li>
+<li>[fix] On phones, the typical-post subheaders no longer start a line with their dot.</li>
 <li>[content] Insights’ row headers were rewritten to be read at a glance, such as “40 posts vs. all 235 of 2025: all posts added together” and “40 posts vs. 174 earlier in 2026: the typical single post”, and set larger as the subsection titles they are.</li>
 <li>[design] Insights’ figures show every number in bold, bright type, the bars’ values and the counts and dates in the line under them, so they read at a glance.</li>
 <li>[content] In Insights’ totals, Likes now comes first and spans the row, with Reach, Views and Shares under it.</li>
