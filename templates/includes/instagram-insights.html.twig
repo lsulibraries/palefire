@@ -21,11 +21,11 @@
 {# "2.2× what", or under one "79% of what". #}
 {% macro times(now, then) %}{% if now >= then %}<strong>{{ (now / then)|round(1) }}×</strong> {{ 'what'|t }}{% else %}<strong>{{ (now / then * 100)|round }}%</strong> {{ 'of what'|t }}{% endif %}{% endmacro %}
 {# Two labeled bars, the one since in the accent, the longer full width. #}
-{% macro pair(now_label, now, then_label, then) %}
+{% macro pair(now_label, now, then_label, then, digits = 0) %}
   {% set top = max(now, then, 1) %}
   <span class="pf-igi__pair">
-    <span class="pf-igi__pair-name">{{ now_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar is-now" style="--pf-igi-w: {{ (now / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value is-now">{{ now|number_format }}</span>
-    <span class="pf-igi__pair-name">{{ then_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar" style="--pf-igi-w: {{ (then / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value">{{ then|number_format }}</span>
+    <span class="pf-igi__pair-name">{{ now_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar is-now" style="--pf-igi-w: {{ (now / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value is-now">{{ now|number_format(digits) }}</span>
+    <span class="pf-igi__pair-name">{{ then_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar" style="--pf-igi-w: {{ (then / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value">{{ then|number_format(digits) }}</span>
   </span>
 {% endmacro %}
 {{ attach_library('palefire/instagram-report') }}
@@ -56,9 +56,12 @@
 
     {% if data.overall %}
       {% set o = data.overall %}
-      <h3 class="pf-igi__row-title">{{ 'All @n posts since @day together'|t({ '@n': o.count, '@day': (data.events|first).when }) }} <span>{{ 'against all of @year'|t({ '@year': o.base }) }}</span></h3>
-      <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ o.rows|length }}">
-        {% for r in o.rows %}
+      {# Likes, the figure people respond with, on a row of its own. #}
+      {% set groups = [o.rows|filter(r => r.key != 'likes'), o.rows|filter(r => r.key == 'likes')]|filter(g => g|length) %}
+      <h3 class="pf-igi__row-title">{{ 'All @n posts since @day together'|t({ '@n': o.count, '@day': (data.events|first).when }) }} <span>{{ 'compared to the entire year of @year combined'|t({ '@year': o.base }) }}</span></h3>
+      {% for g in groups %}
+      <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ max((groups|first)|length, 1) }}">
+        {% for r in g %}
           <div class="pf-ig__figure">
             <dt>{{ r.label }}</dt>
             <dd>
@@ -73,6 +76,7 @@
           </div>
         {% endfor %}
       </dl>
+      {% endfor %}
     {% endif %}
 
     {% for c in data.compared %}
@@ -123,36 +127,32 @@
 
     {% if data.compare %}
       {% set c = data.compare %}
-      <div class="pf-ig__table-wrap pf-igi__compare" tabindex="0" role="region" aria-labelledby="{{ uid }}-compare">
-        <table class="pf-ig__table">
-          <caption id="{{ uid }}-compare" class="pf-ig__table-title">{{ 'A day, on average: the @n days since @day, against the same weeks a year before'|t({ '@n': c.days, '@day': c.when }) }}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{{ 'Figure'|t }}</th>
-              <th scope="col">{{ 'Since'|t }}</th>
-              <th scope="col">{{ 'A year before'|t }}<span class="pf-igi__span">{{ c.ago }}</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for r in c.rows %}
-              <tr>
-                <th scope="row">{{ r.label }}</th>
-                <td><strong>{{ r.since is null ? '–' : (r.since >= 100 ? r.since|round|number_format : r.since|number_format(1)) }}</strong></td>
-                {% for was in [r.ago] %}
-                  <td>
-                    {{- was is null ? '–' : (was >= 100 ? was|round|number_format : was|number_format(1)) -}}
-                    {% if was is not null and was > 0 and r.since is not null %}
-                      {% set pct = ((r.since - was) / was * 100)|round %}
-                      <span class="pf-igi__change pf-ig__delta{{ r.neutral ? '' : (pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '')) }}"><span aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs|number_format }}%</span>
-                    {% endif %}
-                  </td>
-                {% endfor %}
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-      <p class="pf-ig__note">{{ 'Set against the same weeks of the school year, not the summer just before. Since @split the viral posts carry most of the reach and views. Likes, shares and saves count the posts that went out in each span, over each post’s life so far.'|t({ '@split': data.steps ? data.steps.split_when : c.when }) }}</p>
+      {% set shown = c.rows|filter(r => not r.neutral and r.times is not null) %}
+      {% set posts = c.rows|filter(r => r.key == 'posts')|first %}
+      {% set follows = c.rows|filter(r => r.key == 'follows')|first %}
+      {% if shown %}
+        <h3 class="pf-igi__row-title">{{ 'A day, on average, the @n days since @day'|t({ '@n': c.days, '@day': c.when }) }} <span>{{ 'against the same weeks a year before, @span'|t({ '@span': c.ago }) }}</span></h3>
+        <dl class="pf-ig__figures pf-igi__figures pf-igi__figures--day" style="--pf-igi-cols: {{ min(shown|length, 4) }}">
+          {% for r in shown %}
+            <div class="pf-ig__figure">
+              <dt>{{ r.label }}</dt>
+              <dd>
+                <span class="pf-ig__number">{{ r.times }}×</span>
+                {{ _self.pair('Since @day'|t({ '@day': c.when|split(',')|first }), r.since, 'Same weeks, @year'|t({ '@year': c.year }), r.ago, r.ago < 100 ? 1 : 0) }}
+                {% if r.early is not null %}
+                  <span class="pf-ig__change pf-igi__also"><strong>{{ r.early }}×</strong> {{ 'before @day'|t({ '@day': c.split|split(',')|first }) }}</span>
+                {% endif %}
+              </dd>
+            </div>
+          {% endfor %}
+        </dl>
+        <p class="pf-ig__note">
+          {% if posts and posts.since is not null and posts.ago %}{{ 'The account posted @a a day against @b a year before (@t×), so these day totals weigh how often it posted as well as how each post did.'|t({ '@a': posts.since|number_format(1), '@b': posts.ago|number_format(1), '@t': posts.times }) }}{% endif %}
+          {% if c.split %}{{ 'Since @split the viral posts carry most of the reach and views; before it, a typical post still did better than a year before, from fewer posts.'|t({ '@split': c.split }) }}{% endif %}
+          {% if follows and follows.since is not null and follows.ago is null %}{{ 'Follows: @n a day, none on record a year before.'|t({ '@n': follows.since|number_format(1) }) }}{% endif %}
+          {{ 'Likes, shares and saves count the posts that went out in each span, over each post’s life so far.'|t }}
+        </p>
+      {% endif %}
     {% endif %}
   </section>
 {% endif %}

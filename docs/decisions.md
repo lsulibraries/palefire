@@ -385,6 +385,12 @@ it) when it is reversed, and say what replaced it.
   it in a meeting. Below 10 the figure is left out of the typical-post rows;
   totals keep it, being in the thousands.
 
+- **2026-12-12: Insights' per-day figures are multiples, also before the
+  viral post.** Day totals mix how often the account posted with how each
+  post did, and since Nov 22 they rest on the viral posts, so each also
+  shows the multiple up to the day before (a date window, since daily
+  reach cannot have a post taken out). Some fall under 1x; that is shown.
+
 - **2026-12-12: Insights compares like seasons and says what is on
   record.** The "two lucky posts" objection is answered on the
   typical-post figures (the median without the two most viewed), not on

@@ -1300,31 +1300,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   }
 }
 
-// The comparison: narrow enough to fit any column, so no sticky header.
-.pf-igi__compare {
-  .pf-ig__table thead th {
-    position: static;
-    box-shadow: none;
-    border-bottom-color: var(--pf-ig-rule);
-  }
-
-  td {
-    white-space: nowrap;
-  }
-}
-
-.pf-igi__span {
-  display: block;
-  font-weight: 400;
-  font-size: .75rem;
-  color: var(--pf-ig-muted);
-}
-
-.pf-igi__change {
-  display: block;
-  font-size: .75rem;
-}
-
 @media (forced-colors: active) {
   .pf-igi__mark-no {
     color: Canvas;
@@ -1734,9 +1709,84 @@ html.pf-a11y-motion .pf-ig__dock-bar {
       display: block;
     }
   }
+
+  // A wider target than the dot, for the pointer.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -.5rem;
+  }
+
+  &:hover {
+    z-index: 2;
+
+    em {
+      visibility: hidden;
+    }
+  }
+
+  &:hover .pf-igr__tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  &.is-start:hover .pf-igr__tip {
+    transform: translate(-.5rem, 0);
+  }
+
+  &.is-end:hover .pf-igr__tip {
+    transform: translate(calc(-100% + .5rem), 0);
+  }
+}
+
+// The month and its figure, shown over a dot under the pointer (the plot
+// is hidden from assistive technology, which reads the list under it).
+.pf-igr__tip {
+  position: absolute;
+  bottom: calc(100% + .5rem);
+  left: 50%;
+  padding: .375rem .5rem;
+  font-size: .75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--pf-ig-ink);
+  background: var(--pf-ig-page);
+  border: 1px solid $pf-hairline;
+  border-radius: 2px;
+  box-shadow: 0 .25rem .75rem color-mix(in srgb, #18120d 18%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, .25rem);
+  transition: opacity .15s ease, transform .15s ease;
+
+  strong {
+    font-weight: 600;
+    color: var(--pf-ig-strong);
+  }
+
+  .is-start & {
+    transform: translate(-.5rem, .25rem);
+  }
+
+  .is-end & {
+    transform: translate(calc(-100% + .5rem), .25rem);
+  }
+
+  .is-high & {
+    top: calc(100% + .5rem);
+    bottom: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 @media (forced-colors: active) {
+  .pf-igr__tip {
+    border-color: CanvasText;
+  }
+
   .pf-igr__strip i,
   .pf-igr__dot,
   .pf-igr__month,

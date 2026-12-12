@@ -2157,6 +2157,8 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[content] Insights’ per-day table became a row of multiples with paired bars, each also measured up to the day before the viral post: reach a day is 8.3× the same weeks of 2025, and 1.3× before Nov 22, when the account posted less often. The totals row now reads “compared to the entire year of 2025 combined”, with Likes on its own row.</li>
+<li>[content] Long-term reach’s month-by-month dots show their month, figure and post count on hover.</li>
 <li>[content] Insights now opens with the committee’s results in a few sentences, taken from the live figures. The “without the 2 most viewed” line left the four totals and went under each typical-post figure, where it shows a typical post barely changes without the viral posts (2.5× becomes 2.4×). Long-term reach’s intro speaks of the full record since Dec 9, 2024.</li>
 <li>[fix] Long-term reach’s legends set each swatch a little apart from its label, and the items further apart.</li>
 <li>[content] Insights was checked for fairness. The totals now also show the 38 posts without the two viral ones (39% of 2025’s reach from 16% as many posts), the per-day table compares with the same weeks a year before rather than the summer just before, and the notes say which way each comparison leans.</li>

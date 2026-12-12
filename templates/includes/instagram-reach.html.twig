@@ -104,7 +104,7 @@
           {% for row in m.rows %}
             {% if row.year %}<span class="pf-igr__year" style="--pf-igr-x: {{ row.x }}%">{{ row.year }}</span>{% endif %}
             {% if row.value is not null %}
-              <b class="pf-igr__month{{ row.after ? ' is-run' }}{{ row.partial ? ' is-partial' }}{{ row.over ? ' is-over' }}" style="--pf-igr-x: {{ row.x }}%; --pf-igr-y: {{ row.y }}%">{% if row.after and not row.partial %}<em>{{ row.value|number_format }}</em>{% endif %}</b>
+              <b class="pf-igr__month{{ row.after ? ' is-run' }}{{ row.partial ? ' is-partial' }}{{ row.over ? ' is-over' }}{{ row.x > 85 ? ' is-end' : (row.x < 15 ? ' is-start' : '') }}{{ row.y > 75 ? ' is-high' }}" style="--pf-igr-x: {{ row.x }}%; --pf-igr-y: {{ row.y }}%">{% if row.after and not row.partial %}<em>{{ row.value|number_format }}</em>{% endif %}<span class="pf-igr__tip"><strong>{{ row.partial ? '@month so far'|t({ '@month': row.label }) : row.label }}</strong> {{ '@value, from @n posts'|t({ '@value': row.value|number_format, '@n': row.count }) }}</span></b>
             {% endif %}
           {% endfor %}
         </div>

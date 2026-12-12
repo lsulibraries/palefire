@@ -591,6 +591,11 @@ final class InstagramStats {
       $before_to = $since->modify('-1 day')->format('Y-m-d');
       $ago_from = $since->modify('-1 year')->format('Y-m-d');
       $ago_to = $until->modify('-1 year')->format('Y-m-d');
+      // The last event (the viral post), when later than the first: each
+      // figure also up to the day before it, so a reader sees the gain
+      // does not rest on it.
+      $split = count($shown) > 1 && end($shown)['day'] > $event['day'] && end($shown)['day'] <= $end ? end($shown) : NULL;
+      $times = fn (?float $now, ?float $then): ?float => $now === NULL || !$then ? NULL : round($now / $then, 1);
       // Each figure up to its own newest day (follows come a day later),
       // so its windows are as long as its days since.
       $rows = [];
@@ -607,6 +612,17 @@ final class InstagramStats {
           'before' => $n ? $per($sum($key, $since->modify('-' . $n . ' days')->format('Y-m-d'), $before_to)) : NULL,
           'ago' => $n ? $per($sum($key, $ago_from, (new \DateTimeImmutable($to))->modify('-1 year')->format('Y-m-d'))) : NULL,
         ];
+        $row = &$rows[array_key_last($rows)];
+        $row['times'] = $times($row['since'], $row['ago']);
+        $row['early'] = NULL;
+        if ($split && $n) {
+          $pre_to = (new \DateTimeImmutable($split['day']))->modify('-1 day');
+          $m = (int) $since->diff($pre_to)->days + 1;
+          $pre_now = $sum($key, $event['day'], $pre_to->format('Y-m-d'));
+          $pre_then = $sum($key, $ago_from, $pre_to->modify('-1 year')->format('Y-m-d'));
+          $row['early'] = $pre_now === NULL || $pre_then === NULL ? NULL : $times($pre_now / $m, $pre_then / $m);
+        }
+        unset($row);
       }
       $compare = [
         'event' => $event['label'],
@@ -614,6 +630,8 @@ final class InstagramStats {
         'days' => $days,
         'before' => self::day($before_from) . ' – ' . self::day($before_to),
         'ago' => self::day($ago_from) . ' – ' . self::day($ago_to),
+        'year' => $ago_from ? substr($ago_from, 0, 4) : '',
+        'split' => $split ? self::day($split['day']) : NULL,
         'rows' => $rows,
       ];
 
