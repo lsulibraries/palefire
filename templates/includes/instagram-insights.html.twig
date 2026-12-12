@@ -56,6 +56,9 @@
       </p>
     {% endif %}
 
+    {# The totals follow the nearest comparison, earlier this year, and come
+       before the same weeks a year back (placed in the loop below). #}
+    {% set totals %}
     {% if data.overall %}
       {% set o = data.overall %}
       {# Likes, the figure people respond with, leads on a row of its own. #}
@@ -79,8 +82,11 @@
       </dl>
       {% endfor %}
     {% endif %}
+    {% endset %}
 
+    {% set placed = false %}
     {% for c in data.compared %}
+      {% if c.key != 'earlier' and not placed %}{{ totals }}{% set placed = true %}{% endif %}
       <h3 class="pf-igi__row-title">{{ c.key == 'ago' ? '@n posts vs. @m in the same weeks of @year'|t({ '@n': data.overall ? data.overall.count : '', '@m': c.count, '@year': c.from|slice(-4) }) : '@n posts vs. @m earlier in @year'|t({ '@n': data.overall ? data.overall.count : '', '@m': c.count, '@year': c.from|slice(-4) }) }} <span>{{ 'The typical single post · @from – @to'|t({ '@from': c.from|split(',')|first, '@to': c.to }) }}</span></h3>
       <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ c.rows|length }}">
         {% for r in c.rows %}
@@ -97,6 +103,7 @@
         {% endfor %}
       </dl>
     {% endfor %}
+    {% if not placed %}{{ totals }}{% endif %}
     {% if data.compared %}
       <p class="pf-ig__note">{{ 'A typical post is the median: half the posts did better and half worse, so a post that spreads far barely moves it. Views, likes and shares keep adding up over a post’s life, so the earlier periods have had longer to gather theirs: each comparison leans toward the past. Records are missing for most of May 2022 to February 2024.'|t }}</p>
     {% endif %}

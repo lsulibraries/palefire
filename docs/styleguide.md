@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram report chart: a run of periods without the shown figure is one break column (`.pf-ig__col--gap`, a muted mono `//` on the baseline on the page color, its span in its title and for screen readers); each figure starts at its own first period. Over 30 bars (`.pf-ig__bars.is-many`): only the picked or hovered bar shows its value, only quarter months and years are named, and under 40rem only years.
 - **2026-12-12:** Instagram long-term reach: the month chart and its styles are removed (`.pf-igr__figures`, `__months`, `__plot`, `__grid`, `__gap`, `__year`, `__month`, `__tip`, `__key-item` and the `.pf-igr` swatches); the section uses only the Insights card styles.
 - **2026-12-12:** Instagram long-term reach shares use the Insights cards (`.pf-igi__figures`, `.pf-igi__pair`, three across from 60rem); the pair bars grow in under `.pf-igr` as under `.pf-igi`. The strip styles (`.pf-igr__rows`, `__row`, `__name`, `__strip`, `__fill`, `__mark`, `__share`, `__swatch-mark`) are removed.
 - **2026-12-12:** Instagram Insights rulers removed with their styles (`.pf-igr__steps`, `.pf-igr__step`, `.pf-igr__ruler`, `.pf-igr__dot` and the narrow ruled-list fallback); no ruler is left on the page.

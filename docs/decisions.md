@@ -391,6 +391,14 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: The report reaches back to 2021 where the exports allow.**
+  Post figures before the pull come from the team's exports, a month only
+  when every post in it has the figure (2021-22 left most likes blank).
+  Each figure starts at its own first month and a run without records is
+  one `//` break, not empty columns. Reach, views, interactions and follows
+  stay with the pull: the exports have no account-wide totals, and
+  per-post sums would be a different measure.
+
 - **2026-12-12: The Instagram page has no Long-term reach section.**
   Insights already sets the committee against earlier posts; the 40
   against the 429 read weakly as sums and added little. A Conclusion takes

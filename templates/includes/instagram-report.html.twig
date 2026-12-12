@@ -95,17 +95,37 @@
           <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}</button>
         {% endfor %}
       </div>
-      <ol class="pf-ig__bars" style="--pf-ig-n: {{ periods|length }}" data-pf-ig-bars aria-hidden="true">
-        {% for p in periods %}
-          {% set v = p.values[metric] %}
-          {% set month = p.key|split('-')|last %}
-          <li class="pf-ig__col{{ p.group_start ? ' is-group-start' }}{{ month in ['01', '04', '07', '10'] ? ' is-tick' }}{{ p.partial[metric] ? ' is-partial' }}{{ v is null ? ' is-empty' }}{{ p.key == data.selected ? ' is-selected' }}" style="--pf-ig-i: {{ loop.index0 }}">
-            <span class="pf-ig__bar-box">
-              <span class="pf-ig__value">{{ v is null ? '' : (v >= 10000 ? (v / 1000)|round ~ 'K' : (v >= 1000 ? (v / 1000)|round(1) ~ 'K' : v)) }}</span>
-              <span class="pf-ig__bar" style="--pf-ig-h: {{ v is null ? 0 : (v / top * 100)|round(2) }}%"></span>
-            </span>
-            <span class="pf-ig__label"><span class="pf-ig__group">{{ p.group_start ? p.group : '' }}</span><span class="pf-ig__short">{{ p.short }}</span></span>
-          </li>
+      {# The bars for the figure shown, as the script draws them: from its
+         first kept period, each run of periods without it as one break, so
+         the bars stay side by side. #}
+      {% set bars = [] %}
+      {% set gap = null %}
+      {% for p in periods %}
+        {% if p.values[metric] is null %}
+          {% if bars %}{% set gap = { gap: true, from: gap ? gap.from : p.label, to: p.label } %}{% endif %}
+        {% else %}
+          {% if gap %}{% set bars = bars|merge([gap]) %}{% set gap = null %}{% endif %}
+          {% set bars = bars|merge([p]) %}
+        {% endif %}
+      {% endfor %}
+      <ol class="pf-ig__bars{{ bars|length > 30 ? ' is-many' }}" style="--pf-ig-n: {{ bars|length }}" data-pf-ig-bars aria-hidden="true">
+        {% set group = '' %}
+        {% for p in bars %}
+          {% if p.gap %}
+            <li class="pf-ig__col pf-ig__col--gap" style="--pf-ig-i: {{ loop.index0 }}" title="{{ p.from == p.to ? 'No records, @month'|t({ '@month': p.from }) : 'No records, @from – @to'|t({ '@from': p.from, '@to': p.to }) }}"><span class="pf-ig__gap" aria-hidden="true">//</span></li>
+          {% else %}
+            {% set v = p.values[metric] %}
+            {% set month = p.key|split('-')|last %}
+            {% set starts = p.group != group %}
+            {% set group = p.group %}
+            <li class="pf-ig__col{{ starts ? ' is-group-start' }}{{ month in ['01', '04', '07', '10'] ? ' is-tick' }}{{ p.partial[metric] ? ' is-partial' }}{{ p.key == data.selected ? ' is-selected' }}" style="--pf-ig-i: {{ loop.index0 }}">
+              <span class="pf-ig__bar-box">
+                <span class="pf-ig__value">{{ v >= 10000 ? (v / 1000)|round ~ 'K' : (v >= 1000 ? (v / 1000)|round(1) ~ 'K' : v) }}</span>
+                <span class="pf-ig__bar" style="--pf-ig-h: {{ (v / top * 100)|round(2) }}%"></span>
+              </span>
+              <span class="pf-ig__label"><span class="pf-ig__group">{{ starts ? p.group : '' }}</span><span class="pf-ig__short">{{ p.short }}</span></span>
+            </li>
+          {% endif %}
         {% endfor %}
       </ol>
       <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}{% for mk in marks %} <span class="pf-ig__mark-key"><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ mk.day }}">{{ mk.when }}</time>: {{ mk.label }}</span>{% endfor %}<span class="pf-ig__hint" data-pf-ig-hint hidden>{{ 'Pick a bar or a row to see its month'|t }}</span></p>
@@ -123,7 +143,8 @@
           </tr>
         </thead>
         <tbody data-pf-ig-rows>
-          {% for p in periods|reverse %}
+          {# A month with no records at all is left out, as the chart steps over it. #}
+          {% for p in periods|reverse|filter(p => p.values|filter(v => v is not null)|length) %}
             <tr data-key="{{ p.key }}"{{ p.key == data.selected ? ' class="is-selected"' }}>
               <th scope="row">{{ p.label }}</th>
               {% for m in data.metrics %}
@@ -144,7 +165,7 @@
     {% for d in days %}
       {% set starts = starts|merge(['@figures @day'|t({ '@figures': late|filter(m => m.since == d)|map(m => m.label|lower)|join(' and '), '@day': d })]) %}
     {% endfor %}
-    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}{% if starts %} {{ 'Instagram’s account-wide daily totals are on record only from these days: @starts.'|t({ '@starts': starts|join('; ') }) }}{% endif %}</p>
+    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}{% if starts %} {{ 'Instagram’s account-wide daily totals are on record only from these days: @starts.'|t({ '@starts': starts|join('; ') }) }}{% endif %}{% if data.exported %} {{ 'Posts, likes, shares and saves before @day come from the communications team’s monthly exports, each taken early the month after, so those posts had less time to gather likes and shares. A month with no export, or one whose export left a figure blank, is stepped over (//).'|t({ '@day': data.exported }) }}{% endif %}</p>
 
     <div class="pf-ig__posts">
       <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>

@@ -419,6 +419,43 @@ html.pf-reading-dark .pf-ig {
   box-shadow: none;
 }
 
+// A run of periods without records, stepped over so the bars stay side by
+// side: a break on the baseline, its span in its title and for readers.
+.pf-ig__col--gap {
+  grid-template-rows: $pf-ig-plot auto;
+  align-items: end;
+
+  @container pf-ig (min-width: 40rem) {
+    grid-template-rows: $pf-ig-plot-wide auto;
+  }
+}
+
+.pf-ig__gap {
+  justify-self: center;
+  margin-bottom: -.4375rem;
+  padding: 0 .125rem;
+  font-family: var(--pf-guide-mono, monospace);
+  font-size: .75rem;
+  line-height: 1;
+  letter-spacing: -.1em;
+  color: var(--pf-ig-muted);
+  background: var(--pf-ig-page);
+}
+
+// Many bars (the months since 2021): only the picked or pointed-at bar says
+// its figure, and only each quarter's first month is named, though every
+// year still is; on a narrow chart, only the years.
+.pf-ig__bars.is-many .pf-ig__col:not(.is-selected):not(:hover) .pf-ig__value,
+.pf-ig__bars.is-many .pf-ig__col:not(.is-tick) .pf-ig__short {
+  visibility: hidden;
+}
+
+@container pf-ig (max-width: 40rem) {
+  .pf-ig__bars.is-many .pf-ig__short {
+    visibility: hidden;
+  }
+}
+
 .pf-ig__label {
   display: grid;
   padding-top: .375rem;

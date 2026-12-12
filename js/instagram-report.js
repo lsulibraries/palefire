@@ -127,6 +127,9 @@
     const title = (key) => labels[key].title || labels[key].label;
 
     const periods = () => data.grains[state.grain];
+    // The periods with any figure kept, for the table and the side list:
+    // a month with no records at all is left out, as the chart steps over it.
+    const kept = () => periods().filter((p) => Object.keys(p.values).some((k) => p.values[k] !== null));
     const current = () => periods().find((p) => p.key === state.selected) || periods()[periods().length - 1];
 
     // The period of this grain holding a month, or the last one.
@@ -194,11 +197,33 @@
       });
     }
 
+    // The bars for the figure shown: from its first kept period, each run of
+    // periods without it as one break ({gap, from, to}), so the bars stay
+    // side by side. The template draws the opening figure the same way.
+    function shown() {
+      const out = [];
+      let gap = null;
+      periods().forEach((p) => {
+        if (p.values[state.metric] === null) {
+          if (out.length) {
+            gap = { gap: true, from: gap ? gap.from : p.label, to: p.label };
+          }
+          return;
+        }
+        if (gap) {
+          out.push(gap);
+          gap = null;
+        }
+        out.push(p);
+      });
+      return out;
+    }
+
     function heights() {
-      const list = periods();
-      const top = Math.max(1, ...list.map((p) => p.values[state.metric] || 0));
+      const list = shown();
+      const top = Math.max(1, ...list.map((p) => (p.gap ? 0 : p.values[state.metric]) || 0));
       return list.map((p) => {
-        const v = p.values[state.metric];
+        const v = p.gap ? null : p.values[state.metric];
         return v === null ? 0 : Math.round(v / top * 10000) / 100;
       });
     }
@@ -214,21 +239,44 @@
     }
 
     function drawBars(rise) {
-      const list = periods();
+      const list = shown();
       const h = heights();
       bars.textContent = '';
       bars.removeAttribute('aria-hidden');
       bars.setAttribute('aria-label', Drupal.t('Pick a period'));
       bars.style.setProperty('--pf-ig-n', list.length);
       root.classList.toggle('is-few', list.length < 8);
+      bars.classList.toggle('is-many', list.length > 30);
+      // A year's name at its first bar shown, which a break or a later start
+      // may move off its first period.
+      let group = '';
+      const starts = list.map((p) => {
+        if (p.gap) {
+          return false;
+        }
+        const start = p.group !== group;
+        group = p.group;
+        return start;
+      });
       list.forEach((p, i) => {
+        if (p.gap) {
+          const li = el('li', 'pf-ig__col pf-ig__col--gap');
+          li.style.setProperty('--pf-ig-i', i);
+          const words = p.from === p.to ? Drupal.t('No records, @month', { '@month': p.from }) : Drupal.t('No records, @from – @to', { '@from': p.from, '@to': p.to });
+          li.title = words;
+          const sign = el('span', 'pf-ig__gap', '//');
+          sign.setAttribute('aria-hidden', 'true');
+          li.append(sign, el('span', 'visually-hidden', words));
+          bars.append(li);
+          return;
+        }
         const month = p.key.slice(5, 7);
         const li = el('li', 'pf-ig__col');
         li.style.setProperty('--pf-ig-i', i);
-        li.classList.toggle('is-group-start', p.group_start);
+        li.classList.toggle('is-group-start', starts[i]);
         // A year with only a bar or two (Dec 2024) has no room for its name.
-        if (p.group_start) {
-          const next = list.findIndex((o, j) => j > i && o.group_start);
+        if (starts[i]) {
+          const next = starts.findIndex((o, j) => j > i && o);
           li.classList.toggle('is-short-group', (next === -1 ? list.length : next) - i < 3);
         }
         li.classList.toggle('is-tick', state.grain !== 'month' || TICKS.indexOf(month) !== -1);
@@ -240,7 +288,7 @@
         box.append(el('span', 'pf-ig__value'), el('span', 'pf-ig__bar'));
         const label = el('span', 'pf-ig__label');
         label.setAttribute('aria-hidden', 'true');
-        label.append(el('span', 'pf-ig__group', p.group_start ? p.group : ''), el('span', 'pf-ig__short', p.short));
+        label.append(el('span', 'pf-ig__group', starts[i] ? p.group : ''), el('span', 'pf-ig__short', p.short));
         button.append(box, label, el('span', 'visually-hidden'));
         li.append(button);
         mark(li, p.key);
@@ -276,10 +324,13 @@
 
     // Heights, values, partial and selected marks, without rebuilding.
     function paintBars() {
-      const list = periods();
+      const list = shown();
       const h = heights();
       bars.querySelectorAll('.pf-ig__col').forEach((li, i) => {
         const p = list[i];
+        if (!p || p.gap) {
+          return;
+        }
         const v = p.values[state.metric];
         const picked = p.key === state.selected;
         li.classList.toggle('is-partial', !!p.partial[state.metric]);
@@ -295,7 +346,7 @@
     }
 
     function drawTable() {
-      const list = periods().slice();
+      const list = kept();
       const key = state.sort;
       list.sort((a, b) => {
         if (key === 'period') {
@@ -427,11 +478,13 @@
       if (!sided) {
         return;
       }
-      const list = periods().slice().reverse();
+      // The figure's own bars, newest first, without the breaks.
+      const list = shown().filter((p) => !p.gap).reverse();
       const top = Math.max(1, ...list.map((p) => p.values[state.metric] || 0));
       sided.title.textContent = title(state.metric) + ' ';
       sided.title.append(el('span', '', Drupal.t(BY[state.grain])));
-      if (sided.list.children.length !== list.length || sided.grain !== state.grain) {
+      const keys = list.map((p) => p.key).join();
+      if (sided.keys !== keys) {
         sided.list.textContent = '';
         list.forEach((p) => {
           const li = el('li', 'pf-ig__side-row');
@@ -441,7 +494,7 @@
           li.append(el('span', 'pf-ig__side-label', p.label), track);
           sided.list.append(li);
         });
-        sided.grain = state.grain;
+        sided.keys = keys;
       }
       [...sided.list.children].forEach((li, i) => {
         const p = list[i];
@@ -539,7 +592,8 @@
         state.metric = button.dataset.metric;
         metricSwitch.querySelectorAll('[data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         titles();
-        paintBars();
+        // Each figure starts and breaks where its own records do.
+        drawBars(false);
         live.textContent = Drupal.t('The chart shows @figure.', { '@figure': title(state.metric) });
         syncDock();
       });
@@ -553,7 +607,7 @@
       }
     });
     bars.addEventListener('keydown', (event) => {
-      const list = periods();
+      const list = shown().filter((p) => !p.gap);
       const index = list.findIndex((p) => p.key === state.selected);
       const moves = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: list.length - 1 };
       if (!(event.key in moves)) {
@@ -736,7 +790,7 @@
           select(row.dataset.key, false);
         }
       });
-      sided = { title, list, when, value, grain: null };
+      sided = { title, list, when, value, keys: null };
     }
 
     titles();

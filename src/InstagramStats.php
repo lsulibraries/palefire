@@ -174,16 +174,23 @@ final class InstagramStats {
   /**
    * Everything the template and its script need, or NULL with no figures.
    *
+   * @param array|null $data
+   *   What is kept (State), or NULL to read it.
+   * @param array|null $history
+   *   The team's exports before the nightly pull (history()), or NULL to
+   *   read them; [] for none.
+   *
    * @return array|null
    *   metrics (key, label, help, since: its first day in words), grains
    *   (month, quarter, year: each a list of periods, oldest first, with key,
    *   label, short, group (the year, for the chart's labels), group_start,
    *   values and partial by metric, and its month keys), posts (by month
    *   key, the most viewed first), selected (the last whole month), the
-   *   chart's first figure, last (the newest day kept, in words), updated
-   *   and source.
+   *   chart's first figure, last (the newest day kept, in words), exported
+   *   (the pull's first post's day when earlier months come from the
+   *   exports, else ''), updated and source.
    */
-  public static function view(?array $data = NULL): ?array {
+  public static function view(?array $data = NULL, ?array $history = NULL): ?array {
     $data ??= \Drupal::state()->get(self::STATE);
     if (!is_array($data) || empty($data['daily'])) {
       return NULL;
@@ -230,6 +237,38 @@ final class InstagramStats {
       }
     }
 
+    // Before the pull's first post, the team's monthly exports: each row a
+    // post's day, reach, likes, shares, saves and comments (NULL where the
+    // export left it blank). A month counts for a post figure only when
+    // every post in it has that figure, so a part-blank month never reads
+    // low; a month with no export has none, and the chart steps over it.
+    $kept = [];
+    if ($posted !== '') {
+      $history ??= self::history();
+      $columns = ['posts' => NULL, 'likes' => 2, 'shares' => 3, 'saves' => 4];
+      $old = [];
+      foreach ($history['posts'] ?? [] as $row) {
+        if (!is_array($row) || !isset($row[0]) || (string) $row[0] >= $posted) {
+          continue;
+        }
+        $month = substr((string) $row[0], 0, 7);
+        foreach ($columns as $key => $at) {
+          $value = $at === NULL ? 1 : ($row[$at] ?? NULL);
+          $old[$key][$month]['sum'] = ($old[$key][$month]['sum'] ?? 0) + (int) $value;
+          $old[$key][$month]['whole'] = ($old[$key][$month]['whole'] ?? TRUE) && $value !== NULL;
+        }
+      }
+      foreach ($old as $key => $by_month) {
+        foreach ($by_month as $month => $m) {
+          if ($m['whole']) {
+            $sums[$key][$month] = ($sums[$key][$month] ?? 0) + $m['sum'];
+            $kept[$key][$month] = TRUE;
+            $start = min($start, $month . '-01');
+          }
+        }
+      }
+    }
+
     // Months, oldest first. A metric is partial in a month it starts or
     // stops inside; NULL in a month it has no days in.
     $months = [];
@@ -242,9 +281,12 @@ final class InstagramStats {
       $values = [];
       $partial = [];
       foreach (self::keys() as $metric) {
-        $covered = isset($first[$metric]) && $first[$metric] <= $month_last && $last[$metric] >= $month_first;
+        // A month from the exports is whole up to the pull's first post.
+        $exported = isset($kept[$metric][$key]);
+        $pulled = isset($first[$metric]) && $first[$metric] <= $month_last && $last[$metric] >= $month_first;
+        $covered = $exported || $pulled;
         $values[$metric] = $covered ? ($sums[$metric][$key] ?? 0) : NULL;
-        $partial[$metric] = $covered && ($first[$metric] > $month_first || $last[$metric] < $month_last);
+        $partial[$metric] = $pulled && (($first[$metric] > $month_first && !$exported) || $last[$metric] < $month_last);
       }
       $months[] = [
         'key' => $key,
@@ -303,6 +345,9 @@ final class InstagramStats {
       'metric' => self::DEFAULT_METRIC,
       'first' => self::day($start),
       'last' => self::day($end),
+      // The pull's first post's day when months before it come from the
+      // team's exports, else ''.
+      'exported' => $kept ? self::day($posted) : '',
       'updated' => isset($data['updated']) ? date('M j, Y', (int) $data['updated']) : '',
       'source' => (string) ($data['source'] ?? ''),
       'profile' => self::PROFILE,
@@ -364,7 +409,7 @@ final class InstagramStats {
     $data = self::merge([], ['daily' => $daily, 'posts' => $posts]);
     $data['source'] = 'made-up figures';
     $data['updated'] = strtotime('2026-03-12 06:00');
-    return self::view($data);
+    return self::view($data, []);
   }
 
   /**

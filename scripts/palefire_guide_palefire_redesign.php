@@ -2157,6 +2157,8 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[feature] The Instagram report’s chart now reaches back to September 2021 for posts and shares, and May 2024 for likes and saves, from the communications team’s monthly exports. Missing months are stepped over with a // break, so the bars stay side by side.</li>
+<li>[design] Insights now opens with the committee’s posts against earlier in 2026, then the totals, then the same weeks of 2025.</li>
 <li>[content] The Instagram Statistics page trades its Long-term reach section for a Conclusion: with librarians on the committee, fewer posts and a turn toward entertaining ones, a typical post now reaches 2.5 times as many accounts as earlier in 2026.</li>
 <li>[content] The Instagram report’s table note now says from which day Instagram’s account-wide totals (views, interactions, follows) are on record, so the empty early months are explained.</li>
 <li>[design] Long-term reach is now only the committee’s 40 posts against the 429 before them; the month-by-month chart of a typical post is gone.</li>
