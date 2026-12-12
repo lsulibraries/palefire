@@ -1260,6 +1260,11 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     grid-template-columns: repeat(var(--pf-igi-cols, 4), minmax(0, 1fr));
   }
 
+  // A figure alone on its row spans it at every width.
+  &.pf-igi__figures--one {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .pf-ig__change + .pf-ig__change {
     margin-top: .375rem;
   }

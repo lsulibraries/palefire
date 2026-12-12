@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram Insights: a figure alone on its row spans it at every width (`.pf-igi__figures--one`).
 - **2026-12-12:** Instagram long-term reach: month dots carry a hover tip (`.pf-igr__tip`, page ground, hairline border, a 1rem target), kept inside the plot at its ends and dropped under the dot near the top; the plot stays hidden from assistive technology, whose list already names each month. Insights' per-day table is gone for a `.pf-igi__figures--day` row; its table styles are removed.
 - **2026-12-12:** Instagram Insights lead (`.pf-igi__lead`, 1.125rem, up to 46rem wide) above the figures; Long-term reach legends: swatch to label .4375rem, items 1.25rem apart.
 - **2026-12-12:** Instagram long-term reach: months without records are a band (`.pf-igr__gap`) in a 12% ink hatch at 1px every 6px, named on the plot when at least 15% wide, with a hatched, hairline-outlined key swatch.

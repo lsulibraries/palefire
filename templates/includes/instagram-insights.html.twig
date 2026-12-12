@@ -56,11 +56,11 @@
 
     {% if data.overall %}
       {% set o = data.overall %}
-      {# Likes, the figure people respond with, on a row of its own. #}
-      {% set groups = [o.rows|filter(r => r.key != 'likes'), o.rows|filter(r => r.key == 'likes')]|filter(g => g|length) %}
+      {# Likes, the figure people respond with, leads on a row of its own. #}
+      {% set groups = [o.rows|filter(r => r.key == 'likes'), o.rows|filter(r => r.key != 'likes')]|filter(g => g|length) %}
       <h3 class="pf-igi__row-title">{{ 'All @n posts since @day together'|t({ '@n': o.count, '@day': (data.events|first).when }) }} <span>{{ 'compared to the entire year of @year combined'|t({ '@year': o.base }) }}</span></h3>
       {% for g in groups %}
-      <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ max((groups|first)|length, 1) }}">
+      <dl class="pf-ig__figures pf-igi__figures{{ g|length == 1 ? ' pf-igi__figures--one' }}" style="--pf-igi-cols: {{ g|length }}">
         {% for r in g %}
           <div class="pf-ig__figure">
             <dt>{{ r.label }}</dt>
