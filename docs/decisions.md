@@ -391,6 +391,16 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: Long-term reach has no period ruler.** Log spacing,
+  labels on both sides and periods of unequal length (a month, a year) took
+  explaining, and the month chart shows the same climb plainly. A plain
+  bar list was offered and declined; the periods only feed the figure.
+
+- **2026-12-12: The share strips show one share against one fair share.**
+  A fill from the left for the committee's share of each total and a tick
+  at its share of the posts replace the year-shaded strips and the zoom
+  wedge from the posts strip, which needed explaining before they read.
+
 - **2026-12-12: Insights compares like seasons and says what is on
   record.** The "two lucky posts" objection is answered on the
   typical-post figures (the median without the two most viewed), not on

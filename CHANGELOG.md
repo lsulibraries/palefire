@@ -2,6 +2,12 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics Insights: the totals row, headed against 2025, drops its line against every post on record (a second base under one header; Long-term reach already shows that share), and the unused `times` macro goes with it. The typical-post subheader keeps its dot with the word before it (a no-break space), so on a phone no line starts with "· Jan 1".
+
+- **2026-12-12:** Instagram Statistics Insights: row headers say what is set against what, in counts ("40 posts vs. all 235 of 2025", "40 posts vs. 174 earlier in 2026", "85 days vs. the same weeks of 2025"), with a plain subheader for how ("All posts added together", "The typical single post", "The account's daily totals, on average"). Titles are larger (1.25rem, 1.5rem from 40rem). The typical-post rows carry their span's post count (`compared` `count`).
+
+- **2026-12-12:** Instagram Statistics Insights: every number by the bars and in the line under them is bold and bright, as the multiples already were; the words stay muted. Numbers are wrapped in `strong`, not Drupal's `%` placeholders, whose `em.placeholder` Bootstrap draws as a gray loading block.
+
 - **2026-12-12:** Instagram Statistics Insights: Likes leads the totals on a row of its own across the full width, with Reach, Views and Shares in three columns under it (`.pf-igi__figures--one`).
 
 - **2026-12-12:** Instagram Statistics Insights: the per-day table becomes a row of multiples with paired bars against the same weeks a year before, each also measured up to the day before the viral post (`InstagramStats::insights()` `compare` `times`, `early`), with the posting rate and follows in the note. The per-day gains are mostly the viral weeks (reach 8.3x overall, 1.3x before Nov 22, from 0.7x as many posts a day), and the row says so. The totals row is "compared to the entire year of 2025 combined", with Likes on a row of its own. Long-term reach's month dots name their month, figure and post count on hover.

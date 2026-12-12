@@ -2,17 +2,18 @@
 /**
  * @file
  * Instagram long-term reach: what the posts since the block's first dated
- * event earned against every post since the nightly pull began, a typical
- * post's reach period by period since the team's first exports, and month
- * by month (Drupal\palefire\InstagramStats::reach()).
+ * event earned against every post since the nightly pull began, and a
+ * typical post's reach month by month since the team's first exports; the
+ * periods (ladder) only feed the figure over the months, as the ruler that
+ * drew them read too hard (Drupal\palefire\InstagramStats::reach()).
  *
  * Available variables:
  * - data: InstagramStats::reach(), or NULL before any figures are loaded:
  *   event, facts, shares, ladder, months and source (each may be NULL).
  * - uid: a unique id for the section.
  *
- * Shares the report's library, its pf-ig container and colors. The strips,
- * the ruler and the months are drawn for sight; every figure they carry is
+ * Shares the report's library, its pf-ig container and colors. The strips
+ * and the months are drawn for sight; every figure they carry is
  * also in words beside them or in the hidden list under the months.
  */
 #}
@@ -26,28 +27,27 @@
     {% endif %}
     {% if data.shares %}
       {% set s = data.shares %}
+      {% set posts = s.rows|filter(r => r.key == 'posts')|first %}
+      {% set at = posts and posts.total ? (posts.since / posts.total * 100)|round(2) : null %}
+      {# Each total's share earned by the posts since the event, filled from
+         the left, against a tick at their share of the posts. #}
       <figure class="pf-igr__shares">
-        <figcaption class="pf-ig__chart-title">{{ 'What the @n posts since @day earned'|t({ '@n': data.facts.posts, '@day': e.when }) }} <span class="pf-ig__chart-by">{{ 'of all @total since @from'|t({ '@total': (data.facts.posts + data.facts.before)|number_format, '@from': s.from }) }}</span></figcaption>
-        <ul class="pf-igr__rows" role="list" style="--pf-igr-at: {{ s.at }}%">
-          {% for row in s.rows %}
-            <li class="pf-igr__row{{ loop.first ? ' pf-igr__row--scale' }}">
+        <figcaption class="pf-ig__chart-title">{{ 'Their share of each total since @from'|t({ '@from': s.from }) }}{% if posts %} <span class="pf-ig__chart-by">{{ 'from @p% of the posts, @n of @total'|t({ '@p': posts.share, '@n': posts.since, '@total': posts.total|number_format }) }}</span>{% endif %}</figcaption>
+        <ul class="pf-igr__rows" role="list"{% if at is not null %} style="--pf-igr-at: {{ at }}%"{% endif %}>
+          {% for row in s.rows|filter(r => r.key != 'posts') %}
+            <li class="pf-igr__row">
               <span class="pf-igr__name">{{ row.label }}{% if row.note %}<small>{{ row.note }}</small>{% endif %}</span>
               <span class="pf-igr__strip" aria-hidden="true">
-                {%- for seg in row.segments -%}
-                  <i class="is-{{ seg.tone }}" style="flex-grow: {{ seg.value }}"></i>
-                {%- endfor -%}
-                <b class="pf-igr__mark"></b>
+                <i class="pf-igr__fill" style="--pf-igr-w: {{ row.total ? (row.since / row.total * 100)|round(2) : 0 }}%"></i>
+                {% if at is not null %}<b class="pf-igr__mark">{% if loop.first %}<span>{{ '@p% of posts'|t({ '@p': posts.share }) }}</span>{% endif %}</b>{% endif %}
               </span>
               <span class="pf-igr__share"><strong>{{ row.share }}%</strong><span>{{ '@since of @total'|t({ '@since': row.since|number_format, '@total': row.total|number_format }) }}</span></span>
             </li>
-            {% if loop.first and s.rows|length > 1 %}
-              <li class="pf-igr__funnel" aria-hidden="true" style="--pf-igr-to: {{ 100 - (s.rows[1].share) }}%"></li>
-            {% endif %}
           {% endfor %}
         </ul>
         <p class="pf-ig__key">
-          {% for k in s.keys %}<span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--{{ k.tone }}" aria-hidden="true"></span>{{ k.label }}</span> {% endfor %}
-          <span class="pf-igr__key-item"><span class="pf-igr__swatch-mark" aria-hidden="true"></span>{{ 'Where the posts since @day begin in the count'|t({ '@day': e.when }) }}</span>
+          <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--run" aria-hidden="true"></span>{{ 'The @n posts since @day'|t({ '@n': data.facts.posts, '@day': e.when }) }}</span>
+          {% if posts %}<span class="pf-igr__key-item"><span class="pf-igr__swatch-mark" aria-hidden="true"></span>{{ 'Their share of the posts, @p%'|t({ '@p': posts.share }) }}</span>{% endif %}
         </p>
       </figure>
     {% endif %}
@@ -82,18 +82,6 @@
           </div>
         {% endif %}
       </dl>
-    {% endif %}
-
-    {% if data.ladder %}
-      {% set l = data.ladder %}
-      <figure class="pf-igr__ladder">
-        <figcaption class="pf-ig__chart-title">{{ 'A typical post’s reach'|t }} <span class="pf-ig__chart-by">{{ 'the median, @first to now'|t({ '@first': l.first }) }}</span></figcaption>
-        <ol class="pf-igr__ruler" style="--pf-igr-from: {{ l.from }}%; --pf-igr-to: {{ l.to }}%" data-times="{{ l.times }}×">
-          {% for r in l.rungs %}
-            <li class="pf-igr__dot{{ r.run ? ' is-run' }}" style="--pf-igr-x: {{ r.x }}%"><span><strong>{{ r.value|number_format }}</strong>{{ r.label }}</span></li>
-          {% endfor %}
-        </ol>
-      </figure>
     {% endif %}
 
     {% if data.months %}

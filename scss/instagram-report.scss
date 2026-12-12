@@ -1224,11 +1224,18 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   margin: 0 0 1rem;
   font-size: 1.125rem;
   line-height: 1.6;
-  color: var(--pf-ig-strong);
+  color: var(--pf-ig-ink);
 
   strong {
     font-weight: 600;
+    color: var(--pf-ig-strong);
   }
+}
+
+// A text block left with nothing to show once its dated list is read (the
+// list only feeds the section under it): no gap above the section.
+.pf-guide-block:has(> .pf-ig) > .pf-guide-prose:not(:has(p, li, h3, h4, table, figure, img, blockquote)) {
+  display: none;
 }
 
 .pf-igi__row-title {
@@ -1329,7 +1336,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 }
 
 .pf-igr__shares,
-.pf-igr__ladder,
 .pf-igr__months,
 .pf-igr__steps {
   margin: 0;
@@ -1374,70 +1380,59 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   }
 }
 
+// A total as a track, the posts since the event's share filled from the
+// left, growing in when the section comes into view.
 .pf-igr__strip {
   position: relative;
-  display: flex;
-  gap: 2px;
+  display: block;
   height: 1.75rem;
+  background: color-mix(in srgb, var(--pf-ig-ink) 9%, transparent);
+}
 
-  i {
-    flex-basis: 0;
-    min-width: 0;
-    background: var(--pf-ig-bar);
+.pf-igr__fill {
+  display: block;
+  width: var(--pf-igr-w);
+  height: 100%;
+  background: var(--pf-ig-accent);
+  transform-origin: left center;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+
+  .pf-js .pf-igr:not(.is-counted) & {
+    transform: scaleX(0);
   }
 
-  .is-old {
-    background: color-mix(in srgb, var(--pf-ig-bar) 45%, transparent);
-  }
-
-  .is-run {
-    background: var(--pf-ig-accent);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
-// Where the event's posts begin in the count, on every strip but the scale.
+// Their share of the posts: the fair share each bar is set against.
 .pf-igr__mark {
   position: absolute;
   top: -.375rem;
   bottom: -.375rem;
   left: var(--pf-igr-at);
-  border-inline-start: 1.5px dashed var(--pf-ig-strong);
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--pf-ig-strong);
+  // A page-colored edge, so the tick shows over the fill in either theme.
+  box-shadow: 0 0 0 1px var(--pf-ig-page);
+
+  span {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    padding-bottom: .25rem;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--pf-ig-strong);
+    transform: translateX(-50%);
+  }
 }
 
-.pf-igr__row--scale {
-  .pf-igr__strip i {
-    background: transparent;
-    box-shadow: inset 0 0 0 1px var(--pf-ig-rule);
-  }
-
-  .pf-igr__strip .is-run {
-    background: repeating-linear-gradient(135deg, var(--pf-ig-accent) 0 2px, transparent 2px 5px);
-    box-shadow: inset 0 0 0 1px var(--pf-ig-accent);
-  }
-
-  .pf-igr__mark {
-    display: none;
-  }
-}
-
-// From the scale's slice to the first figure's: the few posts, the large part.
-.pf-igr__funnel {
-  display: none;
-
-  @container pf-ig (min-width: 44rem) {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr) 8rem;
-    gap: 1.25rem;
-    height: 1.75rem;
-    margin: -.875rem 0;
-
-    &::before {
-      content: "";
-      grid-column: 2;
-      background: color-mix(in srgb, var(--pf-ig-accent) 12%, transparent);
-      clip-path: polygon(var(--pf-igr-at) 0, 100% 0, 100% 100%, var(--pf-igr-to) 100%);
-    }
-  }
+.pf-igr__rows .pf-igr__row:first-child {
+  padding-top: 2rem;
 }
 
 .pf-igr__share {
@@ -1458,10 +1453,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     font-size: .75rem;
     color: var(--pf-ig-muted);
   }
-}
-
-.pf-igr .pf-ig__swatch.pf-igr__swatch--old {
-  background: color-mix(in srgb, var(--pf-ig-bar) 45%, transparent);
 }
 
 .pf-igr .pf-ig__swatch.pf-igr__swatch--year {
@@ -1510,10 +1501,11 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 
 .pf-igr__swatch-mark {
   display: inline-block;
+  width: 2px;
   height: .875rem;
   margin-inline-start: .5rem;
   vertical-align: -.125em;
-  border-inline-start: 1.5px dashed var(--pf-ig-strong);
+  background: var(--pf-ig-strong);
 }
 
 .pf-igr .pf-ig__key {
@@ -1791,7 +1783,7 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     border-color: CanvasText;
   }
 
-  .pf-igr__strip i,
+  .pf-igr__fill,
   .pf-igr__dot,
   .pf-igr__month,
   .pf-igr .pf-ig__swatch {
@@ -1799,16 +1791,24 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     forced-color-adjust: none;
   }
 
-  .pf-igr__strip .is-run,
   .pf-igr__dot.is-run,
   .pf-igr__month.is-run,
   .pf-igr .pf-ig__swatch.pf-igr__swatch--run {
     background: Highlight;
   }
 
+  .pf-igr__fill {
+    background: Highlight;
+  }
+
+  .pf-igr__strip {
+    outline: 1px solid CanvasText;
+  }
+
   .pf-igr__mark,
   .pf-igr__swatch-mark {
-    border-color: CanvasText;
+    background: CanvasText;
+    forced-color-adjust: none;
   }
 }
 
