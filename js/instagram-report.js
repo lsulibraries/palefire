@@ -9,6 +9,9 @@
  * - By month the chart shows two years at a time, the last two first; the
  *   Years list picks others, and picking a month outside them (a row, the
  *   pinned bar's steps) moves the chart to its years.
+ * - The table opens on the periods since the nightly pull began (Dec
+ *   2024); a Show button under it adds the earlier ones, and picking an
+ *   earlier period anywhere shows them too.
  * - The bars become buttons that pick a period. Only the picked one is in
  *   the tab order; the arrow keys, Home and End move along the bars.
  * - The table sorts by any column: its headers become buttons, and the
@@ -116,6 +119,8 @@
       dir: -1,
       // The later of the two years the chart shows by month.
       until: 0,
+      // Whether the table shows the periods before the pull too.
+      all: false,
     };
     const q = (selector) => root.querySelector(selector);
     const grainSwitch = q('[data-pf-ig-grains]');
@@ -124,6 +129,10 @@
     const rows = q('[data-pf-ig-rows]');
     const live = q('[data-pf-ig-live]');
     const hint = q('[data-pf-ig-hint]');
+    const table = q('.pf-ig__table');
+    const more = q('[data-pf-ig-more]');
+    // A period wholly before the pull's first month.
+    const older = (p) => !!data.recent && p.months[p.months.length - 1] < data.recent;
     const yearsBox = q('[data-pf-ig-years]');
     const yearsPick = yearsBox ? yearsBox.querySelector('select') : null;
     const months = data.grains.month;
@@ -385,6 +394,7 @@
       list.forEach((p) => {
         const tr = el('tr');
         tr.dataset.key = p.key;
+        tr.classList.toggle('is-older', older(p));
         tr.classList.toggle('is-selected', p.key === state.selected);
         const th = el('th');
         th.scope = 'row';
@@ -406,6 +416,7 @@
         rows.append(tr);
       });
       markColumn();
+      syncMore();
       root.querySelectorAll('.pf-ig__table thead th').forEach((th) => {
         const sorted = th.dataset.sort === state.sort;
         if (sorted) {
@@ -415,6 +426,21 @@
           th.removeAttribute('aria-sort');
         }
       });
+    }
+
+    // The Show button: how many earlier periods wait, or none.
+    const NOUN = { month: ['month', 'months'], quarter: ['quarter', 'quarters'], year: ['year', 'years'] };
+    function syncMore() {
+      if (!more) {
+        return;
+      }
+      const n = kept().filter(older).length;
+      table.classList.toggle('is-all', state.all);
+      more.hidden = !n;
+      more.setAttribute('aria-expanded', String(state.all));
+      more.textContent = state.all
+        ? Drupal.t('Hide the earlier @periods', { '@periods': Drupal.t(NOUN[state.grain][1]) })
+        : Drupal.formatPlural(n, 'Show 1 earlier @period', 'Show @count earlier @periods', { '@period': Drupal.t(NOUN[state.grain][0]), '@periods': Drupal.t(NOUN[state.grain][1]) });
     }
 
     function drawPosts() {
@@ -564,6 +590,11 @@
       const held = current().months;
       const whole = held.filter((m) => m <= data.selected);
       state.anchor = whole.length ? whole[whole.length - 1] : held[held.length - 1];
+      // An earlier period shows the table's earlier rows.
+      if (!state.all && older(current())) {
+        state.all = true;
+        syncMore();
+      }
       // A month outside the two years shown moves the chart to its own.
       if (state.grain === 'month' && until(key) !== state.until) {
         state.until = until(key);
@@ -619,6 +650,14 @@
         live.textContent = Drupal.t('The chart shows @years.', { '@years': yearsPick.selectedOptions[0].textContent });
       });
       syncYears();
+    }
+
+    if (more) {
+      more.addEventListener('click', () => {
+        state.all = !state.all;
+        syncMore();
+      });
+      syncMore();
     }
 
     // Switches.
@@ -824,8 +863,9 @@
       }
     }
 
-    // The chart on its side: the table and its note move into a split with
-    // it, which only puts them side by side on a wide report (the styles).
+    // The chart on its side: the table, its Show button and its note move
+    // into a split with it, which only puts them side by side on a wide
+    // report (the styles).
     function side() {
       const wrap = q('.pf-ig__table-wrap');
       const note = q('.pf-ig__note');
@@ -842,6 +882,9 @@
       panel.append(title, list, now);
       wrap.before(split);
       main.append(wrap);
+      if (more) {
+        main.append(more);
+      }
       if (note) {
         main.append(note);
       }

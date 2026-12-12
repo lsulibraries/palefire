@@ -391,6 +391,25 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: A month the list of every post skips had no posts.** The
+  API lists every post kept, so from its first month (Dec 2014) to the
+  pull, a month without one counts zero posts, likes and comments, not a
+  `//` break (Jan to Jul 2015, Jul 2016, Jul 2019). Breaks are left for
+  figures with no record.
+
+- **2026-12-12: The committee's span can end.** Insights counts the
+  committee's posts only: an event whose words start "End:" closes the
+  span the day before it. It sits in the page's own list rather than in
+  code, so it can move, and it is not marked: the wording stays "since
+  Sep 15" and the weekly chart runs on.
+
+- **2026-12-12: The table opens on the pull's months, and its note is two
+  lines.** With rows back to 2014 the table ran to 136 months; it opens on
+  Dec 2024 onward, the rest behind Show earlier months. The note had grown
+  into a paragraph; it now says what the marks mean, then where each
+  figure starts (from the data, so it stays right) and, in one sentence,
+  where the older figures come from.
+
 - **2026-12-12: Comments is a figure of its own.** Like likes, a post's
   comment count is a live counter Meta keeps for every post, so it reaches
   back to 2014 where reach and the rest cannot. It sits after Likes; the

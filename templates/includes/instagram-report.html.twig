@@ -54,6 +54,7 @@
     posts: data.posts,
     metrics: data.metrics,
     selected: data.selected,
+    recent: data.recent,
     metric: metric,
   } %}
   <section class="pf-ig" id="{{ uid }}" aria-labelledby="{{ uid }}-title" data-pf-ig="{{ payload|json_encode }}"{% if marks %} data-pf-ig-marks="{{ marks|json_encode }}"{% endif %}>
@@ -139,7 +140,7 @@
     </figure>
 
     <div class="pf-ig__table-wrap" tabindex="0" role="region" aria-labelledby="{{ uid }}-table-title">
-      <table class="pf-ig__table">
+      <table class="pf-ig__table" id="{{ uid }}-table">
         <caption id="{{ uid }}-table-title" class="pf-ig__table-title">{{ 'Every figure'|t }} <span data-pf-ig-table-by>{{ 'by month'|t }}</span><span class="pf-ig__sort-hint" data-pf-ig-sort-hint hidden>{{ ', sortable by any column'|t }}</span></caption>
         <thead>
           <tr>
@@ -150,9 +151,12 @@
           </tr>
         </thead>
         <tbody data-pf-ig-rows>
-          {# A month with no records at all is left out, as the chart steps over it. #}
+          {# A month with no records at all is left out, as the chart steps over
+             it. Months before the nightly pull (is-older) wait behind the
+             script's Show button; without the script every row shows. #}
           {% for p in periods|reverse|filter(p => p.values|filter(v => v is not null)|length) %}
-            <tr data-key="{{ p.key }}"{{ p.key == data.selected ? ' class="is-selected"' }}>
+            {% set classes = [p.key == data.selected ? 'is-selected', data.recent and (p.months|last) < data.recent ? 'is-older']|filter(c => c) %}
+            <tr data-key="{{ p.key }}"{% if classes %} class="{{ classes|join(' ') }}"{% endif %}>
               <th scope="row">{{ p.label }}</th>
               {% for m in data.metrics %}
                 {% set v = p.values[m.key] %}
@@ -163,16 +167,12 @@
         </tbody>
       </table>
     </div>
-    {# The account-wide daily figures on record from a later day than the
-       report, each day once with the figures that start on it. #}
-    {% set late = data.metrics|filter(m => not m.post and m.since and m.since != data.first) %}
-    {% set days = [] %}
-    {% for m in late %}{% if m.since not in days %}{% set days = days|merge([m.since]) %}{% endif %}{% endfor %}
-    {% set starts = [] %}
-    {% for d in days %}
-      {% set starts = starts|merge(['@figures @day'|t({ '@figures': late|filter(m => m.since == d)|map(m => m.label|lower)|join(' and '), '@day': d })]) %}
-    {% endfor %}
-    <p class="pf-ig__note">{{ '* Part of the period: the figure starts or stops inside it, or the period is still under way. – Not kept yet.'|t }}{% if starts %} {{ 'Instagram’s account-wide daily totals are on record only from these days: @starts.'|t({ '@starts': starts|join('; ') }) }}{% endif %}{% if data.exported %} {{ 'Shares and saves before @day come from the communications team’s monthly exports, each taken early the month after, so those posts had less time to gather them. Posts, likes and comments come from the same exports where a month has one, and otherwise from Instagram’s list of every post, back to December 2014. A month with no record of a figure is stepped over (//).'|t({ '@day': data.exported }) }}{% endif %}</p>
+    {% if data.recent %}<button type="button" class="pf-ig__more" data-pf-ig-more aria-controls="{{ uid }}-table" aria-expanded="false">{{ 'Show earlier months'|t }}</button>{% endif %}
+    {# Two lines: what the marks mean, then where each figure's record starts
+       (InstagramStats::view() record) and where the older ones come from. #}
+    <p class="pf-ig__note">{{ '* Part of the period: a figure starts or stops in it, or the period is under way. – Not on record. // Months with no record.'|t }}
+      {%- if data.record %}<span class="pf-ig__note-line">{{ 'On record from:'|t }} {% for r in data.record %}{{ r.figures }} {{ r.since }}{{ loop.last ? '.' : ' · ' }}{% endfor %}{% if data.exported %} {{ 'Before @day, post figures come from the communications team’s monthly exports and, for months without one, Instagram’s list of every post.'|t({ '@day': data.exported }) }}{% endif %}</span>{% endif -%}
+    </p>
 
     <div class="pf-ig__posts">
       <p class="pf-ig__posts-title">{{ 'Most viewed posts'|t }} <span class="pf-ig__posts-when" data-pf-ig-posts-when>{{ sel.label }}</span></p>

@@ -83,6 +83,7 @@ $sections = [
     // Wide like Month by month. Each dated list item is an event, numbered in
     // a list (InstagramStats::events()); the first is the one the
     // comparisons weigh. To add one, add an item: <time datetime="Y-m-d">.
+    // An item whose words start "End:" closes the span the day before it.
     'wide' => TRUE,
     'blocks' => [
       [NULL, <<<'HTML'
@@ -91,6 +92,7 @@ $sections = [
 <li><time datetime="2026-09-15">Sep 15, 2026</time>: Social Media Committee formed</li>
 <li><time datetime="2026-09-24">Sep 24, 2026</time>: The committee’s first post</li>
 <li><time datetime="2026-11-22">Nov 22, 2026</time>: The Robert Pattinson post goes viral</li>
+<li><time datetime="2026-12-09">Dec 9, 2026</time>: End</li>
 </ul>
 HTML],
     ],

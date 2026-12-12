@@ -189,7 +189,8 @@ final class InstagramStats {
    *   key, the most viewed first), selected (the last whole month), the
    *   chart's first figure, last (the newest day kept, in words), exported
    *   (the pull's first post's day when earlier months come from the
-   *   exports, else ''), updated and source.
+   *   exports, else ''), recent (that day's month, or ''), record
+   *   (where each figure starts), updated and source.
    */
   public static function view(?array $data = NULL, ?array $history = NULL): ?array {
     $data ??= \Drupal::state()->get(self::STATE);
@@ -272,17 +273,25 @@ final class InstagramStats {
       // Then, for the months the exports don't cover whole, the posts made
       // and their likes and comments as the API lists them now
       // (scripts/palefire_instagram_post_counts.php), back to the first
-      // post. Reach and the rest Meta no longer keeps for old posts.
-      foreach ($data['monthly'] ?? [] as $month => $m) {
-        if (!is_array($m) || !preg_match('/^\d{4}-\d{2}$/', (string) $month) || $month . '-01' >= $posted || substr($posted, 0, 7) === $month) {
-          continue;
-        }
-        foreach (['posts', 'likes', 'comments'] as $key) {
-          if (isset($m[$key]) && !isset($kept[$key][$month])) {
-            $sums[$key][$month] = (int) $m[$key];
-            $kept[$key][$month] = TRUE;
-            $start = min($start, $month . '-01');
+      // post. Reach and the rest Meta no longer keeps for old posts. The
+      // list is every post kept, so a month it skips had none: zero, not a
+      // break (July 2019).
+      $monthly = array_filter($data['monthly'] ?? [], fn ($m, $month): bool => is_array($m) && preg_match('/^\d{4}-\d{2}$/', (string) $month) === 1, ARRAY_FILTER_USE_BOTH);
+      // A figure counts only once the script has read it (comments came
+      // later than posts and likes).
+      $read = array_filter(['posts', 'likes', 'comments'], fn (string $key): bool => (bool) array_filter($monthly, fn (array $m): bool => isset($m[$key])));
+      if ($monthly && $read) {
+        $cursor = new \DateTimeImmutable(min(array_keys($monthly)) . '-01');
+        while ($cursor->format('Y-m') < substr($posted, 0, 7)) {
+          $month = $cursor->format('Y-m');
+          foreach ($read as $key) {
+            if (!isset($kept[$key][$month])) {
+              $sums[$key][$month] = (int) ($monthly[$month][$key] ?? 0);
+              $kept[$key][$month] = TRUE;
+              $start = min($start, $month . '-01');
+            }
           }
+          $cursor = $cursor->modify('+1 month');
         }
       }
     }
@@ -355,6 +364,38 @@ final class InstagramStats {
 
     $metrics = self::metricList($first);
 
+    // Where each figure's record starts: a post figure at its first month
+    // with a value (its "Kept from" too), an account-wide one at its first
+    // day. Figures that start together are named together, oldest first.
+    $record = [];
+    foreach ($metrics as &$metric) {
+      $key = $metric['key'];
+      $sort = $first[$key] ?? '';
+      if ($metric['post']) {
+        foreach ($months as $month) {
+          if ($month['values'][$key] !== NULL) {
+            $sort = $month['key'] . '-01';
+            $metric['since'] = $month['label'];
+            break;
+          }
+        }
+      }
+      if ($sort !== '' && $metric['since'] !== '') {
+        $record[$sort . '|' . $metric['since']]['since'] = $metric['since'];
+        $record[$sort . '|' . $metric['since']]['names'][] = $metric['label'];
+      }
+    }
+    unset($metric);
+    ksort($record);
+    foreach ($record as &$at) {
+      $names = array_map('strtolower', $at['names']);
+      $names[0] = $at['names'][0];
+      $last = array_pop($names);
+      $at['figures'] = $names ? implode(', ', $names) . ' ' . t('and') . ' ' . $last : $last;
+      unset($at['names']);
+    }
+    unset($at);
+
     return [
       'metrics' => $metrics,
       'grains' => $grains,
@@ -366,6 +407,12 @@ final class InstagramStats {
       // The pull's first post's day when months before it come from the
       // team's exports, else ''.
       'exported' => $kept ? self::day($posted) : '',
+      // The pull's first month when earlier ones are kept (Y-m), else '':
+      // the table opens on the periods from it, the rest a click away.
+      'recent' => $kept ? substr($posted, 0, 7) : '',
+      // Each figure's first period on record, oldest first: since (in
+      // words) and figures ("Posts, likes and comments").
+      'record' => array_values($record),
       'updated' => isset($data['updated']) ? date('M j, Y', (int) $data['updated']) : '',
       'source' => (string) ($data['source'] ?? ''),
       'profile' => self::PROFILE,
@@ -628,6 +675,16 @@ final class InstagramStats {
       $cursor = $cursor->modify('+7 days');
     }
 
+    // An event whose words start "End:" closes the span the day before it,
+    // unmarked: every comparison stops there, though the weeks run on.
+    foreach ($events as $i => $stop) {
+      if (preg_match('/^end\b/i', (string) $stop['label'])) {
+        $end = min($end, (new \DateTimeImmutable($stop['day']))->modify('-1 day')->format('Y-m-d'));
+        unset($events[$i]);
+      }
+    }
+    $events = array_values($events);
+
     $shown = [];
     foreach ($events as $event) {
       if ($event['day'] < $weeks[0]['key'] || $event['day'] > $end) {
@@ -700,7 +757,7 @@ final class InstagramStats {
 
       // Its posts' views against all the posts of the year before its own.
       $base = (string) ((int) substr($event['day'], 0, 4) - 1);
-      $after = array_values(array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day']));
+      $after = array_values(array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day'] && $p['day'] <= $end));
       $year_posts = array_values(array_filter($posts, fn (array $p): bool => substr($p['day'], 0, 4) === $base));
       $views = fn (array $list): int => array_sum(array_map(fn (array $p): int => (int) ($p['views'] ?? 0), $list));
       if ($after && $year_posts && $views($year_posts) > 0 && ($first['views'] ?? $first[array_key_last($first)]) !== '' && min(array_column($posts, 'day')) <= $base . '-01-01') {
@@ -828,7 +885,7 @@ final class InstagramStats {
     if ($event && $posts) {
       $history ??= self::history();
       $base = (string) ((int) substr($event['day'], 0, 4) - 1);
-      $after = array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day']);
+      $after = array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day'] && $p['day'] <= $end);
       $before = array_filter($posts, fn (array $p): bool => $p['day'] < $event['day']);
       $year = array_filter($posts, fn (array $p): bool => substr($p['day'], 0, 4) === $base);
       $pull_from = min(array_column($posts, 'day'));

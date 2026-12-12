@@ -962,10 +962,52 @@ th[aria-sort="ascending"] .pf-ig__sort::after {
   color: var(--pf-ig-muted);
 }
 
+// The periods before the nightly pull wait behind the Show button under the
+// table. Hidden from the first paint with the script (pf-js), so nothing
+// moves; without it every row shows and the button doesn't.
+html.pf-js .pf-ig__table:not(.is-all) tr.is-older {
+  display: none;
+}
+
+// A secondary button with words: a 9% plate, no line.
+.pf-ig__more {
+  @extend %pf-ig-label;
+  justify-self: start;
+  min-height: 2.75rem;
+  margin-top: -1.25rem;
+  padding: .5rem .875rem;
+  color: var(--pf-ig-ink);
+  background: color-mix(in srgb, var(--pf-ig-ink) 9%, transparent);
+  border: 0;
+  cursor: pointer;
+  transition: background-color $pf-hover-out ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--pf-ig-ink) 16%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-ig-ink);
+    outline-offset: 2px;
+  }
+
+  html:not(.pf-js) &,
+  &[hidden] {
+    display: none;
+  }
+}
+
 .pf-ig__note {
   margin: -1.25rem 0 0;
   font-size: .8125rem;
   color: var(--pf-ig-muted);
+}
+
+// Where each figure starts, on its own line under the marks.
+.pf-ig__note-line {
+  display: block;
+  margin-top: .375rem;
 }
 
 // Sticky headers: from a 56rem report the table fits its column (629px at

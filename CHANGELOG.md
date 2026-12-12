@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics report: the note under the table says from which day each account-wide daily total is on record (views and interactions, follows), from each figure's first day, so the blank early months read as not kept rather than zero.
+
 - **2026-12-12:** Instagram Statistics Long-term reach drops its typical-post part: the month-by-month chart and its two figures (a typical post since Sep 15, the best month). The section is the 40 posts against the 429 before, with a note that the earlier posts have had longer to gather their figures. The chart's styles are removed.
 
 - **2026-12-12:** Instagram Statistics Insights: the per-day row keeps to its same-weeks comparison, dropping each card's "before Nov 22" line and the note's sentence about it. Every large multiple in Insights shows one decimal (4.0x, 10.0x), as Long-term reach does.
