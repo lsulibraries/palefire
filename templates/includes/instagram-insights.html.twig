@@ -35,7 +35,7 @@
     {% if data.overall %}
       {% set o = data.overall %}
       <h3 class="pf-igi__row-title">{{ 'All @n posts since @day together'|t({ '@n': o.count, '@day': (data.events|first).when }) }} <span>{{ 'against all of @year'|t({ '@year': o.base }) }}</span></h3>
-      <dl class="pf-ig__figures pf-igi__figures">
+      <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ o.rows|length }}">
         {% for r in o.rows %}
           <div class="pf-ig__figure">
             <dt>{{ r.label }}</dt>
@@ -55,7 +55,7 @@
 
     {% for c in data.compared %}
       <h3 class="pf-igi__row-title">{{ 'A typical post since @day'|t({ '@day': (data.events|first).when }) }} <span>{{ c.key == 'ago' ? 'against the same weeks a year before, @from – @to'|t({ '@from': c.from, '@to': c.to }) : 'against earlier in the year, @from – @to'|t({ '@from': c.from, '@to': c.to }) }}</span></h3>
-      <dl class="pf-ig__figures pf-igi__figures">
+      <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ c.rows|length }}">
         {% for r in c.rows %}
           <div class="pf-ig__figure">
             <dt>{{ r.label }}</dt>

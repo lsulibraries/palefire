@@ -379,3 +379,8 @@ it) when it is reversed, and say what replaced it.
   report's span stays the nightly pull's (from Dec 2024): the exports hold
   per-post figures only, and adding up per-post reach counts a person more
   than once, so they never join the account's figures.
+
+- **2026-12-12: A typical-post multiple needs 10 or more before.** Shares
+  went from a median of 2 to 7, and "3.5×" from single digits overstates
+  it in a meeting. Below 10 the figure is left out of the typical-post rows;
+  totals keep it, being in the thousands.

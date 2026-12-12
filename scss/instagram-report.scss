@@ -1242,8 +1242,9 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  // One row of as many figures as the row has (--pf-igi-cols, four at most).
   @container pf-ig (min-width: 60rem) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--pf-igi-cols, 4), minmax(0, 1fr));
   }
 
   .pf-ig__change + .pf-ig__change {

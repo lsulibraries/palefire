@@ -1272,7 +1272,8 @@ final class InstagramStats {
    *   The span it is set against, [from, to].
    *
    * @return array
-   *   One row a figure with enough posts on both sides: key, label, times,
+   *   One row a figure with enough posts on both sides and a typical post of
+   *   10 or more before: key, label, times,
    *   since and before (the medians), average (the averages' multiple).
    *   A post without a reach (a collaboration) is left out of reach.
    */
@@ -1303,7 +1304,9 @@ final class InstagramStats {
       }
       $a = $median($was);
       $b = $median($is);
-      if (count($was) < 5 || count($is) < 5 || !$a || $b === NULL) {
+      // A typical post under 10 before (shares, 2) makes a multiple of
+      // single digits that reads larger than it is: left out.
+      if (count($was) < 5 || count($is) < 5 || $a === NULL || $a < 10 || $b === NULL) {
         continue;
       }
       $mean_was = array_sum($was) / count($was);
