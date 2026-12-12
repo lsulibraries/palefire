@@ -58,6 +58,9 @@ $get = function (string $path, array $query = []) use ($base, $token): array {
   if ($response->getStatusCode() !== 200 || !is_array($body) || isset($body['error'])) {
     $message = is_array($body) ? (string) ($body['error']['message'] ?? '') : '';
     $message = str_replace($token, '[token]', $message !== '' ? $message : 'HTTP ' . $response->getStatusCode());
+    if (is_array($body) && isset($body['error'])) {
+      $message .= ' (code ' . ($body['error']['code'] ?? '-') . ', subcode ' . ($body['error']['error_subcode'] ?? '-') . ')';
+    }
     throw new \RuntimeException("$path: $message", is_array($body) ? (int) ($body['error']['code'] ?? 0) : 0);
   }
   return $body;
@@ -76,15 +79,33 @@ if ($account === '') {
 if ($account === '') {
   throw new \RuntimeException('No Instagram account found. Pass account=<id>.');
 }
-$me = $get($account, ['fields' => 'username,media_count']);
-print "Account @{$me['username']}: Meta says {$me['media_count']} posts in all.\n";
+// The nightly pull never reads the account itself, so a refusal here is
+// only noted.
+try {
+  $me = $get($account, ['fields' => 'username,media_count']);
+  print "Account @{$me['username']}: Meta says {$me['media_count']} posts in all.\n";
+}
+catch (\RuntimeException $e) {
+  print 'Account details refused: ' . $e->getMessage() . "\n";
+}
 
 // Every post the API lists, newest first.
 $posts = [];
 $query = ['fields' => 'id,timestamp,media_type,like_count,comments_count', 'limit' => 100];
 $pages = 0;
 do {
-  $page = $get($account . '/media', $query);
+  try {
+    $page = $get($account . '/media', $query);
+  }
+  catch (\RuntimeException $e) {
+    if ($query['fields'] === 'id,timestamp,media_type') {
+      throw $e;
+    }
+    // Fall back to fields the nightly pull reads every night.
+    print 'Post list refused with like and comment counts: ' . $e->getMessage() . "\n";
+    $query['fields'] = 'id,timestamp,media_type';
+    $page = $get($account . '/media', $query);
+  }
   foreach ($page['data'] ?? [] as $media) {
     $posts[] = $media + ['day' => (new \DateTimeImmutable((string) $media['timestamp']))->setTimezone($tz)->format('Y-m-d')];
   }
