@@ -34,8 +34,8 @@ final class InstagramStats {
   public const MARKER = '#<p>\s*\[instagram\]\s*</p>#i';
 
   /**
-   * A text block's "[instagram-insights]" paragraph: the week-by-week
-   * timeline and the comparisons follow the block (insights()).
+   * A text block's "[instagram-insights]" paragraph: the
+   * multiples and the comparisons follow the block (insights()).
    */
   public const INSIGHTS_MARKER = '#<p>\s*\[instagram-insights\]\s*</p>#i';
 
@@ -435,23 +435,32 @@ final class InstagramStats {
   }
 
   /**
-   * The week-by-week timeline and the comparisons, or NULL with no figures.
+   * The multiples, rulers and comparisons, or NULL with no figures (weeks are
+   * still returned, for the events' places).
    *
    * @param array $events
    *   From events(), oldest first. The first is the one compared against:
    *   its days since against as many days before it and the same days a
    *   year earlier, and its posts' views against the whole year before its
    *   own.
+   * @param array|null $data
+   *   The stored figures; State when NULL.
+   * @param array|null $history
+   *   Posts before the nightly pull as [day, reach] pairs; HISTORY when NULL.
    *
    * @return array|null
    *   metrics (as view()), metric (the chart's first figure), weeks (oldest
-   *   first: key, the Monday; label; when, the Monday in words; tick, a quarter's first month it holds;
-   *   year, set on a year's first week; values and partial by metric),
+   *   first: key, the Monday; label; when, the Monday in words; tick, a
+   *   quarter's first month it holds; year, set on a year's first week; values and partial by metric),
    *   events (day, label, when in words, week: its index), compare (or
-   *   NULL), posts (or NULL) and steps (or NULL: with two events or more,
+   *   NULL), compared (typical-post multiples against earlier in the
+   *   event's year and the same weeks a year before: key, from, to, rows
+   *   from multiples()), overall (the posts since, added up, against every
+   *   post before them and the year before the event's, or NULL), posts
+   *   (or NULL) and steps (or NULL: with two events or more,
    *   rulers of a typical post and a day's reach before and after the last).
    */
-  public static function insights(array $events, ?array $data = NULL): ?array {
+  public static function insights(array $events, ?array $data = NULL, ?array $history = NULL): ?array {
     $data ??= \Drupal::state()->get(self::STATE);
     if (!is_array($data) || empty($data['daily'])) {
       return NULL;
@@ -726,6 +735,80 @@ final class InstagramStats {
       ] : NULL;
     }
 
+    // The overall row: the posts since the first event, added up, against
+    // every post before them combined (reach back to the team's first
+    // exports, the rest to the nightly pull's first post) and against all
+    // of the year before the event's.
+    $overall = NULL;
+    if ($event && $posts) {
+      $history ??= self::history();
+      $base = (string) ((int) substr($event['day'], 0, 4) - 1);
+      $after = array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day']);
+      $before = array_filter($posts, fn (array $p): bool => $p['day'] < $event['day']);
+      $year = array_filter($posts, fn (array $p): bool => substr($p['day'], 0, 4) === $base);
+      $pull_from = min(array_column($posts, 'day'));
+      $old = array_values(array_filter($history['posts'] ?? [], fn ($row): bool => is_array($row) && isset($row[0], $row[1]) && $row[0] < $pull_from && (int) $row[1] > 0));
+      $total = fn (array $list, string $key): int => array_sum(array_map(fn (array $p): int => max(0, (int) ($p[$key] ?? 0)), $list));
+      $rows = [];
+      foreach (['reach' => t('Reach'), 'views' => t('Views'), 'likes' => t('Likes'), 'shares' => t('Shares')] as $key => $label) {
+        $since = $total($after, $key);
+        $was = $total($before, $key);
+        $count = count($before);
+        $from = $pull_from;
+        if ($key === 'reach' && $old) {
+          $was += array_sum(array_column($old, 1));
+          $count += count($old);
+          $from = $old[0][0];
+        }
+        if ($since <= 0 || $was <= 0) {
+          continue;
+        }
+        $in_year = $total($year, $key);
+        $rows[] = [
+          'key' => $key,
+          'label' => (string) $label,
+          'since' => $since,
+          'before' => $was,
+          'count' => $count,
+          'from' => date('M Y', strtotime($from)),
+          'times' => round($since / $was, 1),
+          'year' => $in_year > 0 && min(array_column($posts, 'day')) <= $base . '-01-01' ? [
+            'total' => $in_year,
+            'count' => count($year),
+            'times' => round($since / $in_year, 1),
+          ] : NULL,
+        ];
+      }
+      $overall = $rows ? [
+        'count' => count($after),
+        'base' => $base,
+        'rows' => $rows,
+      ] : NULL;
+    }
+
+    // The headline multiples: a typical post since the first event against
+    // one from earlier in its year, and against the same weeks a year
+    // before, as the school year is seasonal.
+    $compared = [];
+    if ($event && $event['day'] < $end) {
+      $back = fn (string $ymd, string $by): string => (new \DateTimeImmutable($ymd))->modify($by)->format('Y-m-d');
+      $now = [$event['day'], $end];
+      foreach ([
+        'earlier' => [substr($event['day'], 0, 4) . '-01-01', $back($event['day'], '-1 day')],
+        'ago' => [$back($event['day'], '-1 year'), $back($end, '-1 year')],
+      ] as $name => $then) {
+        $rows = self::multiples($posts, $now, $then);
+        if ($rows) {
+          $compared[] = [
+            'key' => $name,
+            'from' => self::day($then[0]),
+            'to' => self::day($then[1]),
+            'rows' => $rows,
+          ];
+        }
+      }
+    }
+
     return [
       'metrics' => self::metricList($first),
       'metric' => isset($first['views']) ? 'views' : self::DEFAULT_METRIC,
@@ -734,6 +817,8 @@ final class InstagramStats {
       'compare' => $compare,
       'posts' => $post_figures,
       'steps' => $steps,
+      'compared' => $compared,
+      'overall' => $overall,
     ];
   }
 
@@ -750,7 +835,7 @@ final class InstagramStats {
    *   Posts before the nightly pull as [day, reach] pairs; HISTORY when NULL.
    *
    * @return array|null
-   *   event (day, when, label, or NULL), facts (headline figures, or NULL),
+   *   event (day, when, label, or NULL), facts (counts, or NULL),
    *   shares (the pulled posts' figures split by year and the event, the
    *   posts made first; at, where the event's posts begin, in percent),
    *   ladder (a typical post's reach by period, with each dot's place on a
@@ -1160,6 +1245,72 @@ final class InstagramStats {
       'saves' => $n('saves'),
       'follows' => $n('follows'),
     ];
+  }
+
+  /**
+   * A typical post (the median) in one span against one in another, for
+   * views, likes, shares and reach, with the averages beside them.
+   *
+   * @param array $posts
+   *   Posts with a 'day' (Y-m-d) and their figures.
+   * @param string[] $now
+   *   The span compared, [from, to].
+   * @param string[] $then
+   *   The span it is set against, [from, to].
+   *
+   * @return array
+   *   One row a figure with enough posts on both sides: key, label, times,
+   *   since and before (the medians), average (the averages' multiple).
+   *   A post without a reach (a collaboration) is left out of reach.
+   */
+  private static function multiples(array $posts, array $now, array $then): array {
+    $median = function (array $values): ?float {
+      if (!$values) {
+        return NULL;
+      }
+      sort($values);
+      $n = count($values);
+      return $n % 2 ? (float) $values[intdiv($n, 2)] : ($values[$n / 2 - 1] + $values[$n / 2]) / 2;
+    };
+    $rows = [];
+    foreach (['reach' => t('Reach'), 'views' => t('Views'), 'likes' => t('Likes'), 'shares' => t('Shares')] as $key => $label) {
+      $was = [];
+      $is = [];
+      foreach ($posts as $post) {
+        $v = (int) ($post[$key] ?? 0);
+        if ($key === 'reach' && $v <= 0) {
+          continue;
+        }
+        if ($post['day'] >= $now[0] && $post['day'] <= $now[1]) {
+          $is[] = $v;
+        }
+        elseif ($post['day'] >= $then[0] && $post['day'] <= $then[1]) {
+          $was[] = $v;
+        }
+      }
+      $a = $median($was);
+      $b = $median($is);
+      if (count($was) < 5 || count($is) < 5 || !$a || $b === NULL) {
+        continue;
+      }
+      $mean_was = array_sum($was) / count($was);
+      $rows[] = [
+        'key' => $key,
+        'label' => (string) $label,
+        'times' => round($b / $a, 1),
+        'since' => (int) round($b),
+        'before' => (int) round($a),
+        'average' => $mean_was > 0 ? round((array_sum($is) / count($is)) / $mean_was, 1) : NULL,
+      ];
+    }
+    return $rows;
+  }
+
+  /**
+   * Events from events() with their day in words, for the report's chart.
+   */
+  public static function marks(array $events): array {
+    return array_map(fn (array $event): array => $event + ['when' => self::day($event['day'])], $events);
   }
 
   /**

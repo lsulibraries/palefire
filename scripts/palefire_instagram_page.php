@@ -71,16 +71,17 @@ $sections = [
   [
     'title' => 'Month by month',
     // Wide section (field_section_wide): the report spreads to its own
-    // 60rem cap, room for the chart on its side beside the table.
+    // 60rem cap, room for the chart on its side beside the table. A dated
+    // list item marks its day on the chart (InstagramStats::marks()).
     'wide' => TRUE,
     'blocks' => [
-      [NULL, '<p>[instagram]</p>'],
+      [NULL, '<p>[instagram]</p><ul><li><time datetime="2026-09-24">Sep 24, 2026</time>: The committee’s first post</li></ul>'],
     ],
   ],
   [
     'title' => 'Insights',
-    // Wide like Month by month. Each dated list item is an event marked on
-    // the timeline (InstagramStats::events()); the first is the one the
+    // Wide like Month by month. Each dated list item is an event, numbered in
+    // a list (InstagramStats::events()); the first is the one the
     // comparisons weigh. To add one, add an item: <time datetime="Y-m-d">.
     'wide' => TRUE,
     'blocks' => [

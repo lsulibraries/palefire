@@ -2160,6 +2160,8 @@ HTML),
 <li>[feature] Instagram Statistics has a Long-term reach section. The 40 posts since the committee formed on Sep 15 are 9% of the 469 posts since Dec 2024, and they earned 45% of those posts’ views and 52% of their likes. A typical post’s reach is set against every period and month since September 2021, back to the communications team’s first exports: October 2026 is the highest month on record.</li>
 <li>[feature] Insights adds rulers that split the committee’s run at Nov 22, so the committee’s own lift shows apart from the viral post: before it, a typical post already had 2.6 times the views and 2.8 times the likes of earlier in 2026.</li>
 <li>[fix] The Insights figures showed about three seconds late; they now fade in as they come into view.</li>
+<li>[design] Instagram Statistics reads at a glance, for showing in a meeting. Insights drops its weekly chart, which repeated the one above, and leads with single multiples: the 40 posts since Sep 15 together got 1.8 times the reach of all 235 posts of 2025, and a typical post now gets 2.5 times the reach of one earlier in 2026 and 1.9 times that of the same weeks of 2025, since the school year is seasonal.</li>
+<li>[feature] The report’s chart marks the committee’s first post, Sep 24, with a numbered line in its bar.</li>
 </ul>
 HTML),
 ]);

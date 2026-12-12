@@ -49,7 +49,7 @@
     selected: data.selected,
     metric: metric,
   } %}
-  <section class="pf-ig" id="{{ uid }}" aria-labelledby="{{ uid }}-title" data-pf-ig="{{ payload|json_encode }}">
+  <section class="pf-ig" id="{{ uid }}" aria-labelledby="{{ uid }}-title" data-pf-ig="{{ payload|json_encode }}"{% if marks %} data-pf-ig-marks="{{ marks|json_encode }}"{% endif %}>
     {# The period and the grouping first, so the figures open the page; the
        account and its span close the report, over the source. #}
     <div class="pf-ig__head">
@@ -108,7 +108,7 @@
           </li>
         {% endfor %}
       </ol>
-      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}<span class="pf-ig__hint" data-pf-ig-hint hidden>{{ 'Pick a bar or a row to see its month'|t }}</span></p>
+      <p class="pf-ig__key"><span class="pf-ig__swatch" aria-hidden="true"></span>{{ 'Whole period'|t }} <span class="pf-ig__swatch pf-ig__swatch--partial" aria-hidden="true"></span>{{ 'Part of the period'|t }}{% for mk in marks %} <span class="pf-ig__mark-key"><span class="pf-igi__mark-no" aria-hidden="true">{{ loop.index }}</span><time datetime="{{ mk.day }}">{{ mk.when }}</time>: {{ mk.label }}</span>{% endfor %}<span class="pf-ig__hint" data-pf-ig-hint hidden>{{ 'Pick a bar or a row to see its month'|t }}</span></p>
     </figure>
 
     <div class="pf-ig__table-wrap" tabindex="0" role="region" aria-labelledby="{{ uid }}-table-title">

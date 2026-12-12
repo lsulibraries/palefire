@@ -3957,9 +3957,17 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
     // deployed with it.
     if (class_exists(InstagramStats::class) && isset($item['#text']) && preg_match(InstagramStats::MARKER, (string) $item['#text'])) {
       $item['#text'] = preg_replace(InstagramStats::MARKER, '', (string) $item['#text']);
+      // The block's dated list items mark the chart (a line in the bar of
+      // the period that holds the day).
+      $marks = [];
+      if (method_exists(InstagramStats::class, 'marks')) {
+        [$item['#text'], $found] = InstagramStats::events((string) $item['#text']);
+        $marks = InstagramStats::marks($found);
+      }
       $variables['instagram'] = [
         'data' => InstagramStats::view(),
         'uid' => 'pf-ig-' . $variables['paragraph']->id(),
+        'marks' => $marks,
       ];
       CacheableMetadata::createFromRenderArray($variables)
         ->addCacheTags([InstagramStats::CACHE_TAG])

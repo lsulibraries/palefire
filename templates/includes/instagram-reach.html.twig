@@ -21,41 +21,25 @@
   {% set e = data.event %}
   <section class="pf-ig pf-igr" id="{{ uid }}" aria-label="{{ 'Long-term reach'|t }}" data-pf-igr>
 
-    {% if data.facts %}
-      {% set f = data.facts %}
+    {% if data.ladder or data.months %}
       <dl class="pf-ig__figures pf-igr__figures">
-        <div class="pf-ig__figure">
-          <dt>{{ 'Posts since @day'|t({ '@day': e.when }) }}</dt>
-          <dd>
-            <span class="pf-ig__number">{{ f.posts|number_format }}</span>
-            <span class="pf-ig__change">{{ '@share% of the @total posts since @from'|t({ '@share': f.posts_share, '@total': (f.posts + f.before)|number_format, '@from': f.from }) }}</span>
-          </dd>
-        </div>
-        {% if f.views is not null %}
-          <div class="pf-ig__figure">
-            <dt>{{ 'Their share of the views'|t }}</dt>
-            <dd>
-              <span class="pf-ig__number">{{ f.views }}%</span>
-              <span class="pf-ig__change">{{ 'of the views of all @total posts since @from'|t({ '@total': (f.posts + f.before)|number_format, '@from': f.from }) }}</span>
-            </dd>
-          </div>
-        {% endif %}
-        {% if f.likes is not null %}
-          <div class="pf-ig__figure">
-            <dt>{{ 'Their share of the likes'|t }}</dt>
-            <dd>
-              <span class="pf-ig__number">{{ f.likes }}%</span>
-              <span class="pf-ig__change">{{ 'of the likes of all @total posts since @from'|t({ '@total': (f.posts + f.before)|number_format, '@from': f.from }) }}</span>
-            </dd>
-          </div>
-        {% endif %}
         {% if data.ladder and data.ladder.times %}
           {% set top = data.ladder.rungs|last %}
           <div class="pf-ig__figure">
-            <dt>{{ 'A typical post’s reach'|t }}</dt>
+            <dt>{{ 'A typical post’s reach since @day'|t({ '@day': e.when }) }}</dt>
             <dd>
               <span class="pf-ig__number">{{ top.value|number_format }}</span>
               <span class="pf-ig__change"><strong>{{ data.ladder.times }}×</strong> {{ 'the @value of @period'|t({ '@value': data.ladder.before_value|number_format, '@period': data.ladder.before }) }}{% if data.ladder.highest %}{{ ', and above every period since @first'|t({ '@first': data.ladder.first }) }}{% endif %}</span>
+            </dd>
+          </div>
+        {% endif %}
+        {% if data.months and data.months.best %}
+          {% set best = data.months.best %}
+          <div class="pf-ig__figure">
+            <dt>{{ 'The best month since @first'|t({ '@first': data.months.first }) }}</dt>
+            <dd>
+              <span class="pf-ig__number">{{ best.label }}</span>
+              <span class="pf-ig__change">{{ 'A typical post reached @value, from @n posts'|t({ '@value': best.value|number_format, '@n': best.count }) }}</span>
             </dd>
           </div>
         {% endif %}

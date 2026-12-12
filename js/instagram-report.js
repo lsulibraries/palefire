@@ -95,6 +95,13 @@
     if (!data.grains || !data.grains.month || !data.grains.month.length) {
       return;
     }
+    let marks = [];
+    try {
+      marks = JSON.parse(root.dataset.pfIgMarks || '[]');
+    }
+    catch (e) {
+      marks = [];
+    }
     const state = {
       grain: 'month',
       metric: data.metric,
@@ -236,6 +243,7 @@
         label.append(el('span', 'pf-ig__group', p.group_start ? p.group : ''), el('span', 'pf-ig__short', p.short));
         button.append(box, label, el('span', 'visually-hidden'));
         li.append(button);
+        mark(li, p.key);
         bars.append(li);
         li.querySelector('.pf-ig__bar').style.setProperty('--pf-ig-h', (rise ? 0 : h[i]) + '%');
       });
@@ -244,6 +252,26 @@
         // One frame at zero, then the heights, so the bars grow.
         requestAnimationFrame(() => requestAnimationFrame(() => paintBars()));
       }
+    }
+
+    // An event in the period that holds its day: a dashed line at its place
+    // in the period, numbered as in the key.
+    function mark(li, key) {
+      marks.forEach((m, n) => {
+        const y = +key.slice(0, 4);
+        const q = key.indexOf('-Q') !== -1 ? +key.slice(-1) : 0;
+        const mo = key.length === 7 ? +key.slice(5, 7) : 0;
+        const start = Date.UTC(y, mo ? mo - 1 : (q ? (q - 1) * 3 : 0), 1);
+        const end = Date.UTC(y, mo ? mo : (q ? q * 3 : 12), 1);
+        const day = Date.parse(m.day + 'T00:00:00Z');
+        if (day >= start && day < end) {
+          const line = el('span', 'pf-ig__event');
+          line.setAttribute('aria-hidden', 'true');
+          line.style.setProperty('--pf-ig-at', ((day - start) / (end - start) * 100).toFixed(2) + '%');
+          line.append(el('span', 'pf-igi__mark-no', String(n + 1)));
+          li.append(line);
+        }
+      });
     }
 
     // Heights, values, partial and selected marks, without rebuilding.
@@ -781,63 +809,10 @@
     observer.observe(figures);
   }
 
-  // Insights (includes/instagram-insights.html.twig): the figure switch
-  // redraws the weekly bars, the title and the highest week.
-  function insights(root) {
-    fade(root);
-    let data;
-    try {
-      data = JSON.parse(root.dataset.pfIgi || '{}');
-    }
-    catch (e) {
-      return;
-    }
-    const metricSwitch = root.querySelector('[data-pf-igi-metrics]');
-    const bars = [...root.querySelectorAll('[data-pf-igi-weeks] > li')];
-    const title = root.querySelector('[data-pf-igi-title]');
-    const peak = root.querySelector('[data-pf-igi-peak]');
-    if (!metricSwitch || !data.weeks || bars.length !== data.weeks.length) {
-      return;
-    }
-    const labels = {};
-    data.metrics.forEach((m) => {
-      labels[m.key] = m.label;
-    });
-    function draw(metric) {
-      let top = 1;
-      let best = null;
-      data.weeks.forEach((w) => {
-        const v = w.values[metric];
-        if (v !== null && v !== undefined && v > top) {
-          top = v;
-          best = w;
-        }
-      });
-      data.weeks.forEach((w, i) => {
-        const v = w.values[metric];
-        const empty = v === null || v === undefined;
-        bars[i].classList.toggle('is-empty', empty);
-        bars[i].classList.toggle('is-partial', !!w.partial[metric]);
-        bars[i].firstElementChild.style.setProperty('--pf-igi-h', empty ? 0 : Math.round(v / top * 10000) / 10000);
-      });
-      title.textContent = labels[metric];
-      if (peak) {
-        peak.textContent = best ? Drupal.t('Highest week: @n, from @day', { '@n': number(best.values[metric]), '@day': best.when }) : '';
-      }
-    }
-    metricSwitch.hidden = false;
-    metricSwitch.querySelectorAll('[data-metric]').forEach((button) => {
-      button.addEventListener('click', () => {
-        metricSwitch.querySelectorAll('[data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        draw(button.dataset.metric);
-      });
-    });
-  }
-
   Drupal.behaviors.pfInstagramReport = {
     attach(context) {
       once('pf-ig', '[data-pf-ig]', context).forEach(report);
-      once('pf-igi', '[data-pf-igi]', context).forEach(insights);
+      once('pf-igi', '[data-pf-igi]', context).forEach(fade);
       once('pf-igr', '[data-pf-igr]', context).forEach(fade);
     },
   };

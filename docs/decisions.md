@@ -362,3 +362,12 @@ it) when it is reversed, and say what replaced it.
   Totals are not added across the exports' gaps (May 2022 to April 2024,
   September 2024): the strips start with the pull. Collaborations hosted on
   another account have no reach and are left out, not counted as zero.
+
+- **2026-12-12: Instagram Insights leads with single multiples, for a meeting.**
+  The page has to make the committee's case at a glance, so each figure is
+  one multiple with its raw numbers under it, never a share or a percent
+  change. Per-post figures use the median, the cautious number (averages run
+  four to five times higher, lifted by the viral posts); totals are set
+  against a whole year (2025). Each is also set against the same weeks a
+  year before, since the school year is seasonal. The weekly timeline left
+  Insights: it repeated the report's chart, which now carries the events.
