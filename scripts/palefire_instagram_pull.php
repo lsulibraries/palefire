@@ -32,13 +32,16 @@
  *   account=<id>     the Instagram account's ID, if it can't be found.
  *   version=v27.0    the Graph API version.
  *   thumbs=60        post pictures to fetch at most (0 to skip).
+ *   retry=1          try again the post pictures skipped for now.
  *
  * Post pictures: the report shows a small square picture beside each of a
  * period's most viewed posts when InstagramStats::thumbUri() names a file
  * that exists. Each run saves the missing ones, recent posts first, then
  * older posts already kept, newest first, up to thumbs=. Meta's picture
  * links are signed and expire, so only the 160 by 160 JPEG is kept, never
- * the link. A post Meta can no longer show is skipped for 30 days. A rate
+ * the link. A carousel shows its first slide, or that slide's cover when
+ * it is a video (the album's own media_url is then the video file). A post
+ * Meta can no longer show is skipped for 30 days (retry=1 tries them now). A rate
  * limit from Meta stops the step and leaves the rest for the next night.
  */
 
@@ -215,9 +218,16 @@ $post_days = max(1, min(400, (int) ($args['post_days'] ?? 60)));
 $oldest = (new \DateTimeImmutable('now', $local_tz))->modify("-$post_days days");
 $types = ['CAROUSEL_ALBUM' => 'carousel', 'VIDEO' => 'reel', 'IMAGE' => 'image'];
 $counts = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'follows'];
-$query = ['fields' => 'id,timestamp,media_type,caption,permalink,media_url,thumbnail_url', 'limit' => 50];
-// Picture links for this run's posts, by ID: a reel's cover, or the photo
-// or a carousel's first picture.
+$query = ['fields' => 'id,timestamp,media_type,caption,permalink,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}', 'limit' => 50];
+// A post's picture link: a video's cover, a photo, or a carousel's first
+// slide (its cover when that slide is a video).
+$picture = function (array $media) use (&$picture): string {
+  if (($media['media_type'] ?? '') === 'CAROUSEL_ALBUM' && !empty($media['children']['data'][0])) {
+    return $picture($media['children']['data'][0]);
+  }
+  return (string) ((($media['media_type'] ?? '') === 'VIDEO' ? ($media['thumbnail_url'] ?? '') : ($media['media_url'] ?? '')) ?: '');
+};
+// Picture links for this run's posts, by ID.
 $pictures = [];
 $path = $account['id'] . '/media';
 $pages = 0;
@@ -229,7 +239,7 @@ while ($path !== '' && $pages++ < 20) {
       $path = '';
       break;
     }
-    $pictures[(string) $media['id']] = (string) ((($media['media_type'] ?? '') === 'VIDEO' ? ($media['thumbnail_url'] ?? '') : ($media['media_url'] ?? '')) ?: '');
+    $pictures[(string) $media['id']] = $picture($media);
     $values = [];
     try {
       $rows = $get($media['id'] . '/insights', ['metric' => implode(',', $counts)])['data'] ?? [];
@@ -280,7 +290,7 @@ $thumb_uri = fn (string $id): string => method_exists(InstagramStats::class, 'th
 $thumb_limit = max(0, min(500, (int) ($args['thumbs'] ?? 60)));
 $skip_key = 'palefire.instagram_thumb_skip';
 $skipped = \Drupal::state()->get($skip_key, []);
-$skipped = is_array($skipped) ? array_filter($skipped, fn ($time): bool => (int) $time > time() - 30 * 86400) : [];
+$skipped = is_array($skipped) && ($args['retry'] ?? '') !== '1' ? array_filter($skipped, fn ($time): bool => (int) $time > time() - 30 * 86400) : [];
 $known = $kept['posts'] ?? [];
 uasort($known, fn (array $a, array $b): int => strcmp((string) ($b['published'] ?? ''), (string) ($a['published'] ?? '')));
 $missing = [];
@@ -354,8 +364,7 @@ foreach (array_slice($missing, 0, $thumb_limit) as $id) {
   try {
     $url = $pictures[$id] ?? NULL;
     if ($url === NULL) {
-      $media = $get($id, ['fields' => 'media_type,media_url,thumbnail_url']);
-      $url = (string) ((($media['media_type'] ?? '') === 'VIDEO' ? ($media['thumbnail_url'] ?? '') : ($media['media_url'] ?? '')) ?: '');
+      $url = $picture($get($id, ['fields' => 'media_type,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}']));
     }
     if ($url === '') {
       throw new \RuntimeException("$id: Meta gives no picture");
