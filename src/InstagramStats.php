@@ -80,17 +80,20 @@ final class InstagramStats {
   public const HIDDEN = ['visits', 'link_clicks'];
 
   /**
-   * The shown figures' order on the page: a post figure after the
-   * interactions it is part of, follows last.
+   * The shown figures' order on the page: the posts made first, as the
+   * others come from them; a post figure after the interactions it is part
+   * of, follows last.
    */
-  private const ORDER = ['reach', 'views', 'interactions', 'likes', 'shares', 'saves', 'follows'];
+  private const ORDER = ['posts', 'reach', 'views', 'interactions', 'likes', 'shares', 'saves', 'follows'];
 
   /**
    * Figures added up from the posts kept, as key => [label, what it is],
    * each under the month its post went out, for the post's whole life so
    * far. Stories have none. Shown like the account's figures, in ORDER.
+   * Posts counts the posts themselves (postValue()).
    */
   public const POST_METRICS = [
+    'posts' => ['Posts', 'Photos, carousels and reels that went out in the period. Stories are not counted.'],
     'likes' => ['Likes', 'Likes on the posts that went out in the period, over each post’s life so far.'],
     'shares' => ['Shares', 'Shares of the posts that went out in the period, over each post’s life so far.'],
     'saves' => ['Saves', 'Saves of the posts that went out in the period, over each post’s life so far.'],
@@ -217,7 +220,7 @@ final class InstagramStats {
       }
       $posted = $posted === '' ? $day : min($posted, $day);
       foreach (array_keys(self::POST_METRICS) as $key) {
-        $sums[$key][substr($day, 0, 7)] = ($sums[$key][substr($day, 0, 7)] ?? 0) + (int) ($post[$key] ?? 0);
+        $sums[$key][substr($day, 0, 7)] = ($sums[$key][substr($day, 0, 7)] ?? 0) + self::postValue($post, $key);
       }
     }
     if ($posted !== '') {
@@ -495,7 +498,7 @@ final class InstagramStats {
       foreach (array_keys(self::POST_METRICS) as $key) {
         $daily[$key] = [];
         foreach ($posts as $post) {
-          $daily[$key][$post['day']] = ($daily[$key][$post['day']] ?? 0) + (int) ($post[$key] ?? 0);
+          $daily[$key][$post['day']] = ($daily[$key][$post['day']] ?? 0) + self::postValue($post, $key);
         }
         $first[$key] = $posted;
         $last[$key] = $end;
@@ -599,6 +602,7 @@ final class InstagramStats {
         $rows[] = [
           'key' => $key,
           'label' => $metric['label'],
+          'neutral' => $metric['neutral'] ?? FALSE,
           'since' => $n ? $per($sum($key, $event['day'], $to)) : NULL,
           'before' => $n ? $per($sum($key, $since->modify('-' . $n . ' days')->format('Y-m-d'), $before_to)) : NULL,
           'ago' => $n ? $per($sum($key, $ago_from, (new \DateTimeImmutable($to))->modify('-1 year')->format('Y-m-d'))) : NULL,
@@ -1111,8 +1115,8 @@ final class InstagramStats {
 
   /**
    * The shown figures, in ORDER: key, label, title (the chart's name for
-   * it), help, since (its first day in words) and post (added up from
-   * posts).
+   * it), help, since (its first day in words), post (added up from posts)
+   * and, for posts, neutral (its change shown without up or down colors).
    */
   private static function metricList(array $first): array {
     $metrics = [];
@@ -1133,14 +1137,23 @@ final class InstagramStats {
       $metrics[] = [
         'key' => $key,
         'label' => $label,
-        'title' => (string) t('@figure on posts', ['@figure' => $label]),
+        'title' => $key === 'posts' ? (string) t('Posts made') : (string) t('@figure on posts', ['@figure' => $label]),
         'help' => $help,
         'since' => isset($first[$key]) ? self::day($first[$key]) : '',
         'post' => TRUE,
+        // Neither more nor fewer posts is better: its change is uncolored.
+        'neutral' => $key === 'posts',
       ];
     }
     usort($metrics, fn (array $a, array $b): int => self::place($a['key']) <=> self::place($b['key']));
     return $metrics;
+  }
+
+  /**
+   * A post's part in a post figure: 1 for posts, else its count.
+   */
+  private static function postValue(array $post, string $key): int {
+    return $key === 'posts' ? 1 : (int) ($post[$key] ?? 0);
   }
 
   /**

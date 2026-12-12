@@ -371,3 +371,11 @@ it) when it is reversed, and say what replaced it.
   against a whole year (2025). Each is also set against the same weeks a
   year before, since the school year is seasonal. The weekly timeline left
   Insights: it repeated the report's chart, which now carries the events.
+
+- **2026-12-12: The Instagram report counts posts, and leads with them.**
+  Every other figure comes from the posts made, so Posts comes first, and it
+  answers "you just posted more" at a glance (the committee posted less).
+  Its change carries no up or down color: more posts is not better. The
+  report's span stays the nightly pull's (from Dec 2024): the exports hold
+  per-post figures only, and adding up per-post reach counts a person more
+  than once, so they never join the account's figures.

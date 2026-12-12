@@ -20,6 +20,14 @@
 #}
 {# "2.2× what", or under one "79% of what". #}
 {% macro times(now, then) %}{% if now >= then %}<strong>{{ (now / then)|round(1) }}×</strong> {{ 'what'|t }}{% else %}<strong>{{ (now / then * 100)|round }}%</strong> {{ 'of what'|t }}{% endif %}{% endmacro %}
+{# Two labeled bars, the one since in the accent, the longer full width. #}
+{% macro pair(now_label, now, then_label, then) %}
+  {% set top = max(now, then, 1) %}
+  <span class="pf-igi__pair">
+    <span class="pf-igi__pair-name">{{ now_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar is-now" style="--pf-igi-w: {{ (now / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value is-now">{{ now|number_format }}</span>
+    <span class="pf-igi__pair-name">{{ then_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar" style="--pf-igi-w: {{ (then / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value">{{ then|number_format }}</span>
+  </span>
+{% endmacro %}
 {{ attach_library('palefire/instagram-report') }}
 {% if data %}
   <section class="pf-ig pf-igi" id="{{ uid }}" aria-label="{{ 'Insights'|t }}" data-pf-igi>
@@ -34,7 +42,7 @@
             <dd>
               {% if r.year %}
                 <span class="pf-ig__number">{{ (r.since / r.year.total)|round(1) }}×</span>
-                <span class="pf-ig__change">{{ '@now from @n posts, against @then from @m'|t({ '@now': r.since|number_format, '@n': o.count, '@then': r.year.total|number_format, '@m': r.year.count }) }}</span>
+                {{ _self.pair('@n posts since @day'|t({ '@n': o.count, '@day': (data.events|first).when|split(',')|first }), r.since, '@m posts of @year'|t({ '@m': r.year.count, '@year': o.base }), r.year.total) }}
               {% else %}
                 <span class="pf-ig__number">{{ r.since|number_format }}</span>
               {% endif %}
@@ -53,7 +61,7 @@
             <dt>{{ r.label }}</dt>
             <dd>
               <span class="pf-ig__number">{{ r.times }}×</span>
-              <span class="pf-ig__change">{{ '@now now, @then before'|t({ '@now': r.since|number_format, '@then': r.before|number_format }) }}</span>
+              {{ _self.pair('Since @day'|t({ '@day': (data.events|first).when|split(',')|first }), r.since, c.key == 'ago' ? 'Same weeks, @year'|t({ '@year': c.from|slice(-4) }) : 'Earlier in @year'|t({ '@year': c.from|slice(-4) }), r.before) }}
             </dd>
           </div>
         {% endfor %}
@@ -111,7 +119,7 @@
                     {{- was is null ? '–' : (was >= 100 ? was|round|number_format : was|number_format(1)) -}}
                     {% if was is not null and was > 0 and r.since is not null %}
                       {% set pct = ((r.since - was) / was * 100)|round %}
-                      <span class="pf-igi__change pf-ig__delta{{ pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '') }}"><span aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs|number_format }}%</span>
+                      <span class="pf-igi__change pf-ig__delta{{ r.neutral ? '' : (pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '')) }}"><span aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs|number_format }}%</span>
                     {% endif %}
                   </td>
                 {% endfor %}

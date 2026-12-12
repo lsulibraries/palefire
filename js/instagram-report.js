@@ -182,7 +182,7 @@
         }
         else if (pv !== null && pv > 0 && !prev.partial[key]) {
           const pct = Math.round((v - pv) / pv * 100);
-          const delta = el('span', 'pf-ig__delta' + (pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '')));
+          const delta = el('span', 'pf-ig__delta' + (labels[key].neutral ? '' : (pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : ''))));
           const arrow = el('span', 'pf-ig__arrow', pct > 0 ? '↑' : (pct < 0 ? '↓' : ''));
           arrow.setAttribute('aria-hidden', 'true');
           delta.append(arrow, (pct > 0 ? '+' : (pct < 0 ? '−' : '')) + Math.abs(pct) + '%');

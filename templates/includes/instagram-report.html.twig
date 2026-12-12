@@ -77,7 +77,7 @@
                   {{ 'Part of the period'|t }}
                 {%- elseif pv is not null and pv > 0 and not prev.partial[m.key] -%}
                   {% set pct = ((v - pv) / pv * 100)|round %}
-                  <span class="pf-ig__delta{{ pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '') }}"><span class="pf-ig__arrow" aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}%</span> {{ 'vs. @period'|t({ '@period': prev.label }) }}
+                  <span class="pf-ig__delta{{ m.neutral ? '' : (pct > 0 ? ' is-up' : (pct < 0 ? ' is-down' : '')) }}"><span class="pf-ig__arrow" aria-hidden="true">{{ pct > 0 ? '↑' : (pct < 0 ? '↓' : '') }}</span>{{ pct > 0 ? '+' : (pct < 0 ? '−' : '') }}{{ pct|abs }}%</span> {{ 'vs. @period'|t({ '@period': prev.label }) }}
                 {%- else -%}
                   {{ 'No @period to compare'|t({ '@period': sel.label|replace({ (sel.key|slice(0, 4)): (sel.key|slice(0, 4)) - 1 }) }) }}
                 {%- endif -%}

@@ -1239,6 +1239,10 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 
 .pf-igi__figures {
   @container pf-ig (min-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container pf-ig (min-width: 60rem) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -1802,6 +1806,10 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   border-inline-start: 1px dashed color-mix(in srgb, var(--pf-ig-ink) 55%, transparent);
   pointer-events: none;
 
+  @container pf-ig (min-width: 40rem) {
+    height: $pf-ig-plot-wide;
+  }
+
   .pf-igi__mark-no {
     position: absolute;
     top: -.25rem;
@@ -1825,5 +1833,88 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 @media (forced-colors: active) {
   .pf-ig__event {
     border-color: CanvasText;
+  }
+}
+
+// Insights: under each multiple, its two figures as labeled bars, the one
+// since the event in the accent and the longer at full width, growing in
+// as the figures fade in.
+.pf-igi__pair {
+  display: grid;
+  grid-template-columns: auto minmax(2rem, 1fr) auto;
+  gap: .3125rem .5rem;
+  align-items: center;
+  margin-top: .75rem;
+  font-size: .75rem;
+  line-height: 1.3;
+  color: var(--pf-ig-muted);
+
+  // Two figures a row on a phone: each name on its own line.
+  @container pf-ig (max-width: 39.99rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: .125rem;
+
+    .pf-igi__pair-name {
+      grid-column: 1 / -1;
+    }
+
+    .pf-igi__pair-track + .pf-igi__pair-value + .pf-igi__pair-name {
+      margin-top: .25rem;
+    }
+  }
+}
+
+.pf-igi__pair-track {
+  display: block;
+  min-width: 0;
+}
+
+.pf-igi__pair-bar {
+  display: block;
+  width: var(--pf-igi-w);
+  min-width: 2px;
+  height: .625rem;
+  background: var(--pf-ig-bar);
+  border-radius: 1px;
+  transform-origin: left center;
+
+  &.is-now {
+    background: var(--pf-ig-accent);
+  }
+}
+
+.pf-igi__pair-value {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+
+  &.is-now {
+    font-weight: 600;
+    color: var(--pf-ig-strong);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.pf-js .pf-igi:not(.is-counted) .pf-igi__pair-bar {
+    transform: scaleX(0);
+  }
+
+  .pf-igi__pair-bar {
+    transition: transform .9s $pf-ig-ease;
+  }
+}
+
+html.pf-a11y-motion .pf-igi__pair-bar {
+  transition: none;
+  transform: none;
+}
+
+@media (forced-colors: active) {
+  .pf-igi__pair-bar {
+    background: CanvasText;
+    forced-color-adjust: none;
+
+    &.is-now {
+      background: Highlight;
+    }
   }
 }

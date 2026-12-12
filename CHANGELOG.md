@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-11:** Instagram Statistics Insights: the first event is named, Social Media Committee formed (`scripts/palefire_instagram_page.php`), and the comparison's caption keeps an event's capitals (`includes/instagram-insights.html.twig`).
+
 - **2026-12-11:** `build/safe-pull.js` runs the main checkout's `rebuild-css.js` (the one beside `node_modules`), so it rebuilds the CSS when run in a worktree too.
 
 - **2026-12-11:** Instagram Statistics gets an Insights section (`[instagram-insights]`, `InstagramStats::insights()`, `includes/instagram-insights.html.twig`). The figures run week by week, with the weeks since the first event in the whole accent, and with each event (a dated list item in the block, `InstagramStats::events()`) as a numbered line. Post views since the first event are set against all of the year before's posts, with and without the most viewed post, and each figure's daily average since against as many days before and the same days a year earlier. The first events are the committee forming on Sep 15, 2026 and the Nov 22 post going viral. The page script adds the section (`scripts/palefire_instagram_page.php`).

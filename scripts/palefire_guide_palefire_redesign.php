@@ -2162,6 +2162,9 @@ HTML),
 <li>[fix] The Insights figures showed about three seconds late; they now fade in as they come into view.</li>
 <li>[design] Instagram Statistics reads at a glance, for showing in a meeting. Insights drops its weekly chart, which repeated the one above, and leads with single multiples: the 40 posts since Sep 15 together got 1.8 times the reach of all 235 posts of 2025, and a typical post now gets 2.5 times the reach of one earlier in 2026 and 1.9 times that of the same weeks of 2025, since the school year is seasonal.</li>
 <li>[feature] The report’s chart marks the committee’s first post, Sep 24, with a numbered line in its bar.</li>
+<li>[feature] The Instagram report adds a Posts figure, the posts made each month, so the chart shows that the committee posted less (15, 15 and 11 a month, against about 20 earlier in 2026) while its reach grew. Its change from a year before is left uncolored: fewer posts is neither good nor bad.</li>
+<li>[design] Each figure in Insights now has two labeled bars under its multiple, the committee’s period against the one it is set against, so the difference shows before anyone reads a number.</li>
+<li>[fix] The Sep 24 line on the report’s chart stopped short of the bars on wide screens; it now runs the full height.</li>
 </ul>
 HTML),
 ]);
