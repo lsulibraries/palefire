@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[design] Long-term reach now uses the same cards as Insights: each total shows the committee’s share large, then the 40 posts against the 429 before them as two bars on one scale. The Insights intro ends with its last figure.</li>
 <li>[design] Insights no longer draws rulers of the posts before and after the Nov 22 viral post; the rows above them already give those figures in plain numbers.</li>
 <li>[design] In the Insights intro, each count is bold together with its noun, such as “12 weeks” and “40 posts”.</li>
 <li>[design] The Insights intro sets only its figures in bold, bright type, the rest in body text, and sits right under its heading again.</li>

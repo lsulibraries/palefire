@@ -391,6 +391,12 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: Long-term reach shares are Insights cards.** One way to
+  read a comparison across the page: a large figure over two labeled bars.
+  The share is the large figure, not a multiple: the 40 posts' totals sit
+  just under the 429 before (0.99x), and a per-post multiple would rest on
+  averages the viral posts inflate. Replaces the share strips below.
+
 - **2026-12-12: The Instagram page has no rulers.** The Insights rulers
   of the posts before and after the viral post went the way of the period
   ruler: the rows already carry those figures as plain numbers.

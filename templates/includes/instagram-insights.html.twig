@@ -53,9 +53,6 @@
         {% if total and total.year %}
           {{ 'Together the'|t }} <strong>{{ '@n posts'|t({ '@n': data.overall.count }) }}</strong> {{ 'reached'|t }} <strong>{{ total.year.times }}×</strong> {{ 'as much as all'|t }} <strong>{{ '@n posts'|t({ '@n': total.year.count }) }}</strong> {{ 'of @year.'|t({ '@year': data.overall.base }) }}
         {% endif %}
-        {% if data.events|length > 2 %}
-          {{ 'Most of that sum comes from the two most viewed posts. The first, on @day, reached far past anything the account had posted, and may since have carried it into more feeds.'|t({ '@day': (data.events|last).when }) }}
-        {% endif %}
       </p>
     {% endif %}
 

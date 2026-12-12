@@ -12,11 +12,20 @@
  *   event, facts, shares, ladder, months and source (each may be NULL).
  * - uid: a unique id for the section.
  *
- * Shares the report's library, its pf-ig container and colors. The strips
- * and the months are drawn for sight; every figure they carry is
- * also in words beside them or in the hidden list under the months.
+ * Shares the report's library, its pf-ig container and colors, and the
+ * Insights cards (pf-igi__figures, the pair macro, kept in step with
+ * instagram-insights.html.twig). The bars and the months are drawn for
+ * sight; every figure they carry is also in words beside them or in the
+ * hidden list under the months.
  */
 #}
+{% macro pair(now_label, now, then_label, then, digits = 0) %}
+  {% set top = max(now, then, 1) %}
+  <span class="pf-igi__pair">
+    <span class="pf-igi__pair-name">{{ now_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar is-now" style="--pf-igi-w: {{ (now / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value is-now">{{ now|number_format(digits) }}</span>
+    <span class="pf-igi__pair-name">{{ then_label }}</span><span class="pf-igi__pair-track" aria-hidden="true"><span class="pf-igi__pair-bar" style="--pf-igi-w: {{ (then / top * 100)|round(1) }}%"></span></span><span class="pf-igi__pair-value">{{ then|number_format(digits) }}</span>
+  </span>
+{% endmacro %}
 {{ attach_library('palefire/instagram-report') }}
 {% if data %}
   {% set e = data.event %}
@@ -28,28 +37,24 @@
     {% if data.shares %}
       {% set s = data.shares %}
       {% set posts = s.rows|filter(r => r.key == 'posts')|first %}
-      {% set at = posts and posts.total ? (posts.since / posts.total * 100)|round(2) : null %}
-      {# Each total's share earned by the posts since the event, filled from
-         the left, against a tick at their share of the posts. #}
-      <figure class="pf-igr__shares">
-        <figcaption class="pf-ig__chart-title">{{ 'Their share of each total since @from'|t({ '@from': s.from }) }}{% if posts %} <span class="pf-ig__chart-by">{{ 'from @p% of the posts, @n of @total'|t({ '@p': posts.share, '@n': posts.since, '@total': posts.total|number_format }) }}</span>{% endif %}</figcaption>
-        <ul class="pf-igr__rows" role="list"{% if at is not null %} style="--pf-igr-at: {{ at }}%"{% endif %}>
-          {% for row in s.rows|filter(r => r.key != 'posts') %}
-            <li class="pf-igr__row">
-              <span class="pf-igr__name">{{ row.label }}{% if row.note %}<small>{{ row.note }}</small>{% endif %}</span>
-              <span class="pf-igr__strip" aria-hidden="true">
-                <i class="pf-igr__fill" style="--pf-igr-w: {{ row.total ? (row.since / row.total * 100)|round(2) : 0 }}%"></i>
-                {% if at is not null %}<b class="pf-igr__mark">{% if loop.first %}<span>{{ '@p% of posts'|t({ '@p': posts.share }) }}</span>{% endif %}</b>{% endif %}
-              </span>
-              <span class="pf-igr__share"><strong>{{ row.share }}%</strong><span>{{ '@since of @total'|t({ '@since': row.since|number_format, '@total': row.total|number_format }) }}</span></span>
-            </li>
-          {% endfor %}
-        </ul>
-        <p class="pf-ig__key">
-          <span class="pf-igr__key-item"><span class="pf-ig__swatch pf-igr__swatch--run" aria-hidden="true"></span>{{ 'The @n posts since @day'|t({ '@n': data.facts.posts, '@day': e.when }) }}</span>
-          {% if posts %}<span class="pf-igr__key-item"><span class="pf-igr__swatch-mark" aria-hidden="true"></span>{{ 'Their share of the posts, @p%'|t({ '@p': posts.share }) }}</span>{% endif %}
-        </p>
-      </figure>
+      {% set rows = s.rows|filter(r => r.key != 'posts') %}
+      {% set since = '@n posts since @day'|t({ '@n': data.facts.posts, '@day': e.when|split(',')|first }) %}
+      {% set before = posts ? '@n posts before'|t({ '@n': (posts.total - posts.since)|number_format }) : 'Before'|t %}
+      {# As in Insights: each total's share earned by the posts since the
+         event, over the two sums as bars on one scale. #}
+      <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: 3">
+        {% for row in rows %}
+          <div class="pf-ig__figure">
+            <dt>{{ row.label }}</dt>
+            <dd>
+              <span class="pf-ig__number">{{ row.share }}%</span>
+              {{ _self.pair(since, row.since, before, row.total - row.since) }}
+              {% if posts %}<span class="pf-ig__change">{{ 'of the total, from'|t }} <strong>{{ posts.share }}%</strong> {{ 'of the posts'|t }}</span>{% endif %}
+              {% if row.note %}<span class="pf-ig__change">{{ row.note|capitalize }}</span>{% endif %}
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
     {% endif %}
 
     {% if data.ladder or data.months %}

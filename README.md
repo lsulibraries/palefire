@@ -1314,8 +1314,8 @@ and number. Add the issue to the page's list with its sent date:
 
 The newest entries only. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
+- **2026-12-12:** Instagram Statistics Long-term reach uses the Insights card layout: one card a total with the 40 posts' share as the large figure and the two sums (40 posts since Sep 15, the 429 before) as bars on one scale, so it reads like the rows above it. The bar-and-tick strips and their styles are removed. The Insights intro drops its two closing sentences, which had no figures.
 - **2026-12-12:** Instagram Statistics Insights drops its rulers of the posts before and after the Nov 22 viral post: log spacing and labels on both sides took explaining, and the typical-post and per-day rows already give the without-the-viral-posts and before-Nov-22 figures. Their styles are removed.
 - **2026-12-12:** Instagram Statistics Insights intro: each count is bold with its noun ("12 weeks", "40 times", "40 posts", "235 posts"); the multiples stay as they were.
 - **2026-12-12:** Instagram Statistics Insights intro: the words are body text and only the figures bold and bright; the empty text block left above a section once its dated list is read no longer leaves a gap under the heading.
 - **2026-12-12:** Instagram Statistics Long-term reach drops its ruler of periods since 2021: log spacing, labels on both sides and periods of unequal length made it hard to read, and the month chart under it tells the same story. The periods still feed the figure above (2.5x, above every period since 2021).
-- **2026-12-12:** Instagram Statistics Long-term reach: the share strips are rebuilt to read at a glance. Each total is a plain track with the committee's share filled from the left, against a solid tick at their share of the posts (9%), labeled on the first bar. The posts-made strip, the zoom wedge, the year shades and the dashed "where they begin" mark are gone, and the key has two items.

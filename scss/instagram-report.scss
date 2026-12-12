@@ -1320,9 +1320,9 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 }
 
 // Long-term reach ([instagram-reach], includes/instagram-reach.html.twig) -
-// The posts since the first event against every pulled post, one bar a
-// total against a tick at their share of the posts, and a typical post's
-// reach month by month since the first exports.
+// The posts since the first event against every pulled post, as Insights
+// cards (.pf-igi__figures, .pf-igi__pair): each total's share over the two
+// sums on one scale; then a typical post's reach month by month.
 
 .pf-igr__figures {
   @container pf-ig (min-width: 40rem) {
@@ -1334,116 +1334,8 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   }
 }
 
-.pf-igr__shares,
 .pf-igr__months {
   margin: 0;
-}
-
-.pf-igr__rows {
-  display: grid;
-  margin: .75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pf-igr__row {
-  display: grid;
-  gap: .375rem;
-  padding: .875rem 0;
-  border-bottom: 1px solid var(--pf-ig-rule);
-
-  @container pf-ig (min-width: 44rem) {
-    grid-template-columns: 11rem minmax(0, 1fr) 8rem;
-    gap: 1.25rem;
-    align-items: center;
-  }
-}
-
-.pf-igr__name {
-  font-weight: 600;
-  color: var(--pf-ig-strong);
-
-  small {
-    display: block;
-    font-size: .75rem;
-    font-weight: 400;
-    color: var(--pf-ig-muted);
-  }
-}
-
-// A total as a track, the posts since the event's share filled from the
-// left, growing in when the section comes into view.
-.pf-igr__strip {
-  position: relative;
-  display: block;
-  height: 1.75rem;
-  background: color-mix(in srgb, var(--pf-ig-ink) 9%, transparent);
-}
-
-.pf-igr__fill {
-  display: block;
-  width: var(--pf-igr-w);
-  height: 100%;
-  background: var(--pf-ig-accent);
-  transform-origin: left center;
-  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
-
-  .pf-js .pf-igr:not(.is-counted) & {
-    transform: scaleX(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-}
-
-// Their share of the posts: the fair share each bar is set against.
-.pf-igr__mark {
-  position: absolute;
-  top: -.375rem;
-  bottom: -.375rem;
-  left: var(--pf-igr-at);
-  width: 2px;
-  margin-inline-start: -1px;
-  background: var(--pf-ig-strong);
-  // A page-colored edge, so the tick shows over the fill in either theme.
-  box-shadow: 0 0 0 1px var(--pf-ig-page);
-
-  span {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    padding-bottom: .25rem;
-    font-size: .75rem;
-    font-weight: 600;
-    white-space: nowrap;
-    color: var(--pf-ig-strong);
-    transform: translateX(-50%);
-  }
-}
-
-.pf-igr__rows .pf-igr__row:first-child {
-  padding-top: 2rem;
-}
-
-.pf-igr__share {
-  font-variant-numeric: tabular-nums;
-
-  @container pf-ig (min-width: 44rem) {
-    text-align: end;
-  }
-
-  strong {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--pf-ig-strong);
-  }
-
-  span {
-    display: block;
-    font-size: .75rem;
-    color: var(--pf-ig-muted);
-  }
 }
 
 .pf-igr .pf-ig__swatch.pf-igr__swatch--year {
@@ -1488,15 +1380,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
   border-radius: 50%;
-}
-
-.pf-igr__swatch-mark {
-  display: inline-block;
-  width: 2px;
-  height: .875rem;
-  margin-inline-start: .5rem;
-  vertical-align: -.125em;
-  background: var(--pf-ig-strong);
 }
 
 .pf-igr .pf-ig__key {
@@ -1674,7 +1557,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     border-color: CanvasText;
   }
 
-  .pf-igr__fill,
   .pf-igr__month,
   .pf-igr .pf-ig__swatch {
     background: CanvasText;
@@ -1686,19 +1568,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     background: Highlight;
   }
 
-  .pf-igr__fill {
-    background: Highlight;
-  }
-
-  .pf-igr__strip {
-    outline: 1px solid CanvasText;
-  }
-
-  .pf-igr__mark,
-  .pf-igr__swatch-mark {
-    background: CanvasText;
-    forced-color-adjust: none;
-  }
 }
 
 // A swatch a little apart from its label, the items well apart.
@@ -1809,7 +1678,7 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.pf-js .pf-igi:not(.is-counted) .pf-igi__pair-bar {
+  html.pf-js :is(.pf-igi, .pf-igr):not(.is-counted) .pf-igi__pair-bar {
     transform: scaleX(0);
   }
 
