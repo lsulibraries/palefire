@@ -42,15 +42,15 @@
       {# Every figure bold and bright; the words and dates in body text. #}
       <p class="pf-igi__lead">
         {% if data.compare %}
-          {{ 'In the'|t }} <strong>{{ (data.compare.days / 7)|round(0, 'floor') }}</strong> {{ 'weeks since the Social Media Committee formed on @day, @lsulibraries posted'|t({ '@day': first.when }) }} <strong>{{ data.overall.count }}</strong> {{ 'times.'|t }}
+          {{ 'In the'|t }} <strong>{{ '@n weeks'|t({ '@n': (data.compare.days / 7)|round(0, 'floor') }) }}</strong> {{ 'since the Social Media Committee formed on @day, @lsulibraries posted'|t({ '@day': first.when }) }} <strong>{{ '@n times'|t({ '@n': data.overall.count }) }}</strong>.
         {% else %}
-          {{ 'Since the Social Media Committee formed on @day, @lsulibraries posted'|t({ '@day': first.when }) }} <strong>{{ data.overall.count }}</strong> {{ 'times.'|t }}
+          {{ 'Since the Social Media Committee formed on @day, @lsulibraries posted'|t({ '@day': first.when }) }} <strong>{{ '@n times'|t({ '@n': data.overall.count }) }}</strong>.
         {% endif %}
         {% if te and ta %}
           {{ 'A typical post now reaches'|t }} <strong>{{ te.times }}×</strong> {{ 'as many accounts as one earlier in the year, and'|t }} <strong>{{ ta.times }}×</strong> {{ 'as many as in the same weeks of @year'|t({ '@year': ca.from|slice(-4) }) }}{% if te.rest is not null and ta.rest is not null %}{{ ', still'|t }} <strong>{{ te.rest }}×</strong> {{ 'and'|t }} <strong>{{ ta.rest }}×</strong> {{ 'with the two most viewed posts set aside'|t }}{% endif %}.
         {% endif %}
         {% if total and total.year %}
-          {{ 'Together the'|t }} <strong>{{ data.overall.count }}</strong> {{ 'posts reached'|t }} <strong>{{ total.year.times }}×</strong> {{ 'as much as all'|t }} <strong>{{ total.year.count }}</strong> {{ 'posts of @year.'|t({ '@year': data.overall.base }) }}
+          {{ 'Together the'|t }} <strong>{{ '@n posts'|t({ '@n': data.overall.count }) }}</strong> {{ 'reached'|t }} <strong>{{ total.year.times }}×</strong> {{ 'as much as all'|t }} <strong>{{ '@n posts'|t({ '@n': total.year.count }) }}</strong> {{ 'of @year.'|t({ '@year': data.overall.base }) }}
         {% endif %}
         {% if data.events|length > 2 %}
           {{ 'Most of that sum comes from the two most viewed posts. The first, on @day, reached far past anything the account had posted, and may since have carried it into more feeds.'|t({ '@day': (data.events|last).when }) }}

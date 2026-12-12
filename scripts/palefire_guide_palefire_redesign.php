@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[design] In the Insights intro, each count is bold together with its noun, such as “12 weeks” and “40 posts”.</li>
 <li>[design] The Insights intro sets only its figures in bold, bright type, the rest in body text, and sits right under its heading again.</li>
 <li>[design] Long-term reach no longer draws a ruler of periods since 2021, which was hard to read; the month-by-month chart carries that story, and the figure above it still says a typical post now beats every period since 2021.</li>
 <li>[design] Long-term reach’s share bars were rebuilt: each total fills from the left with the committee’s share, against a tick at their 9% share of the posts, so “9% of the posts, half of everything” reads at a glance. The zoom wedge and year shades are gone.</li>

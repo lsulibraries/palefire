@@ -1314,8 +1314,8 @@ and number. Add the issue to the page's list with its sent date:
 
 The newest entries only. The full history is in [CHANGELOG.md](CHANGELOG.md).
 
+- **2026-12-12:** Instagram Statistics Insights intro: each count is bold with its noun ("12 weeks", "40 times", "40 posts", "235 posts"); the multiples stay as they were.
 - **2026-12-12:** Instagram Statistics Insights intro: the words are body text and only the figures bold and bright; the empty text block left above a section once its dated list is read no longer leaves a gap under the heading.
 - **2026-12-12:** Instagram Statistics Long-term reach drops its ruler of periods since 2021: log spacing, labels on both sides and periods of unequal length made it hard to read, and the month chart under it tells the same story. The periods still feed the figure above (2.5x, above every period since 2021).
 - **2026-12-12:** Instagram Statistics Long-term reach: the share strips are rebuilt to read at a glance. Each total is a plain track with the committee's share filled from the left, against a solid tick at their share of the posts (9%), labeled on the first bar. The posts-made strip, the zoom wedge, the year shades and the dashed "where they begin" mark are gone, and the key has two items.
 - **2026-12-12:** Instagram Statistics Long-term reach takes titles like Insights', from the data: "40 posts vs. the 21 months before" over the share strips (moved to the top; `reach()` `shares` `months`), then "A typical post vs. every month since Sep 2021" over the figures, ruler and month chart. The intro paragraph goes, its words now in the first subheader.
-- **2026-12-12:** Instagram Statistics Insights drops its numbered list of events, left from the weekly timeline whose marks it keyed: the lead, headers and rulers already name Sep 15 and Nov 22. The dated items stay in the page text, where the code reads them.
