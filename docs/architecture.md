@@ -57,7 +57,7 @@ draws a data-driven block instead of text. The dispatch is in
 | `[analytics:report]`, `[analytics:feedback]` | `AnalyticsReport` | `analytics-report`, `analytics-feedback` |
 | `[research:<part>]` | `ResearchFigures` | `research-figures` |
 | `[quality:scores\|fixes\|checks]` | `QualityReport` | `quality-report` |
-| `[instagram]` (its dated `<li>` items mark the chart, `InstagramStats::marks()`; post figures before the pull from `scripts/data/instagram-history.json`) | `InstagramStats` | `instagram-report` |
+| `[instagram]` (its dated `<li>` items mark the chart, `InstagramStats::marks()`; post figures before the pull from `scripts/data/instagram-history.json`, then posts and likes from State `monthly`) | `InstagramStats` | `instagram-report` |
 | `[instagram-insights]` (with dated `<li><time datetime>` events) | `InstagramStats::insights()` | `instagram-insights` |
 | `[instagram-reach]` (split at its first dated `<li>`; older posts from `scripts/data/instagram-history.json`) | `InstagramStats::reach()` | `instagram-reach` |
 | `[newsletter-stats]`, `[newsletter-archive]`, `[newsletter-compare]` | `NewsletterStats`, `NewsletterReview` | `newsletter-*` |
@@ -108,7 +108,7 @@ parties. They are pulled on the server into Drupal State, or kept in the repo.
 | Podcast feed | State `palefire.podcast` | `scripts/palefire_podcast_pull.php` (nightly) |
 | PageSpeed / lint scores | State `palefire.quality_report` | `scripts/palefire_quality_pull.php` (nightly) |
 | Newsletter figures | State `palefire.newsletter_stats` | `scripts/palefire_newsletter_pull.php` (nightly) |
-| Instagram figures | State `palefire.instagram_stats` | `scripts/palefire_instagram_import.php` (seed), `palefire_instagram_pull.php` (nightly) |
+| Instagram figures | State `palefire.instagram_stats` | `scripts/palefire_instagram_import.php` (seed), `palefire_instagram_pull.php` (nightly), `palefire_instagram_post_counts.php` (posts and likes by month back to 2014, once) |
 | /v2/special ledger and cabinet figures | `data/special-ledger.json` | edited by hand |
 | /v2/special cabinet photos | Collection photo nodes (`field_cp_*`) | editors, in Drupal; `scripts/palefire_collection_photos_setup.php`, `_import.php`. A drawer with none uses `cabinet.photos` in the ledger file |
 | Faculty fellows | `data/faculty-fellows.json` | edited by hand |
@@ -126,6 +126,14 @@ cap per-post data at one year per file, and its card CSVs are UTF-16 with a
 ten times what Business Suite shows. They and profile visits are kept but not
 shown (`InstagramStats::HIDDEN`). Likes, shares and saves are summed from the
 kept posts by the month each went out (`POST_METRICS`), shown in `ORDER`.
+For months the exports don't cover whole, posts and likes come from State
+`monthly` (`palefire_instagram_post_counts.php`: the API's list of every
+post, back to Dec 2014). The API's reach, views, shares and saves for posts
+over about two years old are not usable (a handful where the exports had
+hundreds), and it doesn't list posts deleted or archived since, so 2021-22
+counts can run under their exports. A Meta "API access blocked" (code 200)
+on every call means the developer account behind the app needs confirming
+at developers.facebook.com; the pull stops until it is.
 
 ## Scripts (`scripts/`)
 

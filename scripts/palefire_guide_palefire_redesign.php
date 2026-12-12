@@ -2157,6 +2157,9 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[feature] The Instagram report now counts posts and their likes back to the account’s first post in December 2014, filling the months the communications team’s exports missed. Reach and the other figures stay blank there, as Instagram no longer keeps them for old posts.</li>
+<li>[design] By month, the Instagram chart now shows two years at a time, the last two first, with a Years list beside its title to pick earlier ones; picking a month in the table moves the chart to its years.</li>
+<li>[fix] The nightly Instagram pull had stopped after Meta asked to confirm the developer account behind it; once confirmed, it runs again and the two missed days fill in.</li>
 <li>[fix] When Link checker updates a link that has moved for good, it now saves the page as a new revision under its own account, with a note naming both links, and leaves the page’s Updated date alone. Before, the fix was credited to whoever last edited the page, even a former staff member, and old articles looked newly updated.</li>
 <li>[feature] The Instagram report’s chart now reaches back to September 2021 for posts and shares, and May 2024 for likes and saves, from the communications team’s monthly exports. Missing months are stepped over with a // break, so the bars stay side by side.</li>
 <li>[design] Insights now opens with the committee’s posts against earlier in 2026, then the totals, then the same weeks of 2025.</li>

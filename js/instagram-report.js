@@ -6,6 +6,9 @@
  * - Month / Quarter / Year and the chart's figure: the switches show (they
  *   are hidden without JavaScript) and redraw the chart, the table, the
  *   period's figures and its posts from the data in data-pf-ig.
+ * - By month the chart shows two years at a time, the last two first; the
+ *   Years list picks others, and picking a month outside them (a row, the
+ *   pinned bar's steps) moves the chart to its years.
  * - The bars become buttons that pick a period. Only the picked one is in
  *   the tab order; the arrow keys, Home and End move along the bars.
  * - The table sorts by any column: its headers become buttons, and the
@@ -111,6 +114,8 @@
       anchor: data.selected,
       sort: 'period',
       dir: -1,
+      // The later of the two years the chart shows by month.
+      until: 0,
     };
     const q = (selector) => root.querySelector(selector);
     const grainSwitch = q('[data-pf-ig-grains]');
@@ -119,6 +124,14 @@
     const rows = q('[data-pf-ig-rows]');
     const live = q('[data-pf-ig-live]');
     const hint = q('[data-pf-ig-hint]');
+    const yearsBox = q('[data-pf-ig-years]');
+    const yearsPick = yearsBox ? yearsBox.querySelector('select') : null;
+    const months = data.grains.month;
+    const lastYear = +months[months.length - 1].key.slice(0, 4);
+    const firstYear = +months[0].key.slice(0, 4);
+    // The two years holding a month: pairs counted back from the last year.
+    const until = (key) => lastYear - 2 * Math.floor((lastYear - +key.slice(0, 4)) / 2);
+    state.until = until(state.selected);
     const labels = {};
     data.metrics.forEach((m) => {
       labels[m.key] = m;
@@ -203,7 +216,9 @@
     function shown() {
       const out = [];
       let gap = null;
-      periods().forEach((p) => {
+      const from = state.until - 1;
+      const inView = (p) => state.grain !== 'month' || (+p.key.slice(0, 4) >= from && +p.key.slice(0, 4) <= state.until);
+      periods().filter(inView).forEach((p) => {
         if (p.values[state.metric] === null) {
           if (out.length) {
             gap = { gap: true, from: gap ? gap.from : p.label, to: p.label };
@@ -247,6 +262,9 @@
       bars.style.setProperty('--pf-ig-n', list.length);
       root.classList.toggle('is-few', list.length < 8);
       bars.classList.toggle('is-many', list.length > 30);
+      if (!list.length) {
+        bars.append(el('li', 'pf-ig__none', Drupal.t('No @figure on record for these years.', { '@figure': title(state.metric).toLowerCase() })));
+      }
       // A year's name at its first bar shown, which a break or a later start
       // may move off its first period.
       let group = '';
@@ -274,6 +292,9 @@
         const li = el('li', 'pf-ig__col');
         li.style.setProperty('--pf-ig-i', i);
         li.classList.toggle('is-group-start', starts[i]);
+        // Quarters over many years: on a narrow chart every other year is
+        // named, counted back from the last, so the names don't run together.
+        li.classList.toggle('is-alt-group', state.grain === 'quarter' && (lastYear - +p.key.slice(0, 4)) % 2 === 1);
         // A year with only a bar or two (Dec 2024) has no room for its name.
         if (starts[i]) {
           const next = starts.findIndex((o, j) => j > i && o);
@@ -540,10 +561,18 @@
 
     function select(key, focus) {
       state.selected = key;
-      const months = current().months;
-      const whole = months.filter((m) => m <= data.selected);
-      state.anchor = whole.length ? whole[whole.length - 1] : months[months.length - 1];
-      paintBars();
+      const held = current().months;
+      const whole = held.filter((m) => m <= data.selected);
+      state.anchor = whole.length ? whole[whole.length - 1] : held[held.length - 1];
+      // A month outside the two years shown moves the chart to its own.
+      if (state.grain === 'month' && until(key) !== state.until) {
+        state.until = until(key);
+        syncYears();
+        drawBars(false);
+      }
+      else {
+        paintBars();
+      }
       stats();
       drawPosts();
       rows.querySelectorAll('tr').forEach((tr) => {
@@ -563,6 +592,35 @@
       syncDock();
     }
 
+    // Years, by month: the pairs back from the last year, the last first.
+    function syncYears() {
+      if (!yearsBox) {
+        return;
+      }
+      yearsBox.hidden = state.grain !== 'month' || !yearsPick.options.length;
+      yearsPick.value = String(state.until);
+    }
+    if (yearsBox && lastYear > firstYear + 1) {
+      for (let y = lastYear; y >= firstYear; y -= 2) {
+        const option = el('option', '', y - 1 < firstYear ? String(y) : (y - 1) + '–' + y);
+        option.value = String(y);
+        yearsPick.append(option);
+      }
+      yearsPick.addEventListener('change', () => {
+        state.until = +yearsPick.value;
+        // The last month of those years with any figure, so a bar stays
+        // picked and in the tab order.
+        const from = state.until - 1;
+        const inView = kept().filter((p) => +p.key.slice(0, 4) >= from && +p.key.slice(0, 4) <= state.until);
+        if (inView.length) {
+          select(inView[inView.length - 1].key, false);
+        }
+        drawBars(!reduced());
+        live.textContent = Drupal.t('The chart shows @years.', { '@years': yearsPick.selectedOptions[0].textContent });
+      });
+      syncYears();
+    }
+
     // Switches.
     grainSwitch.hidden = false;
     metricSwitch.hidden = false;
@@ -577,6 +635,10 @@
         }
         state.grain = button.dataset.grain;
         state.selected = holding(state.anchor);
+        if (state.grain === 'month') {
+          state.until = until(state.selected);
+        }
+        syncYears();
         grainSwitch.querySelectorAll('[data-grain]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         titles();
         drawBars(!reduced());
@@ -610,7 +672,7 @@
       const list = shown().filter((p) => !p.gap);
       const index = list.findIndex((p) => p.key === state.selected);
       const moves = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: list.length - 1 };
-      if (!(event.key in moves)) {
+      if (!list.length || !(event.key in moves)) {
         return;
       }
       event.preventDefault();

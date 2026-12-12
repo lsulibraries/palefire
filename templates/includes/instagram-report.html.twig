@@ -11,10 +11,11 @@
  * - uid: unique to the paragraph.
  *
  * Drawn here for months, opening on the last whole month: that month's
- * figures with the change on the same month a year before, a bar for each month of
- * one figure, every figure in a table, newest first, and the month's most
- * viewed posts. The script shows the switches (Month, Quarter, Year; the
- * chart's figure), turns the bars into buttons that pick a period, sorts the
+ * figures with the change on the same month a year before, a bar for each
+ * month of one figure over the last two years, every figure in a table,
+ * newest first, and the month's most viewed posts. The script shows the
+ * switches (Month, Quarter, Year; the chart's figure; the years by month),
+ * turns the bars into buttons that pick a period, sorts the
  * table by any column, and redraws from the data in data-pf-ig; once these
  * controls scroll away it pins a bar of them under the site header. Without
  * it the page still has every number, in the table.
@@ -38,6 +39,12 @@
     {% if p.key == ago %}
       {% set prev = p %}
     {% endif %}
+  {% endfor %}
+  {# The chart by month shows two years at a time, the last two first; the
+     script offers the others (Years). #}
+  {% set window_from = (((periods|last).key|slice(0, 4)) - 1) ~ '-01' %}
+  {% set window = periods|filter(p => p.key >= window_from) %}
+  {% for p in window %}
     {% if (p.values[metric] ?? 0) > top %}{% set top = p.values[metric] %}{% endif %}
   {% endfor %}
   {% set metric_label = '' %}
@@ -89,7 +96,7 @@
     </div>
 
     <figure class="pf-ig__chart">
-      <figcaption class="pf-ig__chart-title"><span data-pf-ig-chart-title>{{ metric_label }}</span> <span class="pf-ig__chart-by" data-pf-ig-chart-by>{{ 'by month'|t }}</span></figcaption>
+      <figcaption class="pf-ig__chart-title"><span data-pf-ig-chart-title>{{ metric_label }}</span> <span class="pf-ig__chart-by" data-pf-ig-chart-by>{{ 'by month'|t }}</span> <label class="pf-ig__years" data-pf-ig-years hidden><span class="visually-hidden">{{ 'Years in the chart'|t }}</span><select class="form-select form-select-sm"></select></label></figcaption>
       <div class="pf-ig__switch pf-ig__switch--metrics" role="group" aria-label="{{ 'Figure in the chart'|t }}" data-pf-ig-metrics hidden>
         {% for m in data.metrics %}
           <button type="button" class="pf-ig__tab" data-metric="{{ m.key }}" aria-pressed="{{ m.key == metric ? 'true' : 'false' }}">{{ m.label }}</button>
@@ -100,7 +107,7 @@
          the bars stay side by side. #}
       {% set bars = [] %}
       {% set gap = null %}
-      {% for p in periods %}
+      {% for p in window %}
         {% if p.values[metric] is null %}
           {% if bars %}{% set gap = { gap: true, from: gap ? gap.from : p.label, to: p.label } %}{% endif %}
         {% else %}

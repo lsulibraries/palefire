@@ -267,6 +267,23 @@ final class InstagramStats {
           }
         }
       }
+
+      // Then, for the months the exports don't cover whole, the posts made
+      // and their likes as the API lists them now
+      // (scripts/palefire_instagram_post_counts.php), back to the first
+      // post. Reach and the rest Meta no longer keeps for old posts.
+      foreach ($data['monthly'] ?? [] as $month => $m) {
+        if (!is_array($m) || !preg_match('/^\d{4}-\d{2}$/', (string) $month) || $month . '-01' >= $posted || substr($posted, 0, 7) === $month) {
+          continue;
+        }
+        foreach (['posts', 'likes'] as $key) {
+          if (isset($m[$key]) && !isset($kept[$key][$month])) {
+            $sums[$key][$month] = (int) $m[$key];
+            $kept[$key][$month] = TRUE;
+            $start = min($start, $month . '-01');
+          }
+        }
+      }
     }
 
     // Months, oldest first. A metric is partial in a month it starts or

@@ -289,6 +289,45 @@ html.pf-reading-dark .pf-ig {
   color: var(--pf-ig-muted);
 }
 
+// The two years shown by month (shown by the script), after the title.
+.pf-ig__years {
+  display: inline-block;
+  margin-inline-start: .5rem;
+  vertical-align: middle;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .form-select {
+    width: auto;
+    min-height: 2.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  // The border stays at rest; keyboard focus takes the theme's outline.
+  .form-select:focus {
+    border-color: var(--bs-border-color);
+    box-shadow: none;
+  }
+}
+
+// Two years without the figure shown: said in the plot's place.
+.pf-ig__none {
+  display: grid;
+  grid-column: 1 / -1;
+  place-items: center;
+  min-height: $pf-ig-plot;
+  font-size: .875rem;
+  color: var(--pf-ig-muted);
+
+  @container pf-ig (min-width: 40rem) {
+    min-height: $pf-ig-plot-wide;
+  }
+}
+
 .pf-ig__bars {
   display: grid;
   grid-template-columns: repeat(var(--pf-ig-n, 1), minmax(0, 1fr));
@@ -503,6 +542,13 @@ html.pf-reading-dark .pf-ig {
 .pf-ig__col.is-selected .pf-ig__short {
   font-weight: 700;
   color: var(--pf-ig-ink);
+}
+
+// Quarters over many years on a narrow chart: every other year is named.
+@container pf-ig (max-width: 40rem) {
+  .pf-ig__bars.is-many .pf-ig__col.is-alt-group .pf-ig__group {
+    visibility: hidden;
+  }
 }
 
 // Months on a narrow chart: only each quarter's first is named.

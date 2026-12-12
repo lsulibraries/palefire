@@ -391,6 +391,17 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: Posts and likes reach back to 2014; by month the chart
+  shows two years at a time.** The exports' gaps were missing files, not a
+  quiet account: the API lists every post, so posts and likes by month come
+  from it wherever the exports don't cover a month whole. Reach, views,
+  shares and saves stay blank there, as Meta no longer keeps them for old
+  posts. 145 months in one row left bars about 2px wide on a phone, so by
+  month the chart shows two years, the last two first, with a Years list;
+  a month picked elsewhere moves it to that month's years. Quarters and
+  years still show every period; by quarter, a narrow chart names every
+  other year.
+
 - **2026-12-12: The report reaches back to 2021 where the exports allow.**
   Post figures before the pull come from the team's exports, a month only
   when every post in it has the figure (2021-22 left most likes blank).
