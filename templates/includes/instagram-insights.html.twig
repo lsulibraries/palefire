@@ -71,7 +71,7 @@
               {% else %}
                 <span class="pf-ig__number">{{ r.since|number_format }}</span>
               {% endif %}
-              <span class="pf-ig__change pf-igi__also">{{ _self.times(r.since, r.before) }} {{ 'the @n posts on record since @from got'|t({ '@n': r.count, '@from': r.from }) }}</span>
+              <span class="pf-ig__change pf-igi__also">{{ _self.times(r.since, r.before) }} {{ 'the'|t }} <strong>{{ r.count|number_format }}</strong> {{ 'posts on record since'|t }} <strong>{{ r.from }}</strong> {{ 'got'|t }}</span>
             </dd>
           </div>
         {% endfor %}

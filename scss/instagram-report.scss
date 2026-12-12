@@ -1269,7 +1269,10 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     margin-top: .375rem;
   }
 
+  // Every figure in a line bold and bright, like the multiple leading it;
+  // the words around stay muted.
   .pf-ig__change strong {
+    font-weight: 600;
     color: var(--pf-ig-strong);
   }
 
@@ -1990,12 +1993,9 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 
 .pf-igi__pair-value {
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
   text-align: end;
-
-  &.is-now {
-    font-weight: 600;
-    color: var(--pf-ig-strong);
-  }
+  color: var(--pf-ig-strong);
 }
 
 @media (prefers-reduced-motion: no-preference) {
