@@ -1215,8 +1215,8 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 }
 
 // Insights ([instagram-insights], includes/instagram-insights.html.twig) ----
-// Three figures, the events numbered in a list, the rulers (.pf-igr__steps,
-// with the long-term reach styles) and a day's averages in a table.
+// A lead, then the totals, the typical post and a day's averages, each a
+// titled row of figures.
 
 // The committee's results in a few sentences, read before the figures.
 .pf-igi__lead {
@@ -1319,11 +1319,10 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   }
 }
 
-// Long-term reach ([instagram-reach], includes/instagram-reach.html.twig)
-// and the Insights rulers (.pf-igr__steps) --------------------------------
-// The posts since the first event against every pulled post, one strip a
-// figure under the posts-made strip that sets the scale; a typical post's
-// reach on a log ruler since the first exports, and month by month.
+// Long-term reach ([instagram-reach], includes/instagram-reach.html.twig) -
+// The posts since the first event against every pulled post, one bar a
+// total against a tick at their share of the posts, and a typical post's
+// reach month by month since the first exports.
 
 .pf-igr__figures {
   @container pf-ig (min-width: 40rem) {
@@ -1336,8 +1335,7 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 }
 
 .pf-igr__shares,
-.pf-igr__months,
-.pf-igr__steps {
+.pf-igr__months {
   margin: 0;
 }
 
@@ -1348,8 +1346,7 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   list-style: none;
 }
 
-.pf-igr__row,
-.pf-igr__step {
+.pf-igr__row {
   display: grid;
   gap: .375rem;
   padding: .875rem 0;
@@ -1359,12 +1356,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     grid-template-columns: 11rem minmax(0, 1fr) 8rem;
     gap: 1.25rem;
     align-items: center;
-  }
-}
-
-.pf-igr__step {
-  @container pf-ig (min-width: 44rem) {
-    grid-template-columns: 11rem minmax(0, 1fr);
   }
 }
 
@@ -1520,106 +1511,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 
   .pf-ig__swatch:first-child {
     margin-inline-start: 0;
-  }
-}
-
-// A ruler: dots on a log scale, names above and below by turns, the lift
-// from the earlier figure to the event's as an accent line with its multiple.
-.pf-igr__ruler {
-  position: relative;
-  height: 1px;
-  margin: 3.25rem 0 3.5rem;
-  padding: 0;
-  list-style: none;
-  background: var(--pf-ig-rule);
-
-  &::before {
-    content: attr(data-times);
-    position: absolute;
-    left: var(--pf-igr-from);
-    width: calc(var(--pf-igr-to) - var(--pf-igr-from));
-    bottom: 0;
-    height: 2px;
-    padding-bottom: .375rem;
-    font: 700 .7rem/1 var(--pf-guide-mono, monospace);
-    color: var(--pf-ig-accent);
-    text-align: center;
-    border-bottom: 2px solid var(--pf-ig-accent);
-    box-sizing: content-box;
-    transform: translateY(1px);
-    line-height: 0;
-  }
-}
-
-// Past the break: the figures after the last event stand off the scale.
-.pf-igr__ruler--break::after {
-  content: "";
-  position: absolute;
-  left: 84%;
-  top: -.4rem;
-  width: .5rem;
-  height: .8rem;
-  border-inline: 1.5px solid var(--pf-ig-muted);
-  background: var(--pf-ig-page);
-  transform: skewX(-20deg);
-}
-
-.pf-igr__dot {
-  position: absolute;
-  left: var(--pf-igr-x);
-  top: -.3125rem;
-  width: .625rem;
-  height: .625rem;
-  margin-inline-start: -.3125rem;
-  border-radius: 50%;
-  background: var(--pf-ig-bar);
-
-  &.is-run {
-    background: var(--pf-ig-accent);
-  }
-
-  &.is-after {
-    background: var(--pf-ig-page);
-    box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
-  }
-
-  span {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: .72rem;
-    line-height: 1.25;
-    color: var(--pf-ig-muted);
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  &:nth-child(even) span {
-    top: 1rem;
-    bottom: auto;
-  }
-
-  // The first and last names keep inside the ruler.
-  &:first-child span {
-    left: 0;
-    transform: none;
-    text-align: start;
-  }
-
-  &:last-child span {
-    left: auto;
-    right: 0;
-    transform: none;
-    text-align: end;
-  }
-
-  strong {
-    display: block;
-    font-size: .9rem;
-    font-weight: 600;
-    color: var(--pf-ig-strong);
-    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -1784,14 +1675,12 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   }
 
   .pf-igr__fill,
-  .pf-igr__dot,
   .pf-igr__month,
   .pf-igr .pf-ig__swatch {
     background: CanvasText;
     forced-color-adjust: none;
   }
 
-  .pf-igr__dot.is-run,
   .pf-igr__month.is-run,
   .pf-igr .pf-ig__swatch.pf-igr__swatch--run {
     background: Highlight;
@@ -1809,81 +1698,6 @@ html.pf-a11y-motion .pf-ig__dock-bar {
   .pf-igr__swatch-mark {
     background: CanvasText;
     forced-color-adjust: none;
-  }
-}
-
-// A narrow report: each ruler as a ruled list, dot, figure and name on a
-// line, the event's period in the accent.
-@container pf-ig (max-width: 39.99rem) {
-  .pf-igr__ruler {
-    display: grid;
-    gap: .375rem;
-    height: auto;
-    margin: .75rem 0 1rem;
-    background: none;
-
-    &::before,
-    &::after {
-      display: none;
-    }
-  }
-
-  .pf-igr__dot {
-    position: static;
-    display: flex;
-    align-items: baseline;
-    gap: .5rem;
-    width: auto;
-    height: auto;
-    margin: 0;
-    background: none;
-
-    &::before {
-      content: "";
-      flex: none;
-      width: .5rem;
-      height: .5rem;
-      border-radius: 50%;
-      background: var(--pf-ig-bar);
-    }
-
-    &.is-run {
-      background: none;
-    }
-
-    &.is-run::before {
-      background: var(--pf-ig-accent);
-    }
-
-    &.is-after {
-      background: none;
-      box-shadow: none;
-    }
-
-    &.is-after::before {
-      background: var(--pf-ig-page);
-      box-shadow: inset 0 0 0 2px var(--pf-ig-accent);
-    }
-
-    &,
-    &:nth-child(even),
-    &:first-child,
-    &:last-child {
-      span {
-        position: static;
-        display: flex;
-        align-items: baseline;
-        gap: .5rem;
-        transform: none;
-        text-align: start;
-        white-space: normal;
-      }
-    }
-
-    strong {
-      display: inline;
-      min-width: 3.5rem;
-    }
   }
 }
 

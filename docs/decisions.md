@@ -391,6 +391,10 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: The Instagram page has no rulers.** The Insights rulers
+  of the posts before and after the viral post went the way of the period
+  ruler: the rows already carry those figures as plain numbers.
+
 - **2026-12-12: Long-term reach has no period ruler.** Log spacing,
   labels on both sides and periods of unequal length (a month, a year) took
   explaining, and the month chart shows the same climb plainly. A plain

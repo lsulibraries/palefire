@@ -12,7 +12,8 @@
  *
  * Available variables:
  * - data: InstagramStats::insights(), or NULL before any figures are loaded:
- *   overall, compared, events, steps and compare (each may be NULL).
+ *   overall, compared, events and compare (each may be NULL); steps is
+ *   no longer drawn, as its rulers read too hard.
  * - uid: a unique id for the section.
  *
  * Shares the report's library and its pf-ig container and colors. Each
@@ -101,23 +102,6 @@
     {% endfor %}
     {% if data.compared %}
       <p class="pf-ig__note">{{ 'A typical post is the median: half the posts did better and half worse, so a post that spreads far barely moves it. Views, likes and shares keep adding up over a post’s life, so the earlier periods have had longer to gather theirs: each comparison leans toward the past. Records are missing for most of May 2022 to February 2024.'|t }}</p>
-    {% endif %}
-
-    {% if data.steps %}
-      {% set st = data.steps %}
-      <figure class="pf-igr__steps">
-        <figcaption class="pf-ig__chart-title">{{ 'The committee’s posts before the viral post on @event, and after'|t({ '@event': st.split_when }) }} <span class="pf-ig__chart-by">{{ 'spaced by how many times larger; the weeks since sit past the break'|t }}</span></figcaption>
-        {% for r in st.rulers %}
-          <div class="pf-igr__step">
-            <span class="pf-igr__name">{{ r.label }}<small>{{ r.how }}</small></span>
-            <ol class="pf-igr__ruler pf-igr__ruler--break" style="--pf-igr-from: {{ r.from }}%; --pf-igr-to: {{ r.to }}%" data-times="{{ r.times ? r.times ~ '×' : '' }}">
-              {% for d in r.dots %}
-                <li class="pf-igr__dot is-{{ d.key }}" style="--pf-igr-x: {{ d.x }}%"><span><strong>{{ d.value|number_format }}</strong>{{ d.label }}</span></li>
-              {% endfor %}
-            </ol>
-          </div>
-        {% endfor %}
-      </figure>
     {% endif %}
 
     {% if data.compare %}

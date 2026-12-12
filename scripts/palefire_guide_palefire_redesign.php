@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[design] Insights no longer draws rulers of the posts before and after the Nov 22 viral post; the rows above them already give those figures in plain numbers.</li>
 <li>[design] In the Insights intro, each count is bold together with its noun, such as “12 weeks” and “40 posts”.</li>
 <li>[design] The Insights intro sets only its figures in bold, bright type, the rest in body text, and sits right under its heading again.</li>
 <li>[design] Long-term reach no longer draws a ruler of periods since 2021, which was hard to read; the month-by-month chart carries that story, and the figure above it still says a typical post now beats every period since 2021.</li>

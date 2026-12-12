@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics Long-term reach takes titles like Insights', from the data: "40 posts vs. the 21 months before" over the share strips (moved to the top; `reach()` `shares` `months`), then "A typical post vs. every month since Sep 2021" over the figures, ruler and month chart. The intro paragraph goes, its words now in the first subheader.
+
 - **2026-12-12:** Instagram Statistics Insights drops its numbered list of events, left from the weekly timeline whose marks it keyed: the lead, headers and rulers already name Sep 15 and Nov 22. The dated items stay in the page text, where the code reads them.
 
 - **2026-12-12:** Instagram Statistics Insights: the totals row, headed against 2025, drops its line against every post on record (a second base under one header; Long-term reach already shows that share), and the unused `times` macro goes with it. The typical-post subheader keeps its dot with the word before it (a no-break space), so on a phone no line starts with "· Jan 1".
