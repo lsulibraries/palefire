@@ -1232,16 +1232,25 @@ html.pf-a11y-motion .pf-ig__dock-bar {
 }
 
 .pf-igi__row-title {
-  margin: 2.5rem 0 .75rem;
-  font-size: 1rem;
+  margin: 3rem 0 1rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.25;
+  letter-spacing: -.01em;
   color: var(--pf-ig-strong);
 
+  @container pf-ig (min-width: 40rem) {
+    font-size: 1.5rem;
+  }
+
+  // What is being compared, in plain words.
   span {
     display: block;
+    margin-top: .375rem;
+    font-size: .9375rem;
     font-weight: 400;
-    font-size: .875rem;
+    letter-spacing: 0;
+    line-height: 1.4;
     color: var(--pf-ig-muted);
   }
 

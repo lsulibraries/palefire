@@ -823,6 +823,8 @@ final class InstagramStats {
         if ($rows) {
           $compared[] = [
             'key' => $name,
+            // Posts in the span, for the row's title.
+            'count' => count(array_filter($posts, fn (array $p): bool => $p['day'] >= $then[0] && $p['day'] <= $then[1])),
             'from' => self::day($then[0]),
             'to' => self::day($then[1]),
             'rows' => $rows,

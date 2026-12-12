@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[content] Insights’ row headers were rewritten to be read at a glance, such as “40 posts vs. all 235 of 2025: all posts added together” and “40 posts vs. 174 earlier in 2026: the typical single post”, and set larger as the subsection titles they are.</li>
 <li>[design] Insights’ figures show every number in bold, bright type, the bars’ values and the counts and dates in the line under them, so they read at a glance.</li>
 <li>[content] In Insights’ totals, Likes now comes first and spans the row, with Reach, Views and Shares under it.</li>
 <li>[content] Insights’ per-day table became a row of multiples with paired bars, each also measured up to the day before the viral post: reach a day is 8.3× the same weeks of 2025, and 1.3× before Nov 22, when the account posted less often. The totals row now reads “compared to the entire year of 2025 combined”, with Likes on its own row.</li>

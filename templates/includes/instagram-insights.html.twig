@@ -58,7 +58,7 @@
       {% set o = data.overall %}
       {# Likes, the figure people respond with, leads on a row of its own. #}
       {% set groups = [o.rows|filter(r => r.key == 'likes'), o.rows|filter(r => r.key != 'likes')]|filter(g => g|length) %}
-      <h3 class="pf-igi__row-title">{{ 'All @n posts since @day together'|t({ '@n': o.count, '@day': (data.events|first).when }) }} <span>{{ 'compared to the entire year of @year combined'|t({ '@year': o.base }) }}</span></h3>
+      <h3 class="pf-igi__row-title">{{ '@n posts vs. all @m of @year'|t({ '@n': o.count, '@m': (o.rows|first).year ? (o.rows|first).year.count : '', '@year': o.base }) }} <span>{{ 'All posts added together'|t }}</span></h3>
       {% for g in groups %}
       <dl class="pf-ig__figures pf-igi__figures{{ g|length == 1 ? ' pf-igi__figures--one' }}" style="--pf-igi-cols: {{ g|length }}">
         {% for r in g %}
@@ -80,7 +80,7 @@
     {% endif %}
 
     {% for c in data.compared %}
-      <h3 class="pf-igi__row-title">{{ 'A typical post since @day'|t({ '@day': (data.events|first).when }) }} <span>{{ c.key == 'ago' ? 'against the same weeks a year before, @from – @to'|t({ '@from': c.from, '@to': c.to }) : 'against earlier in the year, @from – @to'|t({ '@from': c.from, '@to': c.to }) }}</span></h3>
+      <h3 class="pf-igi__row-title">{{ c.key == 'ago' ? '@n posts vs. @m in the same weeks of @year'|t({ '@n': data.overall ? data.overall.count : '', '@m': c.count, '@year': c.from|slice(-4) }) : '@n posts vs. @m earlier in @year'|t({ '@n': data.overall ? data.overall.count : '', '@m': c.count, '@year': c.from|slice(-4) }) }} <span>{{ 'The typical single post · @from – @to'|t({ '@from': c.from|split(',')|first, '@to': c.to }) }}</span></h3>
       <dl class="pf-ig__figures pf-igi__figures" style="--pf-igi-cols: {{ c.rows|length }}">
         {% for r in c.rows %}
           <div class="pf-ig__figure">
@@ -131,7 +131,7 @@
       {% set posts = c.rows|filter(r => r.key == 'posts')|first %}
       {% set follows = c.rows|filter(r => r.key == 'follows')|first %}
       {% if shown %}
-        <h3 class="pf-igi__row-title">{{ 'A day, on average, the @n days since @day'|t({ '@n': c.days, '@day': c.when }) }} <span>{{ 'against the same weeks a year before, @span'|t({ '@span': c.ago }) }}</span></h3>
+        <h3 class="pf-igi__row-title">{{ '@n days vs. the same weeks of @year'|t({ '@n': c.days, '@year': c.year }) }} <span>{{ 'The account’s daily totals, on average'|t }}</span></h3>
         <dl class="pf-ig__figures pf-igi__figures pf-igi__figures--day" style="--pf-igi-cols: {{ min(shown|length, 4) }}">
           {% for r in shown %}
             <div class="pf-ig__figure">

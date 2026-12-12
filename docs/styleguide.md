@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-12:** Instagram Insights row titles (`.pf-igi__row-title`): 1.25rem, 1.5rem from a 40rem container, 600 weight, -0.01em tracking, 1.25 leading; the subheader under them .9375rem muted, .375rem below; 3rem above each row.
 - **2026-12-12:** Instagram Insights: `.pf-igi__pair-value` is 600 weight in `--pf-ig-strong` on both bars, and `strong` inside `.pf-ig__change` likewise; the large multiples keep their weight. Never use Drupal `%` placeholders in these lines: Bootstrap's `.placeholder` turns their `em` into a gray block.
 - **2026-12-12:** Instagram Insights: a figure alone on its row spans it at every width (`.pf-igi__figures--one`).
 - **2026-12-12:** Instagram long-term reach: month dots carry a hover tip (`.pf-igr__tip`, page ground, hairline border, a 1rem target), kept inside the plot at its ends and dropped under the dot near the top; the plot stays hidden from assistive technology, whose list already names each month. Insights' per-day table is gone for a `.pf-igi__figures--day` row; its table styles are removed.
