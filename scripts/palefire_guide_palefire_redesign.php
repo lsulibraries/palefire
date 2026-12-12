@@ -2157,6 +2157,7 @@ HTML),
 HTML),
   $text('Sat Dec 12: Long-term reach on Instagram Statistics', <<<'HTML'
 <ul>
+<li>[content] The Instagram Statistics page trades its Long-term reach section for a Conclusion: with librarians on the committee, fewer posts and a turn toward entertaining ones, a typical post now reaches 2.5 times as many accounts as earlier in 2026.</li>
 <li>[content] The Instagram report’s table note now says from which day Instagram’s account-wide totals (views, interactions, follows) are on record, so the empty early months are explained.</li>
 <li>[design] Long-term reach is now only the committee’s 40 posts against the 429 before them; the month-by-month chart of a typical post is gone.</li>
 <li>[design] The Insights per-day row now sticks to the same weeks a year before, without its “before Nov 22” lines, and every large multiple shows one decimal.</li>

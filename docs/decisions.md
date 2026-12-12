@@ -391,6 +391,13 @@ it) when it is reversed, and say what replaced it.
   shows the multiple up to the day before (a date window, since daily
   reach cannot have a post taken out). Some fall under 1x; that is shown.
 
+- **2026-12-12: The Instagram page has no Long-term reach section.**
+  Insights already sets the committee against earlier posts; the 40
+  against the 429 read weakly as sums and added little. A Conclusion takes
+  its place: written figures dated Dec 12, 2026, claiming what the changes
+  came with, not what each caused. The template and reach() are kept
+  unused until a cleanup.
+
 - **2026-12-12: Long-term reach is the 40 posts against the 429 only.**
   The typical-post month chart and its figures repeated what Insights
   says about a typical post, over a span with long gaps in the records.

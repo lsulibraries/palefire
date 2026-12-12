@@ -96,17 +96,23 @@ HTML],
     ],
   ],
   [
-    'title' => 'Long-term reach',
-    // The record split at the list's dated item, the committee forming
-    // (InstagramStats::reach()); posts before Dec 9, 2024 come from the
-    // team's exports in scripts/data/instagram-history.json.
-    'wide' => TRUE,
+    'title' => 'Conclusion',
+    // Written from the figures as of Dec 12, 2026 (Insights carries the live
+    // ones): it says so, and claims what the changes came with, not that
+    // any one of them caused it.
     'blocks' => [
       [NULL, <<<'HTML'
-<p>[instagram-reach]</p>
+<p>Since the Social Media Committee formed on Sep 15, 2026, librarians have helped shape what @lsulibraries posts. The account has posted less often, 40 posts in 12 weeks against 49 in the same weeks of 2025, and has turned toward posts made to entertain rather than to announce.</p>
+<p>Fewer posts have reached far more people:</p>
 <ul>
-<li><time datetime="2026-09-15">Sep 15, 2026</time>: Social Media Committee formed</li>
+<li>A typical post reaches <strong>2.5×</strong> as many accounts as one earlier in 2026, and <strong>1.9×</strong> as many as in the same weeks of 2025.</li>
+<li>Setting aside the two most viewed posts, those are still <strong>2.4×</strong> and <strong>1.8×</strong>: the gain is not one lucky post.</li>
+<li>A typical post draws <strong>3.9×</strong> the likes of the same weeks a year before.</li>
+<li>Together, the 40 posts reached <strong>1.7×</strong> as many accounts as all 235 posts of 2025.</li>
+<li>October 2026 was the best month for a typical post since the first records, in September 2021.</li>
 </ul>
+<p>The figures cannot say how much each change gave on its own: the committee’s librarians, the slower pace and the lighter posts arrived together. Taken together, they came with the strongest stretch in the account’s record.</p>
+<p><em>Figures as of Dec 12, 2026; Insights above keeps them current.</em></p>
 HTML],
     ],
   ],
