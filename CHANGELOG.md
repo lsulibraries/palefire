@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics drops its Long-term reach section for a Conclusion: the committee's librarians, fewer posts and lighter, entertaining posts came with the strongest stretch on record (a typical post 2.5x earlier in 2026, 1.9x the same weeks of 2025, 2.4x and 1.8x without the two most viewed). Its figures are as of Dec 12, 2026 and it says so; Insights keeps them current. The [instagram-reach] template, styles and InstagramStats::reach() stay in the theme, unused, for now.
+
 - **2026-12-12:** Instagram Statistics report: the note under the table says from which day each account-wide daily total is on record (views and interactions, follows), from each figure's first day, so the blank early months read as not kept rather than zero.
 
 - **2026-12-12:** Instagram Statistics Long-term reach drops its typical-post part: the month-by-month chart and its two figures (a typical post since Sep 15, the best month). The section is the 40 posts against the 429 before, with a note that the earlier posts have had longer to gather their figures. The chart's styles are removed.

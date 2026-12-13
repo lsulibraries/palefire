@@ -765,13 +765,18 @@ final class InstagramStats {
         $to = min($end, $last[$key] ?? $end);
         $n = $to >= $event['day'] ? (int) $since->diff(new \DateTimeImmutable($to))->days + 1 : 0;
         $per = fn (?int $total): ?float => $total === NULL || $n === 0 ? NULL : round($total / $n, 1);
+        $now_total = $n ? $sum($key, $event['day'], $to) : NULL;
+        $ago_total = $n ? $sum($key, $ago_from, (new \DateTimeImmutable($to))->modify('-1 year')->format('Y-m-d')) : NULL;
         $rows[] = [
           'key' => $key,
           'label' => $metric['label'],
           'neutral' => $metric['neutral'] ?? FALSE,
-          'since' => $n ? $per($sum($key, $event['day'], $to)) : NULL,
+          'since' => $n ? $per($now_total) : NULL,
           'before' => $n ? $per($sum($key, $since->modify('-' . $n . ' days')->format('Y-m-d'), $before_to)) : NULL,
-          'ago' => $n ? $per($sum($key, $ago_from, (new \DateTimeImmutable($to))->modify('-1 year')->format('Y-m-d'))) : NULL,
+          'ago' => $n ? $per($ago_total) : NULL,
+          // The totals behind since and ago, for the posts row's heading.
+          'total' => $now_total,
+          'ago_total' => $ago_total,
         ];
         $row = &$rows[array_key_last($rows)];
         $row['times'] = $times($row['since'], $row['ago']);

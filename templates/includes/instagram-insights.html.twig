@@ -114,7 +114,7 @@
       {% set posts = c.rows|filter(r => r.key == 'posts')|first %}
       {% set follows = c.rows|filter(r => r.key == 'follows')|first %}
       {% if shown %}
-        <h3 class="pf-igi__row-title">{{ '@n days vs. the same weeks of @year'|t({ '@n': c.days, '@year': c.year }) }} <span>{{ 'The account’s daily totals, on average'|t }}</span></h3>
+        <h3 class="pf-igi__row-title">{% if posts and posts.total is not null and posts.ago_total is not null %}{{ '@n posts in @now vs. @m in the same weeks of @year'|t({ '@n': posts.total, '@now': c.when|slice(-4), '@m': posts.ago_total, '@year': c.year }) }}{% else %}{{ '@n days vs. the same weeks of @year'|t({ '@n': c.days, '@year': c.year }) }}{% endif %} <span>{{ 'The account’s daily totals, on average, over @n days'|t({ '@n': c.days }) }}</span></h3>
         <dl class="pf-ig__figures pf-igi__figures pf-igi__figures--day" style="--pf-igi-cols: {{ min(shown|length, 4) }}">
           {% for r in shown %}
             <div class="pf-ig__figure">
