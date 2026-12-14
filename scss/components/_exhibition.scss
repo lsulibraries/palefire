@@ -5055,6 +5055,154 @@ $pf-last-cover: 'html[data-pf-mode="exhibition"] .pf-sections > .pf-section:last
   }
 }
 
+// A wall's lead with a pair: two pictures in one frame, such as a page
+// before and after (wall_lead_pair; initLeadPair() in js/exhibition.js
+// measures the picture inside its padded box: --pf-pair-x/y/w/h, and adds
+// .is-comparing). The second picture lies over the first, cut at the line
+// (--pf-pair-cut, 0 to 1 across the picture). The slider is a range input
+// the size of the picture, unseen: the line and its handle are drawn over
+// it, so a pointer, a finger (side to side only: touch-action leaves the
+// page's scroll alone) and the arrow keys all move the cut. Each side is
+// named in a corner. Until measured, and without script, the second
+// picture shows whole and nothing else is drawn.
+.pf-exhibit-wall-hero__pair {
+  display: none;
+}
+
+.pf-exhibit-wall-hero__frame.is-comparing {
+  .pf-exhibit-wall-hero__after {
+    clip-path: inset(0 0 0 calc(var(--pf-pair-x) + var(--pf-pair-w) * var(--pf-pair-cut, 0.5)));
+  }
+
+  .pf-exhibit-wall-hero__pair {
+    position: absolute;
+    top: var(--pf-cover-shift);
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: max(22rem, var(--pf-cover-img-h));
+    pointer-events: none;
+
+    // From lg the picture stands over the veil (z-index 2): so do these.
+    @include media-breakpoint-up(lg) {
+      z-index: 2;
+    }
+
+    @include pf-exhibit-motion {
+      animation: pf-exhibit-pair-in 1.2s $pf-exhibit-ease 1.2s both;
+    }
+  }
+}
+
+@keyframes pf-exhibit-pair-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.pf-exhibit-wall-hero__range {
+  position: absolute;
+  top: var(--pf-pair-y);
+  left: var(--pf-pair-x);
+  width: var(--pf-pair-w);
+  height: var(--pf-pair-h);
+  margin: 0;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  opacity: 0;
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: pan-y;
+
+  // A sliver of a thumb, so the cut stays under the pointer from edge to
+  // edge (a wide thumb stops short of both ends).
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1px;
+    height: var(--pf-pair-h);
+  }
+
+  &::-moz-range-thumb {
+    width: 1px;
+    height: var(--pf-pair-h);
+    border: 0;
+  }
+}
+
+.pf-exhibit-wall-hero__cut {
+  position: absolute;
+  top: var(--pf-pair-y);
+  left: calc(var(--pf-pair-x) + var(--pf-pair-w) * var(--pf-pair-cut, 0.5));
+  width: 1px;
+  height: var(--pf-pair-h);
+  background: var(--pf-exhibit-accent);
+}
+
+// The handle on the line: a wordless control, so its ring is the accent
+// (3:1 and more on either picture's plate), not the soft hairline.
+.pf-exhibit-wall-hero__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  translate: -50% -50%;
+  color: var(--pf-exhibit-accent);
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  border: 1px solid var(--pf-exhibit-accent);
+  border-radius: 50%;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color $pf-hover-out ease, scale $pf-hover-out ease;
+
+  svg {
+    width: 1rem;
+    height: 0.625rem;
+  }
+
+  .pf-exhibit-wall-hero__range:hover ~ .pf-exhibit-wall-hero__cut & {
+    background: var(--bs-body-bg);
+    transition-duration: $pf-hover-in;
+
+    @include pf-exhibit-motion {
+      scale: 1.08;
+    }
+  }
+
+  .pf-exhibit-wall-hero__range:focus-visible ~ .pf-exhibit-wall-hero__cut & {
+    outline: 2px solid var(--pf-exhibit-accent);
+    outline-offset: 3px;
+  }
+}
+
+// Each side's name ("Before", "After") in its bottom corner of the
+// picture, on the lead label's plate: a screenshot's top corners hold its
+// logo and icons.
+.pf-exhibit-wall-hero__side {
+  @extend %pf-exhibit-kicker;
+  position: absolute;
+  bottom: calc(100% - var(--pf-pair-y) - var(--pf-pair-h) + 0.75rem);
+  left: calc(var(--pf-pair-x) + 0.75rem);
+  padding: 0.3rem 0.6rem;
+  font-size: var(--pf-mono-label);
+  color: var(--bs-body-color);
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  border: 1px solid $pf-hairline;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.pf-exhibit-wall-hero__side--second {
+  right: calc(100% - var(--pf-pair-x) - var(--pf-pair-w) + 0.75rem);
+  left: auto;
+}
+
 .pf-exhibit-wall__intro {
   overflow: hidden;
 
@@ -5400,6 +5548,42 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
 
   .pf-exhibit-wall__link:is(:hover, :focus-visible) & {
     opacity: 1;
+  }
+}
+
+// Two pictures in one frame (tile.split: a page before and after): the
+// second shows on the right half at rest, past a cut in the accent, so the
+// tile is the comparison in small. In hand the cut slides away to the left
+// and the second fills the tile, as a proof takes over from its drawing.
+.pf-exhibit-wall__img--split {
+  opacity: 1;
+  clip-path: inset(0 0 0 50%);
+
+  @include pf-exhibit-motion {
+    transition: clip-path .9s $pf-exhibit-ease;
+  }
+
+  .pf-exhibit-wall__link:is(:hover, :focus-visible) & {
+    clip-path: inset(0);
+  }
+}
+
+.pf-exhibit-wall__cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--pf-exhibit-accent);
+  pointer-events: none;
+
+  @include pf-exhibit-motion {
+    transition: left .9s $pf-exhibit-ease, opacity .9s $pf-exhibit-ease;
+  }
+
+  .pf-exhibit-wall__link:is(:hover, :focus-visible) & {
+    left: 0;
+    opacity: 0;
   }
 }
 

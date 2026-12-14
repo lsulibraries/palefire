@@ -6672,6 +6672,30 @@ function _palefire_exhibit_context(ParagraphInterface $paragraph): bool {
 }
 
 /**
+ * Whether two figures of an image group share one frame.
+ *
+ * Two pictures of the same thing at the same size, such as a page before
+ * and after: the first figure’s Align (field_figure_align) is "1 0 0 0",
+ * laid over the second as it is. On a wall such a pair’s tile shows both,
+ * split down the middle, and a wall that opens on one has a slider on its
+ * lead (palefire_preprocess_paragraph__exhibit_page()). A drawing turned
+ * and scaled onto its proof is aligned too, but not in one frame.
+ *
+ * @param \Drupal\paragraphs\ParagraphInterface[] $figures
+ *   The group’s figures that have an image, in order.
+ */
+function _palefire_exhibit_same_frame(array $figures): bool {
+  if (count($figures) !== 2 || !$figures[0]->hasField('field_figure_align')) {
+    return FALSE;
+  }
+  $align = trim((string) $figures[0]->get('field_figure_align')->value);
+  if (!preg_match('/^-?[\d.]+(\s+-?[\d.]+){3}$/', $align)) {
+    return FALSE;
+  }
+  return array_map('floatval', preg_split('/\s+/', $align)) === [1.0, 0.0, 0.0, 0.0];
+}
+
+/**
  * Whether a gallery's lead is shown whole, uncropped.
  *
  * Whole (centered on a compact opening; framed over a blurred copy of
@@ -6818,6 +6842,32 @@ function palefire_preprocess_paragraph__exhibit_page(array &$variables): void {
     $variables['lead'] = NULL;
     $variables['lead_caption'] = NULL;
     $variables['opener'] = $variables['wall'] ? 'compact' : 'cover';
+  }
+  // A wall that opens on the first of two pictures in one frame
+  // (_palefire_exhibit_same_frame(): a page before and after) shows both on
+  // its lead, wiped by a slider (exhibit-page.html.twig, initLeadPair() in
+  // js/exhibition.js). Only for a lead taken from the gallery’s first
+  // picture, never one an editor chose.
+  $variables['wall_lead_pair'] = NULL;
+  if ($variables['wall'] && $variables['wall_lead'] && $borrowed instanceof ParagraphInterface) {
+    $group = $borrowed->getParentEntity();
+    if ($group instanceof ParagraphInterface && $group->bundle() === 'exhibit_gallery') {
+      $cache->addCacheableDependency($group);
+      $pair = array_values(array_filter($group->get('field_gallery_items')->referencedEntities(), fn ($figure) => $figure->hasField('field_figure_image') && !$figure->get('field_figure_image')->isEmpty()));
+      if (_palefire_exhibit_same_frame($pair) && (int) $pair[0]->id() === (int) $borrowed->id()) {
+        $cache->addCacheableDependency($pair[1]);
+        $item = _palefire_media_image_item($pair[1]->get('field_figure_image')->first(), $cache);
+        $after = $item ? _palefire_exhibit_image($item, '100vw', $cache) : NULL;
+        if ($after) {
+          $name = fn ($figure) => trim(html_entity_decode(strip_tags((string) $figure->get('field_figure_caption')->value), ENT_QUOTES | ENT_HTML5));
+          $variables['wall_lead_pair'] = [
+            'after' => $after,
+            'first' => $name($pair[0]),
+            'second' => $name($pair[1]),
+          ];
+        }
+      }
+    }
   }
 
   // The full and cover openings' "In this gallery" links: the gallery's
@@ -7201,6 +7251,8 @@ function _palefire_exhibit_wall(ParagraphInterface $page, CacheableMetadata $cac
       // plate: its Summary, else its opening words (exhibit-page.html.twig).
       'clip' => $speaker !== NULL && !$images ? ($own !== '' ? $own : _palefire_exhibit_summary($entry)) : '',
       'images' => $images,
+      // Two pictures in one frame: both on the tile, split down the middle.
+      'split' => count($images) === 2 && _palefire_exhibit_same_frame($figures),
       'note' => $card,
       'text' => $plate,
       'loose' => FALSE,

@@ -2505,6 +2505,12 @@ HTML),
 <li>[staff] The exhibition can now be updated in place when the site changes: one command retakes its screenshots from the live site, and its build replaces the pictures and text on the same page. The steps are in the theme’s docs.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Before and after, on the cover', <<<'HTML'
+<ul>
+<li>[feature] In the exhibition of the redesign, each gallery now opens on both screenshots at once: drag the line across the picture, or use the arrow keys, to wipe from the old page to the new. Every pair on the wall below shows both halves too, old on the left and new on the right, where it used to show only the old page.</li>
+<li>[fix] Opening a pair in that exhibition compares the two again, by Wipe or Fade. Since last week they had opened as two separate pages.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

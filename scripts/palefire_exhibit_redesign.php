@@ -43,8 +43,10 @@
  * line is kept unless credit=1 (editors fill in its names in Drupal).
  *
  * Walls: an entry whose image group holds two figures (captioned "Before"
- * and "After", or "Twilight" and "Cream") opens the Wipe / Fade comparison;
- * one figure opens as a picture. Screenshots are first screens at
+ * and "After", or "Twilight" and "Cream") is a pair in one frame: its first
+ * figure gets Align "1 0 0 0", so it opens the Wipe / Fade comparison, its
+ * tile shows both split down the middle, and a wall that opens on it has a
+ * slider on its lead. One figure opens as a picture. Screenshots are first screens at
  * 1440 x 900 and 375 x 812 (at 2x); each caption gives its date. Alt text
  * is in the data.
  *
@@ -235,7 +237,17 @@ $media = function (?string $relative) use (&$media_ids, &$stats, $apply, $import
 $ref = fn (?int $id) => $id ? ['target_id' => $id] : NULL;
 $keep = fn (array $values) => array_filter($values, fn ($v) => $v !== NULL && $v !== '');
 
-$figure = function (array $b, string $layout) use ($media, $ref, $keep, $html, &$skipped): Paragraph {
+// Two screenshots of one page share a frame: Align "1 0 0 0" on the first
+// lays it over the second as it is, so the pair opens the Wipe / Fade
+// comparison, its tile shows both and a wall that opens on it has a slider
+// on its lead (_palefire_exhibit_same_frame() in palefire.theme). Without
+// it two images are two pages.
+$has_align = (bool) FieldConfig::loadByName('paragraph', 'exhibit_figure', 'field_figure_align');
+if (!$has_align) {
+  $skipped[] = 'field_figure_align is not on Image: re-run palefire_exhibit_setup.php, or the pairs open as two pages, not a comparison.';
+}
+
+$figure = function (array $b, string $layout, bool $over = FALSE) use ($media, $ref, $keep, $html, $has_align, &$skipped): Paragraph {
   $id = $media($b['image'] ?? NULL);
   if ($id === NULL) {
     $skipped[] = 'No image for "' . $b['source'] . '": the figure keeps its caption; add the image in the editor.';
@@ -245,6 +257,7 @@ $figure = function (array $b, string $layout) use ($media, $ref, $keep, $html, &
     'field_figure_image' => $ref($id),
     'field_figure_caption' => ($b['caption'] ?? '') !== '' ? $html('<p>' . $b['caption'] . '</p>') : NULL,
     'field_figure_layout' => $layout,
+    'field_figure_align' => $over && $has_align ? '1 0 0 0' : NULL,
   ]));
 };
 
@@ -261,7 +274,7 @@ $block = function (array $b) use (&$block, $figure, $keep, $html): ?Paragraph {
     case 'gallery':
       return Paragraph::create($keep([
         'type' => 'exhibit_gallery',
-        'field_gallery_items' => array_map(fn ($f) => $figure($f, 'center'), $b['figures']),
+        'field_gallery_items' => array_map(fn ($f, $i) => $figure($f, 'center', $i === 0 && count($b['figures']) === 2), $b['figures'], array_keys($b['figures'])),
         'field_figure_caption' => ($b['caption'] ?? '') !== '' ? $html($b['caption']) : NULL,
       ]));
 

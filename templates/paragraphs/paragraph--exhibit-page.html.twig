@@ -216,14 +216,37 @@
              {% if wall_lead.srcset %}srcset="{{ wall_lead.srcset }}" sizes="{{ wall_lead.sizes }}"{% endif %}
              {% if wall_lead.width %}width="{{ wall_lead.width }}" height="{{ wall_lead.height }}"{% endif %}
              {% if not lead_whole %}style="object-position: {{ focus }}" {% endif %}alt="{{ wall_lead_caption ? wall_lead.alt }}" loading="lazy" decoding="async">
+        {% if wall_lead_pair %}
+          {# Two pictures in one frame (a page before and after): the second
+             lies over the first, cut at a line the slider moves
+             (initLeadPair() in js/exhibition.js, which measures the picture
+             and adds .is-comparing; until then the second shows whole and
+             the slider is not drawn). The slider is a range input the size
+             of the picture, unseen under the line and its handle, so a
+             pointer, a finger and the arrow keys all move the cut. Both
+             pictures are described where they hang on the wall below. #}
+          {% set pair_after = wall_lead_pair.after %}
+          <img class="pf-exhibit-wall-hero__img pf-exhibit-wall-hero__after" src="{{ pair_after.src }}"
+               {% if pair_after.srcset %}srcset="{{ pair_after.srcset }}" sizes="{{ pair_after.sizes }}"{% endif %}
+               {% if pair_after.width %}width="{{ pair_after.width }}" height="{{ pair_after.height }}"{% endif %}
+               alt="" loading="lazy" decoding="async">
+          <span class="pf-exhibit-wall-hero__pair" data-pf-lead-pair hidden>
+            {% if wall_lead_pair.first %}<span class="pf-exhibit-wall-hero__side" aria-hidden="true">{{ wall_lead_pair.first }}</span>{% endif %}
+            {% if wall_lead_pair.second %}<span class="pf-exhibit-wall-hero__side pf-exhibit-wall-hero__side--second" aria-hidden="true">{{ wall_lead_pair.second }}</span>{% endif %}
+            <input class="pf-exhibit-wall-hero__range" type="range" min="0" max="100" value="50"
+                   aria-label="{{ wall_lead_pair.first and wall_lead_pair.second ? 'Compare @a and @b'|t({'@a': wall_lead_pair.first, '@b': wall_lead_pair.second}) : 'Compare the two pictures'|t }}">
+            <span class="pf-exhibit-wall-hero__cut" aria-hidden="true"><span class="pf-exhibit-wall-hero__knob"><svg viewBox="0 0 16 10" focusable="false"><path d="M5 1 1 5l4 4M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </span>
+        {% endif %}
         {# In the frame, so it stays on screen with the picture. #}
         {% if wall_lead_caption %}
           {{ pf.lead_label(wall_lead, lead_label, dom_id ~ '-caption', dom_id ~ '-lead-img') }}
         {% endif %}
       </span>
     {% endset %}
-    <div class="pf-exhibit-wall-hero{{ lead_whole ? ' pf-exhibit-wall-hero--whole' }}" data-pf-wall-hero
-         {% if wall_lead_caption %}role="figure" aria-labelledby="{{ dom_id }}-caption"{% else %}aria-hidden="true"{% endif %}>
+    {# With a pair's slider the lead is not hidden: the slider is a control. #}
+    <div class="pf-exhibit-wall-hero{{ lead_whole ? ' pf-exhibit-wall-hero--whole' }}{{ wall_lead_pair ? ' pf-exhibit-wall-hero--pair' }}" data-pf-wall-hero
+         {% if wall_lead_caption %}role="figure" aria-labelledby="{{ dom_id }}-caption"{% elseif not wall_lead_pair %}aria-hidden="true"{% endif %}>
       {{ wall_img }}
       {% if wall_lead_caption %}
         <div class="visually-hidden" id="{{ dom_id }}-caption">{{ wall_lead_caption }}</div>
@@ -364,10 +387,13 @@
                          alt="{{ image.alt }}" loading="lazy" decoding="async">
                     {% if tile.images|length > 1 %}
                       {% set second = tile.images|last %}
-                      {# The proof crossfades in on hover; the entry is described by the first. #}
-                      <img class="pf-exhibit-wall__img pf-exhibit-wall__img--second" src="{{ second.src }}"
+                      {# The proof crossfades in on hover; the entry is described by the first.
+                         Two pictures in one frame (tile.split, a page before and
+                         after): the second shows on the right half, past a cut. #}
+                      <img class="pf-exhibit-wall__img pf-exhibit-wall__img--second{{ tile.split ? ' pf-exhibit-wall__img--split' }}" src="{{ second.src }}"
                            {% if second.srcset %}srcset="{{ second.srcset }}" sizes="{{ second.sizes }}"{% endif %}
                            alt="" loading="lazy" decoding="async" aria-hidden="true">
+                      {% if tile.split %}<span class="pf-exhibit-wall__cut" aria-hidden="true"></span>{% endif %}
                     {% endif %}
                   {% endif %}
                 </span>

@@ -30,7 +30,7 @@
      "type": "text",
      "title": "How to read this exhibition",
      "style": "callout",
-     "body": "<p>Each gallery shows pages before and after. Open a pair and drag the line to wipe between them, or choose Fade. The old pages are shown without their cookie notice and chat prompt, which covered part of the first screen.</p>"
+     "body": "<p>Each gallery opens on a page before and after: drag the line across the picture, or use the arrow keys, to wipe from one to the other. On the wall below, every pair shows both, the old page on the left and the new on the right. Open one to compare them full size, by Wipe or Fade. The old pages are shown without their cookie notice and chat prompt, which covered part of the first screen.</p>"
     }
    ]
   },
@@ -822,7 +822,7 @@
    "blocks": [
     {
      "type": "text",
-     "body": "<ul><li>One <strong>gallery</strong> per room. Its <strong>opening</strong> can be Cover (the lead image full screen), Full screen then pan, or Compact.</li><li><strong>Story</strong> or <strong>Wall</strong> display. On a wall, each entry's first image is a tile. An entry whose image group holds exactly two images becomes a comparison: caption them \"Before\" and \"After\" (or \"Drawing\" and \"Proof\"), as in this exhibition.</li><li><strong>Images:</strong> upload the largest file you have. The site makes 640–2560px WebP copies and never sends the original. Set a focal point for cropped leads.</li><li><strong>Alt text</strong> lives on the media item. Describe what the image shows and why it matters, not \"image of\".</li><li>An Image block with no image shows only to editors, as a reminder.</li><li>Captions that say \"plate 40\" give the wall its plate numbers and A–Z / Plate sorting.</li></ul>"
+     "body": "<ul><li>One <strong>gallery</strong> per room. Its <strong>opening</strong> can be Cover (the lead image full screen), Full screen then pan, or Compact.</li><li><strong>Story</strong> or <strong>Wall</strong> display. On a wall, each entry's first image is a tile. An image group of two becomes a comparison when the first image has an <strong>Align</strong> value: caption them \"Before\" and \"After\" (or \"Drawing\" and \"Proof\"). For two pictures the same size, such as the screenshots in this exhibition, Align is \"1 0 0 0\"; the tile then shows both, and a wall that opens on the pair has a slider on its cover. Without Align, two images are two pages.</li><li><strong>Images:</strong> upload the largest file you have. The site makes 640–2560px WebP copies and never sends the original. Set a focal point for cropped leads.</li><li><strong>Alt text</strong> lives on the media item. Describe what the image shows and why it matters, not \"image of\".</li><li>An Image block with no image shows only to editors, as a reminder.</li><li>Captions that say \"plate 40\" give the wall its plate numbers and A–Z / Plate sorting.</li></ul>"
     }
    ]
   },

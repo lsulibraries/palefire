@@ -305,6 +305,21 @@ it) when it is reversed, and say what replaced it.
 
 ## Exhibitions
 
+- **2026-12-14: two pictures in one frame are a pair, marked by Align
+  "1 0 0 0".** Two figures of an image group, the first laid over the second
+  as it is (a page before and after). The pair's wall tile shows both,
+  split down the middle, and a wall that opens on one has a slider on its
+  lead. Chosen so "A New Look for LSU Libraries" stops showing mostly old
+  screenshots: every lead and every pair's tile was its Before. The mark is
+  the existing Align field at its identity value, not a new field or a
+  size test, because since 2026-12-11 only an aligned pair is compared at
+  all (an unaligned two are pages), so the redesign pairs needed it anyway.
+  A drawing turned and scaled onto its proof is aligned but not in one
+  frame, so Audubon's tiles and leads are unchanged. Only a lead taken from
+  the gallery's first picture gets the slider, never one an editor chose.
+  The slider is a range input the size of the picture, so pointer, touch
+  and keys share one control; the names sit in the bottom corners because
+  a screenshot's top corners hold its logo and icons.
 - **2026-12-14: "A New Look for LSU Libraries" argues the dark default in
   our own terms.** Its research gallery cites Nielsen Norman Group articles
   only where they support a choice (scope starting on All, visible menus,
