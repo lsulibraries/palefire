@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-12:** Instagram Statistics report goes back to Sep 2021 for posts and shares, and May 2024 for likes and saves, from the communications team's monthly exports (`scripts/data/instagram-history.json` now keeps each old post's likes, shares, saves and comments). A month counts only when every post in it has the figure. Each figure's bars start at its own first month and step over a run without records as one `//` break, so the bars stay side by side; with more than 30 bars only the picked one is labeled. The table and side list leave out months with no records, and the note says where the older figures come from. Insights now opens with the earlier-in-2026 comparison, then the totals.
+
 - **2026-12-12:** Instagram Statistics drops its Long-term reach section for a Conclusion: the committee's librarians, fewer posts and lighter, entertaining posts came with the strongest stretch on record (a typical post 2.5x earlier in 2026, 1.9x the same weeks of 2025, 2.4x and 1.8x without the two most viewed). Its figures are as of Dec 12, 2026 and it says so; Insights keeps them current. The [instagram-reach] template, styles and InstagramStats::reach() stay in the theme, unused, for now.
 
 - **2026-12-12:** Instagram Statistics report: the note under the table says from which day each account-wide daily total is on record (views and interactions, follows), from each figure's first day, so the blank early months read as not kept rather than zero.
