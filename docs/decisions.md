@@ -243,13 +243,25 @@ it) when it is reversed, and say what replaced it.
   endings (the Reading Room, walk-in during open hours, or your own copy
   on your own device), so they are a plain list and their diamonds have no
   line between them. Listen in the LDL is gone: the director's markup
-  struck it.
+  struck it. Meet with our staff (the old C) became a Reach out line under
+  Before you visit. The Record tab reads Create (its anchor stays
+  #record), and its ways went from D, E, F back to A, B, C, since Research
+  no longer uses letters.
 - **2026-12-14: an "or" between step 3's diamonds.** No line read as
   unfinished, and a dashed line would still say "then" (and, on transit
-  maps, "not yet built"), so a small mono "or" sits where the line was. Meet with our staff (the
-  old C) became a Reach out line under Before you visit. The Record tab
-  reads Create (its anchor stays #record), and its ways went from D, E, F
-  back to A, B, C, since Research no longer uses letters.
+  maps, "not yet built"), so a small mono "or" sits where the line was.
+- **2026-12-14: Quick Start Guides become content.** One Quick Start node
+  per guide (Special Collections; Oral History Research and Create), picked
+  by the hero's or tab's Quick Start field, so editors change the words
+  without a theme release. Paths and stops are paragraphs; Find Item and
+  Request Item, used five times, are Paragraphs Library items, so one edit
+  changes every guide. Screenshots are Media with their alt text. Modular
+  page editors can edit them. Limits keep the layout: three paths, four
+  stops, short labels. The theme keeps its built-in guides as the fallback
+  while the field is empty. Rejected: a structured list in guide text, as
+  the location pages' Steps (too fragile for icons, panels and
+  screenshots); copies of the shared stops (five places to keep in step).
+  The location pages' Steps stay as they are.
 
 ## Exhibitions
 

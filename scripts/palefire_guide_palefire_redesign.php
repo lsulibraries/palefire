@@ -2428,6 +2428,12 @@ HTML),
 <li>[content] Oral History’s Before you visit now says visitors who aren’t affiliated with LSU can sign in or register as a Guest in the request system, with “request system” linking to its sign-in page in a new tab, as on Special Collections.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Quick Start Guides editors can change, step 1', <<<'HTML'
+<ul>
+<li>[staff] The Quick Start Guides on Special Collections and Oral History are becoming content that Modular page editors can change in Drupal: a new Quick Start content type holds a guide’s heading, intro, its paths of stops, the panels and screenshots behind them, and the notes and buttons under it. Find Item and Request Item, used in several guides, are shared, so one edit changes them all.</li>
+<li>[staff] A setup script makes the content type and a script copies today’s three guides into it, word for word. The pages don’t change yet: the theme still draws its own guides until the next step teaches it to read them.</li>
+</ul>
+HTML),
   $text('Mon Dec 14: Instagram Statistics ready for Special Collections', <<<'HTML'
 <ul>
 <li>[staff] The Instagram figures can now be kept for more than one account. Special Collections’ @lsuspecialcollections gets its own nightly read and its own staff page, Special Collections Instagram Statistics, kept apart from the library’s so the two never mix. It fills in once the account’s Facebook Page is shared with the library’s Meta business portfolio.</li>

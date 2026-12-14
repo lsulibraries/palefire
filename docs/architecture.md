@@ -111,6 +111,7 @@ parties. They are pulled on the server into Drupal State, or kept in the repo.
 | Instagram figures | State `palefire.instagram_stats` (lsulibraries; another of `InstagramStats::ACCOUNTS` under `palefire.instagram_stats.<handle>`, read with `handle=<handle>`) | `scripts/palefire_instagram_import.php` (seed), `palefire_instagram_pull.php` (nightly), `palefire_instagram_post_counts.php` (posts, likes and comments by month back to 2014, once) |
 | /v2/special ledger and cabinet figures | `data/special-ledger.json` | edited by hand |
 | /v2/special cabinet photos | Collection photo nodes (`field_cp_*`) | editors, in Drupal; `scripts/palefire_collection_photos_setup.php`, `_import.php`. A drawer with none uses `cabinet.photos` in the ledger file |
+| Quick Start Guides (/v2/special, /v2/oralhistory Research and Create) | Quick Start nodes (`field_qs_*`; Path, Stop, Screenshot paragraphs; shared stops in the Paragraphs Library), picked by a hero's or tab's `field_quick_start` | editors, in Drupal; `scripts/palefire_quick_start_setup.php`, `_import.php`. Until the theme reads the field, and when it is empty, `guide-request-paths.html.twig` and `landing.html.twig` draw their built-in guides |
 | Faculty fellows | `data/faculty-fellows.json` | edited by hand |
 | Interviews, search showcase | `data/mossville-interviews.json`, `data/search-showcase.json` | build scripts |
 
