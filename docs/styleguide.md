@@ -204,6 +204,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-14:** Instagram Insights figures: `.pf-igi__figures--lead` keeps a leading figure in the same grid as the rest; it takes a row of its own only from 60rem of report width, so two columns fill evenly.
 - **2026-12-12:** Instagram report: the Years list (`.pf-ig__years`) moves from the chart title to the end of the key under the chart, with a visible "Years" label, pushed right (after the hint where it shows). The posts box title's first words are their own span, "Most liked posts" for months ranked by likes.
 - **2026-12-12:** Instagram report table: rows before the pull (`tr.is-older`) hidden under `html.pf-js` until `.pf-ig__table.is-all`; a secondary Show button with words (`.pf-ig__more`, 9% plate, no line, 44px) under the table. The note's second line is `.pf-ig__note-line` (block).
 - **2026-12-12:** Instagram report figures: nine with Comments, so `.pf-ig__figures` is three across from 40rem (was four) and nine across from 84rem (was seven from 68rem); two across below 40rem.

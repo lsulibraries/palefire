@@ -61,11 +61,13 @@
     {% set totals %}
     {% if data.overall %}
       {% set o = data.overall %}
-      {# Likes, the figure people respond with, leads on a row of its own. #}
-      {% set groups = [o.rows|filter(r => r.key == 'likes'), o.rows|filter(r => r.key != 'likes')]|filter(g => g|length) %}
+      {# Likes, the figure people respond with, leads: on a row of its own
+         when the rest share one, else as one more figure in the grid. #}
+      {% set lead = o.rows|filter(r => r.key == 'likes') %}
+      {% set rest = o.rows|filter(r => r.key != 'likes') %}
+      {% set g = lead|merge(rest) %}
       <h3 class="pf-igi__row-title">{{ '@n posts vs. all @m of @year'|t({ '@n': o.count, '@m': (o.rows|first).year ? (o.rows|first).year.count : '', '@year': o.base }) }} <span>{{ 'All posts added together'|t }}</span></h3>
-      {% for g in groups %}
-      <dl class="pf-ig__figures pf-igi__figures{{ g|length == 1 ? ' pf-igi__figures--one' }}" style="--pf-igi-cols: {{ g|length }}">
+      <dl class="pf-ig__figures pf-igi__figures{{ g|length == 1 ? ' pf-igi__figures--one' }}{{ lead and rest ? ' pf-igi__figures--lead' }}" style="--pf-igi-cols: {{ lead and rest ? min(rest|length, 4) : min(g|length, 4) }}">
         {% for r in g %}
           <div class="pf-ig__figure">
             <dt>{{ r.label }}</dt>
@@ -80,7 +82,6 @@
           </div>
         {% endfor %}
       </dl>
-      {% endfor %}
     {% endif %}
     {% endset %}
 

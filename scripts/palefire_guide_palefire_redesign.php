@@ -2169,6 +2169,7 @@ HTML),
 <li>[design] By month, the Instagram chart now shows two years at a time, the last two first, with a Years list beside its title to pick earlier ones; picking a month in the table moves the chart to its years.</li>
 <li>[fix] The nightly Instagram pull had stopped after Meta asked to confirm the developer account behind it; once confirmed, it runs again and the two missed days fill in.</li>
 <li>[fix] When Link checker updates a link that has moved for good, it now saves the page as a new revision under its own account, with a note naming both links, and leaves the page’s Updated date alone. Before, the fix was credited to whoever last edited the page, even a former staff member, and old articles looked newly updated.</li>
+<li>[design] On narrower screens, the Instagram totals now read as a two-by-two grid, with Likes taking one column instead of a whole row.</li>
 <li>[design] Every bar on the Instagram Statistics Insights now names its posts, such as “40 posts since Sep 15” against “48 posts, same weeks of 2025”.</li>
 <li>[content] The Instagram Statistics Conclusion now says librarians posted to the shared account alongside the communications team.</li>
 <li>[content] The Instagram Statistics Conclusion now matches Insights: 48 posts in the same weeks of 2025, and October 2026 as the best month since reach records began.</li>

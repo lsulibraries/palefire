@@ -1413,6 +1413,14 @@ html.pf-a11y-motion .pf-ig__dock-bar {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  // The leading figure (likes, in the totals row) takes a row of its own
+  // only once the rest share one; in two columns it is one of the grid.
+  &.pf-igi__figures--lead > :first-child {
+    @container pf-ig (min-width: 60rem) {
+      grid-column: 1 / -1;
+    }
+  }
+
   .pf-ig__change + .pf-ig__change {
     margin-top: .375rem;
   }
