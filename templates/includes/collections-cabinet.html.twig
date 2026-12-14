@@ -104,11 +104,12 @@
                     {% endfor %}
                   </ul>
                 {% endif %}
-                {# The drawer's page, after the lede and the figures, so it
-                   is in reach without reading to the foot, where it is
-                   again. #}
-                <div class="pf-cabinet__actions pf-cabinet__actions--top">
-                  <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more pf-cabinet__go--top" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
+                {# The drawer's page, after the lede and the figures: its
+                   one button. A page of its own (the ledger names its
+                   link, as the Williams Center's) is on the bright slab;
+                   a guide is on the quiet plate. #}
+                <div class="pf-cabinet__actions">
+                  <a class="pf-exhibit-button pf-cabinet__go {{ c.link ? 'pf-exhibit-button--primary' : 'pf-cabinet__go--more' }} pf-cabinet__go--top" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
                   {% if c.photos %}
                     {# The drawer's photos on the exhibitions' stage
                        (js/guide-gallery.js, data-pf-gallery="exhibit"): the
@@ -278,16 +279,6 @@
                 {% endif %}
               </div>
             {% endif %}
-
-            {# The ways on, at the drawer's foot on the right, in the
-               exhibition carousels' buttons: its page (the guide, or the
-               Williams Center's own), then a search of the collection. #}
-            <div class="pf-cabinet__actions">
-              {% for more in c.more %}
-                <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more" href="{{ more.url }}">{{ more.text }}{{ arrow }}</a>
-              {% endfor %}
-              <a class="pf-exhibit-button pf-exhibit-button--primary pf-cabinet__go" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
-            </div>
           </div>
         </details>
       {% endfor %}

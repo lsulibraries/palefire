@@ -121,7 +121,10 @@ it) when it is reversed, and say what replaced it.
   stays hidden from screen readers; each open drawer's View the photos
   button is the same way in for the keyboard (2026-12-14: shown only on
   keyboard focus; with a pointer the gallery is enough, and the button
-  crowded the drawer's page button, which sits on the left). The drift holds under the
+  crowded the drawer's page button, which sits on the left; the same day
+  the foot's buttons, a search of the collection and the page again, were
+  dropped, so a drawer has one button; the Williams Center's is on the
+  primary slab, as it leads to a whole page and not a guide). The drift holds under the
   pointer, so a photo stays where it was aimed at.
 - **2026-12-11: Collections cabinet closed rows are an index beside a
   gallery (study 01b).** The filmstrip rows lacked composition and a clear

@@ -2494,6 +2494,8 @@ HTML),
   $text('Mon Dec 14: The drawers’ buttons, back on the left', <<<'HTML'
 <ul>
 <li>[design] In Yours to Explore on Special Collections, the button under an open drawer’s figures (Visit the Williams Center, or Open the guide) is back on the left, under the first figure. View the photos no longer shows beside it: click a photo in the gallery to see a drawer’s pictures large. With the keyboard, View the photos still appears when you tab past the first button.</li>
+<li>[design] The two buttons at the foot of each open drawer are gone (the search of the collection, and the page button a second time). Each drawer now has one button, under its figures.</li>
+<li>[design] Visit the Williams Center sits on a bright slab, because it leads to the Center’s own page; Open the guide on the other drawers stays quiet.</li>
 </ul>
 HTML),
 ]);
