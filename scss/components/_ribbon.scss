@@ -3,8 +3,12 @@
 // The page's own ribbon is _index-ribbon.scss, in css/index-search.css.
 //
 // Behind the title and the field, in the accent, faded out on every side and
-// gone before "Search in". While it's there the field takes a solid fill (the
-// drawer's own color under the same 7% tint), so typed words never sit over it.
+// gone before "Search in". While it's there the field is frosted glass over it
+// from 48rem, as on the page (_index-ribbon.scss) but at 70% fill rather than
+// half (the ribbon is strongest right behind it here, so typed words keep 6:1
+// or more as a ripple passes), and a solid fill (the
+// drawer's own color under the same 7% tint) on phones, where the blur costs
+// most, and for reduced transparency and high contrast.
 
 // Its title, "Combined Search" as on the page, in the reading color's title
 // color (the page titles' --pf-g-title: the accent where it reads).
@@ -49,4 +53,22 @@
 
 .pf-panel--search.offcanvas:has(> .pf-panel__ribbon) .pf-landing__field {
   background-color: color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb)));
+}
+
+@media (min-width: 48rem) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .pf-panel--search.offcanvas:has(> .pf-panel__ribbon.is-shown) .pf-landing__field {
+      background-color: color-mix(in srgb, color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb))) 70%, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+    }
+  }
+}
+
+@include pf-solid-chrome {
+  .pf-panel--search.offcanvas:has(> .pf-panel__ribbon.is-shown) .pf-landing__field {
+    background-color: color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb)));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

@@ -38,6 +38,11 @@ it) when it is reversed, and say what replaced it.
   search quickens it a little; each source's ripple shows the search filling
   in. Chosen over gathering into a cord, a progress sweep, a held breath that
   breaks, and silver turning gold.
+- **2026-12-14: the search field is frosted glass over the ribbon** (from
+  48rem), where it was opaque so typed words never sat over it. Measured,
+  the words keep 9:1 on the page at half fill; the window's field needs 70%
+  because its ribbon is strongest right behind it. Phones, reduced
+  transparency and high contrast keep the solid field.
 - **2026-12-11: closed cabinet rows hint at the drawer: the chart as the
   row's rule, and a peek on hover.** Study B (the drawer's chart pressed
   into a 12px band along the row's foot) with study D (the drawer's first

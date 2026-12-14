@@ -2461,6 +2461,11 @@ HTML),
 <li>[design] Combined Search’s ribbon now answers a search source by source: each source that comes back sends a bright ripple running along it, so you can see the results filling in. While they load it only quickens a little. The header’s search window sends one when a search is sent.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: A frosted search field', <<<'HTML'
+<ul>
+<li>[design] On Combined Search and in the header’s search window, the search field is now frosted glass on larger screens: the ribbon glows softly through it instead of stopping at its edge. Typed words stay clear while a ripple passes. On phones, and for anyone who reduces transparency or turns up contrast, the field stays solid.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

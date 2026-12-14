@@ -179,7 +179,7 @@ HTML, 'callout'),
     ['todo', 'Palefire pages in search', 'modular_page isn\'t in the search index, so Palefire pages can\'t appear in results until it\'s added and the site is reindexed.'],
     ['todo', 'Point the search forms here', 'The Special Collections hero search has moved. The header panel, other landing and 404 searches still go to /bento, and they move once the page has been tested.'],
     ['todo', 'Move Discovery and the Catalog to Alma', 'Waiting on the migration. See Alma below.'],
-    ['done', 'Ribbon behind the search', 'A slow ribbon of gold strands moves behind the title and field, on the page and in the header’s Combined Search window. While results load it quickens a little, and a ripple runs along it as each source comes back. It holds still with reduced motion.'],
+    ['done', 'Ribbon behind the search', 'A slow ribbon of gold strands moves behind the title and field, on the page and in the header’s Combined Search window. While results load it quickens a little, and a ripple runs along it as each source comes back. On larger screens the field over it is frosted glass. It holds still with reduced motion.'],
   ]),
 ]);
 
@@ -504,6 +504,11 @@ HTML),
   $text('Mon Dec 14: A ripple for each source', <<<'HTML'
 <ul>
 <li>The ribbon now shows a search filling in: each source that comes back, the first results and then each section that loads after them, sends a bright ripple running along it. While they load it quickens only a little. Chosen from six ways of answering a search that were tried side by side.</li>
+</ul>
+HTML),
+  $text('Mon Dec 14: A frosted search field', <<<'HTML'
+<ul>
+<li>On larger screens the search field is now frosted glass over the ribbon, on this page and in the header’s search window, so the strands glow softly through it. Typed words were measured while ripples passed and stay well above the contrast the guidelines ask for. Phones, reduced transparency and high contrast keep the solid field.</li>
 </ul>
 HTML),
 ]);
