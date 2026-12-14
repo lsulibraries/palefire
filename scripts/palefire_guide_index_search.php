@@ -522,6 +522,7 @@ HTML),
 <li>The four places to search move from the tabs under the field into a menu at the field’s start: a small box in mono capitals, like the Ctrl K key the field had. Opened, it lists All first and the other three under Narrow to, since each is part of All, with a line on what each covers.</li>
 <li>After a search each place shows its count: the sum of its sources, counted once the page’s own results are in, mostly from what the browser already has. Someone searching everything now sees that Special Collections has 30 results for their words without leaving the page. All and Research read alike, because Discovery’s count is most of both; that may change.</li>
 <li>The empty field says what it will search: Search everything, Search Special Collections. In Special Collections it still types examples, and puts that back when they stop.</li>
+<li>The box takes the header’s glass, and its arrow is the main menu’s small faded triangle.</li>
 <li>On a wide screen the header’s search window opens under the search icon, like the other header panels, not in the middle of the screen.</li>
 <li>The box loses its outline at rest (its darker fill marks it; the outline shows on hover and while open). In the header’s search window it sits evenly inside the shorter field and reads Special.</li>
 <li>The Special Collections and Oral History search bars get the same menu, set to their own scope; Oral History’s adds Oral histories under Special Collections. The box is a shade darker than the field, and the gold hover line runs under it as well.</li>

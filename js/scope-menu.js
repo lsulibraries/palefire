@@ -35,7 +35,7 @@
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     const path = document.createElementNS(NS, 'path');
-    path.setAttribute('d', 'M2 4.25 6 8.25l4-4');
+    path.setAttribute('d', 'M2.75 4.5h6.5L6 8z');
     svg.append(path);
     return svg;
   };

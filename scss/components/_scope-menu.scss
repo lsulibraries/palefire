@@ -24,12 +24,15 @@
   display: flex;
   flex: none;
   margin: .5rem 0 .5rem .5rem;
-  // No line at rest: a fill a shade darker than the field says it's a
-  // control of its own (the darkest ink at 16%, which darkens a dark field
-  // and a light one alike). The line comes in on hover and while it's open,
-  // as on the site's other buttons; the box keeps its place for it.
+  // No line at rest: the header's and breadcrumb bar's glass (the theme's
+  // chrome color at 90%) says it's a control of its own, a shade darker
+  // than the field on dark pages. No blur of its own: it sits on the
+  // field's frosted glass, which already blurs what's behind (a blur nested
+  // in it would only blur the field's flat fill). The line comes in on
+  // hover and while it's open, as on the site's other buttons; the box
+  // keeps its place for it.
   border: 1px solid transparent;
-  background-color: rgb(24 18 13 / .16);
+  background-color: rgba(var(--pf-g-chrome-rgb, var(--bs-body-bg-rgb)), .9);
   color: var(--pf-scope-fg);
 
   @media (prefers-reduced-motion: no-preference) {
@@ -83,20 +86,24 @@
   display: none;
 }
 
+// The main menu's caret (_header.scss .dropdown-toggle::after): a small
+// solid triangle, faded at 35%, 80% on hover and while open, turning over.
 .pf-scope__chevron {
   flex: none;
   width: .75rem;
   height: .75rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
+  opacity: .35;
 
   @media (prefers-reduced-motion: no-preference) {
     html:not(.pf-a11y-motion) & {
-      transition: transform .25s ease;
+      transition: opacity .15s ease-in-out, transform .2s ease;
     }
+  }
+
+  .pf-scope:hover &,
+  .is-open & {
+    opacity: .8;
   }
 
   .is-open & {

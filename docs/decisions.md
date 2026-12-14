@@ -31,10 +31,13 @@ it) when it is reversed, and say what replaced it.
 
 - **2026-12-14: the scope is a menu at the start of the search field**, not
   a row of tabs under it, on Combined Search and in the header's search
-  window. A plate a shade darker than the field (the darkest ink at 16%),
-  its line only on hover, open and focused (at first boxed in the hairline
-  like the Ctrl K key; with the fill, the line at rest was one layer too
-  many). Its list puts All
+  window. A plate of the header's and breadcrumb bar's glass (the chrome
+  color at 90%; at first the darkest ink at 16%), its line only on hover,
+  open and focused (at first boxed in the hairline like the Ctrl K key;
+  with the fill, the line at rest was one layer too many), and the main
+  menu's faded triangle for its arrow. No blur of its own: it sits on the
+  field's frosted glass, and a blur nested there only blurs the field's
+  flat fill. Its list puts All
   first and the other three under "Narrow to", since they are parts of All;
   each says what it covers and, after a search, how many results it has, on
   all four for now (All and Research read alike, as Discovery's count
