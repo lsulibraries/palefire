@@ -17,7 +17,9 @@
  * Hours, Accounts, Settings and Ask Us lay a blurred veil over the page
  * (initVeil); Settings lifts it while its options are pointed at. Ask Us can be
  * minimized to a button at the foot of the screen (initAskMinimize).
- * Ctrl+K (⌘K) opens Search on pages without the Index's own field.
+ * Ctrl+K (⌘K) opens Search on pages without the Index's own field. Where
+ * the page has a search field of its own in view (a landing hero's,
+ * js/search-field.js), Ctrl+K and the Search icon go to that field instead.
  *
  * Bootstrap does the opening, closing, focus trap, Escape and backdrop.
  * This file only adds:
@@ -714,6 +716,10 @@
     });
   }
 
+  // The page's own search field, if it has one in view (a landing hero's,
+  // js/search-field.js): true when it took the focus, so Search stays shut.
+  const pageSearch = () => !!(Drupal.palefireSearchField && Drupal.palefireSearchField.focusInView());
+
   function initWide() {
     initVeil();
     initAskMinimize();
@@ -723,6 +729,14 @@
     window.addEventListener('click', (event) => {
       const trigger = event.target.closest && event.target.closest('.pf-utility-nav [data-pf-panel-trigger]');
       const panel = trigger && document.getElementById(`pf-panel-${trigger.dataset.pfPanelTrigger}`);
+      // The Search icon, drawer or window: to the page's own field instead.
+      if (panel && trigger.dataset.pfPanelTrigger === 'search' && !panel.classList.contains('show')
+        && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+        && pageSearch()) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       if (!panel || !WIDE.matches || !window.bootstrap) {
         return;
       }
@@ -753,12 +767,18 @@
     document.addEventListener('focusin', (event) => outside(event.target));
 
     // Ctrl+K / ⌘K: Search, unless the page has the Index's own field
-    // (index-flair.js takes the keys there).
+    // (index-flair.js takes the keys there) or a field of its own in view
+    // (search-field.js, which may have taken them already).
     document.addEventListener('keydown', (event) => {
       if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey
         && event.key.toLowerCase() === 'k' && !document.querySelector('[data-pf-index]')) {
+        if (event.defaultPrevented) {
+          return;
+        }
         event.preventDefault();
-        openSearch();
+        if (!pageSearch()) {
+          openSearch();
+        }
       }
     });
 

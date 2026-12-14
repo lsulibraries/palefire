@@ -20,6 +20,15 @@ it) when it is reversed, and say what replaced it.
   and rejected for those three reasons. Below lg the drawers, and the panels
   opening as pages inside the menu, already fit a phone, so they stay.
 
+- **2026-12-14: a page's own search field outranks the search window while
+  it is in view.** On a landing whose hero has a search field, Ctrl+K and
+  the header's Search icon focus that field (a ring opens out from it once)
+  and the window stays shut; scrolled out of view, both open the window.
+  Turning the window off on those pages was considered and rejected: from
+  far down the page it would throw the reader back to the top and lose their
+  place. One rule for the key and the icon, so the Ctrl K hint in the field
+  is true whenever it can be seen. Before this, Ctrl+K did both at once.
+
 ## Naming and search
 
 - **2026-12-14: with words searched, they are Combined Search's title**, with

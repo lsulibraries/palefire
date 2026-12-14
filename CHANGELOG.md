@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** From lg up the header's search window opens under its icon, its right edge on the icon's, as Hours, Accounts and Settings do, in place of the middle of the screen: most people open it with the icon, and the scope menu and Search button are now things to click, so the hand is already there. It keeps its dimmed, blurred page, and Ctrl+K opens it in the same place (`placeWide` in `js/utility-panels.js`, `_utility-panels.scss`).
+
 - **2026-12-14:** Collections cabinet: the row of buttons at an open drawer's foot is gone (the search of the collection and the gold page button). The page button under the figures is the drawer's one button, so `.pf-cabinet__actions` is a single left-aligned rule again and `.pf-cabinet__actions--top` is dropped. The ledger's `more` links stay in `data/special-ledger.json`, unused. A drawer whose ledger entry names its `link` (Visit the Williams Center: a whole page, not a guide) has that button on the bright slab (`.pf-exhibit-button--primary`); Open the guide keeps the quiet plate.
 
 - **2026-12-14:** The scope menu's box loses its line at rest: its darker fill marks it, and the line comes in on hover, while it's open and focused (`_scope-menu.scss`), so it's no longer an exception to "a secondary button with words has no line". In the header's search window the box sits in the shorter field with the same room on every side and reads "Special" (the list has the full names), so the words start near the field's start. The Accounts panel drops its list's own top and bottom lines, which doubled the panel's head and foot rules (`_utility-panels.scss`).

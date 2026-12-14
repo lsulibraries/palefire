@@ -2518,6 +2518,11 @@ HTML),
 <li>[accessibility] The reveal never delays a tap or a key, and it does not play for readers who ask for reduced motion.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Ctrl+K goes to the search box you can see', <<<'HTML'
+<ul>
+<li>[fix] On Special Collections and other pages with a search box of their own, pressing Ctrl+K (⌘K on a Mac) or clicking the magnifying glass in the header now puts the cursor in that box, with a brief gold ring around it, instead of opening a second search window on top of it. Once the box has scrolled out of view, both open the search window as before, so readers keep their place on the page.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

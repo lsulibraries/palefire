@@ -6,9 +6,13 @@
  *   whose examples it takes from data/search-showcase.json), fetched once
  *   the page is idle. It stops while the field is focused or has words, and
  *   with reduced motion the field keeps its own placeholder.
- * - Ctrl+K (⌘K on a Mac) goes to the field ([data-pf-search-key]) from
- *   anywhere on the page, its words chosen to type over, with a key hint at
- *   the field's end for a mouse on a wide screen (_landing-features.scss).
+ * - Ctrl+K (⌘K on a Mac) goes to the field ([data-pf-search-key]) while it
+ *   is in view, its words chosen to type over, with a key hint at the
+ *   field's end for a mouse on a wide screen (_landing-features.scss). So
+ *   does the header's Search icon (js/utility-panels.js, through
+ *   Drupal.palefireSearchField.focusInView()). A ring opens out from the
+ *   field once, so the eye finds it. Scrolled out of view, both open the
+ *   header's Search instead, where the reader is.
  *   Not while a drawer or dialog is open, and not on Combined Search, which
  *   has its own.
  */
@@ -105,19 +109,57 @@
     fields.push(input);
   };
 
-  const onKey = (event) => {
-    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') {
-      return;
+  // In view: the point at the field's middle is the field's, so not off
+  // screen and not under the header, a drawer or a dialog.
+  const inView = (input) => {
+    const box = input.closest('.pf-landing__field') || input;
+    const rect = input.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    if (!rect.width || y < 0 || y > window.innerHeight || x < 0 || x > window.innerWidth) {
+      return false;
     }
+    const top = document.elementFromPoint(x, y);
+    return !!top && box.contains(top);
+  };
+
+  // To the page's own field if it is in view: true when it took the focus.
+  const focusInView = () => {
     // Combined Search's own (index-flair.js), or a drawer or dialog open.
     if (document.querySelector('[data-pf-index], dialog[open], .offcanvas.show, [aria-modal="true"]:not([hidden])')) {
+      return false;
+    }
+    const input = fields.find((field) => field.isConnected && !field.disabled && field.offsetParent !== null && inView(field));
+    if (!input) {
+      return false;
+    }
+    input.focus({ preventScroll: true });
+    input.select();
+    const box = input.closest('.pf-landing__field');
+    // The ring: an outline in the accent that opens out and fades. Animated
+    // here, not by a class, so it lies over the field's entrance animation
+    // (_entrance.scss) instead of replacing it. Not with reduced motion:
+    // the focus frame says it.
+    if (box && box.animate && !still()) {
+      const ring = 'var(--pf-landing-accent, var(--pf-toc-accent, currentColor))';
+      box.animate([
+        { outline: `2px solid ${ring}`, outlineOffset: '0' },
+        { outline: '2px solid transparent', outlineOffset: '.75rem' },
+      ], { duration: 700, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+    }
+    return true;
+  };
+
+  Drupal.palefireSearchField = { focusInView };
+
+  // The header's own listener (js/utility-panels.js) may have run first and
+  // sent the keys here already.
+  const onKey = (event) => {
+    if (event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') {
       return;
     }
-    const input = fields.find((field) => field.isConnected && !field.disabled && field.offsetParent !== null);
-    if (input) {
+    if (focusInView()) {
       event.preventDefault();
-      input.focus();
-      input.select();
     }
   };
 
