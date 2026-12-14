@@ -3,41 +3,56 @@
 /**
  * @file
  * Exhibition page: "A New Look for LSU Libraries", the redesign of
- * lib.lsu.edu shown before and after, as an unpublished Modular page in
- * exhibition mode. Run palefire_exhibit_setup.php first.
+ * lib.lsu.edu shown before and after, as a Modular page in exhibition mode.
+ * Run palefire_exhibit_setup.php first.
+ *
+ * A dry run unless apply=1. The first run creates the page, UNPUBLISHED.
+ * A later run updates the same page in place (same node, address and
+ * published state): its galleries are rebuilt from the data, and each
+ * screenshot whose file has changed is replaced.
  *
  * Two editions from the same data (data/redesign.json):
- * - public: the title page and the five public galleries.
+ * - public: the title page and the public galleries.
  * - staff: the same, then the galleries marked "staff" (building guides and
  *   exhibitions, standards, deployment), under its own title. Restrict who
  *   can view it in the Drupal UI.
  * Both editions share the screenshots' media items, so build both from the
  * same folder.
  *
- * Copy the "Redesign screenshots" folder (20 PNGs) to the server first, then:
+ * Copy the "Redesign screenshots" folder to the server first
+ * (docs/redesign-screenshots.md says how the PNGs are made), then:
  *
  *   drush php:script themes/custom/palefire/scripts/palefire_exhibit_redesign.php -- images=/tmp/redesign-shots path=/v2/exhibitions/redesign
- *   drush php:script themes/custom/palefire/scripts/palefire_exhibit_redesign.php -- images=/tmp/redesign-shots edition=staff path=/v2/exhibitions/redesign-staff
+ *   drush php:script themes/custom/palefire/scripts/palefire_exhibit_redesign.php -- images=/tmp/redesign-shots path=/v2/exhibitions/redesign apply=1
+ *   drush php:script themes/custom/palefire/scripts/palefire_exhibit_redesign.php -- images=/tmp/redesign-shots edition=staff path=/v2/exhibitions/redesign-staff apply=1
  *   drush cr
  *
- * Optional arguments after "--":
+ * Arguments after "--":
  *   images=<folder>         Required. The "Redesign screenshots" folder.
+ *   apply=1                 Write. Without it, only says what would change.
  *   edition=public|staff    Which page to build (default: public).
  *   format=<text format>    Text format for the text (default: WYSIWYG).
- *   path=<alias>            URL alias.
+ *   path=<alias>            URL alias, used when the page is created.
+ *   credit=1                On an update, also replace the credit line.
+ *   nid=<id>                The page to update, when its title was changed
+ *                           in Drupal (it is found by title otherwise).
  *
- * Galleries 2-4 are walls: each entry is an image group of two figures
- * captioned "Before" and "After", so its tile opens the Wipe / Fade
- * comparison. Screenshots are first screens at 1440 x 900 and 375 x 812 (at
- * 2x), captured 23 October 2026; the old AVES and Occult Science pages are
- * the Wayback Machine's copies of 13 March 2026. Alt text is in the data.
+ * An update replaces every gallery with the data's, so text changed in
+ * Drupal inside a gallery is lost: change it in data/redesign.json. The
+ * title, address and published state are never touched, and the credit
+ * line is kept unless credit=1 (editors fill in its names in Drupal).
  *
- * Images: each PNG is imported once as an Image media item (named
- * "Redesign: <file name>", reused on a re-run and by the other edition)
- * under public://exhibitions/redesign. Missing files are listed at the end.
+ * Walls: an entry whose image group holds two figures (captioned "Before"
+ * and "After", or "Twilight" and "Cream") opens the Wipe / Fade comparison;
+ * one figure opens as a picture. Screenshots are first screens at
+ * 1440 x 900 and 375 x 812 (at 2x); each caption gives its date. Alt text
+ * is in the data.
  *
- * Creates one Modular page, UNPUBLISHED. It stops if a Modular page with
- * the same title exists.
+ * Images: each PNG is an Image media item named "Redesign: <file name>"
+ * under public://exhibitions/redesign, shared by both editions. A run
+ * imports the new ones, replaces the file of any whose PNG has changed and
+ * brings the alt text up to date. A PNG missing from the folder keeps the
+ * picture already on the site. Missing files are listed at the end.
  */
 
 declare(strict_types=1);
@@ -75,6 +90,9 @@ if (!in_array($edition, ['public', 'staff'], TRUE)) {
 }
 $staff = $edition === 'staff';
 
+$apply = ($args['apply'] ?? '') === '1';
+$replace_credit = ($args['credit'] ?? '') === '1';
+
 $images_dir = rtrim($args['images'] ?? '', '/\\');
 if ($images_dir === '' || !is_dir($images_dir)) {
   throw new \RuntimeException('Pass images=<folder>: the "Redesign screenshots" folder copied to the server.');
@@ -93,8 +111,14 @@ $found = \Drupal::entityQuery('node')->accessCheck(FALSE)
   ->condition('type', 'modular_page')
   ->condition('title', $title)
   ->range(0, 1)->execute();
-if ($found) {
-  throw new \RuntimeException("A page titled '$title' already exists (node " . reset($found) . '). Delete it first to rebuild it.');
+$existing_nid = $found ? (int) reset($found) : NULL;
+// nid=<id> names the page when its title was changed in Drupal.
+if (!empty($args['nid'])) {
+  $existing_nid = (int) $args['nid'];
+  $named = Node::load($existing_nid);
+  if (!$named || $named->bundle() !== 'modular_page') {
+    throw new \RuntimeException("node/$existing_nid is not a Modular page.");
+  }
 }
 
 // Text uses the WYSIWYG format, never full_html.
@@ -109,7 +133,7 @@ foreach ($format === NULL ? $formats : [] as $id => $candidate) {
 if ($format === NULL || !isset($formats[$format])) {
   throw new \RuntimeException('No WYSIWYG text format found. Pass format=<machine name>.');
 }
-echo "Edition: $edition. Text format: $format" . PHP_EOL;
+echo ($apply ? '' : '[dry run] ') . "Edition: $edition. Text format: $format. " . ($existing_nid ? "Updating node/$existing_nid." : 'Creating the page.') . PHP_EOL;
 
 // The Image media type and its source field.
 $media_type = NULL;
@@ -131,46 +155,78 @@ $html = fn (string $markup) => ['value' => trim($markup), 'format' => $format];
 /** @var \Drupal\Core\File\FileSystemInterface $fs */
 $fs = \Drupal::service('file_system');
 $destination = 'public://exhibitions/redesign';
-$fs->prepareDirectory($destination, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+if ($apply) {
+  $fs->prepareDirectory($destination, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+}
 $media_ids = [];
 
-// One media item per file, reused when it exists ("Redesign: <file>").
-$media = function (?string $relative) use (&$media_ids, $images_dir, $fs, $destination, $media_type, $source_field, $data, &$skipped): ?int {
-  if (!$relative) {
-    return NULL;
-  }
-  if (isset($media_ids[$relative])) {
-    return $media_ids[$relative];
-  }
-  $name = 'Redesign: ' . pathinfo($relative, PATHINFO_FILENAME);
-  $existing = \Drupal::entityQuery('media')->accessCheck(FALSE)
-    ->condition('bundle', $media_type->id())->condition('name', $name)->range(0, 1)->execute();
-  if ($existing) {
-    return $media_ids[$relative] = (int) reset($existing);
-  }
-  $path = $images_dir . '/' . $relative;
-  if (!is_file($path)) {
-    $skipped[] = "Image not found: $path";
-    return $media_ids[$relative] = NULL;
-  }
+// What a run did (or would do) to the screenshots.
+$stats = ['import' => [], 'replace' => [], 'alt' => [], 'same' => 0];
+
+// Copies a PNG into the files folder; the media item's image field value.
+$import = function (string $relative, string $path, string $alt) use ($fs, $destination): array {
   $safe = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower(pathinfo($relative, PATHINFO_FILENAME))), '-') . '.' . strtolower(pathinfo($relative, PATHINFO_EXTENSION));
   $uri = $fs->copy($path, "$destination/$safe", FileExists::Rename);
   $file = File::create(['uri' => $uri, 'status' => 1]);
   $file->save();
   [$width, $height] = getimagesize($path) ?: [NULL, NULL];
+  return ['target_id' => $file->id(), 'alt' => $alt, 'width' => $width, 'height' => $height];
+};
+
+// One media item per file ("Redesign: <file>"), shared by both editions:
+// imported when new, its file replaced when the PNG has changed, its alt
+// text brought up to date. Returns the media id, 0 for one a dry run would
+// import, NULL when there is no picture.
+$media = function (?string $relative) use (&$media_ids, &$stats, $apply, $import, $images_dir, $media_type, $source_field, $data, &$skipped): ?int {
+  if (!$relative) {
+    return NULL;
+  }
+  if (array_key_exists($relative, $media_ids)) {
+    return $media_ids[$relative];
+  }
+  $name = 'Redesign: ' . pathinfo($relative, PATHINFO_FILENAME);
+  $path = $images_dir . '/' . $relative;
+  $alt = (string) ($data['alt'][$relative] ?? '');
+  $existing = \Drupal::entityQuery('media')->accessCheck(FALSE)
+    ->condition('bundle', $media_type->id())->condition('name', $name)->range(0, 1)->execute();
+  $item = $existing ? Media::load(reset($existing)) : NULL;
+
+  if (!is_file($path)) {
+    $skipped[] = "Image not found: $path" . ($item ? ' (the picture already on the site is kept).' : '');
+    return $media_ids[$relative] = $item ? (int) $item->id() : NULL;
+  }
+
+  if ($item) {
+    $current = $item->get($source_field)->entity;
+    $uri = $current ? $current->getFileUri() : '';
+    $same_file = $uri !== '' && is_file($uri) && hash_file('sha1', $uri) === hash_file('sha1', $path);
+    $same_alt = (string) $item->get($source_field)->alt === $alt;
+    if ($same_file && $same_alt) {
+      $stats['same']++;
+      return $media_ids[$relative] = (int) $item->id();
+    }
+    $stats[$same_file ? 'alt' : 'replace'][] = $relative;
+    if ($apply) {
+      $value = $same_file
+        ? ['alt' => $alt] + $item->get($source_field)->first()->getValue()
+        : $import($relative, $path, $alt);
+      $item->set($source_field, $value);
+      $item->save();
+    }
+    return $media_ids[$relative] = (int) $item->id();
+  }
+
+  $stats['import'][] = $relative;
+  if (!$apply) {
+    return $media_ids[$relative] = 0;
+  }
   $item = Media::create([
     'bundle' => $media_type->id(),
     'name' => $name,
     'status' => 1,
-    $source_field => [
-      'target_id' => $file->id(),
-      'alt' => $data['alt'][$relative] ?? '',
-      'width' => $width,
-      'height' => $height,
-    ],
+    $source_field => $import($relative, $path, $alt),
   ]);
   $item->save();
-  echo "Imported $relative" . PHP_EOL;
   return $media_ids[$relative] = (int) $item->id();
 };
 
@@ -181,7 +237,7 @@ $keep = fn (array $values) => array_filter($values, fn ($v) => $v !== NULL && $v
 
 $figure = function (array $b, string $layout) use ($media, $ref, $keep, $html, &$skipped): Paragraph {
   $id = $media($b['image'] ?? NULL);
-  if (!$id) {
+  if ($id === NULL) {
     $skipped[] = 'No image for "' . $b['source'] . '": the figure keeps its caption; add the image in the editor.';
   }
   return Paragraph::create($keep([
@@ -236,7 +292,7 @@ foreach ($pages as $page) {
     'field_exhibit_display' => $has_display ? ($page['display'] ?? 'story') : NULL,
     'field_guide_blocks' => array_values(array_filter(array_map($block, $page['blocks']))),
   ]));
-  echo 'Built gallery: ' . $page['title'] . PHP_EOL;
+  echo ($apply ? 'Built' : 'Would build') . ' gallery: ' . $page['title'] . PHP_EOL;
 }
 
 // The page. ------------------------------------------------------------------
@@ -264,14 +320,62 @@ if (!empty($args['path'])) {
   $values['path'] = ['alias' => '/' . ltrim($args['path'], '/')];
 }
 
-$node = Node::create(array_filter($values, fn ($v) => $v !== NULL));
-$node->setRevisionLogMessage("Exhibition: the redesign of lib.lsu.edu, before and after, $edition edition (palefire_exhibit_redesign.php).");
-$node->save();
+// What happened to the screenshots.
+$verb = $apply ? '' : 'would be ';
+echo count($stats['import']) . " screenshots {$verb}imported, " . count($stats['replace']) . " {$verb}replaced, " . count($stats['alt']) . " {$verb}given new alt text, {$stats['same']} unchanged." . PHP_EOL;
+foreach (['import' => 'New', 'replace' => 'Replaced', 'alt' => 'Alt text'] as $key => $label) {
+  if ($stats[$key]) {
+    echo "  $label: " . implode(', ', $stats[$key]) . PHP_EOL;
+  }
+}
 
-echo "Created unpublished $edition exhibition page: node/" . $node->id() . ' (' . $node->toUrl('canonical', ['absolute' => TRUE])->toString() . ')' . PHP_EOL;
+$log = "Exhibition: the redesign of lib.lsu.edu, before and after, $edition edition (palefire_exhibit_redesign.php).";
+$node = $existing_nid ? Node::load($existing_nid) : NULL;
+
+if ($node) {
+  // The page exists: its galleries, intro, subtitle, cover and year follow
+  // the data. Title, address and published state stay as they are.
+  unset($values['type'], $values['title'], $values['status'], $values['path']);
+  if (!$replace_credit) {
+    unset($values['field_exhibit_credit']);
+  }
+  $had = $node->hasField('field_scroll_section') ? $node->get('field_scroll_section')->count() : 0;
+  echo "node/$existing_nid (" . ($node->isPublished() ? 'published' : 'unpublished') . ', last changed ' . date('Y-m-d H:i', (int) $node->getChangedTime()) . "): its $had galleries " . ($apply ? 'are' : 'would be') . ' replaced by ' . count($sections) . '. Text changed in Drupal inside a gallery is not kept.' . PHP_EOL;
+  echo ($replace_credit ? 'The credit line is replaced (credit=1).' : 'The credit line on the page is kept (credit=1 replaces it).') . PHP_EOL;
+  if ($apply) {
+    foreach ($values as $name => $value) {
+      if ($value !== NULL) {
+        $node->set($name, $value);
+      }
+    }
+    $node->setNewRevision(TRUE);
+    $node->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+    $node->setRevisionLogMessage($log . ' Updated in place.');
+    $node->save();
+    echo "Updated $edition exhibition page: node/" . $node->id() . ' (' . $node->toUrl('canonical', ['absolute' => TRUE])->toString() . ')' . PHP_EOL;
+  }
+}
+elseif ($apply) {
+  $node = Node::create(array_filter($values, fn ($v) => $v !== NULL));
+  $node->setRevisionLogMessage($log);
+  $node->save();
+  echo "Created unpublished $edition exhibition page: node/" . $node->id() . ' (' . $node->toUrl('canonical', ['absolute' => TRUE])->toString() . ')' . PHP_EOL;
+}
+else {
+  echo "An unpublished $edition page titled “{$title}” would be created" . (!empty($args['path']) ? ' at /' . ltrim($args['path'], '/') : '') . '.' . PHP_EOL;
+}
+
 foreach (array_unique($skipped) as $line) {
   echo 'Skipped: ' . $line . PHP_EOL;
 }
-echo $staff
-  ? 'Restrict who can view it, review it, then publish. Run: drush cr' . PHP_EOL
-  : 'Review it, then publish. Run: drush cr' . PHP_EOL;
+if (!$apply) {
+  echo 'Dry run: nothing was changed. Add apply=1 to write.' . PHP_EOL;
+}
+elseif ($existing_nid) {
+  echo 'Run: drush cr' . PHP_EOL;
+}
+else {
+  echo $staff
+    ? 'Restrict who can view it, review it, then publish. Run: drush cr' . PHP_EOL
+    : 'Review it, then publish. Run: drush cr' . PHP_EOL;
+}

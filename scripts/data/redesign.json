@@ -2,13 +2,13 @@
  "title": "A New Look for LSU Libraries",
  "subtitle": "The redesign of lib.lsu.edu, before and after",
  "credit": "<p>Designed and built by LSU Libraries, 2026. [Editor: names and departments]</p>",
- "intro": "<p>A library website is a reading room you can enter from anywhere. Over 2026 we rebuilt ours around three ideas: say less and show more, put the next step within reach, and let every reader set the page to suit them. Choose a gallery to see the pages side by side.</p>",
+ "intro": "<p>A library website is a reading room you can enter from anywhere. Over 2026 we rebuilt ours as a calm place for long research sessions: dark by default, quiet in its motion, and built around the next thing a reader needs to do. Choose a gallery to see the pages side by side.</p>",
  "cover": "special-after-desktop.png",
  "year": 2026,
  "staff": {
   "title": "A New Look for LSU Libraries: Staff Edition",
   "subtitle": "The redesign of lib.lsu.edu, before and after, with notes for editors",
-  "intro": "<p>A library website is a reading room you can enter from anywhere. Over 2026 we rebuilt ours around three ideas: say less and show more, put the next step within reach, and let every reader set the page to suit them. This edition adds four galleries for staff: how to build a guide and an exhibition, the standards behind the design, and how changes reach the site.</p>"
+  "intro": "<p>A library website is a reading room you can enter from anywhere. Over 2026 we rebuilt ours as a calm place for long research sessions: dark by default, quiet in its motion, and built around the next thing a reader needs to do. This edition adds four galleries for staff: how to build a guide and an exhibition, the standards behind the design, and how changes reach the site.</p>"
  },
  "pages": [
   {
@@ -19,18 +19,214 @@
     {
      "type": "text",
      "title": "Why we changed it",
-     "body": "<p>The old site grew over fifteen years across several systems. Research guides lived in LibGuides, exhibitions on a separate blog, and each had its own menus, colors and type. Readers had to learn three websites to use one library.</p>"
+     "body": "<p>The old site grew over fifteen years across several systems. Its design, called Origami, covered the main pages. Research guides lived in LibGuides and each online exhibition was a site of its own, with its own menus, colors and type. Readers had to learn several websites to use one library.</p><p>The new design is called Palefire. It is being built in the open, section by section, beside the old pages, and every page shown here as \"After\" is live.</p>"
     },
     {
      "type": "text",
      "title": "What's different",
-     "body": "<ul><li><strong>One design.</strong> Guides, exhibitions and Special Collections now share one typeface, one grid and one set of controls.</li><li><strong>The next step first.</strong> Today's hours, the search box and the way to request material come before the history and the policies.</li><li><strong>Readable everywhere.</strong> Every page is built for the phone first and checked against WCAG 2.2 AA, the international accessibility standard.</li><li><strong>Quieter motion.</strong> Movement is slow and purposeful, and it stops completely when you ask your device or the site to reduce motion.</li></ul>"
+     "body": "<ul><li><strong>A calm place to read.</strong> The page is dark by default, in soft grays and pale gold, for hours at a desk or a research station. Twelve other reading colors are one click away.</li><li><strong>The next step first.</strong> Whether the building is open, the search, and how to request material come before the history and the policies.</li><li><strong>One search.</strong> Combined Search looks in the catalog, articles, guides, finding aids, oral histories and the website at once.</li><li><strong>One design for every exhibition.</strong> All 25 online exhibitions share one way of looking closely at a picture, reading its label and moving to the next.</li><li><strong>Readable everywhere.</strong> Every page is built for the phone first and checked against WCAG 2.2 AA, the international accessibility standard.</li><li><strong>Quieter motion.</strong> Movement is slow and purposeful, and it stops completely when you ask your device or the site to reduce motion.</li></ul>"
     },
     {
      "type": "text",
      "title": "How to read this exhibition",
      "style": "callout",
-     "body": "<p>Each gallery shows a page before and after. Open a pair and drag the line to wipe between them, or choose Fade.</p>"
+     "body": "<p>Each gallery shows pages before and after. Open a pair and drag the line to wipe between them, or choose Fade. The old pages are shown without their cookie notice and chat prompt, which covered part of the first screen.</p>"
+    }
+   ]
+  },
+  {
+   "title": "A Calm Place to Read",
+   "anchor": "calm-place",
+   "display": "wall",
+   "blocks": [
+    {
+     "type": "text",
+     "body": "<p>Most visits to a library website are short. Research is not. People sit with finding aids, transcripts and long guides for hours, in the reading room, at the public research stations and late at night. The new site is designed for that reader first.</p><p>It opens in <strong>Twilight</strong>: soft gray text on a deep ground, with pale gold headings. No page pairs pure black with pure white, so there is no white-screen glare in a dim room, and text still clears the 4.5:1 contrast standard with room to spare. Color is kept for meaning: gold marks the heading, the link and the one main action.</p><p>Dark is the default, never a requirement. Some readers find light text on dark harder to read, so Settings offers twelve reading colors, light and dark, plus high contrast. A choice is saved on your device and follows you across the site.</p>"
+    },
+    {
+     "type": "entry",
+     "title": "The same guide in Twilight and in Cream",
+     "anchor": "calm-place-colors",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>lib.lsu.edu/v2/special/guides/special-collections in the default reading color and in Cream, one of the twelve. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "colors-twilight-desktop.png",
+         "caption": "Twilight",
+         "source": "The same guide in Twilight and in Cream, twilight"
+        },
+        {
+         "image": "colors-cream-desktop.png",
+         "caption": "Cream",
+         "source": "The same guide in Twilight and in Cream, cream"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "Settings, open over the page",
+     "anchor": "calm-place-settings",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Settings opens under the gear without dimming the page, so a color can be judged on the page as it changes. Captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "settings-after-desktop.png",
+         "caption": "Settings",
+         "source": "Settings, open over the page"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Header",
+   "anchor": "header",
+   "display": "wall",
+   "blocks": [
+    {
+     "type": "text",
+     "body": "<p>The old header was two layers: a menu bar, and under it a search panel with six tabs that covered the top of every page. The new header is one slim bar. The four menus keep their names (Help With, Visit, Libraries &amp; Collections, About), so nobody has to relearn where things are, and they stay in view on a desktop instead of behind a menu button.</p><p>Five tools sit at the right: Search, Hours, Ask Us, Accounts and Settings. On a wide screen each opens where its job fits. Search is a window in the middle of the screen. Hours and Accounts drop down under their icons. Ask Us docks at the side and leaves the page usable, because a chat lasts minutes. On a phone the menu fills the screen, says what each section holds, and puts the search and the same tools within reach of a thumb.</p>"
+    },
+    {
+     "type": "entry",
+     "title": "The Help With menu, desktop",
+     "anchor": "header-desktop",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: lib.lsu.edu. After: lib.lsu.edu/v2/special. Both captured 14 December 2026 at 1440 × 900 with the Help With menu open.</p>",
+       "figures": [
+        {
+         "image": "header-before-desktop.png",
+         "caption": "Before",
+         "source": "The Help With menu, desktop, before"
+        },
+        {
+         "image": "header-after-desktop.png",
+         "caption": "After",
+         "source": "The Help With menu, desktop, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "The menu on a phone",
+     "anchor": "header-phone",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: lib.lsu.edu. After: lib.lsu.edu/v2/special. Both captured 14 December 2026 at 375 × 812 with the menu open.</p>",
+       "figures": [
+        {
+         "image": "menu-before-phone.png",
+         "caption": "Before",
+         "source": "The menu on a phone, before"
+        },
+        {
+         "image": "menu-after-phone.png",
+         "caption": "After",
+         "source": "The menu on a phone, after"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Search",
+   "anchor": "search",
+   "display": "wall",
+   "blocks": [
+    {
+     "type": "text",
+     "body": "<p>The old search panel had six tabs, and each sent you to a different website: the article database, the catalog, the database list, the journal finder. You had to know which system held what you wanted before you typed. Searching the website itself returned a grid of page cards.</p><p><strong>Combined Search</strong> is one field and one results page. It searches the catalog, articles, databases, research guides, finding aids, oral histories, the scholarly repository and the website together, and shows each source in its own section with its count. A menu at the start of the field says where you are searching. It starts on All, and you can narrow to Research, Special Collections or the Website. Press Ctrl+K (⌘K on a Mac) on any page to open it.</p><p>Under the results the page asks whether you found what you needed, and the answers go to the people who maintain the search.</p>"
+    },
+    {
+     "type": "entry",
+     "title": "The search panel and the search window",
+     "anchor": "search-window",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: the six-tab panel on lib.lsu.edu. After: the search window on lib.lsu.edu/v2/special. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "searchwin-before-desktop.png",
+         "caption": "Before",
+         "source": "The search panel and the search window, before"
+        },
+        {
+         "image": "searchwin-after-desktop.png",
+         "caption": "After",
+         "source": "The search panel and the search window, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "Searching for \"audubon\", desktop",
+     "anchor": "search-results-desktop",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: the website search on lib.lsu.edu. After: lib.lsu.edu/v2/search. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "search-before-desktop.png",
+         "caption": "Before",
+         "source": "Searching for \"audubon\", desktop, before"
+        },
+        {
+         "image": "search-after-desktop.png",
+         "caption": "After",
+         "source": "Searching for \"audubon\", desktop, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "Searching for \"audubon\", phone",
+     "anchor": "search-results-phone",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: the website search on lib.lsu.edu. After: lib.lsu.edu/v2/search. Both captured 14 December 2026 at 375 × 812.</p>",
+       "figures": [
+        {
+         "image": "search-before-phone.png",
+         "caption": "Before",
+         "source": "Searching for \"audubon\", phone, before"
+        },
+        {
+         "image": "search-after-phone.png",
+         "caption": "After",
+         "source": "Searching for \"audubon\", phone, after"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -41,7 +237,7 @@
    "blocks": [
     {
      "type": "text",
-     "body": "<p>The Special Collections home page used to open with the library-wide search panel, a carousel and a purple wash over Hill Memorial Library. Hours appeared in the header, but the way in was a list of links. The new page opens on Hill itself. It says whether the building is open right now, shows the week's hours, and puts a search of the collections, along with the request sign-in, on the first screen. Below it, a Quick Start Guide walks through requesting material step by step.</p>"
+     "body": "<p>The Special Collections home page used to open with the library-wide search panel and a purple wash over Hill Memorial Library. Hours appeared in the header, but the way in was a row of links.</p><p>The new page opens on Hill itself. It says whether the building is open right now, puts a search of the collections and the request sign-in on the first screen, and lists the next events under them. A drawing of the building beside it shows where Hill stands on campus. Further down, the collections are a cabinet: one drawer for each, with what it holds and how much, in numbers.</p>"
     },
     {
      "type": "entry",
@@ -51,17 +247,17 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/special. After: lib.lsu.edu/v2/special. Both captured 23 October 2026 at 1440 × 900.</p>",
+       "caption": "<p>Before: lib.lsu.edu/special. After: lib.lsu.edu/v2/special. Both captured 14 December 2026 at 1440 × 900.</p>",
        "figures": [
         {
          "image": "special-before-desktop.png",
          "caption": "Before",
-         "source": "Special Collections, desktop, before"
+         "source": "Home page, desktop, before"
         },
         {
          "image": "special-after-desktop.png",
          "caption": "After",
-         "source": "Special Collections, desktop, after"
+         "source": "Home page, desktop, after"
         }
        ]
       }
@@ -75,17 +271,109 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/special. After: lib.lsu.edu/v2/special. Both captured 23 October 2026 at 375 × 812.</p>",
+       "caption": "<p>Before: lib.lsu.edu/special. After: lib.lsu.edu/v2/special. Both captured 14 December 2026 at 375 × 812.</p>",
        "figures": [
         {
          "image": "special-before-phone.png",
          "caption": "Before",
-         "source": "Special Collections, phone, before"
+         "source": "Home page, phone, before"
         },
         {
          "image": "special-after-phone.png",
          "caption": "After",
-         "source": "Special Collections, phone, after"
+         "source": "Home page, phone, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "Yours to Explore: the collections cabinet",
+     "anchor": "special-collections-cabinet",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>lib.lsu.edu/v2/special, further down the page. Captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "collections-after-desktop.png",
+         "caption": "After",
+         "source": "Yours to Explore: the collections cabinet"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quick Start Guide",
+   "anchor": "quick-start",
+   "display": "wall",
+   "blocks": [
+    {
+     "type": "text",
+     "body": "<p>A first visit to Special Collections raises practical questions. Can I just walk in? Do I need to belong to LSU? How do I get a box out of the stacks? The old page answered them across several pages of policy.</p><p>The <strong>Quick Start Guide</strong> answers them where you land, and it starts with what you can do right now. On Special Collections it offers three ways to begin, each a short path of steps: <strong>A</strong>, see it in person; <strong>B</strong>, get a digital copy; <strong>C</strong>, ask an expert for help. Every step names the button to press and where to find it. Beside the paths, Before you visit clears up the common worries in a few lines: you don't need to be affiliated with LSU, and appointments aren't required.</p><p>Tabs over the guide (Research, Study, Ask us) switch between the reasons people come. Oral History has its own guide in the same form, three numbered steps from finding an interview to listening to it. The full guide is one link away for anyone who wants the detail.</p>"
+    },
+    {
+     "type": "entry",
+     "title": "Where to start, desktop",
+     "anchor": "quick-start-desktop",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: the links on lib.lsu.edu/special. After: the Quick Start Guide on lib.lsu.edu/v2/special. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "special-before-desktop.png",
+         "caption": "Before",
+         "source": "Where to start, desktop, before"
+        },
+        {
+         "image": "quickstart-after-desktop.png",
+         "caption": "After",
+         "source": "Where to start, desktop, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "The Quick Start Guide on a phone",
+     "anchor": "quick-start-phone",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>lib.lsu.edu/v2/special. Captured 14 December 2026 at 375 × 812.</p>",
+       "figures": [
+        {
+         "image": "quickstart-after-phone.png",
+         "caption": "After",
+         "source": "The Quick Start Guide on a phone"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "Oral History's Quick Start Guide",
+     "anchor": "quick-start-oral-history",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>lib.lsu.edu/v2/oralhistory. Captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "quickstart-oralhistory-desktop.png",
+         "caption": "After",
+         "source": "Oral History's Quick Start Guide"
         }
        ]
       }
@@ -110,7 +398,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: guides.lib.lsu.edu/Systematic_Reviews (LibGuides). After: lib.lsu.edu/v2/guides/systematic-reviews. Both captured 23 October 2026 at 1440 × 900.</p>",
+       "caption": "<p>Before: guides.lib.lsu.edu/Systematic_Reviews (LibGuides), 23 October 2026. After: lib.lsu.edu/v2/guides/systematic-reviews, 14 December 2026. Both at 1440 × 900.</p>",
        "figures": [
         {
          "image": "guide-sr-before-desktop.png",
@@ -134,7 +422,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: guides.lib.lsu.edu/Systematic_Reviews (LibGuides). After: lib.lsu.edu/v2/guides/systematic-reviews. Both captured 23 October 2026 at 375 × 812.</p>",
+       "caption": "<p>Before: guides.lib.lsu.edu/Systematic_Reviews (LibGuides), 23 October 2026. After: lib.lsu.edu/v2/guides/systematic-reviews, 14 December 2026. Both at 375 × 812.</p>",
        "figures": [
         {
          "image": "guide-sr-before-phone.png",
@@ -159,7 +447,55 @@
    "blocks": [
     {
      "type": "text",
-     "body": "<p>Online exhibitions used to be separate sites, each with its own header and its own way of moving between pages. Audubon showed 600-pixel close-ups and Occult Science 1,000-pixel scans, and the Audubon text, mis-encoded over years of copying, had turned to strings of stray characters. Each new exhibition opens like a gallery entrance: a title page, then one room at a time. Plates are shown whole, from scans of up to 4K, and open full screen with zoom. Where Audubon's drawing and the printed plate survive, you can lay one over the other and wipe between them, the same way this exhibition compares its screenshots.</p>"
+     "body": "<p>Online exhibitions used to be separate sites, made over twenty years, each with its own header and its own way of moving between pages. Audubon showed 600-pixel close-ups and Occult Science 1,000-pixel scans, and the Audubon text, mis-encoded over years of copying, had turned to strings of stray characters. The oral history exhibitions were slide shows with a player at the top.</p><p>All 25 now share one design. Each opens like a gallery entrance: a title page, then one room at a time. A room is hung as a wall of pictures or told as a story, and essays hang beside the pictures they discuss. The Exhibitions page lists every one with its year, how many images it holds and how long it takes to read.</p><p>The text was checked as it moved. Every correction is recorded.</p>"
+    },
+    {
+     "type": "entry",
+     "title": "The Exhibitions page, desktop",
+     "anchor": "exhibitions-list-desktop",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: lib.lsu.edu/exhibitions. After: lib.lsu.edu/v2/special/exhibitions. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "exhibitions-before-desktop.png",
+         "caption": "Before",
+         "source": "The Exhibitions page, desktop, before"
+        },
+        {
+         "image": "exhibitions-after-desktop.png",
+         "caption": "After",
+         "source": "The Exhibitions page, desktop, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "The Exhibitions page, phone",
+     "anchor": "exhibitions-list-phone",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: lib.lsu.edu/exhibitions. After: lib.lsu.edu/v2/special/exhibitions. Both captured 14 December 2026 at 375 × 812.</p>",
+       "figures": [
+        {
+         "image": "exhibitions-before-phone.png",
+         "caption": "Before",
+         "source": "The Exhibitions page, phone, before"
+        },
+        {
+         "image": "exhibitions-after-phone.png",
+         "caption": "After",
+         "source": "The Exhibitions page, phone, after"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "entry",
@@ -169,7 +505,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/aves/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/special/exhibitions/aves, 23 October 2026. Both at 1440 × 900.</p>",
+       "caption": "<p>Before: lib.lsu.edu/aves/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/special/exhibitions/aves, 14 December 2026. Both at 1440 × 900.</p>",
        "figures": [
         {
          "image": "exhibit-aves-before-desktop.png",
@@ -193,7 +529,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/aves/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/special/exhibitions/aves, 23 October 2026. Both at 375 × 812.</p>",
+       "caption": "<p>Before: lib.lsu.edu/aves/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/special/exhibitions/aves, 14 December 2026. Both at 375 × 812.</p>",
        "figures": [
         {
          "image": "exhibit-aves-before-phone.png",
@@ -217,7 +553,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/audubon/introduction, 23 October 2026. After: lib.lsu.edu/v2/exhibitions/audubon, 23 October 2026. Both at 1440 × 900.</p>",
+       "caption": "<p>Before: lib.lsu.edu/audubon/introduction, 23 October 2026. After: lib.lsu.edu/v2/special/exhibitions/audubon, 14 December 2026. Both at 1440 × 900.</p>",
        "figures": [
         {
          "image": "exhibit-audubon-before-2026-desktop.png",
@@ -241,7 +577,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/audubon/introduction, 23 October 2026. After: lib.lsu.edu/v2/exhibitions/audubon, 23 October 2026. Both at 375 × 812.</p>",
+       "caption": "<p>Before: lib.lsu.edu/audubon/introduction, 23 October 2026. After: lib.lsu.edu/v2/special/exhibitions/audubon, 14 December 2026. Both at 375 × 812.</p>",
        "figures": [
         {
          "image": "exhibit-audubon-before-2026-phone.png",
@@ -265,7 +601,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/occult/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/exhibitions/occult, 23 October 2026. Both at 1440 × 900.</p>",
+       "caption": "<p>Before: lib.lsu.edu/occult/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/special/exhibitions/occult, 14 December 2026. Both at 1440 × 900.</p>",
        "figures": [
         {
          "image": "exhibit-occult-before-2026-desktop.png",
@@ -289,7 +625,7 @@
      "blocks": [
       {
        "type": "gallery",
-       "caption": "<p>Before: lib.lsu.edu/occult/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/exhibitions/occult, 23 October 2026. Both at 375 × 812.</p>",
+       "caption": "<p>Before: lib.lsu.edu/occult/introduction, from the Wayback Machine's copy of 13 March 2026. After: lib.lsu.edu/v2/special/exhibitions/occult, 14 December 2026. Both at 375 × 812.</p>",
        "figures": [
         {
          "image": "exhibit-occult-before-2026-phone.png",
@@ -308,19 +644,161 @@
    ]
   },
   {
+   "title": "Looking Closely",
+   "anchor": "looking-closely",
+   "display": "wall",
+   "blocks": [
+    {
+     "type": "text",
+     "body": "<p>Every picture in every exhibition opens in the same viewer, and you are looking at it now whenever you open a pair on this page.</p><ul><li><strong>The whole object.</strong> Plates are shown whole, from scans of up to 4K, with zoom and full screen.</li><li><strong>A label like a museum's.</strong> Title, date, maker and medium, then where the item is held and its call number. Live links open its catalog record, its finding aid or its page in the Louisiana Digital Library in a new tab, so the exhibition leads on to the real thing.</li><li><strong>From item to item without leaving.</strong> Arrows, the arrow keys or a swipe step to the next object. Past the last one in a room, the viewer carries on into the next room, and it ends on a card that says the exhibition is finished.</li><li><strong>Sets stay together.</strong> A letter's pages or a book's plates share one strip of thumbnails under the picture, and the text beside them stays put while you turn.</li><li><strong>Compare.</strong> Where Audubon's drawing and the printed plate both survive, one lies over the other and you drag a line to wipe between them. It is the same control this exhibition uses for its screenshots. <a href=\"/v2/special/exhibitions/audubon#black-bellied-plover\">Try it on the Black-bellied Plover</a>.</li></ul><p><strong>Read-along captions.</strong> In the oral history exhibitions a clip plays beside its transcript, and each phrase lights as it is spoken, 307 clips across twelve exhibitions. The words are always the published transcript, never a machine's guess; only the timing is automatic. A bar at the foot of the page keeps the clip playing, with its captions, while you read on.</p>"
+    },
+    {
+     "type": "entry",
+     "title": "Audubon's Black-bellied Plover",
+     "anchor": "looking-closely-plover",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: the old exhibition's Black Bellied Plover page on lib.lsu.edu. After: lib.lsu.edu/v2/special/exhibitions/audubon#black-bellied-plover, with the drawing and the proof compared. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "plover-before-desktop.png",
+         "caption": "Before",
+         "source": "Audubon's Black-bellied Plover, before"
+        },
+        {
+         "image": "plover-after-desktop.png",
+         "caption": "After",
+         "source": "Audubon's Black-bellied Plover, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "The Black-bellied Plover on a phone",
+     "anchor": "looking-closely-plover-phone",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Before: the old exhibition's page on lib.lsu.edu. After: lib.lsu.edu/v2/special/exhibitions/audubon#black-bellied-plover. Both captured 14 December 2026 at 375 × 812.</p>",
+       "figures": [
+        {
+         "image": "plover-before-phone.png",
+         "caption": "Before",
+         "source": "The Black-bellied Plover on a phone, before"
+        },
+        {
+         "image": "plover-after-phone.png",
+         "caption": "After",
+         "source": "The Black-bellied Plover on a phone, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "A set of pictures with its strip",
+     "anchor": "looking-closely-set",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Antecedents and Beginnings, from the sugar exhibition at lib.lsu.edu/v2/special/exhibitions/sugar. Captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "viewer-set-desktop.png",
+         "caption": "After",
+         "source": "A set of pictures with its strip"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "An oral history clip, read along",
+     "anchor": "looking-closely-captions",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>Helen Bradley on how Mossville got its name. Before: the Mossville History Project slide show on lib.lsu.edu. After: lib.lsu.edu/v2/oralhistory/exhibitions/mossvilleexhibit, with the phrase being spoken lit. Both captured 14 December 2026 at 1440 × 900.</p>",
+       "figures": [
+        {
+         "image": "captions-before-desktop.png",
+         "caption": "Before",
+         "source": "An oral history clip, read along, before"
+        },
+        {
+         "image": "captions-after-desktop.png",
+         "caption": "After",
+         "source": "An oral history clip, read along, after"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "entry",
+     "title": "Read-along on a phone",
+     "anchor": "looking-closely-captions-phone",
+     "bio": "",
+     "blocks": [
+      {
+       "type": "gallery",
+       "caption": "<p>lib.lsu.edu/v2/oralhistory/exhibitions/mossvilleexhibit. Captured 14 December 2026 at 375 × 812.</p>",
+       "figures": [
+        {
+         "image": "captions-after-phone.png",
+         "caption": "After",
+         "source": "Read-along on a phone"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Made for Every Reader",
    "anchor": "every-reader",
    "display": "story",
    "blocks": [
     {
      "type": "text",
-     "body": "<p>The gear icon at the top of every page opens <strong>Settings</strong>:</p><ul><li><strong>Reading colors:</strong> thirteen page and text color schemes, light and dark, each keeping text at 4.5:1 contrast or better.</li><li><strong>Text size:</strong> up to 150%.</li><li><strong>Easy-to-read font:</strong> Atkinson Hyperlegible.</li><li><strong>Text spacing:</strong> more space between lines, words and letters.</li><li><strong>Underline all links.</strong></li><li><strong>High contrast.</strong></li><li><strong>Reduce motion,</strong> and <strong>pause background videos.</strong></li></ul><p>Your choices are saved on your device and apply across the site. The clock, chat and person icons beside the gear open today's hours, Ask Us and your library accounts without leaving the page.</p>"
+     "body": "<p>The gear icon at the top of every page opens <strong>Settings</strong>:</p><ul><li><strong>Reading colors:</strong> twelve page and text color schemes, light and dark, each keeping text at 4.5:1 contrast or better.</li><li><strong>Text size:</strong> up to 150%.</li><li><strong>Easy-to-read font:</strong> Atkinson Hyperlegible.</li><li><strong>Reader font</strong> for guides and exhibitions: a serif for long reading.</li><li><strong>Text spacing:</strong> more space between lines, words and letters.</li><li><strong>Underline all links.</strong></li><li><strong>High contrast.</strong></li><li><strong>Reduce motion,</strong> and <strong>pause background videos.</strong></li></ul><p>Your choices are saved on your device and apply across the site. Oral history clips have captions and a full transcript, controls are labeled for screen readers, and the menus, the search and the viewer work from the keyboard.</p>"
     },
     {
      "type": "text",
      "title": "Tell us what you think",
      "style": "callout",
      "body": "<p>[Editor: feedback form or email]</p>"
+    }
+   ]
+  },
+  {
+   "title": "Why We Built It This Way",
+   "anchor": "why",
+   "display": "story",
+   "blocks": [
+    {
+     "type": "text",
+     "body": "<p>The design follows published usability research where it exists, and our own readers where it doesn't. The Nielsen Norman Group has studied how people use websites since the 1990s, and several of its findings shaped these pages.</p>"
+    },
+    {
+     "type": "text",
+     "title": "What the research says",
+     "body": "<ul><li><strong>Search starts on All.</strong> People often miss that a search is limited to one part of a site, so the widest scope should be the default and the current scope should be shown beside the field. That is why the scope menu opens on All and sits inside the search field. <a href=\"https://www.nngroup.com/articles/scoped-search/\">Scoped Search: Dangerous, but Sometimes Useful</a> (Katie Sherwin, 2015).</li><li><strong>The menu stays visible.</strong> In a study of 179 people on six sites, navigation hidden behind a button was used less and made tasks slower. On a desktop our four menus are always in view. <a href=\"https://www.nngroup.com/articles/hamburger-menus/\">Hamburger Menus and Hidden Navigation Hurt UX Metrics</a> (Kara Pernice and Raluca Budiu, 2016).</li><li><strong>The reader sets the page.</strong> Settings the reader chooses are kept apart from anything the site decides for them, and they sit on top of a page that already works. <a href=\"https://www.nngroup.com/articles/customization-personalization/\">Customization vs. Personalization in the User Experience</a> (Amy Schade, 2016).</li><li><strong>Panels that don't block the page.</strong> A window that stops everything is kept for tasks that need full attention. Hours, Accounts, Settings and Ask Us open without locking the page behind them. <a href=\"https://www.nngroup.com/articles/modal-nonmodal-dialog/\">Modal &amp; Nonmodal Dialogs</a> (Therese Fessenden, 2017).</li><li><strong>Motion with a job.</strong> Movement is eased, kept for changes that need explaining, and switched off when a device asks for reduced motion. <a href=\"https://www.nngroup.com/articles/animation-duration/\">Executing UX Animations: Duration and Motion Characteristics</a> (Page Laubheimer, 2020).</li><li><strong>Captions and a transcript for everything spoken.</strong> Sound should never be the only way to get what a recording says, and playback should be the listener's to control. <a href=\"https://www.nngroup.com/articles/video-usability/\">Video Usability</a> (Amy Schade, 2014), with WCAG 2.2.</li><li><strong>One design, learned once.</strong> The same controls in the same places mean a reader learns the site one time. <a href=\"https://www.nngroup.com/articles/consistency-and-standards/\">Maintain Consistency and Adhere to Standards</a> (Rachel Krause, 2021).</li><li><strong>The essentials first, the rest on request.</strong> Long biographies, essays and captions show a few lines and open in full when asked. <a href=\"https://www.nngroup.com/articles/progressive-disclosure/\">Progressive Disclosure</a> (Jakob Nielsen, 2006).</li></ul>"
+    },
+    {
+     "type": "text",
+     "title": "Where we chose for our readers",
+     "body": "<p>The dark default is our own decision, made for the way this library is used: long, seated research sessions, a dim reading room and shared research stations. It is a starting point. Settings changes it in one click.</p>"
     }
    ]
   },
@@ -356,7 +834,7 @@
    "blocks": [
     {
      "type": "text",
-     "body": "<ul><li>WCAG 2.2 AA throughout: 4.5:1 text contrast, visible focus, labelled controls, reduced motion respected in every script.</li><li>Built for phones first and checked at 320, 768, 1024 and 1440px.</li><li>Speed: images lazy-load at fixed sizes (no layout shift), and scripts load only on the pages that use them.</li><li>Visual rules: Swiss-style grid, one hairline weight for every rule, hover color in 0.2s and out 0.5s, Font Awesome 5 icons only.</li></ul>"
+     "body": "<ul><li>WCAG 2.2 AA throughout: 4.5:1 text contrast, visible focus, labeled controls, reduced motion respected in every script.</li><li>Built for phones first and checked at 320, 768, 1024 and 1440px.</li><li>Speed: images lazy-load at fixed sizes (no layout shift), and scripts load only on the pages that use them.</li><li>Visual rules: Swiss-style grid, one hairline weight for every rule, hover color in 0.2s and out 0.5s, Font Awesome 5 icons only.</li></ul>"
     }
    ]
   },
@@ -374,25 +852,54 @@
   }
  ],
  "alt": {
-  "special-before-desktop.png": "The previous Special Collections home page. A white search panel with six tabs covers the top of a purple-tinted photograph of Hill Memorial Library. \"Special Collections\" is set in white and gold capitals beside an exhibition banner and contact links.",
-  "special-after-desktop.png": "The new Special Collections home page. A photograph of Hill Memorial Library under a dark wash, with \"Special Collections\" in pale gold, an \"Open now\" badge with today's hours, the week's hours in a row, and a full-width search of the collections.",
-  "special-before-phone.png": "The previous page on a phone. The library-wide search panel and two rows of hours come first; \"Special Collections\" appears halfway down the screen, and the introduction and contact links are pushed below it.",
-  "special-after-phone.png": "The new page on a phone. The title, today's hours, a one-sentence description, the request link and the search box all fit on the first screen, with event and exhibition cards starting below.",
-  "guide-sr-before-desktop.png": "The Systematic Reviews guide in LibGuides. A purple banner, then eleven grey tab buttons in three rows, a librarian profile box and the opening text in a white box.",
-  "guide-sr-after-desktop.png": "The Systematic Reviews guide on the new site. A table of contents runs down the left. The title, a one-sentence summary, the author, the date and subject tags are followed by the first section, with a narrative-review definition set off by a gold rule.",
-  "guide-sr-before-phone.png": "The LibGuides version on a phone. Below the purple banner and a guide search box, the tab buttons stack into a column of grey bars that fills the whole screen before any text.",
-  "guide-sr-after-phone.png": "The new guide on a phone. The title, a summary, the author, the date and subject tags, then the first section's heading and text, with a table-of-contents button in the corner.",
-  "exhibit-audubon-after-desktop.png": "The new Audubon title page. A table of contents of seven galleries on the left, the title in large pale-gold type, and Audubon's Carolina Parrot plate filling the right half of the screen.",
-  "exhibit-audubon-after-phone.png": "The new Audubon title page on a phone. The Carolina Parrot plate fills the top of the screen and fades into the title, credit line and year below it.",
-  "exhibit-occult-after-desktop.png": "The new Occult Science title page. The same sunflower engraving fills the right of the screen behind the title, with the galleries listed in the table of contents.",
-  "exhibit-occult-after-phone.png": "The new Occult Science title page on a phone. A close view of the sunflower engraving fills the top of the screen and fades into the title, credit line and year.",
-  "exhibit-aves-before-desktop.png": "The previous AVES page. A toucan plate fills the screen behind a translucent white title panel and a yellow \"Introduction\" bar with map, image and tool icons; a page-title pill overlaps the site menu.",
-  "exhibit-aves-after-desktop.png": "The new AVES title page. The galleries are listed in a table of contents on the left, the title is set in large pale-gold type, and the toucan plate fills the right of the screen.",
-  "exhibit-aves-before-phone.png": "The previous AVES page on a phone. The title breaks one or two words to a line and runs far below the toucan image, and the icons in the yellow bar overlap the word \"Introduction\".",
-  "exhibit-aves-after-phone.png": "The new AVES title page on a phone. The toucan plate fills the top of the screen and fades into the title, subtitle, credit line and year.",
+  "captions-after-desktop.png": "The same clip in the new viewer. Helen Bradley's photograph at the left; beside it the clip's title, her name, the player and the transcript, with the phrases already heard in bold pale gold and the rest still gray.",
+  "captions-after-phone.png": "The clip on a phone. A small photograph and the title at the top, the player, then the transcript filling the screen with the spoken phrases lit in pale gold.",
+  "captions-before-desktop.png": "The previous Mossville History Project slide show. A player bar runs across the top; under it a photograph of Helen Bradley beside the whole transcript in small white type on black, with nothing marking the words being spoken.",
+  "collections-after-desktop.png": "The collections cabinet on the new Special Collections page. Under the heading \"Yours to Explore\", a numbered list of collections, each with a large figure such as 250,000 photographs, beside a grid of small photographs, maps and book pages from them.",
+  "colors-cream-desktop.png": "The same guide in Cream: dark gray text on a pale cream page with plum headings. The layout is unchanged.",
+  "colors-twilight-desktop.png": "The guide How to Use Special Collections in Twilight, the default: soft gray text on a deep gray page with pale gold headings, and a table of contents down the left.",
+  "exhibit-audubon-after-desktop.png": "The new Audubon title page. \"John James Audubon in Louisiana\" in large pale gold type at the left, with a one-sentence description, and Audubon's plate of Carolina parakeets filling the right of the screen.",
+  "exhibit-audubon-after-phone.png": "The new Audubon title page on a phone. The Carolina parakeets fill the top of the screen above the title, a Begin button and the opening description.",
   "exhibit-audubon-before-2026-desktop.png": "The previous Audubon in Louisiana page. A white header, the title above a yellow \"Introduction\" bar with map, image and tool icons, and a wide column of widely spaced text broken by strings of garbled characters where apostrophes and spaces should be.",
   "exhibit-audubon-before-2026-phone.png": "The previous Audubon page on a phone. The title breaks across three lines, the icons in the yellow bar overlap the word \"Introduction\", and a line of garbled characters runs off the right edge.",
+  "exhibit-aves-after-desktop.png": "The new AVES title page. \"AVES\" in large pale gold type with its subtitle at the left, and a color plate of a toucan filling the right of the screen.",
+  "exhibit-aves-after-phone.png": "The new AVES title page on a phone. The toucan plate fills the top of the screen above the title, the subtitle, a Begin button and the opening description.",
+  "exhibit-aves-before-desktop.png": "The previous AVES page. A toucan plate fills the screen behind a translucent white title panel and a yellow \"Introduction\" bar with map, image and tool icons; a page-title pill overlaps the site menu.",
+  "exhibit-aves-before-phone.png": "The previous AVES page on a phone. The title breaks one or two words to a line and runs far below the toucan image, and the icons in the yellow bar overlap the word \"Introduction\".",
+  "exhibit-occult-after-desktop.png": "The new Occult Science title page. The title in large pale gold type at the left, over an engraving of sunflowers turning to the sun that fills the screen.",
+  "exhibit-occult-after-phone.png": "The new Occult Science title page on a phone. The sunflower engraving fills the top of the screen above the title, a Begin button and the opening description.",
   "exhibit-occult-before-2026-desktop.png": "The previous Occult Science page. The sunflower engraving fills the screen behind a translucent white title panel and a yellow \"Introduction\" bar with map, image and tool icons.",
-  "exhibit-occult-before-2026-phone.png": "The previous Occult Science page on a phone. The title breaks one word to a line and runs past its panel and the image, and the icons in the yellow bar overlap the word \"Introduction\"."
+  "exhibit-occult-before-2026-phone.png": "The previous Occult Science page on a phone. The title breaks one word to a line and runs past its panel and the image, and the icons in the yellow bar overlap the word \"Introduction\".",
+  "exhibitions-after-desktop.png": "The new Exhibitions page. Under the title, the LSU Union Art Gallery exhibition is shown with its cover, a painting of a potted plant, its description, year, number of images and reading time, beside a numbered index of all the digital exhibitions.",
+  "exhibitions-after-phone.png": "The new Exhibitions page on a phone. The title, a count of the digital exhibitions, and the first exhibition's cover, a painting of a potted plant, filling the screen.",
+  "exhibitions-before-desktop.png": "The previous Exhibitions page. The six-tab search panel covers the top of a purple page with \"Exhibitions\" in white capitals, a banner for one current exhibition, a short introduction and two contact links.",
+  "exhibitions-before-phone.png": "The previous Exhibitions page on a phone. The search panel and hours come first, then the title, an exhibition banner, the introduction, contact links and buttons for current and past exhibitions.",
+  "guide-sr-after-desktop.png": "The Systematic Reviews guide on the new site. A table of contents runs down the left. The title, a one-sentence summary, the author, the date and subject tags are followed by the Overview, with a definition set off by a gold rule.",
+  "guide-sr-after-phone.png": "The new guide on a phone. The title, a summary, the author, the date and subject tags, then the Overview heading and its first paragraphs.",
+  "guide-sr-before-desktop.png": "The Systematic Reviews guide in LibGuides. A purple banner, then eleven gray tab buttons in three rows, a librarian profile box and the opening text in a white box.",
+  "guide-sr-before-phone.png": "The LibGuides version on a phone. Below the purple banner and a guide search box, the tab buttons stack into a column of gray bars that fills the whole screen before any text.",
+  "header-after-desktop.png": "The new header with the Help With menu open. A slim dark bar holds the LSU Libraries logo, the four menus and five icons; the menu's eight links drop down as a dark list over the Special Collections page.",
+  "header-before-desktop.png": "The previous header with the Help With menu open. A white list of eight links drops over the search panel, which covers the top of the purple home page.",
+  "menu-after-phone.png": "The new menu on a phone. It fills the screen: a search field at the top, then the four sections, each with a line listing what it holds, and icons for Hours, Ask Us, Accounts and Settings along the bottom.",
+  "menu-before-phone.png": "The previous menu on a phone. A white panel slides over the page with four section names and a close button; the rest of the panel is empty.",
+  "plover-after-desktop.png": "The Black-bellied Plover in the new viewer. Audubon's pencil drawing and the printed proof lie one over the other, split by a vertical line with a slider under it and buttons for Wipe and Fade. The label beside it gives the title, source and exhibition text.",
+  "plover-after-phone.png": "The new viewer on a phone. The drawing and the proof are compared at the top of the screen with the slider under them, then the title, source and the start of the exhibition text.",
+  "plover-before-desktop.png": "The previous Black Bellied Plover page. A cropped strip of Audubon's pencil drawing fills the top of the screen behind a title panel and a yellow bar; a small copy of the drawing begins below it.",
+  "plover-before-phone.png": "The previous page on a phone. The exhibition title and the words Black Bellied Plover in a yellow box overlap its icons, over a cropped piece of the drawing.",
+  "quickstart-after-desktop.png": "The Quick Start Guide on the new Special Collections page. Three tabs, Research, Study and Ask us, sit over the heading \"Quick Start Guide\". Beside a short list headed Before you visit, three lettered columns give the steps for A, See it in person; B, Get a digital copy; and C, Ask an expert for help.",
+  "quickstart-after-phone.png": "The Quick Start Guide on a phone. The three tabs, the heading and its one-sentence introduction, then path A, See it in person, as a column of steps: Find item, Click Request Item, Book a visit, Read it at Hill.",
+  "quickstart-oralhistory-desktop.png": "Oral History's Quick Start Guide. Tabs for Research, Create and Ask us over the heading, a list headed Before you visit, and three numbered columns: 1, Discover an interview; 2, Request it; 3, Listen your way.",
+  "search-after-desktop.png": "Combined Search for \"audubon\". The word is the page title, with the number of results under it. The search field has a menu set to All. A list of sources with counts runs down the left, and the Discovery section shows the first results with book covers and an Open online button.",
+  "search-after-phone.png": "Combined Search for \"audubon\" on a phone. The title, links for Feedback and Search tips, the search field with its menu, a Filters button, and the first Discovery result with its cover.",
+  "search-before-desktop.png": "The previous website search for \"audubon\". Under the heading Services, six white cards in two columns, each a page title with a small picture and a colored tag, and a yellow Load more bar.",
+  "search-before-phone.png": "The previous website search on a phone. The heading Services over a single column of white page cards.",
+  "searchwin-after-desktop.png": "The new search window, titled Combined Search, open in the middle of the screen. One field with a menu at its start for where to search and a Search button, over the Special Collections page dimmed and blurred behind it.",
+  "searchwin-before-desktop.png": "The previous home page. A white search panel with six tabs, Discovery, Catalog, Website, Databases, Journals and News, and E-Textbooks, covers the top of the page above the hours and the week's events.",
+  "settings-after-desktop.png": "The Settings panel open at the top right of a guide. It offers four text sizes, a list of reading colors with Twilight chosen, and switches for an easy-to-read font and more text spacing. The page behind it stays visible.",
+  "special-after-desktop.png": "The new Special Collections home page. A photograph of Hill Memorial Library under a dark wash, with \"Special Collections\" in large pale gold type, a badge saying whether the building is open, a sign-in button, a full-width search of the collections and the next event. At the right, a line drawing of the library on the campus map over links to the Quick Start Guide, the map, the collections and the exhibitions.",
+  "special-after-phone.png": "The new page on a phone. The title, whether the building is open, a one-sentence description, the sign-in button, the search box and the next event all fit on the first screen, over the photograph of Hill Memorial Library.",
+  "special-before-desktop.png": "The previous Special Collections home page. A white search panel with six tabs covers the top of a purple-tinted photograph of Hill Memorial Library. \"Special Collections\" is set in white and gold capitals beside an exhibition banner, with a short introduction and contact links at the foot of the screen.",
+  "special-before-phone.png": "The previous page on a phone. The library-wide search panel and two rows of hours come first; \"Special Collections\" appears halfway down the screen, and the introduction and contact links are pushed below it.",
+  "viewer-set-desktop.png": "A set of pictures in the viewer. A handwritten bill of lading from the 1790s fills the stage, with a strip of thumbnails for the other pictures in the set under it. The label beside it gives the title, source, a Catalog record button, the file's size and the exhibition text."
  }
 }

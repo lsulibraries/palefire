@@ -2499,6 +2499,12 @@ HTML),
 <li>[design] Visit the Williams Center sits on a bright slab, because it leads to the Center’s own page; Open the guide on the other drawers stays quiet.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: A New Look for LSU Libraries, brought up to date', <<<'HTML'
+<ul>
+<li>[content] The before and after exhibition of the redesign grows from five galleries to eleven, with 49 screenshots taken today. New galleries cover the dark default as a calm place for long research, the header and its menus, Combined Search, the Quick Start Guide, the exhibitions’ viewer with its drawing and proof comparison and read-along captions, and the research behind the design choices.</li>
+<li>[staff] The exhibition can now be updated in place when the site changes: one command retakes its screenshots from the live site, and its build replaces the pictures and text on the same page. The steps are in the theme’s docs.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

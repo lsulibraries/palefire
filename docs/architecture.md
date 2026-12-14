@@ -209,6 +209,7 @@ Run on production from the theme folder:
 | `docs/styleguide.md` | Design rules, component inventory, add-a-component checklist |
 | `docs/editing-ui.md` | Modular edit form: groups, rules, log |
 | `docs/performance-testing.md` | Server timing, client-side trace method, `:has()` costs, measurement log |
+| `docs/redesign-screenshots.md` | Retaking the before and after screenshots of "A New Look for LSU Libraries" (`build/redesign-shots/`) |
 | `docs/read-along-captions.md` | Caption timing method for audio clips |
 | `docs/rpoe-advocate-pages.md` | Steps for the held newspaper pages |
 | `docs/analytics/` | Collection figures and how to recount them |

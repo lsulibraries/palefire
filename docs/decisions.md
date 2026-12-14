@@ -305,6 +305,16 @@ it) when it is reversed, and say what replaced it.
 
 ## Exhibitions
 
+- **2026-12-14: "A New Look for LSU Libraries" argues the dark default in
+  our own terms.** Its research gallery cites Nielsen Norman Group articles
+  only where they support a choice (scope starting on All, visible menus,
+  reader-set colors, non-blocking panels, motion, captions, consistency,
+  folded long text). The two dark mode articles and the carousel article
+  are left out: this site is a special case, long seated research sessions
+  and public research stations, and Settings changes the color in one
+  click. The mega menu article is left out because the menus are plain
+  lists. The public page names Origami and Palefire once, in its
+  introduction.
 - **2026-12-11: "Exhibition text" heads the entry's text in the object view.**
   Chosen over "Curators' text" (wrong where students or fellows wrote it)
   and "Panel text" (the viewer's column is already called the panel, and a
