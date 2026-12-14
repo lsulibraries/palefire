@@ -629,6 +629,20 @@ html[data-pf-mode="guide"] .pf-modular__title:not(:first-child) {
   }
 }
 
+// A numbered guide (.pf-paths--steps, Oral History's 1, 2, 3): the numbers
+// take the letters' place and figures line up.
+.pf-paths--steps .pf-paths__letter {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+// A line of choices (.pf-paths__line--either, Oral History's step 3): its
+// diamonds stand apart, with no line between them, since the stops are
+// ways to finish rather than an order. Specific enough to outrank every
+// width's line (the timetable's included) and the reveal's drawing.
+.pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before {
+  content: none;
+}
+
 // list-style-type "\200B", not none, keeps Safari's list semantics (as for
 // the guide's numbered steps).
 .pf-paths__stops {

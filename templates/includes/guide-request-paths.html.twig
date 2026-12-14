@@ -38,9 +38,9 @@
  *   guides, which have none, go to AskUs: Special Collections.
  * - img_base: URL of images/guides/special-collections/ with a trailing
  *   slash. Without it the panels show their text only.
- * - unit: optional; 'oral_history' draws Oral History's three ways instead
+ * - unit: optional; 'oral_history' draws Oral History's three steps instead
  *   (the landing hero's hero_unit); 'oral_history_record' the Williams
- *   Center's services, for the Record tab (.pf-paths--services).
+ *   Center's services, for the Create tab (.pf-paths--services).
  *
  * A stop's note is optional.
  */
@@ -110,42 +110,69 @@
     ],
   },
 ] %}
-{# Oral History's three ways (unit 'oral_history', from the landing hero on
-   /v2/oralhistory): A listens online, B orders a copy as Special
-   Collections does (B above, renamed), C meets the Williams Center's staff
-   at Hill (listening in the Reading Room). #}
-{% if unit|default('') == 'oral_history' %}
+{# Oral History's three steps (unit 'oral_history', from the landing hero on
+   /v2/oralhistory): not three ways but one way in order, numbered 1, 2, 3
+   (letters are for alternatives, numbers for a sequence; see the Steps
+   pattern), as the Williams Center's director marked up. 1 discovers an
+   interview, 2 requests it as Special Collections
+   does (the catalog's Find Item and Request Item, then a visit or a copy),
+   3 listens. Step 3's stops are choices, not an order (`either`): a plain
+   list with no line between its diamonds. Questions go to Before you visit's
+   last line (includes/landing.html.twig), where "Reach out" now sits. #}
+{% set sequence = unit|default('') == 'oral_history' %}
+{% if sequence %}
   {% set paths = [
     {
-      key: 'listen',
-      letter: 'A',
-      name: ['Listen'|t, 'online'|t],
+      key: 'discover',
+      letter: '1',
+      name: ['Discover'|t, 'an interview'|t],
       stops: [
-        { icon: 'search', label: 'Find an interview'|t, note: 'In Combined Search'|t, href: '/v2/search?mode=special&source%5B%5D=oral_histories' },
+        { icon: 'search', label: 'Search interviews'|t, note: 'In Combined Search'|t, href: '/v2/search?mode=special&source%5B%5D=oral_histories' },
         {
           icon: 'file-alt', label: 'Read its abstract'|t, note: 'A PDF summary'|t,
           detail: 'Most interviews have an abstract, a PDF summary of the conversation. Open it from the interview’s row in the results: PDF Abstract.'|t,
         },
-        { icon: 'headphones', label: 'Listen in the LDL'|t, note: 'Where it’s digitized'|t, href: 'https://www.louisianadigitallibrary.org/lsu-thwcoh' },
       ],
     },
-    paths[1]|merge({ name: ['Order a'|t, 'copy'|t] }),
     {
-      key: 'assist',
-      letter: 'C',
-      name: ['Meet with'|t, 'our staff'|t],
+      key: 'request',
+      letter: '2',
+      name: ['Request'|t, 'it'|t],
       stops: [
-        { icon: 'comments-alt', label: 'Reach out'|t, note: 'AskUs or email'|t, href: ask_href|default('https://askus.lib.lsu.edu/search/?t=0&g=12395') },
-        { icon: 'calendar-check', label: 'Book a time'|t, note: 'By appointment'|t },
-        { icon: 'headphones-alt', label: 'Listen at Hill'|t, note: 'Reading Room'|t },
+        find,
+        request,
+        {
+          icon: 'exchange', label: 'Choose a visit or a copy'|t, note: 'On the request form'|t,
+          detail: [
+            'To listen at Hill, choose Submit Request to View In-Person. The Reading Room is walk-in during open hours, so no appointment is needed.'|t,
+            'For a copy of your own, choose Switch to Duplication Order Form at the top right of the form, then say whether you need the recording, the transcript or both.'|t,
+          ],
+          shots: [
+            { file: 'book-visit.webp', width: 740, height: 350, alt: 'The end of the request form: Reading Room and Appointment menus, a New Appointment button, and Submit Request to View In-Person.'|t },
+            { file: 'duplication-switch.webp', width: 1110, height: 231, mark: { x: 74.2, y: 6, w: 24.6, h: 25 }, alt: 'The request form’s Item Information, with the Switch to Duplication Order Form button at the top right, outlined.'|t },
+          ],
+        },
+      ],
+    },
+    {
+      key: 'listen',
+      letter: '3',
+      name: ['Listen'|t, 'your way'|t],
+      either: true,
+      stops: [
+        { icon: 'headphones-alt', label: 'In the Reading Room'|t, note: 'Walk in during open hours'|t, href: '/v2/special/readingroom' },
+        {
+          icon: 'download', label: 'On your own device'|t, note: 'Your copy, once paid'|t,
+          detail: 'Staff email an invoice with payment instructions, usually within 24–48 hours (not counting weekends and holidays). Once it’s paid, your copy is sent to you to keep, to play on your own computer or phone.'|t,
+        },
       ],
     },
   ] %}
 {% endif %}
 {# The Williams Center's services (unit 'oral_history_record', the Record
-   tab on /v2/oralhistory), in the order a newcomer goes: D learns how,
-   E starts a project, F gets help. The letters go on from the Research
-   tab's A, B and C, so every option on the page has its own. Each service
+   tab on /v2/oralhistory), in the order a newcomer goes: A learns how,
+   B starts a project, C gets help. The Research tab's guide is numbered
+   (1, 2, 3), so these keep the letters for their three ways. Each service
    opens in place, as the Research tab's steps do, with the words of its
    page on the old site (/oralhistoryworkshops and the rest, where they sat
    in a tile you had to open); the notes are those words, shortened. Reach
@@ -154,7 +181,7 @@
   {% set paths = [
     {
       key: 'learn',
-      letter: 'D',
+      letter: 'A',
       name: ['Learn'|t, 'how'|t],
       stops: [
         {
@@ -169,7 +196,7 @@
     },
     {
       key: 'project',
-      letter: 'E',
+      letter: 'B',
       name: ['Start a'|t, 'project'|t],
       stops: [
         {
@@ -191,7 +218,7 @@
     },
     {
       key: 'help',
-      letter: 'F',
+      letter: 'C',
       name: ['Get'|t, 'help'|t],
       stops: [
         { icon: 'comments-alt', label: 'Reach out'|t, note: 'AskUs or email'|t, href: ask_href|default('https://askus.lib.lsu.edu/search/?t=0&g=12395') },
@@ -204,20 +231,22 @@
     },
   ] %}
 {% endif %}
-<div class="pf-paths{{ unit|default('') == 'oral_history_record' ? ' pf-paths--services' }}">
+<div class="pf-paths{{ unit|default('') == 'oral_history_record' ? ' pf-paths--services' }}{{ sequence ? ' pf-paths--steps' }}">
   {% for path in paths %}
     {% set heading_id = 'pf-paths-' ~ uid ~ '-' ~ path.key %}
     {% if not loop.first %}
       <div class="pf-paths__or" aria-hidden="true"></div>
     {% endif %}
-    <div class="pf-paths__line">
+    {# A line of choices (either) is a plain list: its stops have no order. #}
+    {% set list_tag = path.either|default(false) ? 'ul' : 'ol' %}
+    <div class="pf-paths__line{{ path.either|default(false) ? ' pf-paths__line--either' }}">
       <p class="pf-paths__name" id="{{ heading_id }}">
-        <span class="pf-paths__letter"><span class="visually-hidden">{{ 'Option'|t }} </span>{{ path.letter }}<span class="visually-hidden">: </span></span>
+        <span class="pf-paths__letter"><span class="visually-hidden">{{ sequence ? 'Step'|t : 'Option'|t }} </span>{{ path.letter }}<span class="visually-hidden">: </span></span>
         {# The name in two parts: one line here, two lines (broken between
            them) in the hero's timetable, so A, B and C read alike. #}
         <span class="pf-paths__name-text">{{ path.name|first }} <span class="pf-paths__name-rest">{{ path.name|last }}</span></span>
       </p>
-      <ol class="pf-paths__stops" aria-labelledby="{{ heading_id }}">
+      <{{ list_tag }} class="pf-paths__stops" aria-labelledby="{{ heading_id }}">
         {% for stop in path.stops %}
           <li class="pf-paths__stop">
             <span class="pf-paths__icon" aria-hidden="true">{{ source('libraries/fontawesome-pro/svgs/duotone/' ~ stop.icon ~ '.svg', ignore_missing = true)|raw }}</span>
@@ -239,7 +268,7 @@
             {% if stop.detail is defined %}
               <div class="pf-paths__pop" id="{{ pop_id }}" popover role="dialog" aria-labelledby="{{ pop_id }}-title">
                 <div class="pf-paths__pop-head">
-                  <p class="pf-paths__pop-kicker">{{ 'Option @letter, step @step'|t({ '@letter': path.letter, '@step': loop.index }) }}</p>
+                  <p class="pf-paths__pop-kicker">{{ sequence ? 'Step @letter'|t({ '@letter': path.letter }) : 'Option @letter, step @step'|t({ '@letter': path.letter, '@step': loop.index }) }}</p>
                   <p class="pf-paths__pop-title" id="{{ pop_id }}-title">{{ stop.label }}</p>
                   <button type="button" class="pf-paths__pop-close" popovertarget="{{ pop_id }}" popovertargetaction="hide">
                     <span class="visually-hidden">{{ 'Close'|t }}</span>
@@ -271,7 +300,7 @@
             {% endif %}
           </li>
         {% endfor %}
-      </ol>
+      </{{ list_tag }}>
     </div>
   {% endfor %}
 </div>

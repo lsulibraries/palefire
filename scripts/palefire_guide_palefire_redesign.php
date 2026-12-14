@@ -2409,6 +2409,14 @@ HTML),
 <li>[content] In the Quick Start Guide, option C’s second step, Receive guidance, now reads “Where to look first” instead of “Chef’s choice”.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Oral History’s Quick Start in three steps', <<<'HTML'
+<ul>
+<li>[design] Oral History’s Quick Start Guide is now one way in, numbered 1, 2, 3, instead of three lettered ways: discover an interview, request it, then listen your way. Step 3’s diamonds stand apart, with no line between them, since its stops are choices: in the Reading Room at Hill, or on your own device. The Listen in the LDL step is gone, as the Williams Center asked.</li>
+<li>[content] The steps say the Reading Room is walk-in during open hours, with no appointment needed, and Before you visit ends with a Reach out link to the Williams Center’s question form.</li>
+<li>[content] On Oral History, the Record tab is now called Create, and its three ways are lettered A, B and C.</li>
+<li>[fix] In the Create tab, Reach out now opens the Ask us tab with its question form outlined, as Reach out does on Research, instead of leaving for AskUs.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

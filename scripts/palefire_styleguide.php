@@ -255,7 +255,7 @@ HTML),
 
 $gallery('Steps', 'steps', [
   $text(<<<'HTML'
-<p>A short how-to done in order: two to four steps, each a short name and a one-line note. Wide screens set them across, each under a large accent number; phones run them down one rail, each number in a diamond. A step can have sub-steps, the Quick Start's stops: small diamonds with a duotone icon. One step alone has no number: its name heads its sub-steps, which run across. The numbering says what kind of list it is: letters for alternatives (the Quick Start's A, B and C: pick one), 1, 2, 3 for a sequence, and 01, 02 only for the section index rules.</p>
+<p>A short how-to done in order: two to four steps, each a short name and a one-line note. Wide screens set them across, each under a large accent number; phones run them down one rail, each number in a diamond. A step can have sub-steps, the Quick Start's stops: small diamonds with a duotone icon. One step alone has no number: its name heads its sub-steps, which run across. The numbering says what kind of list it is: letters for alternatives (the Quick Start's A, B and C: pick one), 1, 2, 3 for a sequence, and 01, 02 only for the section index rules. A Quick Start can be a sequence too: Oral History's is numbered 1, 2, 3, and its last step, a set of choices (where to listen), has diamonds with no line between them.</p>
 <p>[styleguide:steps]</p>
 HTML),
   $note(<<<'HTML'

@@ -111,7 +111,8 @@ reader's.
   - Visible `:focus-visible` ring (3px, 2px offset).
   - Targets of 44px, or 36px in the compact header.
 - **Numbering:** letters for alternatives (the Quick Start's A, B, C),
-  1, 2, 3 for steps done in order (`pf-steps`, no leading zero), and
+  1, 2, 3 for steps done in order (`pf-steps`, no leading zero; a Quick
+  Start done in order is `pf-paths--steps`, as on Oral History), and
   01, 02 only on section index rules, with 01.1, 01.2 for a hero's tabs. On a
   location page the rule
   carries the number alone: its sticky heading names the part. A walk-in
@@ -204,6 +205,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-14:** Request paths in order: `.pf-paths--steps` (unit `oral_history`) prints 1, 2, 3 for the letters (`lining-nums tabular-nums`, "Step" for screen readers, popover kicker "Step N"); a path with `either: true` is a `<ul>` with `.pf-paths__line--either`, whose stops have no line (`.pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before { content: none }`). Oral History's Create tab paths (`.pf-paths--services`) are A, B, C again.
 - **2026-12-14:** Instagram report table: `td.is-from-posts` with a `†` `.pf-ig__mark` for a figure taken from the month's posts where the account's is not on record (Views, Jan-Jul 2025); the note under the table explains the mark.
 - **2026-12-14:** Instagram Insights figures: `.pf-igi__figures--lead` keeps a leading figure in the same grid as the rest; it takes a row of its own only from 60rem of report width, so two columns fill evenly.
 - **2026-12-12:** Instagram report: the Years list (`.pf-ig__years`) moves from the chart title to the end of the key under the chart, with a visible "Years" label, pushed right (after the hint where it shows). The posts box title's first words are their own span, "Most liked posts" for months ranked by likes.

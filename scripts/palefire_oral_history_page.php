@@ -37,10 +37,10 @@
  * - Banners: the Mossville History Project exhibition, the Georgetown 272
  *   tile and the podcast tile (the newest blog post comes after them).
  * - Section tabs under the hero, as on /v2/special: Research (the Quick
- *   Start's three ways), Record ("Recording Your Own") and Ask us (an Ask
+ *   Start's three steps), Create ("Recording Your Own") and Ask us (an Ask
  *   showcase: Oral History's FAQs beside a question form that the theme
  *   mails to the person in Who to ask, through the libanswers module).
- *   Without the Section tabs type, Record stays a section of its own and
+ *   Without the Section tabs type, Create stays a section of its own and
  *   there is no Ask us.
  * - Tile showcases: "Showcase" (the digital exhibitions, a gallery
  *   listing, right under Browse by series), "Voices in the
@@ -265,7 +265,7 @@ $showcases = [
   [
     'title' => 'Recording Your Own',
     'eyebrow' => 'Services',
-    'tab' => ['Record', 'microphone-alt', 'record'],
+    'tab' => ['Create', 'microphone-alt', 'record'],
     'lede' => 'Guides, workshops and seminars for anyone starting an oral history, and partnerships with the Williams Center to record Louisiana’s communities.',
     'link' => NULL,
     'layout' => 'ledger',

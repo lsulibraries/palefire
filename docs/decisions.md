@@ -207,6 +207,19 @@ it) when it is reversed, and say what replaced it.
   Where the index shows (80rem) the caption is read and its button is in
   the tab order, named for its series. The shelf's cards (64 to 80rem) stay
   links that put their series on the deck when pointed at.
+- **2026-12-14: the Quick Start is three steps, numbered.** The Williams
+  Center wanted one way to an interview, in order, not three ways to pick
+  from: 1 Discover an interview (Combined Search, its abstract), 2 Request it
+  (the catalog's Find Item and Request Item, then a visit or a copy), 3
+  Listen your way. Numbers, not letters, as the Steps pattern rules:
+  letters for alternatives, numbers for a sequence. Step 3's stops are the
+  endings (the Reading Room, walk-in during open hours, or your own copy
+  on your own device), so they are a plain list and their diamonds have no
+  line between them. Listen in the LDL is gone: the director's markup
+  struck it. Meet with our staff (the
+  old C) became a Reach out line under Before you visit. The Record tab
+  reads Create (its anchor stays #record), and its ways went from D, E, F
+  back to A, B, C, since Research no longer uses letters.
 
 ## Exhibitions
 

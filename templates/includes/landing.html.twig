@@ -725,7 +725,7 @@
         {% if quick_guide.intro %}
           <div class="pf-quick-guide__intro">{{ quick_guide.intro }}</div>
         {% elseif oral_history %}
-          <p class="pf-quick-guide__intro">{{ 'Louisiana’s largest oral history collection, many of its interviews online. Choose one of <strong>three ways</strong> to start: listen online (A), order a copy (B), or meet with the Williams Center’s staff (C).'|t }}</p>
+          <p class="pf-quick-guide__intro">{{ 'Louisiana’s largest oral history collection, many of its interviews online. <strong>Three steps</strong> to an interview: discover it (1), request it (2), then listen your way (3): in the Reading Room at Hill, or on your own device.'|t }}</p>
         {% else %}
           <p class="pf-quick-guide__intro">{{ 'Special Collections materials don’t circulate. Choose one of <strong>three ways</strong> to start: see it in the Reading Room (A), order a digital copy (B), or have a librarian help you find what you need first (C).'|t }}</p>
         {% endif %}
@@ -747,10 +747,12 @@
             {{ quick_guide.visit }}
           {% elseif oral_history %}
             <ul role="list">
-              <li>{{ 'Many interviews can be heard online, in the Louisiana Digital Library.'|t }}</li>
-              <li>{{ 'Listening and research consultations are by appointment, in the Reading Room at Hill.'|t }}</li>
+              <li>{{ 'Many interviews are online, in the Louisiana Digital Library.'|t }}</li>
+              <li>{{ 'Access is in the Reading Room at Hill, walk-in during open hours: no appointment needed.'|t }}</li>
               <li>{{ 'Copies of recordings and transcripts are ordered as Special Collections copies are, for a small fee.'|t }}</li>
               <li>{{ 'You don’t need to be affiliated with LSU.'|t }}</li>
+              {# Questions: the Ask us tab's form (js/footer.js glides there). #}
+              <li>{{ 'Questions? <a href="#ask-question">Reach out</a> to the Williams Center.'|t }}</li>
             </ul>
           {% else %}
             <ul role="list">
@@ -784,7 +786,7 @@
         {% if quick_tabs %}
           {# The tab bar first, on the band's top edge (_landing-features.scss),
              then each panel under its own rule, numbered by tab (01.1, 01.2,
-             01.3: letters are the Research paths' A, B, C), which names what
+             01.3), which names what
              is open and links on from it: Research the guide's rule, Study the
              Quiet Study room, Ask us AskUs; another tab its label alone. #}
           {% set tab_links = {
@@ -851,15 +853,15 @@
              and intro over the exhibitions, which take the panel's whole
              width (no first column, no notes or hours). Record follows the
              Research tab's Quick Start: the intro names three ways, the
-             Williams Center's services are their paths (D, E, F, going on
-             from Research's A, B, C) in place of
+             Williams Center's services are their paths (A, B, C; Research's
+             guide is numbered 1, 2, 3) in place of
              the tab's blocks, and the notes come from the services' own
              pages. Behind it the field recorder (the hairline drawing,
              recording) rises from the band's foot. #}
           {% set tab_copy = tab_copy|merge({
             record: {
               title: 'Record your own'|t,
-              intro: 'Record an oral history yourself or with the Williams Center, so what you record is kept. Choose one of <strong>three ways</strong>: learn how (D), start a project (E), or get help (F).'|t,
+              intro: 'Record an oral history yourself or with the Williams Center, so what you record is kept. Choose one of <strong>three ways</strong>: learn how (A), start a project (B), or get help (C).'|t,
               notes_title: 'Before you record'|t,
               notes: [
                 'Workshops follow the Oral History Association’s best practices, from planning to what happens after the interview.'|t,
@@ -935,10 +937,13 @@
                 <div class="pf-quick-guide__specimen" aria-hidden="true" data-pf-recorder-src="{{ file_url(directory) }}/images/recorder-line.svg"></div>
               {% endif %}
             {% endset %}
-            {# A tab with paths shows them in place of its blocks. #}
+            {# A tab with paths shows them in place of its blocks. Reach out
+               goes to the Ask us tab's question form, which opens and frames
+               itself in gold (js/section-tabs.js, js/footer.js), as the
+               Research tab's does. #}
             {% set aside_paths %}
               {% if copy.paths ?? false %}
-                {% include '@palefire/includes/guide-request-paths.html.twig' with { uid: quick_id ~ '-' ~ tab.id, ask_href: 'https://askus.lib.lsu.edu/search/?t=0&g=12395', unit: copy.paths } only %}
+                {% include '@palefire/includes/guide-request-paths.html.twig' with { uid: quick_id ~ '-' ~ tab.id, ask_href: '#ask-question', unit: copy.paths } only %}
               {% endif %}
             {% endset %}
             {% set tab_asides = tab_asides|merge({ (tab.id): { head: aside_head, foot: aside_foot, paths: aside_paths, wide: copy.wide ?? false } }) %}
