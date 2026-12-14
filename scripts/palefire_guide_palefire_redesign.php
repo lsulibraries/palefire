@@ -2525,6 +2525,13 @@ HTML),
 <li>[design] On phones, the upcoming events under the Special Collections search now sit on the same solid background as the campus map that follows, so the two read as one block and the film fades out above them.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Links to a section land on the section', <<<'HTML'
+<ul>
+<li>[fix] A link straight to one part of a page, such as Special Collections’ Off the Walls, Online, now opens on that part. The page used to stop a few hundred pixels past it, or short of it, because the top of the page was still settling when the browser jumped.</li>
+<li>[design] The search boxes on Special Collections and Oral History, and the search window in the header, are the same clearer glass as Combined Search’s: the film and the ribbon behind them show through. Phones keep the solid box, where the picture behind it is brightest.</li>
+<li>[feature] Ctrl+K (⌘K on a Mac) now goes to the search box on Oral History too.</li>
+</ul>
+HTML),
   $text('Mon Dec 14: Ctrl+K goes to the search box you can see', <<<'HTML'
 <ul>
 <li>[fix] On Special Collections and other pages with a search box of their own, pressing Ctrl+K (⌘K on a Mac) or clicking the magnifying glass in the header now puts the cursor in that box, with a brief gold ring around it, instead of opening a second search window on top of it. Once the box has scrolled out of view, both open the search window as before, so readers keep their place on the page.</li>

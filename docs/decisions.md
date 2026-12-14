@@ -86,7 +86,11 @@ it) when it is reversed, and say what replaced it.
   readable: unblurred, a strand can be as bright as the type. 6px and 8px
   were measured and rejected (the placeholder fell under 4.5:1 on the
   brightest ripple). At 10px typed words keep 6.8:1 and the placeholder,
-  raised to 86% of the text color there, 5.2:1. The window's field stays.
+  raised to 86% of the text color there, 5.2:1. The window's field
+  followed the same day (30% and 10px; 7.9:1 and 6:1 with a ripple's lift
+  counted), and so did the heroes' fields over their film, from 44rem: the
+  film's veil is 82% or more there, so even a white frame leaves 9:1 and
+  5.3:1. Phones keep the solid hero field, where the film is bare.
 - **2026-12-11: closed cabinet rows hint at the drawer: the chart as the
   row's rule, and a peek on hover.** Study B (the drawer's chart pressed
   into a 12px band along the row's foot) with study D (the drawer's first

@@ -58,9 +58,18 @@
 @media (min-width: 48rem) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .pf-panel--search.offcanvas:has(> .pf-panel__ribbon.is-shown) .pf-landing__field {
-      background-color: color-mix(in srgb, color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb))) 70%, transparent);
-      -webkit-backdrop-filter: blur(14px) saturate(1.2);
-      backdrop-filter: blur(14px) saturate(1.2);
+      // As Combined Search's field (_index-ribbon.scss): 30% of its fill and
+      // a 10px blur, so the ribbon's light comes through (at first 70% and
+      // 14px). With a ripple's lift counted, typed words keep 7.9:1 and the
+      // placeholder, brighter here, 6:1 (its usual gray fell to 4.47:1).
+      background-color: color-mix(in srgb, color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb))) 30%, transparent);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2);
+      backdrop-filter: blur(10px) saturate(1.2);
+    }
+
+    .pf-panel--search.offcanvas:has(> .pf-panel__ribbon.is-shown) .pf-landing__input::placeholder {
+      color: color-mix(in srgb, var(--pf-toc-active) 86%, rgb(var(--pf-panel-bg-rgb)));
+      opacity: 1;
     }
 
     // Chrome draws no blur for a field inside a scrolling box that is itself

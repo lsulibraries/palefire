@@ -5994,6 +5994,40 @@ html.pf-lead-cover .pf-sections:not(.is-laid) > .pf-section:not(:first-child) {
   }
 }
 
+// Over the film (a Video in the main column: Special Collections, Oral
+// History), from the stage's width the field is clear glass, as Combined
+// Search's is over its ribbon (_index-ribbon.scss): 30% of its fill and a
+// 10px blur, so the film's light and movement come through it. The film's
+// veil is 82% or more of the cover's color wherever the field can sit, so
+// under a frame of pure white typed words keep 9:1 and the placeholder
+// 5.3:1; the placeholder also takes 80% of the text color, to hold on the
+// light swatches. Phones keep the solid field: there the film is bare
+// behind the search. Solid again for reduced transparency and high contrast.
+@container pf-cover (min-width: 44rem) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    html .pf-landing.pf-landing--cover.pf-landing--wash.has-bg-video > .pf-landing__lead.pf-landing__lead--hero .pf-landing__field {
+      background-color: color-mix(in srgb, var(--pf-g-surface, var(--bs-secondary-bg)) 30%, transparent);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2);
+      backdrop-filter: blur(10px) saturate(1.2);
+    }
+
+    html .pf-landing.pf-landing--cover.pf-landing--wash.has-bg-video > .pf-landing__lead.pf-landing__lead--hero .pf-landing__input::placeholder {
+      color: color-mix(in srgb, currentColor 80%, transparent);
+      opacity: 1;
+    }
+  }
+}
+
+// (No html at the start: the mixin's own :root comes before it. The form's
+// class makes up the weight.)
+@include pf-solid-chrome {
+  .pf-landing.pf-landing--cover.pf-landing--wash.has-bg-video > .pf-landing__lead.pf-landing__lead--hero .pf-landing__form .pf-landing__field {
+    background-color: var(--pf-g-surface, var(--bs-secondary-bg));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 
 
 // --- The map banner -----------------------------------------------------------

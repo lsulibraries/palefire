@@ -362,6 +362,72 @@
   };
 
   /**
+   * A page opened at a section's #anchor stays on it while the page settles.
+   * The browser jumps to the section as soon as it is laid out, and on a
+   * landing the parts above it change height after that (the hero's map
+   * takes its place, lists fill in), which left the page some 300px past
+   * the section, or short of it. For the first seconds, whenever the page
+   * stops scrolling or changes size, the section is put back under the
+   * header (its scroll-margin and the page's scroll-padding counted), at
+   * once, with no glide. The reader's first wheel, touch, key or click ends
+   * it, so it never pulls the page out of their hands. Sections only: an
+   * exhibition opens its own targets (js/exhibition.js).
+   */
+  Drupal.behaviors.palefireAnchorHold = {
+    attach() {
+      once('pf-anchor-hold', 'html').forEach(() => {
+        let id = '';
+        try {
+          id = decodeURIComponent(window.location.hash.slice(1));
+        }
+        catch (error) {
+          return;
+        }
+        const target = id && document.getElementById(id);
+        if (!target || !target.matches('.pf-section') || document.querySelector('.pf-exhibit-head')) {
+          return;
+        }
+        const stop = new AbortController();
+        const root = document.documentElement;
+        let timer = 0;
+        const check = () => {
+          if (stop.signal.aborted || !target.isConnected) {
+            return;
+          }
+          const pad = parseFloat(window.getComputedStyle(root).scrollPaddingTop) || 0;
+          const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+          const end = Math.max(0, root.scrollHeight - window.innerHeight);
+          const to = Math.min(end, Math.max(0, window.scrollY + target.getBoundingClientRect().top - pad - margin));
+          if (Math.abs(to - window.scrollY) > 2) {
+            window.scrollTo({ top: to, behavior: 'instant' });
+          }
+        };
+        const queue = () => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(check, 200);
+        };
+        const observer = 'ResizeObserver' in window ? new ResizeObserver(queue) : null;
+        stop.signal.addEventListener('abort', () => {
+          window.clearTimeout(timer);
+          if (observer) {
+            observer.disconnect();
+          }
+        });
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => {
+          window.addEventListener(type, () => stop.abort(), { passive: true, capture: true, signal: stop.signal });
+        });
+        window.addEventListener('scroll', queue, { passive: true, signal: stop.signal });
+        window.addEventListener('load', queue, { signal: stop.signal });
+        if (observer) {
+          observer.observe(document.body);
+        }
+        queue();
+        window.setTimeout(() => stop.abort(), 8000);
+      });
+    },
+  };
+
+  /**
    * Phones: the hero's Quick Start folds to its first option under a fade
    * (.is-folded, _landing-features.scss), and "Show all steps" unfolds it,
    * as an exhibition's long text does. Focus moving into the folded part

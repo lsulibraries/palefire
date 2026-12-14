@@ -253,6 +253,8 @@
        on Combined Search (js/search-field.js): the collections' search only,
        since its examples (data/search-showcase.json, special) are theirs. #}
     {% set search_examples = 'special' %}
+    {# Ctrl+K reaches the field on both pages, examples or not. #}
+    {% set search_key = true %}
     {% if hero_unit == 'oral_history' %}
       {% set search_examples = null %}
       {% set search_sources = ['oral_histories'] %}
@@ -434,11 +436,12 @@
         {% if not hero %}
           <svg class="pf-landing__field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         {% endif %}
-        {% if search_examples|default(null) and not search_off %}{{ attach_library('palefire/search-field') }}{% endif %}
+        {% if (search_examples|default(null) or search_key|default(false)) and not search_off %}{{ attach_library('palefire/search-field') }}{% endif %}
         <input class="pf-landing__input" type="search" id="{{ input_id }}" name="{{ landing_name }}"
                placeholder="{{ search_placeholder }}"
                autocomplete="off" enterkeyhint="search"{{ search_off ? ' disabled' }}
-               {%- if search_examples|default(null) and not search_off %} data-pf-examples="{{ search_examples }}" data-pf-search-key{% endif %}>
+               {%- if search_examples|default(null) and not search_off %} data-pf-examples="{{ search_examples }}"{% endif %}
+               {%- if (search_examples|default(null) or search_key|default(false)) and not search_off %} data-pf-search-key{% endif %}>
         <button class="pf-landing__submit" type="submit"{{ search_off ? ' disabled' }}>
           <span class="pf-landing__submit-text">{{ 'Search'|t }}</span>
           {% if hero %}
