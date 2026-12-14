@@ -2423,6 +2423,11 @@ HTML),
 <li>[content] Under Before you visit, Louisiana Digital Library is now a link to the Williams Center’s collection there, opening in a new tab, with an arrow after it.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Where Oral History visitors sign in', <<<'HTML'
+<ul>
+<li>[content] Oral History’s Before you visit now says visitors who aren’t affiliated with LSU can sign in or register as a Guest in the request system, with “request system” linking to its sign-in page in a new tab, as on Special Collections.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
