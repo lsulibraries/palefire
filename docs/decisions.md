@@ -119,7 +119,9 @@ it) when it is reversed, and say what replaced it.
   near 8rem. A photo clicked opens on the exhibitions' stage among its
   drawer's photos, with their titles, captions and sources. The gallery
   stays hidden from screen readers; each open drawer's View the photos
-  button is the same way in for the keyboard. The drift holds under the
+  button is the same way in for the keyboard (2026-12-14: shown only on
+  keyboard focus; with a pointer the gallery is enough, and the button
+  crowded the drawer's page button, which sits on the left). The drift holds under the
   pointer, so a photo stays where it was aimed at.
 - **2026-12-11: Collections cabinet closed rows are an index beside a
   gallery (study 01b).** The filmstrip rows lacked composition and a clear

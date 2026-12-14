@@ -713,8 +713,6 @@ html.pf-a11y-contrast .pf-cabinet__gallery { display: none !important; }
   }
 }
 
-// The drawer's page again, under the figures, on the band's left edge
-// (the foot keeps the primary one), and View the photos beside it.
 .pf-cabinet__actions {
   display: flex;
   flex-wrap: wrap;
@@ -722,9 +720,22 @@ html.pf-a11y-contrast .pf-cabinet__gallery { display: none !important; }
   gap: .75rem;
 }
 
+// The drawer's page again, under the figures, on the band's left edge
+// (the foot keeps the primary one, at the right).
+.pf-cabinet__actions--top { justify-content: flex-start; }
+
 .pf-cabinet .pf-cabinet__go--top { min-width: min(100%, 13rem); }
 
 .pf-cabinet__photos { display: contents; }
+
+// View the photos: the keyboard's way to the pictures the pointer opens
+// from the gallery, so it shows only while the keyboard is on it.
+.pf-cabinet .pf-cabinet__go--photos:not(:focus-visible) {
+  @include visually-hidden;
+
+  min-width: 0;
+  min-height: 0;
+}
 
 .pf-cabinet .pf-cabinet__go--photos {
   justify-content: flex-start;

@@ -107,13 +107,14 @@
                 {# The drawer's page, after the lede and the figures, so it
                    is in reach without reading to the foot, where it is
                    again. #}
-                <div class="pf-cabinet__actions">
+                <div class="pf-cabinet__actions pf-cabinet__actions--top">
                   <a class="pf-exhibit-button pf-cabinet__go pf-cabinet__go--more pf-cabinet__go--top" href="{{ tile.url }}">{{ c.link ?: 'Open the guide'|t }}<span class="visually-hidden">: {{ tile.title }}</span>{{ arrow }}</a>
                   {% if c.photos %}
                     {# The drawer's photos on the exhibitions' stage
                        (js/guide-gallery.js, data-pf-gallery="exhibit"): the
-                       first is this button, the others hidden links the
-                       viewer's arrows step through. The gallery's photos
+                       first is this button, out of sight until the keyboard
+                       reaches it (_cabinet.scss), the others hidden links
+                       the viewer's arrows step through. The gallery's photos
                        open the same links (data-pf-shot, js/cabinet.js). #}
                     <div class="pf-cabinet__photos" data-pf-gallery="exhibit" data-pf-gallery-name="{{ tile.title }}" data-pf-drawer="{{ loop.index0 }}">
                       {% for photo in c.photos %}
