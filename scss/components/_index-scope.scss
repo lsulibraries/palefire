@@ -167,3 +167,20 @@
     padding-block: 0;
   }
 }
+
+// The field's line (_scope-menu.scss) in the page's accent, held at full
+// width while results are on their way, and breathing while a late section
+// is still coming, as the input's line did.
+.pf-index .pf-index__field:has(> .pf-scope)::after {
+  background: color-mix(in srgb, var(--pf-index-accent) var(--pf-index-line-tone), transparent);
+}
+
+.pf-index:is(.is-searching, :has(.pf-index-section__late.is-searching)) .pf-index__field:has(> .pf-scope)::after {
+  transform: none;
+}
+
+.pf-index:not(.is-searching):has(.pf-index-section__late.is-searching) .pf-index__field:has(> .pf-scope)::after {
+  @include pf-index-motion {
+    animation: pf-index-breathe 1.6s ease-in-out .3s infinite;
+  }
+}

@@ -241,6 +241,8 @@
        works without a script. The placeholder is kept short enough for 320px. #}
     {% set landing_action = '/v2/search' %}
     {% set landing_name = 'q' %}
+    {# Where to search, as a menu at the field's start (scope-menu.js). #}
+    {{ attach_library('palefire/scope-menu') }}
     {% set search_mode = 'special' %}
     {% set search_label = 'Search Special Collections'|t %}
     {% set search_placeholder = 'Search the collections'|t %}

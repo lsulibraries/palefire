@@ -327,6 +327,66 @@
         });
         panel.addEventListener('hide.bs.offcanvas', () => menu.close(false));
       });
+
+      // The Special Collections and Oral History heroes: their search opens
+      // Combined Search in Special Collections (Oral History's with Oral
+      // histories its one source), set by hidden fields. The menu changes
+      // those fields; the page's own scope comes first-chosen and keeps the
+      // page's placeholder. Oral History's adds Oral histories, a part of
+      // Special Collections, after it. Its list floats over what follows.
+      once('pf-scope-hero', '.pf-landing__form:not(.pf-panel__search)', context).forEach((form) => {
+        const field = form.querySelector('.pf-landing__field');
+        const input = field && field.querySelector('input[type="search"]');
+        const mode = form.querySelector(':scope > input[type="hidden"][name="mode"]');
+        const radios = [...document.querySelectorAll('.pf-panel__modes input[type="radio"][name="mode"]')];
+        if (!input || !mode || !radios.length) {
+          return;
+        }
+        const sources = [...form.querySelectorAll(':scope > input[type="hidden"][name="source[]"]')];
+        const oral = sources.some((source) => source.value === 'oral_histories');
+        const scopes = radios.map((radio) => {
+          const label = document.querySelector(`label[for="${CSS.escape(radio.id)}"]`)?.textContent.trim() || radio.value;
+          return {
+            value: radio.value,
+            label,
+            short: radio.value === 'special' ? Drupal.t('Special') : label,
+            about: document.getElementById(`${radio.id}-about`)?.textContent.trim() || '',
+          };
+        });
+        if (oral) {
+          scopes.splice(scopes.findIndex((scope) => scope.value === 'special') + 1, 0, {
+            value: 'oral_histories',
+            label: Drupal.t('Oral histories'),
+            short: Drupal.t('Oral histories'),
+            about: Drupal.t('Recorded interviews from the T. Harry Williams Center for Oral History.'),
+          });
+        }
+        const own = oral ? 'oral_histories' : mode.value;
+        const original = input.placeholder;
+        const menu = create({
+          scopes,
+          current: own,
+          onChoose: (value) => {
+            // The page's typed examples are its own scope's: stopped, and
+            // not started again in another (search-field.js).
+            input.dataset.pfScope = value === own ? '' : value;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dataset.pfIndexPlaceholder = value === own ? original : placeholder(value);
+            input.placeholder = input.dataset.pfIndexPlaceholder;
+            sources.forEach((source) => (value === 'oral_histories' ? form.prepend(source) : source.remove()));
+            if (value === 'all') {
+              mode.remove();
+            }
+            else {
+              mode.value = value === 'oral_histories' ? 'special' : value;
+              form.prepend(mode);
+            }
+          },
+        });
+        menu.root.append(menu.list);
+        field.prepend(menu.root);
+        form.classList.add('has-scope');
+      });
     },
   };
 })(Drupal, once);

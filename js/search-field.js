@@ -33,10 +33,12 @@
     const wait = (ms, next) => {
       timer = window.setTimeout(next, ms);
     };
+    // Back to the field's own words: the scope's, once a scope menu has
+    // named another (scope-menu.js), or what it had.
     const stop = () => {
       running = false;
       window.clearTimeout(timer);
-      input.setAttribute('placeholder', original);
+      input.setAttribute('placeholder', input.dataset.pfIndexPlaceholder ?? original);
     };
     const type = (word, length) => {
       if (!running) {
@@ -64,7 +66,7 @@
       }
     };
     const start = () => {
-      if (!input.isConnected || running || input.value || document.activeElement === input || document.hidden || !examples.length || still()) {
+      if (!input.isConnected || running || input.value || input.dataset.pfScope || document.activeElement === input || document.hidden || !examples.length || still()) {
         return;
       }
       running = true;

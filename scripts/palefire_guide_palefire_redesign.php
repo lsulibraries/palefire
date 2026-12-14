@@ -2483,6 +2483,7 @@ HTML),
 HTML),
   $text('Mon Dec 14: Where to search, in the search field', <<<'HTML'
 <ul>
+<li>[design] The Special Collections and Oral History search bars get the same menu for where to search, set to Special Collections (on Oral History, to Oral histories, a new choice under it). The menu’s box is a shade darker than the field, and the gold line that draws along the field on hover runs under it too, on every search bar with the menu.</li>
 <li>[design] On Combined Search, what you searched is now the page’s title, with “12 results in Special Collections” under it and Combined Search in the small line above, and it leads the browser tab’s name. Feedback and Search tips move under the list of sources, the results start level with that list, and the box for where to search has more room at its sides.</li>
 <li>[design] On Combined Search, Feedback and Search tips move above the search field, at its right end, and the empty row with its line under the field goes, so the results start right after it. In Special Collections, Research and Website the first row of the Source list now says the scope’s name instead of All sources, which read as every source in the Libraries.</li>
 <li>[fix] In the header’s search window, the search field’s frosted glass now really blurs the gold ribbon behind it; the browser had been drawing it sharp.</li>

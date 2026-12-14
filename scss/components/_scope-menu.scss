@@ -27,6 +27,9 @@
   flex: none;
   margin: .5rem 0 .5rem .5rem;
   border: 1px solid var(--pf-scope-line);
+  // A shade darker than the field, so it reads as a control of its own: the
+  // darkest ink at 16%, which darkens a dark field and a light one alike.
+  background-color: rgb(24 18 13 / .16);
   color: var(--pf-scope-fg);
 
   @media (prefers-reduced-motion: no-preference) {
@@ -273,4 +276,96 @@
       padding-inline-start: 1rem;
     }
   }
+}
+
+// The Special Collections and Oral History heroes: the button at the field's
+// start, the list floating over what follows, from the field's edge.
+// While it's open, above what follows: the hero lifts each of its parts to
+// z-index 1 (_landing-features.scss), so Upcoming, after it, painted over it.
+.pf-landing .pf-landing__lead .pf-landing__form.has-scope:has(.pf-scope.is-open) {
+  position: relative;
+  z-index: 30;
+}
+
+.pf-landing__form.has-scope {
+  .pf-landing__field {
+    position: relative;
+  }
+
+
+  .pf-scope {
+    margin-block: .5rem;
+  }
+
+  .pf-scope__list {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + .375rem);
+    inset-inline-start: -1px;
+    width: min(27rem, calc(100% + 2px));
+    box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / .45);
+  }
+
+  .pf-scope__button {
+    padding-inline: 1rem .875rem;
+  }
+
+  @media (max-width: 35.98rem) {
+    .pf-scope__button {
+      gap: .375rem;
+      padding-inline: .875rem .75rem;
+      letter-spacing: .1em;
+    }
+
+    .pf-scope__long {
+      @include visually-hidden;
+    }
+
+    .pf-scope__short {
+      display: inline;
+    }
+  }
+}
+
+// The gold line along the field's foot, on hover (and while a search loads
+// on the page), runs under the scope button too: drawn by the field, not by
+// its input, which now starts after the button. It ends under the Search
+// button, gold on gold. Focused, it folds into the gold frame as before.
+:is(.pf-landing__field, .pf-index__field):has(> .pf-scope) {
+  position: relative;
+
+  // The input's own line, which stopped at the button.
+  :is(.pf-landing__input, .pf-index__input) {
+    background-image: none !important;
+    animation: none !important;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--pf-g-accent, var(--pf-toc-accent));
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.pf-a11y-motion) & {
+        transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+      }
+    }
+  }
+
+  &:hover::after {
+    transform: none;
+  }
+
+  &:focus-within::after {
+    transform: scaleY(0);
+  }
+}
+
+[dir="rtl"] :is(.pf-landing__field, .pf-index__field):has(> .pf-scope)::after {
+  transform-origin: right center;
 }
