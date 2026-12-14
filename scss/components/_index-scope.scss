@@ -44,12 +44,53 @@
   z-index: 20;
 }
 
-// The modes row's links stay, out of sight, for the menu to follow.
+// The modes row's links stay, out of sight, for the menu to follow. What's
+// left of the row, Feedback and Search tips, moves above the field at its
+// right end, on the line just over it (the lede's, or with results the
+// title's), and the row's hairline goes: the results follow the field.
 .pf-index__bar.has-scope {
   justify-content: flex-end;
+  gap: 0 1.5rem;
+  margin-top: 0;
+  border-bottom: 0;
 
   .pf-index__modes {
     display: none;
+  }
+}
+
+// On a phone a line of their own over the field, at its end.
+.pf-index__head:has(> .pf-index__bar.has-scope) > .pf-index__form {
+  order: 1;
+}
+
+@media (min-width: 36rem) {
+  .pf-index__head:has(> .pf-index__bar.has-scope) {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    > .pf-index__bar {
+      grid-column: 2;
+      grid-row: 3;
+      align-self: end;
+    }
+
+    > .pf-index__lede {
+      grid-column: 1;
+    }
+  }
+
+  .pf-index:has(.pf-index__echo) .pf-index__head:has(> .pf-index__bar.has-scope) {
+    > .pf-index__title {
+      grid-column: 1;
+    }
+
+    > .pf-index__bar {
+      grid-row: 2;
+    }
   }
 }
 

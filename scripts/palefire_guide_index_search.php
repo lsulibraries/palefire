@@ -522,6 +522,8 @@ HTML),
 <li>The four places to search move from the tabs under the field into a menu at the field’s start: a small box in mono capitals, like the Ctrl K key the field had. Opened, it lists All first and the other three under Narrow to, since each is part of All, with a line on what each covers.</li>
 <li>After a search each place shows its count: the sum of its sources, counted once the page’s own results are in, mostly from what the browser already has. Someone searching everything now sees that Special Collections has 30 results for their words without leaving the page. All and Research read alike, because Discovery’s count is most of both; that may change.</li>
 <li>The empty field says what it will search: Search everything, Search Special Collections. In Special Collections it still types examples, and puts that back when they stop.</li>
+<li>Feedback and Search tips move above the field, at its end on the title’s line (on a phone a line of their own), and the row under the field and its hairline go: the results follow the field.</li>
+<li>The Source list’s first row names the scope outside All (“Special Collections”), not All sources: in a scope, all sources means only that scope’s.</li>
 <li>In the header’s search window the field’s frosted glass now blurs the ribbon behind it, as on the page; the browser had been drawing it sharp there.</li>
 <li>Chosen from three studies side by side (docs/mockups/search-scope-menu.html): an open label with a divider read as a heading, and the browser’s own menu can’t say what each place covers.</li>
 </ul>

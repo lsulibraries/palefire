@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined Search: the searched words as the title</title>
+<style>
+  :root { color-scheme: dark; --fg: #f3efe7; --muted: #b8b2a8; --accent: #f0d898; --line: rgb(243 239 231 / .2); }
+  body { margin: 0; background: #1f1d21; color: var(--fg); font: 1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 76rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  .kicker { font: 700 .75rem/1.5 Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.05; letter-spacing: -.02em; margin: .5rem 0 1rem; color: var(--accent); font-weight: 500; }
+  h2 { font-size: 1.5rem; margin: 3.5rem 0 .25rem; font-weight: 500; }
+  h2 span { color: var(--accent); font: 700 .8rem Consolas, monospace; letter-spacing: .16em; margin-right: .75rem; vertical-align: .2em; }
+  p { max-width: 46rem; color: var(--muted); margin: .25rem 0 1rem; }
+  p strong { color: var(--fg); font-weight: 600; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .rec { border-left: 2px solid var(--accent); padding: .25rem 0 .25rem 1.25rem; margin: 2rem 0; }
+  .rec p { color: var(--fg); }
+  ul { max-width: 46rem; color: var(--muted); padding-left: 1.25rem; }
+  li { margin: .25rem 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Combined Search · Study</p>
+<h1>The searched words as the page title</h1>
+<p>Searched for “green lantern” in Special Collections, on the live page with the new scope menu. Each option at 1440px; all four on a phone at the end.</p>
+
+<div class="rec">
+<p><strong>Recommended: D.</strong> The words become the title, “Combined Search” moves up to the small kicker, and one line under the title gives the total and the scope. That line takes over from the “Results for” label above the results, which goes. The page then says what you searched, where, and how much came back, all in one place, with no repeated words, and the first result sits about as high as it does now. B is the plainer version of the same idea, if the count line feels like too much.</p>
+</div>
+
+<h2><span>A</span>As it is now</h2>
+<p>“Combined Search” stays the title, and the searched words appear again as a large label over the results. The words show up three times (title area, field, label), and the title never changes.</p>
+<img src="search-title-query/A-1440.png" width="1440" height="820" alt="Option A: the title reads Combined Search, and green lantern is set large above the results.">
+
+<h2><span>B</span>The words as the title</h2>
+<p>The kicker reads “LSU Libraries — Combined Search”, the title is the searched words, and the label over the results goes. This is how museum and archive search pages tend to work: the title is what you came for.</p>
+<img src="search-title-query/B-1440.png" width="1440" height="820" alt="Option B: the title reads green lantern in large gold type, with Combined Search in the small label above it.">
+
+<h2><span>C</span>A sentence</h2>
+<p>“Results for ‘green lantern’ in Special Collections”. This is the clearest wording for a screen reader or a browser tab, but it's long. It wraps to two lines on phones, and a long search would wrap further.</p>
+<img src="search-title-query/C-1440.png" width="1440" height="820" alt="Option C: the title reads Results for green lantern in Special Collections.">
+
+<h2><span>D</span>The words, plus the total and the scope</h2>
+<p>B with one muted line under it: “12 results in Special Collections”. The number comes from the scope menu's count, so it's filled in once the outside sources have answered. Until then the line reads “Results in Special Collections”.</p>
+<img src="search-title-query/D-1440.png" width="1440" height="820" alt="Option D: green lantern as the title, with 12 results in Special Collections under it.">
+
+<h2><span>390px</span>On a phone: A, B, C, D</h2>
+<img src="search-title-query/phones-390.png" width="1590" height="560" alt="The four options side by side at 390px wide.">
+
+<h2>If we build it</h2>
+<ul>
+<li>The browser tab should follow the title: “green lantern · Combined Search · LSU Libraries”, which also helps when someone has several searches open.</li>
+<li>For screen readers the heading would read “Results for green lantern in Special Collections”, with the extra words visually hidden, so it still says what the page is.</li>
+<li>The title is set in the palefire_search template, and the in-place search would update it along with the results. That's a small module change, plus the theme script.</li>
+<li>The landing page (nothing searched yet) keeps “Combined Search” as its title.</li>
+<li>Very long searches: the title steps down a size past about 40 characters and is capped at three lines.</li>
+</ul>
+</main>
+</body>
+</html>
