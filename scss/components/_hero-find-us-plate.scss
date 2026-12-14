@@ -10,9 +10,28 @@
 // Play is not in Contents), and so does Next at Hill, an event 14 days away
 // or less (.pf-hero-banner--next). Wider screens keep the column of rows.
 // Mockup and evaluation: docs/mockups/special-mobile-hero.html (option A).
+//
+// With Upcoming under the search (_hero-coming.scss), the plate starts
+// there instead: the list sits on the same solid color as Find us after it,
+// the fade above its label, and Find us carries the color on with no fade
+// of its own.
 
 $pf-plate-hero: 'html:root .pf-landing.pf-landing--cover.pf-landing--wash > .pf-landing__lead.pf-landing__lead--hero';
 $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--map)';
+
+// The fade from the film into the plate's color, eased (slow to start,
+// gentle to land), so no edge shows where it ends.
+@function pf-plate-fade() {
+  @return linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--pf-plate-bg) 6%, transparent) calc(var(--pf-plate-fade) * .15),
+    color-mix(in srgb, var(--pf-plate-bg) 20%, transparent) calc(var(--pf-plate-fade) * .3),
+    color-mix(in srgb, var(--pf-plate-bg) 45%, transparent) calc(var(--pf-plate-fade) * .48),
+    color-mix(in srgb, var(--pf-plate-bg) 72%, transparent) calc(var(--pf-plate-fade) * .66),
+    color-mix(in srgb, var(--pf-plate-bg) 90%, transparent) calc(var(--pf-plate-fade) * .82),
+    var(--pf-plate-bg) var(--pf-plate-fade)
+  );
+}
 
 @container pf-cover (width < 44rem) {
   #{$pf-plate-hero} {
@@ -52,16 +71,7 @@ $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--ma
       > .pf-hero-banner.pf-hero-banner--map {
         display: block;
         padding: var(--pf-plate-top) 0 .5rem;
-        border-image:
-          linear-gradient(
-            transparent,
-            color-mix(in srgb, var(--pf-plate-bg) 6%, transparent) calc(var(--pf-plate-fade) * .15),
-            color-mix(in srgb, var(--pf-plate-bg) 20%, transparent) calc(var(--pf-plate-fade) * .3),
-            color-mix(in srgb, var(--pf-plate-bg) 45%, transparent) calc(var(--pf-plate-fade) * .48),
-            color-mix(in srgb, var(--pf-plate-bg) 72%, transparent) calc(var(--pf-plate-fade) * .66),
-            color-mix(in srgb, var(--pf-plate-bg) 90%, transparent) calc(var(--pf-plate-fade) * .82),
-            var(--pf-plate-bg) var(--pf-plate-fade)
-          ) fill 0 / 0 / 0 100vmax;
+        border-image: pf-plate-fade() fill 0 / 0 / 0 100vmax;
 
         // No number column and no row hairline: one block on the plate.
         &::before,
@@ -114,6 +124,25 @@ $pf-plate-list: '.pf-hero-banners.pf-hero-banners--toc:has(> .pf-hero-banner--ma
     // (:has() can't hold another :has(), so the list is named directly.)
     &:has(.pf-hero-banners--toc > .pf-hero-banner--map) > .pf-quick-guide {
       --pf-quick-band-top: 0px;
+    }
+
+    // Upcoming on the plate: the fade is its own, a little shorter (it
+    // follows the search closely), and its color runs down past its foot to
+    // meet Find us, which is then solid from its top.
+    &.pf-landing__lead--coming:has(.pf-hero-banners--toc > .pf-hero-banner--map) {
+      --pf-plate-fade: 4rem;
+
+      .pf-hero-coming {
+        margin-top: 0;
+        padding-top: var(--pf-plate-top);
+        // (1px over, so no hairline of film shows between the two.)
+        border-image: pf-plate-fade() fill 0 / 0 / 0 100vmax calc(var(--pf-grid-gutter) + 1px);
+      }
+
+      #{$pf-plate-list} > .pf-hero-banner.pf-hero-banner--map {
+        padding-top: .5rem;
+        border-image: linear-gradient(var(--pf-plate-bg), var(--pf-plate-bg)) fill 0 / 0 / 0 100vmax;
+      }
     }
   }
 }

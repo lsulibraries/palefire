@@ -2518,6 +2518,13 @@ HTML),
 <li>[accessibility] The reveal never delays a tap or a key, and it does not play for readers who ask for reduced motion.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: More of the ribbon through the search box', <<<'HTML'
+<ul>
+<li>[design] On Combined Search, the search box is clearer glass: more of the light and movement of the ribbon behind it comes through. The words you type and the example searches were measured against the brightest moment of the ribbon and stay easy to read.</li>
+<li>[fix] On Special Collections, the gold line under the search box now draws and leaves as one line when you point at it. A short piece used to lag behind under the Ctrl K hint, and the line ran across the Search button while it was white.</li>
+<li>[design] On phones, the upcoming events under the Special Collections search now sit on the same solid background as the campus map that follows, so the two read as one block and the film fades out above them.</li>
+</ul>
+HTML),
   $text('Mon Dec 14: Ctrl+K goes to the search box you can see', <<<'HTML'
 <ul>
 <li>[fix] On Special Collections and other pages with a search box of their own, pressing Ctrl+K (⌘K on a Mac) or clicking the magnifying glass in the header now puts the cursor in that box, with a brief gold ring around it, instead of opening a second search window on top of it. Once the box has scrolled out of view, both open the search window as before, so readers keep their place on the page.</li>

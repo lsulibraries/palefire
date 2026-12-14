@@ -360,8 +360,9 @@
 
 // The gold line along the field's foot, on hover (and while a search loads
 // on the page), runs under the scope button too: drawn by the field, not by
-// its input, which now starts after the button. It ends under the Search
-// button, gold on gold. Focused, it folds into the gold frame as before.
+// its input, which now starts after the button. It ends at the Search
+// button, which lies over it (a hero's: hovered, that button turns white, and
+// the line ran across it). Focused, it folds into the gold frame as before.
 :is(.pf-landing__field, .pf-index__field):has(> .pf-scope) {
   position: relative;
 
@@ -369,6 +370,16 @@
   :is(.pf-landing__input, .pf-index__input) {
     background-image: none !important;
     animation: none !important;
+  }
+
+  // The key hint's piece of that old line (_landing-features.scss) too: it
+  // came in late over this one and trailed it out as a loose dash.
+  .pf-landing__key {
+    background-image: none !important;
+  }
+
+  > .pf-landing__submit {
+    z-index: 1;
   }
 
   &::after {

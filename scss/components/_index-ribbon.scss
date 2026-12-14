@@ -6,7 +6,8 @@
 // every side instead of ending on a line. On the left, where the kicker, title
 // and lede are read, it stays faint, and it is mostly gone by the row of
 // modes, Feedback and Search tips. On wider screens the field is frosted
-// glass over it (below); typed words stay at 9:1 or more over a passing ripple.
+// glass over it (below); typed words stay at 6.5:1 or more over a passing
+// ripple, and the placeholder at 5:1 or more.
 
 .pf-index__head:has(> .pf-index-ribbon) {
   position: relative;
@@ -52,8 +53,13 @@
   }
 }
 
-// The field as frosted glass: half its fill, with the ribbon blurred behind
-// it, so the strands glow softly through instead of stopping at its edge.
+// The field as frosted glass: 30% of its fill, with the ribbon blurred a
+// little behind it, so the strands' light and movement come through instead
+// of stopping at its edge (at first half its fill and a 14px blur, which
+// smeared the strands away). The blur is what keeps words readable: a bare
+// strand can be as bright as the type, so no less than 10px. The placeholder
+// is brighter here, to keep 5:1 over the brightest ripple (its usual gray
+// fell to 3.5:1).
 // Only from 48rem, where the ribbon is strong behind the field (on a phone
 // it's faint there, and a blur over a moving canvas costs most on slow
 // phones), only once the ribbon is shown, and only where the blur works:
@@ -62,9 +68,14 @@
 @media (min-width: 48rem) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .pf-index__head:has(> .pf-index-ribbon.is-shown) .pf-index__field {
-      background: color-mix(in srgb, color-mix(in srgb, var(--pf-index-fg) 4%, var(--pf-g-surface, var(--bs-body-bg))) 50%, transparent);
-      -webkit-backdrop-filter: blur(14px) saturate(1.2);
-      backdrop-filter: blur(14px) saturate(1.2);
+      background: color-mix(in srgb, color-mix(in srgb, var(--pf-index-fg) 4%, var(--pf-g-surface, var(--bs-body-bg))) 30%, transparent);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2);
+      backdrop-filter: blur(10px) saturate(1.2);
+    }
+
+    .pf-index__head:has(> .pf-index-ribbon.is-shown) .pf-index__input::placeholder {
+      color: color-mix(in srgb, var(--pf-index-fg) 86%, var(--pf-g-surface, var(--bs-body-bg)));
+      opacity: 1;
     }
   }
 }
