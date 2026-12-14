@@ -6,7 +6,7 @@
  * Below lg they are drawers from the left (inside the phone menu, from the
  * right: openOverMenu, palefire.js). From lg up each opens where its job
  * fits (placeWide, below; _utility-panels.scss "From lg up"):
- * - Search: a modal box in the middle, over a dimmed, blurred page.
+ * - Search: a modal box just under its icon, over a dimmed, blurred page.
  * - Hours, Accounts, Settings: a panel just under its icon, not modal. A
  *   click or focus anywhere else, Escape or its × closes it. Settings
  *   leaves the page undimmed, so its colors show as they are picked.
@@ -536,12 +536,13 @@
   Drupal.palefirePanel = panelInstance;
 
   // Under its icon, the panel's right edge on the icon's, kept on screen
-  // and clear of an open Ask Us (which docks on the right).
+  // and clear of an open Ask Us (which docks on the right). Search too
+  // (2026-12-14), though it keeps its backdrop: the hand is already there.
   function placeWide(panel, trigger) {
     const bar = trigger.closest('.pf-header') || trigger;
     const top = Math.round(bar.getBoundingClientRect().bottom) + GAP;
     panel.style.setProperty('--pf-pop-top', `${top}px`);
-    if (!LIGHT.includes(panel.dataset.pfPanel)) {
+    if (!LIGHT.includes(panel.dataset.pfPanel) && panel.dataset.pfPanel !== 'search') {
       return;
     }
     const width = panel.offsetWidth || 384;

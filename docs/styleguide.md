@@ -208,6 +208,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-14:** `.pf-panel--search` from lg sits under its icon: `top: var(--pf-pop-top)`, `right: var(--pf-pop-right)` (set by `placeWide`, as for Hours, Accounts and Settings), `min(44rem, 100vw - 2rem)` wide, `max-height` to 1rem above the foot; it opens with the shared `--pf-pop-shift` (no more `translateX(-50%)`). Its backdrop is unchanged.
 - **2026-12-14:** Collections cabinet: no row of buttons at the drawer's foot (search link and primary page button removed); `.pf-cabinet__actions` is one left-aligned rule and `.pf-cabinet__actions--top` is gone. The button is `.pf-exhibit-button--primary` when the ledger names the drawer's `link` (Williams Center), `.pf-cabinet__go--more` otherwise.
 - **2026-12-14:** `.pf-scope` border transparent at rest (45% on hover and `.is-open`, accent with focus); `.pf-panel--search.has-scope` from 36rem: `.pf-scope__button` padding `.375rem .75rem .375rem .875rem`, short name. `.pf-accounts__list` has no top border and its last link no bottom border.
 - **2026-12-14:** Collections cabinet: `.pf-cabinet__actions--top` (the row under the figures) is `justify-content: flex-start`; the foot row stays at the right. `.pf-cabinet__go--photos` is visually hidden unless `:focus-visible` (min sizes zeroed so the hidden box is 1px).

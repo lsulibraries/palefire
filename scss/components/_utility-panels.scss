@@ -609,8 +609,9 @@ html.pf-reading-dark[data-pf-panel] .offcanvas-backdrop.show {
 // Each panel opens where its job fits (2026-12-11), placed by
 // js/utility-panels.js (placeWide: --pf-pop-top under the bar,
 // --pf-pop-right under the icon):
-// - Search: a box in the middle, over the page washed and blurred as
-//   under the other panels (pf-panel-veil-look), the header kept sharp.
+// - Search: under its icon as the panels below (2026-12-14; until then a
+//   box in the middle), over the page washed and blurred as under the other
+//   panels (pf-panel-veil-look), the header kept sharp.
 // - Hours, Accounts, Settings: a panel under its icon, no backdrop (the
 //   page stays in view; Settings' colors show as they are picked).
 // - Ask Us: docked on the right from the bar to the foot of the screen, no
@@ -689,18 +690,14 @@ $pf-veil-ease: cubic-bezier(.45, 0, .25, 1);
     height: auto;
   }
 
-  // In the middle, a little above center, so the box can grow downward.
+  // Under its icon, as Hours, Accounts and Settings are: the hand is
+  // already there for the scope menu and the Search button.
   .pf-panel--search.offcanvas {
-    --pf-pop-shift: translate(-50%, .5rem) scale(.98);
-    top: 12vh;
-    left: 50%;
-    width: min(44rem, calc(100vw - 4rem));
-    max-height: 76vh;
-
-    &.showing,
-    &.show:not(.hiding) {
-      transform: translateX(-50%);
-    }
+    top: var(--pf-pop-top, 4.5rem);
+    right: var(--pf-pop-right, 1rem);
+    left: auto;
+    width: min(44rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - var(--pf-pop-top, 4.5rem) - 1rem);
 
     // The field as the Special Collections and Oral History heroes have it:
     // a fill and no frame (the frame turns the accent on focus,
@@ -1018,7 +1015,7 @@ $pf-veil-ease: cubic-bezier(.45, 0, .25, 1);
     }
   }
 
-  // Reduced motion: a fade in place (Search keeps its centering), and a
+  // Reduced motion: a fade in place, and a
   // quick fade for the veil.
   @media (prefers-reduced-motion: reduce) {
     .pf-panel-veil,
@@ -1029,10 +1026,6 @@ $pf-veil-ease: cubic-bezier(.45, 0, .25, 1);
 
     .pf-panel.offcanvas.offcanvas {
       --pf-pop-shift: none;
-    }
-
-    .pf-panel--search.offcanvas.offcanvas {
-      --pf-pop-shift: translateX(-50%);
     }
   }
 
@@ -1045,10 +1038,6 @@ $pf-veil-ease: cubic-bezier(.45, 0, .25, 1);
 
     .pf-panel.offcanvas.offcanvas {
       --pf-pop-shift: none;
-    }
-
-    .pf-panel--search.offcanvas.offcanvas {
-      --pf-pop-shift: translateX(-50%);
     }
   }
 }

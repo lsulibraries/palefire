@@ -7,8 +7,11 @@ it) when it is reversed, and say what replaced it.
 ## Header and utility panels
 
 - **2026-12-11: from lg up each utility panel opens where its job fits;
-  below lg they stay drawers.** Search is a centered modal (the page dimmed
-  and blurred): while searching the page behind does not matter, and Ctrl+K
+  below lg they stay drawers.** Search is a modal (the page dimmed and
+  blurred), since 2026-12-14 under its icon like the others: the icon is
+  how most people open it, and its scope menu and Search button are clicked
+  where the hand already is (it was centered at first, as Ctrl+K promises a
+  palette). While searching the page behind does not matter, and Ctrl+K
   promises a palette. Hours and Accounts are popovers under their icon (a
   glance and a short menu need no backdrop). Settings is a popover with no
   dimming, so the colors can be judged on the page as they change. Ask Us

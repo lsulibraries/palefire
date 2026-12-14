@@ -2483,6 +2483,7 @@ HTML),
 HTML),
   $text('Mon Dec 14: Where to search, in the search field', <<<'HTML'
 <ul>
+<li>[design] On a wide screen the search window now opens right under the search icon, like the Hours, Accounts and Settings panels, in place of the middle of the screen, so the scope menu and Search button are where your hand already is. The page behind still dims and blurs, and Ctrl+K opens it in the same place.</li>
 <li>[design] The box for where to search loses its outline at rest: its darker fill is enough, and the outline comes in on hover. In the header’s search window it sits evenly inside the shorter field and reads Special, so the words start where you expect. The Accounts panel drops two doubled lines, at the top and bottom of its list.</li>
 <li>[design] The Special Collections and Oral History search bars get the same menu for where to search, set to Special Collections (on Oral History, to Oral histories, a new choice under it). The menu’s box is a shade darker than the field, and the gold line that draws along the field on hover runs under it too, on every search bar with the menu.</li>
 <li>[design] On Combined Search, what you searched is now the page’s title, with “12 results in Special Collections” under it and Combined Search in the small line above, and it leads the browser tab’s name. Feedback and Search tips move under the list of sources, the results start level with that list, and the box for where to search has more room at its sides.</li>
