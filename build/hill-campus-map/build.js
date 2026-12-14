@@ -53,7 +53,7 @@ const HEIGHTS = {
 // banner's 200-420 px only the nearest names can be read, so the others
 // (placed for a ~660 px drawing) are kept here but left out.
 const LABELS = [
-  { kind: 'stand', key: true, name: 'Hill Memorial Library', text: 'Hill|Memorial', at: [-19.3, -35.1], h: 17, start: true, cls: ' is-hill' },
+  { kind: 'stand', key: true, name: 'Hill Memorial Library', text: 'Hill|Memorial|Library', at: [-19.3, -35.1], h: 17, start: true, cls: ' is-hill' },
   { kind: 'stand', key: true, name: 'Middleton Library', text: 'Main|Library' },
   { kind: 'stand', key: true, name: 'Allen Hall', text: 'Allen' },
   { kind: 'stand', key: true, name: 'Peabody Hall', text: 'Peabody' },
@@ -69,7 +69,7 @@ const LABELS = [
   { kind: 'stand', name: 'Himes Hall', at: [228, -62.5], h: 7.4, text: 'Himes' },
   { kind: 'stand', name: 'Thomas Boyd Hall', at: [218, 61], h: 9, text: 'Thomas|Boyd' },
   { kind: 'lie', key: true, at: [140.5, -136], text: 'The Quad' },
-  { kind: 'lie', key: true, road: 'Field House Drive', at: [-93, 40], text: 'Field House Dr' },
+  { kind: 'lie', key: true, road: 'Field House Drive', at: [-165, 12], text: 'Field House Dr' },
   { kind: 'lie', road: 'Tower Drive', at: [313, -120], text: 'Tower Dr' },
 ];
 

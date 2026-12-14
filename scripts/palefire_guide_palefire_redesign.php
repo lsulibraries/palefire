@@ -2471,6 +2471,11 @@ HTML),
 <li>[fix] On a wide screen, Combined Search’s results bar moves up into the breadcrumb bar as you scroll, but in some tabs it stayed a second bar under it, often for signed-in staff. It now docks every time: the page checks the bar afresh as you scroll, so a bar put back in the page, a breadcrumb filled in late or a tab that was asleep no longer leaves it stuck.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Hill Memorial Library on the campus map', <<<'HTML'
+<ul>
+<li>[content] The campus map in Special Collections’ “Find us” names Hill by its full name, Hill Memorial Library, on three lines, to match Main Library beside it. Field House Drive’s name moved down its street to make room.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
