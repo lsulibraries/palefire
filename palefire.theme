@@ -471,6 +471,16 @@ function _palefire_hero_rules(ParagraphInterface $paragraph): array {
 }
 
 /**
+ * Whether the landing hero draws the page's News and events as its part 02.
+ *
+ * Off for now (2026-12-14): the section is held back, still left out of the
+ * page and both contents lists (_palefire_hero_news()), but with no number,
+ * part or column row in the hero; its next events show as a list under the
+ * hero's search instead (_palefire_hero_coming()). TRUE brings the part back.
+ */
+const PALEFIRE_HERO_NEWS_PART = FALSE;
+
+/**
  * The landing hero's index numbers, by rule key (_palefire_hero_rules()).
  *
  * Each is a section of its own, in the order the hero shows them. With the
@@ -487,6 +497,10 @@ function _palefire_hero_index(ParagraphInterface $paragraph): array {
   $rules = _palefire_hero_rules($paragraph);
   if (in_array('rooms', $rules, TRUE)) {
     $rules = array_values(array_diff($rules, ['hours']));
+  }
+  // News and events held back (PALEFIRE_HERO_NEWS_PART): no number.
+  if (!PALEFIRE_HERO_NEWS_PART) {
+    $rules = array_values(array_diff($rules, ['news']));
   }
   $index = [];
   foreach ($rules as $i => $rule) {
@@ -674,6 +688,27 @@ function _palefire_hero_news_part(ParagraphInterface $hero, array &$variables): 
 }
 
 /**
+ * The next events under the landing hero's search, for landing.html.twig.
+ *
+ * While the page's News and events is held back (PALEFIRE_HERO_NEWS_PART):
+ * up to three of its events (_palefire_news_events()) and the section's
+ * Link as calendar. Empty when the hero would not draw the section
+ * (_palefire_hero_news()) or it has no event: a post or exhibition
+ * feature shows nothing here.
+ */
+function _palefire_hero_coming(ParagraphInterface $hero, array &$variables): array {
+  $news = _palefire_hero_news($hero);
+  if (!$news) {
+    return [];
+  }
+  $cache = CacheableMetadata::createFromRenderArray($variables)->addCacheableDependency($news);
+  $built = _palefire_news_events($news, $cache);
+  $cache->applyTo($variables);
+  $events = array_slice($built['events'] ?? [], 0, 3);
+  return $events ? ['events' => $events, 'calendar' => $built['calendar'] ?? ''] : [];
+}
+
+/**
  * Whether a Tab's blocks draw the request paths.
  *
  * TRUE when one of its published Guide texts has a paragraph that is only
@@ -814,6 +849,8 @@ function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
     }
     // Part 02: the page's News and events (_palefire_hero_news_part()).
     $variables['hero_news'] = isset($variables['hero_index']['news']) ? _palefire_hero_news_part($paragraph, $variables) : NULL;
+    // Held back: its next events under the search (_palefire_hero_coming()).
+    $variables['hero_coming'] = PALEFIRE_HERO_NEWS_PART ? [] : _palefire_hero_coming($paragraph, $variables);
     // Hidden or not, its cache tags, so the hero redraws when it has
     // something to show (_palefire_page_news()).
     if ($host instanceof NodeInterface) {

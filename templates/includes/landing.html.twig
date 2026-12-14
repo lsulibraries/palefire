@@ -298,7 +298,8 @@
       <div class="pf-landing__dock">{{ video_toggle }}</div>
     {% endif %}
   {% endif %}
-  <div class="pf-landing__lead{{ hero ? ' pf-landing__lead--hero' }}"{% if toc_home_id %} id="{{ toc_home_id }}" tabindex="-1"{% endif %}>
+  {% set coming = hero and cover and hero_coming|default([]) %}
+  <div class="pf-landing__lead{{ hero ? ' pf-landing__lead--hero' }}{{ coming ? ' pf-landing__lead--coming' }}"{% if toc_home_id %} id="{{ toc_home_id }}" tabindex="-1"{% endif %}>
     {# Hero: the title and the intro share .pf-landing__top: the intro
        under the title, beside it from xl (_landing-features.scss). Today's
        hours are a line under the title (below).
@@ -446,6 +447,48 @@
         </button>
       </div>
     </form>
+    {# Upcoming (hero_coming, _palefire_hero_coming()): the next events at
+       Hill under the search while the page's News and events is held back,
+       in that section's row voice, each row to its LibCal page; All events
+       to the section's Link. js/hero-coming.js drops a row whose event has
+       ended since the page was cached, and the list with the last one.
+       _hero-coming.scss places it on the stage and on a phone. #}
+    {% if coming %}
+      {{ attach_library('palefire/hero-coming') }}
+      <div class="pf-hero-coming" data-pf-hero-coming>
+        <div class="pf-hero-coming__head">
+          <p class="pf-hero-coming__label" id="{{ input_id }}-coming">{{ 'Upcoming'|t }}</p>
+          {% if hero_coming.calendar %}
+            <a class="pf-hero-coming__all" href="{{ hero_coming.calendar }}">{{ 'All events'|t }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          {% endif %}
+        </div>
+        <ol class="pf-hero-coming__rows" role="list" aria-labelledby="{{ input_id }}-coming">
+          {% for event in hero_coming.events %}
+            {% set row_url = event.url ?: hero_coming.calendar %}
+            <li class="pf-hero-coming__item" data-end="{{ event.end }}">
+              <{{ row_url ? 'a' : 'div' }} class="pf-hero-coming__row"{% if row_url %} href="{{ row_url }}"{% endif %}>
+                <span class="pf-hero-coming__date" aria-hidden="true">{{ event.n }}<span>{{ event.mon }}</span></span>
+                <span class="pf-hero-coming__body">
+                  <span class="visually-hidden">{{ event.date }}: </span>
+                  <span class="pf-hero-coming__title">{{ event.title }}</span>
+                  <span class="pf-hero-coming__meta">{{ event.kind }}{% if event.time %} · {{ event.time }}{% endif %}{% if event.registration %} · {{ 'Registration required'|t }}{% endif %}</span>
+                </span>
+                {% if event.weather and event.weather.high is not null %}
+                  <span class="pf-hero-coming__wx">
+                    {%- if event.weather.paths -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        {%- for d in event.weather.paths %}<path d="{{ d }}"/>{% endfor -%}
+                      </svg>
+                    {%- endif -%}
+                    <span class="visually-hidden">{{ 'Forecast high'|t }} </span>{{ event.weather.high }}°
+                  </span>
+                {% endif %}
+              </{{ row_url ? 'a' : 'div' }}>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endif %}
     {# The scroll cue on the stage: says the page goes on, and moves it without
        a wheel. js/hero-highlights.js shows it; the CSS keeps it to the stage
        (_landing-features.scss). #}

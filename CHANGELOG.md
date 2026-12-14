@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** Landing blog card excerpt: `_palefire_blog_posts()` now reads the body summary, then the body text, and About Text last. Why: on news articles `field_about_text` holds the closing "About LSU Libraries" boilerplate, so every From the blog card on /v2/special showed the same paragraph. The exhibition lists still read About Text first, where it is the exhibition's own description. Also, the Quick Start Guide's option C step note "Chef's choice" is now "Where to look first" (`guide-request-paths.html.twig`), a plainer tone.
+
 - **2026-12-14:** Instagram Statistics: the † note under the table gets its own `.pf-ig__note-line`, says the account's daily views are on record from Aug 23, 2025 (matching the On record from line) and that the chart and figures use only those; About these figures explains the † months too. Why: the definition sat at the end of the * line and was easy to miss.
 
 - **2026-12-14:** Instagram Statistics table: Views no longer shows a dash for Jan-Jul 2025. Where the account's daily views are not on record (they start Aug 22, 2025), `InstagramStats::view()` gives each whole month after the first post kept a `from_posts.views`: the month's posts' lifetime views. The table (Twig and `js/instagram-report.js`) shows it marked `†` with hidden text, in `td.is-from-posts`, and the note under the table says what it is. Chart, figures, sorting and quarters still use the account's views only. Why: every 2025 post has a view count, so the months need not read as blank, but the two measures stay apart.

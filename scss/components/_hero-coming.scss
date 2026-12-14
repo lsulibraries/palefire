@@ -1,0 +1,339 @@
+// Upcoming under the landing hero's search (includes/landing.html.twig,
+// hero_coming, _palefire_hero_coming()), while the page's News and events
+// is held back: the next events at Hill as that section's rows
+// (news-events.scss), on the cover's wash.
+//
+// The list takes the room the search had under it in each layout (the
+// cue's room on the stage, the dock's on a small tablet), and the search
+// keeps a step above the list. The stage's flexible first row gives way
+// to it, so the title rises rather than the search falling off the screen.
+
+$pf-coming-lead: 'html:root .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landing__lead--hero.pf-landing__lead--coming';
+// Over the film and its wash, the small words take the intro's color
+// (--pf-section-fg, measured at 4.5:1 there), not the muted gray, which a
+// bright frame of the film could take under 4.5:1; size sets them apart.
+$pf-coming-muted: var(--pf-section-fg, var(--bs-body-color));
+$pf-coming-ease: $pf-exhibit-ease;
+
+// --- Place -------------------------------------------------------------------
+// A row of its own under the search's (2); the film (phones) and the
+// banners move down one.
+#{$pf-coming-lead} {
+  .pf-landing__stage .pf-landing__form {
+    margin-bottom: 0;
+  }
+
+  .pf-hero-coming {
+    grid-row: 3;
+    margin-top: clamp(1.25rem, 3svh, 2rem);
+    margin-bottom: var(--pf-cover-foot);
+  }
+
+  .pf-landing__media {
+    grid-row: 1 / 4;
+  }
+
+  .pf-hero-banners {
+    grid-row: 4;
+  }
+}
+
+// Phones: the film under the list, then the banners.
+@container pf-cover (width < 44rem) {
+  #{$pf-coming-lead} {
+    .pf-hero-coming {
+      margin-bottom: var(--pf-grid-gutter);
+    }
+
+    .pf-landing__media {
+      grid-row: 4;
+    }
+
+    .pf-hero-banners {
+      grid-row: 5;
+    }
+  }
+
+  // A Video in the main column (.pf-landing--wash): the film is the poster
+  // behind every row and the veil runs on under the list, so the list is
+  // one more row inside both, the banners after it.
+  html:root .pf-landing.pf-landing--cover.pf-landing--wash > .pf-landing__lead.pf-landing__lead--hero.pf-landing__lead--coming {
+    &::after {
+      grid-row: 2 / 5;
+    }
+
+    .pf-landing__media {
+      grid-row: 1 / 5;
+    }
+
+    .pf-hero-banners {
+      grid-row: 4;
+    }
+  }
+}
+
+@container pf-cover (min-width: 44rem) {
+  #{$pf-coming-lead} .pf-hero-coming {
+    margin-inline-end: calc(var(--pf-split-film) + 2 * var(--pf-grid-gutter));
+    margin-bottom: clamp(3rem, 9svh, 6rem);
+  }
+}
+
+// The stage (a box from 40rem tall): three rows, the film's list and layer
+// down all of them. The title gives way a step more (about 94px at 1440 by
+// 900, from 123px), so the list and the cue keep to the first screen.
+@media (min-height: 40rem) {
+  @container pf-cover (min-width: 44rem) {
+    #{$pf-coming-lead} {
+      .pf-landing__stage {
+        grid-template-rows: 1fr auto auto;
+      }
+
+      .pf-landing__stage > .pf-landing__media,
+      .pf-hero-banners {
+        grid-row: 1 / 4;
+      }
+
+      .pf-landing__top > .pf-landing__title {
+        font-size: min(var(--pf-split-title), 10.5svh);
+      }
+    }
+  }
+}
+
+// Shorter than 56rem: less space over the kicker and a smaller title, so
+// the list shows whole on a 1024 by 768 screen; under it, room for the
+// film's bar (Pause, at the stage's foot), which may fall just past the
+// fold (the dock keeps its own Pause). No cue: the list is the sign that
+// the page goes on.
+@media (min-height: 40rem) and (max-height: 55.98rem) {
+  @container pf-cover (min-width: 44rem) {
+    #{$pf-coming-lead} {
+      --pf-cover-space: 1.25rem;
+
+      .pf-landing__top > .pf-landing__title {
+        font-size: min(var(--pf-split-title), 9.5svh);
+      }
+
+      .pf-hero-coming {
+        margin-bottom: 4.75rem;
+      }
+
+      .pf-hero-coming ~ .pf-hero-cue {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (min-height: 56rem) {
+  @container pf-cover (min-width: 44rem) {
+    #{$pf-coming-lead} {
+      .pf-hero-coming {
+        margin-bottom: var(--pf-hero-cue-room);
+      }
+
+      .pf-hero-coming ~ .pf-hero-cue:not([hidden]) {
+        grid-row: 3;
+      }
+    }
+  }
+}
+
+// Under the phone's dock (_dock.scss): the list ends above it.
+@media (min-height: 40rem) and (max-width: 767.98px) {
+  @container pf-cover (min-width: 44rem) {
+    #{$pf-coming-lead} .pf-hero-coming {
+      margin-bottom: calc(var(--pf-dock-h, 6rem) + 1.5rem);
+    }
+  }
+}
+
+// --- The list ------------------------------------------------------------------
+.pf-hero-coming {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-hero-coming__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid $pf-hairline;
+}
+
+.pf-hero-coming__label,
+.pf-hero-coming__all {
+  margin: 0;
+  font: 500 .6875rem / 1.4 var(--pf-toc-font, 'Consolas', 'Monaco', monospace);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.pf-hero-coming__label {
+  color: $pf-coming-muted;
+}
+
+.pf-hero-coming__all {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--pf-section-fg, var(--bs-body-color));
+  text-decoration: none;
+  transition: color $pf-hover-out ease;
+
+  svg {
+    width: .875rem;
+    height: .875rem;
+    transition: translate $pf-hover-out $pf-coming-ease;
+  }
+
+  &:is(:hover, :focus-visible) {
+    color: var(--pf-g-title, var(--pf-toc-active));
+    transition-duration: $pf-hover-in;
+
+    svg {
+      translate: .1875rem 0;
+      transition-duration: $pf-hover-in;
+    }
+  }
+}
+
+.pf-hero-coming__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-hero-coming__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: .8rem .75rem;
+  color: var(--pf-section-fg, var(--bs-body-color));
+  text-decoration: none;
+  border-bottom: 1px solid $pf-hairline;
+  transition: background-color $pf-hover-out $pf-coming-ease;
+
+  // The pointed-at row's rule draws in from its middle (the section's
+  // selected row).
+  &::before {
+    content: "";
+    position: absolute;
+    top: .8rem;
+    bottom: .8rem;
+    left: 0;
+    width: 2px;
+    background: var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold}));
+    transform: scaleY(0);
+    transition: transform $pf-hover-out $pf-coming-ease;
+  }
+
+  &:is(a):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, currentcolor 6%, transparent);
+    transition-duration: $pf-hover-in;
+
+    &::before {
+      transform: none;
+      transition-duration: $pf-hover-in;
+    }
+
+    .pf-hero-coming__title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-ui-gold, #{$pf-gold});
+    outline-offset: 2px;
+  }
+}
+
+// The first row: the next event, its day in the accent.
+.pf-hero-coming__item:first-child .pf-hero-coming__date {
+  color: var(--pf-g-title, var(--pf-toc-active));
+}
+
+.pf-hero-coming__date {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    display: block;
+    margin-top: .35rem;
+    font: 500 .5625rem / 1 var(--pf-toc-font, 'Consolas', 'Monaco', monospace);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: $pf-coming-muted;
+  }
+}
+
+.pf-hero-coming__title {
+  display: block;
+  color: var(--bs-emphasis-color, var(--bs-body-color));
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.pf-hero-coming__meta {
+  display: block;
+  margin-top: .2rem;
+  font-size: .8125rem;
+  color: $pf-coming-muted;
+}
+
+.pf-hero-coming__wx {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .9375rem;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+// A phone: the forecast under the title's words, the row two columns.
+@container pf-cover (width < 30rem) {
+  .pf-hero-coming__row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+
+  .pf-hero-coming__wx {
+    grid-column: 2;
+    font-size: .8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero-coming__row,
+  .pf-hero-coming__row::before,
+  .pf-hero-coming__all,
+  .pf-hero-coming__all svg {
+    transition: none !important;
+  }
+}
+
+html.pf-a11y-motion {
+  .pf-hero-coming__row,
+  .pf-hero-coming__row::before,
+  .pf-hero-coming__all,
+  .pf-hero-coming__all svg {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pf-hero-coming__row::before {
+    background: Highlight;
+  }
+}

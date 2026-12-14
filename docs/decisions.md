@@ -51,6 +51,19 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-14: News and events is held back; its next events sit under the
+  hero's search.** Up to three rows (Upcoming, All events) under the search
+  on the first screen, in the section's row voice; the section itself, its
+  part 02 number and its row in the hero's contents are off, so the sections
+  after the Quick Start count on from it. It is a switch, not a removal:
+  `PALEFIRE_HERO_NEWS_PART` in `palefire.theme` (FALSE) keeps the section out
+  of the page and both contents lists while `_palefire_hero_coming()` feeds
+  the list; TRUE brings part 02 back unchanged. Reason: the events stay on
+  the first screen while the rest of the section (the large feature, blog
+  and Instagram cards) is reworked, here or on the coming /v2 Libraries
+  homepage. On the stage the title steps down (10.5svh, 9.5svh under 56rem
+  tall) and the Scroll cue gives way to the list under 56rem, so the list
+  stays on the first screen at 1024 by 768.
 - **2026-12-11: the cabinet's gallery is wider, inside the margins, and
   its photos open in the viewer.** Bled to the screen's edge, it broke the
   section's margins; it now ends where the section does. To keep its photos

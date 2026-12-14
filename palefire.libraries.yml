@@ -341,6 +341,15 @@ hero-highlights:
     - core/once
     - palefire/global
 
+# Upcoming under the landing hero's search, while the page's News and events
+# is held back (_palefire_hero_coming()): drops events that have ended.
+hero-coming:
+  js:
+    js/hero-coming.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 hero-event:
   js:
     js/hero-event.js: {}

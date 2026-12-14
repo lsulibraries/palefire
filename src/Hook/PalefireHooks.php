@@ -643,7 +643,9 @@ class PalefireHooks {
     if (!empty($ids['series'])) {
       $extra[] = ['id' => $ids['series'], 'label' => $this->t('Browse by series')];
     }
-    if ($news) {
+    // Held back (\PALEFIRE_HERO_NEWS_PART): left out, the hero draws only
+    // its next events, under the search.
+    if ($news && (!defined('PALEFIRE_HERO_NEWS_PART') || \PALEFIRE_HERO_NEWS_PART)) {
       $extra[] = $news;
     }
     if (!empty($ids['map'])) {

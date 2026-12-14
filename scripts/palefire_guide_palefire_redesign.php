@@ -2433,6 +2433,12 @@ HTML),
 <li>[staff] The Instagram figures can now be kept for more than one account. Special Collections’ @lsuspecialcollections gets its own nightly read and its own staff page, Special Collections Instagram Statistics, kept apart from the library’s so the two never mix. It fills in once the account’s Facebook Page is shared with the library’s Meta business portfolio.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Upcoming events under the Special Collections search', <<<'HTML'
+<ul>
+<li>[design] The next events at Hill now show right under the search on the Special Collections homepage’s first screen: up to three, each with its date, title, kind, time and forecast, linking to the event, with All events beside the label. A row disappears on its own once its event is over.</li>
+<li>[design] The News and Events section is set aside for now, with its large featured event and its blog and Instagram cards, and so are its number and row in the hero’s contents; the sections after it count on from the Quick Start. It is still in the page’s content, ready to come back here or on the coming Libraries homepage.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
