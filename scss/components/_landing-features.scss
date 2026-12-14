@@ -4120,6 +4120,9 @@ html.pf-a11y-motion .pf-landing__account-note a::after {
 // (html:not(.pf-a11y-motion) …), so these win by order.
 // =========================================================================
 $pf-split: 'html .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landing__lead--hero';
+// The split cover's title size; the intro's measure is 4.68 of it (also
+// the hero Upcoming list's, _hero-coming.scss).
+$pf-split-title: clamp(4rem, 9.2cqi, 9rem);
 
 #{$pf-split} {
   --pf-split-film: 33.333%; // the film's share of the lead (the landing's width)
@@ -4308,7 +4311,7 @@ $pf-split: 'html .pf-landing.pf-landing--cover > .pf-landing__lead.pf-landing__l
     // One column of type: kicker, title, hours, intro, then the researcher
     // row, each a row of its own (the card no longer rises beside them).
     .pf-landing__top {
-      --pf-split-title: clamp(4rem, 9.2cqi, 9rem);
+      --pf-split-title: #{$pf-split-title};
       grid-template-columns: minmax(0, 1fr);
 
       > * {

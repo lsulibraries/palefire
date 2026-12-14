@@ -79,6 +79,16 @@ $pf-coming-ease: $pf-exhibit-ease;
   }
 }
 
+// From 64rem wide, the intro's measure (4.68 of the title size, as wide as
+// “Collections”), so the rows line up with the type above, not the
+// search's full width. Narrower, that measure is too tight for a row (about
+// 300px at 768), and the list keeps the search's width.
+@container pf-cover (min-width: 64rem) {
+  #{$pf-coming-lead} .pf-hero-coming {
+    max-width: calc(#{$pf-split-title} * 4.68);
+  }
+}
+
 // The stage (a box from 40rem tall): three rows, the film's list and layer
 // down all of them. The title gives way a step more (about 94px at 1440 by
 // 900, from 123px), so the list and the cue keep to the first screen.
