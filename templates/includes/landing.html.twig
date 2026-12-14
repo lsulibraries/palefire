@@ -83,7 +83,8 @@
   counter: the map and the cover are size containers, which scope
   counters.) The number and name are decoration (the heading or list after
   each rule names the section), so only they are hidden from screen
-  readers; the link is not.
+  readers; the link is not. With js/section-link.js the name becomes a link
+  to the section's own #anchor, which a click copies.
   - label: the section's name, or empty for the number alone (a location
     page's parts, whose sticky heading names them).
   - link: { url, text, hidden (more of its name, read but not shown),
@@ -97,6 +98,8 @@
       <span class="pf-index-rule__num" aria-hidden="true">{{ num }}</span>
     {%- endif %}
     {%- if label %}
+      {#- js/section-link.js makes the name a link to its section's #anchor. -#}
+      {{- attach_library('palefire/section-link') -}}
       <span class="pf-index-rule__label" aria-hidden="true">{{ label }}</span>
     {%- endif %}
     {%- if link.url %}

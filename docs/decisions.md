@@ -29,6 +29,14 @@ it) when it is reversed, and say what replaced it.
   place. One rule for the key and the icon, so the Ctrl K hint in the field
   is true whenever it can be seen. Before this, Ctrl+K did both at once.
 
+- **2026-12-14: a section's name on its index rule is its permalink.** The
+  name itself is the link (to the section's #anchor; a click copies the
+  address and leaves the page where it is), not a separate icon button: one
+  target, nothing added to the rule at rest, and the link mark only on hover
+  and focus. Added by script, so without it the name is the decoration it
+  was. Copying on click was chosen over only setting the address bar, with
+  a visible and spoken "Link copied", since sharing is the point.
+
 ## Naming and search
 
 - **2026-12-14: with words searched, they are Combined Search's title**, with

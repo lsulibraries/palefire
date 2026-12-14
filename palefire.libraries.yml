@@ -608,6 +608,18 @@ scope-menu:
     - core/drupal
     - core/once
 
+# A section's name on its index rule as a link to the section's #anchor,
+# which a click copies (js/section-link.js). Attached by the index rule
+# itself (templates/includes/landing.html.twig). Styles in css/style.css.
+section-link:
+  version: 1.0.0
+  js:
+    js/section-link.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+
 # The search ribbon (js/ribbon.js): a slow wave behind the Combined Search
 # page's head (with js/index-ribbon.js) and the Combined Search drawer's.
 # Does nothing until a drawer opens or the page asks for it.

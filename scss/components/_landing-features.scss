@@ -2206,6 +2206,127 @@ html.pf-a11y-motion .pf-hero-banners .pf-hero-banner__link :is(.pf-hero-banner__
   color: var(--pf-toc-color);
 }
 
+// The name as a link to its own section (js/section-link.js), so the
+// section's address can be copied: at rest it looks as it did. Hovered or
+// focused, it takes the text's full color and the rule link's underline, and
+// a small link mark shows after it. Clicked, a check in the accent takes the
+// mark's place for two seconds, with "Link copied" beside it from 36rem
+// (out of the flow, so nothing on the rule moves). A taller box than its
+// line (24px, WCAG 2.5.8) without moving the line.
+.pf-index-rule__anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding-block: .25rem;
+  margin-block: -.25rem;
+  text-decoration: none;
+
+  .pf-index-rule__label {
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .35em;
+    transition: color $pf-hover-out ease, text-decoration-color $pf-hover-out ease;
+  }
+
+  &:is(:hover, :focus-visible, .is-copied) .pf-index-rule__label {
+    color: var(--bs-emphasis-color, var(--pf-section-fg));
+    text-decoration-color: currentColor;
+    transition-duration: $pf-hover-in;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-ui-gold, var(--pf-g-accent, #{$pf-gold}));
+    outline-offset: 2px;
+  }
+}
+
+.pf-index-rule__mark {
+  display: grid;
+  flex: none;
+  width: .875rem;
+  height: .875rem;
+  color: var(--bs-emphasis-color, var(--pf-section-fg));
+  opacity: 0;
+  transition: opacity $pf-hover-out ease;
+
+  svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity $pf-hover-out ease;
+  }
+
+  .pf-index-rule__mark--check {
+    color: var(--pf-g-highlight, var(--pf-ui-gold, #{$pf-gold}));
+    opacity: 0;
+  }
+
+  .pf-index-rule__anchor:is(:hover, :focus-visible, .is-copied) & {
+    opacity: 1;
+    transition-duration: $pf-hover-in;
+  }
+
+  .pf-index-rule__anchor.is-copied & {
+
+    .pf-index-rule__mark--link {
+      opacity: 0;
+    }
+
+    .pf-index-rule__mark--check {
+      opacity: 1;
+    }
+  }
+}
+
+.pf-index-rule__copied {
+  @extend %pf-landing-label;
+  display: none;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + .75em);
+  color: var(--bs-emphasis-color, var(--pf-section-fg));
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity $pf-hover-out ease;
+
+  @media (min-width: 36rem) {
+    display: block;
+  }
+
+  .pf-index-rule__anchor.is-copied & {
+    opacity: 1;
+    transition-duration: $pf-hover-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-index-rule__anchor .pf-index-rule__label,
+  .pf-index-rule__mark,
+  .pf-index-rule__mark svg,
+  .pf-index-rule__copied {
+    transition: none;
+  }
+}
+
+html.pf-a11y-motion :is(.pf-index-rule__anchor .pf-index-rule__label, .pf-index-rule__mark, .pf-index-rule__mark svg, .pf-index-rule__copied) {
+  transition: none;
+}
+
+@media print {
+  .pf-index-rule__mark,
+  .pf-index-rule__copied {
+    display: none;
+  }
+}
+
 // The Quick Start's stop from the contents, under the header.
 .pf-landing--cover .pf-quick-guide[id] {
   scroll-margin-top: 5rem;

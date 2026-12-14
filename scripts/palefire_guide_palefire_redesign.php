@@ -2525,6 +2525,12 @@ HTML),
 <li>[design] On phones, the upcoming events under the Special Collections search now sit on the same solid background as the campus map that follows, so the two read as one block and the film fades out above them.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Copy a link to any section', <<<'HTML'
+<ul>
+<li>[feature] The small name over each section of a page, such as “06 Faculty Fellows” on Special Collections, is now a link to that section. Click it and the section’s address is copied, ready to paste into an email or a syllabus; a check and “Link copied” confirm it.</li>
+<li>[accessibility] The link works from the keyboard, has a 24-pixel target, and screen readers hear “Link copied.”</li>
+</ul>
+HTML),
   $text('Mon Dec 14: Links to a section land on the section', <<<'HTML'
 <ul>
 <li>[fix] A link straight to one part of a page, such as Special Collections’ Off the Walls, Online, now opens on that part. The page used to stop a few hundred pixels past it, or short of it, because the top of the page was still settling when the browser jumped.</li>
