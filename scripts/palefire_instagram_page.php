@@ -104,7 +104,7 @@ HTML],
     // any one of them caused it.
     'blocks' => [
       [NULL, <<<'HTML'
-<p>Since the Social Media Committee formed on Sep 15, 2026, librarians have helped shape what @lsulibraries posts. The account has posted less often, 40 posts in 12 weeks against 48 in the same weeks of 2025, and has turned toward posts made to entertain rather than to announce.</p>
+<p>Since the Social Media Committee formed on Sep 15, 2026, librarians have posted to @lsulibraries alongside the communications team. The account has posted less often, 40 posts in 12 weeks against 48 in the same weeks of 2025, and has turned toward posts made to entertain rather than to announce.</p>
 <p>Fewer posts have reached far more people:</p>
 <ul>
 <li>A typical post reaches <strong>2.5×</strong> as many accounts as one earlier in 2026, and <strong>1.9×</strong> as many as in the same weeks of 2025.</li>

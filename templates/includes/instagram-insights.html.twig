@@ -94,7 +94,7 @@
             <dt>{{ r.label }}</dt>
             <dd>
               <span class="pf-ig__number">{{ r.times|number_format(1) }}×</span>
-              {{ _self.pair('Since @day'|t({ '@day': (data.events|first).when|split(',')|first }), r.since, c.key == 'ago' ? 'Same weeks, @year'|t({ '@year': c.from|slice(-4) }) : 'Earlier in @year'|t({ '@year': c.from|slice(-4) }), r.before) }}
+              {{ _self.pair('@n posts since @day'|t({ '@n': data.overall ? data.overall.count : '', '@day': (data.events|first).when|split(',')|first }), r.since, c.key == 'ago' ? '@m posts, same weeks of @year'|t({ '@m': c.count, '@year': c.from|slice(-4) }) : '@m posts earlier in @year'|t({ '@m': c.count, '@year': c.from|slice(-4) }), r.before) }}
               {% if r.rest is not null %}
                 <span class="pf-ig__change pf-igi__also"><strong>{{ r.rest }}×</strong> {{ 'without the 2 most viewed posts'|t }}</span>
               {% endif %}
@@ -121,7 +121,7 @@
               <dt>{{ r.label }}</dt>
               <dd>
                 <span class="pf-ig__number">{{ r.times|number_format(1) }}×</span>
-                {{ _self.pair('Since @day'|t({ '@day': c.when|split(',')|first }), r.since, 'Same weeks, @year'|t({ '@year': c.year }), r.ago, r.ago < 100 ? 1 : 0) }}
+                {% if posts and posts.total is not null and posts.ago_total is not null %}{{ _self.pair('@n posts since @day'|t({ '@n': posts.total, '@day': c.when|split(',')|first }), r.since, '@m posts, same weeks of @year'|t({ '@m': posts.ago_total, '@year': c.year }), r.ago, r.ago < 100 ? 1 : 0) }}{% else %}{{ _self.pair('Since @day'|t({ '@day': c.when|split(',')|first }), r.since, 'Same weeks, @year'|t({ '@year': c.year }), r.ago, r.ago < 100 ? 1 : 0) }}{% endif %}
               </dd>
             </div>
           {% endfor %}
