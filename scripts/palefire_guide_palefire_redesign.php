@@ -2466,6 +2466,11 @@ HTML),
 <li>[design] On Combined Search and in the header’s search window, the search field is now frosted glass on larger screens: the ribbon glows softly through it instead of stopping at its edge. Typed words stay clear while a ripple passes. On phones, and for anyone who reduces transparency or turns up contrast, the field stays solid.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Combined Search’s bar joins the breadcrumb every time', <<<'HTML'
+<ul>
+<li>[fix] On a wide screen, Combined Search’s results bar moves up into the breadcrumb bar as you scroll, but in some tabs it stayed a second bar under it, often for signed-in staff. It now docks every time: the page checks the bar afresh as you scroll, so a bar put back in the page, a breadcrumb filled in late or a tab that was asleep no longer leaves it stuck.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

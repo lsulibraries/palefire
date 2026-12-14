@@ -511,6 +511,11 @@ HTML),
 <li>On larger screens the search field is now frosted glass over the ribbon, on this page and in the header’s search window, so the strands glow softly through it. Typed words were measured while ripples passed and stay well above the contrast the guidelines ask for. Phones, reduced transparency and high contrast keep the solid field.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: The results bar docks every time', <<<'HTML'
+<ul>
+<li>On a wide screen the results bar moves up into the breadcrumb bar as you scroll. In some tabs, most often for signed-in staff, it stayed a second bar underneath until the page was reloaded. The page now checks the bar afresh as you scroll, so it docks every time, even after a bar is put back, the breadcrumb is filled in late or the tab has been asleep.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

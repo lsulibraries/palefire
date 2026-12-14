@@ -737,65 +737,92 @@
   // it reaches them.
   // pf-index-dock-moved once the bar has docked or undocked, so the words'
   // undocking motion plays only after a move, not on arrival.
+  // One watcher for the page, not one per bar: each update finds the bar,
+  // its words and the breadcrumb afresh, so a bar put back in the page (its
+  // data-once copied with it, so no behavior runs for it again) or a
+  // breadcrumb filled in after the Index's scripts ran still docks. It stops
+  // listening only once no results bar is left (the visitor left the Index).
   const DOCK_CLASSES = ['pf-index-dock', 'pf-index-docked', 'pf-index-dock-moved'];
   const still = () => reducedMotion.matches || document.documentElement.classList.contains('pf-a11y-motion');
   const undock = () => {
     document.documentElement.classList.remove(...DOCK_CLASSES);
   };
 
-  const dockToolbar = (toolbar) => {
+  const dock = {
+    frame: 0,
+    timer: 0,
+    listening: false,
+    measured: null,
+    wide: null,
+  };
+  const dockUpdate = () => {
+    dock.frame = 0;
     const root = document.documentElement;
-    const wide = window.matchMedia('(min-width: 75rem) and (min-height: 30rem)');
-    const total = toolbar.querySelector('.pf-index__total');
-    if (!document.querySelector('.pf-page-bar .breadcrumb') || !total) {
+    const toolbar = document.querySelector('.pf-index__toolbar');
+    if (!toolbar) {
+      // The next Index page adds them again (dockToolbar()).
+      window.removeEventListener('scroll', dockSchedule);
+      window.removeEventListener('resize', dockResize);
+      dock.listening = false;
+      dock.measured = null;
+      undock();
       return;
     }
-    let frame = 0;
-    let measured = false;
-    const update = () => {
-      frame = 0;
-      if (!toolbar.isConnected) {
-        window.removeEventListener('scroll', schedule);
-        window.removeEventListener('resize', resize);
-        undock();
-        return;
-      }
-      if (!wide.matches) {
-        undock();
-        return;
-      }
-      root.classList.add('pf-index-dock');
-      const docked = root.classList.contains('pf-index-docked');
-      if (!docked) {
-        root.style.setProperty('--pf-index-toolbar-h', `${toolbar.offsetHeight}px`);
-      }
-      const stick = parseFloat(window.getComputedStyle(toolbar).top) || 0;
-      const held = toolbar.getBoundingClientRect().top <= stick + 0.5;
-      if (held && (!docked || !measured)) {
-        const crumbs = document.querySelector('.pf-page-bar .breadcrumb');
-        // 1.5rem between the crumbs and the bar's words.
-        const gap = 1.5 * parseFloat(window.getComputedStyle(root).fontSize);
-        const room = total.getBoundingClientRect().left - crumbs.getBoundingClientRect().left - gap;
-        root.style.setProperty('--pf-index-crumbs-room', `${Math.max(0, Math.floor(room))}px`);
-        measured = true;
-      }
-      if (held !== docked) {
-        root.classList.add('pf-index-dock-moved');
-      }
-      root.classList.toggle('pf-index-docked', held);
-    };
-    const schedule = () => {
-      if (!frame) {
-        frame = window.requestAnimationFrame(update);
-      }
-    };
-    const resize = () => {
-      measured = false;
-      schedule();
-    };
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', resize);
-    schedule();
+    const total = toolbar.querySelector('.pf-index__total');
+    const crumbs = document.querySelector('.pf-page-bar .breadcrumb');
+    if (!total || !crumbs || !dock.wide.matches) {
+      undock();
+      return;
+    }
+    root.classList.add('pf-index-dock');
+    const docked = root.classList.contains('pf-index-docked');
+    if (!docked) {
+      root.style.setProperty('--pf-index-toolbar-h', `${toolbar.offsetHeight}px`);
+    }
+    const stick = parseFloat(window.getComputedStyle(toolbar).top) || 0;
+    const held = toolbar.getBoundingClientRect().top <= stick + 0.5;
+    // Measured again for a new bar, or after a resize.
+    if (held && (!docked || dock.measured !== toolbar)) {
+      // 1.5rem between the crumbs and the bar's words.
+      const gap = 1.5 * parseFloat(window.getComputedStyle(root).fontSize);
+      const room = total.getBoundingClientRect().left - crumbs.getBoundingClientRect().left - gap;
+      root.style.setProperty('--pf-index-crumbs-room', `${Math.max(0, Math.floor(room))}px`);
+      dock.measured = toolbar;
+    }
+    if (held !== docked) {
+      root.classList.add('pf-index-dock-moved');
+    }
+    root.classList.toggle('pf-index-docked', held);
+  };
+  // A frame, with a timer beside it: a frame that never comes (a tab Edge
+  // put to sleep, a window under another) must not leave one pending for
+  // good, or no scroll would schedule the dock again.
+  function dockRun() {
+    window.cancelAnimationFrame(dock.frame);
+    window.clearTimeout(dock.timer);
+    dockUpdate();
+  }
+  function dockSchedule() {
+    if (!dock.frame) {
+      dock.frame = window.requestAnimationFrame(dockRun);
+      dock.timer = window.setTimeout(dockRun, 250);
+    }
+  }
+  function dockResize() {
+    dock.measured = null;
+    dockSchedule();
+  }
+
+  const dockToolbar = () => {
+    if (!dock.wide) {
+      dock.wide = window.matchMedia('(min-width: 75rem) and (min-height: 30rem)');
+    }
+    if (!dock.listening) {
+      window.addEventListener('scroll', dockSchedule, { passive: true });
+      window.addEventListener('resize', dockResize);
+      dock.listening = true;
+    }
+    dockSchedule();
   };
 
   // The results bar names the source in view once its heading has gone under
@@ -2194,7 +2221,11 @@
         document.addEventListener('auxclick', sendResult, true);
       });
       once('pf-index-where', '.pf-index__toolbar', context).forEach(followSections);
-      once('pf-index-dock', '.pf-index__toolbar', context).forEach(dockToolbar);
+      // Every attach, not once per bar: BigPipe, a swap or a detach of the
+      // whole page can change what the dock measures or clear its classes.
+      if (document.querySelector('.pf-index__toolbar')) {
+        dockToolbar();
+      }
       once('pf-index-answer', '[data-pf-index-answer]', context).forEach(fillAnswer);
       once('pf-index-holdings', '[data-pf-index-holdings-url]', context).forEach((rows) => loadHoldings(rows));
       once('pf-index-thumb', '.pf-index-row__thumb img', context).forEach(checkCover);
