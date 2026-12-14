@@ -2400,6 +2400,11 @@ HTML),
 <li>[fix] This guide’s newest entries had landed under Next steps after the sections were reordered; every dated entry now goes to Day by day and is counted in Changes by week.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Where Instagram’s figures begin', <<<'HTML'
+<ul>
+<li>[content] Instagram Statistics now says why August 2025 is partial: Meta has no views or interactions for the account before August 22, 2025, which a check of Meta’s records confirmed. It also says older days keep Business Suite’s figures, because Meta now counts interactions on some of those days differently.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -132,6 +132,8 @@ HTML],
 HTML],
       ['Where the figures come from', <<<'HTML'
 <p>Meta Business Suite, Insights, for the @lsulibraries account. Meta keeps about two years of figures and began keeping each one on a different day: reach from December 2024, views and interactions from August 2025, and follows from December 2025. A figure has no bar before its first day, and a month it only partly covers is drawn lighter and marked as partial, as is the month under way.</p>
+<p>Views and interactions start on August 22, 2025, so August 2025 is partial for both. Meta has nothing earlier for this account: it reports no views or interactions on days before then, though reach shows people saw the library’s posts.</p>
+<p>Days before the nightly read began keep Business Suite’s figures. Meta’s API counts interactions on some of those older days differently (428 against Business Suite’s 727 on August 25, 2025, for one), so the export’s figures are kept rather than mixed. For recent days the two match.</p>
 <p>Two years of history came from Business Suite’s exports. Since December 9, 2026, the site reads the last week of figures and the recent posts’ counts from Meta each night, so the history keeps growing past what Meta keeps. Meta revises its newest days for a day or two, and each night’s read replaces them.</p>
 <p>A post’s counts are for its whole life so far, not only the month it was posted in, so older posts have had longer to gather views. Posts are ranked by views, or by reach for the few without them. Stories are not listed.</p>
 HTML],
