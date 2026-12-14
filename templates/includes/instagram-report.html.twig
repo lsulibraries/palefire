@@ -174,10 +174,12 @@
       </table>
     </div>
     {% if data.recent %}<button type="button" class="pf-ig__more" data-pf-ig-more aria-controls="{{ uid }}-table" aria-expanded="false">{{ 'Show earlier months'|t }}</button>{% endif %}
-    {# Two lines: what the marks mean, then where each figure's record starts
-       (InstagramStats::view() record) and where the older ones come from. #}
+    {# What the marks mean; on a line of its own, what † means where the
+       table fills Views from the posts; then where each figure's record
+       starts (InstagramStats::view() record) and where the older ones come
+       from. #}
     <p class="pf-ig__note">{{ '* Part of the period: a figure starts or stops in it, or the period is under way. – Not on record. // Months with no record.'|t }}
-      {%- if (data.grains.month ?? [])|filter(p => p.from_posts ?? [])|length %} {{ '† Before August 2025, when the account’s daily views start, Views shows the views of the month’s posts over each post’s life so far, without stories.'|t }}{% endif -%}
+      {%- if (data.grains.month ?? [])|filter(p => p.from_posts ?? [])|length %}<span class="pf-ig__note-line">{{ '† Views before August 2025: the account’s daily views are on record only from August 23, 2025, so for earlier months Views shows the views of that month’s posts instead, over each post’s life so far, without stories. The chart and the figures above use only the account’s views.'|t }}</span>{% endif -%}
       {%- if data.record %}<span class="pf-ig__note-line">{{ 'On record from:'|t }} {% for r in data.record %}{{ r.figures }} {{ r.since }}{{ loop.last ? '.' : ' · ' }}{% endfor %}{% if data.exported %} {{ 'Before @day, post figures come from the communications team’s monthly exports and, for months without one, Instagram’s list of every post.'|t({ '@day': data.exported }) }}{% endif %}</span>{% endif -%}
     </p>
 
