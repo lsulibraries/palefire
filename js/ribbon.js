@@ -12,12 +12,13 @@
  *   twists, where a sheet turns edge-on, drift along it. Strands add light
  *   where they bunch, so the twists glow; on a light reading color they
  *   darken instead (multiply).
- * - While a search is out the wave quickens, swells and brightens, and it
- *   eases back once it's in (setBusy).
+ * - While a search is out the wave quickens a little and brightens (setBusy),
+ *   and each source that comes back sends a bright ripple running along it
+ *   (ripple), so the search can be seen filling in.
  * - At most 30 frames a second, and none while it's off screen or closed, the
  *   tab is hidden, or after the page has gone (Swup).
  * - Reduced motion (the OS setting, or Settings > Reduce motion): one still
- *   frame; a search only brightens it.
+ *   frame; a search only brightens it, with no ripples.
  */
 ((Drupal, once) => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,7 +29,10 @@
   const EASE_S = 0.55;
   // At rest, and while a search is out.
   const CALM = { speed: 1, amp: 1, gain: 1 };
-  const BUSY = { speed: 7, amp: 1.2, gain: 1.7 };
+  const BUSY = { speed: 2.2, amp: 1.05, gain: 1.2 };
+  // A ripple: how far it runs in a second (in widths), how much brighter its
+  // middle is, and its half-width (in widths).
+  const RIPPLE = { speed: 0.9, lift: 1.5, wide: 0.07 };
 
   // Each sheet: its strands, middle (share of the band's height), the terms
   // of its center line [height, waves across, speed in rad/s, phase], and its
@@ -57,6 +61,22 @@
   };
   const lightness = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
+  // A strand's color: flat, or with a ripple's bright band in it, as a
+  // gradient across the width.
+  const paint = (ribbon, alpha) => {
+    const [r, g, b] = ribbon.rgb;
+    if (!ribbon.ripples.length) {
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+    const gradient = ribbon.ctx.createLinearGradient(0, 0, ribbon.width, 0);
+    for (let i = 0; i <= 24; i++) {
+      const x = i / 24;
+      const lift = ribbon.ripples.reduce((sum, ripple) => sum + ripple.lift * Math.exp(-(((x - ripple.x) / RIPPLE.wide) ** 2)), 1);
+      gradient.addColorStop(x, `rgba(${r},${g},${b},${Math.min(1, alpha * lift)})`);
+    }
+    return gradient;
+  };
+
   const draw = (ribbon) => {
     const { ctx, width, height, t, p } = ribbon;
     if (!width || !height) {
@@ -65,7 +85,6 @@
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = ribbon.light ? 'multiply' : 'lighter';
     ctx.lineWidth = 1;
-    const [r, g, b] = ribbon.rgb;
     const tone = ribbon.light ? 0.8 : 1;
     const step = 10;
     const columns = Math.ceil(width / step) + 1;
@@ -91,7 +110,7 @@
       for (let j = columns - 1; j >= 0; j--) {
         ctx.lineTo(j * step, mid[j] + wide[j] / 2);
       }
-      ctx.fillStyle = `rgba(${r},${g},${b},${0.035 * p.gain * tone})`;
+      ctx.fillStyle = paint(ribbon, 0.035 * p.gain * tone);
       ctx.fill();
       // Its strands: the edges brightest, each with a slight bow of its own.
       for (let i = 0; i < sheet.n; i++) {
@@ -103,16 +122,21 @@
           const bow = height * 0.02 * p.amp * f * Math.sin(3 * x + 0.29 * t + i * 0.45);
           ctx.lineTo(j * step, mid[j] + f * wide[j] + bow);
         }
-        ctx.strokeStyle = `rgba(${r},${g},${b},${Math.min(1, sheet.alpha * (0.55 + 2.2 * edge) * p.gain * tone)})`;
+        ctx.strokeStyle = paint(ribbon, Math.min(1, sheet.alpha * (0.55 + 2.2 * edge) * p.gain * tone));
         ctx.stroke();
       }
     });
     ribbon.dirty = false;
   };
 
-  // Moves each value a step toward its goal; true while any is still moving.
+  // Moves each value a step toward its goal, and each ripple along; true
+  // while any is still moving.
   const settle = (ribbon, dt) => {
-    let moving = false;
+    ribbon.ripples.forEach((ripple) => {
+      ripple.x += RIPPLE.speed * dt;
+    });
+    ribbon.ripples = ribbon.ripples.filter((ripple) => ripple.x < 1.2);
+    let moving = ribbon.ripples.length > 0;
     const k = 1 - Math.exp(-dt / EASE_S);
     Object.keys(ribbon.goal).forEach((key) => {
       const gap = ribbon.goal[key] - ribbon.p[key];
@@ -178,7 +202,7 @@
    *   The element whose text color says whether the reading color is light.
    *
    * @return {object}
-   *   The ribbon, with setBusy(busy) and stop().
+   *   The ribbon, with setBusy(busy), ripple() and stop().
    */
   const create = (host, root) => {
     const canvas = document.createElement('canvas');
@@ -189,6 +213,7 @@
       t: 40 + Math.random() * 60,
       p: { ...CALM },
       goal: { ...CALM },
+      ripples: [],
       visible: false,
       dirty: true,
       rgb: [253, 208, 35],
@@ -231,6 +256,14 @@
       Object.assign(self.goal, busy ? (still() ? { ...CALM, gain: BUSY.gain } : BUSY) : CALM);
       kick();
     };
+    self.ripple = () => {
+      if (!still()) {
+        // Sources that land together follow each other in, a little apart.
+        const before = self.ripples[self.ripples.length - 1];
+        self.ripples.push({ x: before ? Math.min(-0.1, before.x - 0.15) : -0.1, lift: RIPPLE.lift });
+        kick();
+      }
+    };
     self.stop = () => {
       resized.disconnect();
       seen.disconnect();
@@ -261,8 +294,8 @@
   Drupal.palefireRibbon = { create, supported };
 
   // The Combined Search drawer: made the first time it opens, behind its
-  // title and field. It swells when a search is sent, until the next page
-  // takes over, and calms if the drawer closes first.
+  // title and field. A search sent quickens it and sends a ripple along it,
+  // until the next page takes over; it calms if the drawer closes first.
   const panel = (drawer) => {
     let ribbon = null;
     drawer.addEventListener('show.bs.offcanvas', () => {
@@ -275,7 +308,12 @@
       drawer.prepend(host);
       ribbon = create(host, drawer);
     });
-    drawer.addEventListener('submit', () => ribbon && ribbon.setBusy(true));
+    drawer.addEventListener('submit', () => {
+      if (ribbon) {
+        ribbon.setBusy(true);
+        ribbon.ripple();
+      }
+    });
     drawer.addEventListener('hidden.bs.offcanvas', () => ribbon && ribbon.setBusy(false));
   };
 

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined Search: ribbon variations of C</title>
+<meta name="claude:search" content="A design mockup with six variations of an animated silk-like ribbon that reacts to a library search: it quickens, gathers into a cord, ripples as each source returns, sweeps like a progress bar, breathes in and breaks like a wave, or shifts from silver to gold. Press Search in each to compare. Similar to an ambient console home-screen wave.">
+<style>
+  :root {
+    --bg: #1f1d22;
+    --field: #2c2a30;
+    --fg: #f4f2f5;
+    --muted: #bab5be;
+    --accent: #f0d68c;
+    --hair: rgba(244, 242, 245, .2);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.5 Roboto, "Segoe UI", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 6rem; }
+  h1.doc-title { margin: 0 0 .5rem; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.1; }
+  .intro { max-width: 46rem; margin: 0 0 1rem; color: var(--muted); }
+  .label { margin: 0 0 .375rem; color: var(--accent); font: 700 .75rem/1.5 Consolas, Monaco, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .controls button {
+    min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 2px;
+    background: color-mix(in srgb, var(--fg) 9%, transparent); color: var(--fg); font: inherit; font-size: .875rem; cursor: pointer;
+  }
+  .controls button[aria-pressed="true"] { background: var(--accent); color: #18120d; }
+  :is(button, input):focus { outline: none; }
+  :is(button, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .plate { margin-top: 4.5rem; }
+  .plate__head { padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--hair); }
+  .plate__title { margin: 0; font-size: 1.5rem; font-weight: 500; }
+  .plate__note { max-width: 46rem; margin: .5rem 0 0; color: var(--muted); font-size: .9375rem; }
+
+  /* A stage: the search page's head, the ribbon across its full width */
+  .stage {
+    --pad-t: clamp(2.5rem, 6vw, 4rem);
+    --pad-x: clamp(1rem, 4vw, 3rem);
+    position: relative; isolation: isolate; overflow: clip;
+    padding: var(--pad-t) var(--pad-x) 0;
+    outline: 1px solid var(--hair);
+  }
+  .head { position: relative; isolation: isolate; }
+  .ribbon {
+    position: absolute; z-index: -1; overflow: clip; pointer-events: none;
+    inset: calc(-1 * var(--pad-t)) calc(-1 * var(--pad-x)) -3rem;
+    mask-image:
+      linear-gradient(90deg, transparent, rgb(0 0 0 / .3) 16%, rgb(0 0 0 / .3) 38%, #000 62%, #000 86%, transparent),
+      linear-gradient(transparent, #000 24%, #000 52%, transparent 90%);
+    mask-composite: intersect;
+  }
+  .ribbon canvas { display: block; width: 100%; height: 100%; }
+  .kicker { margin: 0 0 .5rem; color: var(--muted); font: 700 .6875rem/1.5 Consolas, Monaco, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .stage h2 { margin: 0 0 1.25rem; color: var(--accent); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.1; }
+  .sform { display: flex; }
+  .sform label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sform input { flex: 1; min-height: 3.5rem; padding: 0 1.125rem; border: 1px solid #77737b; border-right: 0; background: var(--field); color: var(--fg); font: inherit; font-size: 1.125rem; }
+  .sform button { min-height: 3.5rem; padding: 0 clamp(1rem, 3vw, 2.25rem); border: 0; background: var(--accent); color: #18120d; font: inherit; font-weight: 500; cursor: pointer; }
+  .tabs { display: flex; gap: clamp(1rem, 3vw, 1.75rem); margin: 1.75rem 0 0; padding: 0 0 .875rem; border-bottom: 1px solid var(--hair); color: var(--muted); font: 700 .6875rem/1.5 Consolas, Monaco, monospace; letter-spacing: .16em; text-transform: uppercase; overflow-x: auto; }
+  .tabs span:first-child { color: var(--fg); }
+  .results { padding: 1.5rem 0 2rem; min-height: 9rem; }
+  .status { margin: 0 0 1rem; color: var(--muted); font-size: .9375rem; min-height: 1.5rem; }
+  .sources { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: .25rem .625rem; border-radius: 2px; background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--muted); font-size: .8125rem; transition: background .4s, color .4s; }
+  .sources li.is-in { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--fg); }
+
+  .notes { max-width: 46rem; margin-top: 4.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
+  .notes h2 { margin: 0 0 .75rem; font-size: 1.5rem; font-weight: 500; }
+  .notes li { margin: .375rem 0; color: var(--muted); }
+  .notes strong { color: var(--fg); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="label">Palefire mockup · Combined Search</p>
+  <h1 class="doc-title">Six ways the ribbon can answer a search</h1>
+  <p class="intro">Each one starts from C, the version now in the theme: a slow wave behind the head that reacts while sources load. Press Search in any of them. Five sources then come back one at a time over about three seconds, the way Combined Search's late sections do, and each ribbon answers in its own way.</p>
+  <div class="controls">
+    <button type="button" id="rm-toggle" aria-pressed="false">Show as reduced motion</button>
+  </div>
+  <div id="plates"></div>
+
+  <section class="notes" aria-labelledby="n-title">
+    <h2 id="n-title">What each costs</h2>
+    <ul>
+      <li><strong>All six</strong> use the same engine as the theme (<code>js/ribbon.js</code>): one canvas, about 40 strands, at most 30 frames a second, stopped off screen.</li>
+      <li><strong>2, 5 and 1</strong> change only the numbers the engine already has (speed, height, width, brightness), so each is a few lines on top of what shipped.</li>
+      <li><strong>3 and 4</strong> light part of the ribbon, so each strand is drawn with a gradient along it. That adds a little drawing work while a search runs. They also need the page to say when each source lands, which <code>index-search.js</code> already knows.</li>
+      <li><strong>6</strong> needs a second color per reading color: silver on dark pages, a warm gray on light ones.</li>
+      <li><strong>Reduced motion:</strong> every version holds still and only brightens while a search runs.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+{
+  const VARIANTS = [
+    { id: 'c1', title: '1. Quicken and swell (as built)', note: 'The wave speeds up about seven times, rises and brightens while anything is loading, then eases back once the last source lands.',
+      busy: { speed: 7, amp: 1.2, gain: 1.7 } },
+    { id: 'c2', title: '2. Gather, then bloom', note: 'While searching, the strands draw together into one bright cord that races along. When results land, the sheet blooms open wider than at rest, then relaxes.',
+      busy: { speed: 4, amp: .9, gain: 1.6, width: .18 }, done: { width: 1.45, gain: 1.25 }, doneMs: 900 },
+    { id: 'c3', title: '3. A ripple for each source', note: 'The wave quickens a little, and every source that comes back sends a bright ripple running across the ribbon. Five sources, five ripples: you can feel the search filling in.',
+      busy: { speed: 2.2, amp: 1.05, gain: 1.2 }, ripple: true },
+    { id: 'c4', title: '4. A sweep that shows progress', note: 'A bright band travels along the ribbon as sources come back: a fifth of the way for each. It reaches the far edge when the last one lands, then fades.',
+      busy: { speed: 1.8, amp: 1, gain: 1.1 }, sweep: true },
+    { id: 'c5', title: '5. Breathe in, then break', note: 'Searching, the ribbon draws in: lower, slower, held. When results land it releases into one tall crest that rolls through and settles, like a wave breaking.',
+      busy: { speed: .5, amp: .45, gain: 1.3, width: .7 }, done: { speed: 3.5, amp: 1.7, gain: 1.6, width: 1.2 }, doneMs: 1100 },
+    { id: 'c6', title: '6. Silver to gold', note: 'At rest the ribbon is mostly silver, with gold at its edges. While searching, the gold sheet rises and brightens over the silver, and the silver dims; after, it fades back.',
+      busy: { speed: 4, amp: 1.15, gain: 1.6, silver: .25 }, rest: { silver: 1 } },
+  ];
+
+  const SOURCES = ['Discovery', 'Catalog', 'Research Guides', 'Scholarly Repository', 'Oral histories'];
+
+  // Render plates.
+  document.getElementById('plates').innerHTML = VARIANTS.map((v) => `
+    <section class="plate" aria-labelledby="${v.id}-title">
+      <div class="plate__head">
+        <h2 class="plate__title" id="${v.id}-title"></h2>
+        <p class="plate__note"></p>
+      </div>
+      <div class="stage" data-v="${v.id}">
+        <div class="head">
+          <div class="ribbon" aria-hidden="true"><canvas></canvas></div>
+          <p class="kicker">LSU Libraries — Search</p>
+          <h2>Combined Search</h2>
+          <form class="sform">
+            <label for="${v.id}-q">Search the Libraries</label>
+            <input id="${v.id}-q" type="search" value="Mississippi River">
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <div class="tabs"><span>All</span><span>Research</span><span>Special Collections</span><span>Website</span></div>
+        <div class="results">
+          <p class="status" role="status"></p>
+          <ul class="sources">${SOURCES.map((s) => `<li>${s}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </section>`).join('');
+  VARIANTS.forEach((v) => {
+    const plate = document.querySelector(`[data-v="${v.id}"]`).closest('.plate');
+    plate.querySelector('.plate__title').textContent = v.title;
+    plate.querySelector('.plate__note').textContent = v.note;
+  });
+
+  // Engine: as js/ribbon.js, plus width, silver and lit bands for these studies.
+  const rmQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => rmQ.matches || document.body.classList.contains('rm');
+  const TAU = Math.PI * 2;
+  const GOLD = [242, 220, 155];
+  const SILVER = [214, 218, 228];
+  const CALM = { speed: 1, amp: 1, gain: 1, width: 1, silver: 0 };
+  const SHEETS = [
+    { n: 26, y: .52, terms: [[.19, .8, .19, 0], [.08, 1.9, -.31, 1.3], [.03, 3.4, .43, 2.2]], w: .34, wk: 1.4, wv: -.23, wp: .4, br: .17, alpha: .075 },
+    { n: 14, y: .48, terms: [[.12, 1.1, -.15, 2], [.06, 2.5, .27, .5], [.025, 4.1, -.4, 1.1]], w: .17, wk: 2.1, wv: .31, wp: 1.9, br: .23, alpha: .07 },
+  ];
+  const ribbons = [];
+  let raf = 0, last = 0;
+
+  const make = (v) => {
+    const stage = document.querySelector(`[data-v="${v.id}"]`);
+    const canvas = stage.querySelector('canvas');
+    const rest = { ...CALM, ...(v.rest || {}) };
+    const r = { v, stage, canvas, ctx: canvas.getContext('2d'), t: 40 + ribbons.length * 17, p: { ...rest }, goal: { ...rest }, rest, bands: [], visible: true, w: 0, h: 0 };
+    const size = () => {
+      const k = Math.min(devicePixelRatio || 1, 1.5);
+      r.w = canvas.clientWidth; r.h = canvas.clientHeight;
+      canvas.width = Math.round(r.w * k); canvas.height = Math.round(r.h * k);
+      r.ctx.setTransform(k, 0, 0, k, 0, 0);
+      draw(r);
+    };
+    new ResizeObserver(size).observe(canvas);
+    ribbons.push(r);
+    return r;
+  };
+
+  // Brightness along x from lit bands: 1 plus a soft bump at each band.
+  const lift = (r, x) => r.bands.reduce((sum, b) => sum + b.s * Math.exp(-(((x - b.x) / b.wide) ** 2)), 1);
+
+  const paint = (r, rgb, alpha) => {
+    if (!r.bands.length) return `rgba(${rgb},${alpha})`;
+    const g = r.ctx.createLinearGradient(0, 0, r.w, 0);
+    for (let i = 0; i <= 24; i++) {
+      const x = i / 24;
+      g.addColorStop(x, `rgba(${rgb},${Math.min(1, alpha * lift(r, x))})`);
+    }
+    return g;
+  };
+
+  const draw = (r) => {
+    const { ctx, w, h, t, p } = r;
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineWidth = 1;
+    const step = 10, cols = Math.ceil(w / step) + 1;
+    const mid = new Float32Array(cols), wide = new Float32Array(cols);
+    SHEETS.forEach((s, si) => {
+      // Sheet 0 is gold; sheet 1 turns silver as p.silver rises (variation 6).
+      const mix = si === 1 ? p.silver : p.silver * .35;
+      const rgb = GOLD.map((c, i) => Math.round(c + (SILVER[i] - c) * mix)).join(',');
+      const sheetGain = si === 0 && r.v.id === 'c6' ? (1 - .45 * p.silver) : 1;
+      const env = .85 + .15 * Math.sin(.07 * t + si * 2);
+      const breathe = .7 + .3 * Math.sin(s.br * t + si);
+      for (let j = 0; j < cols; j++) {
+        const X = (j * step / w) * TAU;
+        let y = 0;
+        s.terms.forEach(([a, k, sp, ph]) => { y += a * env * Math.sin(k * X + sp * t + ph); });
+        mid[j] = h * (s.y + y * p.amp);
+        wide[j] = h * s.w * p.amp * p.width * breathe * Math.sin(s.wk * X + s.wv * t + s.wp);
+      }
+      ctx.beginPath();
+      for (let j = 0; j < cols; j++) ctx.lineTo(j * step, mid[j] - wide[j] / 2);
+      for (let j = cols - 1; j >= 0; j--) ctx.lineTo(j * step, mid[j] + wide[j] / 2);
+      ctx.fillStyle = paint(r, rgb, .035 * p.gain * sheetGain);
+      ctx.fill();
+      for (let i = 0; i < s.n; i++) {
+        const f = i / (s.n - 1) - .5, e = (Math.abs(f) * 2) ** 4;
+        ctx.beginPath();
+        for (let j = 0; j < cols; j++) {
+          const X = (j * step / w) * TAU;
+          ctx.lineTo(j * step, mid[j] + f * wide[j] + h * .02 * p.amp * f * Math.sin(3 * X + .29 * t + i * .45));
+        }
+        ctx.strokeStyle = paint(r, rgb, Math.min(1, s.alpha * (.55 + 2.2 * e) * p.gain * sheetGain));
+        ctx.stroke();
+      }
+    });
+  };
+
+  const settle = (r, dt) => {
+    let moving = false;
+    const k = 1 - Math.exp(-dt / .55);
+    for (const key in r.goal) {
+      const gap = r.goal[key] - r.p[key];
+      if (Math.abs(gap) > .002) { r.p[key] += gap * k; moving = true; } else r.p[key] = r.goal[key];
+    }
+    // Bands: ripples run along, the sweep eases to its target, faded ones go.
+    r.bands.forEach((b) => {
+      if (b.vx) b.x += b.vx * dt;
+      if (b.to !== undefined) b.x += (b.to - b.x) * (1 - Math.exp(-dt / .35));
+      if (b.fade) b.s *= Math.exp(-dt / b.fade);
+    });
+    r.bands = r.bands.filter((b) => b.s > .02 && b.x < 1.3);
+    return moving || r.bands.length > 0;
+  };
+
+  const frame = (now) => {
+    raf = 0;
+    if (last && now - last < 32) { raf = requestAnimationFrame(frame); return; }
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 0;
+    last = now;
+    ribbons.forEach((r) => {
+      if (!r.visible || document.hidden) return;
+      settle(r, dt);
+      if (!still()) r.t += dt * r.p.speed;
+      draw(r);
+    });
+    raf = requestAnimationFrame(frame);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  const rbs = VARIANTS.map(make);
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const r = ribbons.find((x) => x.stage === e.target);
+    r.visible = e.isIntersecting;
+  }));
+  rbs.forEach((r) => io.observe(r.stage));
+  kick();
+
+  document.getElementById('rm-toggle').addEventListener('click', (e) => {
+    const on = document.body.classList.toggle('rm');
+    e.currentTarget.setAttribute('aria-pressed', on);
+  });
+
+  // A fake search: five sources land at staggered times.
+  rbs.forEach((r) => {
+    const v = r.v;
+    const status = r.stage.querySelector('.status');
+    const chips = [...r.stage.querySelectorAll('.sources li')];
+    let timers = [];
+    r.stage.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      timers.forEach(clearTimeout);
+      timers = [];
+      chips.forEach((c) => c.classList.remove('is-in'));
+      r.bands = [];
+      const busy = { ...r.rest, ...v.busy };
+      Object.assign(r.goal, still() ? { ...r.rest, gain: busy.gain, silver: busy.silver ?? r.rest.silver } : busy);
+      let sweep = null;
+      if (v.sweep && !still()) { sweep = { x: -.1, to: 0, s: 1.6, wide: .09 }; r.bands.push(sweep); }
+      status.textContent = 'Searching 5 sources…';
+      const times = [550, 1000, 1600, 2300, 3000].map((ms) => ms + Math.random() * 250);
+      times.forEach((ms, i) => timers.push(setTimeout(() => {
+        chips[i].classList.add('is-in');
+        status.textContent = i < 4 ? `${i + 1} of 5 sources in` : 'Results loaded';
+        if (v.ripple && !still()) r.bands.push({ x: -.1, vx: .9, s: 1.5, wide: .07 });
+        if (sweep) sweep.to = (i + 1) / 5;
+        if (i === 4) {
+          if (sweep) { sweep.to = 1.12; sweep.fade = .7; }
+          if (v.done && !still()) {
+            Object.assign(r.goal, { ...r.rest, ...v.done });
+            timers.push(setTimeout(() => Object.assign(r.goal, r.rest), v.doneMs));
+          }
+          else {
+            Object.assign(r.goal, r.rest);
+          }
+        }
+      }, ms)));
+    });
+  });
+}
+</script>
+</body>
+</html>

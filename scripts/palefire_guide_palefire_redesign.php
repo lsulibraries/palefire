@@ -2456,6 +2456,11 @@ HTML),
 <li>[design] On a wide screen the Upcoming list under the Special Collections search now ends where the intro above it ends, so its rows line up with the type and each event’s forecast sits close to its title. On smaller screens it keeps the search’s width.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: A ripple for each source', <<<'HTML'
+<ul>
+<li>[design] Combined Search’s ribbon now answers a search source by source: each source that comes back sends a bright ripple running along it, so you can see the results filling in. While they load it only quickens a little. The header’s search window sends one when a search is sent.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

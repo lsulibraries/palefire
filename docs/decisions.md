@@ -33,6 +33,11 @@ it) when it is reversed, and say what replaced it.
   CSS-only version can only slide a fixed shape. It spans the window's width
   and fades out on every side rather than stopping at the column, and stays
   faint behind the kicker, title and lede.
+- **2026-12-14: the ribbon ripples once for each source that comes back**
+  (variation 3 of six studies of C), instead of only swelling while busy. A
+  search quickens it a little; each source's ripple shows the search filling
+  in. Chosen over gathering into a cord, a progress sweep, a held breath that
+  breaks, and silver turning gold.
 - **2026-12-11: closed cabinet rows hint at the drawer: the chart as the
   row's rule, and a peek on hover.** Study B (the drawer's chart pressed
   into a 12px band along the row's foot) with study D (the drawer's first
