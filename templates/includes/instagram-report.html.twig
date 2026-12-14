@@ -161,7 +161,12 @@
               <th scope="row">{{ p.label }}</th>
               {% for m in data.metrics %}
                 {% set v = p.values[m.key] %}
+                {% set fp = p.from_posts[m.key] ?? null %}
+                {% if v is null and fp is not null %}
+                <td class="is-from-posts">{{ fp|number_format }}<span class="pf-ig__mark" aria-hidden="true">†</span><span class="visually-hidden"> {{ '(views of the month’s posts)'|t }}</span></td>
+                {% else %}
                 <td{{ p.partial[m.key] ? ' class="is-partial"' }}>{{ v is null ? '–' : v|number_format }}{% if p.partial[m.key] %}<span class="pf-ig__mark" aria-hidden="true">*</span><span class="visually-hidden"> {{ '(part of the period)'|t }}</span>{% endif %}</td>
+                {% endif %}
               {% endfor %}
             </tr>
           {% endfor %}
@@ -172,6 +177,7 @@
     {# Two lines: what the marks mean, then where each figure's record starts
        (InstagramStats::view() record) and where the older ones come from. #}
     <p class="pf-ig__note">{{ '* Part of the period: a figure starts or stops in it, or the period is under way. – Not on record. // Months with no record.'|t }}
+      {%- if (data.grains.month ?? [])|filter(p => p.from_posts ?? [])|length %} {{ '† Before August 2025, when the account’s daily views start, Views shows the views of the month’s posts over each post’s life so far, without stories.'|t }}{% endif -%}
       {%- if data.record %}<span class="pf-ig__note-line">{{ 'On record from:'|t }} {% for r in data.record %}{{ r.figures }} {{ r.since }}{{ loop.last ? '.' : ' · ' }}{% endfor %}{% if data.exported %} {{ 'Before @day, post figures come from the communications team’s monthly exports and, for months without one, Instagram’s list of every post.'|t({ '@day': data.exported }) }}{% endif %}</span>{% endif -%}
     </p>
 

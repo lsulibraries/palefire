@@ -405,6 +405,17 @@
         tr.append(th);
         data.metrics.forEach((m) => {
           const v = p.values[m.key];
+          const fp = v === null && p.from_posts ? p.from_posts[m.key] : undefined;
+          if (fp !== undefined) {
+            // Views of the month's posts, where the account's are not on
+            // record: marked apart from the account's figures.
+            const td = el('td', 'is-from-posts', number(fp));
+            const mark = el('span', 'pf-ig__mark', '†');
+            mark.setAttribute('aria-hidden', 'true');
+            td.append(mark, el('span', 'visually-hidden', ' ' + Drupal.t('(views of the month’s posts)')));
+            tr.append(td);
+            return;
+          }
           const td = el('td', p.partial[m.key] ? 'is-partial' : '', v === null ? '–' : number(v));
           if (p.partial[m.key]) {
             const mark = el('span', 'pf-ig__mark', '*');

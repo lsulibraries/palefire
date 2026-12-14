@@ -305,6 +305,20 @@ final class InstagramStats {
       }
     }
 
+    // Where the account's daily views are not on record (before August 22,
+    // 2025), the table shows the views of the month's posts instead, over
+    // each post's life so far, marked apart (from_posts). Only whole months:
+    // after the month of the first post kept, before the month views start.
+    $post_views = [];
+    if ($posted !== '' && isset($first['views'])) {
+      foreach ($data['posts'] ?? [] as $post) {
+        $month = substr((string) ($post['published'] ?? ''), 0, 7);
+        if ($month > substr($posted, 0, 7) && $month < substr($first['views'], 0, 7)) {
+          $post_views[$month] = ($post_views[$month] ?? 0) + (int) ($post['views'] ?? 0);
+        }
+      }
+    }
+
     // Months, oldest first. A metric is partial in a month it starts or
     // stops inside; NULL in a month it has no days in.
     $months = [];
@@ -331,6 +345,7 @@ final class InstagramStats {
         'group' => $cursor->format('Y'),
         'values' => $values,
         'partial' => $partial,
+        'from_posts' => $values['views'] === NULL && !empty($post_views[$key]) ? ['views' => $post_views[$key]] : [],
         'months' => [$key],
       ];
       $cursor = $cursor->modify('+1 month');
