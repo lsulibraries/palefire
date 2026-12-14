@@ -2523,6 +2523,11 @@ HTML),
 <li>[fix] On Special Collections and other pages with a search box of their own, pressing Ctrl+K (⌘K on a Mac) or clicking the magnifying glass in the header now puts the cursor in that box, with a brief gold ring around it, instead of opening a second search window on top of it. Once the box has scrolled out of view, both open the search window as before, so readers keep their place on the page.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: A quieter photo behind the building map', <<<'HTML'
+<ul>
+<li>[design] On Special Collections, the photo behind the Hill Memorial Library floor plan now rests as dark as it is behind the Directory, so the drawing reads first and switching views no longer changes the background. Point at a room, or reach it with the keyboard, and the photo brightens to where it used to sit, then settles back.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -86,6 +86,11 @@
   // lit: fetched once the page has loaded and the map is within a screen of
   // the window, so it never competes with the page's first paint. Veiled
   // and frosted as a room's photo is.
+  //
+  // The whole layer rests receded, as far back as it sits behind the
+  // directory (.has-map-dim, _building-map.scss), and comes up to full
+  // strength only while a room is lit (.is-map-lit), with or without a photo
+  // of its own. Both follow the photo's own waits, so they move together.
   function photoBackdrop(root, wrap, svg, delay) {
     const REST = ' rest'; // a space: no room key has one
     const urls = {};
@@ -110,7 +115,7 @@
     });
     layer.append(view);
     wrap.prepend(layer);
-    wrap.classList.add('has-map-photos');
+    wrap.classList.add('has-map-photos', 'has-map-dim');
 
     // The frosted floors (as on a room's page, js/location-plate.js): a
     // layer under the drawing masked to Floor 1's outline and the rooms'
@@ -138,6 +143,7 @@
       return ready[url];
     };
     let wanted = null;
+    let wantLit = false;
     let shown = null;
     let front = 0;
     let timer = 0;
@@ -171,10 +177,15 @@
     const want = (key) => {
       let next = key && key !== REST && urls[key] ? key : (restOn ? REST : null);
       if (next && getComputedStyle(layer).display === 'none') next = null;
-      if (next === wanted) return;
+      const lit = !!next && !!key && key !== REST;
+      if (next === wanted && lit === wantLit) return;
       wanted = next;
+      wantLit = lit;
       clearTimeout(timer);
-      timer = setTimeout(() => apply(next), next && next !== REST ? delay() : LINGER);
+      timer = setTimeout(() => {
+        wrap.classList.toggle('is-map-lit', lit);
+        apply(next);
+      }, lit ? delay() : LINGER);
     };
 
     let watch = null;
@@ -209,7 +220,7 @@
         wanted = null;
         layer.remove();
         if (frost) frost.remove();
-        wrap.classList.remove('has-map-photos', 'is-map-photo');
+        wrap.classList.remove('has-map-photos', 'has-map-dim', 'is-map-photo', 'is-map-lit');
       },
     };
   }

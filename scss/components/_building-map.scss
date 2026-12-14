@@ -674,6 +674,16 @@ html[data-pf-theme] .pf-landing__visit.has-map-photos {
     &.is-prev { transition-delay: var(--pf-map-photo-fade); }
   }
 
+  // At rest the layer is receded, as far back as it sits behind the
+  // directory (map-directory.scss), and comes up to full strength only while
+  // a room is lit (.is-map-lit, building-map.js). Receded, every pixel is
+  // closer to the page color, so no text over it loses contrast.
+  &.has-map-dim .pf-map-photo {
+    opacity: .4;
+    transition: opacity var(--pf-map-photo-fade) cubic-bezier(.4, 0, .2, 1);
+  }
+  &.has-map-dim.is-map-lit:not(.is-map-directory) .pf-map-photo { opacity: 1; }
+
   // The frosted floors: under the drawing, the size of its box, so the mask
   // (the same viewBox, stretched to it) lines up. Shown with the photo;
   // hidden after its fade, so the blur costs nothing while no photo shows.
