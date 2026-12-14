@@ -572,12 +572,14 @@ index-search:
     js/index-search.js: {}
     js/index-flair.js: {}
     js/index-ribbon.js: {}
+    js/index-scope.js: {}
   dependencies:
     - core/drupal
     - core/drupalSettings
     - core/drupal.announce
     - core/once
     - palefire/ribbon
+    - palefire/scope-menu
 
 # Utility menu panels (offcanvas drawers from the left): live clock and
 # LibCal hours. Attached by page.html.twig when the Utility menu region has
@@ -592,6 +594,19 @@ utility-panels:
     - palefire/global
     - palefire/visit
     - palefire/ribbon
+    - palefire/scope-menu
+
+# The scope menu (js/scope-menu.js): where Combined Search looks, as a boxed
+# button at the start of the search field that opens a list of the scopes.
+# Made over the search page's mode links (js/index-scope.js) and the Combined
+# Search drawer's radios, which work without it. Styles in css/style.css.
+scope-menu:
+  version: 1.0.0
+  js:
+    js/scope-menu.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
 
 # The search ribbon (js/ribbon.js): a slow wave behind the Combined Search
 # page's head (with js/index-ribbon.js) and the Combined Search drawer's.

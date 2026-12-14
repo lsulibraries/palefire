@@ -2476,6 +2476,11 @@ HTML),
 <li>[content] The campus map in Special Collections’ “Find us” names Hill by its full name, Hill Memorial Library, on three lines, to match Main Library beside it. Field House Drive’s name moved down its street to make room.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Where to search, in the search field', <<<'HTML'
+<ul>
+<li>[design] On Combined Search and in the header’s search window, All, Research, Special Collections and Website move from the row of tabs under the field into a small boxed menu at the start of the field. It opens a list with All first and the other three under Narrow to, each saying what it covers; after a search, each shows how many results it has, so you can see at a glance that Special Collections has matches for what you searched everywhere. The empty field says what it will search. The keyboard, screen readers and phones all work with it, and without script the old tabs stay.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

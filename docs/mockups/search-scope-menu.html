@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined Search: scope menu in the field</title>
+<style>
+  :root { color-scheme: dark; --bg: #1f1d22; --fg: #f3f1ee; --muted: #b9b4ad; --line: rgb(243 241 238 / .2); --gold: #f0d898; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 64rem; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 2.5rem) 5rem; }
+  .kicker { font: 700 .75rem/1.5 Consolas, Monaco, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  h1 { color: var(--gold); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.15; margin: .5rem 0 1rem; }
+  h2 { font-size: 1.375rem; margin: 3.5rem 0 .5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  p, li { max-width: 46rem; color: var(--muted); }
+  strong { color: var(--fg); }
+  figure { margin: 1.25rem 0 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  figcaption { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+  .pair { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
+  .pair img { max-width: 20rem; }
+  .tag { font: 700 .6875rem/1 Consolas, Monaco, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Mockup on the live page &middot; Dec 14</p>
+  <h1>The scope as a menu inside the search field</h1>
+  <p>The row of All, Research, Special Collections and Website becomes a menu at the start of the field. The row under the field keeps Feedback and Search tips, and says in one line what the chosen scope covers, since the menu now hides the other three. Built on the live page by injection; screenshots from headless Edge.</p>
+  <p>The menu is a native select laid transparent over a label in the field's mono capitals, so the keyboard, screen readers and the phone's own picker all work as usual. Its name is &ldquo;Search in&rdquo;. On the results page, changing it reruns the search as the tabs did, with the same addresses (<code>&amp;mode=special</code>).</p>
+
+  <h2>A &middot; Open, with a divider</h2>
+  <p>The label sits in the field, a hairline divider before the typed words. On hover a gold line draws in under the label, as under the field.</p>
+  <figure><img src="search-scope-menu/page-1440.png" width="1440" height="341" alt="Combined Search at 1440 pixels: the field starts with SPECIAL COLLECTIONS and a chevron, a thin divider, then the word grind. Below it, Rare books, manuscripts, finding aids and oral histories, with Feedback and Search tips on the right."><figcaption>1440px. The menu takes about 220px; the typed words keep the rest.</figcaption></figure>
+  <figure><img src="search-scope-menu/page-focus.png" width="1440" height="341" alt="The same view with the menu focused from the keyboard: a gold frame around the menu, inside the field's gold frame."><figcaption>Focused from the keyboard (Shift+Tab from the field): read as &ldquo;Search in, Special Collections&rdquo;.</figcaption></figure>
+
+  <h2>B &middot; Boxed, like the Ctrl K key</h2>
+  <p>The menu as a key inside the field: a 20% hairline box, as the Ctrl K hint had, with no divider. On hover the box's line strengthens; focused, it turns gold.</p>
+  <figure><img src="search-scope-menu/boxed-page-1440.png" width="1440" height="341" alt="Combined Search at 1440 pixels with the menu drawn as a thin-bordered box inside the field, reading SPECIAL COLLECTIONS with a chevron, followed by the word grind."><figcaption>1440px, boxed.</figcaption></figure>
+
+  <h2>Phones</h2>
+  <p>Below 36rem the label shortens to &ldquo;Special&rdquo;. The open picker still lists the full names, and the name read aloud stays &ldquo;Special Collections&rdquo;. The scope's line moves above Feedback and Search tips.</p>
+  <div class="pair">
+    <figure><span class="tag">A</span><img src="search-scope-menu/page-320.png" width="640" height="768" alt="Combined Search at 320 pixels wide: SPECIAL with a chevron, a divider, grind, the clear button and a square gold search button."><figcaption>320px, open. About 140px left for the typed words.</figcaption></figure>
+    <figure><span class="tag">B</span><img src="search-scope-menu/boxed-page-320.png" width="640" height="768" alt="The same at 320 pixels with SPECIAL in a thin box inside the field."><figcaption>320px, boxed. The box's margins leave about 130px.</figcaption></figure>
+  </div>
+
+  <h2>The header's search window</h2>
+  <p>The same menu replaces the &ldquo;Search in&rdquo; row and its four descriptions; the chosen one's line sits under the field. The window gets about 100px shorter.</p>
+  <figure><img src="search-scope-menu/window-1440.png" width="1440" height="560" alt="The Combined Search window over the Special Collections page: the field starts with SPECIAL COLLECTIONS and a divider, then sugar cane and a gold Search button. One line below describes the scope."><figcaption>A, 1440px.</figcaption></figure>
+  <figure><img src="search-scope-menu/boxed-window-1440.png" width="1440" height="560" alt="The same window with the menu drawn as a thin-bordered box."><figcaption>B, 1440px. Would need a little more room between the box and the typed words.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="search-scope-menu/window-360.png" width="720" height="1040" alt="The window on a 360 pixel phone: SPECIAL with a chevron on a full-width line at the top of the field, sugar cane and an arrow button on the line below."><figcaption>360px: in the narrow window the menu takes its own line at the top of the field, so the typed words keep the full width. There's room here for the full &ldquo;Special Collections&rdquo;; the words also need their left padding back.</figcaption></figure>
+  </div>
+
+  <h2>C &middot; B, plus three ideas</h2>
+  <p>The boxed menu from B, opening a menu of its own instead of the browser's list, so each scope can say what it covers and how many results it found. Sample counts: the real ones for &ldquo;grind&rdquo; where headless Edge got them (Special Collections 30, Website 2); All and Research shown as Discovery's hundreds of thousands.</p>
+  <h3>1 &middot; Each scope says what it covers</h3>
+  <p>Name, then its one line, as the window's &ldquo;Search in&rdquo; list has today. The chosen one has the gold rule the Source list uses; the one under the pointer or the arrow keys, the 9% plate. With the descriptions in the menu, the line under the field goes, and the row keeps only Feedback and Search tips.</p>
+  <h3>2 &middot; Counts after a search</h3>
+  <p>Each scope's count on the right, in the mono figures. What it shows here: <strong>Special Collections has 30 for &ldquo;grind&rdquo; and the Website 2</strong>, which someone searching All never saw before. What it also shows: <strong>All and Research both read in the hundreds of thousands</strong>, because Discovery counts every article. Those two numbers will nearly always look alike and say little; the counts earn their place on the smaller scopes. One choice for the build: show counts only for Special Collections and Website, or show all four and let the big ones read as &ldquo;many&rdquo;.</p>
+  <figure><img src="search-scope-menu/menu-page-1440.png" width="1440" height="560" alt="The search page at 1440 pixels with the scope menu open under a boxed ALL button: four rows, each with a name, a one-line description and a count on the right: All 505,000+, Research 505,000+, Special Collections 30, Website 2. All has a gold rule at its left; Special Collections is highlighted."><figcaption>The page after a search for &ldquo;grind&rdquo;, menu open. It floats over the results.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="search-scope-menu/menu-page-390.png" width="780" height="1688" alt="The same menu on a 390 pixel phone, spanning the screen's width under the field."><figcaption>390px: the menu spans the screen under the field.</figcaption></figure>
+  </div>
+  <h3>3 &middot; The empty field names the scope</h3>
+  <p>Before anything is typed, the field reads &ldquo;Search Special Collections&rdquo;, or &ldquo;Search everything&rdquo; for All, and follows the menu when it changes.</p>
+  <figure><img src="search-scope-menu/empty-page-1440.png" width="1440" height="420" alt="The empty search page in Special Collections: the boxed menu reads SPECIAL COLLECTIONS and the empty field reads Search Special Collections, with the Ctrl K key at its end."><figcaption>The empty page in Special Collections.</figcaption></figure>
+  <h3>In the header's window</h3>
+  <p>The menu opens in place and pushes the window's links down, rather than floating, so it never runs past the window's edge. No counts here: nothing has been searched yet. On Special Collections pages the window starts on Special Collections, as it does today.</p>
+  <figure><img src="search-scope-menu/menu-window-1440.png" width="1440" height="640" alt="The Combined Search window with the boxed SPECIAL COLLECTIONS menu open beneath the field, listing All, Research, Special Collections and Website, each with its description; the field reads Search Special Collections."><figcaption>1440px.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="search-scope-menu/menu-window-390.png" width="780" height="1688" alt="The window on a 390 pixel phone: the boxed SPECIAL menu on its own line, the field reading Search Special Collections, and the four scopes listed below."><figcaption>390px.</figcaption></figure>
+  </div>
+  <h3>What C costs</h3>
+  <ul>
+    <li>A custom menu instead of the native select: a button that opens a list, with arrow keys, Home and End, Enter, Escape and type-to-find, read out as a list of options with the chosen one marked. About 2 to 3 KB of script, and a careful screen reader pass. The mockup draws it but doesn't wire the keys.</li>
+    <li>The counts have to wait for each source; while one is loading its row shows the loading mark instead of a number.</li>
+  </ul>
+
+  <h2>Notes for the build</h2>
+  <ul>
+    <li>Made in Twig and Sass, not injected: the mockup's menu disappears when the page swaps its head in an in-place search, which the real one wouldn't.</li>
+    <li>The typed-word contrast measured earlier (9.4:1 on the frosted field) holds for the label, which uses the same color on the same field.</li>
+    <li>The mode links stay in the page for search engines and no-script use, out of sight, or the menu falls back to a submit.</li>
+  </ul>
+</main>
+</body>
+</html>

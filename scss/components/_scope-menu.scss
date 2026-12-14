@@ -1,0 +1,276 @@
+// The scope menu (js/scope-menu.js): where Combined Search looks, as a boxed
+// button at the start of the search field that opens a list of the scopes.
+// Made by script, so none of this applies without it. The search page places
+// and colors it in _index-scope.scss (css/index-search.css); here are the
+// menu itself and the Combined Search drawer's.
+//
+// The button is a box in the 20% hairline, the field's mono capitals inside,
+// like the Ctrl K key the field had: a deliberate exception to "a secondary
+// button with words has no line" (docs/decisions.md), because a scope that
+// reads as a heading isn't found. The list: each scope's name, its count on
+// the right, and what it covers under it. The chosen one has the accent's
+// rule at its start and a heavier name (not told by color alone); the one
+// under the pointer or the arrow keys has the 9% plate.
+
+.pf-scope,
+.pf-scope__list {
+  // The drawer's colors; the page sets its own.
+  --pf-scope-fg: var(--pf-toc-active);
+  --pf-scope-muted: var(--pf-toc-color);
+  --pf-scope-accent: var(--pf-g-accent, var(--pf-toc-accent));
+  --pf-scope-line: color-mix(in srgb, var(--pf-toc-active) 20%, transparent);
+  --pf-scope-bg: color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb, 33 33 36)));
+}
+
+.pf-scope {
+  display: flex;
+  flex: none;
+  margin: .5rem 0 .5rem .5rem;
+  border: 1px solid var(--pf-scope-line);
+  color: var(--pf-scope-fg);
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.pf-a11y-motion) & {
+      transition: border-color $pf-hover-out ease;
+    }
+  }
+
+  &:hover,
+  &.is-open {
+    border-color: color-mix(in srgb, var(--pf-scope-fg) 45%, transparent);
+    transition-duration: $pf-hover-in;
+  }
+
+  &:has(.pf-scope__button:focus-visible) {
+    border-color: var(--pf-scope-accent);
+    outline: 2px solid var(--pf-scope-accent);
+    outline-offset: -1px;
+  }
+}
+
+[dir="rtl"] .pf-scope {
+  margin-inline: .5rem 0;
+}
+
+.pf-scope__button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0 .625rem 0 .75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--pf-toc-font, "Consolas", "Monaco", monospace);
+  font-size: var(--pf-mono-label, .75rem);
+  font-weight: $font-weight-bold;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 0;
+  }
+}
+
+.pf-scope__short {
+  display: none;
+}
+
+.pf-scope__chevron {
+  flex: none;
+  width: .75rem;
+  height: .75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.pf-a11y-motion) & {
+      transition: transform .25s ease;
+    }
+  }
+
+  .is-open & {
+    transform: rotate(180deg);
+  }
+}
+
+.pf-scope__list {
+  margin: 0;
+  padding: .375rem 0;
+  border: 1px solid var(--pf-scope-line);
+  background: var(--pf-scope-bg);
+  color: var(--pf-scope-fg);
+  font-family: var(--bs-body-font-family);
+  letter-spacing: normal;
+  list-style: none;
+  text-transform: none;
+
+  &:focus {
+    outline: 0;
+  }
+
+  &:not([hidden]) {
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.pf-a11y-motion) & {
+        animation: pf-scope-open .18s cubic-bezier(.2, .7, .2, 1);
+      }
+    }
+  }
+}
+
+// All, then a hairline and the scopes inside it, headed "Narrow to" in the
+// mono capitals.
+.pf-scope__part {
+  margin-top: .375rem;
+  padding-top: .625rem;
+  border-top: 1px solid var(--pf-scope-line);
+}
+
+.pf-scope__part-label {
+  display: block;
+  padding: 0 1.25rem .25rem;
+  color: var(--pf-scope-muted);
+  font-family: var(--pf-toc-font, "Consolas", "Monaco", monospace);
+  font-size: var(--pf-mono-label, .75rem);
+  font-weight: $font-weight-bold;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.pf-scope__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@keyframes pf-scope-open {
+  from {
+    opacity: 0;
+    transform: translateY(-.25rem);
+  }
+}
+
+.pf-scope__option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .125rem 1rem;
+  padding: .6875rem 1.125rem .75rem 1.25rem;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: .6875rem;
+    inset-inline-start: 0;
+    width: 2px;
+  }
+
+  &[aria-selected="true"]::before {
+    background: var(--pf-scope-accent);
+  }
+
+  &.is-active {
+    background: color-mix(in srgb, var(--pf-scope-fg) 9%, transparent);
+  }
+
+  // The arrow keys' place, from the keyboard: framed as well as plated.
+  .pf-scope__list:focus-visible &.is-active {
+    outline: 2px solid var(--pf-scope-accent);
+    outline-offset: -2px;
+  }
+}
+
+.pf-scope__name {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+
+  [aria-selected="true"] > & {
+    font-weight: $font-weight-bold;
+  }
+}
+
+.pf-scope__count {
+  align-self: center;
+  color: var(--pf-scope-muted);
+  font-family: var(--pf-toc-font, "Consolas", "Monaco", monospace);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+
+  // While it's counted: a short rule that breathes.
+  &.is-busy::after {
+    content: "";
+    display: inline-block;
+    width: 1.25rem;
+    height: 1px;
+    vertical-align: middle;
+    background: currentColor;
+    opacity: .6;
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.pf-a11y-motion) & {
+        animation: pf-scope-counting 1.4s ease-in-out infinite alternate;
+      }
+    }
+  }
+}
+
+@keyframes pf-scope-counting {
+  to {
+    opacity: .15;
+  }
+}
+
+.pf-scope__about {
+  grid-column: 1 / -1;
+  color: var(--pf-scope-muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+// The drawer: the button where the field's magnifier was, the list opening in
+// place under the field, pushing the drawer's links down. On a phone the
+// button has a line of its own above the words, with the full name.
+.pf-panel--search.has-scope {
+  .pf-landing__field-icon {
+    display: none;
+  }
+
+  .pf-landing__input {
+    padding-inline-start: .875rem;
+  }
+
+  .pf-scope__list {
+    margin-top: .5rem;
+  }
+
+  @media (max-width: 35.98rem) {
+    .pf-landing__field {
+      flex-wrap: wrap;
+    }
+
+    .pf-scope {
+      flex: 1 1 100%;
+      margin: .5rem .5rem 0;
+    }
+
+    .pf-scope__button {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .pf-landing__input {
+      padding-inline-start: 1rem;
+    }
+  }
+}

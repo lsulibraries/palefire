@@ -180,10 +180,12 @@
     const wait = (ms, next) => {
       timer = window.setTimeout(next, ms);
     };
+    // Back to the field's own words: the scope's, once the scope menu has
+    // named it (index-scope.js), or what it had.
     const stop = () => {
       running = false;
       window.clearTimeout(timer);
-      input.setAttribute('placeholder', original);
+      input.setAttribute('placeholder', input.dataset.pfIndexPlaceholder ?? original);
     };
     const type = (word, length) => {
       if (!running) {

@@ -1,0 +1,74 @@
+// Combined Search: the scope menu (js/scope-menu.js, js/index-scope.js) at the
+// start of the field, in place of the row of modes. The menu itself is
+// _scope-menu.scss, in css/style.css. The script adds it, so none of this
+// applies without it, and the modes row stays.
+
+// The page's colors, on the menu's own parts (the drawer's are set there).
+.pf-index :is(.pf-scope, .pf-scope__list) {
+  --pf-scope-fg: var(--pf-index-fg);
+  --pf-scope-muted: var(--pf-index-muted);
+  --pf-scope-accent: var(--pf-index-highlight);
+  --pf-scope-line: var(--pf-index-line);
+  --pf-scope-bg: color-mix(in srgb, var(--pf-index-fg) 5%, var(--pf-g-surface, var(--bs-body-bg)));
+}
+
+.pf-index .pf-scope {
+  margin: .625rem 0 .625rem .625rem;
+}
+
+.pf-index .pf-scope__button {
+  min-height: 2.75rem;
+}
+
+.pf-index .pf-scope__list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + .375rem);
+  inset-inline-start: -1px;
+  width: min(27rem, calc(100% + 2px));
+  box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / .45);
+}
+
+[dir="rtl"] .pf-index .pf-scope {
+  margin-inline: .625rem 0;
+}
+
+// The list floats over the results, from the field's edge.
+.pf-index__field:has(> .pf-scope) {
+  position: relative;
+}
+
+// While it's open the head stays above what follows it.
+.pf-index__head:has(.pf-scope.is-open) {
+  position: relative;
+  z-index: 20;
+}
+
+// The modes row's links stay, out of sight, for the menu to follow.
+.pf-index__bar.has-scope {
+  justify-content: flex-end;
+
+  .pf-index__modes {
+    display: none;
+  }
+}
+
+// On a phone the button shows the short name ("Special"); the full one is
+// still the button's name read out.
+@media (max-width: 35.98rem) {
+  .pf-index {
+    .pf-scope__button {
+      gap: .375rem;
+      padding-inline: .625rem .5rem;
+      letter-spacing: .1em;
+    }
+
+    .pf-scope__long {
+      @include visually-hidden;
+    }
+
+    .pf-scope__short {
+      display: inline;
+    }
+  }
+}

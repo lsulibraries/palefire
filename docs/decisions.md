@@ -19,6 +19,20 @@ it) when it is reversed, and say what replaced it.
 
 ## Naming and search
 
+- **2026-12-14: the scope is a menu at the start of the search field**, not
+  a row of tabs under it, on Combined Search and in the header's search
+  window. Boxed in the 20% hairline, like the field's Ctrl K key: a
+  deliberate exception to "a secondary button with words has no line",
+  because a scope that reads as a heading isn't found. Its list puts All
+  first and the other three under "Narrow to", since they are parts of All;
+  each says what it covers and, after a search, how many results it has, on
+  all four for now (All and Research read alike, as Discovery's count
+  dominates both; revisit if that's noise). The empty field says what the
+  scope searches. Chosen over an open label with a divider (reads as a
+  heading) and the browser's own select (can't show what each covers).
+  The mode links and the window's radios stay in the markup for no-script
+  visits; the menu is made over them.
+
 - **2026-12-14: the header's search drawer is titled "Combined Search"**, as
   the page it opens, in the title color the page titles use (`--pf-g-title`:
   the accent where it reads), instead of "Search".

@@ -96,5 +96,6 @@
 @import "components/dock";
 @import "components/utility-panels";
 @import "components/ribbon";
+@import "components/scope-menu";
 @import "base/a11y-settings"; // last: the Settings drawer overrides everything above
 @import "base/print"; // after the Settings overrides: paper is always white

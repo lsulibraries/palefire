@@ -4958,5 +4958,8 @@ html.pf-index-docked {
 // Motion and small touches around the results (js/index-flair.js).
 @import "components/index-flair";
 
+// The scope menu at the start of the field (js/index-scope.js)
+@import "components/index-scope";
+
 // The ribbon behind the head (js/index-ribbon.js).
 @import "components/index-ribbon";

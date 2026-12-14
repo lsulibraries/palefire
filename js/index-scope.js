@@ -1,0 +1,260 @@
+/**
+ * @file
+ * Combined Search: the scope menu (js/scope-menu.js) at the start of the
+ * search field, in place of the row of modes under it.
+ *
+ * - The mode links stay in the page, out of sight (.pf-index__bar.has-scope),
+ *   for no-script visits and as the menu's truth. An in-place search swaps
+ *   the form and the links (index-search.js visit()), so the menu is made
+ *   again whenever the form is new.
+ * - Choosing a scope runs the search there as its link did: the link itself
+ *   is followed, so the search moves in place. With other words typed and
+ *   not yet sent, they're sent in the new scope; with none, only the form's
+ *   scope changes. The empty field says what the scope searches ("Search
+ *   Special Collections", Drupal.palefireScopeMenu.placeholder()).
+ * - Each scope's count after a search, once the page's own sources are in:
+ *   the sum of its sources' counts. Each scope's page says which sources it
+ *   has, with the counts of the site's own; the outside ones are counted
+ *   from their sections (/v2/search/source/...), asked for once for each
+ *   source and query, without the scope, so most come from the browser's
+ *   cache. "+" when a source said "300+" or didn't answer.
+ */
+((Drupal, once) => {
+  const TIMEOUT_MS = 20000;
+  const SHORT = { special: 'Special' };
+
+  // A number from "1,203", "300+" or "18 results": [number, more?].
+  const reading = (text) => {
+    const match = (text || '').match(/[\d.,]+\+?/);
+    return match ? [Number(match[0].replace(/[^\d]/g, '')), match[0].endsWith('+')] : null;
+  };
+
+  const page = async (url, signal) => {
+    const response = await fetch(url, { signal, credentials: 'same-origin' });
+    if (!response.ok) {
+      throw new Error(String(response.status));
+    }
+    return new DOMParser().parseFromString(await response.text(), 'text/html');
+  };
+
+  // One outside source's count for one query, shared by every scope.
+  const sourceCounts = new Map();
+  const sourceCount = (url, signal) => {
+    const address = new URL(url, window.location.origin);
+    address.searchParams.delete('mode');
+    const key = address.pathname + address.search;
+    if (!sourceCounts.has(key)) {
+      sourceCounts.set(key, (async () => {
+        // Stopped by a new search, or after TIMEOUT_MS.
+        const controller = new AbortController();
+        const stop = () => controller.abort();
+        signal.addEventListener('abort', stop);
+        const timer = window.setTimeout(stop, TIMEOUT_MS);
+        try {
+          const response = await fetch(key, { signal: controller.signal, credentials: 'same-origin' });
+          if (!response.ok) {
+            return null;
+          }
+          const template = document.createElement('template');
+          template.innerHTML = await response.text();
+          const list = template.content.querySelector('.pf-index-list');
+          if (!list) {
+            return null;
+          }
+          return list.dataset.pfIndexTotal === '0' ? [0, false] : reading(list.dataset.pfIndexCount || list.dataset.pfIndexTotal);
+        }
+        catch (error) {
+          sourceCounts.delete(key);
+          return null;
+        }
+        finally {
+          window.clearTimeout(timer);
+          signal.removeEventListener('abort', stop);
+        }
+      })());
+    }
+    return sourceCounts.get(key);
+  };
+
+  // A scope's count: its page's own sources plus its outside ones.
+  const scopeCount = async (url, signal) => {
+    const doc = await page(url, signal);
+    const main = doc.querySelector('[data-pf-index] [data-pf-index-main]');
+    if (!main) {
+      return null;
+    }
+    const late = [...main.querySelectorAll('[data-pf-index-late]')];
+    const outside = new Set(late.map((holder) => holder.closest('[data-pf-index-source]')?.dataset.pfIndexSource));
+    let total = 0;
+    let more = false;
+    let known = false;
+    main.querySelectorAll('[data-pf-index-form] input[name="source[]"]:not(:disabled)').forEach((input) => {
+      if (outside.has(input.value)) {
+        return;
+      }
+      const number = reading(input.closest('.pf-index__option')?.querySelector('.pf-index__count')?.textContent);
+      if (number) {
+        total += number[0];
+        more = more || number[1];
+        known = true;
+      }
+    });
+    const counts = await Promise.all(late.map((holder) => sourceCount(holder.dataset.pfIndexLate, signal)));
+    counts.forEach((number) => {
+      if (number) {
+        total += number[0];
+        more = more || number[1];
+        known = true;
+      }
+      else {
+        more = true;
+      }
+    });
+    if (!known) {
+      return null;
+    }
+    return { text: `${total.toLocaleString('en-US')}${more ? '+' : ''}` };
+  };
+
+  // Once the page's own search and its outside sources are in.
+  const settled = (root, signal) => new Promise((resolve) => {
+    const done = () => !root.classList.contains('is-searching') && !root.querySelector('[data-pf-index-late].is-searching');
+    if (done()) {
+      resolve();
+      return;
+    }
+    const watch = new MutationObserver(() => {
+      if (done()) {
+        watch.disconnect();
+        resolve();
+      }
+    });
+    watch.observe(root, { attributes: true, attributeFilter: ['class'], subtree: true });
+    signal.addEventListener('abort', () => watch.disconnect());
+  });
+
+  const idle = () => new Promise((resolve) => {
+    (window.requestIdleCallback || ((fn) => window.setTimeout(fn, 300)))(resolve, { timeout: 2000 });
+  });
+
+  const setup = (root) => {
+    const head = root.querySelector('.pf-index__head');
+    const bar = root.querySelector('.pf-index__bar');
+    if (!head || !bar || !Drupal.palefireScopeMenu) {
+      return;
+    }
+    // What each scope covers: the Combined Search drawer's lines, in the page.
+    const about = (value) => document.getElementById(`pf-panel-mode-${value}-about`)?.textContent.trim() || '';
+    // The counting for the words searched now: { query, results, controller }.
+    // A new scope for the same words keeps it; new words start again.
+    let job = null;
+    let menu = null;
+
+    const make = () => {
+      const form = head.querySelector('.pf-index__form');
+      const field = form && form.querySelector('.pf-index__field');
+      const input = form && form.querySelector('#pf-index-q');
+      const links = [...head.querySelectorAll('.pf-index__modes a')];
+      if (!field || !input || !links.length || field.querySelector('.pf-scope')) {
+        return;
+      }
+      const scopes = links.map((link) => {
+        const value = new URL(link.href).searchParams.get('mode') || 'all';
+        const label = link.textContent.trim();
+        return { value, label, short: SHORT[value] ? Drupal.t(SHORT[value]) : label, about: about(value), link };
+      });
+      const currentLink = links.find((link) => link.hasAttribute('aria-current'));
+      const current = currentLink ? scopes[links.indexOf(currentLink)].value : (form.querySelector('input[type="hidden"][name="mode"]')?.value || 'all');
+      // The empty field names the scope. In Special Collections the field
+      // types examples while it's empty (index-flair.js), and puts this back
+      // when they stop.
+      const named = (value) => {
+        input.dataset.pfIndexPlaceholder = Drupal.palefireScopeMenu.placeholder(value);
+        input.placeholder = input.dataset.pfIndexPlaceholder;
+      };
+
+      menu = Drupal.palefireScopeMenu.create({
+        scopes,
+        current,
+        onChoose: (value) => {
+          const typed = input.value.trim();
+          if (!typed) {
+            // Its examples are the old scope's: stopped as typing stops them.
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          named(value);
+          if (typed && typed === input.defaultValue.trim()) {
+            // The search as it is, in the other scope: its link, in place.
+            scopes.find((scope) => scope.value === value).link.click();
+            return;
+          }
+          let mode = form.querySelector('input[type="hidden"][name="mode"]');
+          if (value === 'all') {
+            mode?.remove();
+          }
+          else {
+            if (!mode) {
+              mode = document.createElement('input');
+              mode.type = 'hidden';
+              mode.name = 'mode';
+              input.closest('.pf-index__entry').after(mode);
+            }
+            mode.value = value;
+          }
+          if (typed) {
+            form.requestSubmit();
+          }
+        },
+      });
+      menu.root.append(menu.list);
+      field.prepend(menu.root);
+      bar.classList.add('has-scope');
+      named(current);
+
+      // The counts, for the words this page searched.
+      const query = input.defaultValue.trim();
+      if (!query) {
+        return;
+      }
+      if (job && job.query === query) {
+        menu.setCounts(job.results);
+        return;
+      }
+      job?.controller.abort();
+      const controller = new AbortController();
+      const { signal } = controller;
+      const results = Object.fromEntries(scopes.map((scope) => [scope.value, { busy: true }]));
+      job = { query, results, controller };
+      menu.setCounts(results);
+      (async () => {
+        await settled(root, signal);
+        await idle();
+        if (signal.aborted) {
+          return;
+        }
+        await Promise.all(scopes.map(async (scope) => {
+          try {
+            results[scope.value] = await scopeCount(scope.link.href, signal);
+          }
+          catch (error) {
+            results[scope.value] = null;
+          }
+          // To the menu there is now, which an in-place search may have made.
+          if (!signal.aborted) {
+            menu.setCounts(results);
+          }
+        }));
+      })();
+    };
+
+    make();
+    // An in-place search puts a new form in the head.
+    new MutationObserver(make).observe(head, { childList: true });
+  };
+
+  Drupal.behaviors.palefireIndexScope = {
+    attach(context) {
+      once('pf-index-scope', '[data-pf-index]', context).forEach(setup);
+    },
+  };
+})(Drupal, once);

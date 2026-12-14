@@ -179,6 +179,7 @@ HTML, 'callout'),
     ['todo', 'Palefire pages in search', 'modular_page isn\'t in the search index, so Palefire pages can\'t appear in results until it\'s added and the site is reindexed.'],
     ['todo', 'Point the search forms here', 'The Special Collections hero search has moved. The header panel, other landing and 404 searches still go to /bento, and they move once the page has been tested.'],
     ['todo', 'Move Discovery and the Catalog to Alma', 'Waiting on the migration. See Alma below.'],
+    ['done', 'Where to search, in the field', 'All, Research, Special Collections and Website are a small boxed menu at the start of the search field, on the page and in the header’s search window. Its list puts All first and the others under Narrow to, says what each covers, and after a search how many results each has. The empty field says what it will search. Without script the tabs under the field stay.'],
     ['done', 'Ribbon behind the search', 'A slow ribbon of gold strands moves behind the title and field, on the page and in the header’s Combined Search window. While results load it quickens a little, and a ripple runs along it as each source comes back. On larger screens the field over it is frosted glass. It holds still with reduced motion.'],
   ]),
 ]);
@@ -514,6 +515,14 @@ HTML),
   $text('Mon Dec 14: The results bar docks every time', <<<'HTML'
 <ul>
 <li>On a wide screen the results bar moves up into the breadcrumb bar as you scroll. In some tabs, most often for signed-in staff, it stayed a second bar underneath until the page was reloaded. The page now checks the bar afresh as you scroll, so it docks every time, even after a bar is put back, the breadcrumb is filled in late or the tab has been asleep.</li>
+</ul>
+HTML),
+  $text('Mon Dec 14: Where to search, in the field', <<<'HTML'
+<ul>
+<li>The four places to search move from the tabs under the field into a menu at the field’s start: a small box in mono capitals, like the Ctrl K key the field had. Opened, it lists All first and the other three under Narrow to, since each is part of All, with a line on what each covers.</li>
+<li>After a search each place shows its count: the sum of its sources, counted once the page’s own results are in, mostly from what the browser already has. Someone searching everything now sees that Special Collections has 30 results for their words without leaving the page. All and Research read alike, because Discovery’s count is most of both; that may change.</li>
+<li>The empty field says what it will search: Search everything, Search Special Collections. In Special Collections it still types examples, and puts that back when they stop.</li>
+<li>Chosen from three studies side by side (docs/mockups/search-scope-menu.html): an open label with a divider read as a heading, and the browser’s own menu can’t say what each place covers.</li>
 </ul>
 HTML),
 ]);
