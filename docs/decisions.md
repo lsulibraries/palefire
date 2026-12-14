@@ -100,6 +100,21 @@ it) when it is reversed, and say what replaced it.
 
 ## /v2/special
 
+- **2026-12-14: the Quick Start's tab bar reveals itself once ("Power on").**
+  As the bar first scrolls into view the control assembles itself: the track
+  presses in, the labels rise, the key comes up, and the lamps run from the
+  last tab to the open one (about 1.4s, `_section-tabs.scss`, Reveal).
+  Reason: drawn finished and still, on a band of its own color, the bar
+  could pass for decoration. It uses only what the control has (shadow, key,
+  legend, lamps), so the rule that only the indicator lights still holds.
+  Compared in `docs/mockups/quick-start-tabs-reveal.html` and not chosen:
+  the lamps alone (5px, easy to miss), the key sliding home from the last
+  slot (the key is off its tab until the bar is seen), and a glint across
+  the track (a second light). A nudge of the key toward the next tab is
+  held in reserve as a second beat, should the tabs still be missed; do not
+  make the first one louder or repeat it. Once per page load, never for a
+  bar already in view or opened by a link, and off for reduced motion.
+
 - **2026-12-14: News and events is held back; its next events sit under the
   hero's search.** Up to three rows (Upcoming, All events) under the search
   on the first screen, in the section's row voice; the section itself, its

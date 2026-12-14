@@ -2511,6 +2511,12 @@ HTML),
 <li>[fix] Opening a pair in that exhibition compares the two again, by Wipe or Fade. Since last week they had opened as two separate pages.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: The Quick Start tabs switch themselves on', <<<'HTML'
+<ul>
+<li>[design] On Special Collections and the oral history page, the tab bar over the Quick Start Guide now assembles itself the first time it scrolls into view: its track presses into the page, the key rises, and the small lights run across to the open tab. It takes about a second and a half and happens once per visit, so the tabs are noticed as something to press.</li>
+<li>[accessibility] The reveal never delays a tap or a key, and it does not play for readers who ask for reduced motion.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

@@ -35,6 +35,13 @@
  *
  * - Landing: a link to a panel's own id, or a reload at one, stops with the
  *   tab bar in view (placeMargin).
+ * - Reveal: once per page load, as the bar scrolls into view, the control
+ *   assembles itself (the track presses in, the labels rise, the key comes
+ *   up, the lamps run to the open tab; _section-tabs.scss, Reveal). A bar
+ *   that starts out of view is armed (.is-armed, held on its first frame)
+ *   and runs when 60% of it shows (.is-revealing). One already in view when
+ *   the page opens, or opened by a link, is left as it was drawn. Choosing a
+ *   tab, a press or a key on the bar ends it at once.
  * - Height: panels differ a lot (on /v2/special 544, 644 and 1264px at 1440),
  *   so the control's height glides from one to the next with the panel's
  *   entrance; everything under it moves with it instead of snapping.
@@ -99,6 +106,8 @@
     }
     let swap = null;
     let glide = null;
+    let watch = null;
+    let revealing = null;
 
     root.style.setProperty('--pf-tabs-count', tabs.length);
     if (findable) {
@@ -114,6 +123,21 @@
         part.style.setProperty('--pf-tabs-i', i);
       });
     });
+
+    tabs.forEach((tab, i) => tab.style.setProperty('--pf-tabs-n', i));
+
+    // The reveal, over: finished, interrupted, or never to run.
+    function disarm() {
+      if (watch) {
+        watch.disconnect();
+        watch = null;
+      }
+      if (revealing) {
+        clearTimeout(revealing);
+        revealing = null;
+      }
+      list.classList.remove('is-armed', 'is-revealing');
+    }
 
     const current = () => tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
 
@@ -219,6 +243,7 @@
     }
 
     function select(index, { focus = false } = {}) {
+      disarm();
       const from = panels.findIndex((panel) => !panel.hasAttribute('hidden'));
       tabs.forEach((tab, i) => {
         tab.setAttribute('aria-selected', String(i === index));
@@ -265,6 +290,7 @@
     // Opening from a link or Find: no hand-off, so the browser scrolls to
     // a laid-out panel.
     function open(index) {
+      disarm();
       if (current() === index && !panels[index].hasAttribute('hidden')) {
         return;
       }
@@ -329,6 +355,7 @@
     }, { i: 0, d: Infinity }).i;
 
     list.addEventListener('pointerdown', (event) => {
+      disarm();
       const tab = event.target.closest('[role="tab"]');
       if (!tab || tab.getAttribute('aria-selected') !== 'true' || event.button > 0) {
         return;
@@ -415,6 +442,38 @@
     }
     else {
       window.addEventListener('resize', placeKey);
+    }
+
+    // The reveal: armed only if the bar starts out of view (the observer's
+    // first report), so a bar the visitor has already seen finished never
+    // goes back; run when 60% of it shows; the classes come off once the
+    // last lamp is on (.9s, 150ms a tab, and its .2s).
+    if (!still() && 'IntersectionObserver' in window) {
+      let armed = false;
+      watch = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        if (!armed) {
+          if (entry.isIntersecting) {
+            disarm();
+            return;
+          }
+          armed = true;
+          list.classList.add('is-armed');
+          return;
+        }
+        if (entry.intersectionRatio < 0.6) {
+          return;
+        }
+        if (still()) {
+          disarm();
+          return;
+        }
+        watch.disconnect();
+        watch = null;
+        list.classList.add('is-revealing');
+        revealing = setTimeout(disarm, 900 + (tabs.length - 1) * 150 + 300);
+      }, { threshold: [0, 0.6] });
+      watch.observe(list);
     }
 
     root.pfTabsOpen = (panel) => {

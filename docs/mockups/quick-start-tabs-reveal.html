@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Start tabs: reveal options</title>
+<style>
+  :root {
+    --bg: #272429;
+    --band: #2e2b30;
+    --shade: rgb(28 26 29);
+    --light: rgb(61 58 62);
+    --carve: rgb(35 33 36);
+    --wall: rgb(21 19 22);
+    --lip: rgb(75 73 77);
+    --idle: rgb(150 146 153);
+    --ink: #b7b3ba;
+    --strong: #f8f7f9;
+    --lamp: #f2dc9b;
+    --hair: rgb(248 247 249 / .2);
+    --plate: rgb(248 247 249 / .09);
+    --focus: #f2dc9b;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+
+    --gap: .375rem;
+    --key-h: 4.25rem;
+    --label-h: 2rem;
+    --rail-h: calc(var(--key-h) + 2 * var(--gap));
+    --key-r: .875rem;
+    --track-r: calc(var(--key-r) + var(--gap));
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --stage-top: 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --key-h: 4.5rem;
+      --label-h: 2.125rem;
+      --stage-top: 3.5rem;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.55 Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) 6rem;
+  }
+
+  h1, h2, h3 { color: var(--strong); font-weight: 500; line-height: 1.1; margin: 0; }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem); letter-spacing: -.02em; max-width: 18ch; }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem); letter-spacing: -.01em; }
+  h3 { font-size: 1.0625rem; font-weight: 600; }
+  p { margin: 0; }
+  strong { color: var(--strong); font-weight: 600; }
+
+  .eyebrow,
+  .rule,
+  .spec dt,
+  th {
+    font-family: var(--mono);
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow { margin-bottom: 1.25rem; color: var(--idle); }
+  .lede { max-width: 42rem; margin-top: 1.5rem; font-size: 1.125rem; }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hair);
+  }
+
+  .check { display: inline-flex; align-items: center; gap: .625rem; cursor: pointer; }
+  .check input { width: 1.125rem; height: 1.125rem; accent-color: var(--lamp); }
+  .note { color: var(--idle); font-size: .9375rem; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* An option --------------------------------------------------------- */
+
+  .option { margin-top: clamp(4rem, 9vw, 7rem); }
+
+  .rule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    align-items: baseline;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--hair);
+    color: var(--idle);
+  }
+  .rule__num { color: var(--lamp); }
+  .rule__tag { margin-left: auto; color: var(--strong); }
+
+  .option h2 { margin-top: 1.5rem; }
+  .pitch { max-width: 42rem; margin-top: .75rem; }
+
+  .stage {
+    position: relative;
+    margin-top: 1.75rem;
+    padding: var(--stage-top) clamp(.75rem, 4vw, 3rem) 2.25rem;
+    /* The band's top edge runs through the track's center line. */
+    background: linear-gradient(
+      to bottom,
+      var(--bg) calc(var(--stage-top) + var(--label-h) + var(--rail-h) / 2),
+      var(--band) 0
+    );
+    outline: 1px solid var(--hair);
+    overflow: hidden;
+  }
+
+  .replay {
+    margin-top: 1rem;
+    padding: .625rem 1rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--plate);
+    color: var(--strong);
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .2s var(--ease);
+  }
+  .replay:hover { background: rgb(248 247 249 / .16); }
+
+  .spec {
+    display: grid;
+    gap: 0;
+    margin: 1.75rem 0 0;
+    border-top: 1px solid var(--hair);
+  }
+  .spec > div { padding: 1rem 0; }
+  .spec > div + div { border-top: 1px solid var(--hair); }
+  .spec dt { margin-bottom: .5rem; color: var(--idle); }
+  .spec dd { margin: 0; font-size: .9375rem; }
+
+  @media (min-width: 48rem) {
+    .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    .spec > div:nth-child(2) { border-top: 0; }
+  }
+  @media (min-width: 64rem) {
+    .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+    .spec > div { padding: 1rem 1.25rem 0 0; }
+    .spec > div + div { padding-left: 1.25rem; border-top: 0; border-left: 1px solid var(--hair); }
+  }
+
+  /* The control, as _section-tabs.scss draws it (dark reading color) ---- */
+
+  .tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: .25rem;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding-inline: var(--gap);
+  }
+
+  .rail {
+    position: absolute;
+    inset: var(--label-h) 0 auto;
+    height: var(--rail-h);
+    border-radius: var(--track-r);
+    background: var(--band);
+    box-shadow: inset 4px 4px 9px var(--shade), inset -4px -4px 9px var(--light);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .glint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / .1) 50%, transparent 66%);
+    opacity: 0;
+  }
+
+  .key {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--label-h) + var(--gap));
+    left: 0;
+    width: calc((100% - 2 * var(--gap) - .5rem) / 3);
+    height: calc(var(--key-h) + 2px);
+    border-radius: var(--key-r);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--light) 45%, var(--band)), var(--band) 70%);
+    box-shadow: 3px 3px 6px var(--shade), inset 1px 1px 0 color-mix(in srgb, var(--light) 70%, transparent);
+    transform: translateX(calc(var(--gap) + var(--i, 0) * (100% + .25rem)));
+    transition: transform .45s var(--ease);
+    pointer-events: none;
+  }
+
+  .tab {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: var(--label-h) var(--rail-h) auto;
+    justify-items: center;
+    align-content: start;
+    min-width: 0;
+    padding: 0 .25rem .25rem;
+    border: 0;
+    background: none;
+    color: var(--idle);
+    font: inherit;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: color .2s var(--ease);
+  }
+  .tab:focus-visible { outline: none; }
+  .tab:focus-visible .face { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) {
+    .tab:not([aria-selected="true"]):hover { color: #fff; }
+  }
+
+  .label {
+    align-self: end;
+    max-width: 100%;
+    margin-right: -.16em;
+    padding-bottom: .625rem;
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .face {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--key-h);
+    border-radius: var(--key-r);
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    color: var(--carve);
+    transition: color .2s var(--ease);
+  }
+  .icon svg {
+    grid-area: 1 / 1;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(-1px -1px .5px var(--wall)) drop-shadow(1px 1px .5px var(--lip));
+    transition: opacity .2s var(--ease);
+  }
+  .icon .fill { fill: currentColor; stroke: none; }
+  .icon .line { opacity: 0; filter: none; stroke-width: 1.3; }
+
+  /* The stage is narrower than the page: keep each label on one line. */
+  @media (max-width: 26rem) {
+    .stage { padding-inline: .5rem; }
+    .label { font-size: .6875rem; letter-spacing: .1em; margin-right: -.1em; }
+  }
+
+  @media (min-width: 48rem) {
+    .label { font-size: .8125rem; }
+    .icon svg { width: 1.75rem; height: 1.75rem; }
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    margin-top: .75rem;
+    border-radius: 50%;
+    background: var(--carve);
+    box-shadow: inset 1px 1px 1px var(--wall), inset -1px -1px 0 var(--lip);
+    transition: background-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+
+  .tab[aria-selected="true"] {
+    z-index: 3;
+    color: var(--strong);
+    transition: color .15s var(--ease) .2s, z-index 0s linear .2s;
+  }
+  .tab[aria-selected="true"] .label { font-weight: 700; transition: font-weight 0s linear .2s; }
+  .tab[aria-selected="true"] .icon { color: var(--ink); transition: color .15s var(--ease) .2s; }
+  .tab[aria-selected="true"] .icon svg { filter: none; transition: opacity .15s var(--ease) .2s; }
+  .tab[aria-selected="true"] .icon svg:not(.line) { opacity: 0; }
+  .tab[aria-selected="true"] .icon .line { opacity: 1; }
+  .tab[aria-selected="true"] .dot {
+    background: var(--lamp);
+    box-shadow: 0 0 4px 1px rgb(242 220 155 / .5), 0 0 12px 3px rgb(242 220 155 / 0);
+    transition: background-color .15s var(--ease) .2s, box-shadow .15s var(--ease) .2s;
+  }
+
+  /* The top of the panel under it, for context. */
+  .panel { max-width: 52rem; margin: 2.25rem auto 0; }
+  .panel__rule {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: .6875rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--idle);
+  }
+  .panel__rule span:first-child { color: var(--lamp); }
+  .panel__rule span:last-child { margin-left: auto; color: var(--strong); }
+  .panel__title { margin-top: 1.5rem; color: var(--strong); font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.125rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
+  .panel__intro { max-width: 28rem; margin-top: .75rem; }
+
+  /* Summary ------------------------------------------------------------ */
+
+  .summary { margin-top: clamp(4rem, 9vw, 7rem); }
+  .summary h2 { margin-top: 1.5rem; }
+  .summary p { max-width: 42rem; margin-top: .75rem; }
+
+  .scroll { margin-top: 1.75rem; overflow-x: auto; }
+  table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: .9375rem; }
+  th, td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+  th { color: var(--idle); }
+  td:first-child { color: var(--strong); font-weight: 500; white-space: nowrap; }
+
+  .notes { max-width: 46rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .notes li { padding: .875rem 0; border-top: 1px solid var(--hair); }
+  .notes li:last-child { border-bottom: 1px solid var(--hair); }
+  code { font-family: var(--mono); font-size: .875em; color: var(--strong); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .key, .tab, .icon, .icon svg, .dot, .replay { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <p class="eyebrow">Palefire mockup · Section tabs · /v2/special</p>
+  <h1>Quick Start tabs: five ways to reveal them</h1>
+  <p class="lede">Today the tab bar is drawn finished and never moves until someone touches it, so on a dark band it can pass for decoration. Each option below plays once as the bar scrolls into view, using only what the control already has: a track, a key, a legend and three lamps.</p>
+
+  <div class="tools">
+    <label class="check"><input type="checkbox" id="slow"> Slow motion (3× longer)</label>
+    <p class="note" id="motion-note">Each one plays when you reach it. The tabs work, so you can try the control afterward.</p>
+  </div>
+
+  <!-- 01 -->
+  <section class="option" aria-labelledby="o1">
+    <div class="rule"><span class="rule__num">01</span><span>Power on</span><span class="rule__tag">Recommended</span></div>
+    <h2 id="o1">The control assembles itself</h2>
+    <p class="pitch">The track presses into the band, the key rises in the first slot and its legend prints, then the lamps run a check from right to left and stop on Research.</p>
+    <div class="stage" data-reveal="power">
+      <div class="tabs" role="tablist" aria-label="Option 1 preview"></div>
+    </div>
+    <button type="button" class="replay">Replay</button>
+    <dl class="spec">
+      <div><dt>What moves</dt><dd>The track’s well goes from flat to full depth (700 ms). Labels rise 6 px, 70 ms apart. The key fades up from 94% (550 ms, starting at 350 ms). Lamps three, two, one, 150 ms apart.</dd></div>
+      <div><dt>Length</dt><dd>1.4 s, once per page view.</dd></div>
+      <div><dt>Why it gets noticed</dt><dd>Something is being made at the band’s edge exactly where the eye lands while scrolling. The lamp run counts the three tabs and ends on the one that is open.</dd></div>
+      <div><dt>Watch for</dt><dd>It is the longest of the five. The well’s shadow should be crossfaded (a flat copy over it, opacity only) so nothing repaints.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 02 -->
+  <section class="option" aria-labelledby="o2">
+    <div class="rule"><span class="rule__num">02</span><span>Lamp check</span><span class="rule__tag">Quietest</span></div>
+    <h2 id="o2">Only the lamps and the legend</h2>
+    <p class="pitch">The control is already in place. The labels rise, and the indicator lights run right to left, as hardware does when it is switched on.</p>
+    <div class="stage" data-reveal="lamps">
+      <div class="tabs" role="tablist" aria-label="Option 2 preview"></div>
+    </div>
+    <button type="button" class="replay">Replay</button>
+    <dl class="spec">
+      <div><dt>What moves</dt><dd>Labels rise 6 px, 70 ms apart. Lamps three and two blink for 320 ms each; Research’s lamp and bold label come on last.</dd></div>
+      <div><dt>Length</dt><dd>0.8 s.</dd></div>
+      <div><dt>Why it gets noticed</dt><dd>It keeps the rule that only the indicator lights, and it is the least likely to feel like an effect.</dd></div>
+      <div><dt>Watch for</dt><dd>The lamps are 5 px. It rewards someone already looking at the bar more than it catches someone who is not.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 03 -->
+  <section class="option" aria-labelledby="o3">
+    <div class="rule"><span class="rule__num">03</span><span>Key slides home</span><span class="rule__tag">Shows how it works</span></div>
+    <h2 id="o3">The key travels the whole track</h2>
+    <p class="pitch">The key waits in the last slot and glides to Research as the bar arrives, uncovering Ask us and Study on the way. Each lamp ticks as it passes.</p>
+    <div class="stage" data-reveal="travel">
+      <div class="tabs" role="tablist" aria-label="Option 3 preview"></div>
+    </div>
+    <button type="button" class="replay">Replay</button>
+    <dl class="spec">
+      <div><dt>What moves</dt><dd>The key, two slots to the left (900 ms, ease in and out). The carved icons appear from under it. Research lights as it lands, as it does on a tap today.</dd></div>
+      <div><dt>Length</dt><dd>1.1 s.</dd></div>
+      <div><dt>Why it gets noticed</dt><dd>The largest movement, and the only one that demonstrates the behavior: this piece slides, and there are three places for it to go.</dd></div>
+      <div><dt>Watch for</dt><dd>The key sits off its tab until the bar is seen, so it needs a fallback that rests it on Research. It must not run when the page opens at a link to a panel.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 04 -->
+  <section class="option" aria-labelledby="o4">
+    <div class="rule"><span class="rule__num">04</span><span>Nudge</span><span class="rule__tag">Shortest</span></div>
+    <h2 id="o4">The key leans toward the next tab</h2>
+    <p class="pitch">Nothing changes at rest. Half a second after the bar arrives, the key lifts, leans 18 px toward Study and settles back, and Study’s lamp flickers.</p>
+    <div class="stage" data-reveal="nudge">
+      <div class="tabs" role="tablist" aria-label="Option 4 preview"></div>
+    </div>
+    <button type="button" class="replay">Replay</button>
+    <dl class="spec">
+      <div><dt>What moves</dt><dd>The key and its icon, 18 px out and back with the drag’s own lift shadow and snap easing. One lamp, briefly.</dd></div>
+      <div><dt>Length</dt><dd>0.9 s after a 400 ms wait.</dd></div>
+      <div><dt>Why it gets noticed</dt><dd>It says “there is more this way” and hints that the key can be dragged. It can follow option 1 or 2 as a second beat.</dd></div>
+      <div><dt>Watch for</dt><dd>The overshoot is the liveliest easing on the page. Keep it to one nudge; a repeat reads as nagging.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 05 -->
+  <section class="option" aria-labelledby="o5">
+    <div class="rule"><span class="rule__num">05</span><span>Glint</span><span class="rule__tag">Most polish, least Swiss</span></div>
+    <h2 id="o5">Light passes over the track</h2>
+    <p class="pitch">A soft band of light crosses the well from left to right. The key brightens as it goes by and each label catches it in turn.</p>
+    <div class="stage" data-reveal="glint">
+      <div class="tabs" role="tablist" aria-label="Option 5 preview"></div>
+    </div>
+    <button type="button" class="replay">Replay</button>
+    <dl class="spec">
+      <div><dt>What moves</dt><dd>A gradient clipped to the track, moved by transform (1.1 s). The key’s brightness and the idle labels’ color follow it.</dd></div>
+      <div><dt>Length</dt><dd>1.3 s.</dd></div>
+      <div><dt>Why it gets noticed</dt><dd>It sweeps the full width, so it is seen at the edge of vision, and it makes the relief read as a real surface.</dd></div>
+      <div><dt>Watch for</dt><dd>It bends the control’s rule that only the indicator lights. On the light reading colors it would need to be a passing shade instead.</dd></div>
+    </dl>
+  </section>
+
+  <section class="summary" aria-labelledby="sum">
+    <div class="rule"><span class="rule__num">06</span><span>Side by side</span></div>
+    <h2 id="sum">Recommendation: 01, with 04 held in reserve</h2>
+    <p>Power on is the only option that makes the bar noticeable without adding anything foreign to it: the same shadows, key and lamps, arriving in order. If people still miss the tabs after that, add the nudge as a second beat rather than making the first one louder.</p>
+
+    <div class="scroll" role="region" aria-label="Comparison of the five options" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">Option</th><th scope="col">Length</th><th scope="col">How loud</th><th scope="col">Keeps the control’s rules</th><th scope="col">Work</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01 Power on</td><td>1.4 s</td><td>Medium</td><td>Yes</td><td>CSS keyframes, one observer</td></tr>
+          <tr><td>02 Lamp check</td><td>0.8 s</td><td>Low</td><td>Yes</td><td>CSS keyframes, one observer</td></tr>
+          <tr><td>03 Key slides home</td><td>1.1 s</td><td>High</td><td>Yes</td><td>Script places the key; fallback and link cases</td></tr>
+          <tr><td>04 Nudge</td><td>0.9 s</td><td>Medium</td><td>Yes</td><td>CSS keyframes, one observer</td></tr>
+          <tr><td>05 Glint</td><td>1.3 s</td><td>Medium to high</td><td>No (a second light)</td><td>One extra element, per-swatch tuning</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="notes">
+      <li><strong>Trigger.</strong> One IntersectionObserver in <code>js/section-tabs.js</code>, when about 60% of the bar is in view. Once per page load. Skipped when the page opens at a panel link, and after any tab has been chosen.</li>
+      <li><strong>No flash, no shift.</strong> The starting state is CSS under <code>html.pf-js</code>, released by a class, with the same 4 s fallback the panels have. Only opacity, transform and shadow change; every size stays as it is from first paint.</li>
+      <li><strong>Interruptible.</strong> A press or a key on the bar finishes the reveal at once, so it never delays a tap.</li>
+      <li><strong>Reduced motion.</strong> Off for <code>prefers-reduced-motion</code> and the Settings drawer’s Reduce motion: the bar is simply there, as today.</li>
+      <li><strong>Shown here.</strong> The dark reading color at its live values. The icons are stand-in drawings; the site keeps its own.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const TABS = [
+    {
+      label: 'Research',
+      solid: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.25" stroke-width="3.2"/><path d="M15.4 15.4l5.6 5.6" stroke-width="3.6"/></svg>',
+      line: '<svg class="line" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2l6.3 6.3"/></svg>',
+    },
+    {
+      label: 'Study',
+      solid: '<svg viewBox="0 0 24 24"><path class="fill" d="M11 5.4C8.8 4 5.6 3.5 2 3.4v14.4c3.600.1 6.8.7 9 2zM13 5.4c2.200-1.4 5.400-1.9 9-2v14.4c-3.600.1-6.8.7-9 2z"/></svg>',
+      line: '<svg class="line" viewBox="0 0 24 24"><path d="M12 5.6C9.6 4.1 6.2 3.600 2.500 3.500v14.2c3.700.1 7.100.7 9.500 2.100 2.400-1.400 5.800-2 9.500-2.100V3.500c-3.700.1-7.100.6-9.500 2.100zM12 5.600v14.200"/></svg>',
+    },
+    {
+      label: 'Ask us',
+      solid: '<svg viewBox="0 0 24 24"><path class="fill" d="M3 3h10.500a2 2 0 0 1 2 2v5.500a2 2 0 0 1-2 2H7.500L4.500 15v-2.500H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM17.500 8.500H21a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1.500v2.500l-3-2.500H11a2 2 0 0 1-2-2v-1.500h4.500a4 4 0 0 0 4-4z"/></svg>',
+      line: '<svg class="line" viewBox="0 0 24 24"><path d="M3.200 3.500h10.300a1.800 1.800 0 0 1 1.800 1.800v5.400a1.800 1.800 0 0 1-1.800 1.800H7.600l-3 2.300v-2.300H3.200a1.800 1.800 0 0 1-1.800-1.800V5.300a1.800 1.800 0 0 1 1.800-1.800zM17.800 8.800h3a1.800 1.800 0 0 1 1.800 1.800V16a1.800 1.800 0 0 1-1.800 1.800h-1.400v2.300l-3-2.300h-5.200A1.800 1.800 0 0 1 9.400 16v-1"/></svg>',
+    },
+  ];
+
+  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  const SNAP = 'cubic-bezier(.34, 1.45, .64, 1)';
+  const IDLE = 'rgb(150 146 153)';
+  const STRONG = '#f8f7f9';
+  const CARVE = 'rgb(35 33 36)';
+  const INK = '#b7b3ba';
+  const DOT_OFF = { backgroundColor: CARVE, boxShadow: '0 0 0 0 rgb(242 220 155 / 0), 0 0 0 0 rgb(242 220 155 / 0)' };
+  const DOT_ON = { backgroundColor: '#f2dc9b', boxShadow: '0 0 4px 1px rgb(242 220 155 / .5), 0 0 12px 3px rgb(242 220 155 / 0)' };
+  const WELL_FLAT = 'inset 0 0 0 rgb(28 26 29 / 0), inset 0 0 0 rgb(61 58 62 / 0)';
+  const WELL = 'inset 4px 4px 9px rgb(28 26 29), inset -4px -4px 9px rgb(61 58 62)';
+  const RAISE_FLAT = '0 0 0 rgb(28 26 29 / 0), inset 1px 1px 0 rgb(61 58 62 / 0)';
+  const RAISE = '3px 3px 6px rgb(28 26 29), inset 1px 1px 0 rgb(61 58 62 / .7)';
+  const LIFT = '6px 6px 14px rgb(28 26 29), inset 1px 1px 0 rgb(61 58 62 / .7)';
+
+  const slow = document.getElementById('slow');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const running = new WeakMap();
+
+  function build(stage) {
+    const list = stage.querySelector('.tabs');
+    list.innerHTML = '<span class="rail"><span class="glint"></span></span><span class="key"></span>'
+      + TABS.map((tab, i) => '<button type="button" class="tab" role="tab" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">'
+        + '<span class="label">' + tab.label + '</span>'
+        + '<span class="face"><span class="icon" aria-hidden="true">' + tab.solid + tab.line + '</span></span>'
+        + '<span class="dot" aria-hidden="true"></span></button>').join('');
+    // The top of the Research panel, for context (the same in every stage).
+    stage.insertAdjacentHTML('beforeend', '<div class="panel" aria-hidden="true">'
+      + '<div class="panel__rule"><span>01.1</span><span>Start your research</span><span>Full guide →</span></div>'
+      + '<p class="panel__title">Quick Start Guide</p>'
+      + '<p class="panel__intro">Special Collections materials don’t circulate. Choose one of three ways to start.</p></div>');
+    const tabs = Array.from(list.querySelectorAll('.tab'));
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+      stop(stage);
+      select(stage, i);
+    }));
+    list.addEventListener('keydown', (event) => {
+      const i = tabs.indexOf(document.activeElement);
+      const next = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[event.key];
+      if (i >= 0 && next !== undefined) {
+        event.preventDefault();
+        stop(stage);
+        select(stage, next);
+        tabs[next].focus();
+      }
+    });
+  }
+
+  function select(stage, index) {
+    stage.querySelectorAll('.tab').forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+    });
+    stage.querySelector('.key').style.setProperty('--i', index);
+  }
+
+  function parts(stage) {
+    return {
+      rail: stage.querySelector('.rail'),
+      glint: stage.querySelector('.glint'),
+      key: stage.querySelector('.key'),
+      tabs: Array.from(stage.querySelectorAll('.tab')).map((el) => ({
+        el,
+        label: el.querySelector('.label'),
+        icon: el.querySelector('.icon'),
+        solid: el.querySelector('.icon svg:not(.line)'),
+        line: el.querySelector('.icon .line'),
+        dot: el.querySelector('.dot'),
+      })),
+    };
+  }
+
+  function stop(stage) {
+    (running.get(stage) || []).forEach((animation) => animation.cancel());
+    running.delete(stage);
+  }
+
+  const RECIPES = {
+    // 01: the well presses in, the key rises, the legend prints, the lamps
+    // run home.
+    power(p, A, on, blink) {
+      A(p.rail, [{ boxShadow: WELL_FLAT }, { boxShadow: WELL }], { d: 700 });
+      p.tabs.forEach((tab, i) => A(tab.label, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { at: i * 70, d: 500 }));
+      p.tabs.slice(1).forEach((tab, i) => A(tab.solid, [{ opacity: 0 }, { opacity: 1 }], { at: 250 + i * 80, d: 400 }));
+      A(p.key, [{ opacity: 0, scale: .94, boxShadow: RAISE_FLAT }, { opacity: 1, scale: 1, boxShadow: RAISE }], { at: 350, d: 550 });
+      on(p.tabs[0], 760, { solid: false, dot: false });
+      blink(p.tabs[2].dot, 900);
+      blink(p.tabs[1].dot, 1050);
+      A(p.tabs[0].dot, [DOT_OFF, DOT_ON], { at: 1200, d: 200 });
+    },
+
+    // 02: labels and lamps only.
+    lamps(p, A, on, blink) {
+      p.tabs.forEach((tab, i) => A(tab.label, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { at: i * 70, d: 500 }));
+      blink(p.tabs[2].dot, 280);
+      blink(p.tabs[1].dot, 440);
+      on(p.tabs[0], 600, { solid: false, icon: false });
+    },
+
+    // 03: the key comes home from the last slot.
+    travel(p, A, on, blink) {
+      A(p.key, [{ translate: 'calc(2 * (100% + .25rem)) 0' }, { translate: '0 0' }], { at: 200, d: 900, e: 'cubic-bezier(.65, 0, .35, 1)' });
+      A(p.tabs[2].dot, [DOT_ON, Object.assign({ offset: .6 }, DOT_ON), DOT_OFF], { d: 420 });
+      blink(p.tabs[1].dot, 520, 280);
+      A(p.tabs[0].el, [{ zIndex: 1 }, { zIndex: 1 }], { d: 960, fill: 'none' });
+      on(p.tabs[0], 960);
+    },
+
+    // 04: a lean toward the next tab, and back.
+    nudge(p, A) {
+      const lean = (shadow) => [
+        Object.assign({ translate: '0 0', easing: EASE }, shadow && { boxShadow: RAISE }),
+        Object.assign({ translate: '18px 0', offset: .42, easing: SNAP }, shadow && { boxShadow: LIFT }),
+        Object.assign({ translate: '0 0' }, shadow && { boxShadow: RAISE }),
+      ];
+      A(p.key, lean(true), { at: 400, d: 900, e: 'linear' });
+      A(p.tabs[0].icon, lean(false), { at: 400, d: 900, e: 'linear' });
+      A(p.tabs[1].dot, [DOT_OFF, Object.assign({ offset: .4 }, DOT_ON), DOT_OFF], { at: 480, d: 640, fill: 'none' });
+    },
+
+    // 05: light crosses the track.
+    glint(p, A) {
+      A(p.glint, [{ translate: '-100% 0', opacity: 1 }, { translate: '100% 0', opacity: 1 }], { at: 200, d: 1100, e: 'cubic-bezier(.4, 0, .2, 1)', fill: 'none' });
+      A(p.key, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.22)', offset: .5 }, { filter: 'brightness(1)' }], { at: 400, d: 520, fill: 'none' });
+      p.tabs.slice(1).forEach((tab, i) => A(tab.label, [{ color: IDLE }, { color: STRONG, offset: .4 }, { color: IDLE }], { at: 540 + i * 110, d: 520, fill: 'none' }));
+    },
+  };
+
+  function play(stage) {
+    stop(stage);
+    select(stage, 0);
+    const k = slow.checked ? 3 : 1;
+    const list = [];
+    const A = (el, frames, o) => {
+      list.push(el.animate(frames, {
+        duration: o.d * k,
+        delay: (o.at || 0) * k,
+        easing: o.e || EASE,
+        fill: o.fill || 'backwards',
+      }));
+    };
+    // The open tab lights: label, icon and lamp, held dark until `at`.
+    const on = (tab, at, opts) => {
+      const o = Object.assign({ solid: true, icon: true, dot: true }, opts);
+      A(tab.label, [{ color: IDLE, fontWeight: 500 }, { color: STRONG, fontWeight: 700 }], { at, d: 150 });
+      if (o.icon) {
+        A(tab.icon, [{ color: o.solid ? CARVE : INK }, { color: INK }], { at, d: 150 });
+        A(tab.line, [{ opacity: 0 }, { opacity: 1 }], { at, d: 150 });
+      }
+      if (o.solid) {
+        const carved = 'drop-shadow(-1px -1px .5px rgb(21 19 22)) drop-shadow(1px 1px .5px rgb(75 73 77))';
+        A(tab.solid, [{ opacity: 1, filter: carved }, { opacity: 0, filter: carved }], { at, d: 150 });
+      }
+      if (o.dot) {
+        A(tab.dot, [DOT_OFF, DOT_ON], { at, d: 150 });
+      }
+    };
+    const blink = (dot, at, d) => A(dot, [DOT_OFF, Object.assign({ offset: .25 }, DOT_ON), Object.assign({ offset: .6 }, DOT_ON), DOT_OFF], { at, d: d || 320, fill: 'none' });
+
+    RECIPES[stage.dataset.reveal](parts(stage), A, on, blink);
+    running.set(stage, list);
+  }
+
+  const stages = Array.from(document.querySelectorAll('.stage'));
+  stages.forEach((stage) => {
+    build(stage);
+    stage.parentElement.querySelector('.replay').addEventListener('click', () => play(stage));
+  });
+
+  if (reduced.matches) {
+    document.getElementById('motion-note').textContent = 'Your system asks for reduced motion, so nothing plays by itself (the site would skip the reveal). Press Replay to see each one.';
+  }
+  else if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          seen.unobserve(entry.target);
+          play(entry.target.closest('.stage'));
+        }
+      });
+    }, { threshold: .6 });
+    stages.forEach((stage) => seen.observe(stage.querySelector('.tabs')));
+  }
+})();
+</script>
+</body>
+</html>
