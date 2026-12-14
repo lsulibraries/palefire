@@ -205,6 +205,7 @@ On page: ✔ shown live · ▣ shown as a plate · – not yet.
 
 ## Changelog
 
+- **2026-12-14:** `.pf-paths__line--either`: the rail's `::before` keeps its box but draws `content: "or" / ""` (mono label, `--pf-guide-muted`, centered with `translate`, so the reveal's `transform` still brings it in); phones (`pf-cover` under 64rem, `pf-paths` under 34rem) open the pair's gap to 1.75rem. `.pf-quick-guide__ext`: an up-right arrow after a Before you visit link that opens in a new tab, nudging out on hover.
 - **2026-12-14:** Request paths in order: `.pf-paths--steps` (unit `oral_history`) prints 1, 2, 3 for the letters (`lining-nums tabular-nums`, "Step" for screen readers, popover kicker "Step N"); a path with `either: true` is a `<ul>` with `.pf-paths__line--either`, whose stops have no line (`.pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before { content: none }`). Oral History's Create tab paths (`.pf-paths--services`) are A, B, C again.
 - **2026-12-14:** Instagram report table: `td.is-from-posts` with a `†` `.pf-ig__mark` for a figure taken from the month's posts where the account's is not on record (Views, Jan-Jul 2025); the note under the table explains the mark.
 - **2026-12-14:** Instagram Insights figures: `.pf-igi__figures--lead` keeps a leading figure in the same grid as the rest; it takes a row of its own only from 60rem of report width, so two columns fill evenly.

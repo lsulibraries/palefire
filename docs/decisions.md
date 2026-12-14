@@ -216,7 +216,10 @@ it) when it is reversed, and say what replaced it.
   endings (the Reading Room, walk-in during open hours, or your own copy
   on your own device), so they are a plain list and their diamonds have no
   line between them. Listen in the LDL is gone: the director's markup
-  struck it. Meet with our staff (the
+  struck it.
+- **2026-12-14: an "or" between step 3's diamonds.** No line read as
+  unfinished, and a dashed line would still say "then" (and, on transit
+  maps, "not yet built"), so a small mono "or" sits where the line was. Meet with our staff (the
   old C) became a Reach out line under Before you visit. The Record tab
   reads Create (its anchor stays #record), and its ways went from D, E, F
   back to A, B, C, since Research no longer uses letters.

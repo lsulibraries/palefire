@@ -635,12 +635,44 @@ html[data-pf-mode="guide"] .pf-modular__title:not(:first-child) {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-// A line of choices (.pf-paths__line--either, Oral History's step 3): its
-// diamonds stand apart, with no line between them, since the stops are
-// ways to finish rather than an order. Specific enough to outrank every
-// width's line (the timetable's included) and the reveal's drawing.
+// A line of choices (.pf-paths__line--either, Oral History's step 3): no
+// line between its diamonds, since the stops are ways to finish rather
+// than an order, but a small mono "or" in the line's place. It keeps the
+// line's box, so at every width (down the column, across the row, the
+// timetable's) it sits midway between the two diamonds, and the reveal
+// still brings it in. Its alt text is empty: the list already says there
+// are two. Specific enough to outrank every width's line.
 .pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before {
-  content: none;
+  content: "or" / "";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  translate: -50% 0;
+  font: 700 var(--pf-mono-label)/1 var(--pf-guide-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pf-guide-muted);
+}
+
+[dir="rtl"] .pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before {
+  translate: 50% 0;
+}
+
+// Phones, the stops down one column: the diamonds' points were a rem
+// apart, too close for the "or", so the line of choices opens to 1.75rem.
+// Not in the hero's timetable (pf-cover from 64rem), whose rows line up
+// across its columns.
+@container pf-cover (width < 64rem) {
+  @container pf-paths (width < 34rem) {
+    .pf-paths .pf-paths__line--either .pf-paths__stops {
+      gap: 1.75rem;
+    }
+
+    .pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before {
+      bottom: calc(-1.75rem - var(--pf-paths-dot) / 2);
+    }
+  }
 }
 
 // list-style-type "\200B", not none, keeps Safari's list semantics (as for
@@ -1057,6 +1089,12 @@ html[data-pf-mode="guide"] .pf-modular__title:not(:first-child) {
   .pf-paths__icon {
     grid-row: auto;
     margin-bottom: 0.5rem;
+  }
+
+  // A line of choices across: the "or" centered on the diamonds' middle.
+  .pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before,
+  [dir="rtl"] .pf-paths .pf-paths__line--either .pf-paths__stop:not(:last-child)::before {
+    translate: 0 -50%;
   }
 
   // With the stops in a row, each line already draws a rule; the hairline

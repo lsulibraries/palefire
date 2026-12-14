@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** Instagram Statistics, About these figures: two notes on where the history starts. Views and interactions begin Aug 22, 2025, so August 2025 is partial for both; a read-only API check (`views,total_interactions`, `metric_type=total_value`) returned 0 for Jul 15 and Aug 10, 2025, days with reach, and matched the export on Aug 25 (4,881 views), so there is nothing earlier to backfill. Older days keep Business Suite's figures because the API's `total_interactions` differs on some (428 against the export's 727 on Aug 25, 2025), while recent days match exactly. Why: readers asked why August 2025 is partial.
+
 - **2026-12-14:** Instagram Statistics Insights, totals row: Likes now sits in the same grid as Reach, Views and Shares (`.pf-igi__figures--lead`), so on a phone or tablet the four read as a 2×2 grid instead of Likes stretched across a row of its own; on a wide screen Likes still leads on its own row.
 
 - **2026-12-14:** Instagram Statistics Insights: each pair of bars in the typical-post and daily-totals rows names its posts, "40 posts since Sep 15" against "174 posts earlier in 2026" or "48 posts, same weeks of 2025", as the totals row already did, so no bar reads as a different set of posts.

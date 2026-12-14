@@ -2417,6 +2417,12 @@ HTML),
 <li>[fix] In the Create tab, Reach out now opens the Ask us tab with its question form outlined, as Reach out does on Research, instead of leaving for AskUs.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: “or” between Oral History’s last two choices', <<<'HTML'
+<ul>
+<li>[design] In Oral History’s Quick Start, a small “or” now sits between the two diamonds of step 3, In the Reading Room and On your own device, so it reads as a choice. On phones the two sit a little further apart to make room for it.</li>
+<li>[content] Under Before you visit, Louisiana Digital Library is now a link to the Williams Center’s collection there, opening in a new tab, with an arrow after it.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

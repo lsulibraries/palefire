@@ -3317,6 +3317,29 @@ html[data-pf-hero] .pf-landing--cover {
       transition-duration: $pf-hover-in;
     }
   }
+
+  // A note link that leaves the site (Oral History's LDL): the buttons'
+  // up-right arrow after it, nudging out on hover as theirs does.
+  .pf-quick-guide__ext {
+    inline-size: .75em;
+    block-size: .75em;
+    margin-inline-start: .25em;
+    vertical-align: -.05em;
+    transition: translate $pf-hover-out ease;
+  }
+
+  li a:is(:hover, :focus-visible) .pf-quick-guide__ext {
+    translate: .1em -.1em;
+    transition-duration: $pf-hover-in;
+  }
+
+  [dir="rtl"] & .pf-quick-guide__ext {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] & li a:is(:hover, :focus-visible) .pf-quick-guide__ext {
+    translate: -.1em -.1em;
+  }
 }
 
 // Under the notes: the full guide and the copy prices as square buttons on

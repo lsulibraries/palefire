@@ -747,7 +747,9 @@
             {{ quick_guide.visit }}
           {% elseif oral_history %}
             <ul role="list">
-              <li>{{ 'Many interviews are online, in the Louisiana Digital Library.'|t }}</li>
+              {# The Williams Center's collection in the LDL, in a new tab, its
+                 last word held to the arrow so the arrow never wraps alone. #}
+              <li>{{ 'Many interviews are online, in the'|t }} <a href="https://louisianadigitallibrary.org/lsu-thwcoh" target="_blank" rel="noopener">{{ 'Louisiana Digital'|t }} <span class="text-nowrap">{{ 'Library'|t }}<span class="visually-hidden">{{ ' (opens in a new tab)'|t }}</span><svg class="pf-quick-guide__ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>.</li>
               <li>{{ 'Access is in the Reading Room at Hill, walk-in during open hours: no appointment needed.'|t }}</li>
               <li>{{ 'Copies of recordings and transcripts are ordered as Special Collections copies are, for a small fee.'|t }}</li>
               <li>{{ 'You don’t need to be affiliated with LSU.'|t }}</li>
