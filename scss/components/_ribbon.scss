@@ -1,0 +1,52 @@
+// The search ribbon in the Combined Search drawer (js/ribbon.js adds it the
+// first time the drawer opens, so none of this applies without the script).
+// The page's own ribbon is _index-ribbon.scss, in css/index-search.css.
+//
+// Behind the title and the field, in the accent, faded out on every side and
+// gone before "Search in". While it's there the field takes a solid fill (the
+// drawer's own color under the same 7% tint), so typed words never sit over it.
+
+// Its title, "Combined Search" as on the page, in the reading color's title
+// color (the page titles' --pf-g-title: the accent where it reads).
+.pf-panel--search .pf-panel__title {
+  color: var(--pf-g-title, var(--pf-toc-active));
+}
+
+.pf-ribbon canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pf-panel--search:has(> .pf-panel__ribbon) {
+  isolation: isolate;
+}
+
+.pf-panel__ribbon {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 17rem;
+  overflow: clip;
+  color: var(--pf-g-accent, var(--pf-toc-accent));
+  pointer-events: none;
+  opacity: 0;
+  mask-image:
+    linear-gradient(90deg, transparent, rgb(0 0 0 / .35) 12%, rgb(0 0 0 / .35) 34%, #000 60%, #000 88%, transparent),
+    linear-gradient(transparent, #000 18%, #000 50%, transparent 88%);
+  mask-composite: intersect;
+
+  &.is-shown {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.pf-a11y-motion) .pf-panel__ribbon {
+    transition: opacity 1.2s ease;
+  }
+}
+
+.pf-panel--search.offcanvas:has(> .pf-panel__ribbon) .pf-landing__field {
+  background-color: color-mix(in srgb, var(--pf-toc-active) 7%, rgb(var(--pf-panel-bg-rgb)));
+}

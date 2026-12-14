@@ -2439,6 +2439,12 @@ HTML),
 <li>[design] The News and Events section is set aside for now, with its large featured event and its blog and Instagram cards, and so are its number and row in the hero’s contents; the sections after it count on from the Quick Start. It is still in the page’s content, ready to come back here or on the coming Libraries homepage.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: A ribbon behind Combined Search', <<<'HTML'
+<ul>
+<li>[design] A slow ribbon of fine gold strands now drifts behind the top of Combined Search, across the whole width of the window and fading out at every edge. It twists and changes shape as it goes, and while results are still loading it quickens and brightens, then settles once they’re in. With reduced motion it holds still.</li>
+<li>[design] The header’s search window is now titled Combined Search, in the page titles’ gold, with the same ribbon behind its title and field; it quickens once a search is sent.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

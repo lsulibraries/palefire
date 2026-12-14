@@ -571,11 +571,13 @@ index-search:
   js:
     js/index-search.js: {}
     js/index-flair.js: {}
+    js/index-ribbon.js: {}
   dependencies:
     - core/drupal
     - core/drupalSettings
     - core/drupal.announce
     - core/once
+    - palefire/ribbon
 
 # Utility menu panels (offcanvas drawers from the left): live clock and
 # LibCal hours. Attached by page.html.twig when the Utility menu region has
@@ -589,6 +591,18 @@ utility-panels:
     - core/once
     - palefire/global
     - palefire/visit
+    - palefire/ribbon
+
+# The search ribbon (js/ribbon.js): a slow wave behind the Combined Search
+# page's head (with js/index-ribbon.js) and the Combined Search drawer's.
+# Does nothing until a drawer opens or the page asks for it.
+ribbon:
+  version: 1.0.0
+  js:
+    js/ribbon.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
 
 # The mobile dock on Special Collections pages: hours, the page's action,
 # Contents. Attached by templates/includes/dock.html.twig.

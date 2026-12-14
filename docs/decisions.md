@@ -19,6 +19,20 @@ it) when it is reversed, and say what replaced it.
 
 ## Naming and search
 
+- **2026-12-14: the header's search drawer is titled "Combined Search"**, as
+  the page it opens, in the title color the page titles use (`--pf-g-title`:
+  the accent where it reads), instead of "Search".
+- **2026-12-14: a ribbon moves behind Combined Search's head, and it reacts to
+  the search.** A slow wave of fine strands in the accent, on the page and in
+  the search drawer, that quickens, swells and brightens while sources are
+  loading and calms once they're in. Chosen over a drift that never changes
+  (A) and one that only moves on the empty page and then flattens into a
+  still line (B), because the motion then means something: it is the loading
+  state. It is a canvas redrawn by script (capped at 30 frames a second, about
+  half a millisecond each, stopped off screen and in hidden tabs), because a
+  CSS-only version can only slide a fixed shape. It spans the window's width
+  and fades out on every side rather than stopping at the column, and stays
+  faint behind the kicker, title and lede.
 - **2026-12-11: closed cabinet rows hint at the drawer: the chart as the
   row's rule, and a peek on hover.** Study B (the drawer's chart pressed
   into a 12px band along the row's foot) with study D (the drawer's first

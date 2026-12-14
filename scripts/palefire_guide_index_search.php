@@ -179,6 +179,7 @@ HTML, 'callout'),
     ['todo', 'Palefire pages in search', 'modular_page isn\'t in the search index, so Palefire pages can\'t appear in results until it\'s added and the site is reindexed.'],
     ['todo', 'Point the search forms here', 'The Special Collections hero search has moved. The header panel, other landing and 404 searches still go to /bento, and they move once the page has been tested.'],
     ['todo', 'Move Discovery and the Catalog to Alma', 'Waiting on the migration. See Alma below.'],
+    ['done', 'Ribbon behind the search', 'A slow ribbon of gold strands moves behind the title and field, on the page and in the header’s Combined Search window, and quickens while results load. It holds still with reduced motion.'],
   ]),
 ]);
 
@@ -492,6 +493,12 @@ HTML),
   $text('Fri Dec 11: Day by day as a calendar', <<<'HTML'
 <ul>
 <li>This log is now a calendar in place of the list of days: a row for each month, newest first, a column for each day, each day with work shaded by how much changed. Pick a day to read its entries.</li>
+</ul>
+HTML),
+  $text('Mon Dec 14: A ribbon behind the search', <<<'HTML'
+<ul>
+<li>A slow ribbon of fine gold strands now drifts behind the page’s title and field, across the whole width of the window and fading out at every edge. While sources are still loading, after a search or a new filter, it quickens, swells and brightens, then settles once the last one is in. With reduced motion it holds still and only brightens.</li>
+<li>The header’s search window is now titled Combined Search, in gold, with the same ribbon behind its title and field. It quickens as soon as a search is sent.</li>
 </ul>
 HTML),
 ]);

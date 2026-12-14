@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined Search: ribbon background mockup</title>
+<meta name="claude:search" content="A design mockup comparing three ways to add a slow, silk-like animated ribbon behind the header of a dark library search page. Each version can be tried: always drifting, settling into a still line once results load, or speeding up while a search runs. Similar to an ambient console home-screen wave, kept restrained.">
+
+<style>
+  :root {
+    --bg: #1f1d22;
+    --field: #2c2a30;
+    --fg: #f4f2f5;
+    --muted: #bab5be;
+    --accent: #f0d68c;
+    --silk: #f6e7b8;
+    --hair: rgba(244, 242, 245, .2);
+    --ease: cubic-bezier(.33, 1, .68, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.5 Roboto, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 6rem; }
+  h1.doc-title { margin: 0 0 .5rem; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; }
+  .intro { max-width: 46rem; margin: 0 0 1rem; color: var(--muted); }
+  .mono {
+    font-family: Consolas, Monaco, monospace;
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  /* Plate chrome */
+  .plate { margin-top: 4.5rem; }
+  .plate__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--hair);
+  }
+  .plate__label { margin: 0 0 .375rem; color: var(--accent); }
+  .plate__title { margin: 0; font-size: 1.5rem; font-weight: 500; }
+  .plate__note { max-width: 44rem; margin: .5rem 0 0; color: var(--muted); font-size: .9375rem; }
+  .controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .controls button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--fg) 9%, transparent);
+    color: var(--fg);
+    font: inherit;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .controls button[aria-pressed="true"] { background: var(--accent); color: #18120d; }
+  :is(button, input, a):focus { outline: none; }
+  :is(button, input, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .rm-switch { margin-top: 1.5rem; }
+
+  /* ---------- Mock search header ---------- */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    --pad-t: clamp(2.5rem, 6vw, 4rem);
+    --pad-x: clamp(1rem, 4vw, 3rem);
+    padding: var(--pad-t) var(--pad-x) 0;
+    background: var(--bg);
+    outline: 1px solid var(--hair);
+  }
+  .eyebrow { display: flex; align-items: center; gap: 1rem; margin: 0 0 .75rem; color: var(--muted); font-size: .6875rem; }
+  .eyebrow::after { content: ""; order: 1; width: 2rem; height: 1px; background: var(--muted); }
+  .eyebrow span:last-child { order: 2; }
+  .stage h2 { margin: 0 0 1.25rem; color: var(--accent); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.2; }
+  .sform { display: flex; max-width: 70rem; }
+  .sform label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sform input {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.5rem;
+    padding: 0 1.125rem;
+    border: 1px solid #77737b;
+    border-right: 0;
+    background: var(--field);
+    color: var(--fg);
+    font: inherit;
+    font-size: 1.125rem;
+  }
+  .sform button {
+    min-height: 3.5rem;
+    padding: 0 clamp(1rem, 3vw, 2.25rem);
+    border: 0;
+    background: var(--accent);
+    color: #18120d;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tabs { display: flex; gap: clamp(1rem, 3vw, 1.75rem); margin: 1.75rem 0 0; padding: 0 0 .875rem; border-bottom: 1px solid var(--hair); color: var(--muted); font-size: .6875rem; overflow-x: auto; }
+  .tabs span:first-child { color: var(--fg); box-shadow: 0 .875rem 0 -.75rem var(--accent); }
+  .results { padding: 2rem 0 2.5rem; min-height: 12rem; }
+  .results p { margin: 0; color: var(--muted); }
+  .results .q { margin: .25rem 0 1.5rem; color: var(--accent); font-size: 2rem; font-weight: 500; }
+  .row { height: .75rem; margin: .625rem 0; border-radius: 2px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+  .row:nth-child(3n) { width: 82%; }
+  .row:nth-child(3n + 1) { width: 64%; }
+  .status { min-height: 1.5rem; color: var(--muted); font-size: .9375rem; }
+
+  /* ---------- The ribbon ---------- */
+  /* Sits behind the header copy; the field and button are solid, so it only shows around them. */
+  .head { position: relative; isolation: isolate; }
+  /* Fills the header band only: from the top of the stage down to the tab rule, faded at all four edges, and clear of the small eyebrow text on the left. */
+  .ribbon {
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--pad-t)) calc(-1 * var(--pad-x)) -1.75rem;
+    overflow: clip;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 22%, #000 55%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 22%, #000 55%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    mask-composite: intersect;
+  }
+  .ribbon canvas { display: block; width: 100%; height: 100%; }
+
+  /* Notes */
+  .notes { max-width: 46rem; margin-top: 4.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
+  .notes h2 { margin: 0 0 .75rem; font-size: 1.5rem; font-weight: 500; }
+  .notes li { margin: .375rem 0; color: var(--muted); }
+  .notes strong { color: var(--fg); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <p class="mono plate__label">Palefire mockup · Combined Search</p>
+  <h1 class="doc-title">A ribbon behind the search header</h1>
+  <p class="intro">Three ways to add a slow, silk-like ribbon in the gold accent behind the top of Combined Search. It stays in the header band, never behind results. Type anything and press Search in B and C to see how each one reacts.</p>
+
+  <div class="controls rm-switch">
+    <button type="button" id="rm-toggle" aria-pressed="false">Show as reduced motion</button>
+  </div>
+
+  <!-- A -->
+  <section class="plate" aria-labelledby="a-title">
+    <div class="plate__head">
+      <div>
+        <p class="mono plate__label">A</p>
+        <h2 class="plate__title" id="a-title">Header ribbon, always drifting</h2>
+        <p class="plate__note">The wave keeps changing shape: crests rise and fall, and the twists where the sheet turns edge-on drift slowly along it. It stops drawing once the header scrolls out of view.</p>
+      </div>
+    </div>
+    <div class="stage" data-variant="a">
+      <div class="head">
+      <div class="ribbon" aria-hidden="true"></div>
+      <p class="eyebrow mono"><span>LSU Libraries</span><span>Search</span></p>
+      <h2>Combined Search</h2>
+      <form class="sform" onsubmit="return false">
+        <label for="qa">Search the Libraries</label>
+        <input id="qa" type="search" value="test">
+        <button type="submit">Search</button>
+      </form>
+      </div>
+      <div class="tabs mono"><span>All</span><span>Research</span><span>Special Collections</span><span>Website</span></div>
+      <div class="results">
+        <p class="mono">Results for</p>
+        <p class="q">test</p>
+        <div class="row"></div><div class="row"></div><div class="row"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="plate" aria-labelledby="b-title">
+    <div class="plate__head">
+      <div>
+        <p class="mono plate__label">B</p>
+        <h2 class="plate__title" id="b-title">Empty page only, settles into a hairline</h2>
+        <p class="plate__note">Moves only on the blank search page. When results arrive, it flattens into a still line under the heading and stops drawing, so it never competes with the results.</p>
+      </div>
+      <div class="controls"><button type="button" data-reset="b">Clear search</button></div>
+    </div>
+    <div class="stage" data-variant="b">
+      <div class="head">
+      <div class="ribbon" aria-hidden="true"></div>
+      <p class="eyebrow mono"><span>LSU Libraries</span><span>Search</span></p>
+      <h2>Combined Search</h2>
+      <form class="sform" data-form="b">
+        <label for="qb">Search the Libraries</label>
+        <input id="qb" type="search" placeholder="Books, articles, archives, pages">
+        <button type="submit">Search</button>
+      </form>
+      </div>
+      <div class="tabs mono"><span>All</span><span>Research</span><span>Special Collections</span><span>Website</span></div>
+      <div class="results" data-results="b">
+        <p class="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="plate" aria-labelledby="c-title">
+    <div class="plate__head">
+      <div>
+        <p class="mono plate__label">C</p>
+        <h2 class="plate__title" id="c-title">Reacts to the search</h2>
+        <p class="plate__note">A calm drift that speeds up and brightens while the sources are being searched, then eases back once results land. The motion means something: it is the loading state.</p>
+      </div>
+    </div>
+    <div class="stage" data-variant="c">
+      <div class="head">
+      <div class="ribbon" aria-hidden="true"></div>
+      <p class="eyebrow mono"><span>LSU Libraries</span><span>Search</span></p>
+      <h2>Combined Search</h2>
+      <form class="sform" data-form="c">
+        <label for="qc">Search the Libraries</label>
+        <input id="qc" type="search" value="Mississippi River">
+        <button type="submit">Search</button>
+      </form>
+      </div>
+      <div class="tabs mono"><span>All</span><span>Research</span><span>Special Collections</span><span>Website</span></div>
+      <div class="results" data-results="c">
+        <p class="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="n-title">
+    <h2 id="n-title">How it would be built</h2>
+    <ul>
+      <li><strong>Cost:</strong> a canvas redrawn 30 times a second with about 40 strands (no WebGL, no library). It draws nothing while the header is off screen, the tab is hidden, or (in B) once results are in. A CSS-only version can only slide a fixed shape, which is why it looked static.</li>
+      <li><strong>Weight:</strong> about 3 KB of script, loaded only on the search page.</li>
+      <li><strong>Contrast:</strong> the ribbon fades out on the left, so it stays clear of the small eyebrow and tab labels; only the large heading (3:1 rule) can cross it. The field and button are solid, so it never shows behind typed text. Still to measure on the real page before it ships.</li>
+      <li><strong>Reduced motion:</strong> a still frame. C keeps only the brightness change. A and C stop when the header is out of view; browsers already pause it in background tabs.</li>
+      <li><strong>Accessibility:</strong> decorative and <code>aria-hidden</code>. In C the loading state is still announced by the page’s own status text, not by the ribbon.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+{
+  // A morphing ribbon after the console "wave": two translucent sheets of fine strands.
+  // The shape is recomputed each frame from a few slow sine terms in x and time, so crests
+  // rise and fall and twist points (where a sheet turns edge-on) travel along it.
+  // Additive blending makes the strands glow where they bunch up at a twist.
+  const rmQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => rmQ.matches || document.body.classList.contains('rm');
+  const TAU = Math.PI * 2;
+
+  // amp/k/v/p per term: height (share of band), waves across, speed (rad/s), phase.
+  const SHEETS = [
+    { n: 26, y: .56, terms: [[.19, .8, .19, 0], [.08, 1.9, -.31, 1.3], [.03, 3.4, .43, 2.2]],
+      w: .34, wk: 1.4, wv: -.23, wp: .4, br: .17, alpha: .075 },
+    { n: 14, y: .5, terms: [[.12, 1.1, -.15, 2.0], [.06, 2.5, .27, .5], [.025, 4.1, -.4, 1.1]],
+      w: .17, wk: 2.1, wv: .31, wp: 1.9, br: .23, alpha: .07 }
+  ];
+
+  const ribbons = [];
+  let raf = 0, last = 0;
+
+  function Ribbon(host, seed) {
+    const c = document.createElement('canvas');
+    host.appendChild(c);
+    this.c = c; this.ctx = c.getContext('2d'); this.host = host;
+    this.stage = host.closest('.stage');
+    this.t = seed;
+    this.p = { speed: 1, amp: 1, gain: 1 };
+    this.goal = { speed: 1, amp: 1, gain: 1 };
+    this.visible = true; this.frozen = false; this.dirty = true;
+    new ResizeObserver(() => this.size()).observe(host);
+  }
+  Ribbon.prototype.size = function () {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    this.w = this.host.clientWidth; this.h = this.host.clientHeight;
+    this.c.width = Math.round(this.w * dpr); this.c.height = Math.round(this.h * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.dirty = true; kick();
+  };
+  Ribbon.prototype.draw = function () {
+    const { ctx, w, h, t } = this, { amp, gain } = this.p;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineWidth = 1;
+    const step = 10, cols = Math.ceil(w / step) + 1;
+    SHEETS.forEach((s, si) => {
+      const mid = new Float32Array(cols), wid = new Float32Array(cols);
+      const env = .85 + .15 * Math.sin(.07 * t + si * 2);
+      const breathe = .7 + .3 * Math.sin(s.br * t + si);
+      for (let j = 0; j < cols; j++) {
+        const X = (j * step / w) * TAU;
+        let y = s.y;
+        s.terms.forEach(q => { y += q[0] * env * Math.sin(q[1] * X + q[2] * t + q[3]); });
+        mid[j] = h * (s.y + (y - s.y) * amp);
+        wid[j] = h * s.w * amp * breathe * Math.sin(s.wk * X + s.wv * t + s.wp);
+      }
+      // Soft face of the sheet: brightest where it is wide and facing us.
+      ctx.beginPath();
+      for (let j = 0; j < cols; j++) ctx.lineTo(j * step, mid[j] - wid[j] / 2);
+      for (let j = cols - 1; j >= 0; j--) ctx.lineTo(j * step, mid[j] + wid[j] / 2);
+      ctx.fillStyle = `rgba(246,231,184,${.035 * gain})`;
+      ctx.fill();
+      // Strands: edges brighter, each with a slight bow of its own so the sheet looks like silk.
+      for (let i = 0; i < s.n; i++) {
+        const f = i / (s.n - 1) - .5, e = Math.pow(Math.abs(f) * 2, 4);
+        ctx.beginPath();
+        for (let j = 0; j < cols; j++) {
+          const X = (j * step / w) * TAU;
+          const bow = h * .02 * amp * f * Math.sin(3 * X + .29 * t + i * .45);
+          ctx.lineTo(j * step, mid[j] + f * wid[j] + bow);
+        }
+        ctx.strokeStyle = `rgba(246,231,184,${Math.min(1, s.alpha * (.55 + 2.2 * e) * gain)})`;
+        ctx.stroke();
+      }
+    });
+    this.dirty = false;
+  };
+
+  function settle(r, dt) {
+    let moving = false;
+    const k = reduced() ? 1 : 1 - Math.exp(-dt / .55);
+    for (const key in r.goal) {
+      const d = r.goal[key] - r.p[key];
+      if (Math.abs(d) > .002) { r.p[key] += d * k; moving = true; } else r.p[key] = r.goal[key];
+    }
+    return moving;
+  }
+
+  function frame(now) {
+    raf = 0;
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 0;
+    // 30 frames a second is plenty for something this slow.
+    if (last && now - last < 32) { raf = requestAnimationFrame(frame); return; }
+    last = now;
+    let again = false;
+    ribbons.forEach(r => {
+      if (!r.visible || document.hidden) return;
+      const easing = settle(r, dt);
+      const live = !reduced() && !r.frozen;
+      if (live) r.t += dt * r.p.speed;
+      if (live || easing || r.dirty) r.draw();
+      if (live || easing) again = true;
+      if (r.onSettled && !easing) { const fn = r.onSettled; r.onSettled = null; fn(); }
+    });
+    if (again) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  document.querySelectorAll('.ribbon').forEach((host, i) => ribbons.push(new Ribbon(host, 40 + i * 23)));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const r = ribbons.find(x => x.host === e.target);
+    r.visible = e.isIntersecting; if (r.visible) { r.dirty = true; kick(); }
+  }));
+  ribbons.forEach(r => io.observe(r.host));
+  document.addEventListener('visibilitychange', kick);
+  const redrawAll = () => { ribbons.forEach(r => { r.dirty = true; }); kick(); };
+  rmQ.addEventListener('change', redrawAll);
+
+  document.getElementById('rm-toggle').addEventListener('click', e => {
+    const on = document.body.classList.toggle('rm');
+    e.currentTarget.setAttribute('aria-pressed', on);
+    redrawAll();
+  });
+
+  const byVariant = v => ribbons.find(r => r.stage.dataset.variant === v);
+  function fakeResults(target, q) {
+    target.innerHTML = '<p class="status" role="status">Results loaded</p><p class="mono">Results for</p><p class="q"></p>' +
+      '<div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div>';
+    target.querySelector('.q').textContent = q;
+  }
+
+  // B: on results the wave flattens into a still hairline, then stops drawing.
+  const rb = byVariant('b');
+  document.querySelector('[data-form="b"]').addEventListener('submit', e => {
+    e.preventDefault();
+    fakeResults(document.querySelector('[data-results="b"]'), document.getElementById('qb').value.trim() || 'test');
+    Object.assign(rb.goal, { amp: 0, gain: .35, speed: .4 });
+    rb.onSettled = () => { rb.frozen = true; };
+    kick();
+  });
+  document.querySelector('[data-reset="b"]').addEventListener('click', () => {
+    rb.frozen = false; rb.onSettled = null;
+    Object.assign(rb.goal, { amp: 1, gain: 1, speed: 1 });
+    document.querySelector('[data-results="b"]').innerHTML = '<p class="status" role="status"></p>';
+    document.getElementById('qb').value = '';
+    kick();
+  });
+
+  // C: the wave quickens, swells and brightens while searching, then calms.
+  const rc = byVariant('c');
+  document.querySelector('[data-form="c"]').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = document.getElementById('qc').value.trim() || 'test';
+    const out = document.querySelector('[data-results="c"]');
+    out.innerHTML = '<p class="status" role="status">Searching 15 sources…</p>';
+    Object.assign(rc.goal, { speed: 7, amp: 1.2, gain: 1.7 });
+    kick();
+    setTimeout(() => {
+      fakeResults(out, q);
+      Object.assign(rc.goal, { speed: 1, amp: 1, gain: 1 });
+      kick();
+    }, 1800);
+  });
+}
+</script>
+</body>
+</html>

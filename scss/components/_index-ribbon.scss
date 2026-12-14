@@ -1,0 +1,53 @@
+// Combined Search: the search ribbon behind the head (js/index-ribbon.js adds
+// it, so none of this applies without the script). The drawer's ribbon is
+// _ribbon.scss, in css/style.css.
+//
+// It runs the window's full width, past the content column, and fades out on
+// every side instead of ending on a line. On the left, where the kicker, title
+// and lede are read, it stays faint, and it is mostly gone by the row of
+// modes, Feedback and Search tips. The field is opaque, so typed words never
+// sit over it.
+
+.pf-index__head:has(> .pf-index-ribbon) {
+  position: relative;
+  isolation: isolate;
+}
+
+.pf-index-ribbon {
+  position: absolute;
+  z-index: -1;
+  inset-block: -3.5rem -3rem;
+  // The window's width less its scrollbar (set by the script): centered on
+  // the column, it meets both edges without widening the page.
+  inset-inline: calc(50% - (100vw - var(--pf-ribbon-bar, 0px)) / 2);
+  overflow: clip;
+  // The strands' color (js/ribbon.js reads it).
+  color: var(--pf-index-accent);
+  pointer-events: none;
+  opacity: 0;
+  mask-image:
+    linear-gradient(90deg, transparent, rgb(0 0 0 / .3) 16%, rgb(0 0 0 / .3) 38%, #000 62%, #000 86%, transparent),
+    linear-gradient(transparent, #000 24%, #000 52%, transparent 90%);
+  mask-composite: intersect;
+
+  &.is-shown {
+    opacity: 1;
+  }
+
+  @include pf-index-motion {
+    transition: opacity 1.2s ease;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // On a phone the words fill the width, so the ribbon stays fainter there.
+  @media (max-width: 47.98rem) {
+    mask-image:
+      linear-gradient(90deg, transparent, rgb(0 0 0 / .3) 20%, rgb(0 0 0 / .55) 80%, transparent),
+      linear-gradient(transparent, #000 24%, #000 52%, transparent 90%);
+  }
+}
