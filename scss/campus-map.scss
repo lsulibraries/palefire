@@ -299,7 +299,9 @@
 }
 
 // Draw-in, once on load: the ground, then the buildings rising from Hill
-// outward (--k, its distance from Hill), Hill's hatch, then the names.
+// outward (--k, its distance from Hill), Hill's name rising from behind its
+// roof (clipped to what lies above it, build.js), Hill's hatch, then the
+// other names.
 @keyframes pf-cm-in {
   from {
     opacity: 0;
@@ -313,9 +315,16 @@
   }
 }
 
+// Three lines and a step more, so the name starts wholly under the roof.
+@keyframes pf-cm-emerge {
+  from {
+    transform: translateY(96px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html:not(.pf-a11y-motion) .pf-cm {
-    > g:not(.pf-cm-vol, .pf-cm-labels) {
+    > g:not(.pf-cm-vol, .pf-cm-labels, .pf-cm-hill-name) {
       animation: pf-cm-in .9s ease-out both;
     }
 
@@ -330,6 +339,10 @@
 
     .pf-cm-hill :is(.pf-cm-wall-hatch, .pf-cm-roof-hatch) {
       animation: pf-cm-in .8s ease-out 1.6s both;
+    }
+
+    .pf-cm-hill-rise {
+      animation: pf-cm-emerge 1.3s cubic-bezier(.22, 1, .36, 1) .75s both;
     }
 
     .pf-cm-labels {

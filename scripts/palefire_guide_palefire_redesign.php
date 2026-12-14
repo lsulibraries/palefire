@@ -2476,6 +2476,11 @@ HTML),
 <li>[content] The campus map in Special Collections’ “Find us” names Hill by its full name, Hill Memorial Library, on three lines, to match Main Library beside it. Field House Drive’s name moved down its street to make room.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Hill’s name rises from behind its roof', <<<'HTML'
+<ul>
+<li>[design] As the Special Collections campus map draws in, Hill Memorial Library’s name now rises up from behind the building’s roof instead of fading in, and Field House Drive’s name sits farther down its street, clear of it.</li>
+</ul>
+HTML),
   $text('Mon Dec 14: Where to search, in the search field', <<<'HTML'
 <ul>
 <li>[fix] In the header’s search window, the search field’s frosted glass now really blurs the gold ribbon behind it; the browser had been drawing it sharp.</li>

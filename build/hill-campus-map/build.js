@@ -69,7 +69,7 @@ const LABELS = [
   { kind: 'stand', name: 'Himes Hall', at: [228, -62.5], h: 7.4, text: 'Himes' },
   { kind: 'stand', name: 'Thomas Boyd Hall', at: [218, 61], h: 9, text: 'Thomas|Boyd' },
   { kind: 'lie', key: true, at: [140.5, -136], text: 'The Quad' },
-  { kind: 'lie', key: true, road: 'Field House Drive', at: [-165, 12], text: 'Field House Dr' },
+  { kind: 'lie', key: true, road: 'Field House Drive', at: [-230, -15], text: 'Field House Dr' },
   { kind: 'lie', road: 'Tower Drive', at: [313, -120], text: 'Tower Dr' },
 ];
 
@@ -452,6 +452,7 @@ function build(cfg) {
 
   // Names.
   const lab = [];
+  let hillName = '';
   const stand = (p, h, text, extra = '', start = false) => {
     const [x, y] = P(p, h);
     // Stacked names are left-aligned, as the floor map's two-line room
@@ -465,8 +466,12 @@ function build(cfg) {
     // Hill's name: the same halo, first in the names, in place of the hard
     // stroke the other names keep (campus-map.scss).
     const hill = /is-hill/.test(extra);
-    if (hill) lab.push(`<use class="pf-cm-halo" href="#${id}-hill-name" filter="url(#${id}-halo)"/>`);
-    lab.push(`<text${hill ? ` id="${id}-hill-name"` : ''} class="pf-cm-label pf-cm-stand${extra}" transform="translate(${f(x)} ${f(y)}) rotate(-25) skewX(-25)">${body}</text>`);
+    const tag = `<text${hill ? ` id="${id}-hill-name"` : ''} class="pf-cm-label pf-cm-stand${extra}" transform="translate(${f(x)} ${f(y)}) rotate(-25) skewX(-25)">${body}</text>`;
+    // Hill's name rises into place from behind its roof (campus-map.scss):
+    // its own group, clipped to what lies above Hill's roofline, ahead of
+    // the other names so their strokes stay on top of its halo.
+    if (hill) hillName = `<g class="pf-cm-hill-name" clip-path="url(#${id}-hill-clip)"><g class="pf-cm-hill-rise"><use class="pf-cm-halo" href="#${id}-hill-name" filter="url(#${id}-halo)"/>${tag}</g></g>`;
+    else lab.push(tag);
   };
   const lie = (p, text, extra = '') => {
     const [x, y] = P(p);
@@ -516,6 +521,22 @@ function build(cfg) {
     else if (L.road) road(L.road, L.at, L.text, L.cls || '');
     else lie(L.at, L.text, L.cls || '');
   }
+  // What lies above Hill's roofline: everything over the top of its block's
+  // outline (the upper side of the hull of its roof and base corners), and
+  // level with its two ends beyond them. Hill's name is clipped to it.
+  const hb = byName('Hill Memorial Library');
+  const hp = [...hb.g.map((q) => P(q, hb.h)), ...hb.g.map((q) => P(q))].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const up = [];
+  for (const q of hp) {
+    while (up.length > 1) {
+      const [a, b] = up.slice(-2);
+      if ((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) <= 0) up.pop();
+      else break;
+    }
+    up.push(q);
+  }
+  const far = W * 4;
+  const hillClip = [[-far, -far], [far, -far], [far, up[up.length - 1][1]], ...up.slice().reverse(), [-far, up[0][1]]];
   const fadeC = P([fe, fn]);
   const defs = `<defs>
 <pattern id="${id}-lawn" patternUnits="userSpaceOnUse" width="10" height="5"><rect class="pf-cm-lawn-line" y="2" width="10" height="1"/></pattern>
@@ -524,6 +545,7 @@ function build(cfg) {
 <radialGradient id="${id}-endg"><stop offset=".2" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
 <radialGradient id="${id}-fade-g" gradientUnits="userSpaceOnUse" cx="${f(fadeC[0])}" cy="${f(fadeC[1])}" r="${f(W * 0.52)}" gradientTransform="translate(${f(fadeC[0])} ${f(fadeC[1])}) scale(1 .72) translate(${f(-fadeC[0])} ${f(-fadeC[1])})"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="${id}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-fade-g)"/></mask>
+<clipPath id="${id}-hill-clip" clipPathUnits="userSpaceOnUse"><path d="M${pts(hillClip)} Z"/></clipPath>
 <filter id="${id}-halo" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="5"/><feGaussianBlur stdDeviation="6"/><feComponentTransfer result="a"><feFuncA type="linear" slope="1.8"/></feComponentTransfer><feFlood class="pf-cm-halo-ink"/><feComposite in2="a" operator="in"/></filter>
 </defs>`;
   // Where Hill stands in the crop (drawing units from its top left), so the
@@ -531,7 +553,7 @@ function build(cfg) {
   // sheet spills out of the viewBox.
   const [hx, hy] = pinP;
   const pin =cfg.sheet ? ` style="--pf-cm-hx: ${f(hx - cfg.crop[0])}; --pf-cm-hy: ${f(hy - cfg.crop[1])}"` : '';
-  return `<svg class="pf-cm${cfg.sheet ? ' pf-cm--sheet' : ''}" viewBox="${cfg.crop.join(' ')}"${pin} aria-hidden="true" focusable="false">${defs}\n${out.join('\n')}\n<g class="pf-cm-labels">${lab.join('')}</g></svg>`;
+  return `<svg class="pf-cm${cfg.sheet ? ' pf-cm--sheet' : ''}" viewBox="${cfg.crop.join(' ')}"${pin} aria-hidden="true" focusable="false">${defs}\n${out.join('\n')}\n${hillName}<g class="pf-cm-labels">${lab.join('')}</g></svg>`;
 }
 
 const header = `{#
