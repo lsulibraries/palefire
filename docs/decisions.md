@@ -28,9 +28,10 @@ it) when it is reversed, and say what replaced it.
 
 - **2026-12-14: the scope is a menu at the start of the search field**, not
   a row of tabs under it, on Combined Search and in the header's search
-  window. Boxed in the 20% hairline, like the field's Ctrl K key: a
-  deliberate exception to "a secondary button with words has no line",
-  because a scope that reads as a heading isn't found. Its list puts All
+  window. A plate a shade darker than the field (the darkest ink at 16%),
+  its line only on hover, open and focused (at first boxed in the hairline
+  like the Ctrl K key; with the fill, the line at rest was one layer too
+  many). Its list puts All
   first and the other three under "Narrow to", since they are parts of All;
   each says what it covers and, after a search, how many results it has, on
   all four for now (All and Research read alike, as Discovery's count

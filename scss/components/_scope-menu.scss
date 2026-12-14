@@ -4,10 +4,8 @@
 // and colors it in _index-scope.scss (css/index-search.css); here are the
 // menu itself and the Combined Search drawer's.
 //
-// The button is a box in the 20% hairline, the field's mono capitals inside,
-// like the Ctrl K key the field had: a deliberate exception to "a secondary
-// button with words has no line" (docs/decisions.md), because a scope that
-// reads as a heading isn't found. The list: each scope's name, its count on
+// The button is a plate a shade darker than the field, the field's mono
+// capitals inside, its line only on hover, while open and focused. The list: each scope's name, its count on
 // the right, and what it covers under it. The chosen one has the accent's
 // rule at its start and a heavier name (not told by color alone); the one
 // under the pointer or the arrow keys has the 9% plate.
@@ -26,9 +24,11 @@
   display: flex;
   flex: none;
   margin: .5rem 0 .5rem .5rem;
-  border: 1px solid var(--pf-scope-line);
-  // A shade darker than the field, so it reads as a control of its own: the
-  // darkest ink at 16%, which darkens a dark field and a light one alike.
+  // No line at rest: a fill a shade darker than the field says it's a
+  // control of its own (the darkest ink at 16%, which darkens a dark field
+  // and a light one alike). The line comes in on hover and while it's open,
+  // as on the site's other buttons; the box keeps its place for it.
+  border: 1px solid transparent;
   background-color: rgb(24 18 13 / .16);
   color: var(--pf-scope-fg);
 
@@ -250,7 +250,31 @@
   }
 
   .pf-landing__input {
-    padding-inline-start: .875rem;
+    padding-inline-start: 1rem;
+  }
+
+  // The field here is shorter than the page's and narrower: the box sits
+  // inside it with the same room on every side, and says "Special" (the list
+  // has the full names), so the words start near the field's start.
+  @media (min-width: 36rem) {
+    .pf-scope {
+      margin: .5rem 0 .5rem .5rem;
+    }
+
+    .pf-scope__button {
+      min-height: 0;
+      gap: .375rem;
+      padding: .375rem .75rem .375rem .875rem;
+      letter-spacing: .12em;
+    }
+
+    .pf-scope__long {
+      @include visually-hidden;
+    }
+
+    .pf-scope__short {
+      display: inline;
+    }
   }
 
   .pf-scope__list {

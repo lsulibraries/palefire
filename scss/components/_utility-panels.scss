@@ -1461,13 +1461,18 @@ html.pf-a11y-motion {
 .pf-accounts {
   justify-content: center;
 
-  // Ruled rows like the guides' lists.
+  // Ruled rows like the guides' lists: a hairline between rows only. The
+  // panel's head and foot rules close the list above and below; its own
+  // lines there doubled them.
   &__list {
     display: grid;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--pf-toc-rail);
+  }
+
+  &__list > li:last-child &__link {
+    border-bottom: 0;
   }
 
   &__link {
