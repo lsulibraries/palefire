@@ -19,6 +19,13 @@ it) when it is reversed, and say what replaced it.
 
 ## Naming and search
 
+- **2026-12-14: with words searched, they are Combined Search's title**, with
+  "Combined Search" in the kicker and the total and scope on a line under it
+  (option D of docs/mockups/search-title-query.html). Chosen over keeping the
+  title and a large label over the results (the words three times) and over
+  a sentence ("Results for ... in ...", which wraps on phones). Feedback and
+  Search tips sit under the sources from 62rem, not over the field.
+
 - **2026-12-14: the scope is a menu at the start of the search field**, not
   a row of tabs under it, on Combined Search and in the header's search
   window. Boxed in the 20% hairline, like the field's Ctrl K key: a

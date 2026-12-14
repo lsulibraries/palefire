@@ -137,12 +137,103 @@
     (window.requestIdleCallback || ((fn) => window.setTimeout(fn, 300)))(resolve, { timeout: 2000 });
   });
 
+  // Each page's Feedback and Search tips placement, for detach to put them
+  // back before the results are swapped out.
+  const shelves = new WeakMap();
+  const wide = window.matchMedia('(min-width: 62rem)');
+
   const setup = (root) => {
     const head = root.querySelector('.pf-index__head');
     const bar = root.querySelector('.pf-index__bar');
     if (!head || !bar || !Drupal.palefireScopeMenu) {
       return;
     }
+
+    // Feedback and Search tips: under the sources where the sources are in
+    // the page (from 62rem, with results), otherwise over the field. Their
+    // card (#pf-index-tips) stays where it is: it opens from its button
+    // wherever that is.
+    const shelved = [bar.querySelector('.pf-index__feedback-open'), bar.querySelector('.pf-index__tips-open')].filter(Boolean);
+    let shelf = null;
+    const home = () => {
+      bar.prepend(...shelved);
+      bar.querySelector('.pf-index__modes')?.after(...shelved);
+      root.classList.remove('has-shelf');
+    };
+    const place = () => {
+      const rail = root.querySelector('[data-pf-index-main] [data-pf-index-filters]');
+      if (!shelved.length || !wide.matches || !rail) {
+        home();
+        return;
+      }
+      if (!shelf || !rail.contains(shelf)) {
+        shelf = document.createElement('div');
+        shelf.className = 'pf-index__shelf';
+        rail.append(shelf);
+      }
+      shelf.append(...shelved);
+      root.classList.add('has-shelf');
+    };
+    shelves.set(root, { home, place });
+    wide.addEventListener('change', place);
+    place();
+
+    // With words searched, they are the title ("green lantern"), "Combined
+    // Search" moves to the kicker, and a line under it gives the total and
+    // the scope ("12 results in Special Collections") once the menu has
+    // counted. The label over the results, which said the same, goes. Read
+    // out: "Results for green lantern". The landing keeps its title.
+    const title = head.querySelector('.pf-index__title');
+    const place2 = head.querySelector('.pf-index__kicker-place');
+    const was = { title: title?.textContent, kicker: place2?.textContent, page: document.title };
+    let sum = null;
+    let shown = null;
+    const tally = (results) => {
+      if (!sum || !shown) {
+        return;
+      }
+      const count = results?.[shown.value];
+      const where = shown.value === 'all' ? Drupal.t('across the Libraries') : Drupal.t('in @scope', { '@scope': shown.label });
+      if (!count || !count.text) {
+        sum.textContent = Drupal.t('Results @where', { '@where': where });
+      }
+      else {
+        sum.textContent = count.text === '1' ? Drupal.t('1 result @where', { '@where': where }) : Drupal.t('@count results @where', { '@count': count.text, '@where': where });
+      }
+    };
+    const titled = (query, scope) => {
+      if (!title) {
+        return;
+      }
+      if (!query) {
+        root.classList.remove('is-titled');
+        title.textContent = was.title;
+        if (place2) {
+          place2.textContent = was.kicker;
+        }
+        sum?.remove();
+        sum = null;
+        shown = null;
+        return;
+      }
+      root.classList.add('is-titled');
+      if (place2) {
+        place2.textContent = title.dataset.pfIndexTitle || was.title;
+      }
+      title.dataset.pfIndexTitle = was.title;
+      const lead = document.createElement('span');
+      lead.className = 'visually-hidden';
+      lead.textContent = Drupal.t('Results for ');
+      title.replaceChildren(lead, query);
+      if (!sum) {
+        sum = document.createElement('p');
+        sum.className = 'pf-index__sum';
+      }
+      title.after(sum);
+      shown = scope;
+      tally(job?.query === query ? job.results : null);
+      document.title = `${query} | ${was.page}`;
+    };
     // What each scope covers: the Combined Search drawer's lines, in the page.
     const about = (value) => document.getElementById(`pf-panel-mode-${value}-about`)?.textContent.trim() || '';
     // The counting for the words searched now: { query, results, controller }.
@@ -213,11 +304,13 @@
 
       // The counts, for the words this page searched.
       const query = input.defaultValue.trim();
+      titled(query, scopes.find((scope) => scope.value === current));
       if (!query) {
         return;
       }
       if (job && job.query === query) {
         menu.setCounts(job.results);
+        tally(job.results);
         return;
       }
       job?.controller.abort();
@@ -226,6 +319,7 @@
       const results = Object.fromEntries(scopes.map((scope) => [scope.value, { busy: true }]));
       job = { query, results, controller };
       menu.setCounts(results);
+      tally(results);
       (async () => {
         await settled(root, signal);
         await idle();
@@ -242,6 +336,7 @@
           // To the menu there is now, which an in-place search may have made.
           if (!signal.aborted) {
             menu.setCounts(results);
+            tally(results);
           }
         }));
       })();
@@ -255,6 +350,22 @@
   Drupal.behaviors.palefireIndexScope = {
     attach(context) {
       once('pf-index-scope', '[data-pf-index]', context).forEach(setup);
+      // New results: Feedback and Search tips under their sources again.
+      document.querySelectorAll('[data-pf-index]').forEach((root) => {
+        if (root.contains(context)) {
+          shelves.get(root)?.place();
+        }
+      });
+    },
+    detach(context, settings, trigger) {
+      // Results about to be swapped out: theirs first, back over the field.
+      if (trigger === 'unload') {
+        document.querySelectorAll('[data-pf-index]').forEach((root) => {
+          if (root.contains(context) && context.querySelector?.('.pf-index__shelf')) {
+            shelves.get(root)?.home();
+          }
+        });
+      }
     },
   };
 })(Drupal, once);

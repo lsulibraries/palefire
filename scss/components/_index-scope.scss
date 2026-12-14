@@ -16,8 +16,10 @@
   margin: .625rem 0 .625rem .625rem;
 }
 
+// As much room at its sides as above and below its words.
 .pf-index .pf-scope__button {
   min-height: 2.75rem;
+  padding-inline: 1rem .875rem;
 }
 
 .pf-index .pf-scope__list {
@@ -100,7 +102,7 @@
   .pf-index {
     .pf-scope__button {
       gap: .375rem;
-      padding-inline: .625rem .5rem;
+      padding-inline: .875rem .75rem;
       letter-spacing: .1em;
     }
 
@@ -111,5 +113,57 @@
     .pf-scope__short {
       display: inline;
     }
+  }
+}
+
+// The words searched as the title (index-scope.js), set as the landing's
+// title is but a step smaller, and the line under it: the total and the scope.
+// The label over the results said the same, so it goes.
+.pf-index.is-titled .pf-index__head .pf-index__title {
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  letter-spacing: -.03em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.pf-index__sum {
+  margin: 0;
+  color: var(--pf-index-muted);
+  font-size: 1rem;
+}
+
+.pf-index.is-titled .pf-index__echo {
+  display: none;
+}
+
+// Feedback and Search tips under the sources (index-scope.js), from 62rem.
+.pf-index__shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1.5rem;
+
+  .pf-index & > .pf-index__about-open {
+    margin-inline-start: 0;
+  }
+}
+
+// From there its card opens toward the results.
+.pf-index.has-shelf .pf-index__tips {
+  position-area: block-end span-inline-end;
+}
+
+// With the title saying the words and the total, the results bar's own row
+// stays empty until it's held (its words fade in then), and from 75rem it's
+// held up in the breadcrumb bar's row. So there it takes no room until then,
+// and the results start level with the sources. index-search.js keeps the
+// row's height (--pf-index-toolbar-h) as the bar docks, so nothing moves.
+// Not with chosen filters or a sort, which show in the row.
+@media (min-width: 75rem) {
+  html:not(.pf-index-docked) .pf-index.is-titled .pf-index__toolbar:not(:has(.pf-index__chips, .pf-index__sort)) {
+    height: 0;
+    min-height: 0;
+    padding-block: 0;
   }
 }
