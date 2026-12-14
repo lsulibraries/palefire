@@ -62,6 +62,25 @@
       -webkit-backdrop-filter: blur(14px) saturate(1.2);
       backdrop-filter: blur(14px) saturate(1.2);
     }
+
+    // Chrome draws no blur for a field inside a scrolling box that is itself
+    // under a blurred one (the window's own glass). So here the window
+    // scrolls, not its body, and the ribbon is never taller than the window
+    // (it would make it scroll).
+    .pf-panel--search.offcanvas:has(> .pf-panel__ribbon.is-shown) {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      @include pf-thin-scrollbar;
+
+      > .pf-panel__body {
+        flex: none;
+        overflow: visible;
+      }
+
+      > .pf-panel__ribbon {
+        max-height: 100%;
+      }
+    }
   }
 }
 
