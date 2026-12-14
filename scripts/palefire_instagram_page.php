@@ -21,6 +21,13 @@
  *
  * Optional arguments after "--": apply=1, force=1, format=<text format>,
  * path=<alias> (default /v2/internal/instagram).
+ *
+ * handle=lsuspecialcollections builds Special Collections' own page instead,
+ * "Special Collections Instagram Statistics" at
+ * /v2/internal/instagram-special: the same report for that account
+ * ("[instagram:lsuspecialcollections]", InstagramStats::ACCOUNTS), drawn
+ * from its own nightly pull. It says "No Instagram figures yet" until the
+ * first pull has run.
  */
 declare(strict_types=1);
 
@@ -41,6 +48,10 @@ foreach ((isset($extra) && is_array($extra)) ? $extra : [] as $arg) {
 }
 $apply = ($args['apply'] ?? '') === '1';
 $force = ($args['force'] ?? '') === '1';
+$handle = strtolower(ltrim($args['handle'] ?? 'lsulibraries', '@'));
+if (!in_array($handle, ['lsulibraries', 'lsuspecialcollections'], TRUE)) {
+  throw new \RuntimeException('handle= must be lsulibraries or lsuspecialcollections.');
+}
 
 foreach (['guide_section', 'guide_text'] as $id) {
   if (!\Drupal::entityTypeManager()->getStorage('paragraphs_type')->load($id)) {
@@ -144,6 +155,37 @@ HTML],
   ],
 ];
 
+// Special Collections' own page: the report, then what the figures count
+// (the library page's words) and where they come from.
+$default_path = '/v2/internal/instagram';
+if ($handle === 'lsuspecialcollections') {
+  $title = 'Special Collections Instagram Statistics';
+  $default_path = '/v2/internal/instagram-special';
+  $counts = $sections[3]['blocks'][0];
+  $sections = [
+    [
+      'title' => 'Month by month',
+      'wide' => TRUE,
+      'blocks' => [
+        [NULL, '<p>[instagram:lsuspecialcollections]</p>'],
+      ],
+    ],
+    [
+      'title' => 'About these figures',
+      'blocks' => [
+        $counts,
+        ['Where the figures come from', <<<'HTML'
+<p>Meta’s Instagram figures for the @lsuspecialcollections account, read by the site each night: the last week of figures and the recent posts’ counts. Meta revises its newest days for a day or two, and each night’s read replaces them. Meta keeps about two years of figures, and the nightly read keeps them past that.</p>
+<p>A post’s counts are for its whole life so far, not only the month it was posted in, so older posts have had longer to gather views. Posts are ranked by views, or by reach for the few without them. Stories are not listed.</p>
+HTML],
+        ['Times', <<<'HTML'
+<p>Days and posting times follow Meta’s own reports, which use Pacific Time: a post made late in the evening in Baton Rouge can appear on the next day.</p>
+HTML],
+      ],
+    ],
+  ];
+}
+
 $fingerprint = substr(sha1(json_encode([$intro, $sections], JSON_THROW_ON_ERROR)), 0, 12);
 $log_prefix = 'palefire_instagram_page.php build';
 $log_message = "$log_prefix $fingerprint";
@@ -212,7 +254,7 @@ if (!$node) {
   $values = [
     'type' => 'modular_page',
     'title' => $title,
-    'path' => ['alias' => '/' . ltrim($args['path'] ?? '/v2/internal/instagram', '/')],
+    'path' => ['alias' => '/' . ltrim($args['path'] ?? $default_path, '/')],
   ];
   if (isset($node_fields['field_modular_type'])) {
     $values['field_modular_type'] = 'guide';

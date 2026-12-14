@@ -32,6 +32,8 @@
  *
  * Optional arguments after "--":
  *   apply=1          keep what was read.
+ *   handle=lsulibraries  the account (InstagramStats::ACCOUNTS); each is
+ *                    kept under its own State, like the nightly pull's.
  *   account=<id>     the Instagram account's ID, if none is kept.
  *   version=v27.0    the Graph API version.
  */
@@ -78,11 +80,20 @@ $get = function (string $path, array $query = []) use ($base, $token): array {
   return $body;
 };
 
-$kept = \Drupal::state()->get(InstagramStats::STATE);
+$handle = InstagramStats::handle($args['handle'] ?? '');
+if ($handle === '') {
+  throw new \RuntimeException('handle= must be one of: ' . implode(', ', InstagramStats::ACCOUNTS) . '.');
+}
+$kept = \Drupal::state()->get(InstagramStats::stateKey($handle));
 $kept = is_array($kept) ? $kept : [];
 $account = preg_replace('/\D/', '', $args['account'] ?? '') ?: (string) ($kept['account']['id'] ?? '');
 if ($account === '') {
-  throw new \RuntimeException('No Instagram account kept yet. Pass account=<id>.');
+  throw new \RuntimeException("No Instagram account kept yet for @$handle. Run palefire_instagram_pull.php -- handle=$handle apply=1 first, or pass account=<id>.");
+}
+// Never keep one account's posts under another's.
+$username = strtolower((string) ($get($account, ['fields' => 'username'])['username'] ?? ''));
+if ($username !== $handle) {
+  throw new \RuntimeException("Account $account is @$username, not @$handle. Nothing kept.");
 }
 
 // Every post the API lists, by month.
@@ -149,10 +160,10 @@ if (!$apply) {
 }
 // Read again just before saving, so a nightly pull that ran meanwhile
 // isn't undone.
-$data = \Drupal::state()->get(InstagramStats::STATE);
+$data = \Drupal::state()->get(InstagramStats::stateKey($handle));
 $data = is_array($data) ? $data : [];
 $data['monthly'] = $monthly;
 $data['monthly_read'] = (new \DateTimeImmutable('now', $tz))->format('Y-m-d');
-\Drupal::state()->set(InstagramStats::OLDER, $older);
-InstagramStats::save($data);
-print 'Kept ' . count($monthly) . " months and $listed posts.\n";
+\Drupal::state()->set(InstagramStats::olderKey($handle), $older);
+InstagramStats::save($data, $handle);
+print "Kept @$handle: " . count($monthly) . " months and $listed posts.\n";

@@ -43,9 +43,9 @@
       {# Every figure bold and bright; the words and dates in body text. #}
       <p class="pf-igi__lead">
         {% if data.compare %}
-          {{ 'In the'|t }} <strong>{{ '@n weeks'|t({ '@n': (data.compare.days / 7)|round(0, 'floor') }) }}</strong> {{ 'since the Social Media Committee formed on @day, @lsulibraries posted'|t({ '@day': first.when }) }} <strong>{{ '@n times'|t({ '@n': data.overall.count }) }}</strong>.
+          {{ 'In the'|t }} <strong>{{ '@n weeks'|t({ '@n': (data.compare.days / 7)|round(0, 'floor') }) }}</strong> {{ 'since the Social Media Committee formed on @day, @handle posted'|t({ '@day': first.when, '@handle': '@' ~ data.handle|default('lsulibraries') }) }} <strong>{{ '@n times'|t({ '@n': data.overall.count }) }}</strong>.
         {% else %}
-          {{ 'Since the Social Media Committee formed on @day, @lsulibraries posted'|t({ '@day': first.when }) }} <strong>{{ '@n times'|t({ '@n': data.overall.count }) }}</strong>.
+          {{ 'Since the Social Media Committee formed on @day, @handle posted'|t({ '@day': first.when, '@handle': '@' ~ data.handle|default('lsulibraries') }) }} <strong>{{ '@n times'|t({ '@n': data.overall.count }) }}</strong>.
         {% endif %}
         {% if te and ta %}
           {{ 'A typical post now reaches'|t }} <strong>{{ te.times }}×</strong> {{ 'as many accounts as one earlier in the year, and'|t }} <strong>{{ ta.times }}×</strong> {{ 'as many as in the same weeks of @year'|t({ '@year': ca.from|slice(-4) }) }}{% if te.rest is not null and ta.rest is not null %}{{ ', still'|t }} <strong>{{ te.rest }}×</strong> {{ 'and'|t }} <strong>{{ ta.rest }}×</strong> {{ 'with the two most viewed posts set aside'|t }}{% endif %}.

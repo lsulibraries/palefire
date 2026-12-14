@@ -7,7 +7,7 @@
  * - data: InstagramStats::view(), or NULL before any figures are loaded:
  *   metrics, grains (month, quarter, year), posts by month, selected (the
  *   month the page opens on), metric (the chart's first figure), first,
- *   last, updated, source, profile.
+ *   last, updated, source, profile, handle (the account, without its @).
  * - uid: unique to the paragraph.
  *
  * Drawn here for months, opening on the last whole month: that month's
@@ -23,7 +23,7 @@
 #}
 {{ attach_library('palefire/instagram-report') }}
 {% if not data %}
-  <p class="pf-ig-empty">{{ 'No Instagram figures yet. They appear here once they are loaded (scripts/palefire_instagram_import.php).'|t }}</p>
+  <p class="pf-ig-empty">{{ 'No Instagram figures yet. They appear here after the first nightly read (scripts/palefire_instagram_pull.php).'|t }}</p>
 {% else %}
   {% set periods = data.grains.month %}
   {% set metric = data.metric %}
@@ -222,7 +222,7 @@
     </div>
 
     <p class="pf-ig__title" id="{{ uid }}-title">
-      <a href="{{ data.profile }}" class="pf-ig__handle" target="_blank" rel="noopener">@lsulibraries<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a> {{ 'on Instagram'|t }}
+      <a href="{{ data.profile }}" class="pf-ig__handle" target="_blank" rel="noopener">@{{ data.handle|default('lsulibraries') }}<span class="visually-hidden"> {{ '(on Instagram, opens in a new tab)'|t }}</span></a> {{ 'on Instagram'|t }}
       <span class="pf-ig__span">{{ '@first to @last'|t({ '@first': data.first, '@last': data.last }) }}</span>
     </p>
     <p class="pf-ig__source">{{ 'From @source. Updated @updated.'|t({ '@source': data.source ?: 'Meta Business Suite', '@updated': data.updated }) }}</p>

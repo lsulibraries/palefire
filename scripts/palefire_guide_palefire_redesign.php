@@ -2428,6 +2428,11 @@ HTML),
 <li>[content] Oral History’s Before you visit now says visitors who aren’t affiliated with LSU can sign in or register as a Guest in the request system, with “request system” linking to its sign-in page in a new tab, as on Special Collections.</li>
 </ul>
 HTML),
+  $text('Mon Dec 14: Instagram Statistics ready for Special Collections', <<<'HTML'
+<ul>
+<li>[staff] The Instagram figures can now be kept for more than one account. Special Collections’ @lsuspecialcollections gets its own nightly read and its own staff page, Special Collections Instagram Statistics, kept apart from the library’s so the two never mix. It fills in once the account’s Facebook Page is shared with the library’s Meta business portfolio.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

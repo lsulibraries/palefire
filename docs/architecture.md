@@ -57,7 +57,7 @@ draws a data-driven block instead of text. The dispatch is in
 | `[analytics:report]`, `[analytics:feedback]` | `AnalyticsReport` | `analytics-report`, `analytics-feedback` |
 | `[research:<part>]` | `ResearchFigures` | `research-figures` |
 | `[quality:scores\|fixes\|checks]` | `QualityReport` | `quality-report` |
-| `[instagram]` (its dated `<li>` items mark the chart, `InstagramStats::marks()`; post figures before the pull from `scripts/data/instagram-history.json`, then posts, likes and comments from State `monthly`) | `InstagramStats` | `instagram-report` |
+| `[instagram]` or `[instagram:<handle>]` (another of `InstagramStats::ACCOUNTS`; its dated `<li>` items mark the chart, `InstagramStats::marks()`; post figures before the pull from `scripts/data/instagram-history.json`, then posts, likes and comments from State `monthly`) | `InstagramStats` | `instagram-report` |
 | `[instagram-insights]` (with dated `<li><time datetime>` events; one whose words start "End:" closes the span the day before it) | `InstagramStats::insights()` | `instagram-insights` |
 | `[instagram-reach]` (split at its first dated `<li>`; older posts from `scripts/data/instagram-history.json`) | `InstagramStats::reach()` | `instagram-reach` |
 | `[newsletter-stats]`, `[newsletter-archive]`, `[newsletter-compare]` | `NewsletterStats`, `NewsletterReview` | `newsletter-*` |
@@ -108,7 +108,7 @@ parties. They are pulled on the server into Drupal State, or kept in the repo.
 | Podcast feed | State `palefire.podcast` | `scripts/palefire_podcast_pull.php` (nightly) |
 | PageSpeed / lint scores | State `palefire.quality_report` | `scripts/palefire_quality_pull.php` (nightly) |
 | Newsletter figures | State `palefire.newsletter_stats` | `scripts/palefire_newsletter_pull.php` (nightly) |
-| Instagram figures | State `palefire.instagram_stats` | `scripts/palefire_instagram_import.php` (seed), `palefire_instagram_pull.php` (nightly), `palefire_instagram_post_counts.php` (posts, likes and comments by month back to 2014, once) |
+| Instagram figures | State `palefire.instagram_stats` (lsulibraries; another of `InstagramStats::ACCOUNTS` under `palefire.instagram_stats.<handle>`, read with `handle=<handle>`) | `scripts/palefire_instagram_import.php` (seed), `palefire_instagram_pull.php` (nightly), `palefire_instagram_post_counts.php` (posts, likes and comments by month back to 2014, once) |
 | /v2/special ledger and cabinet figures | `data/special-ledger.json` | edited by hand |
 | /v2/special cabinet photos | Collection photo nodes (`field_cp_*`) | editors, in Drupal; `scripts/palefire_collection_photos_setup.php`, `_import.php`. A drawer with none uses `cabinet.photos` in the ledger file |
 | Faculty fellows | `data/faculty-fellows.json` | edited by hand |

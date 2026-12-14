@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** Instagram Statistics: the † note under the table gets its own `.pf-ig__note-line`, says the account's daily views are on record from Aug 23, 2025 (matching the On record from line) and that the chart and figures use only those; About these figures explains the † months too. Why: the definition sat at the end of the * line and was easy to miss.
+
 - **2026-12-14:** Instagram Statistics table: Views no longer shows a dash for Jan-Jul 2025. Where the account's daily views are not on record (they start Aug 22, 2025), `InstagramStats::view()` gives each whole month after the first post kept a `from_posts.views`: the month's posts' lifetime views. The table (Twig and `js/instagram-report.js`) shows it marked `†` with hidden text, in `td.is-from-posts`, and the note under the table says what it is. Chart, figures, sorting and quarters still use the account's views only. Why: every 2025 post has a view count, so the months need not read as blank, but the two measures stay apart.
 
 - **2026-12-14:** Instagram Statistics, About these figures: two notes on where the history starts. Views and interactions begin Aug 22, 2025, so August 2025 is partial for both; a read-only API check (`views,total_interactions`, `metric_type=total_value`) returned 0 for Jul 15 and Aug 10, 2025, days with reach, and matched the export on Aug 25 (4,881 views), so there is nothing earlier to backfill. Older days keep Business Suite's figures because the API's `total_interactions` differs on some (428 against the export's 727 on Aug 25, 2025), while recent days match exactly. Why: readers asked why August 2025 is partial.

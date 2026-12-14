@@ -40,19 +40,39 @@ final class InstagramStats {
    */
   public const OLDER = 'palefire.instagram_older_posts';
 
-  public const MARKER = '#<p>\s*\[instagram\]\s*</p>#i';
+  /**
+   * A text block's "[instagram]" paragraph: the report follows the block.
+   * "[instagram:<handle>]" draws another of ACCOUNTS (its handle in
+   * group 1); the plain marker is HANDLE's.
+   */
+  public const MARKER = '#<p>\s*\[instagram(?::([a-z0-9._]+))?\]\s*</p>#i';
 
   /**
    * A text block's "[instagram-insights]" paragraph: the
-   * multiples and the comparisons follow the block (insights()).
+   * multiples and the comparisons follow the block (insights()). Takes
+   * ":<handle>" like MARKER.
    */
-  public const INSIGHTS_MARKER = '#<p>\s*\[instagram-insights\]\s*</p>#i';
+  public const INSIGHTS_MARKER = '#<p>\s*\[instagram-insights(?::([a-z0-9._]+))?\]\s*</p>#i';
 
   /**
    * A text block's "[instagram-reach]" paragraph: the long-term reach
-   * section follows the block (reach()).
+   * section follows the block (reach()). Takes ":<handle>" like MARKER.
    */
-  public const REACH_MARKER = '#<p>\s*\[instagram-reach\]\s*</p>#i';
+  public const REACH_MARKER = '#<p>\s*\[instagram-reach(?::([a-z0-9._]+))?\]\s*</p>#i';
+
+  /**
+   * The library's own account: its figures keep the plain STATE and OLDER
+   * keys and the team's exports (HISTORY).
+   */
+  public const HANDLE = 'lsulibraries';
+
+  /**
+   * Every account the site keeps figures for, by Instagram handle. Each is
+   * read by the nightly pull with handle=<handle> and kept under its own
+   * State (stateKey()), so two accounts' figures never mix. The same token
+   * reads them all, once its system user is given the account's Page.
+   */
+  public const ACCOUNTS = ['lsulibraries', 'lsuspecialcollections'];
 
   /**
    * The posts before the nightly pull, from the team's exports.
@@ -66,6 +86,9 @@ final class InstagramStats {
    */
   private const EVENT = '#<li[^>]*>((?:(?!</li>).)*?<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"[^>]*>.*?</time>(?:(?!</li>).)*)</li>#is';
 
+  /**
+   * HANDLE's profile; profile() gives any account's.
+   */
   public const PROFILE = 'https://www.instagram.com/lsulibraries/';
 
   /**
@@ -129,6 +152,40 @@ final class InstagramStats {
   private const TYPES = ['reel' => 'Reel', 'carousel' => 'Carousel', 'image' => 'Photo', 'video' => 'Video'];
 
   /**
+   * One of ACCOUNTS, lowercased: HANDLE when none is given, '' when the
+   * one given is not kept.
+   */
+  public static function handle(?string $given): string {
+    $given = strtolower(ltrim(trim((string) $given), '@'));
+    if ($given === '') {
+      return self::HANDLE;
+    }
+    return in_array($given, self::ACCOUNTS, TRUE) ? $given : '';
+  }
+
+  /**
+   * Where an account's figures are kept: STATE for HANDLE, else
+   * STATE.<handle>.
+   */
+  public static function stateKey(string $handle = self::HANDLE): string {
+    return $handle === self::HANDLE ? self::STATE : self::STATE . '.' . $handle;
+  }
+
+  /**
+   * Where an account's older posts are kept (OLDER, as stateKey()).
+   */
+  public static function olderKey(string $handle = self::HANDLE): string {
+    return $handle === self::HANDLE ? self::OLDER : self::OLDER . '.' . $handle;
+  }
+
+  /**
+   * An account's Instagram profile.
+   */
+  public static function profile(string $handle = self::HANDLE): string {
+    return 'https://www.instagram.com/' . rawurlencode($handle) . '/';
+  }
+
+  /**
    * Adds days and posts to what is kept.
    *
    * @param array $data
@@ -172,12 +229,12 @@ final class InstagramStats {
   }
 
   /**
-   * Keeps the figures and redraws the report.
+   * Keeps an account's figures (HANDLE's by default) and redraws the report.
    */
-  public static function save(array $data): void {
+  public static function save(array $data, string $handle = self::HANDLE): void {
     unset($data['changed']);
     $data['updated'] = \Drupal::time()->getRequestTime();
-    \Drupal::state()->set(self::STATE, $data);
+    \Drupal::state()->set(self::stateKey($handle), $data);
     Cache::invalidateTags([self::CACHE_TAG]);
   }
 
@@ -188,7 +245,9 @@ final class InstagramStats {
    *   What is kept (State), or NULL to read it.
    * @param array|null $history
    *   The team's exports before the nightly pull (history()), or NULL to
-   *   read them; [] for none.
+   *   read them; [] for none. Only HANDLE has them.
+   * @param string $handle
+   *   The account (handle()); '' is HANDLE, one not in ACCOUNTS has none.
    *
    * @return array|null
    *   metrics (key, label, help, since: its first day in words), grains
@@ -199,10 +258,14 @@ final class InstagramStats {
    *   chart's first figure, last (the newest day kept, in words), exported
    *   (the pull's first post's day when earlier months come from the
    *   exports, else ''), recent (that day's month, or ''), record
-   *   (where each figure starts), updated and source.
+   *   (where each figure starts), updated, source, profile and handle.
    */
-  public static function view(?array $data = NULL, ?array $history = NULL): ?array {
-    $data ??= \Drupal::state()->get(self::STATE);
+  public static function view(?array $data = NULL, ?array $history = NULL, string $handle = self::HANDLE): ?array {
+    $handle = self::handle($handle);
+    if ($handle === '') {
+      return NULL;
+    }
+    $data ??= \Drupal::state()->get(self::stateKey($handle));
     if (!is_array($data) || empty($data['daily'])) {
       return NULL;
     }
@@ -255,7 +318,7 @@ final class InstagramStats {
     // low; a month with no export has none, and the chart steps over it.
     $kept = [];
     if ($posted !== '') {
-      $history ??= self::history();
+      $history ??= self::history($handle);
       $columns = ['posts' => NULL, 'likes' => 2, 'shares' => 3, 'saves' => 4, 'comments' => 5];
       $old = [];
       foreach ($history['posts'] ?? [] as $row) {
@@ -423,7 +486,7 @@ final class InstagramStats {
     // Each month's top posts: the pull's, most viewed; before them, the
     // API list's, most liked (liked: TRUE), as older posts have no views.
     $listed = self::topPosts($data['posts'] ?? []);
-    $older = \Drupal::state()->get(self::OLDER);
+    $older = \Drupal::state()->get(self::olderKey($handle));
     $older = is_array($older) ? $older : [];
     foreach ($older as $month => $list) {
       if (isset($listed[$month]) || !is_array($list) || !preg_match('/^\d{4}-\d{2}$/', (string) $month)) {
@@ -471,7 +534,8 @@ final class InstagramStats {
       'record' => array_values($record),
       'updated' => isset($data['updated']) ? date('M j, Y', (int) $data['updated']) : '',
       'source' => (string) ($data['source'] ?? ''),
-      'profile' => self::PROFILE,
+      'profile' => self::profile($handle),
+      'handle' => $handle,
     ];
   }
 
@@ -616,6 +680,8 @@ final class InstagramStats {
    *   The stored figures; State when NULL.
    * @param array|null $history
    *   Posts before the nightly pull as [day, reach] pairs; HISTORY when NULL.
+   * @param string $handle
+   *   The account, as view().
    *
    * @return array|null
    *   metrics (as view()), metric (the chart's first figure), weeks (oldest
@@ -627,10 +693,15 @@ final class InstagramStats {
    *   from multiples()), overall (the posts since, added up, against every
    *   post before them and the year before the event's, or NULL), posts
    *   (or NULL) and steps (or NULL: with two events or more,
-   *   rulers of a typical post and a day's reach before and after the last).
+   *   rulers of a typical post and a day's reach before and after the last)
+   *   and handle.
    */
-  public static function insights(array $events, ?array $data = NULL, ?array $history = NULL): ?array {
-    $data ??= \Drupal::state()->get(self::STATE);
+  public static function insights(array $events, ?array $data = NULL, ?array $history = NULL, string $handle = self::HANDLE): ?array {
+    $handle = self::handle($handle);
+    if ($handle === '') {
+      return NULL;
+    }
+    $data ??= \Drupal::state()->get(self::stateKey($handle));
     if (!is_array($data) || empty($data['daily'])) {
       return NULL;
     }
@@ -944,7 +1015,7 @@ final class InstagramStats {
     // of the year before the event's.
     $overall = NULL;
     if ($event && $posts) {
-      $history ??= self::history();
+      $history ??= self::history($handle);
       $base = (string) ((int) substr($event['day'], 0, 4) - 1);
       $after = array_filter($posts, fn (array $p): bool => $p['day'] >= $event['day'] && $p['day'] <= $end);
       $before = array_filter($posts, fn (array $p): bool => $p['day'] < $event['day']);
@@ -1024,6 +1095,7 @@ final class InstagramStats {
       'steps' => $steps,
       'compared' => $compared,
       'overall' => $overall,
+      'handle' => $handle,
     ];
   }
 
@@ -1038,6 +1110,8 @@ final class InstagramStats {
    *   The stored figures; State when NULL.
    * @param array|null $history
    *   Posts before the nightly pull as [day, reach] pairs; HISTORY when NULL.
+   * @param string $handle
+   *   The account, as view().
    *
    * @return array|null
    *   event (day, when, label, or NULL), facts (counts, or NULL),
@@ -1047,9 +1121,13 @@ final class InstagramStats {
    *   log scale), months (month by month, with the scale's grid) and
    *   source (the older posts' source, or '').
    */
-  public static function reach(array $events, ?array $data = NULL, ?array $history = NULL): ?array {
-    $data ??= \Drupal::state()->get(self::STATE);
-    $history ??= self::history();
+  public static function reach(array $events, ?array $data = NULL, ?array $history = NULL, string $handle = self::HANDLE): ?array {
+    $handle = self::handle($handle);
+    if ($handle === '') {
+      return NULL;
+    }
+    $data ??= \Drupal::state()->get(self::stateKey($handle));
+    $history ??= self::history($handle);
     $daily = is_array($data) ? ($data['daily']['reach'] ?? []) : [];
     if (!$daily) {
       return NULL;
@@ -1324,9 +1402,13 @@ final class InstagramStats {
 
   /**
    * The posts before the nightly pull, from the team's exports
-   * (scripts/data/instagram-history.json in the theme), or [].
+   * (scripts/data/instagram-history.json in the theme), or []. Only HANDLE
+   * has them.
    */
-  private static function history(): array {
+  private static function history(string $handle = self::HANDLE): array {
+    if ($handle !== self::HANDLE) {
+      return [];
+    }
     static $history;
     if ($history === NULL) {
       $history = [];

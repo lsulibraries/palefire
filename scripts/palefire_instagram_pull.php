@@ -24,8 +24,18 @@
  * figure already kept for that day, so the two can be compared, and keeps
  * nothing.
  *
+ * Each account is read on its own and kept under its own State
+ * (InstagramStats::stateKey()): the library's by default, another of
+ * InstagramStats::ACCOUNTS with handle=, each from its own cron line. The
+ * token reaches an account only through a Facebook Page linked to it that
+ * the system user has been given; the run stops, keeping nothing, if the
+ * account it finds is not the handle asked for.
+ *
+ *   drush php:script scripts/palefire_instagram_pull.php -- handle=lsuspecialcollections
+ *
  * Optional arguments after "--":
  *   apply=1          keep what was read.
+ *   handle=lsulibraries  the account (InstagramStats::ACCOUNTS).
  *   days=7           whole days to read, ending yesterday (1 to 30).
  *   from=, to=       a range of days instead (Y-m-d; at most 90 days).
  *   post_days=60     read the counts of posts from this many days back.
@@ -98,12 +108,17 @@ $get = function (string $path, array $query = []) use ($base, $token): array {
   return $body;
 };
 
-$kept = \Drupal::state()->get(InstagramStats::STATE);
+$handle = InstagramStats::handle($args['handle'] ?? '');
+if ($handle === '') {
+  throw new \RuntimeException('handle= must be one of: ' . implode(', ', InstagramStats::ACCOUNTS) . '.');
+}
+$state_key = InstagramStats::stateKey($handle);
+$kept = \Drupal::state()->get($state_key);
 $kept = is_array($kept) ? $kept : [];
 $errors = [];
 
-// The account: given, kept from an earlier run, or found through the Pages
-// the token can see.
+// The account: given, kept from an earlier run, or the one with this
+// handle on the Pages the token can see.
 $account = ['id' => preg_replace('/\D/', '', $args['account'] ?? ''), 'username' => ''];
 if ($account['id'] === '' && !empty($kept['account']['id'])) {
   $account = $kept['account'];
@@ -111,7 +126,7 @@ if ($account['id'] === '' && !empty($kept['account']['id'])) {
 if ($account['id'] === '') {
   $pages = $get('me/accounts', ['fields' => 'name,instagram_business_account{id,username}', 'limit' => 50]);
   foreach ($pages['data'] ?? [] as $page) {
-    if (!empty($page['instagram_business_account']['id'])) {
+    if (!empty($page['instagram_business_account']['id']) && strtolower((string) ($page['instagram_business_account']['username'] ?? '')) === $handle) {
       $account = [
         'id' => (string) $page['instagram_business_account']['id'],
         'username' => (string) ($page['instagram_business_account']['username'] ?? ''),
@@ -120,12 +135,16 @@ if ($account['id'] === '') {
     }
   }
   if ($account['id'] === '') {
-    throw new \RuntimeException('No Instagram account found on the Pages this token can see. Pass account=<id>.');
+    throw new \RuntimeException("No Page this token can see is linked to @$handle. Give the system user the account’s Page, or pass account=<id>.");
   }
 }
 if ($account['username'] === '') {
   $me = $get($account['id'], ['fields' => 'username']);
   $account['username'] = (string) ($me['username'] ?? '');
+}
+// Never keep one account's figures under another's.
+if (strtolower($account['username']) !== $handle) {
+  throw new \RuntimeException("Account {$account['id']} is @{$account['username']}, not @$handle. Nothing kept.");
 }
 
 // The days to read.
@@ -343,7 +362,7 @@ if (!$apply) {
 $data = InstagramStats::merge($kept, $incoming, TRUE);
 $data['account'] = $account;
 $data['source'] = 'Meta Business Suite exports and the Instagram API';
-InstagramStats::save($data);
+InstagramStats::save($data, $handle);
 print "Instagram figures updated: {$data['changed']['days']} days and {$data['changed']['posts']} posts added or replaced.\n$summary\n";
 
 // Post pictures: a 160 by 160 JPEG for each, cropped from the middle.

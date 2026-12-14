@@ -3955,9 +3955,11 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
         ->applyTo($variables);
     }
     // "[instagram]": the Instagram figures follow, redrawn when an import or
-    // pull saves. Guarded, so this file never needs src/InstagramStats.php
-    // deployed with it.
-    if (class_exists(InstagramStats::class) && isset($item['#text']) && preg_match(InstagramStats::MARKER, (string) $item['#text'])) {
+    // pull saves; "[instagram:<handle>]" another account's
+    // (InstagramStats::ACCOUNTS). Guarded, so this file never needs
+    // src/InstagramStats.php deployed with it.
+    if (class_exists(InstagramStats::class) && isset($item['#text']) && preg_match(InstagramStats::MARKER, (string) $item['#text'], $ig_match)) {
+      $ig_handle = (string) ($ig_match[1] ?? '');
       $item['#text'] = preg_replace(InstagramStats::MARKER, '', (string) $item['#text']);
       // The block's dated list items mark the chart (a line in the bar of
       // the period that holds the day).
@@ -3967,7 +3969,7 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
         $marks = InstagramStats::marks($found);
       }
       $variables['instagram'] = [
-        'data' => InstagramStats::view(),
+        'data' => method_exists(InstagramStats::class, 'handle') ? InstagramStats::view(NULL, NULL, $ig_handle) : InstagramStats::view(),
         'uid' => 'pf-ig-' . $variables['paragraph']->id(),
         'marks' => $marks,
       ];
@@ -3978,11 +3980,11 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
     // "[instagram-insights]": the Instagram figures week by week follow, the
     // block's dated list items (<time datetime>) taken out as the events
     // marked on them. Guarded like "[instagram]".
-    if (class_exists(InstagramStats::class) && method_exists(InstagramStats::class, 'insights') && isset($item['#text']) && preg_match(InstagramStats::INSIGHTS_MARKER, (string) $item['#text'])) {
+    if (class_exists(InstagramStats::class) && method_exists(InstagramStats::class, 'insights') && isset($item['#text']) && preg_match(InstagramStats::INSIGHTS_MARKER, (string) $item['#text'], $igi_match)) {
       [$insights_text, $events] = InstagramStats::events(preg_replace(InstagramStats::INSIGHTS_MARKER, '', (string) $item['#text']));
       $item['#text'] = $insights_text;
       $variables['instagram_insights'] = [
-        'data' => InstagramStats::insights($events),
+        'data' => method_exists(InstagramStats::class, 'handle') ? InstagramStats::insights($events, NULL, NULL, (string) ($igi_match[1] ?? '')) : InstagramStats::insights($events),
         'uid' => 'pf-igi-' . $variables['paragraph']->id(),
       ];
       CacheableMetadata::createFromRenderArray($variables)
@@ -3991,11 +3993,11 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
     }
     // "[instagram-reach]": the long-term reach section follows, split at the
     // block's first dated list item. Guarded like "[instagram]".
-    if (class_exists(InstagramStats::class) && method_exists(InstagramStats::class, 'reach') && isset($item['#text']) && preg_match(InstagramStats::REACH_MARKER, (string) $item['#text'])) {
+    if (class_exists(InstagramStats::class) && method_exists(InstagramStats::class, 'reach') && isset($item['#text']) && preg_match(InstagramStats::REACH_MARKER, (string) $item['#text'], $igr_match)) {
       [$reach_text, $reach_events] = InstagramStats::events(preg_replace(InstagramStats::REACH_MARKER, '', (string) $item['#text']));
       $item['#text'] = $reach_text;
       $variables['instagram_reach'] = [
-        'data' => InstagramStats::reach($reach_events),
+        'data' => method_exists(InstagramStats::class, 'handle') ? InstagramStats::reach($reach_events, NULL, NULL, (string) ($igr_match[1] ?? '')) : InstagramStats::reach($reach_events),
         'uid' => 'pf-igr-' . $variables['paragraph']->id(),
       ];
       CacheableMetadata::createFromRenderArray($variables)
