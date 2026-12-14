@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** Instagram Statistics Insights: each pair of bars in the typical-post and daily-totals rows names its posts, "40 posts since Sep 15" against "174 posts earlier in 2026" or "48 posts, same weeks of 2025", as the totals row already did, so no bar reads as a different set of posts.
+
 - **2026-12-14:** Instagram Statistics Conclusion: librarians posted to the shared account themselves, alongside the communications team, so it now says so rather than that they helped shape the posts.
 
 - **2026-12-14:** Instagram Statistics Conclusion: the same weeks of 2025 count 48 posts, as Insights does (it said 49), and October 2026 is the best month since reach records began, not since the first records, now that post counts reach back to 2014.

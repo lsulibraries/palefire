@@ -2405,6 +2405,8 @@ HTML),
 <li>[content] Instagram Statistics now says why August 2025 is partial: Meta has no views or interactions for the account before August 22, 2025, which a check of Meta’s records confirmed. It also says older days keep Business Suite’s figures, because Meta now counts interactions on some of those days differently.</li>
 <li>[content] In the Instagram Statistics table, Views for January to July 2025 now shows the views of each month’s posts, marked with a dagger and explained under the table, where it used to show a dash. The account’s own daily views start in August 2025; the chart and the figures above still use only those.</li>
 <li>[content] On Instagram Statistics, what the dagger in the Views column means now has a line of its own under the table, and About these figures explains it too.</li>
+<li>[fix] The From the blog card in Special Collections’ news and events now opens with the start of the story. It used to show the “About LSU Libraries” paragraph that closes every news release, so each post read the same.</li>
+<li>[content] In the Quick Start Guide, option C’s second step, Receive guidance, now reads “Where to look first” instead of “Chef’s choice”.</li>
 </ul>
 HTML),
 ]);

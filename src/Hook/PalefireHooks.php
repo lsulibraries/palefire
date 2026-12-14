@@ -1264,8 +1264,9 @@ class PalefireHooks {
           $note = $on_view_note($where, $view);
         }
 
-        // Excerpt: About Text, else the body's summary or text, as on the
-        // landing's blog card (_palefire_blog_posts()).
+        // Excerpt: About Text, else the body's summary or text. (The
+        // landing's blog card, _palefire_blog_posts(), reads the body first:
+        // on news articles About Text is boilerplate.)
         $blurb = $lede = '';
         foreach ([['field_about_text', 'value'], ['body', 'summary'], ['body', 'value']] as [$field, $property]) {
           if ($blurb === '' && $post->hasField($field) && !$post->get($field)->isEmpty()) {

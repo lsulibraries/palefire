@@ -1885,9 +1885,11 @@ function _palefire_blog_posts(ParagraphInterface $paragraph, int $limit, Cacheab
       $timestamp = $node->get('field_article_date')->date->getTimestamp();
     }
 
-    // Excerpt: About Text, else the body's summary or text, as plain text.
+    // Excerpt: the body's summary or opening text, as plain text. About
+    // Text comes last: on a news article it holds the closing "About LSU
+    // Libraries" boilerplate, the same for every post, not the story.
     $excerpt = '';
-    foreach ([['field_about_text', 'value'], ['body', 'summary'], ['body', 'value']] as [$field, $property]) {
+    foreach ([['body', 'summary'], ['body', 'value'], ['field_about_text', 'value']] as [$field, $property]) {
       if ($excerpt === '' && $node->hasField($field) && !$node->get($field)->isEmpty()) {
         $excerpt = _palefire_plain_excerpt((string) $node->get($field)->first()->{$property}, 180);
       }
