@@ -163,7 +163,7 @@ HTML, 'callout'),
     ['running', 'Catalog first', 'Catalog comes first in Research and Special Collections. In Special Collections it sits above the Special Collections Guides and Oral histories sections and the PDF Finding Aids list, set to Special Collections, until a source is chosen.'],
     ['running', 'Show more results', 'Long lists have a button that adds the next results under the current ones, and the pager stays for jumping ahead. A shared link, a reload or Back brings back every result shown, not only the last batch, and a Copy link button beside Go to page copies that link (Share on phones). Needs a check on production.'],
     ['running', 'Citations', 'Zotero reads the results from the page, and Export citations downloads them as a RIS file for EndNote, EndNote Fusion (formerly RefWorks) and Mendeley. Checked against Zotero’s own code on sample records. Needs a check on production with each program.'],
-    ['running', 'Choosing results', 'A checkbox on each result that can be cited, with a bar to export, print or clear the ones selected, kept from search to search in the same tab. Needs a check on production.'],
+    ['running', 'Choosing results', 'Add to list on each result that can be cited, with a bar to export, print or clear the list. It carries from search to search in the same tab, and can be kept on the reader’s own device for 30 days. Needs a check on production.'],
     ['running', 'Results bar', 'The count and the words searched stay in view while scrolling, under the page bar.'],
     ['running', 'Your own source order', 'Source options can be dragged or moved up with a button, and the sections follow. Each browser keeps its own order, with a Reset order button.'],
     ['running', 'Databases from the A–Z list', 'Databases searches the A–Z Databases list, subjects included (nutrition: 18 databases, where the website’s copy found 2), with the website’s copy as a stand-in if the list doesn’t answer. Its full list and Research Guides’ are on this page, filtered to that source. Needs a check on production.'],
@@ -549,11 +549,13 @@ HTML),
 HTML),
   $text('Wed Dec 16: Choose results to export or print', <<<'HTML'
 <ul>
-<li>Each result that can be cited has a checkbox. Once one is ticked, a bar at the foot of the window says how many are selected, with Export, Print and Clear. With none ticked, Export citations takes every result shown, as before.</li>
-<li>The selection carries from one search to the next in the same tab, and the count opens a list where any can be removed. It is gone when the tab closes, since library computers are shared, and nothing is sent or saved anywhere else.</li>
-<li>Print gives a plain list of the selected records: what each is, its author, source, date and link, and everything in its Show location drawer, opened or not: each library and shelf, each box with its contents and status, what LSU has, and About this item, with the time it was checked. The browser can save it as a PDF.</li>
-<li>The checkbox first hung in the margin as a small empty box, which looked like a form on a page with none. It is now the word Select with the same thin plus as Show location, at the end of the line that says Book or Finding aid. Once chosen it says Selected, with a tick.</li>
+<li>Each result that can be cited has Add to list. With anything on the list, a bar at the foot of the window says how many, with Export citations (.ris), Print and Clear. With an empty list, the Export citations card takes every result shown, as before.</li>
+<li>The list carries from one search to the next in the same tab, and the count opens it so any result can be removed. It is gone when the tab closes, since library computers are shared, and nothing is sent to the Libraries.</li>
+<li>Keep this list on this device, under the list and off until ticked, holds it in that browser for 30 days after its last change. It does not follow the reader to another device. Clear removes it.</li>
+<li>Print gives a plain list of those records: what each is, its author, source, date and link, and everything in its Show location drawer, opened or not: each library and shelf, each box with its contents and status, what LSU has, and About this item, with the time it was checked. The browser can save it as a PDF.</li>
+<li>The checkbox first hung in the margin as a small empty box, which looked like a form on a page with none. It then became Select with a plus, but a plus on this page opens something, as in Show location. It is now a bookmark and Add to list, at the end of the line that says Book or Finding aid. Once added, the bookmark fills in and it says On your list.</li>
 <li>Left out on purpose: emailing results and saving lists to an account, which would mean keeping personal details.</li>
+<li>The search box no longer gets a full gold frame when it is active. The line that appears along its foot when pointed at stays, with a soft glow rising from it. The Search button is in the same typewriter capitals as the menu at the box’s other end.</li>
 </ul>
 HTML),
 ]);

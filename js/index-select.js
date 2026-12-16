@@ -3,14 +3,17 @@
  * Choosing results on Combined Search (/v2/search), to export or print.
  *
  * - Each result that can be cited (index-search.js's COinS spans) gets a
- *   checkbox, dressed as Select with the row buttons' plus. With any chosen, a bar at the foot of the window says how many,
- *   with Export (a RIS file), Print and Clear. With none, Export citations
- *   takes every result shown, as before.
- * - The choice is kept for this tab (sessionStorage), so it carries from one
+ *   checkbox, dressed as Add to list and a bookmark. With any on the list, a
+ *   bar at the foot of the window says how many, with Export citations (a RIS
+ *   file), Print and Clear. With none, the Export citations card takes every
+ *   result shown.
+ * - The list is kept for this tab (sessionStorage), so it carries from one
  *   search to the next and is gone when the tab closes: many visitors share a
  *   library computer. Nothing is sent anywhere.
- * - The count opens the list of what's chosen, each with Remove, since some
- *   may be from an earlier search.
+ * - The count opens the list, each with Remove, since some may be from an
+ *   earlier search. Under them, Keep this list on this device, off until
+ *   ticked: it then stays in this browser (localStorage) for 30 days from its
+ *   last change. Clear ends that too.
  * - Print makes a plain list of the chosen records, not the page: what each
  *   is, and what its drawer holds, open or not (every copy and its shelf,
  *   box contents, status, About this item), with when that was checked. A
@@ -21,19 +24,77 @@
  */
 ((Drupal, once) => {
   const KEY = 'pf-index-chosen';
+  const KEPT = 'pf-index-list';
+  const DAYS = 30;
 
   // Chosen records by key: { cite, where, drawer, seen }. drawer: drawerOf().
   // seen: when where and the drawer were read.
   let chosen = new Map();
+  // When a list kept on this device runs out; 0 when it's only this tab's.
+  let until = 0;
   try {
     chosen = new Map(JSON.parse(window.sessionStorage.getItem(KEY)) || []);
   }
   catch (error) {
     // Storage blocked or unreadable: kept for this page only.
   }
-  const keep = () => {
+
+  // The kept list, from storage's words: { until, items }, or null when there
+  // is none, it can't be read or its time is up.
+  const keptFrom = (words) => {
     try {
-      if (chosen.size) {
+      const kept = JSON.parse(words);
+      return kept && kept.until > Date.now() && Array.isArray(kept.items) ? kept : null;
+    }
+    catch (error) {
+      return null;
+    }
+  };
+  try {
+    const kept = keptFrom(window.localStorage.getItem(KEPT));
+    if (kept) {
+      // With anything this tab already had.
+      chosen = new Map([...kept.items, ...chosen]);
+      ({ until } = kept);
+    }
+    else {
+      window.localStorage.removeItem(KEPT);
+    }
+  }
+  catch (error) {
+    // As above.
+  }
+
+  // changed: the visitor changed the list, so its 30 days start again.
+  const keep = (changed = false) => {
+    if (until) {
+      try {
+        if (chosen.size) {
+          until = changed ? Date.now() + DAYS * 864e5 : until;
+          window.localStorage.setItem(KEPT, JSON.stringify({ until, items: [...chosen] }));
+        }
+        else {
+          // Emptied first: another tab's list empties with it, where one only
+          // removed stays in that tab.
+          until = 0;
+          window.localStorage.setItem(KEPT, JSON.stringify({ until: Date.now() + 6e4, items: [] }));
+          window.localStorage.removeItem(KEPT);
+        }
+      }
+      catch (error) {
+        // Full or blocked: kept for the tab, below, and no older copy here.
+        until = 0;
+        try {
+          window.localStorage.removeItem(KEPT);
+        }
+        catch (blocked) {
+          // Nothing was kept.
+        }
+      }
+    }
+    // One copy only: a tab's own would bring back what another tab removed.
+    try {
+      if (chosen.size && !until) {
         window.sessionStorage.setItem(KEY, JSON.stringify([...chosen]));
       }
       else {
@@ -143,21 +204,57 @@
   const makeBar = (root) => {
     const bar = make('div', 'pf-index-chosen');
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', Drupal.t('Selected results'));
+    bar.setAttribute('aria-label', Drupal.t('Your list'));
     bar.hidden = true;
 
+    const panel = make('div', 'pf-index-chosen__panel');
+    panel.id = 'pf-index-chosen-list';
+    panel.hidden = true;
     const list = make('ul', 'pf-index-chosen__list');
-    list.id = 'pf-index-chosen-list';
     list.setAttribute('role', 'list');
-    list.hidden = true;
+    panel.append(list);
+
+    const keeping = make('label', 'pf-index-chosen__keep');
+    const keeper = make('input');
+    keeper.type = 'checkbox';
+    keeper.setAttribute('aria-describedby', 'pf-index-chosen-keep');
+    const about = make('span', 'pf-index-chosen__keep-about', Drupal.t('For @count days. Leave this off on a library or shared computer.', { '@count': DAYS }));
+    about.id = 'pf-index-chosen-keep';
+    const says = make('span');
+    says.append(make('span', 'pf-index-chosen__keep-name', Drupal.t('Keep this list on this device')));
+    keeping.append(keeper, says);
+    // Beside the label, not in it, so it's read once, as a description.
+    const keepRow = make('div', 'pf-index-chosen__keep-row');
+    keepRow.append(keeping, about);
+    panel.append(keepRow);
+    keeper.addEventListener('change', () => {
+      if (keeper.checked) {
+        until = Date.now();
+        keep(true);
+        Drupal.announce(until ? Drupal.t('List kept on this device') : Drupal.t('This browser can’t keep the list'));
+      }
+      else {
+        until = 0;
+        try {
+          window.localStorage.removeItem(KEPT);
+        }
+        catch (error) {
+          // Nothing was kept.
+        }
+        keep();
+        Drupal.announce(Drupal.t('List kept until this tab closes'));
+      }
+      show();
+    });
 
     const line = make('div', 'pf-index-chosen__line');
     const count = make('button', 'pf-index-chosen__count');
     count.type = 'button';
     count.setAttribute('aria-expanded', 'false');
-    count.setAttribute('aria-controls', list.id);
+    count.setAttribute('aria-controls', panel.id);
     const number = make('span');
-    count.append(number);
+    // Fewer words on a phone, here and on Export.
+    count.append(number, make('span', 'pf-index-chosen__long', Drupal.t('on your list')), make('span', 'pf-index-chosen__short', Drupal.t('in list')));
     count.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg>');
 
     const action = (text, className, run) => {
@@ -168,35 +265,37 @@
     };
     const open = (state) => {
       count.setAttribute('aria-expanded', String(state));
-      list.hidden = !state;
+      panel.hidden = !state;
     };
-    count.addEventListener('click', () => open(list.hidden));
+    count.addEventListener('click', () => open(panel.hidden));
     bar.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !list.hidden) {
+      if (event.key === 'Escape' && !panel.hidden) {
         open(false);
         count.focus();
       }
     });
 
-    line.append(count, action(Drupal.t('Export'), 'pf-index-chosen__export', () => {
-      Drupal.palefireCites.save(cites(), 'selected');
-    }));
+    const save = action('', 'pf-index-chosen__export', () => {
+      Drupal.palefireCites.save(cites(), 'list');
+    });
+    save.append(make('span', 'pf-index-chosen__long', Drupal.t('Export citations (.ris)')), make('span', 'pf-index-chosen__short', Drupal.t('Export .ris')));
+    line.append(count, save);
     if (typeof window.print === 'function') {
       line.append(action(Drupal.t('Print'), 'pf-index-chosen__print', print));
     }
     line.append(action(Drupal.t('Clear'), 'pf-index-chosen__clear', () => {
       chosen.clear();
       open(false);
-      keep();
+      keep(true);
       show();
       Drupal.palefireCites.changed();
       // The bar is gone, and focus with it: to the results.
       root.querySelector('[data-pf-index-main]')?.focus({ preventScroll: true });
-      Drupal.announce(Drupal.t('Selection cleared'));
+      Drupal.announce(Drupal.t('List cleared'));
     }));
-    bar.append(list, line);
+    bar.append(panel, line);
     root.append(bar);
-    const parts = { bar, list, number, open };
+    const parts = { bar, list, number, open, keeper };
     bars.set(root, parts);
     return parts;
   };
@@ -219,7 +318,7 @@
       remove.addEventListener('click', () => {
         const at = [...list.children].indexOf(item);
         chosen.delete(key);
-        keep();
+        keep(true);
         show();
         Drupal.palefireCites.changed();
         // Focus to the next Remove, or the last, or the count.
@@ -231,7 +330,7 @@
           open(false);
           document.querySelector('[data-pf-index-main]')?.focus({ preventScroll: true });
         }
-        Drupal.announce(Drupal.formatPlural(chosen.size, '1 result selected', '@count results selected'));
+        Drupal.announce(Drupal.formatPlural(chosen.size, '1 result on your list', '@count results on your list'));
       });
       item.append(make('span', 'pf-index-chosen__title', title), remove);
       return item;
@@ -257,7 +356,8 @@
     }
     const parts = bars.get(root) || makeBar(root);
     parts.bar.hidden = !chosen.size;
-    parts.number.textContent = Drupal.t('@count selected', { '@count': chosen.size });
+    parts.number.textContent = chosen.size;
+    parts.keeper.checked = until > 0;
     fillList(parts);
   };
 
@@ -267,12 +367,13 @@
     input.type = 'checkbox';
     input.setAttribute('data-pf-index-choose', '');
     const name = read(row.querySelector(Drupal.palefireCites.selector).title).title;
-    // Select, or Selected once it is: the one that shows is the one read out,
-    // with the title after it.
+    // Add to list, or On your list once it is: the one that shows is the one
+    // read out, with the title after it.
     const says = make('span', 'pf-index-row__choose-words');
-    says.append(make('span', 'pf-index-row__choose-off', Drupal.t('Select')), make('span', 'pf-index-row__choose-on', Drupal.t('Selected')));
-    label.append(input, says, make('span', 'visually-hidden', ` ${name}`));
-    label.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="pf-index-row__choose-off" d="M12 5v14M5 12h14"/><path class="pf-index-row__choose-on" d="m5 12.5 4.5 4.5L19 7.5"/></svg>');
+    says.append(make('span', 'pf-index-row__choose-off', Drupal.t('Add to list')), make('span', 'pf-index-row__choose-on', Drupal.t('On your list')));
+    label.append(input);
+    label.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h10v16l-5-4-5 4z"/></svg>');
+    label.append(says, make('span', 'visually-hidden', ` ${name}`));
     input.addEventListener('change', () => {
       // Read now: the holdings may have added to it since.
       const { title: cite } = row.querySelector(Drupal.palefireCites.selector);
@@ -282,10 +383,10 @@
       else {
         chosen.delete(keyOf(cite));
       }
-      keep();
+      keep(true);
       show();
       Drupal.palefireCites.changed();
-      Drupal.announce(Drupal.formatPlural(chosen.size, '1 result selected', '@count results selected'));
+      Drupal.announce(Drupal.formatPlural(chosen.size, '1 result on your list', '@count results on your list'));
     });
     row.querySelector('.pf-index-row__text')?.prepend(label);
   };
@@ -446,7 +547,7 @@
     const page = make('section', 'pf-index-print');
     page.append(
       make('p', 'pf-index-print__from', Drupal.t('LSU Libraries')),
-      make('h1', '', Drupal.t('Selected records')),
+      make('h1', '', Drupal.t('Your list')),
       make('p', 'pf-index-print__when', `${Drupal.formatPlural(chosen.size, '1 record', '@count records')}, ${moment(Date.now())}`),
     );
     const list = make('ol');
@@ -457,7 +558,7 @@
 
     // The title names the file when it's saved as a PDF.
     const title = document.title;
-    document.title = Drupal.t('LSU Libraries selected records');
+    document.title = Drupal.t('LSU Libraries list');
     window.addEventListener('afterprint', () => {
       document.title = title;
       // A moment later: some phones say it's over before they've read the page.
@@ -476,6 +577,38 @@
     attach() {
       once('pf-index-select', 'html').forEach(() => {
         document.addEventListener('pf-index-cites', refresh);
+        // The kept list as another tab left it. Emptied, it was cleared there;
+        // gone, it was turned off there, and this tab keeps what it has.
+        const follow = (words) => {
+          const kept = keptFrom(words);
+          if (!until && !kept?.items.length) {
+            return;
+          }
+          if (kept) {
+            // A tab with a list of its own adds it.
+            chosen = new Map([...kept.items, ...(until ? [] : chosen)]);
+          }
+          until = kept?.items.length ? kept.until : 0;
+          keep();
+          show();
+          Drupal.palefireCites.changed();
+        };
+        window.addEventListener('storage', ({ key, newValue }) => {
+          if (key === KEPT) {
+            follow(newValue);
+          }
+        });
+        // A page brought back whole by the Back button heard none of that.
+        window.addEventListener('pageshow', ({ persisted }) => {
+          if (persisted) {
+            try {
+              follow(window.localStorage.getItem(KEPT));
+            }
+            catch (error) {
+              // Storage blocked: nothing to follow.
+            }
+          }
+        });
       });
     },
     detach(context, settings, trigger) {

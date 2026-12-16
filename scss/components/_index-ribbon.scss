@@ -59,7 +59,7 @@
 // smeared the strands away). The blur is what keeps words readable: a bare
 // strand can be as bright as the type, so no less than 10px. The placeholder
 // is brighter here, to keep 5:1 over the brightest ripple (its usual gray
-// fell to 3.5:1).
+// fell to 3.5:1). Focused, 55%, since the glow adds light behind the words.
 // Only from 48rem, where the ribbon is strong behind the field (on a phone
 // it's faint there, and a blur over a moving canvas costs most on slow
 // phones), only once the ribbon is shown, and only where the blur works:
@@ -68,7 +68,7 @@
 @media (min-width: 48rem) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .pf-index__head:has(> .pf-index-ribbon.is-shown) .pf-index__field {
-      background: color-mix(in srgb, color-mix(in srgb, var(--pf-index-fg) 4%, var(--pf-g-surface, var(--bs-body-bg))) 30%, transparent);
+      background: color-mix(in srgb, color-mix(in srgb, var(--pf-index-fg) var(--pf-index-field-tint), var(--pf-g-surface, var(--bs-body-bg))) var(--pf-index-field-glass), transparent);
       -webkit-backdrop-filter: blur(10px) saturate(1.2);
       backdrop-filter: blur(10px) saturate(1.2);
     }
@@ -82,7 +82,7 @@
 
 @include pf-solid-chrome {
   .pf-index__head:has(> .pf-index-ribbon.is-shown) .pf-index__field {
-    background: color-mix(in srgb, var(--pf-index-fg) 4%, var(--pf-g-surface, var(--bs-body-bg)));
+    background: color-mix(in srgb, var(--pf-index-fg) var(--pf-index-field-tint), var(--pf-g-surface, var(--bs-body-bg)));
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

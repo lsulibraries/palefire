@@ -362,7 +362,8 @@
 // on the page), runs under the scope button too: drawn by the field, not by
 // its input, which now starts after the button. It ends at the Search
 // button, which lies over it (a hero's: hovered, that button turns white, and
-// the line ran across it). Focused, it folds into the gold frame as before.
+// the line ran across it). Focused, it folds into the hero field's gold
+// frame; Combined Search has no frame and keeps it (_index-scope.scss).
 :is(.pf-landing__field, .pf-index__field):has(> .pf-scope) {
   position: relative;
 

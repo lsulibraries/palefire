@@ -235,23 +235,56 @@ $pf-index-bar-shadow:
 // The search as on the Special Collections page: a square field on the surface
 // color, and one filled button with its icon at the far end.
 // At rest the page's hairline, as every other line here, over a faint tint of
-// the text color; on hover only the gold line along its foot (below), and the
-// highlight on focus. The Search button beside it marks the field at rest.
+// the text color; on hover only the gold line along its foot (below). Focused, that
+// line stays, with a glow rising from it and the fill a shade stronger. The
+// hairline doesn't change: a full gold frame was too heavy beside the solid
+// button. The Search button beside it marks the field at rest.
 .pf-index__field {
+  // How much text color is in the fill, and how much fill is in the glass over
+  // the ribbon (components/_index-ribbon.scss).
+  --pf-index-field-tint: 4%;
+  --pf-index-field-glass: 30%;
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: stretch;
   min-height: 4rem;
   border: 1px solid var(--pf-index-line);
-  background: color-mix(in srgb, var(--pf-index-fg) 4%, var(--pf-g-surface, var(--bs-body-bg)));
+  background: color-mix(in srgb, var(--pf-index-fg) var(--pf-index-field-tint), var(--pf-g-surface, var(--bs-body-bg)));
 
   @include pf-index-motion {
-    transition: border-color $pf-hover-out ease, box-shadow $pf-hover-out ease;
+    transition: background-color $pf-hover-out ease;
+  }
+
+  // The glow, under everything in the field.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, color-mix(in srgb, var(--pf-index-highlight) 20%, transparent), transparent 75%);
+    opacity: 0;
+    pointer-events: none;
+
+    @include pf-index-motion {
+      transition: opacity .45s ease;
+    }
   }
 
   &:focus-within {
-    border-color: var(--pf-index-highlight);
-    box-shadow: 0 0 0 1px var(--pf-index-highlight);
+    // More fill behind the words, to make up for the glow's light.
+    --pf-index-field-tint: 8%;
+    --pf-index-field-glass: 55%;
     transition-duration: $pf-hover-in;
+
+    &::before {
+      opacity: 1;
+    }
+
+    // Forced colors drop the line and the glow.
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+    }
   }
 }
 
@@ -350,9 +383,8 @@ $pf-index-bar-shadow:
   background-size: 100% 2px;
 }
 
-// Focused, the gold frame takes over and the line folds into the foot.
 .pf-index__field:focus-within .pf-index__input {
-  background-size: 100% 0;
+  background-size: 100% 2px;
 }
 
 // While results are on their way the line holds still at full width. The
@@ -404,8 +436,14 @@ $pf-index-bar-shadow:
   border: 0;
   background: var(--pf-index-accent);
   color: var(--pf-g-on-accent, #000);
-  font-size: .9375rem;
-  font-weight: $pf-button-weight;
+  // The scope menu's lettering (_scope-menu.scss), at the field's other end.
+  // The indent evens out the space after the last letter.
+  font-family: var(--pf-toc-font, "Consolas", "Monaco", monospace);
+  font-size: var(--pf-mono-label, .75rem);
+  font-weight: $font-weight-bold;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  text-transform: uppercase;
   transition: color $pf-hover-out ease;
 
   svg {
@@ -2935,8 +2973,8 @@ html.pf-index-docked {
 }
 
 // Choosing a result to export or print (index-select.js), on each that can be
-// cited: Select and the row buttons' thin plus, at the end of the type's line.
-// Chosen, it's Selected and a tick in the headings' color. A real checkbox,
+// cited: a bookmark and Add to list, at the end of the type's line. Chosen, the
+// bookmark fills in the headings' color beside On your list. A real checkbox,
 // out of sight, does the work. The line keeps clear of it from the start, so
 // nothing moves when the script adds it.
 .pf-index-row__text:has(.Z3988) {
@@ -2944,7 +2982,7 @@ html.pf-index-docked {
 
   > .pf-index-row__tags,
   &:not(:has(> .pf-index-row__tags)) > .pf-index-row__title {
-    padding-inline-end: 6.25rem;
+    padding-inline-end: 6.125rem;
   }
 }
 
@@ -2982,21 +3020,15 @@ html.pf-index-docked {
   }
 
   path {
-    transform-origin: center;
+    fill-opacity: 0;
 
     @include pf-index-motion {
-      transition: opacity .2s ease, transform .25s var(--pf-index-ease);
+      transition: fill-opacity .2s ease;
     }
   }
 
   .pf-index-row__choose-on {
-    visibility: hidden;
-  }
-
-  path.pf-index-row__choose-on {
-    visibility: visible;
-    opacity: 0;
-    transform: scale(.6);
+    display: none;
   }
 
   &:hover {
@@ -3012,35 +3044,21 @@ html.pf-index-docked {
     }
 
     .pf-index-row__choose-off {
-      visibility: hidden;
+      display: none;
     }
 
-    path.pf-index-row__choose-off {
-      visibility: visible;
-      opacity: 0;
-      transform: rotate(90deg);
+    path {
+      fill-opacity: 1;
     }
 
     .pf-index-row__choose-on {
-      visibility: visible;
-      opacity: 1;
-      transform: none;
+      display: inline;
     }
   }
 
   &:has(:focus-visible) {
     outline: 2px solid var(--pf-index-highlight);
     outline-offset: -4px;
-  }
-}
-
-// Both words in one cell, so the longer one's width is kept.
-.pf-index-row__choose-words {
-  display: grid;
-  text-align: end;
-
-  > span {
-    grid-area: 1 / 1;
   }
 }
 
@@ -5093,7 +5111,7 @@ html.pf-index-docked {
 }
 
 .pf-index-chosen__line,
-.pf-index-chosen__list {
+.pf-index-chosen__panel {
   width: min(100%, 64rem);
   margin: 0 auto;
   padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
@@ -5115,6 +5133,7 @@ html.pf-index-docked {
   color: inherit;
   font: inherit;
   font-size: .9375rem;
+  white-space: nowrap;
   cursor: pointer;
 
   &:focus-visible {
@@ -5157,7 +5176,7 @@ html.pf-index-docked {
 }
 
 .pf-index .pf-index-chosen .pf-index-chosen__export {
-  padding-inline: 1.125rem;
+  padding-inline: clamp(.625rem, 3vw, 1.125rem);
   background: var(--pf-index-accent);
   color: var(--pf-g-on-accent, #000);
   font-weight: 500;
@@ -5172,17 +5191,58 @@ html.pf-index-docked {
   }
 }
 
+.pf-index-chosen__panel[hidden],
+.pf-index-chosen__short {
+  display: none;
+}
+
+@media (max-width: 35.99rem) {
+  .pf-index-chosen__long {
+    display: none;
+  }
+
+  .pf-index-chosen__short {
+    display: inline;
+  }
+}
+
+// Keep this list on this device: the filters' own checkbox, under the list and
+// always in view, with what it means under its name.
+.pf-index-chosen__keep-row {
+  padding-block: .25rem .75rem;
+  border-bottom: 1px solid var(--pf-index-line);
+}
+
+.pf-index-chosen__keep {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  font-size: .9375rem;
+  cursor: pointer;
+
+  input {
+    @include pf-index-check;
+  }
+}
+
+.pf-index-chosen__keep-about {
+  display: block;
+  margin-top: -.5rem;
+  padding-inline-start: 1.75rem;
+  color: var(--pf-index-muted);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
 .pf-index-chosen__list {
-  max-height: min(22rem, 50vh);
-  padding-top: .5rem;
+  max-height: min(22rem, 40vh);
+  margin: 0;
+  padding: .5rem 0 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   list-style: none;
-
-  &[hidden] {
-    display: none;
-  }
 
   li {
     display: flex;

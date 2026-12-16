@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-16:** Nine letters in the Natchez exhibition have the Transcription view: line maps for 15 pages in `transcripts/manuscripts/`, in the published words. `_palefire_manuscript_lines()` takes any scan with a map, not only names starting `manuscript-`. The sheet’s key lists only the marks its page has, and a written line the published text leaves out reads “[not transcribed]”. The other nine letters are published as excerpts and wait for a full transcription; those and the readings to check are in `docs/manuscript-transcriptions.md`.
+
 - **2026-12-16:** A manuscript’s typed transcription has a map of the page beside it: the scan small, the lines in view lit, the chosen one marked. A click or a drag on it goes there. On a narrow stage it sits beside the handwriting strip. `js/manuscript.js` (`pageMap()`), from the line maps already there. The strip’s layout follows the stage’s width (container query), so its handwriting stays large at 1024px. A catalog link in the viewer’s label has one arrow, not two.
 
 - **2026-12-16:** The object view’s Full transcription has no box and lines up with the text above it: the starter kit’s `details` border and label padding showed through. Below lg an open transcription sheet has the whole screen down to the arrows, and the text under it, cut to a sliver before, returns with the page. Every entry opens at the top of its text (`js/viewer.js`: the panel kept the last entry’s scroll), and a catalog link in the label says “(opens in a new tab)” once.

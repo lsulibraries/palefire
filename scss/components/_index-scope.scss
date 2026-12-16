@@ -175,6 +175,12 @@
   background: color-mix(in srgb, var(--pf-index-accent) var(--pf-index-line-tone), transparent);
 }
 
+// Focused, it stays, in the highlight, where a hero's folds into its frame.
+.pf-index .pf-index__field:has(> .pf-scope):focus-within::after {
+  background: color-mix(in srgb, var(--pf-index-highlight) var(--pf-index-line-tone), transparent);
+  transform: none;
+}
+
 .pf-index:is(.is-searching, :has(.pf-index-section__late.is-searching)) .pf-index__field:has(> .pf-scope)::after {
   transform: none;
 }

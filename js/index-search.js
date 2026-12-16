@@ -196,7 +196,7 @@
         open.hidden = !count && !chosen;
       }
       if (save && chosen) {
-        save.textContent = Drupal.formatPlural(chosen, 'Download 1 selected citation', 'Download @count selected citations');
+        save.textContent = Drupal.formatPlural(chosen, 'Download the 1 citation on your list', 'Download the @count citations on your list');
       }
       else if (save && count) {
         save.textContent = Drupal.formatPlural(count, 'Download 1 citation', 'Download @count citations');
@@ -304,7 +304,7 @@
       return;
     }
     const chosen = Drupal.palefireChosen?.() || [];
-    saveCites(chosen.length ? chosen : citesIn(button.closest('[data-pf-index]')), chosen.length ? 'selected' : '');
+    saveCites(chosen.length ? chosen : citesIn(button.closest('[data-pf-index]')), chosen.length ? 'list' : '');
   };
 
   // For index-select.js.

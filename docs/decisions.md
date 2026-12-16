@@ -42,11 +42,21 @@ it) when it is reversed, and say what replaced it.
 - **2026-12-16: chosen results are kept for the tab, not the visitor.**
   They carry from search to search so a list can be built from several, in
   `sessionStorage`, so they're gone when the tab closes: library computers
-  are shared. No accounts, saved lists or emailing, which would hold
-  personal data. Nothing chosen means every result shown, as before. The
-  control is a checkbox dressed as Select and a plus, at the end of the
-  type's line. A hollow box in the margin shipped first and looked like a
-  form stuck on the page.
+  are shared. A visitor can choose to keep the list on their device: 30 days
+  in that browser, off by default, with a warning about shared computers
+  beside it. No accounts or emailing, which would hold personal data here.
+  Nothing chosen means every result shown, as before.
+- **2026-12-16: the control says Add to list, with a bookmark.** A hollow box
+  in the margin shipped first and looked like a form stuck on the page, then
+  Select and a plus, but a plus here opens something (Show location) and
+  Select didn't say what for. From three mockups: a second solid button
+  beside Show location was too much on every row, and a Select results mode
+  would be missed.
+- **2026-12-16: the active Combined Search field is a line with a glow**, not
+  a gold frame, which was heavy joined to the solid button. The line is the
+  one hover already draws, and the hairline doesn't change. Over the ribbon
+  its fill goes from 30% to 55%, to make up for the glow's light. Forced
+  colors get an outline, since they drop both.
 
 - **2026-12-16: a printed record has its whole drawer**, with folded values
   open, since nothing opens on paper. Contents have a column of their own,

@@ -2585,7 +2585,9 @@ HTML),
   $text('Wed Dec 16: Save search results to Zotero and other citation tools', <<<'HTML'
 <ul>
 <li>[feature] Combined Search results can go straight into citation software. Zotero’s browser button lists the results to save, and Export citations downloads them as a file for EndNote, EndNote Fusion (formerly RefWorks) or Mendeley. Finding aids and oral histories are included.</li>
-<li>[feature] Tick the results you want to export or print only those. The selection carries from one search to the next, and the printed list has each record’s copies, shelves, boxes and details.</li>
+<li>[feature] Add to list, on each result, builds a list to export or print. It carries from one search to the next, and the printed list has each record’s copies, shelves, boxes and details.</li>
+<li>[feature] The list can be kept on the reader’s own device for 30 days. This is off unless ticked, so nothing is left behind on a library computer.</li>
+<li>[design] The active search box on Combined Search has a gold line along its foot with a soft glow above it, in place of a full gold frame, and its Search button matches the lettering of the menu beside it.</li>
 <li>[design] The Export citations card shows each program’s logo, in a light or dark version to match the page.</li>
 </ul>
 HTML),
