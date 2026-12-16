@@ -39,6 +39,16 @@ it) when it is reversed, and say what replaced it.
 
 ## Naming and search
 
+- **2026-12-16: citations are COinS, and the programs are named in type.**
+  Page-level `citation_*` tags describe one work, not a list, and unAPI has
+  Zotero fetch every record one at a time before it shows its list. COinS
+  needs no request, and Dublin Core with Zotero's type names covers
+  manuscripts and interviews. The RIS file is built in the browser from the
+  same data. Zotero, EndNote, Mendeley and RefWorks are set in type on the
+  Export citations card, not as logos: those are trademarks, the repo is
+  public, and four brands' colors would compete with the page. The card opens
+  on a click, not on hover, so it works by touch and keyboard.
+
 - **2026-12-14: with words searched, they are Combined Search's title**, with
   "Combined Search" in the kicker and the total and scope on a line under it
   (option D of docs/mockups/search-title-query.html). Chosen over keeping the

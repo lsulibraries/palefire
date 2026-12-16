@@ -154,10 +154,13 @@
     // card (#pf-index-tips) stays where it is: it opens from its button
     // wherever that is.
     const shelved = [bar.querySelector('.pf-index__feedback-open'), bar.querySelector('.pf-index__tips-open')].filter(Boolean);
+    // Export citations goes with them: first in the bar and last on the shelf,
+    // so the space it keeps while there's nothing to export is at an edge.
+    const cites = [bar.querySelector('.pf-index__export-open')].filter(Boolean);
     let shelf = null;
     const home = () => {
-      bar.prepend(...shelved);
-      bar.querySelector('.pf-index__modes')?.after(...shelved);
+      bar.prepend(...cites, ...shelved);
+      bar.querySelector('.pf-index__modes')?.after(...cites, ...shelved);
       root.classList.remove('has-shelf');
     };
     const place = () => {
@@ -171,7 +174,7 @@
         shelf.className = 'pf-index__shelf';
         rail.append(shelf);
       }
-      shelf.append(...shelved);
+      shelf.append(...shelved, ...cites);
       root.classList.add('has-shelf');
     };
     shelves.set(root, { home, place });

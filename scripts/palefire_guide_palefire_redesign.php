@@ -2582,6 +2582,11 @@ HTML),
 <li>[feature] Nine letters in the Natchez exhibition can be read as type beside the handwriting, as Audubon’s manuscripts can: the Farrar and Hunt letters, John T. McMurran’s of 1858 and Mary Anderson’s of 1844.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: Save search results to Zotero and other citation tools', <<<'HTML'
+<ul>
+<li>[feature] Combined Search results can go straight into citation software. Zotero’s browser button lists the results to save, and Export citations downloads them as a file for EndNote, Mendeley or RefWorks. Finding aids and oral histories are included.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

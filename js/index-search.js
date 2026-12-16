@@ -50,6 +50,10 @@
  * - A Catalog row's location panel ends with Copy link to this item (Share
  *   this item on a touch screen): this search, narrowed to the Catalog, with
  *   record= for that row, so whoever opens it lands on the item.
+ * - Each result that can be cited carries a COinS context object
+ *   (palefire_search's Citation.php) in an empty span. Zotero is told to look
+ *   again whenever results arrive, and Export citations (a card, its markup the
+ *   module's) saves the ones on the page as a RIS file for the rest.
  */
 (function (Drupal, drupalSettings, once) {
   'use strict';
@@ -147,6 +151,144 @@
     summary.hidden = false;
   };
 
+  // Citations. A span's title is a query string of pairs in order, with keys
+  // such as rft.au repeated, one for each author.
+  const CITE = 'span.Z3988[title]';
+  const citePairs = (text) => text.split('&').map((pair) => {
+    const at = pair.indexOf('=');
+    return [pair.slice(0, at), decodeURIComponent(pair.slice(at + 1))];
+  });
+
+  // What a record's cataloging adds to its row's citation: only what the row
+  // doesn't say. A person and an organization are both its author.
+  const addToCite = (place, more) => {
+    const span = more && place.closest('.pf-index-row')?.querySelector(CITE);
+    if (!span) {
+      return;
+    }
+    const kind = (pair) => pair.split('=')[0].replace('rft.aucorp', 'rft.au');
+    const has = new Set(span.title.split('&').map(kind));
+    const added = more.split('&').filter((pair) => !has.has(kind(pair)));
+    if (added.length) {
+      span.title = [span.title, ...added].join('&');
+      citesChanged();
+    }
+  };
+
+  // Every citation on the page, once each: a record can be in two sections.
+  const citesIn = (root) => [...new Set([...root.querySelectorAll(CITE)].map((span) => span.title))];
+
+  // Results came or went: Zotero looks at the page again (its own event), and
+  // Export citations shows while there are any. Once for a burst of sections.
+  const CITES_SETTLE_MS = 300;
+  let citesTimer;
+  const citesChanged = () => {
+    window.clearTimeout(citesTimer);
+    citesTimer = window.setTimeout(() => {
+      const root = document.querySelector('[data-pf-index]');
+      const open = root?.querySelector('[data-pf-index-export-open]');
+      const save = root?.querySelector('[data-pf-index-export]');
+      const count = root ? citesIn(root).length : 0;
+      if (open) {
+        open.hidden = !count;
+      }
+      if (save && count) {
+        save.textContent = Drupal.formatPlural(count, 'Download 1 citation', 'Download @count citations');
+      }
+      document.dispatchEvent(new Event('ZoteroItemUpdated', { bubbles: true, cancelable: true }));
+    }, CITES_SETTLE_MS);
+  };
+
+  const RIS_TYPES = {
+    article: 'JOUR',
+    book: 'BOOK',
+    bookitem: 'CHAP',
+    proceeding: 'CONF',
+    report: 'RPRT',
+    magazineArticle: 'MGZN',
+    newspaperArticle: 'NEWS',
+    manuscript: 'MANSCPT',
+    // RIS has no interview. Zotero and EndNote write one as this.
+    interview: 'PCOMM',
+    map: 'MAP',
+    artwork: 'ART',
+    audioRecording: 'SOUND',
+    videoRecording: 'VIDEO',
+  };
+
+  // RIS takes family names first: Joseph Fedele as Fedele, Joseph. Without a
+  // comma, the file would read the whole name as an organization's.
+  const familyFirst = (name) => (name.includes(',') ? name : name.replace(/^(.+?)\s+(\S+?)(?:\s+(Jr\.?|Sr\.?|I{2,3}|IV))?$/, (whole, given, family, suffix) => [family, given, suffix].filter(Boolean).join(', ')));
+
+  // One citation as a RIS record.
+  const toRis = (text) => {
+    const pairs = citePairs(text);
+    const all = (key) => pairs.filter(([name]) => name === key).map(([, value]) => value);
+    const one = (...keys) => keys.map((key) => all(key)[0]).find(Boolean) || '';
+    const thesis = one('rft_val_fmt').endsWith(':dissertation');
+    const type = thesis ? 'thesis' : one('rft.genre', 'rft.type');
+    const ids = all('rft_id');
+    const date = one('rft.date');
+    const [, year, month, day] = date.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/) || [];
+    const [start, end] = one('rft.pages').split('-');
+    // A journal, or what a chapter is in: book titles use rft.btitle too.
+    const container = type === 'bookitem' || type === 'proceeding' ? one('rft.btitle') : one('rft.jtitle', 'rft.source');
+    const series = one('rft.series');
+    const lines = [
+      ['TY', thesis ? 'THES' : RIS_TYPES[type] || 'GEN'],
+      ['TI', one('rft.atitle', 'rft.title', 'rft.btitle')],
+      ...all('rft.au').map((name) => ['AU', familyFirst(name)]),
+      // The closing comma keeps an organization whole in EndNote, and one
+      // inside its name would split it.
+      ...all('rft.aucorp').map((name) => ['AU', `${name.replace(/,/g, '')},`]),
+      ['T2', container || (type === 'book' ? series : '')],
+      ['PY', year || date],
+      ['DA', month ? [year, month, day || ''].join('/') : ''],
+      ['VL', one('rft.volume')],
+      ['IS', one('rft.issue')],
+      ['SP', start],
+      ['EP', end],
+      ['PB', one('rft.pub', 'rft.inst')],
+      ['CY', one('rft.place')],
+      ['ET', one('rft.edition')],
+      ['SN', one('rft.isbn', 'rft.issn')],
+      ['CN', one('pf.call')],
+      ['DO', (ids.find((id) => id.startsWith('info:doi/')) || '').slice(9)],
+      ['M3', type === 'interview' ? 'Oral history interview' : one('rft.degree')],
+      ...all('rft.contributor').map((name) => ['N1', `${type === 'interview' ? 'Interviewer' : 'Contributor'}: ${name}`]),
+      ['N1', series && type !== 'book' ? `Series: ${series}` : ''],
+      ['UR', ids.find((id) => /^https?:/i.test(id))],
+    ];
+    return [...lines.filter(([, value]) => value).map(([tag, value]) => `${tag}  - ${value.replace(/\s+/g, ' ')}`), 'ER  - ', ''].join('\r\n');
+  };
+
+  // Export citations' Download: every result on the page that can be cited,
+  // named for the search. Made here, so nothing more is asked of the server.
+  const exportCites = (event) => {
+    const button = event.target.closest('[data-pf-index-export]');
+    if (!button) {
+      return;
+    }
+    const root = button.closest('[data-pf-index]');
+    const cites = citesIn(root);
+    if (!cites.length) {
+      return;
+    }
+    const words = (new URLSearchParams(window.location.search).get('q') || '').normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([cites.map(toRis).join('\r\n')], { type: 'application/x-research-info-systems;charset=utf-8' }));
+    link.download = `${['lsu-libraries', words].filter(Boolean).join('-')}.ris`;
+    // Not a visit for Swup or the results' own click listeners.
+    link.setAttribute('data-no-swup', '');
+    link.hidden = true;
+    root.append(link);
+    link.click();
+    link.remove();
+    // After the browser has taken it.
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    Drupal.announce(Drupal.formatPlural(cites.length, '1 citation exported.', '@count citations exported.'));
+  };
+
   // One row's place filled from its part of an answer. false: nothing for it.
   const fillPlace = (place, found) => {
     if (!found) {
@@ -161,6 +303,7 @@
       meta.textContent = meta.textContent.slice(0, -first.length) + call;
     }
     fillSummary(place, found.dataset.pfIndexSummary);
+    addToCite(place, found.dataset.pfIndexCite);
     addItemLink(place);
     return true;
   };
@@ -283,6 +426,7 @@
       }
       holder.replaceChildren(template.content);
       holder.classList.add('is-loaded');
+      citesChanged();
       once('pf-index-holdings', '[data-pf-index-holdings-url]', holder).forEach((rows) => loadHoldings(rows, rows === holdingsRows ? pending : null));
     }
     catch (error) {
@@ -566,6 +710,7 @@
         });
       }
       rows.append(...arriving);
+      citesChanged();
       arriving.forEach((row) => once('pf-index-thumb', '.pf-index-row__thumb img', row).forEach(checkCover));
 
       through += 1;
@@ -2196,6 +2341,7 @@
         document.addEventListener('click', unclamp);
         document.addEventListener('toggle', offerClose, true);
         document.addEventListener('click', closeCopies);
+        document.addEventListener('click', exportCites);
         document.addEventListener('click', toggleAbout);
         // auxclick: a middle click opens the form in a new tab.
         document.addEventListener('click', sendFeedback);
@@ -2232,6 +2378,8 @@
       once('pf-index-more', '.pf-index-list__pager', context).forEach(setUpMore);
       once('pf-index-chips', '.pf-index__toolbar', context).forEach(placeChips);
       once('pf-index-series-about', '[data-pf-index-series-about]', context).forEach(clampSeries);
+      // A page of results, whether it opened here or was swapped in.
+      once('pf-index-cites', '[data-pf-index-main]', context).forEach(citesChanged);
     },
     detach(context, settings, trigger) {
       // Only the requests for what is going away. Signed in, BigPipe detaches
@@ -2240,6 +2388,10 @@
         // Leaving the Index (swup): the breadcrumb bar is the next page's.
         if (context === document || context.querySelector?.('.pf-index__toolbar')) {
           undock();
+        }
+        // The results are going: Zotero's button shouldn't still offer them.
+        if (context === document) {
+          citesChanged();
         }
         controllers.forEach((element, controller) => {
           if (context === document || context.contains(element)) {
