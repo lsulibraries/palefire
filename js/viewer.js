@@ -595,6 +595,9 @@
           ROOT.classList.add('pf-viewer-open');
           parts.dialog.showModal();
         }
+        // From the top: a closed dialog keeps its panel's scroll, and one
+        // set while it was closed (sync()) is lost.
+        parts.panel.scrollTop = 0;
         shown = true;
         enter(true, true);
         if (!keep) {

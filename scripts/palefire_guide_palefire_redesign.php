@@ -2565,6 +2565,13 @@ HTML),
 <li>[accessibility] The type can be enlarged, selected and read by a screen reader, which says which words were crossed out. The lines can be stepped through by keyboard.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: A cleaner transcription beside the manuscripts', <<<'HTML'
+<ul>
+<li>[design] In the picture viewer, a manuscript’s full transcription opens without a box around it, in line with the text above. On phones the typed page now has the whole screen.</li>
+<li>[fix] Each exhibition entry opens at the top of its text, even after the last one was scrolled.</li>
+<li>[accessibility] Links to the Louisiana Digital Library and other catalogs in the viewer tell screen readers once, not twice, that they open in a new tab.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

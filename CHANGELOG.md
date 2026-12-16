@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** A page opened at a section's #anchor (such as /v2/special#off-the-walls-online) lands on the section. The browser jumped as soon as the section was laid out, and the hero above it then changed height (about 330px on Special Collections), which left the page past the section or short of it. `Drupal.behaviors.palefireAnchorHold` (`js/palefire.js`) puts the section back under the header whenever the page stops scrolling or changes size, for up to 8 seconds, and stops at the reader's first wheel, touch, key or click. Sections only; an exhibition opens its own targets.
+
 - **2026-12-14:** The clearer glass of Combined Search's field is on the other search fields too: the heroes' on /v2/special and /v2/oralhistory over their film, from 44rem (30% of the fill, a 10px blur; phones keep the solid field, where the film is bare behind it), and the header's search window (30% and 10px, was 70% and 14px). Measured: under a frame of pure white the heroes' typed words keep 9:1 and the placeholder 5.3:1; in the window, with a ripple's lift counted, 7.9:1 and 6:1. Both placeholders are brighter over the glass (`_landing-features.scss`, `_ribbon.scss`).
 
 - **2026-12-14:** Ctrl+K reaches Oral History's hero search too, with its key hint. The key came with the typed examples, which only Special Collections has; `landing.html.twig` now sets `data-pf-search-key` on both heroes and `data-pf-examples` where there are examples.

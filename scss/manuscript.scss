@@ -255,10 +255,15 @@ $pf-ink-line: #7a6a4d; // 4:1 on the paper, for the chosen line's bar.
 }
 
 // Below lg the stage is the screen's upper part: while a sheet is read it
-// takes most of the screen, and the text under it the rest.
+// has the screen down to the arrows, and the text under it steps aside (a
+// sliver of it would be left) until the page is back.
 @media (max-width: 61.98rem) {
   .pf-viewer--exhibit.is-staged[open]:has(.pf-viewer__frame.is-read) {
-    grid-template-rows: auto 1px minmax(0, 80svh) minmax(0, 1fr) auto;
+    grid-template-rows: auto 1px minmax(0, 1fr) 0 auto;
+
+    > .pf-viewer__panel {
+      display: none;
+    }
   }
 }
 
@@ -289,17 +294,21 @@ $pf-ink-line: #7a6a4d; // 4:1 on the paper, for the chosen line's bar.
   }
 }
 
-// The full text beside the stage, folded.
+// The full text beside the stage, folded: no lines, its label and text
+// flush with the column as the exhibition text above is. The resets drop
+// the starter kit's details box (css/components/details.css: a border all
+// round, padding on the label).
 .pf-manuscript-fold {
-  margin-top: 1.5rem;
-  border-block: 1px solid $pf-hairline;
+  margin: 1.5rem 0 0;
+  border: 0;
 
   > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: 3rem;
+    min-height: 2.75rem;
+    padding: 0;
     font: var(--pf-mono-label)/1.5 var(--pf-viewer-mono);
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -335,7 +344,7 @@ $pf-ink-line: #7a6a4d; // 4:1 on the paper, for the chosen line's bar.
 
   .pf-transcription {
     margin-top: 0;
-    padding-top: .5rem;
+    padding-top: .25rem;
     border-top: 0;
   }
 
