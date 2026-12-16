@@ -137,9 +137,7 @@
     (window.requestIdleCallback || ((fn) => window.setTimeout(fn, 300)))(resolve, { timeout: 2000 });
   });
 
-  // Each page's Feedback and Search tips placement, for detach to put them
-  // back before the results are swapped out.
-  const shelves = new WeakMap();
+  // From here What's new has room on the links' row.
   const wide = window.matchMedia('(min-width: 62rem)');
 
   const setup = (root) => {
@@ -149,42 +147,16 @@
       return;
     }
 
-    // Feedback and Search tips: under the sources where the sources are in
-    // the page (from 62rem, with results), otherwise over the field. Their
-    // card (#pf-index-tips) stays where it is: it opens from its button
-    // wherever that is.
-    const shelved = [bar.querySelector('.pf-index__feedback-open'), bar.querySelector('.pf-index__tips-open')].filter(Boolean);
-    // Export citations goes with them: first in the bar and last on the shelf,
-    // so the space it keeps while there's nothing to export is at an edge.
-    const cites = [bar.querySelector('.pf-index__export-open')].filter(Boolean);
-    // What's new goes last, on a line of its own; its place otherwise is the
-    // page's end (search-changes.html.twig).
+    // Export citations, Feedback and Search tips stay in the bar, over the
+    // field. What's new joins them, last, where there's room; otherwise it's
+    // at the page's end (search-changes.html.twig).
     const newsHome = root.querySelector('[data-pf-index-news]');
-    const news = newsHome ? [...newsHome.children] : [];
-    let shelf = null;
-    const home = () => {
-      newsHome?.append(...news);
-      bar.prepend(...cites, ...shelved);
-      bar.querySelector('.pf-index__modes')?.after(...cites, ...shelved);
-      root.classList.remove('has-shelf');
-    };
-    const place = () => {
-      const rail = root.querySelector('[data-pf-index-main] [data-pf-index-filters]');
-      if (!shelved.length || !wide.matches || !rail) {
-        home();
-        return;
-      }
-      if (!shelf || !rail.contains(shelf)) {
-        shelf = document.createElement('div');
-        shelf.className = 'pf-index__shelf';
-        rail.append(shelf);
-      }
-      shelf.append(...shelved, ...cites, ...news);
-      root.classList.add('has-shelf');
-    };
-    shelves.set(root, { home, place });
-    wide.addEventListener('change', place);
-    place();
+    const news = newsHome?.querySelector('.pf-index__news-open');
+    if (news) {
+      const place = () => (wide.matches ? bar : newsHome).append(news);
+      wide.addEventListener('change', place);
+      place();
+    }
 
     // With words searched, they are the title ("green lantern"), "Combined
     // Search" moves to the kicker, and a line under it gives the total and
@@ -358,22 +330,6 @@
   Drupal.behaviors.palefireIndexScope = {
     attach(context) {
       once('pf-index-scope', '[data-pf-index]', context).forEach(setup);
-      // New results: Feedback and Search tips under their sources again.
-      document.querySelectorAll('[data-pf-index]').forEach((root) => {
-        if (root.contains(context)) {
-          shelves.get(root)?.place();
-        }
-      });
-    },
-    detach(context, settings, trigger) {
-      // Results about to be swapped out: theirs first, back over the field.
-      if (trigger === 'unload') {
-        document.querySelectorAll('[data-pf-index]').forEach((root) => {
-          if (root.contains(context) && context.querySelector?.('.pf-index__shelf')) {
-            shelves.get(root)?.home();
-          }
-        });
-      }
     },
   };
 })(Drupal, once);

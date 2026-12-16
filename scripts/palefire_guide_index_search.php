@@ -568,6 +568,8 @@ HTML),
 <li>The list’s name is now an option, Name this list, over Keep this list on this device. Its field shows only when the box is ticked, and unticking it takes the name off. The bar then says it too: 2 on your Louisiana history list.</li>
 <li>It says What’s new and not Last updated, which could be taken for when the Catalog was last updated.</li>
 <li>Later the same day: What’s new did nothing after a search with News and Notes results, and now opens every time. Its card, Search tips and Export citations are also as wide as they were designed to be; they had been narrow on the live site.</li>
+<li>Export citations, Feedback and Search tips are back over the search field when there are results, on the line with the total, so they stay in one place before and after a search. What’s new sits beside them on a computer, with a shorter date.</li>
+<li>The glow in the active search box is about half as strong, at rest and while typing.</li>
 </ul>
 HTML),
 ]);

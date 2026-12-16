@@ -104,7 +104,9 @@ it) when it is reversed, and say what replaced it.
   (option D of docs/mockups/search-title-query.html). Chosen over keeping the
   title and a large label over the results (the words three times) and over
   a sentence ("Results for ... in ...", which wraps on phones). Feedback and
-  Search tips sit under the sources from 62rem, not over the field.
+  Search tips sat under the sources from 62rem until 2026-12-16, when they
+  and Export citations went back over the field, on the total's line, so
+  they're in one place before and after a search.
 
 - **2026-12-14: the scope is a menu at the start of the search field**, not
   a row of tabs under it, on Combined Search and in the header's search

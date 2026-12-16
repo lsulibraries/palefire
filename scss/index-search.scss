@@ -296,7 +296,7 @@ $pf-index-bar-shadow:
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to top, color-mix(in srgb, var(--pf-index-highlight) 20%, transparent), transparent 75%);
+    background: linear-gradient(to top, color-mix(in srgb, var(--pf-index-highlight) 11%, transparent), transparent 75%);
     opacity: 0;
     pointer-events: none;
 
@@ -329,7 +329,7 @@ $pf-index-bar-shadow:
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(70% 130% at 35% 100%, color-mix(in srgb, var(--pf-index-highlight) 30%, transparent), transparent 75%);
+  background: radial-gradient(70% 130% at 35% 100%, color-mix(in srgb, var(--pf-index-highlight) 16%, transparent), transparent 75%);
   opacity: 0;
   pointer-events: none;
 }
@@ -890,14 +890,10 @@ $pf-index-bar-shadow:
   }
 }
 
-// Under the sources, its edge on its button's.
-.pf-index.has-shelf .pf-index__cites {
-  margin-inline: 0;
-}
-
 // What's new (search-changes.html.twig): the quietest line on the page, the
 // newest change's date after its name, opening a list by day.
 .pf-index .pf-index__news-open {
+  align-self: center;
   min-height: 2.75rem;
   margin-block: 0;
   color: var(--pf-index-muted);
@@ -913,12 +909,16 @@ $pf-index-bar-shadow:
   color: var(--pf-g-muted, var(--bs-secondary-color));
 }
 
-.pf-index__news-home:not(:empty) {
+.pf-index__news-home:has(> .pf-index__news-open) {
   margin-top: 2rem;
 }
 
-.pf-term__card.pf-index__news {
+// There its line is at the page's left edge, so it opens the other way.
+.pf-index__news-home:has(> .pf-index__news-open) + .pf-term__card.pf-index__news {
   position-area: block-end span-inline-end;
+}
+
+.pf-term__card.pf-index__news {
   width: min(36rem, calc(100vw - 2rem));
 
   time {

@@ -2591,6 +2591,7 @@ HTML),
 <li>[design] Files exported from Combined Search have the date and time in their names, so they no longer pile up as (1) and (2).</li>
 <li>[feature] Combined Search has a What’s new line with the date of its newest change. It opens a short list of the last 30 days of changes.</li>
 <li>[fix] Search tips and Export citations on Combined Search open at their full width, not squeezed into a narrow column, and What’s new opens on every search.</li>
+<li>[design] On Combined Search, Export citations, Feedback and Search tips are back above the search field when there are results, the same place as before a search, with What’s new beside them.</li>
 <li>[design] The active search box on Combined Search has a gold line along its foot with a soft glow above it, in place of a full gold frame, and its Search button matches the lettering of the menu beside it.</li>
 <li>[design] Typing in the Combined Search box stirs its glow like a candle flame, which settles in about a second. It stays still for anyone who asks for less motion.</li>
 <li>[design] The Export citations card shows each program’s logo, in a light or dark version to match the page.</li>

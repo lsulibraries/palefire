@@ -47,7 +47,8 @@
 }
 
 // The modes row's links stay, out of sight, for the menu to follow. What's
-// left of the row, Feedback and Search tips, moves above the field at its
+// left of the row, Export citations, Feedback, Search tips and, from 62rem,
+// What's new, moves above the field at its
 // right end, on the line just over it (the lede's, or with results the
 // title's), and the row's hairline goes: the results follow the field.
 .pf-index__bar.has-scope {
@@ -94,6 +95,24 @@
       grid-row: 2;
     }
   }
+
+  // With the words as the title, on the line under it, the total's, so a long
+  // title has the whole width.
+  .pf-index.is-titled .pf-index__head:has(> .pf-index__bar.has-scope) {
+    > .pf-index__title {
+      grid-column: 1 / -1;
+    }
+
+    > .pf-index__sum {
+      grid-column: 1;
+      grid-row: 3;
+      align-self: center;
+    }
+
+    > .pf-index__bar {
+      grid-row: 3;
+    }
+  }
 }
 
 // On a phone the button shows the short name ("Special"); the full one is
@@ -135,28 +154,6 @@
 
 .pf-index.is-titled .pf-index__echo {
   display: none;
-}
-
-// Feedback and Search tips under the sources (index-scope.js), from 62rem.
-.pf-index__shelf {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin-top: 1.5rem;
-
-  .pf-index & > .pf-index__about-open {
-    margin-inline-start: 0;
-  }
-
-  .pf-index & > .pf-index__news-open {
-    flex: 0 0 100%;
-    text-align: start;
-  }
-}
-
-// From there its card opens toward the results.
-.pf-index.has-shelf .pf-index__tips {
-  position-area: block-end span-inline-end;
 }
 
 // With the title saying the words and the total, the results bar's own row
