@@ -152,6 +152,45 @@
   font-size: 1rem;
 }
 
+// Search everything, after the total in a narrower scope. Padded to a taller
+// target than its line (WCAG 2.5.8) without moving it, and never broken from
+// its dot.
+.pf-index__wider {
+  white-space: nowrap;
+
+  // On a phone a line of its own, without the dot.
+  @media (max-width: 35.98rem) {
+    display: block;
+
+    > [aria-hidden] {
+      display: none;
+    }
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  .pf-main .pf-index & a {
+    display: inline-block;
+    padding-block: .375rem;
+    margin-block: -.375rem;
+    color: var(--pf-index-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--pf-index-line);
+    text-underline-offset: .28em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-index-highlight);
+      outline-offset: 2px;
+    }
+  }
+}
+
 .pf-index.is-titled .pf-index__echo {
   display: none;
 }

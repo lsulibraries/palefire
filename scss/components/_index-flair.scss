@@ -296,6 +296,10 @@
   text-wrap: pretty;
 }
 
+.pf-index-empty__wider {
+  margin: -.5rem 0 2rem;
+}
+
 .pf-index-empty__label {
   @include pf-index-label;
   margin: 0 0 .75rem;

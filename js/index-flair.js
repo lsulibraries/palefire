@@ -297,6 +297,16 @@
       return;
     }
     empty.dataset.pfFilled = '1';
+    // Nothing in this scope: the same search in all of them.
+    const all = modeOf(root) !== 'all' && [...root.querySelectorAll('.pf-index__modes a')].find((link) => !new URL(link.href).searchParams.get('mode'));
+    const text = empty.querySelector('.pf-index-empty__text');
+    if (all && text) {
+      const link = document.createElement('a');
+      link.className = 'pf-button--secondary pf-index-empty__wider';
+      link.href = all.href;
+      link.textContent = Drupal.t('Search everything');
+      text.after(link);
+    }
     loadShowcase().then((data) => {
       const mode = modeOf(root);
       const query = (root.querySelector('.pf-index__input')?.value || '').trim().toLowerCase();
