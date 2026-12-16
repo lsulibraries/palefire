@@ -6117,9 +6117,10 @@ html.pf-lead-cover .pf-sections:not(.is-laid) > .pf-section:not(:first-child) {
 
 // Over the film (a Video in the main column: Special Collections, Oral
 // History), from the stage's width the field is clear glass, as Combined
-// Search's is over its ribbon (_index-ribbon.scss): 30% of its fill and a
-// 10px blur, so the film's light and movement come through it. The film's
-// veil is 82% or more of the cover's color wherever the field can sit, so
+// Search's is over its ribbon (_index-ribbon.scss), but darker: 60% of the
+// header's glass color and a 10px blur. At 30% of the field's own fill,
+// lighter than the film's veil, the field was lost in the picture; at 75%
+// the scope box no longer showed on it. The film's veil is 82% or more of the cover's color wherever the field can sit, so
 // under a frame of pure white typed words keep 9:1 and the placeholder
 // 5.3:1; the placeholder also takes 80% of the text color, to hold on the
 // light swatches. Phones keep the solid field: there the film is bare
@@ -6127,7 +6128,7 @@ html.pf-lead-cover .pf-sections:not(.is-laid) > .pf-section:not(:first-child) {
 @container pf-cover (min-width: 44rem) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     html .pf-landing.pf-landing--cover.pf-landing--wash.has-bg-video > .pf-landing__lead.pf-landing__lead--hero .pf-landing__field {
-      background-color: color-mix(in srgb, var(--pf-g-surface, var(--bs-secondary-bg)) 30%, transparent);
+      background-color: rgba(var(--pf-g-chrome-rgb, var(--bs-body-bg-rgb)), .6);
       -webkit-backdrop-filter: blur(10px) saturate(1.2);
       backdrop-filter: blur(10px) saturate(1.2);
     }

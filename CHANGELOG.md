@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** On phones, Upcoming under the Special Collections search sits on the same solid plate as Find us after it, instead of on the film: the plate's fade from the film now starts under the search (4rem, above the Upcoming label), its color runs past the list's foot to meet Find us, and Find us is solid from its top (`_hero-find-us-plate.scss`, under 44rem, only where the hero has both; the fade is now the `pf-plate-fade()` function).
+
 - **2026-12-14:** The hero search field's hover line is one piece again. With the scope menu the field draws the gold line itself, but the Ctrl K hint still drew its own piece of the old one, which came in late and trailed out as a loose dash; and the line ran across the Search button, gold over the button's white hover fill. The hint's piece is off and the button lies over the line, so it ends at the button (`_scope-menu.scss`).
 
 - **2026-12-14:** Combined Search's field lets more of the ribbon through: 30% of its fill (was 50%) and a 10px blur (was 14px, which smeared the strands away), from 48rem as before. The blur is the floor: a bare strand can be as bright as the type. Measured over four searches against the brightest ripple, typed words keep 6.8:1; the placeholder's usual gray fell to 3.5:1, so over the frosted field it is 86% of the text color, 5.2:1 (`_index-ribbon.scss`). The search window's field is unchanged.

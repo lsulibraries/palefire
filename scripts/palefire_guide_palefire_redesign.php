@@ -2548,6 +2548,11 @@ HTML),
 <li>[design] On Special Collections, the photo behind the Hill Memorial Library floor plan now rests as dark as it is behind the Directory, so the drawing reads first and switching views no longer changes the background. Point at a room, or reach it with the keyboard, and the photo brightens to where it used to sit, then settles back.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: A darker search box over the film', <<<'HTML'
+<ul>
+<li>[design] The search boxes at the top of Special Collections and Oral History are darker, in the same glass as the menu bar, so they stand out from the film behind them. Combined Search, the search window and phones stay as they were.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

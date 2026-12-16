@@ -99,6 +99,11 @@ it) when it is reversed, and say what replaced it.
   counted), and so did the heroes' fields over their film, from 44rem: the
   film's veil is 82% or more there, so even a white frame leaves 9:1 and
   5.3:1. Phones keep the solid hero field, where the film is bare.
+  2026-12-16: the heroes' fields alone went darker, to 60% of the header's
+  glass color: at 30% of the field's own lighter fill they were lost in the
+  picture. 45% was still faint on Special Collections, and at 75% the scope
+  box no longer showed on the field. In all 12 reading colors, with the
+  worst frame behind, typed words keep 8.4:1 and the placeholder 5.1:1.
 - **2026-12-11: closed cabinet rows hint at the drawer: the chart as the
   row's rule, and a peek on hover.** Study B (the drawer's chart pressed
   into a 12px band along the row's foot) with study D (the drawer's first
