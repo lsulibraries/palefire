@@ -2572,6 +2572,11 @@ HTML),
 <li>[accessibility] Links to the Louisiana Digital Library and other catalogs in the viewer tell screen readers once, not twice, that they open in a new tab.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: A map of the manuscript page', <<<'HTML'
+<ul>
+<li>[feature] While you read an Audubon manuscript as type, a small picture of the page shows where you are: the lines on screen are lit and the chosen line is marked. Click or drag on it to go to another part of the page.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

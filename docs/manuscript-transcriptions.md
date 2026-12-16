@@ -3,7 +3,8 @@
 A manuscript in an exhibition can be read as type in the object view. The
 Transcription button fades the scan into a typeset sheet with the same line
 breaks, and a strip under it shows the chosen line's handwriting, leveled and
-enlarged.
+enlarged. A small map of the page lights the lines in view and marks the chosen
+one; a click or a drag on it goes there.
 
 ## How it fits together
 
@@ -12,7 +13,7 @@ enlarged.
 | Line maps, one per scan | `transcripts/manuscripts/<scan file name>.json` |
 | Which scans have one | `_palefire_manuscript_lines()` in `palefire.theme`, by file name (`manuscript-*`; a `_0` Drupal adds on upload is ignored) |
 | On the page | `data-pf-lines` on the figure's link; a scroll as the wall tile's format mark |
-| Sheet, strip and fold | `js/manuscript.js`, `scss/manuscript.scss`, library `palefire/manuscript`, loaded only with a figure that has a map |
+| Sheet, strip, map and fold | `js/manuscript.js`, `scss/manuscript.scss`, library `palefire/manuscript`, loaded only with a figure that has a map |
 | Called from | `js/exhibition.js`: `manuscript()` for each picture put on the stage |
 
 A scan without a map keeps its transcription open in the text beside it, as

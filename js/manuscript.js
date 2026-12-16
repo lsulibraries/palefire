@@ -7,7 +7,9 @@
  * into a typeset sheet: the same lines, level and one size, on paper. Under
  * the sheet a strip shows the chosen line's handwriting, leveled and
  * enlarged, over its words. A line is chosen by pointing at it, a click or
- * a tap, or the strip's two buttons.
+ * a tap, or the strip's two buttons. A small map of the page keeps the
+ * reader's place: the lines in view lit, the chosen one marked; a click or
+ * a drag on it goes there.
  *
  * js/exhibition.js calls show() each time it puts a picture on the stage.
  * Everything lives in the picture's own frame, so it leaves with it; the
@@ -24,6 +26,9 @@
   // The strip's window on the scan: above and below the baseline, px.
   const ABOVE = 100;
   const BELOW = 50;
+  // A line's band on the map.
+  const RISE = 54;
+  const DROP = 24;
   const SCROLL = '<path d="M4.5 11V4A1.75 1.75 0 0 0 1 4v1.5h3.5M2.75 2.25h8A1.75 1.75 0 0 1 12.5 4v5.5M6.5 11H15v1a1.75 1.75 0 0 1-1.75 1.75H6.25A1.75 1.75 0 0 1 4.5 12v-1M7 5.5h3M7 8h3"/>';
   const maps = new Map();
   let reading = false;
@@ -72,8 +77,88 @@
     return text.replace(/^¶/, '').replace(/[{}]/g, '').replace(/~([^~]+)~/g, (all, struck) => Drupal.t('(crossed out: @words)', { '@words': struck }));
   }
 
-  // The sheet and its strip, put in the picture's frame.
-  function build(frame, map, scan) {
+  function shape(name, attributes, parent) {
+    const el = document.createElementNS(SVG, name);
+    Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
+    parent.append(el);
+    return el;
+  }
+
+  // The page's smallest version, for the map (on the page already).
+  function small(link) {
+    const img = link.querySelector('img');
+    const first = img && (img.getAttribute('srcset') || '').split(',')[0].trim().split(/\s+/)[0];
+    return first || (img && img.getAttribute('src')) || link.href;
+  }
+
+  // The map: the page, veiled but for the lines the sheet has in view
+  // (look()), the chosen one marked (mark()). For a pointer only, and
+  // hidden from screen readers: the strip's buttons and the sheet's own
+  // scrolling do the same by keyboard.
+  function pageMap(map, src, go) {
+    const { width, height, lines } = map;
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('class', 'pf-manuscript__map');
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    shape('image', { href: src, width: width, height: height }, svg);
+    const veil = shape('path', { class: 'pf-manuscript__veil', 'fill-rule': 'evenodd' }, svg);
+    const spot = shape('rect', { class: 'pf-manuscript__spot', width: width, height: RISE + DROP, y: -RISE }, svg);
+    // A line's height at the page's left and right edges.
+    const ends = (line) => {
+      const slant = Math.tan(line.a * Math.PI / 180) * width / 2;
+      return [line.y - slant, line.y + slant];
+    };
+    const at = (event) => {
+      const box = svg.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width * width;
+      const y = (event.clientY - box.top) / box.height * height;
+      let best = 0;
+      let least = Infinity;
+      lines.forEach((line, i) => {
+        const off = Math.abs(line.y + Math.tan(line.a * Math.PI / 180) * (x - width / 2) - 15 - y);
+        if (off < least) {
+          least = off;
+          best = i;
+        }
+      });
+      return best;
+    };
+    let held = false;
+    svg.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) {
+        return;
+      }
+      event.preventDefault();
+      held = true;
+      svg.setPointerCapture(event.pointerId);
+      go(at(event), 'map');
+    });
+    svg.addEventListener('pointermove', (event) => {
+      if (held) {
+        go(at(event), 'drag');
+      }
+    });
+    ['pointerup', 'pointercancel'].forEach((type) => svg.addEventListener(type, () => {
+      held = false;
+    }));
+    return {
+      el: svg,
+      look(first, last) {
+        const [l1, r1] = ends(lines[first]);
+        const [l2, r2] = ends(lines[last]);
+        veil.setAttribute('d', 'M0 0H' + width + 'V' + height + 'H0ZM0 ' + (l1 - RISE) + 'L' + width + ' ' + (r1 - RISE) + 'V' + (r2 + DROP) + 'L0 ' + (l2 + DROP) + 'Z');
+      },
+      mark(i) {
+        spot.style.transform = 'translate(0, ' + lines[i].y + 'px) translate(' + (width / 2) + 'px) rotate(' + lines[i].a + 'deg) translate(' + (-width / 2) + 'px)';
+      },
+    };
+  }
+
+  // The sheet, its map and its strip, put in the picture's frame.
+  function build(frame, map, link) {
+    const scan = link.href;
     const box = document.createElement('div');
     box.className = 'pf-manuscript';
     // data-pf-viewer-scroll: a finger scrolls here, it doesn't step.
@@ -128,6 +213,23 @@
     hand.append(svg);
 
     let now = -1;
+    const guide = pageMap(map, small(link), (i, by) => choose(i, by));
+    sheet.after(guide.el);
+    // The lines the sheet has in view, first to last.
+    const look = () => {
+      const room = sheet.getBoundingClientRect();
+      const seen = rows.map((row, i) => [i, row.getBoundingClientRect()]).filter(([, r]) => r.bottom > room.top + 8 && r.top < room.bottom - 8);
+      if (room.height && seen.length) {
+        guide.look(seen[0][0], seen[seen.length - 1][0]);
+      }
+    };
+    let due = 0;
+    const queue = () => {
+      window.cancelAnimationFrame(due);
+      due = window.requestAnimationFrame(look);
+    };
+    sheet.addEventListener('scroll', queue, { passive: true });
+    new ResizeObserver(queue).observe(sheet);
     const choose = (i, by) => {
       const at = Math.min(rows.length - 1, Math.max(0, i));
       if (at !== now) {
@@ -137,6 +239,7 @@
         now = at;
         const line = map.lines[at];
         rows[at].classList.add('is-current');
+        guide.mark(at);
         image.setAttribute('transform', 'translate(0 ' + (ABOVE - line.y) + ') rotate(' + (-line.a) + ' ' + (map.width / 2) + ' ' + line.y + ')');
         hand.scrollLeft = 0;
         typed.replaceChildren(words(line.t));
@@ -149,11 +252,13 @@
       }
       if (by === 'step') {
         live.textContent = where.textContent + ': ' + spoken(map.lines[now].t);
+      }
+      if (by === 'step' || by === 'map' || by === 'drag') {
         // Kept in sight in the sheet, which alone scrolls.
         const row = rows[now].getBoundingClientRect();
         const room = sheet.getBoundingClientRect();
         if (row.top < room.top + 16 || row.bottom > room.bottom - 16) {
-          sheet.scrollBy({ top: row.top - room.top - (room.height - row.height) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
+          sheet.scrollBy({ top: row.top - room.top - (room.height - row.height) / 2, behavior: by === 'drag' || reduceMotion() ? 'auto' : 'smooth' });
         }
       }
     };
@@ -178,6 +283,7 @@
     down.addEventListener('click', () => choose(now + 1, 'step'));
     choose(0, 'start');
     frame.append(box);
+    look();
   }
 
   function read(view, frame, link, { quick = false, focus = false } = {}) {
@@ -187,7 +293,7 @@
         return;
       }
       if (!frame.querySelector('.pf-manuscript')) {
-        build(frame, map, link.href);
+        build(frame, map, link);
         if (!quick) {
           // Its hidden style read first, so it fades in.
           void frame.offsetWidth;

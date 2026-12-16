@@ -3405,9 +3405,9 @@
       const item = document.createElement('li');
       const text = document.createElement('span');
       text.className = 'pf-viewer__slab-text';
-      // Already marked on the page (markOutside()): its note goes, as the
-      // slab has its own below.
-      link.querySelectorAll(':scope > .visually-hidden').forEach((el) => el.remove());
+      // Already marked on the page (markOutside()): its note and arrow go,
+      // as the slab has its own below.
+      link.querySelectorAll(':scope > .visually-hidden, .pf-exhibit-out').forEach((el) => el.remove());
       text.append(...Array.from(link.childNodes));
       const note = document.createElement('span');
       note.className = 'visually-hidden';
