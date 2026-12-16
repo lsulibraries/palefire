@@ -1,13 +1,13 @@
 {#
 /**
  * @file
- * What's new on Combined Search: a quiet line with the date of the newest
- * change, and the card it opens, a list by day.
+ * What's new on Combined Search: a link, and the card it opens, a list by
+ * day.
  *
  * The palefire_search module's page template includes this at its end, and
  * js/index-scope.js moves the line up beside Search tips from 62rem. The list is here because most changes are the theme's.
  *
- * To add a day, put it first in changes: the line takes its date from there.
+ * To add a day, put it first in changes.
  * One entry a day, only what a visitor would notice, in plain words, with
  * two to five short points. The card shows the last 30 days' worth (span), or
  * the newest day alone when nothing changed in that time, so old days can
@@ -59,7 +59,7 @@
   {% endif %}
 {% endfor %}
 <div class="pf-index__news-home" data-pf-index-news>
-  <button class="pf-index__about-open pf-index__news-open" type="button" popovertarget="pf-index-whats-new" style="anchor-name:--pf-index-whats-new"><span class="pf-index__link-icon" aria-hidden="true">{{ source('libraries/fontawesome-pro/svgs/duotone/bullhorn.svg', ignore_missing = true)|raw }}</span><span class="pf-index__link-text">{{ 'What’s new'|t }}</span> <time datetime="{{ changes|first.date }}">{{ changes|first.date|date('M j') }}</time></button>
+  <button class="pf-index__about-open pf-index__news-open" type="button" popovertarget="pf-index-whats-new" style="anchor-name:--pf-index-whats-new"><span class="pf-index__link-icon" aria-hidden="true">{{ source('libraries/fontawesome-pro/svgs/duotone/bullhorn.svg', ignore_missing = true)|raw }}</span><span class="pf-index__link-text">{{ 'What’s new'|t }}</span></button>
 </div>
 <div class="pf-term__card pf-index__tips pf-index__news" id="pf-index-whats-new" popover style="position-anchor:--pf-index-whats-new" aria-labelledby="pf-index-whats-new-title">
   <div class="pf-index__tips-head">

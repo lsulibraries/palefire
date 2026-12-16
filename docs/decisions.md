@@ -46,10 +46,11 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
-- **2026-12-16: Combined Search says What's new and a date, not a version.**
+- **2026-12-16: Combined Search says What's new, not a version.**
   A version number means nothing to a visitor and goes stale, and "Last
-  updated" beside results reads as the Catalog's. The date is the newest
-  entry's in the list it opens, so the two can't disagree. By day, the last
+  updated" beside results reads as the Catalog's. The link
+  had the newest entry's date at first; the dates are only in the list it
+  opens now. By day, the last
   30 days, only what a visitor would notice.
 - **2026-12-16: a shared list travels in its link.** Its citations are
   compressed after the `#`, so there is no account, nothing stored and
