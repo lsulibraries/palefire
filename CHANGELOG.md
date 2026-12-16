@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-16:** Printing chosen results on Combined Search includes what each one’s drawer holds, open or not: every library with its shelf, call numbers or boxes, contents, copy numbers and status, what LSU has, and About this item in full. The words are kept with the record (`drawerOf()` in `js/index-select.js`), so one from an earlier search prints whole. The checkbox in the margin looked like a form on a page with none: it is now Select and the row buttons’ thin plus at the end of the type’s line, and Selected with a tick once chosen.
+
 - **2026-12-16:** Combined Search results can be chosen, to export or print only some. `js/index-select.js` (new, in `palefire/index-search`) adds a checkbox to each result that can be cited, and a bar at the foot of the window once any is chosen: the count, which opens the list, then Export (RIS), Print and Clear. The choice carries across searches in the same tab (`sessionStorage`) and goes when the tab closes. Print makes a plain list of the chosen records with call number, location and when that was checked. With none chosen, Export citations still takes every result shown.
 
 - **2026-12-16:** The Export citations card on Combined Search can show each program’s logo, in its light or dark version to match the page. The eight files (`zotero`, `endnote`, `fusion` and `mendeley`, each `-light.svg` and `-dark.svg`) go in the site’s `/libraries/citation-logos`, beside `fontawesome-pro`, never in this repository: they are trademarks. Until all eight are there, the names stay in type. RefWorks became EndNote Fusion in October 2026, so the card says so. Needs the matching `palefire_search` update.

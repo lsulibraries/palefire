@@ -714,8 +714,9 @@ $pf-index-bar-shadow:
 // content's edge. Tall enough for all of it on most screens; on a short one
 // it scrolls as a whole, with a thin bar. Its containing block is the space
 // its position-area gives it, so 100% is the room below the button (or above
-// it, flipped).
-.pf-index__tips {
+// it, flipped). Both classes, here and on the cards below: style.css, with the
+// glossary card's own width and place, loads after this file.
+.pf-term__card.pf-index__tips {
   container-type: inline-size;
   position-area: block-end span-inline-start;
   position-try-fallbacks: flip-block;
@@ -818,7 +819,7 @@ $pf-index-bar-shadow:
 // this page under it as a small label, and the file they read at the foot.
 // Its button isn't at the row's end, so it's centered under it, moved over as
 // far as the window's edge asks.
-.pf-index__cites {
+.pf-term__card.pf-index__cites {
   position-area: block-end span-all;
   width: min(36rem, calc(100vw - 2rem));
   margin-inline: 1rem;
@@ -916,7 +917,7 @@ $pf-index-bar-shadow:
   margin-top: 2rem;
 }
 
-.pf-index__news {
+.pf-term__card.pf-index__news {
   position-area: block-end span-inline-end;
   width: min(36rem, calc(100vw - 2rem));
 
