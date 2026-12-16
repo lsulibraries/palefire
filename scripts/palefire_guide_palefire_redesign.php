@@ -2577,6 +2577,11 @@ HTML),
 <li>[feature] While you read an Audubon manuscript as type, a small picture of the page shows where you are: the lines on screen are lit and the chosen line is marked. Click or drag on it to go to another part of the page.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: Natchez letters as type', <<<'HTML'
+<ul>
+<li>[feature] Nine letters in the Natchez exhibition can be read as type beside the handwriting, as Audubon’s manuscripts can: the Farrar and Hunt letters, John T. McMurran’s of 1858 and Mary Anderson’s of 1844.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

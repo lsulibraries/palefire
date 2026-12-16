@@ -11,7 +11,7 @@ one; a click or a drag on it goes there.
 | Part | Where |
 | --- | --- |
 | Line maps, one per scan | `transcripts/manuscripts/<scan file name>.json` |
-| Which scans have one | `_palefire_manuscript_lines()` in `palefire.theme`, by file name (`manuscript-*`; a `_0` Drupal adds on upload is ignored) |
+| Which scans have one | `_palefire_manuscript_lines()` in `palefire.theme`, by file name (a `_0` Drupal adds on upload is ignored) |
 | On the page | `data-pf-lines` on the figure's link; a scroll as the wall tile's format mark |
 | Sheet, strip, map and fold | `js/manuscript.js`, `scss/manuscript.scss`, library `palefire/manuscript`, loaded only with a figure that has a map |
 | Called from | `js/exhibition.js`: `manuscript()` for each picture put on the stage |
@@ -37,6 +37,8 @@ engines and people without JavaScript get, so it is always needed.
 - `a`: its slope in degrees; negative when it rises to the right.
 - `t`: its words. `¶` starts a paragraph, `~words~` were crossed out,
   `{words}` were added between the lines, `[?]` marks an uncertain reading.
+  `[not transcribed]` stands for a written line the published text leaves out.
+  A line ending in `-` runs on into the next word part.
 
 The words must match the entry's transcription. When one is corrected,
 correct the other: the entry's text in Drupal, and the map here. Then run
@@ -67,3 +69,38 @@ words in another place:
   perhaps "way that afternoon through", not crossed out.
 - Children's Warbler, last line: published "Nauseous"; perhaps "Neausesome"
   or a similar spelling.
+
+## Natchez
+
+Nine of its eighteen transcribed letters have maps (2026-12-16): both Farrar
+letters, the five Hunt letters, John T. McMurran (1858) and Mary Anderson
+(1844). The reply on the second page of Farrar's December 1864 letter is
+written sideways, which a map can't hold, so that page stays a scan.
+
+**Excerpts, so no maps.** These nine leave out passages or whole pages of
+what was scanned, and need a full transcription first: Mary Louise McMurran
+(August 1856, November 1856, February 1857), Tonie Quitman Lovell (1866),
+Mary Glover (1848, 1850), Rebecca Minor (1856, 1857) and Wilson Rumble
+(1888). In two of them the published text also has passages that are on none
+of the scanned pages seen: Mary Glover 1848 (the Whig and Democrat passage,
+the dress with a yoke) and Rebecca Minor 1856 (Miss Mary Linton). The February
+1857 letter is published twice over in its own text block.
+
+**For a curator to check.** The published text modernizes spelling. These are
+more than spelling, and nothing was changed:
+
+- Farrar, January 1864, line 13: published "corrupt the hands"; the hand has
+  "conscript".
+- Loring, 1817: "timewill" is a typing slip for "time will" (the map has the
+  space; the page doesn't).
+- Brady, 1823: published "the cash", perhaps "the cost"; "havoc of rot",
+  where the hand goes on "& Hurricanes"; "the word of the speculators",
+  perhaps "the nerve"; "territory", perhaps "varieties"; "Honduras of
+  standards", where "of standards" isn't in the hand. The prices before "the
+  falling off" and the closing, signed Wilkins & Linton, are left out.
+- Shenak, 1822: published "attempting to get my cotton", the hand "a trying";
+  "Let me know from you", perhaps "let me hear from you".
+- McMurran, 1858: published "Jimmy", perhaps "Jinny"; two lines about the
+  spring shoes are left out.
+- Anderson, 1844: one line, about Mr. Anderson not going to Attakapas, is left
+  out.

@@ -1,0 +1,15 @@
+{
+  "width": 2000,
+  "height": 2511,
+  "lines": [
+    {"y": 115, "a": -1.15, "t": "There has been something said about a new bank"},
+    {"y": 191, "a": -0.86, "t": "in your state. I should like to know if it will go"},
+    {"y": 271, "a": -1.09, "t": "into operation and what will be the effect on"},
+    {"y": 384, "a": -0.86, "t": "the old one."},
+    {"y": 530, "a": -0.86, "t": "¶My wife and her three children are all"},
+    {"y": 635, "a": -1.15, "t": "well and I hope that you can say the"},
+    {"y": 756, "a": -1.15, "t": "same of yours."},
+    {"y": 860, "a": -1.95, "t": "¶With great esteem I am your friend,"},
+    {"y": 978, "a": -1.72, "t": "Peter Dickerson"}
+  ]
+}

@@ -198,8 +198,17 @@
     });
     const key = document.createElement('p');
     key.className = 'pf-manuscript__key';
-    key.textContent = Drupal.t('Struck words were crossed out, words in ⟨brackets⟩ were added between the lines, and [?] marks an uncertain reading.');
-    sheet.append(key);
+    // Only the marks this page has.
+    const all = map.lines.map((line) => line.t).join(' ');
+    key.textContent = [
+      all.includes('~') && Drupal.t('Struck words were crossed out.'),
+      all.includes('{') && Drupal.t('Words in ⟨brackets⟩ were added between the lines.'),
+      /\?[\])]/.test(all) && Drupal.t('A question mark in brackets marks an uncertain reading.'),
+      all.includes('[not transcribed]') && Drupal.t('“Not transcribed” marks a line the transcription leaves out.'),
+    ].filter(Boolean).join(' ');
+    if (key.textContent) {
+      sheet.append(key);
+    }
 
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + map.width + ' ' + (ABOVE + BELOW));

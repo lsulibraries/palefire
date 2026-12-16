@@ -6621,7 +6621,7 @@ function _palefire_exhibit_image(FieldItemInterface $image, string $sizes, Cache
  */
 function _palefire_manuscript_lines(string $uri): string {
   $name = preg_replace('/_\d+$/', '', pathinfo($uri, PATHINFO_FILENAME));
-  if (!preg_match('/^manuscript-[a-z0-9-]+$/', $name)) {
+  if (!preg_match('/^[a-z0-9-]+$/', $name)) {
     return '';
   }
   $file = \Drupal::service('extension.list.theme')->getPath('palefire') . '/transcripts/manuscripts/' . $name . '.json';
