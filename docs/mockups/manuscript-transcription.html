@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: a manuscript and its transcription in the object view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300..700;1,300..700&display=swap">
+<style>
+/* Standalone mockup. Line positions are in pixels of the 2432 x 3840 scan. */
+:root {
+  --bg: #232125;
+  --text: #dedbe0;
+  --soft: #b9b5bd;
+  --accent: #f3dc8a;
+  --hairline: color-mix(in srgb, #8f8996 28%, transparent);
+  --control: #85808c;
+  --paper: #eadfb6;
+  --ink: #18120d;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.6 Roboto, "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--bg); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+.mono { margin: 0; font: 400 .75rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.icon { display: block; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; flex: none; }
+
+/* The gallery. */
+.wall { max-width: 72rem; margin: 0 auto; padding: 3rem 1rem 5rem; }
+.wall h1 { margin: 0 0 .5rem; font-weight: 300; font-size: clamp(2rem, 1rem + 2vw, 3rem); line-height: 1.15; }
+.wall > p { max-width: 42rem; margin: 0 0 2.5rem; color: var(--soft); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.tile { position: relative; display: block; width: 100%; padding: 0; text-align: left; background: none; border: 0; }
+.tile__pic { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; }
+.tile__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .9s var(--ease); }
+button.tile:hover img { scale: 1.025; }
+.tile__name { display: block; margin-top: .5rem; font-size: 1.125rem; }
+.tile__note { display: block; font-size: .875rem; color: var(--soft); }
+/* The band under each picture, as on the live wall: the format mark at its
+   left (a scroll here, as a clip has its sound wave), then how many pages. */
+.mark { display: flex; align-items: center; gap: .5rem; min-height: 1.9rem; border-bottom: 1px solid var(--hairline); font: 400 .75rem/1.5 var(--mono); letter-spacing: .08em; color: var(--soft); }
+.mark .icon { color: var(--accent); }
+
+/* The object view. */
+dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; color: var(--text); background: var(--bg); border: 0; overflow-y: auto; overflow-x: hidden; }
+dialog[open] { animation: rise .45s var(--ease); }
+@keyframes rise { from { opacity: 0; } }
+.view { display: flex; flex-direction: column; min-height: 100%; max-width: 100rem; margin: 0 auto; padding: 0 1rem; }
+.head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; background: var(--bg); border-bottom: 1px solid var(--hairline); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-width: 2.75rem; height: 2.75rem; padding: 0 .75rem; background: color-mix(in srgb, var(--bg) 75%, transparent); border: 1px solid var(--control); transition: color .3s ease, background-color .3s ease; }
+.btn:hover { color: var(--accent); }
+.btn--word { font: 400 .75rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; background: color-mix(in srgb, var(--text) 9%, transparent); border-color: transparent; }
+.btn[aria-pressed="true"] { color: var(--bg); background: var(--accent); }
+.btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+.minus .plus { display: none; }
+
+.stage { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); min-width: 0; padding: .75rem 0 1rem; }
+.tools { display: flex; justify-content: flex-end; gap: .5rem; margin-bottom: .75rem; }
+.frame { display: grid; min-height: 0; overflow: hidden; place-items: center; }
+.page { display: block; width: auto; max-width: 100%; height: 68dvh; aspect-ratio: 2432 / 3840; }
+.frame.is-zoomed { display: block; overflow: auto; max-height: 68dvh; }
+.frame.is-zoomed .page { width: var(--zoomed); max-width: none; height: auto; margin: 0 auto; }
+
+/* The fade: paper laid over the ink, the typed lines on the paper. The
+   chosen line's paper opens (its shape in the mask) and its type goes. */
+.veil, .type { opacity: 0; transition: opacity .6s var(--ease); }
+.is-read .veil { opacity: .95; }
+.is-read .type { opacity: 1; }
+.type text { font: 400 58px Roboto, "Segoe UI", Arial, sans-serif; fill: var(--ink); transition: opacity .35s ease; }
+.type .ins text, .type text.ins { font-size: 44px; }
+.type g.is-on { opacity: 0; }
+.type g { transition: opacity .35s ease; }
+.gap { opacity: 0; transition: opacity .35s ease; }
+.gap.is-on { opacity: 1; }
+.hit { fill: transparent; pointer-events: none; }
+.is-read .hit { pointer-events: all; cursor: pointer; }
+.struck { text-decoration: line-through; text-decoration-thickness: .06em; }
+
+/* The reading strip: one line level and enlarged, its words under it. */
+.strip { display: grid; grid-template: 0fr / minmax(0, 1fr); opacity: 0; visibility: hidden; transition: grid-template-rows .5s var(--ease), opacity .4s ease, visibility 0s .5s; }
+.is-read .strip { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+.strip__in { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.strip__row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0 .5rem; }
+.strip__row .mono { white-space: nowrap; }
+.strip__row > div { display: flex; gap: .5rem; padding: 3px; }
+.strip__scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--control) transparent; }
+.strip__scroll:focus-visible { outline-offset: -2px; }
+.strip__scroll svg { display: block; width: 100%; min-width: 46rem; height: auto; }
+.strip__scroll svg text { font: 400 58px Roboto, "Segoe UI", Arial, sans-serif; fill: var(--text); }
+.strip__scroll svg text.ins { font-size: 44px; }
+
+.panel { min-width: 0; padding: 1.25rem 0 3rem; border-top: 1px solid var(--hairline); }
+.panel h2 { margin: 0 0 1rem; font-weight: 300; font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); line-height: 1.2; }
+.panel .label { margin: 0 0 1.5rem; font-size: .9375rem; color: var(--soft); }
+.panel a { color: var(--accent); text-underline-offset: .2em; }
+.panel .text { margin: .5rem 0 2rem; font-size: 1.125rem; line-height: 1.7; }
+details { border-block: 1px solid var(--hairline); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { color: var(--accent); }
+summary .icon { transition: rotate .35s var(--ease); }
+details[open] summary .icon { rotate: 180deg; }
+.full { padding-bottom: 1.5rem; }
+.full .how { font-size: .9375rem; color: var(--soft); }
+
+@media (min-width: 62rem) {
+  .view { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(20rem, 27rem); height: 100dvh; padding: 0 2rem; }
+  .head { grid-column: 1 / -1; }
+  dialog { overflow: hidden; }
+  .stage { min-height: 0; padding: .75rem 2rem 1.25rem 0; }
+  .page, .frame.is-zoomed { height: 100%; max-height: 100%; }
+  .frame { grid-template-rows: minmax(0, 1fr); }
+  .strip__scroll svg { min-width: 0; }
+  .panel { overflow-y: auto; padding: 1.75rem .25rem 3rem 2.25rem; border-top: 0; border-left: 1px solid var(--hairline); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-scroll" viewBox="0 0 16 16"><path d="M4.5 11V4a1.75 1.75 0 0 0-3.5 0v1.5h3.5M2.75 2.25h8A1.75 1.75 0 0 1 12.5 4v5.5M6.5 11H15v1a1.75 1.75 0 0 1-1.75 1.75h-7A1.75 1.75 0 0 1 4.500 12v-1M6.500 11v1a1.75 1.75 0 0 1-.6 1.350M7 5.500h3M7 8h3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9m0-9-9 9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M3.500 10 8 5.500l4.500 4.500"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M3.500 6 8 10.500 12.500 6"/></symbol>
+</svg>
+
+<main class="wall">
+  <h1>Manuscripts</h1>
+  <p>Mockup. A scroll marks the items that are manuscripts; it sits where clips carry their sound wave, and the same icon is on the Transcription button. Only Children’s Warbler opens here.</p>
+  <ul class="tiles">
+    <li><button type="button" class="tile" id="open">
+      <span class="tile__pic"><img src="manuscript-transcription/childrens-warbler.webp" width="1600" height="2526" alt=""></span>
+      <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="visually-hidden">Manuscript</span></span>
+      <span class="tile__name">Children’s Warbler</span><span class="tile__note">1 page</span></button></li>
+    <li><div class="tile">
+      <span class="tile__pic"><img src="manuscript-transcription/the-bear-1.webp" width="560" height="883" alt=""></span>
+      <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="visually-hidden">Manuscript</span><span aria-hidden="true">×4</span></span>
+      <span class="tile__name">The Bear</span><span class="tile__note">4 pages</span></div></li>
+    <li><div class="tile">
+      <span class="tile__pic"><img src="manuscript-transcription/the-hurricane-1.webp" width="560" height="881" alt=""></span>
+      <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span class="visually-hidden">Manuscript</span><span aria-hidden="true">×4</span></span>
+      <span class="tile__name">The Hurricane</span><span class="tile__note">4 pages</span></div></li>
+  </ul>
+</main>
+
+<dialog id="view" aria-labelledby="title">
+  <div class="view">
+    <div class="head">
+      <p class="mono">1 of 3</p>
+      <button type="button" class="btn btn--word" id="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="tools">
+        <button type="button" class="btn btn--word" id="toggle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg>Transcription</button>
+        <button type="button" class="btn" id="zoom" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2 13.5 13.5M5 7h4"/><path class="plus" d="M7 5v4"/></svg><span class="visually-hidden">Zoom</span></button>
+      </div>
+      <div class="frame" id="frame">
+        <svg class="page" id="page" viewBox="0 0 2432 3840" role="img" aria-label="Audubon’s handwritten manuscript, “Children’s Warbler”, the whole page.">
+          <defs>
+            <filter id="soft" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+            <mask id="open-line" maskUnits="userSpaceOnUse" x="0" y="0" width="2432" height="3840"><rect width="2432" height="3840" fill="#fff"/><g id="gaps" fill="#000" filter="url(#soft)"></g></mask>
+          </defs>
+          <image href="manuscript-transcription/childrens-warbler.webp" width="2432" height="3840"/>
+          <g class="veil"><rect x="60" y="60" width="2310" height="3720" fill="#eadfb6" mask="url(#open-line)"/></g>
+          <g class="type" id="type"></g>
+          <g id="hits"></g>
+        </svg>
+      </div>
+      <div class="strip">
+        <div class="strip__in">
+          <div class="strip__row">
+            <p class="mono" id="where"></p>
+            <div>
+              <button type="button" class="btn" id="up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">Previous line</span></button>
+              <button type="button" class="btn" id="down"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span class="visually-hidden">Next line</span></button>
+            </div>
+          </div>
+          <div class="strip__scroll" id="scroll" role="region" aria-label="The chosen line, enlarged" tabindex="0">
+            <svg viewBox="140 0 2220 250" aria-hidden="true" focusable="false">
+              <defs><clipPath id="band"><rect x="140" y="0" width="2220" height="150"/></clipPath></defs>
+              <g clip-path="url(#band)"><rect x="140" width="2220" height="150" fill="#eadfb6"/><image id="cut" href="manuscript-transcription/childrens-warbler.webp" width="2432" height="3840"/></g>
+              <g id="words"></g>
+            </svg>
+          </div>
+          <p class="visually-hidden" id="say" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 id="title">Children’s Warbler</h2>
+      <p class="label">Manuscript of “Children’s Warbler.”<br>John James Audubon, manuscript of “Children’s Warbler,” for <em>Ornithological Biography</em>, before 1831. E.A. McIlhenny Natural History Collection [Mss. 5190] <a href="https://louisianadigitallibrary.org/islandora/object/lsu-sc-mcilhenny:3">Louisiana Digital Library</a></p>
+      <h3 class="mono">Exhibition text</h3>
+      <p class="text">This handwritten text was used in the description of the Children’s Warbler in Audubon’s <em>Ornithological Biography</em>. The bird, actually a Yellow Warbler, is depicted in the elephant folio in plate 35.</p>
+      <details>
+        <summary><span class="mono">Transcription</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="full" id="full"><p class="how">Transcribed from the manuscript; Audubon’s spelling, capitals and punctuation are kept, his line breaks are not. Words he crossed out are struck through, words he added between the lines are in ⟨angle brackets⟩, and [?] marks an uncertain reading. Later pencil notes and folio numbers are left out.</p></div>
+      </details>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // [text, x1, y1, x2, y2, starts a paragraph, [word added between the lines, x, y]]
+  // x1,y1 to x2,y2 is the line's baseline on the scan. ~word~ is struck out;
+  // ^ is where the added word belongs in the running text.
+  const LINES = [
+    ['Plate 35.', 230, 178, 600, 170, 1],
+    ['Children’s Warbler.', 890, 194, 1610, 182],
+    ['The general appearance of this little Bird resembles greatly', 350, 338, 2270, 297, 1],
+    ['that of the Young of the Bird called (I know not why) the blue', 205, 425, 2135, 365],
+    ['eyed yellow Warbler, — I was at first tempted to think it the same', 210, 508, 2235, 434],
+    ['when recollecting that the latter obtains the fulness of coloring of its', 225, 599, 2240, 514],
+    ['plumage in both sexes before the return of the Spring following that of', 240, 684, 2230, 601],
+    ['their birth added to some material differences in the Habits &c.', 235, 775, 2240, 685],
+    ['of the Birds now under consideration I have no hesitation in', 235, 850, 2220, 776],
+    ['presenting it to your Kind Reader not only as a new Species hitherto', 225, 943, 2310, 848],
+    ['undescribed but as an extremely rare one in the United States.', 250, 1024, 2240, 933],
+    ['I shot two of these birds in the Month of May 1821 near', 340, 1096, 2165, 999, 1],
+    ['the town of Jackson in the State of Louisiana, they were flitting', 240, 1173, 2245, 1071],
+    ['amongst the Stalks of the Plant on which they are both represented,', 250, 1262, 2300, 1152],
+    ['their wings were constantly drooping by the sides of their body, their tail', 240, 1344, 2250, 1222],
+    ['also was ever spread like a fan and they uttered a low “tweet” note', 240, 1424, 2290, 1291],
+    ['very soft in its sound; they now & then chased small winged insects', 240, 1500, 2270, 1378],
+    ['on the wing but more generally searched for them amongst the leaves', 265, 1573, 2200, 1462],
+    ['& blossoms of the Plant they were on. — after a few minutes', 250, 1652, 2135, 1534],
+    ['I discovered their nest, this contained 3 young ones nearly fledged, the', 245, 1736, 2235, 1583],
+    ['nest was attached by the sides to two Twigs of the plant, formed', 255, 1809, 2200, 1685],
+    ['of the ^bark of the same plant, mixed with catterpillars skins, &', 250, 1881, 2235, 1736, 0, ['dried', 450, 1826]],
+    ['some ~other~ silky substances, the lining consisting of Goats hair or of that of', 165, 1958, 2200, 1829],
+    ['the Deer, I think the former as Some Goats were in an adjoining', 250, 2028, 2195, 1906],
+    ['pasture. — I shot both the Parents & took the young under my care', 245, 2086, 2190, 1966],
+    ['but they would not receive any food and died towards the latter part', 245, 2171, 2290, 2041],
+    ['of the second day after I had them. — I never have seen another', 245, 2242, 2250, 2114],
+    ['of these birds since. —', 265, 2313, 1130, 2273],
+    ['The Scarcity of this Species ~being amongst~ in the United States', 410, 2387, 2180, 2279, 1],
+    ['being equivalent to the rarity of the existence of Staunch friendship', 240, 2463, 2315, 2345],
+    ['in our Kind, I have named this bird after my most esteemed', 270, 2540, 2240, 2416],
+    ['friend J. G. Children Esqr. of the British Museum as a small tribute', 260, 2614, 2320, 2481],
+    ['of the feeling of gratitude I owe to his Kind & unmerited ^~attentions~', 285, 2680, 2315, 2558, 0, ['friendship', 2080, 2516]],
+    ['to me. —', 305, 2748, 825, 2733],
+    ['The Plant is ~generally~ known by the name of the Wild Spanish', 460, 2810, 2320, 2690, 1],
+    ['Coffee, it grows unfortunately very abundantly ^~any~ [?] almost every', 290, 2876, 2145, 2783, 0, ['in', 1700, 2761]],
+    ['field in the Uplands of Lower Louisiana, the smell of its flowers', 275, 2950, 2195, 2851],
+    ['as well as that of its leaves is extremely disagreable if not', 270, 3025, 2140, 2919],
+    ['Nauseous. —', 270, 3093, 860, 3080],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = (name, attrs, parent) => {
+    const el = document.createElementNS(NS, name);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    if (parent) { parent.append(el); }
+    return el;
+  };
+  const parts = (text) => text.split('~');
+  const angle = ([, x1, y1, x2, y2]) => Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+  const width = ([, x1, y1, x2, y2]) => Math.hypot(x2 - x1, y2 - y1);
+
+  // One line as type, fitted to its handwriting's width.
+  // A short line ending in a long flourish keeps its natural width.
+  function typed(line, x, y, parent) {
+    const fits = width(line) / line[0].length < 36;
+    const el = svg('text', Object.assign({ x: x, y: y }, fits ? { textLength: width(line), lengthAdjust: 'spacingAndGlyphs' } : {}), parent);
+    parts(line[0].replace('^', '')).forEach((part, i) => {
+      if (part) {
+        const span = svg('tspan', i % 2 ? { class: 'struck' } : {}, el);
+        span.textContent = part;
+      }
+    });
+  }
+
+  LINES.forEach((line, i) => {
+    const [, x1, y1, x2, y2, , added] = line;
+    const g = svg('g', { 'data-i': i }, $('type'));
+    typed(line, x1, y1, svg('g', { transform: `rotate(${angle(line)} ${x1} ${y1})` }, g));
+    if (added) {
+      svg('text', { class: 'ins', x: added[1], y: added[2], transform: `rotate(${angle(line)} ${added[1]} ${added[2]})` }, g).textContent = added[0];
+    }
+    const band = (up, down, pad) => `${x1 - pad},${y1 - up} ${x2 + pad},${y2 - up} ${x2 + pad},${y2 + down} ${x1 - pad},${y1 + down}`;
+    svg('polygon', { class: 'gap', points: band(added ? 86 : 62, 26, 30) }, $('gaps'));
+    const hit = svg('polygon', { class: 'hit', points: band(58, 40, 40) }, $('hits'));
+    hit.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { choose(i); } });
+    hit.addEventListener('click', () => choose(i, true));
+  });
+
+  // The running text for the panel and for screen readers.
+  const plainLine = (line) => line[0].replace('^', line[6] ? '⟨' + line[6][0] + '⟩ ' : '');
+  let para = null;
+  LINES.forEach((line) => {
+    if (line[5]) { para = document.createElement('p'); $('full').append(para); }
+    else { para.append(' '); }
+    parts(plainLine(line)).forEach((part, i) => {
+      const el = i % 2 ? document.createElement('s') : document.createTextNode('');
+      el.textContent = part;
+      para.append(el);
+    });
+  });
+
+  let now = -1;
+  function choose(i, say) {
+    i = Math.max(0, Math.min(LINES.length - 1, i));
+    if (i !== now) {
+      [$('type'), $('gaps')].forEach((group) => Array.from(group.children).forEach((el, n) => el.classList.toggle('is-on', n === i)));
+      now = i;
+      const line = LINES[i];
+      const [, x1, y1, , , , added] = line;
+      // Level, its baseline at 100 in the strip.
+      $('cut').setAttribute('transform', `translate(0 ${100 - y1}) rotate(${-angle(line)} ${x1} ${y1})`);
+      $('words').replaceChildren();
+      typed(line, x1, 225, $('words'));
+      if (added) {
+        svg('text', { class: 'ins', x: added[1], y: 180 }, $('words')).textContent = added[0];
+      }
+      $('where').textContent = `Line ${i + 1} of ${LINES.length}`;
+      $('scroll').scrollLeft = 0;
+      $('up').setAttribute('aria-disabled', String(i === 0));
+      $('down').setAttribute('aria-disabled', String(i === LINES.length - 1));
+    }
+    if (say) { $('say').textContent = `Line ${i + 1}: ` + plainLine(LINES[i]).replace(/~([^~]+)~/g, '(crossed out: $1)'); }
+  }
+
+  $('open').addEventListener('click', () => $('view').showModal());
+  $('close').addEventListener('click', () => $('view').close());
+  $('toggle').addEventListener('click', () => {
+    const on = $('stage').classList.toggle('is-read');
+    $('toggle').setAttribute('aria-pressed', String(on));
+    if (on) { choose(now < 0 ? 2 : now, true); }
+  });
+  $('zoom').addEventListener('click', () => {
+    $('frame').style.setProperty('--zoomed', $('page').getBoundingClientRect().width * 2.5 + 'px');
+    const on = $('frame').classList.toggle('is-zoomed');
+    $('zoom').setAttribute('aria-pressed', String(on));
+    $('zoom').classList.toggle('minus', on);
+    if (on) { $('frame').tabIndex = 0; } else { $('frame').removeAttribute('tabindex'); }
+  });
+  $('up').addEventListener('click', () => choose(now - 1, true));
+  $('down').addEventListener('click', () => choose(now + 1, true));
+  // #open and #read start there, for sharing and checking.
+  if (/open|read/.test(location.hash)) { $('view').showModal(); }
+  if (/read/.test(location.hash)) { $('toggle').click(); }
+})();
+</script>
+</body>
+</html>

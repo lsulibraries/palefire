@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** Ctrl+K reaches Oral History's hero search too, with its key hint. The key came with the typed examples, which only Special Collections has; `landing.html.twig` now sets `data-pf-search-key` on both heroes and `data-pf-examples` where there are examples.
+
 - **2026-12-14:** On phones, Upcoming under the Special Collections search sits on the same solid plate as Find us after it, instead of on the film: the plate's fade from the film now starts under the search (4rem, above the Upcoming label), its color runs past the list's foot to meet Find us, and Find us is solid from its top (`_hero-find-us-plate.scss`, under 44rem, only where the hero has both; the fade is now the `pf-plate-fade()` function).
 
 - **2026-12-14:** The hero search field's hover line is one piece again. With the scope menu the field draws the gold line itself, but the Ctrl K hint still drew its own piece of the old one, which came in late and trailed out as a loose dash; and the line ran across the Search button, gold over the button's white hover fill. The hint's piece is off and the button lies over the line, so it ends at the button (`_scope-menu.scss`).

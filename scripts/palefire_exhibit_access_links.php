@@ -43,6 +43,15 @@
  * skipped, so a retitled caption is never mislinked. Paragraphs are saved
  * in place, without a new revision.
  *
+ * A caption that was empty has no text format; saved without one, its HTML
+ * shows as typed and its link breaks. Captions take the WYSIWYG format
+ * when they have none. “formats=1” only repairs captions already saved
+ * that way (HTML with no format, or Plain text), on every exhibition in the
+ * data folder, and changes no words or links:
+ *
+ *   drush php:script themes/custom/palefire/scripts/palefire_exhibit_access_links.php -- formats=1
+ *   drush php:script themes/custom/palefire/scripts/palefire_exhibit_access_links.php -- formats=1 apply=1
+ *
  * Undo: edit the figure’s caption on the exhibition’s edit form.
  */
 
@@ -67,6 +76,7 @@ foreach ((isset($extra) && is_array($extra)) ? $extra : [] as $arg) {
 }
 $apply = ($args['apply'] ?? '') === '1';
 $only = $args['only'] ?? '';
+$formats_only = ($args['formats'] ?? '') === '1';
 $say = fn (string $line) => print(($apply ? '' : '[dry run] ') . $line . PHP_EOL);
 
 $dir = __DIR__ . '/data/exhibit-access-links';
@@ -77,6 +87,20 @@ if ($only !== '') {
 if (!$files) {
   throw new \RuntimeException('No files in ' . $dir . ($only !== '' ? ' for only=' . $only : '') . '.');
 }
+
+// The text format for a caption that has none.
+$wysiwyg = NULL;
+foreach (filter_formats() as $id => $candidate) {
+  if ($id === 'wysiwyg' || strcasecmp((string) $candidate->label(), 'WYSIWYG') === 0) {
+    $wysiwyg = $id;
+    break;
+  }
+}
+if ($wysiwyg === NULL) {
+  throw new \RuntimeException('No WYSIWYG text format found.');
+}
+// HTML that would show as typed: no format, or Plain text.
+$unformatted = fn (string $html, ?string $format): bool => in_array((string) $format, ['', 'plain_text'], TRUE) && preg_match('#<[a-z][^>]*>#i', $html) === 1;
 
 // Plain text, for comparing a caption with the item’s description.
 $plain = fn (string $html): string => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
@@ -215,6 +239,27 @@ foreach ($files as $file) {
   }
   $say($slug . ': ' . $node->label() . ' (node ' . $node->id() . ')');
 
+  if ($formats_only) {
+    foreach ($figures($node) as $p) {
+      if (!$p->hasField('field_figure_caption')) {
+        continue;
+      }
+      $field = $p->get('field_figure_caption');
+      if (!$unformatted((string) $field->value, $field->format)) {
+        $same++;
+        continue;
+      }
+      $changed++;
+      $say('  + ' . mb_strimwidth($plain((string) $field->value), 0, 90, '…'));
+      if ($apply) {
+        $field->setValue(['value' => $field->value, 'format' => $wysiwyg]);
+        $p->setNewRevision(FALSE);
+        $p->save();
+      }
+    }
+    continue;
+  }
+
   // Each figure by its description (the caption before its line break).
   $by_item = [];
   $by_credit = [];
@@ -276,7 +321,8 @@ foreach ($files as $file) {
       continue;
     }
     // Compared as serialized, so markup alone (<br /> or <br>) isn’t a change.
-    if ($new === Html::serialize(Html::load($old))) {
+    $bad_format = $unformatted($new, $field->format);
+    if (!$bad_format && $new === Html::serialize(Html::load($old))) {
       $same++;
       continue;
     }
@@ -284,7 +330,7 @@ foreach ($files as $file) {
     $say('  + ' . $label);
     $say('      ' . implode(', ', array_map(fn ($l) => $l['text'] . ' <' . $l['url'] . '>', $links)));
     if ($apply) {
-      $field->setValue(['value' => $new, 'format' => $field->format]);
+      $field->setValue(['value' => $new, 'format' => $bad_format ? $wysiwyg : $field->format]);
       $p->setNewRevision(FALSE);
       $p->save();
     }

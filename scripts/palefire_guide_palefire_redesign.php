@@ -2553,6 +2553,11 @@ HTML),
 <li>[design] The search boxes at the top of Special Collections and Oral History are darker, in the same glass as the menu bar, so they stand out from the film behind them. Combined Search, the search window and phones stay as they were.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: Captions that showed their code', <<<'HTML'
+<ul>
+<li>[fix] The caption of Children’s Warbler, in the Audubon exhibition’s manuscripts, shows as a normal caption again instead of as code, and its Louisiana Digital Library link is whole. Any other exhibition caption saved the same way is repaired with it.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
