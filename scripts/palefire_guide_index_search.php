@@ -550,12 +550,12 @@ HTML),
   $text('Wed Dec 16: Choose results to export or print', <<<'HTML'
 <ul>
 <li>Each result that can be cited has Add to list. With anything on the list, a bar at the foot of the window says how many, with Export citations (.ris), Print and Clear. With an empty list, the Export citations card takes every result shown, as before.</li>
-<li>The list carries from one search to the next in the same tab, and the count opens it so any result can be removed. It is gone when the tab closes, since library computers are shared, and nothing is sent to the Libraries.</li>
+<li>The list carries from one search to the next in the same tab, and the count opens it so any result can be removed. Hide folds it away again. It is gone when the tab closes, since library computers are shared, and nothing is sent to the Libraries.</li>
 <li>Keep this list on this device, under the list and off until ticked, holds it in that browser for 30 days after its last change. It does not follow the reader to another device. Clear removes it.</li>
 <li>Print gives a plain list of those records: what each is, its author, source, date and link, and everything in its Show location drawer, opened or not: each library and shelf, each box with its contents and status, what LSU has, and About this item, with the time it was checked. The browser can save it as a PDF.</li>
 <li>The checkbox first hung in the margin as a small empty box, which looked like a form on a page with none. It then became Select with a plus, but a plus on this page opens something, as in Show location. It is now a bookmark and Add to list, at the end of the line that says Book or Finding aid. Once added, the bookmark fills in and it says On your list.</li>
 <li>Left out on purpose: emailing results and saving lists to an account, which would mean keeping personal details.</li>
-<li>The search box no longer gets a full gold frame when it is active. The line that appears along its foot when pointed at stays, with a soft glow rising from it. The Search button is in the same typewriter capitals as the menu at the box’s other end.</li>
+<li>The search box no longer gets a full gold frame when it is active. The line that appears along its foot when pointed at stays, with a soft glow rising from it. Typing stirs the glow, as breath does a candle, and it settles in about a second. It stays still for anyone who asks for less motion. The Search button is in the same typewriter capitals as the menu at the box’s other end.</li>
 </ul>
 HTML),
 ]);

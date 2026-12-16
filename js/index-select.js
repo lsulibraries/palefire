@@ -13,7 +13,8 @@
  * - The count opens the list, each with Remove, since some may be from an
  *   earlier search. Under them, Keep this list on this device, off until
  *   ticked: it then stays in this browser (localStorage) for 30 days from its
- *   last change. Clear ends that too.
+ *   last change. Clear ends that too. Hide folds the list away again, as the
+ *   count and Escape do.
  * - Print makes a plain list of the chosen records, not the page: what each
  *   is, and what its drawer holds, open or not (every copy and its shelf,
  *   box contents, status, About this item), with when that was checked. A
@@ -268,6 +269,11 @@
       panel.hidden = !state;
     };
     count.addEventListener('click', () => open(panel.hidden));
+    // The count's arrow alone wasn't a clear enough way out.
+    keepRow.append(action(Drupal.t('Hide'), 'pf-index-chosen__hide', () => {
+      open(false);
+      count.focus();
+    }));
     bar.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !panel.hidden) {
         open(false);

@@ -57,6 +57,12 @@ it) when it is reversed, and say what replaced it.
   one hover already draws, and the hairline doesn't change. Over the ribbon
   its fill goes from 30% to 55%, to make up for the glow's light. Forced
   colors get an outline, since they drop both.
+- **2026-12-16: the glow is stirred by typing, not left to flicker.** Chosen
+  from six live studies. A candle flickering on its own would have to stop
+  within five seconds (WCAG 2.2.2) and draws the eye while nothing happens;
+  one that answers each key is still when the reader is. The active field's
+  fill over the ribbon went from 55% to 75% with it, so typed words keep
+  4.5:1 at the flame's peak over the brightest ripple.
 
 - **2026-12-16: a printed record has its whole drawer**, with folded values
   open, since nothing opens on paper. Contents have a column of their own,

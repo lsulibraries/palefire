@@ -55,6 +55,7 @@
  *   again whenever results arrive, and Export citations (a card, its markup the
  *   module's) saves the ones on the page as a RIS file for the rest.
  *   Checkboxes, to export or print only some, are index-select.js's.
+ * - Typing stirs the search box's glow (stirGlow()), as breath does a candle.
  */
 (function (Drupal, drupalSettings, once) {
   'use strict';
@@ -2359,6 +2360,36 @@
     button.textContent = whole ? Drupal.t('Show less') : Drupal.t('Read more');
   };
 
+  // Each key in the search box makes its glow waver and settle, in a little
+  // over a second. Picked up from wherever the last key left it, so fast
+  // typing never jumps, and a little different each time. It only answers
+  // typing, so nothing moves by itself. Emptied, the box stays calm: the
+  // placeholder is fainter than typed words, and more light would cost it.
+  const stirGlow = ({ target }) => {
+    const field = target.closest?.('.pf-index__input')?.closest('.pf-index__field');
+    if (!field || !target.value || still() || !field.animate) {
+      return;
+    }
+    let flame = field.querySelector(':scope > .pf-index__flame');
+    if (!flame) {
+      flame = document.createElement('span');
+      flame.className = 'pf-index__flame';
+      flame.setAttribute('aria-hidden', 'true');
+      field.append(flame);
+    }
+    const from = Number(window.getComputedStyle(flame).opacity);
+    const near = (opacity) => opacity * (.75 + Math.random() * .25);
+    flame.getAnimations().forEach((animation) => animation.cancel());
+    flame.animate([
+      { opacity: from },
+      { opacity: near(.85), offset: .16 },
+      { opacity: near(.42), offset: .36 },
+      { opacity: near(.6), offset: .54 },
+      { opacity: near(.2), offset: .76 },
+      { opacity: 0 },
+    ], { duration: 1300, easing: 'ease-in-out' });
+  };
+
   Drupal.behaviors.palefireIndexSearch = {
     attach(context) {
       once('pf-index-states', 'html').forEach(pageStates);
@@ -2375,6 +2406,7 @@
         // auxclick: a middle click opens the form in a new tab.
         document.addEventListener('click', sendFeedback);
         document.addEventListener('auxclick', sendFeedback);
+        document.addEventListener('input', stirGlow);
         document.addEventListener('pointerover', prefetchFeedback);
         document.addEventListener('pointerout', leaveFeedback);
         document.addEventListener('pointerdown', prefetchFeedback);

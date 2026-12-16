@@ -272,9 +272,10 @@ $pf-index-bar-shadow:
   }
 
   &:focus-within {
-    // More fill behind the words, to make up for the glow's light.
+    // More fill behind the words, to make up for the glow's light: at 75% they
+    // keep 4.5:1 over the brightest ripple with the flame at its peak.
     --pf-index-field-tint: 8%;
-    --pf-index-field-glass: 55%;
+    --pf-index-field-glass: 75%;
     transition-duration: $pf-hover-in;
 
     &::before {
@@ -286,6 +287,17 @@ $pf-index-bar-shadow:
       outline: 2px solid Highlight;
     }
   }
+}
+
+// The glow's flame, stirred by typing (stirGlow() in js/index-search.js, which
+// adds it): unseen until then, and again once it settles.
+.pf-index__flame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(70% 130% at 35% 100%, color-mix(in srgb, var(--pf-index-highlight) 30%, transparent), transparent 75%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 // The field's words and its clear button (×), as one: the input fills it,
@@ -5208,7 +5220,11 @@ html.pf-index-docked {
 
 // Keep this list on this device: the filters' own checkbox, under the list and
 // always in view, with what it means under its name.
+// Hide, at the row's end, under the Removes.
 .pf-index-chosen__keep-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
   padding-block: .25rem .75rem;
   border-bottom: 1px solid var(--pf-index-line);
 }
@@ -5226,8 +5242,13 @@ html.pf-index-docked {
   }
 }
 
+.pf-index-chosen__hide {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+}
+
 .pf-index-chosen__keep-about {
-  display: block;
+  grid-area: 2 / 1;
   margin-top: -.5rem;
   padding-inline-start: 1.75rem;
   color: var(--pf-index-muted);

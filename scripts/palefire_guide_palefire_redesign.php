@@ -2588,6 +2588,7 @@ HTML),
 <li>[feature] Add to list, on each result, builds a list to export or print. It carries from one search to the next, and the printed list has each record’s copies, shelves, boxes and details.</li>
 <li>[feature] The list can be kept on the reader’s own device for 30 days. This is off unless ticked, so nothing is left behind on a library computer.</li>
 <li>[design] The active search box on Combined Search has a gold line along its foot with a soft glow above it, in place of a full gold frame, and its Search button matches the lettering of the menu beside it.</li>
+<li>[design] Typing in the Combined Search box stirs its glow like a candle flame, which settles in about a second. It stays still for anyone who asks for less motion.</li>
 <li>[design] The Export citations card shows each program’s logo, in a light or dark version to match the page.</li>
 </ul>
 HTML),
