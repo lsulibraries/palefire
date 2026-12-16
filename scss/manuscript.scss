@@ -1,0 +1,346 @@
+// Palefire — a manuscript's transcription on the object view's stage
+// (js/manuscript.js): the Transcription button, the typeset sheet that
+// fades in over the page, the strip under it with the chosen line's
+// handwriting, and the fold for the full text beside the stage. Its own
+// entry (css/manuscript.css, library palefire/manuscript), attached only
+// where a figure has a line map (palefire_preprocess_paragraph__exhibit_figure()).
+//
+// The sheet is for reading, so it doesn't copy the hand's slant or
+// spacing: level lines, one size, the page's own line breaks, and as much
+// height as they need (it scrolls). A line too long for the sheet runs on,
+// indented. Ink on paper in every reading color: the paper stands for the
+// page it replaces.
+
+@import "variables";
+
+$pf-paper: #f1ead4;
+$pf-ink: #241c12;
+$pf-ink-soft: #62533a; // 6:1 on the paper.
+$pf-ink-line: #7a6a4d; // 4:1 on the paper, for the chosen line's bar.
+
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.pf-a11y-motion) & {
+      @content;
+    }
+  }
+}
+
+// The button has its name in sight, as Hide image does. Only while the
+// frame on the stage is a manuscript's.
+.pf-viewer .pf-manuscript-toggle {
+  grid-auto-flow: column;
+  gap: .5rem;
+  width: auto;
+  padding-inline: .8rem;
+  font: var(--pf-mono-ui)/1.5 var(--pf-viewer-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: color .3s ease, background-color .3s ease;
+
+  &[aria-pressed="true"] {
+    color: var(--bs-body-bg);
+    background: var(--pf-viewer-accent);
+  }
+}
+
+.pf-viewer__stage:not(:has([data-pf-manuscript])) .pf-manuscript-toggle,
+.pf-viewer__stage:has(.pf-viewer__frame.is-read) .pf-viewer__zoom {
+  display: none;
+}
+
+// Out until .is-read: not in the tab order either.
+.pf-manuscript {
+  position: absolute;
+  inset: .5rem 0 0; // clear of the tools
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 54rem);
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+
+  .is-read > & {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  // A short screen (a phone on its side, a page zoomed in): the sheet keeps
+  // a readable height, and the two scroll as one.
+  @media (max-height: 36rem) {
+    grid-template-rows: minmax(10rem, 1fr) auto;
+    overflow-y: auto;
+  }
+
+  @include motion {
+    transition: opacity .5s ease, visibility 0s .5s;
+  }
+}
+
+// Seen at once as it fades in (above, it waits out the fade to hide).
+.pf-viewer__frame.is-read > .pf-manuscript {
+  @include motion {
+    transition: opacity .5s ease;
+  }
+}
+
+.pf-viewer__frame[data-pf-manuscript] > .pf-viewer__img {
+  @include motion {
+    transition: opacity .5s ease, transform .5s cubic-bezier(.2, .7, .2, 1);
+  }
+}
+
+.pf-viewer__frame.is-read > .pf-viewer__img {
+  opacity: 0;
+}
+
+.pf-manuscript__sheet {
+  min-height: 0;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: $pf-ink;
+  background: $pf-paper;
+  scrollbar-width: thin;
+  scrollbar-color: $pf-ink-line transparent;
+
+  @media (min-width: 48rem) {
+    padding: 2rem 2.25rem;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-viewer-accent);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px $pf-ink;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  // Screen readers don't announce a strike (as in .pf-transcription).
+  s {
+    color: $pf-ink-soft;
+    text-decoration-thickness: 1px;
+
+    &::before,
+    &::after {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    &::before {
+      content: " [crossed out: ";
+    }
+
+    &::after {
+      content: "] ";
+    }
+  }
+}
+
+.pf-manuscript__line {
+  display: block;
+  position: relative;
+  padding: .1875rem .75rem .1875rem 2rem;
+  text-indent: -1.25rem;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 0 $pf-ink-line;
+
+  @include motion {
+    transition: background-color .25s ease, box-shadow .25s ease;
+  }
+
+  &.is-current {
+    background: rgba($pf-ink, .08);
+    box-shadow: inset 3px 0 0 0 $pf-ink-line;
+  }
+
+  // Windows high contrast drops both: an outline instead.
+  @media (forced-colors: active) {
+    &.is-current {
+      outline: 1px solid;
+    }
+  }
+}
+
+.pf-manuscript__sheet .pf-manuscript__key {
+  margin: 1.5rem .75rem 0;
+  padding-top: .75rem;
+  font-size: .875rem;
+  color: $pf-ink-soft;
+  border-top: 1px solid rgba($pf-ink, .2);
+}
+
+.pf-manuscript__strip {
+  min-width: 0;
+  padding-top: .5rem;
+}
+
+.pf-manuscript__row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .5rem;
+}
+
+.pf-manuscript__where {
+  flex: 1;
+  margin: 0;
+  font: var(--pf-mono-label)/1.5 var(--pf-viewer-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pf-viewer-muted);
+}
+
+.pf-manuscript__step {
+  &[aria-disabled="true"] {
+    opacity: .35;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+// The handwriting: on a phone wider than the screen, and scrolled, so it
+// stays large enough to read.
+.pf-manuscript__hand {
+  overflow: auto hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pf-viewer-muted) transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-viewer-accent);
+    outline-offset: -2px;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 44rem;
+    height: auto;
+    background: $pf-paper;
+
+    @media (min-width: 62rem) {
+      min-width: 0;
+    }
+  }
+}
+
+// Not on phones: the chosen line is marked in the sheet just above, and the
+// sheet needs the height.
+.pf-manuscript__words {
+  display: none;
+  margin: 0;
+  padding-top: .375rem;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  @media (min-width: 48rem) {
+    display: block;
+  }
+
+  s {
+    text-decoration-thickness: 1px;
+    color: var(--pf-viewer-muted);
+  }
+}
+
+// Below lg the stage is the screen's upper part: while a sheet is read it
+// takes most of the screen, and the text under it the rest.
+@media (max-width: 61.98rem) {
+  .pf-viewer--exhibit.is-staged[open]:has(.pf-viewer__frame.is-read) {
+    grid-template-rows: auto 1px minmax(0, 80svh) minmax(0, 1fr) auto;
+  }
+}
+
+// A manuscript of several pages: their strip keeps within the stage, and
+// while a sheet is read it is the pages' names alone, as on phones, so the
+// sheet has the thumbnails' height.
+.pf-viewer--exhibit .pf-viewer__media:has(> [data-pf-manuscript]) {
+  grid-template-columns: minmax(0, 1fr);
+
+  &:has(> .is-read) {
+    .pf-exhibit-set__thumb {
+      display: none;
+    }
+
+    .pf-exhibit-set {
+      align-items: center;
+    }
+
+    .pf-exhibit-set__pick {
+      width: 100%;
+      min-width: 5rem;
+      min-height: 2.75rem;
+    }
+
+    .pf-exhibit-set > .pf-exhibit-pages__step {
+      margin-top: 0;
+    }
+  }
+}
+
+// The full text beside the stage, folded.
+.pf-manuscript-fold {
+  margin-top: 1.5rem;
+  border-block: 1px solid $pf-hairline;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    font: var(--pf-mono-label)/1.5 var(--pf-viewer-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--pf-viewer-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-viewer-accent);
+      outline-offset: 2px;
+    }
+
+    svg {
+      flex: none;
+      width: 1.1rem;
+
+      @include motion {
+        transition: rotate .35s ease;
+      }
+    }
+  }
+
+  &[open] > summary svg {
+    rotate: 180deg;
+  }
+
+  .pf-transcription {
+    margin-top: 0;
+    padding-top: .5rem;
+    border-top: 0;
+  }
+
+  // The fold's own name says it.
+  .pf-transcription .pf-guide-prose h4:first-child {
+    display: none;
+  }
+}

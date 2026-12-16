@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-14:** The clearer glass of Combined Search's field is on the other search fields too: the heroes' on /v2/special and /v2/oralhistory over their film, from 44rem (30% of the fill, a 10px blur; phones keep the solid field, where the film is bare behind it), and the header's search window (30% and 10px, was 70% and 14px). Measured: under a frame of pure white the heroes' typed words keep 9:1 and the placeholder 5.3:1; in the window, with a ripple's lift counted, 7.9:1 and 6:1. Both placeholders are brighter over the glass (`_landing-features.scss`, `_ribbon.scss`).
+
 - **2026-12-14:** Ctrl+K reaches Oral History's hero search too, with its key hint. The key came with the typed examples, which only Special Collections has; `landing.html.twig` now sets `data-pf-search-key` on both heroes and `data-pf-examples` where there are examples.
 
 - **2026-12-14:** On phones, Upcoming under the Special Collections search sits on the same solid plate as Find us after it, instead of on the film: the plate's fade from the film now starts under the search (4rem, above the Upcoming label), its color runs past the list's foot to meet Find us, and Find us is solid from its top (`_hero-find-us-plate.scss`, under 44rem, only where the hero has both; the fade is now the `pf-plate-fade()` function).

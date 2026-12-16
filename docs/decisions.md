@@ -381,6 +381,15 @@ it) when it is reversed, and say what replaced it.
   click. The mega menu article is left out because the menus are plain
   lists. The public page names Origami and Palefire once, in its
   introduction.
+- **2026-12-16: a manuscript's transcription is a typeset sheet, not a wipe
+  or an overlay.** The Transcription button fades the scan into level type of
+  one size that takes the height it needs and scrolls; the chosen line's
+  handwriting shows in a strip under it, over its words. A wipe cuts every
+  line mid-sentence and a half fade makes hand and type both unreadable. Type
+  laid along the slanted lines was mocked up
+  (`docs/mockups/manuscript-transcription.html`) and was too small and uneven
+  to read. Matching is by line, not by word. The full transcription stays in
+  the panel, folded.
 - **2026-12-11: "Exhibition text" heads the entry's text in the object view.**
   Chosen over "Curators' text" (wrong where students or fellows wrote it)
   and "Panel text" (the viewer's column is already called the panel, and a

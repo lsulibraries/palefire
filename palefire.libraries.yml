@@ -655,6 +655,20 @@ exhibition:
     - palefire/global
     - palefire/viewer
 
+# A manuscript's transcription on the object view's stage (the line maps in
+# transcripts/manuscripts/). Attached by
+# palefire_preprocess_paragraph__exhibit_figure(), only with a figure that
+# has one.
+manuscript:
+  css:
+    component:
+      css/manuscript.css: {}
+  js:
+    js/manuscript.js: {}
+  dependencies:
+    - core/drupal
+    - palefire/exhibition
+
 # The exhibitions band (includes/exhibit-carousel.html.twig: the canvas
 # rail, plate and summaries) and the Exhibitions page's table switch.
 # Attached by the band's template, on the Exhibitions page and a tile

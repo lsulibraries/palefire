@@ -211,6 +211,7 @@ Run on production from the theme folder:
 | `docs/performance-testing.md` | Server timing, client-side trace method, `:has()` costs, measurement log |
 | `docs/redesign-screenshots.md` | Retaking the before and after screenshots of "A New Look for LSU Libraries" (`build/redesign-shots/`) |
 | `docs/read-along-captions.md` | Caption timing method for audio clips |
+| `docs/manuscript-transcriptions.md` | Manuscripts read as type: line maps, their format, readings to check |
 | `docs/rpoe-advocate-pages.md` | Steps for the held newspaper pages |
 | `docs/analytics/` | Collection figures and how to recount them |
 | `docs/decisions.md` | Settled design and naming choices, dated |

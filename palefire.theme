@@ -6563,7 +6563,7 @@ function palefire_preprocess_node(array &$variables): void {
  * @param bool $eager
  *   TRUE for the first image on screen (the exhibition's title page).
  *
- * @return array{src: string, srcset: string, sizes: string, width: ?int, height: ?int, alt: string, full: string, loading: string}|null
+ * @return array{src: string, srcset: string, sizes: string, width: ?int, height: ?int, alt: string, full: string, loading: string, lines: string}|null
  */
 function _palefire_exhibit_image(FieldItemInterface $image, string $sizes, CacheableMetadata $cache, bool $eager = FALSE): ?array {
   $file = $image->entity;
@@ -6608,7 +6608,24 @@ function _palefire_exhibit_image(FieldItemInterface $image, string $sizes, Cache
     'full' => $candidates ? end($candidates) : $original,
     'loading' => $eager ? 'eager' : 'lazy',
     'focus' => _palefire_focal_point($file, $width, $height, $cache),
+    'lines' => _palefire_manuscript_lines($uri),
   ];
+}
+
+/**
+ * The URL of a manuscript scan's line map, or ''.
+ *
+ * transcripts/manuscripts/<the file's name>.json holds where each written
+ * line sits on the scan and its words (js/manuscript.js). A copy Drupal
+ * renamed on upload (manuscript-the-bear-1_0.jpg) is the same scan.
+ */
+function _palefire_manuscript_lines(string $uri): string {
+  $name = preg_replace('/_\d+$/', '', pathinfo($uri, PATHINFO_FILENAME));
+  if (!preg_match('/^manuscript-[a-z0-9-]+$/', $name)) {
+    return '';
+  }
+  $file = \Drupal::service('extension.list.theme')->getPath('palefire') . '/transcripts/manuscripts/' . $name . '.json';
+  return file_exists($file) ? \Drupal::service('file_url_generator')->generateString($file) . '?v=' . filemtime($file) : '';
 }
 
 /**
@@ -7832,6 +7849,10 @@ function palefire_preprocess_paragraph__exhibit_figure(array &$variables): void 
   if (!$paragraph->get('field_figure_image')->isEmpty()) {
     $item = _palefire_media_image_item($paragraph->get('field_figure_image')->first(), $cache);
     $variables['image'] = $item ? _palefire_exhibit_image($item, $sizes, $cache) : NULL;
+    // A manuscript's page: its transcription on the object view's stage.
+    if (!empty($variables['image']['lines'])) {
+      $variables['#attached']['library'][] = 'palefire/manuscript';
+    }
   }
   $variables['layout'] = $in_group ? 'group' : $layout;
   // "k rot tx ty": four numbers, else nothing.

@@ -2385,12 +2385,21 @@
       return;
     }
     heads.forEach((head, i) => head.classList.toggle('is-current', i === index));
-    if (scroll) {
+    // Nothing to bring up while the transcription is folded (manuscript()).
+    if (scroll && heads[index].getClientRects().length) {
       const panel = view.panel;
       const top = panel.querySelector('.pf-viewer__top');
       const y = Math.max(0, panel.scrollTop + heads[index].getBoundingClientRect().top - panel.getBoundingClientRect().top - (top ? top.offsetHeight : 0) - 16);
       const near = Math.abs(y - panel.scrollTop) <= panel.clientHeight;
       panel.scrollTo({ top: y, behavior: near && !reduceMotion() ? 'smooth' : 'auto' });
+    }
+  }
+
+  // A manuscript's page (a picture with a line map): its transcription on
+  // the stage (js/manuscript.js, loaded only where there is one).
+  function manuscript(view, link) {
+    if (Drupal.palefireManuscript) {
+      Drupal.palefireManuscript.show(view, link);
     }
   }
 
@@ -2485,6 +2494,7 @@
         box.append(shownImg);
         view.zoom.setAttribute('aria-pressed', 'false');
         view.media.replaceChildren(box, strip.el);
+        manuscript(view, item.links[0]);
         const img = box.querySelector('.pf-viewer__img.is-entering');
         if (img) {
           // Its hidden style read first, so the opacity transitions.
@@ -2633,6 +2643,7 @@
       img.dataset.full = media.links[0].href;
       frame.append(img);
       view.media.replaceChildren(frame);
+      manuscript(view, media.links[0]);
     }
     else if (tile.querySelector('.pf-exhibit-reel')) {
       // A clip with no picture: a tape deck (stageDeck()), or, where it
@@ -2695,6 +2706,11 @@
       kicker.className = 'pf-viewer__kicker';
       kicker.textContent = Drupal.t('Exhibition text');
       view.body.prepend(kicker);
+    }
+    // A transcription the stage can show is folded in the panel.
+    const written = entry.querySelector('[data-pf-lines]') && view.body.querySelector('.pf-transcription');
+    if (written && Drupal.palefireManuscript) {
+      Drupal.palefireManuscript.fold(written);
     }
     if (set) {
       const at = Math.max(0, Array.from(view.media.querySelectorAll('.pf-exhibit-set__pick')).findIndex((el) => el.hasAttribute('aria-current')));

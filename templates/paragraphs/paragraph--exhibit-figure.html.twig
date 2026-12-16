@@ -16,6 +16,9 @@
  *
  * - link: ['url', 'external'] (a book cover's catalog record), or NULL.
  *
+ * - image.lines: a manuscript page's line map (transcripts/manuscripts/),
+ *   or ''. js/manuscript.js offers its transcription on the stage.
+ *
  * The image is a link to its largest version, so without JS it opens on
  * its own; js/exhibition.js opens it in the lightbox instead, with the
  * gallery's other images. With a link, the image links there instead: the
@@ -66,7 +69,8 @@
       <a class="pf-exhibit-figure__link" href="{{ image.full }}" data-pf-lightbox
          {% if image.width %}data-width="{{ image.width }}" data-height="{{ image.height }}"{% endif %}
          {% if align %}data-pf-align="{{ align }}"{% endif %}
-         {% if focus %}data-pf-focus="{{ focus }}"{% endif %}>
+         {% if focus %}data-pf-focus="{{ focus }}"{% endif %}
+         {% if image.lines %}data-pf-lines="{{ image.lines }}"{% endif %}>
         <span class="pf-exhibit-figure__frame">
           <img class="pf-exhibit-figure__img{{ focus ? ' pf-exhibit-focus' }}" src="{{ image.src }}"
                {% if focus %}style="{{ focus }}"{% endif %}

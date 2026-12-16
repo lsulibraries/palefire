@@ -313,10 +313,13 @@
           {% for tile in group.tiles %}
             {% set image = tile.images|first %}
             {# Each band opens with its tile's format, drawn small: a clip's
-               sound wave in the accent (it moves once on hover), else a
-               picture, a calendar (a dated event) or a paragraph, muted. #}
+               sound wave in the accent (it moves once on hover), a
+               manuscript's scroll in the accent too, else a picture, a calendar (a dated event) or a paragraph, muted. #}
             {% if tile.audio %}
               {% set mark %}<svg class="pf-exhibit-wall__mark pf-exhibit-wall__mark--audio" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x="0" y="3.5" width="2" height="4" rx="1"/><rect x="3" y="1" width="2" height="9" rx="1"/><rect x="6" y="0" width="2" height="11" rx="1"/><rect x="9" y="2" width="2" height="7" rx="1"/><rect x="12" y="3.5" width="2" height="4" rx="1"/></svg>{% endset %}
+            {% elseif image.lines %}
+              {# A manuscript with a transcription to read (js/manuscript.js): a scroll, in the accent as a clip's wave is. #}
+              {% set mark %}<svg class="pf-exhibit-wall__mark pf-exhibit-wall__mark--manuscript" viewBox="0 1 16 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4.5 11V4A1.75 1.75 0 0 0 1 4v1.5h3.5M2.75 2.25h8A1.75 1.75 0 0 1 12.5 4v5.5M6.5 11H15v1a1.75 1.75 0 0 1-1.75 1.75H6.25A1.75 1.75 0 0 1 4.5 12v-1M7 5.5h3M7 8h3"/></svg><span class="visually-hidden">{{ 'Manuscript'|t }} </span>{% endset %}
             {% elseif image %}
               {% set mark %}<svg class="pf-exhibit-wall__mark" viewBox="0 0 14 11" aria-hidden="true" focusable="false"><rect x=".75" y=".75" width="12.5" height="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 9 5.5 5.25l2.25 2.5L9.5 6l2 3z" fill="currentColor"/><circle cx="9.75" cy="3.6" r="1.15" fill="currentColor"/></svg>{% endset %}
             {% elseif tile.note %}

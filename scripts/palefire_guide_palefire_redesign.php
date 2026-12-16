@@ -2558,6 +2558,13 @@ HTML),
 <li>[fix] The caption of Children’s Warbler, in the Audubon exhibition’s manuscripts, shows as a normal caption again instead of as code, and its Louisiana Digital Library link is whole. Any other exhibition caption saved the same way is repaired with it.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: Read Audubon’s manuscripts as type', <<<'HTML'
+<ul>
+<li>[feature] Audubon’s manuscripts have a Transcription button in the picture viewer. It turns the page into clear, level type with his own line breaks. Point at a line, or step with the arrows, and a strip shows that line in his hand above its words.</li>
+<li>[design] A small scroll marks the manuscripts in their gallery, where a clip has its sound wave. The full transcription beside the picture is now folded, so the exhibition’s text stands on its own.</li>
+<li>[accessibility] The type can be enlarged, selected and read by a screen reader, which says which words were crossed out. The lines can be stepped through by keyboard.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

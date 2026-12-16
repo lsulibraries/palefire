@@ -5690,6 +5690,13 @@ html[data-pf-mode="exhibition"] .pf-exhibit-wall {
   color: var(--pf-exhibit-muted);
 }
 
+.pf-exhibit-wall__mark--manuscript {
+  width: 1rem;
+  height: 0.875rem;
+  color: var(--pf-exhibit-accent);
+  fill: none;
+}
+
 .pf-exhibit-wall__mark--audio {
   color: var(--pf-exhibit-accent);
 
