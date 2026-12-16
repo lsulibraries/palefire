@@ -37,6 +37,65 @@ $pf-index-bar-shadow:
   }
 }
 
+// A checkbox or round button: square and clear, as the page's fields, filled
+// with the accent once chosen. The filters' and the results' own.
+@mixin pf-index-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 1px solid var(--pf-index-control);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+
+  @include pf-index-motion {
+    transition: background-color $pf-hover-out ease, border-color $pf-hover-out ease;
+  }
+
+  &::before {
+    content: "";
+    width: .625rem;
+    height: .3125rem;
+    border-bottom: 2px solid var(--pf-g-on-accent, #000);
+    border-inline-start: 2px solid var(--pf-g-on-accent, #000);
+    opacity: 0;
+    transform: translateY(-.0625rem) rotate(-45deg);
+  }
+
+  &:hover {
+    border-color: var(--pf-index-fg);
+    transition-duration: $pf-hover-in;
+  }
+
+  // The tick is the fill's own color, deepened, as a duotone icon pairs two
+  // tones of one hue: a darker shade on a dark swatch's light accent, a paler
+  // tint on a light swatch's dark one. At 60% it keeps 4:1 or more against
+  // the fill on every swatch (WCAG 1.4.11 asks 3:1).
+  &:checked {
+    border-color: var(--pf-index-accent);
+    background: var(--pf-index-accent);
+
+    &::before {
+      border-color: color-mix(in srgb, var(--pf-index-accent), var(--pf-g-on-accent, #000) 60%);
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &:checked {
+      background: Highlight;
+      forced-color-adjust: none;
+
+      &::before {
+        border-color: HighlightText;
+      }
+    }
+  }
+}
+
 @mixin pf-index-label {
   font-family: var(--pf-toc-font, "Consolas", "Monaco", monospace);
   font-size: var(--pf-mono-label, .75rem);
@@ -704,6 +763,29 @@ $pf-index-bar-shadow:
   }
 }
 
+// A program's logo (palefire_search, once all of them are in the site's
+// libraries folder): its light or its dark version, for the page's colors.
+.pf-index__cites-logo {
+  display: block;
+  margin-bottom: .375rem;
+
+  svg {
+    display: block;
+    width: auto;
+    max-width: min(11rem, 100%);
+    height: 1.5rem;
+  }
+
+  &--dark,
+  [data-bs-theme="dark"] & {
+    display: none;
+  }
+
+  [data-bs-theme="dark"] &--dark {
+    display: block;
+  }
+}
+
 .pf-index__cites-how {
   @include pf-index-label;
   color: var(--pf-g-muted, var(--bs-secondary-color));
@@ -713,7 +795,8 @@ $pf-index-bar-shadow:
 // so what passes under it is covered whole.
 .pf-index__cites-save {
   position: sticky;
-  bottom: 0;
+  // Over the card's foot padding, so no text shows below it.
+  bottom: -1.5rem;
   justify-content: center;
   margin-top: .75rem;
 
@@ -1149,62 +1232,8 @@ $pf-index-bar-shadow:
   border-bottom: 1px solid var(--pf-index-line);
   cursor: pointer;
 
-  // Square and clear, as the page's fields, filled with the accent once chosen.
   input {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin: 0;
-    border: 1px solid var(--pf-index-control);
-    background: transparent;
-    appearance: none;
-    cursor: pointer;
-
-    @include pf-index-motion {
-      transition: background-color $pf-hover-out ease, border-color $pf-hover-out ease;
-    }
-
-    &::before {
-      content: "";
-      width: .625rem;
-      height: .3125rem;
-      border-bottom: 2px solid var(--pf-g-on-accent, #000);
-      border-inline-start: 2px solid var(--pf-g-on-accent, #000);
-      opacity: 0;
-      transform: translateY(-.0625rem) rotate(-45deg);
-    }
-
-    &:hover {
-      border-color: var(--pf-index-fg);
-      transition-duration: $pf-hover-in;
-    }
-
-    // The tick is the fill's own color, deepened, as a duotone icon pairs two
-    // tones of one hue: a darker shade on a dark swatch's light accent, a paler
-    // tint on a light swatch's dark one. At 60% it keeps 4:1 or more against
-    // the fill on every swatch (WCAG 1.4.11 asks 3:1).
-    &:checked {
-      border-color: var(--pf-index-accent);
-      background: var(--pf-index-accent);
-
-      &::before {
-        border-color: color-mix(in srgb, var(--pf-index-accent), var(--pf-g-on-accent, #000) 60%);
-        opacity: 1;
-      }
-    }
-
-    @media (forced-colors: active) {
-      &:checked {
-        background: Highlight;
-        forced-color-adjust: none;
-
-        &::before {
-          border-color: HighlightText;
-        }
-      }
-    }
+    @include pf-index-check;
   }
 
   // One choice to a filter: round, and solid once chosen, so filled against
@@ -2903,6 +2932,43 @@ html.pf-index-docked {
       transition: none;
     }
   }
+}
+
+// Choosing a result to export or print (index-select.js), on each that can be
+// cited. At the row's end, over the text, which keeps clear of it from the
+// start, so nothing moves when the script adds it. From 75rem, where the
+// results bar no longer runs beside the rows, it hangs in the margin instead.
+.pf-index-row__text:has(.Z3988) {
+  position: relative;
+
+  @media (max-width: 74.98rem) {
+    > :is(.pf-index-row__tags, .pf-index-row__title) {
+      padding-inline-end: 2.75rem;
+    }
+  }
+}
+
+.pf-index-row__choose {
+  position: absolute;
+  top: -.75rem;
+  inset-inline-end: -.8125rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+
+  input {
+    @include pf-index-check;
+  }
+
+  @media (min-width: 75rem) {
+    inset-inline: -2.75rem auto;
+  }
+}
+
+.pf-index-row__text:hover > .pf-index-row__choose input:not(:checked) {
+  border-color: var(--pf-index-fg);
 }
 
 // A picture at the row's end when there is one. The box is sized by CSS, so the
@@ -4919,6 +4985,215 @@ html.pf-index-docked {
   }
 }
 
+// What's chosen: a slim bar at the foot of the window, the header's glass, with
+// the count (which opens the list) and what to do with them.
+.pf-index-chosen {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1020;
+  border-top: 1px solid var(--pf-index-line);
+  background: rgba(var(--pf-g-chrome-rgb, var(--bs-body-bg-rgb)), .92);
+  color: var(--pf-index-fg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include pf-index-motion {
+    animation: pf-index-chosen-in .35s var(--pf-index-ease);
+  }
+
+  @include pf-solid-chrome {
+    background: var(--pf-g-surface, var(--bs-body-bg));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@keyframes pf-index-chosen-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.pf-index-chosen__line,
+.pf-index-chosen__list {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+}
+
+.pf-index-chosen__line {
+  display: flex;
+  align-items: center;
+  gap: clamp(.25rem, 2vw, 1rem);
+  min-height: 3.5rem;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pf-index .pf-index-chosen button {
+  min-height: 2.75rem;
+  padding: 0 .5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: .9375rem;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-index-highlight);
+    outline-offset: -2px;
+  }
+}
+
+.pf-index .pf-index-chosen .pf-index-chosen__count {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  margin-inline: -.5rem auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+
+    @include pf-index-motion {
+      transition: transform .2s ease;
+    }
+  }
+
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+}
+
+.pf-index-chosen__action,
+.pf-index-chosen__remove {
+  text-decoration: underline;
+  text-decoration-color: var(--pf-index-line);
+  text-underline-offset: .28em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.pf-index .pf-index-chosen .pf-index-chosen__export {
+  padding-inline: 1.125rem;
+  background: var(--pf-index-accent);
+  color: var(--pf-g-on-accent, #000);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+.pf-index-chosen__list {
+  max-height: min(22rem, 50vh);
+  padding-top: .5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  list-style: none;
+
+  &[hidden] {
+    display: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--pf-index-line);
+    font-size: .9375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Room under the page for the bar, so it never sits on the last line or on
+// what has the keyboard's focus (WCAG 2.4.11).
+html.pf-index-has-chosen {
+  scroll-padding-bottom: 5rem;
+
+  body {
+    padding-bottom: 3.5rem;
+  }
+}
+
+.pf-index-print {
+  display: none;
+}
+
+// The chosen records on paper (index-select.js), in place of the page.
+@media print {
+  html.pf-index-has-chosen body {
+    padding-bottom: 0;
+  }
+
+  html.pf-index-printing body > :not(.pf-index-print) {
+    display: none !important;
+  }
+
+  html.pf-index-printing .pf-index-print {
+    display: block;
+    color: #111;
+    font-size: 10.5pt;
+    line-height: 1.45;
+
+    h1 {
+      margin: 0;
+      font-size: 22pt;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ol {
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding-block: .75rem;
+      border-top: 1px solid #c8c8c8;
+      break-inside: avoid;
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      margin: 0 0 .125rem;
+      font-size: 12.5pt;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+  }
+
+  .pf-index-print__from,
+  .pf-index-print__when,
+  .pf-index-print__type {
+    color: #555;
+    font-size: 9pt;
+  }
+}
+
 // Printed: the search and its results as a plain list in one column. The
 // paper, the header, footer and motion are site-wide (base/_print.scss);
 // here every control (search field, modes, filters, sort, Show location,
@@ -4957,6 +5232,8 @@ html.pf-index-docked {
   .pf-index-row__item-link,
   .pf-index-row .pf-button--secondary,
   .pf-index-row__login,
+  .pf-index-row__choose,
+  .pf-index-chosen,
   .pf-index-feedback {
     display: none;
   }

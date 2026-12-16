@@ -162,7 +162,8 @@ HTML, 'callout'),
     ['running', 'Result row design', 'Rows keep their hairlines and boxed type labels, with the Show location button to the left of the availability text, saying Hide once open. An open result\'s table sits on a soft panel. Hatched rows were tried and withdrawn as confusing. Four more designs are drafted, and none is chosen yet.'],
     ['running', 'Catalog first', 'Catalog comes first in Research and Special Collections. In Special Collections it sits above the Special Collections Guides and Oral histories sections and the PDF Finding Aids list, set to Special Collections, until a source is chosen.'],
     ['running', 'Show more results', 'Long lists have a button that adds the next results under the current ones, and the pager stays for jumping ahead. A shared link, a reload or Back brings back every result shown, not only the last batch, and a Copy link button beside Go to page copies that link (Share on phones). Needs a check on production.'],
-    ['running', 'Citations', 'Zotero reads the results from the page, and Export citations downloads them as a RIS file for EndNote, Mendeley and RefWorks. Checked against Zotero’s own code on sample records. Needs a check on production with each program.'],
+    ['running', 'Citations', 'Zotero reads the results from the page, and Export citations downloads them as a RIS file for EndNote, EndNote Fusion (formerly RefWorks) and Mendeley. Checked against Zotero’s own code on sample records. Needs a check on production with each program.'],
+    ['running', 'Choosing results', 'A checkbox on each result that can be cited, with a bar to export, print or clear the ones selected, kept from search to search in the same tab. Needs a check on production.'],
     ['running', 'Results bar', 'The count and the words searched stay in view while scrolling, under the page bar.'],
     ['running', 'Your own source order', 'Source options can be dragged or moved up with a button, and the sections follow. Each browser keeps its own order, with a Reset order button.'],
     ['running', 'Databases from the A–Z list', 'Databases searches the A–Z Databases list, subjects included (nutrition: 18 databases, where the website’s copy found 2), with the website’s copy as a stand-in if the list doesn’t answer. Its full list and Research Guides’ are on this page, filtered to that source. Needs a check on production.'],
@@ -535,14 +536,23 @@ HTML),
 <li>Chosen from three studies side by side (docs/mockups/search-scope-menu.html): an open label with a divider read as a heading, and the browser’s own menu can’t say what each place covers.</li>
 </ul>
 HTML),
-  $text('Wed Dec 16: Citations for Zotero, EndNote, Mendeley and RefWorks', <<<'HTML'
+  $text('Wed Dec 16: Citations for Zotero, EndNote and Mendeley', <<<'HTML'
 <ul>
 <li>Zotero can save results straight from the page: its browser button lists them, and the reader ticks the ones to keep. This covers the Catalog, Discovery, the Scholarly Repository, E-Textbooks, PDF Finding Aids and Oral histories. Finding aids are saved as manuscripts and oral histories as interviews.</li>
 <li>Outside sources arrive after the page opens, so the page tells Zotero to look again each time a section, more results or a new search comes in.</li>
 <li>A Catalog citation gains its publisher, place, edition and ISBN when the record’s locations load. A finding aid gains its author and dates from its Catalog record the same way.</li>
 <li>Export citations, beside Feedback and Search tips, opens a card that says how each program works with the page, with a button that downloads the results shown as one RIS file. It appears only when a result can be cited.</li>
-<li>The programs are named in type, not shown as logos: the logos are trademarks, and four sets of brand colors would compete with the results.</li>
+<li>The card can show each program’s logo, in a light or dark version to match the page. The logos are trademarks, so the files stay on the server, and the names are set in type until all four programs’ files are there.</li>
+<li>RefWorks became EndNote Fusion in October 2026, so the card uses the new name and says what it was.</li>
 <li>Known limits: Zotero keeps a snapshot of the results page with each item it saves here, and RIS has no type for an interview, so the file calls oral histories personal communications with a note naming the interviewer.</li>
+</ul>
+HTML),
+  $text('Wed Dec 16: Choose results to export or print', <<<'HTML'
+<ul>
+<li>Each result that can be cited has a checkbox. Once one is ticked, a bar at the foot of the window says how many are selected, with Export, Print and Clear. With none ticked, Export citations takes every result shown, as before.</li>
+<li>The selection carries from one search to the next in the same tab, and the count opens a list where any can be removed. It is gone when the tab closes, since library computers are shared, and nothing is sent or saved anywhere else.</li>
+<li>Print gives a plain list of the selected records: what each is, its author, source and date, its call number and link, and where it was held with the time that was checked. The browser can save it as a PDF.</li>
+<li>Left out on purpose: emailing results and saving lists to an account, which would mean keeping personal details.</li>
 </ul>
 HTML),
 ]);

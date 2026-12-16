@@ -39,15 +39,32 @@ it) when it is reversed, and say what replaced it.
 
 ## Naming and search
 
-- **2026-12-16: citations are COinS, and the programs are named in type.**
+- **2026-12-16: chosen results are kept for the tab, not the visitor.**
+  They carry from search to search so a list can be built from several, in
+  `sessionStorage`, so they're gone when the tab closes: library computers
+  are shared. No accounts, saved lists or emailing, which would hold
+  personal data. Nothing chosen means every result shown, as before. The
+  checkboxes keep the fields' 3:1 line at rest, not a fainter one, and hang
+  in the margin from 75rem, where the held results bar is out of the way.
+
+- **2026-12-16: citations are COinS.**
   Page-level `citation_*` tags describe one work, not a list, and unAPI has
   Zotero fetch every record one at a time before it shows its list. COinS
   needs no request, and Dublin Core with Zotero's type names covers
   manuscripts and interviews. The RIS file is built in the browser from the
-  same data. Zotero, EndNote, Mendeley and RefWorks are set in type on the
-  Export citations card, not as logos: those are trademarks, the repo is
-  public, and four brands' colors would compete with the page. The card opens
-  on a click, not on hover, so it works by touch and keyboard.
+  same data. The Export citations card opens on a click, not on hover, so it
+  works by touch and keyboard.
+
+- **2026-12-16: the citation programs show their logos, all four or none.**
+  Each has a light and a dark file in the site's `/libraries/citation-logos`,
+  outside this public repo, since they are trademarks. Until all eight files
+  are there the card sets the names in type: one logo among three names would
+  read as a preference. They name the programs the file works with and
+  nothing more, so they're small, unaltered in shape and with no claim of
+  partnership. Zotero publishes both versions. The others come from the
+  companies' own sites: Mendeley's white header logo, with a dark one-color
+  version for light pages, and the EndNote and EndNote Fusion (RefWorks until
+  October 2026) wordmarks, with a white version for dark pages.
 
 - **2026-12-14: with words searched, they are Combined Search's title**, with
   "Combined Search" in the kicker and the total and scope on a line under it

@@ -570,6 +570,7 @@ index-search:
       css/index-search.css: {}
   js:
     js/index-search.js: {}
+    js/index-select.js: {}
     js/index-flair.js: {}
     js/index-ribbon.js: {}
     js/index-scope.js: {}

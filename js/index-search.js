@@ -54,6 +54,7 @@
  *   (palefire_search's Citation.php) in an empty span. Zotero is told to look
  *   again whenever results arrive, and Export citations (a card, its markup the
  *   module's) saves the ones on the page as a RIS file for the rest.
+ *   Checkboxes, to export or print only some, are index-select.js's.
  */
 (function (Drupal, drupalSettings, once) {
   'use strict';
@@ -171,7 +172,6 @@
     const added = more.split('&').filter((pair) => !has.has(kind(pair)));
     if (added.length) {
       span.title = [span.title, ...added].join('&');
-      citesChanged();
     }
   };
 
@@ -189,12 +189,24 @@
       const open = root?.querySelector('[data-pf-index-export-open]');
       const save = root?.querySelector('[data-pf-index-export]');
       const count = root ? citesIn(root).length : 0;
+      // Results chosen with their checkboxes (index-select.js) go instead of
+      // every one shown, and may be from an earlier search.
+      const chosen = Drupal.palefireChosen?.().length || 0;
       if (open) {
-        open.hidden = !count;
+        open.hidden = !count && !chosen;
       }
-      if (save && count) {
+      if (save && chosen) {
+        save.textContent = Drupal.formatPlural(chosen, 'Download 1 selected citation', 'Download @count selected citations');
+      }
+      else if (save && count) {
         save.textContent = Drupal.formatPlural(count, 'Download 1 citation', 'Download @count citations');
       }
+      // Its note says the file holds what's shown.
+      const note = save?.parentElement.querySelector('dl + p');
+      if (note) {
+        note.hidden = chosen > 0;
+      }
+      document.dispatchEvent(new Event('pf-index-cites'));
       document.dispatchEvent(new Event('ZoteroItemUpdated', { bubbles: true, cancelable: true }));
     }, CITES_SETTLE_MS);
   };
@@ -262,19 +274,14 @@
     return [...lines.filter(([, value]) => value).map(([tag, value]) => `${tag}  - ${value.replace(/\s+/g, ' ')}`), 'ER  - ', ''].join('\r\n');
   };
 
-  // Export citations' Download: every result on the page that can be cited,
-  // named for the search. Made here, so nothing more is asked of the server.
-  const exportCites = (event) => {
-    const button = event.target.closest('[data-pf-index-export]');
-    if (!button) {
+  // Citations as a RIS file, named for the search or by name. Made here, so
+  // nothing more is asked of the server.
+  const saveCites = (cites, name = '') => {
+    const root = document.querySelector('[data-pf-index]');
+    if (!root || !cites.length) {
       return;
     }
-    const root = button.closest('[data-pf-index]');
-    const cites = citesIn(root);
-    if (!cites.length) {
-      return;
-    }
-    const words = (new URLSearchParams(window.location.search).get('q') || '').normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+    const words = (name || new URLSearchParams(window.location.search).get('q') || '').normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([cites.map(toRis).join('\r\n')], { type: 'application/x-research-info-systems;charset=utf-8' }));
     link.download = `${['lsu-libraries', words].filter(Boolean).join('-')}.ris`;
@@ -287,6 +294,22 @@
     // After the browser has taken it.
     window.setTimeout(() => URL.revokeObjectURL(link.href), 10000);
     Drupal.announce(Drupal.formatPlural(cites.length, '1 citation exported.', '@count citations exported.'));
+  };
+
+  // Export citations' Download: the results chosen, or every one on the page
+  // that can be cited.
+  const exportCites = (event) => {
+    const button = event.target.closest('[data-pf-index-export]');
+    if (!button) {
+      return;
+    }
+    const chosen = Drupal.palefireChosen?.() || [];
+    saveCites(chosen.length ? chosen : citesIn(button.closest('[data-pf-index]')), chosen.length ? 'selected' : '');
+  };
+
+  // For index-select.js.
+  Drupal.palefireCites = {
+    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(),
   };
 
   // One row's place filled from its part of an answer. false: nothing for it.
@@ -304,6 +327,7 @@
     }
     fillSummary(place, found.dataset.pfIndexSummary);
     addToCite(place, found.dataset.pfIndexCite);
+    citesChanged();
     addItemLink(place);
     return true;
   };

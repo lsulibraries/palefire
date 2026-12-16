@@ -2584,7 +2584,9 @@ HTML),
 HTML),
   $text('Wed Dec 16: Save search results to Zotero and other citation tools', <<<'HTML'
 <ul>
-<li>[feature] Combined Search results can go straight into citation software. Zotero’s browser button lists the results to save, and Export citations downloads them as a file for EndNote, Mendeley or RefWorks. Finding aids and oral histories are included.</li>
+<li>[feature] Combined Search results can go straight into citation software. Zotero’s browser button lists the results to save, and Export citations downloads them as a file for EndNote, EndNote Fusion (formerly RefWorks) or Mendeley. Finding aids and oral histories are included.</li>
+<li>[feature] Tick the results you want to export or print only those. The selection carries from one search to the next, and the printed list has each record’s call number and location.</li>
+<li>[design] The Export citations card shows each program’s logo, in a light or dark version to match the page.</li>
 </ul>
 HTML),
 ]);
