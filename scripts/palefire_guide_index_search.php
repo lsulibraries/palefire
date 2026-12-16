@@ -561,6 +561,14 @@ HTML),
 <li>The search box no longer gets a full gold frame when it is active. The line that appears along its foot when pointed at stays, with a soft glow rising from it. Typing stirs the glow, as breath does a candle, and it settles in about a second. It stays still for anyone who asks for less motion. The Search button is in the same typewriter capitals as the menu at the box’s other end.</li>
 </ul>
 HTML),
+  $text('Wed Dec 16: What’s new', <<<'HTML'
+<ul>
+<li>A quiet What’s new line, with the date of the newest change, sits under Export citations (at the end of the page on a phone). It opens a card like Search tips with the last 30 days of changes, by day, in plain words. Only changes a visitor would notice are listed; this log stays the full record.</li>
+<li>Export citations, Print, Copy link to list and Clear have icons in the same two-tone style as Feedback and Search tips, on anything wider than a phone.</li>
+<li>The list’s name is now an option, Name this list, over Keep this list on this device. Its field shows only when the box is ticked, and unticking it takes the name off. The bar then says it too: 2 on your Louisiana history list.</li>
+<li>It says What’s new and not Last updated, which could be taken for when the Catalog was last updated.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

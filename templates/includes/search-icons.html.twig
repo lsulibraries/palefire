@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Icons for Combined Search's list bar, which js/index-select.js builds: it
+ * copies them from here. Font Awesome Pro duotones, read from the site's own
+ * libraries folder, so never in this repository; without them the bar keeps
+ * its words alone. Included by the palefire_search module's page template.
+ */
+#}
+<template data-pf-index-icons>
+  {% for name, file in {export: 'quote-right', print: 'print', link: 'link', clear: 'trash-alt'} %}
+    <span class="pf-index__link-icon" data-icon="{{ name }}" aria-hidden="true">{{ source('libraries/fontawesome-pro/svgs/duotone/' ~ file ~ '.svg', ignore_missing = true)|raw }}</span>
+  {% endfor %}
+</template>

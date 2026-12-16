@@ -96,6 +96,40 @@ $pf-index-bar-shadow:
   }
 }
 
+// A text button's duotone (FA Pro, inlined from the server), its second tone
+// stronger on hover, on focus and while it's on.
+@mixin pf-index-link-icon {
+  .pf-index__link-icon {
+    display: inline-flex;
+    flex: none;
+
+    svg {
+      width: 1.125em;
+      height: 1.125em;
+      fill: var(--pf-index-highlight);
+    }
+
+    .fa-secondary {
+      opacity: .4;
+
+      @include pf-index-motion {
+        transition: opacity .2s ease;
+      }
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &:hover .fa-secondary,
+  &:focus-visible .fa-secondary,
+  &[aria-expanded='true'] .fa-secondary,
+  &[aria-pressed='true'] .fa-secondary {
+    opacity: .7;
+  }
+}
+
 @mixin pf-index-label {
   font-family: var(--pf-toc-font, "Consolas", "Monaco", monospace);
   font-size: var(--pf-mono-label, .75rem);
@@ -860,6 +894,59 @@ $pf-index-bar-shadow:
   margin-inline: 0;
 }
 
+// What's new (search-changes.html.twig): the quietest line on the page, the
+// newest change's date after its name, opening a list by day.
+.pf-index .pf-index__news-open {
+  min-height: 2.75rem;
+  margin-block: 0;
+  color: var(--pf-index-muted);
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    color: var(--pf-index-fg);
+  }
+}
+
+.pf-index__news-span {
+  color: var(--pf-g-muted, var(--bs-secondary-color));
+}
+
+.pf-index__news-home:not(:empty) {
+  margin-top: 2rem;
+}
+
+.pf-index__news {
+  position-area: block-end span-inline-end;
+  width: min(36rem, calc(100vw - 2rem));
+
+  time {
+    color: var(--bs-heading-color, var(--bs-emphasis-color));
+    font-weight: 500;
+  }
+
+  ul {
+    display: grid;
+    gap: .375rem;
+    margin: 0;
+    padding-inline-start: 1.125rem;
+  }
+
+  @container (min-width: 28rem) {
+    dl {
+      grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+
+    dt,
+    dd {
+      margin: 0;
+      padding-block: .875rem;
+      border-top: 1px solid var(--pf-index-line);
+    }
+  }
+}
+
 .pf-index__prompt,
 .pf-index__notice {
   max-width: 40rem;
@@ -1123,35 +1210,7 @@ $pf-index-bar-shadow:
     text-decoration-color: currentColor;
   }
 
-  .pf-index__link-icon {
-    display: inline-flex;
-    flex: none;
-
-    svg {
-      width: 1.125em;
-      height: 1.125em;
-      fill: var(--pf-index-highlight);
-    }
-
-    .fa-secondary {
-      opacity: .4;
-
-      @include pf-index-motion {
-        transition: opacity .2s ease;
-      }
-    }
-
-    &:empty {
-      display: none;
-    }
-  }
-
-  &:hover .fa-secondary,
-  &:focus-visible .fa-secondary,
-  &[aria-expanded='true'] .fa-secondary,
-  &[aria-pressed='true'] .fa-secondary {
-    opacity: .7;
-  }
+  @include pf-index-link-icon;
 
   &:focus-visible {
     outline: 2px solid var(--pf-index-highlight);
@@ -5158,11 +5217,22 @@ html.pf-index-docked {
   display: inline-flex;
   align-items: center;
   gap: .375rem;
+  min-width: 0;
   margin-inline: -.5rem auto;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 
+  // The list's name in it takes what room the buttons leave.
+  @media (min-width: 36rem) {
+    .pf-index-chosen__long {
+      display: flex;
+      min-width: 0;
+      white-space: pre;
+    }
+  }
+
   svg {
+    flex: none;
     width: 1rem;
     height: 1rem;
 
@@ -5176,6 +5246,17 @@ html.pf-index-docked {
   }
 }
 
+.pf-index-chosen__called {
+  min-width: 0;
+  max-width: 24rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-index-chosen__line > .pf-index-chosen__action {
+  flex: none;
+}
+
 .pf-index-chosen__action,
 .pf-index-chosen__remove {
   text-decoration: underline;
@@ -5187,6 +5268,26 @@ html.pf-index-docked {
   }
 }
 
+// Export, Print, Copy link to list and Clear: a duotone before the words, where
+// there's room for it. Only the words are underlined.
+.pf-index .pf-index-chosen .pf-index-chosen__action:has(> .pf-index__link-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include pf-index-link-icon;
+
+  @media (max-width: 35.99rem) {
+    .pf-index__link-icon {
+      display: none;
+    }
+  }
+}
+
 // Copy link to list (index-search.js's shareButton()): beside Print from
 // 48rem, in the open list under that.
 .pf-index-chosen__link {
@@ -5194,14 +5295,15 @@ html.pf-index-docked {
     display: none;
   }
 
+  // As specific as the icons' rule above.
   @media (max-width: 47.99rem) {
-    &--line {
+    .pf-index .pf-index-chosen &--line.pf-index-chosen__action {
       display: none;
     }
   }
 
   @media (min-width: 48rem) {
-    &--panel {
+    .pf-index .pf-index-chosen &--panel.pf-index-chosen__action {
       display: none;
     }
   }
@@ -5222,19 +5324,17 @@ html.pf-index-docked {
   }
 }
 
-// The list's name, over it: a quiet field, its line the only edge until it's
-// in use.
+// Name this list, over Keep this list: once ticked, a quiet field beside it, so
+// the row keeps its height.
 .pf-index-chosen__naming {
   display: flex;
   align-items: center;
-  gap: .75rem;
-  margin-top: .25rem;
+  gap: .5rem 1rem;
+  padding-block: .25rem;
   border-bottom: 1px solid var(--pf-index-line);
-  font-size: .9375rem;
 
-  > span {
+  > label {
     flex: none;
-    color: var(--pf-index-muted);
   }
 }
 
@@ -5250,6 +5350,11 @@ html.pf-index-docked {
   // 16px: smaller, and an iPhone zooms the page in on it.
   font-size: 1rem;
   font-weight: 500;
+  box-shadow: inset 0 -1px var(--pf-index-muted);
+
+  &[hidden] {
+    display: none;
+  }
 
   &::placeholder {
     color: var(--pf-index-muted);
@@ -5594,6 +5699,8 @@ html.pf-index-has-chosen {
 
   .pf-index__form,
   .pf-index__modes,
+  .pf-index__news-home,
+  .pf-index__news-open,
   .pf-index__tips-open,
   .pf-index__feedback-open,
   .pf-index__export-open,

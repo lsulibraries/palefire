@@ -1,0 +1,82 @@
+{#
+/**
+ * @file
+ * What's new on Combined Search: a quiet line with the date of the newest
+ * change, and the card it opens, a list by day.
+ *
+ * The palefire_search module's page template includes this at its end, and
+ * js/index-scope.js moves the line under the sources where they're in the
+ * page. The list is here because most changes are the theme's.
+ *
+ * To add a day, put it first in changes: the line takes its date from there.
+ * One entry a day, only what a visitor would notice, in plain words, with
+ * two to five short points. The card shows the last 30 days' worth (span), or
+ * the newest day alone when nothing changed in that time, so old days can
+ * stay here or go. The full record is the Combined Search guide's Day by day.
+ */
+#}
+{% set changes = [
+  {date: '2026-12-16', points: [
+    'Add to list, on each result, builds a list to export, print or share with a link. You can name it, and keep it on your own device for 30 days.'|t,
+    'Results can be saved to Zotero, EndNote, EndNote Fusion (formerly RefWorks) and Mendeley.'|t,
+    'The search box is marked by a line and a soft glow while you type.'|t,
+    'What’s new, this list.'|t,
+  ]},
+  {date: '2026-12-14', points: [
+    'Choose where to search from a menu at the start of the search box. It shows how many results each place has.'|t,
+    'The words you searched are now the page’s title, with the total under them.'|t,
+    'A ribbon behind the search box moves as results arrive.'|t,
+  ]},
+  {date: '2026-12-11', points: [
+    'Copy link to this item, in a Catalog result’s location panel, makes a link that opens on that item.'|t,
+  ]},
+  {date: '2026-12-01', points: [
+    'Phrases in quotes work in finding aids, oral histories and library pages, and the phrase is highlighted.'|t,
+    'Special Collections Guides lists every guide in its group.'|t,
+    'Request to view opens in a new tab, so your place in the list is kept.'|t,
+  ]},
+  {date: '2026-11-19', points: [
+    'The Scholarly Repository is searched by full text.'|t,
+    'Oral histories show their locations more reliably.'|t,
+    'News and Notes starts with the newest story.'|t,
+  ]},
+  {date: '2026-11-17', points: [
+    'Databases are found by subject as well as by name.'|t,
+    'What are these? shows a line about each source under its name.'|t,
+  ]},
+  {date: '2026-11-13', points: [
+    'The link to a source’s full list is a clear button at the end of its section.'|t,
+  ]},
+] %}
+{% set span = 30 %}
+{% set since = 'now'|date('U') - span * 86400 %}
+{% set recent = [] %}
+{% for day in changes %}
+  {% if day.date|date('U') >= since %}
+    {% set recent = recent|merge([day]) %}
+  {% endif %}
+{% endfor %}
+<div class="pf-index__news-home" data-pf-index-news>
+  <button class="pf-index__about-open pf-index__news-open" type="button" popovertarget="pf-index-news" style="anchor-name:--pf-index-news"><span class="pf-index__link-icon" aria-hidden="true">{{ source('libraries/fontawesome-pro/svgs/duotone/bullhorn.svg', ignore_missing = true)|raw }}</span><span class="pf-index__link-text">{{ 'What’s new'|t }}</span> <time datetime="{{ changes|first.date }}">{{ changes|first.date|date('F j, Y') }}</time></button>
+</div>
+<div class="pf-term__card pf-index__tips pf-index__news" id="pf-index-news" popover style="position-anchor:--pf-index-news" aria-labelledby="pf-index-news-title">
+  <div class="pf-index__tips-head">
+    <p class="pf-term__name" id="pf-index-news-title">{{ 'What’s new in Combined Search'|t }}</p>
+    <button class="pf-index__tips-close" type="button" popovertarget="pf-index-news" popovertargetaction="hide">{{ 'Close'|t }}</button>
+  </div>
+  {% if recent %}
+    <p class="pf-index__news-span">{{ 'Changes in the last @days days'|t({'@days': span}) }}</p>
+  {% endif %}
+  <dl>
+    {% for day in recent ?: [changes|first] %}
+      <dt><time datetime="{{ day.date }}">{{ day.date|date('F j, Y') }}</time></dt>
+      <dd>
+        <ul>
+          {% for point in day.points %}
+            <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </dd>
+    {% endfor %}
+  </dl>
+</div>

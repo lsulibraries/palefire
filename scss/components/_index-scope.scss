@@ -147,6 +147,11 @@
   .pf-index & > .pf-index__about-open {
     margin-inline-start: 0;
   }
+
+  .pf-index & > .pf-index__news-open {
+    flex: 0 0 100%;
+    text-align: start;
+  }
 }
 
 // From there its card opens toward the results.

@@ -157,8 +157,13 @@
     // Export citations goes with them: first in the bar and last on the shelf,
     // so the space it keeps while there's nothing to export is at an edge.
     const cites = [bar.querySelector('.pf-index__export-open')].filter(Boolean);
+    // What's new goes last, on a line of its own; its place otherwise is the
+    // page's end (search-changes.html.twig).
+    const newsHome = root.querySelector('[data-pf-index-news]');
+    const news = newsHome ? [...newsHome.children] : [];
     let shelf = null;
     const home = () => {
+      newsHome?.append(...news);
       bar.prepend(...cites, ...shelved);
       bar.querySelector('.pf-index__modes')?.after(...cites, ...shelved);
       root.classList.remove('has-shelf');
@@ -174,7 +179,7 @@
         shelf.className = 'pf-index__shelf';
         rail.append(shelf);
       }
-      shelf.append(...shelved, ...cites);
+      shelf.append(...shelved, ...cites, ...news);
       root.classList.add('has-shelf');
     };
     shelves.set(root, { home, place });

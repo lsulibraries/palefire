@@ -11,9 +11,9 @@
  *   search to the next and is gone when the tab closes: many visitors share a
  *   library computer. Nothing is sent anywhere.
  * - The count opens the list, each with Remove, since some may be from an
- *   earlier search. Over them, a name for it, if it's to have one: the
- *   exported file, the printed page and a link to the list carry it. Under them, Keep this list on this device, off until
- *   ticked: it then stays in this browser (localStorage) for 30 days from its
+ *   earlier search. Under them, two options, off until ticked. Name this
+ *   list shows a field: the exported file, the printed page and a link to
+ *   the list carry the name. Keep this list on this device: it then stays in this browser (localStorage) for 30 days from its
  *   last change. Clear ends that too. Copy link to list (Share list on a
  *   touch screen) puts the citations in the link itself, after its #, which
  *   browsers don't send to a server. Whoever opens it is shown the list, as
@@ -230,19 +230,35 @@
     panel.hidden = true;
     const list = make('ul', 'pf-index-chosen__list');
     list.setAttribute('role', 'list');
-    const naming = make('label', 'pf-index-chosen__naming');
+    // Name this list: its field beside it once ticked.
+    const naming = make('div', 'pf-index-chosen__naming');
+    const namable = make('label', 'pf-index-chosen__keep');
+    const namerOn = make('input');
+    namerOn.type = 'checkbox';
+    namerOn.setAttribute('aria-expanded', 'false');
+    namable.append(namerOn, make('span', 'pf-index-chosen__keep-name', Drupal.t('Name this list')));
     const namer = make('input', 'pf-index-chosen__name');
     namer.type = 'text';
     namer.maxLength = NAME_MAX;
     namer.autocomplete = 'off';
-    namer.placeholder = Drupal.t('Optional');
-    naming.append(make('span', '', Drupal.t('List name')), namer);
-    namer.addEventListener('input', () => {
-      name = tidy(namer.value);
+    namer.placeholder = Drupal.t('List name');
+    namer.setAttribute('aria-label', Drupal.t('List name'));
+    namer.hidden = true;
+    naming.append(namable, namer);
+    const rename = (to) => {
+      name = tidy(to);
       keep(true);
+      callList(bars.get(root));
       readyLink(bars.get(root));
+    };
+    namer.addEventListener('input', () => rename(namer.value));
+    // Unticked, the list has no name, so nothing carries one out of sight. The
+    // words stay in the field, for ticking it again.
+    namerOn.addEventListener('change', () => {
+      nameField(bars.get(root));
+      rename(namerOn.checked ? namer.value : '');
     });
-    panel.append(naming, list);
+    panel.append(list, naming);
 
     const keeping = make('label', 'pf-index-chosen__keep');
     const keeper = make('input');
@@ -284,9 +300,18 @@
     count.setAttribute('aria-controls', panel.id);
     const number = make('span');
     // Fewer words on a phone, here and on Export.
-    count.append(number, make('span', 'pf-index-chosen__long', Drupal.t('on your list')), make('span', 'pf-index-chosen__short', Drupal.t('in list')));
+    const whose = make('span', 'pf-index-chosen__long');
+    count.append(number, whose, make('span', 'pf-index-chosen__short', Drupal.t('in list')));
     count.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg>');
 
+    // Its duotone (search-icons.html.twig), or nothing where there is none.
+    const withIcon = (button, name) => {
+      const icon = root.querySelector('[data-pf-index-icons]')?.content.querySelector(`[data-icon="${name}"]`);
+      if (icon?.firstElementChild) {
+        button.prepend(icon.cloneNode(true));
+      }
+      return button;
+    };
     const action = (text, className, run) => {
       const button = make('button', `pf-index-chosen__action ${className}`, text);
       button.type = 'button';
@@ -304,7 +329,9 @@
       words: Drupal.t('Copy link to list'),
       shareWords: Drupal.t('Share list'),
       className: `pf-index-chosen__action pf-index-chosen__link pf-index-chosen__link--${place} pf-index-list__share`,
-    })).filter(Boolean);
+      // Its labels in a cell of their own, the icon before them.
+      icon: () => '',
+    })).filter(Boolean).map((button) => withIcon(button, 'link'));
     const full = make('span', 'pf-index-chosen__full', Drupal.t('A link to a list holds up to @count results.', { '@count': LINK_MAX }));
     full.hidden = true;
     const ways = make('div', 'pf-index-chosen__ways');
@@ -329,12 +356,12 @@
       Drupal.palefireCites.save(cites(), name || 'list');
     });
     save.append(make('span', 'pf-index-chosen__long', Drupal.t('Export citations (.ris)')), make('span', 'pf-index-chosen__short', Drupal.t('Export .ris')));
-    line.append(count, save);
+    line.append(count, withIcon(save, 'export'));
     if (typeof window.print === 'function') {
-      line.append(action(Drupal.t('Print'), 'pf-index-chosen__print', print));
+      line.append(withIcon(action(Drupal.t('Print'), 'pf-index-chosen__print', print), 'print'));
     }
     line.append(...links.slice(0, 1));
-    line.append(action(Drupal.t('Clear'), 'pf-index-chosen__clear', () => {
+    line.append(withIcon(action(Drupal.t('Clear'), 'pf-index-chosen__clear', () => {
       chosen.clear();
       open(false);
       keep(true);
@@ -343,12 +370,29 @@
       // The bar is gone, and focus with it: to the results.
       root.querySelector('[data-pf-index-main]')?.focus({ preventScroll: true });
       Drupal.announce(Drupal.t('List cleared'));
-    }));
+    }), 'clear'));
     bar.append(panel, line);
     root.append(bar);
-    const parts = { bar, list, number, open, keeper, count, links, full, namer };
+    const parts = { bar, list, number, open, keeper, count, links, full, namer, namerOn, whose };
     bars.set(root, parts);
     return parts;
+  };
+
+  const nameField = ({ namer, namerOn }) => {
+    namer.hidden = !namerOn.checked;
+    namerOn.setAttribute('aria-expanded', String(namerOn.checked));
+  };
+
+  // "on your list", or "on your Louisiana history list" once it's named (a name
+  // that ends in "list" isn't given another). A long name is cut short.
+  const callList = ({ whose }) => {
+    const called = name.replace(/\s+list$/i, '');
+    if (!called) {
+      whose.textContent = Drupal.t('on your list');
+      return;
+    }
+    const [before, after = ''] = Drupal.t('on your [name] list').split('[name]');
+    whose.replaceChildren(before, make('span', 'pf-index-chosen__called', called), after);
   };
 
   const cites = () => [...chosen.values()].map(({ cite }) => cite);
@@ -586,10 +630,15 @@
     parts.bar.hidden = !chosen.size;
     parts.number.textContent = chosen.size;
     parts.keeper.checked = until > 0;
-    // Not under the visitor's typing.
-    if (document.activeElement !== parts.namer) {
+    // A name from a shared link, another tab or an earlier page shows its
+    // field; an emptied list starts again without one. Never changed under
+    // the visitor's typing.
+    if (document.activeElement !== parts.namer && (name || !chosen.size)) {
       parts.namer.value = name;
+      parts.namerOn.checked = !!name;
+      nameField(parts);
     }
+    callList(parts);
     fillList(parts);
     readyLink(parts);
   };
