@@ -5187,19 +5187,23 @@ html.pf-index-docked {
   }
 }
 
-.pf-index .pf-index-chosen .pf-index-chosen__export {
-  padding-inline: clamp(.625rem, 3vw, 1.125rem);
-  background: var(--pf-index-accent);
-  color: var(--pf-g-on-accent, #000);
-  font-weight: 500;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
+// Copy link to list (index-search.js's shareButton()): beside Print from
+// 48rem, in the open list under that.
+.pf-index-chosen__link {
+  &[hidden] {
+    display: none;
   }
 
-  &:focus-visible {
-    outline-color: currentColor;
+  @media (max-width: 47.99rem) {
+    &--line {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    &--panel {
+      display: none;
+    }
   }
 }
 
@@ -5215,6 +5219,53 @@ html.pf-index-docked {
 
   .pf-index-chosen__short {
     display: inline;
+  }
+}
+
+// The list's name, over it: a quiet field, its line the only edge until it's
+// in use.
+.pf-index-chosen__naming {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .25rem;
+  border-bottom: 1px solid var(--pf-index-line);
+  font-size: .9375rem;
+
+  > span {
+    flex: none;
+    color: var(--pf-index-muted);
+  }
+}
+
+.pf-index .pf-index-chosen .pf-index-chosen__name {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 .5rem;
+  border: 0;
+  background: none;
+  color: var(--pf-index-fg);
+  font: inherit;
+  // 16px: smaller, and an iPhone zooms the page in on it.
+  font-size: 1rem;
+  font-weight: 500;
+
+  &::placeholder {
+    color: var(--pf-index-muted);
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  // The search field's line, not a frame.
+  &:focus {
+    outline: 0;
+    box-shadow: inset 0 -2px var(--pf-index-highlight);
+
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 }
 
@@ -5242,9 +5293,25 @@ html.pf-index-docked {
   }
 }
 
-.pf-index-chosen__hide {
+.pf-index-chosen__ways {
   grid-area: 1 / 2 / span 2;
+  display: flex;
   align-self: center;
+  justify-content: flex-end;
+  gap: clamp(.25rem, 2vw, 1rem);
+
+  // On a phone, under the rest.
+  @media (max-width: 35.99rem) {
+    grid-area: 4 / 1 / auto / span 2;
+  }
+}
+
+.pf-index-chosen__full {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  padding-top: .5rem;
+  color: var(--pf-index-muted);
+  font-size: .875rem;
 }
 
 .pf-index-chosen__keep-about {
@@ -5275,6 +5342,116 @@ html.pf-index-docked {
     font-size: .9375rem;
     line-height: 1.35;
     overflow-wrap: anywhere;
+  }
+}
+
+// A list someone shared by link (index-select.js), over the results: ruled off
+// as a section is, its titles as links, then Add to your list and Dismiss.
+.pf-main .pf-index .pf-index-shared {
+  max-width: 48rem;
+  margin-block: 1.5rem 2.5rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--pf-index-line);
+}
+
+.pf-main .pf-index .pf-index-shared__title {
+  margin: 0;
+  color: var(--pf-index-reading, var(--pf-g-title, var(--bs-heading-color)));
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pf-index-shared__called {
+  margin: .25rem 0 0;
+  color: var(--pf-index-fg);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.pf-index-shared__about {
+  margin: .25rem 0 0;
+  color: var(--pf-index-muted);
+  font-size: .9375rem;
+}
+
+.pf-index-shared__list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-block: .625rem;
+    border-top: 1px solid var(--pf-index-line);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+
+.pf-index-shared__name {
+  color: var(--pf-index-fg);
+
+  &:is(a) {
+    text-decoration-color: var(--pf-index-control);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-index-highlight);
+    outline-offset: 2px;
+  }
+}
+
+.pf-index-shared__by {
+  display: block;
+  color: var(--pf-index-muted);
+  font-size: .875rem;
+}
+
+.pf-index-shared__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-top: 1.25rem;
+
+  button {
+    min-height: 2.75rem;
+    padding: 0 .5rem;
+    border: 0;
+    background: none;
+    color: var(--pf-index-fg);
+    font: inherit;
+    font-size: .9375rem;
+    text-decoration: underline;
+    text-decoration-color: var(--pf-index-control);
+    text-underline-offset: .28em;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-index-highlight);
+      outline-offset: 2px;
+    }
+  }
+
+  .pf-index-shared__add {
+    padding-inline: 1.125rem;
+    background: var(--pf-index-accent);
+    color: var(--pf-g-on-accent, #000);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 

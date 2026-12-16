@@ -275,8 +275,16 @@
     return [...lines.filter(([, value]) => value).map(([tag, value]) => `${tag}  - ${value.replace(/\s+/g, ' ')}`), 'ER  - ', ''].join('\r\n');
   };
 
-  // Citations as a RIS file, named for the search or by name. Made here, so
-  // nothing more is asked of the server.
+  // The day and time as a file name takes them, in the visitor's own time:
+  // 2026-12-16-1504. Files in a folder then sort in order.
+  const stamp = () => {
+    const now = new Date();
+    const two = (number) => String(number).padStart(2, '0');
+    return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}`;
+  };
+
+  // Citations as a RIS file, named for the search or by name, and when. Made
+  // here, so nothing more is asked of the server.
   const saveCites = (cites, name = '') => {
     const root = document.querySelector('[data-pf-index]');
     if (!root || !cites.length) {
@@ -285,7 +293,7 @@
     const words = (name || new URLSearchParams(window.location.search).get('q') || '').normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([cites.map(toRis).join('\r\n')], { type: 'application/x-research-info-systems;charset=utf-8' }));
-    link.download = `${['lsu-libraries', words].filter(Boolean).join('-')}.ris`;
+    link.download = `${['lsu-libraries', words, stamp()].filter(Boolean).join('-')}.ris`;
     // Not a visit for Swup or the results' own click listeners.
     link.setAttribute('data-no-swup', '');
     link.hidden = true;
@@ -305,12 +313,12 @@
       return;
     }
     const chosen = Drupal.palefireChosen?.() || [];
-    saveCites(chosen.length ? chosen : citesIn(button.closest('[data-pf-index]')), chosen.length ? 'list' : '');
+    saveCites(chosen.length ? chosen : citesIn(button.closest('[data-pf-index]')), chosen.length ? Drupal.palefireChosen.title() : '');
   };
 
   // For index-select.js.
   Drupal.palefireCites = {
-    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(), askCopies: (details) => askCopies(details),
+    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(), askCopies: (details) => askCopies(details), shareButton: (options) => shareButton(options), stamp,
   };
 
   // One row's place filled from its part of an answer. false: nothing for it.

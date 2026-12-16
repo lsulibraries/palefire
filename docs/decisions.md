@@ -46,6 +46,13 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
+- **2026-12-16: a shared list travels in its link.** Its citations are
+  compressed after the `#`, so there is no account, nothing stored and
+  nothing sent to the server, and a list can leave a library computer. 25
+  records at most: some mail and chat programs cut longer links. Anyone can
+  write such a link, so it's shown as shared and unchecked, is never added
+  unasked, and links only to hosts our own results use. It carries no shelf
+  locations or availability, which would be out of date.
 - **2026-12-16: the control says Add to list, with a bookmark.** A hollow box
   in the margin shipped first and looked like a form stuck on the page, then
   Select and a plus, but a plus here opens something (Show location) and

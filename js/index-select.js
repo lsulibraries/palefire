@@ -11,9 +11,13 @@
  *   search to the next and is gone when the tab closes: many visitors share a
  *   library computer. Nothing is sent anywhere.
  * - The count opens the list, each with Remove, since some may be from an
- *   earlier search. Under them, Keep this list on this device, off until
+ *   earlier search. Over them, a name for it, if it's to have one: the
+ *   exported file, the printed page and a link to the list carry it. Under them, Keep this list on this device, off until
  *   ticked: it then stays in this browser (localStorage) for 30 days from its
- *   last change. Clear ends that too. Hide folds the list away again, as the
+ *   last change. Clear ends that too. Copy link to list (Share list on a
+ *   touch screen) puts the citations in the link itself, after its #, which
+ *   browsers don't send to a server. Whoever opens it is shown the list, as
+ *   shared and unchecked, and can add it to their own. Hide folds the list away again, as the
  *   count and Escape do.
  * - Print makes a plain list of the chosen records, not the page: what each
  *   is, and what its drawer holds, open or not (every copy and its shelf,
@@ -27,14 +31,23 @@
   const KEY = 'pf-index-chosen';
   const KEPT = 'pf-index-list';
   const DAYS = 30;
+  // Records to a link: more would be too long for some mail and chat programs.
+  const LINK_MAX = 25;
 
   // Chosen records by key: { cite, where, drawer, seen }. drawer: drawerOf().
   // seen: when where and the drawer were read.
   let chosen = new Map();
   // When a list kept on this device runs out; 0 when it's only this tab's.
   let until = 0;
+  // What the visitor calls it, or ''.
+  const NAME_MAX = 60;
+  const tidy = (text) => String(text || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+  let name = '';
   try {
-    chosen = new Map(JSON.parse(window.sessionStorage.getItem(KEY)) || []);
+    // { name, items }, or the items alone, as first released.
+    const held = JSON.parse(window.sessionStorage.getItem(KEY)) || [];
+    chosen = new Map(Array.isArray(held) ? held : held.items);
+    name = tidy(held.name);
   }
   catch (error) {
     // Storage blocked or unreadable: kept for this page only.
@@ -57,6 +70,7 @@
       // With anything this tab already had.
       chosen = new Map([...kept.items, ...chosen]);
       ({ until } = kept);
+      name = tidy(kept.name) || name;
     }
     else {
       window.localStorage.removeItem(KEPT);
@@ -68,11 +82,14 @@
 
   // changed: the visitor changed the list, so its 30 days start again.
   const keep = (changed = false) => {
+    if (!chosen.size) {
+      name = '';
+    }
     if (until) {
       try {
         if (chosen.size) {
           until = changed ? Date.now() + DAYS * 864e5 : until;
-          window.localStorage.setItem(KEPT, JSON.stringify({ until, items: [...chosen] }));
+          window.localStorage.setItem(KEPT, JSON.stringify({ until, name, items: [...chosen] }));
         }
         else {
           // Emptied first: another tab's list empties with it, where one only
@@ -96,7 +113,7 @@
     // One copy only: a tab's own would bring back what another tab removed.
     try {
       if (chosen.size && !until) {
-        window.sessionStorage.setItem(KEY, JSON.stringify([...chosen]));
+        window.sessionStorage.setItem(KEY, JSON.stringify({ name, items: [...chosen] }));
       }
       else {
         window.sessionStorage.removeItem(KEY);
@@ -213,7 +230,19 @@
     panel.hidden = true;
     const list = make('ul', 'pf-index-chosen__list');
     list.setAttribute('role', 'list');
-    panel.append(list);
+    const naming = make('label', 'pf-index-chosen__naming');
+    const namer = make('input', 'pf-index-chosen__name');
+    namer.type = 'text';
+    namer.maxLength = NAME_MAX;
+    namer.autocomplete = 'off';
+    namer.placeholder = Drupal.t('Optional');
+    naming.append(make('span', '', Drupal.t('List name')), namer);
+    namer.addEventListener('input', () => {
+      name = tidy(namer.value);
+      keep(true);
+      readyLink(bars.get(root));
+    });
+    panel.append(naming, list);
 
     const keeping = make('label', 'pf-index-chosen__keep');
     const keeper = make('input');
@@ -269,8 +298,23 @@
       panel.hidden = !state;
     };
     count.addEventListener('click', () => open(panel.hidden));
+    // Copy link to list: beside Print where there's room, or else in the list.
+    const links = ['line', 'panel'].map((place) => Drupal.palefireCites.shareButton({
+      url: () => link,
+      words: Drupal.t('Copy link to list'),
+      shareWords: Drupal.t('Share list'),
+      className: `pf-index-chosen__action pf-index-chosen__link pf-index-chosen__link--${place} pf-index-list__share`,
+    })).filter(Boolean);
+    const full = make('span', 'pf-index-chosen__full', Drupal.t('A link to a list holds up to @count results.', { '@count': LINK_MAX }));
+    full.hidden = true;
+    const ways = make('div', 'pf-index-chosen__ways');
+    ways.append(...links.slice(1));
+    if (links.length) {
+      keepRow.append(full);
+    }
+    keepRow.append(ways);
     // The count's arrow alone wasn't a clear enough way out.
-    keepRow.append(action(Drupal.t('Hide'), 'pf-index-chosen__hide', () => {
+    ways.append(action(Drupal.t('Hide'), 'pf-index-chosen__hide', () => {
       open(false);
       count.focus();
     }));
@@ -282,13 +326,14 @@
     });
 
     const save = action('', 'pf-index-chosen__export', () => {
-      Drupal.palefireCites.save(cites(), 'list');
+      Drupal.palefireCites.save(cites(), name || 'list');
     });
     save.append(make('span', 'pf-index-chosen__long', Drupal.t('Export citations (.ris)')), make('span', 'pf-index-chosen__short', Drupal.t('Export .ris')));
     line.append(count, save);
     if (typeof window.print === 'function') {
       line.append(action(Drupal.t('Print'), 'pf-index-chosen__print', print));
     }
+    line.append(...links.slice(0, 1));
     line.append(action(Drupal.t('Clear'), 'pf-index-chosen__clear', () => {
       chosen.clear();
       open(false);
@@ -301,7 +346,7 @@
     }));
     bar.append(panel, line);
     root.append(bar);
-    const parts = { bar, list, number, open, keeper };
+    const parts = { bar, list, number, open, keeper, count, links, full, namer };
     bars.set(root, parts);
     return parts;
   };
@@ -343,6 +388,183 @@
     }));
   };
 
+  // Links to a list. ----------------------------------------------------------
+
+  // The list's name and citations, a line each, squeezed into the address
+  // after #list=1. (1 is this form of it). Made whenever the list changes, not
+  // on the click: some browsers only let a click copy what's already there.
+  let link = '';
+  let linkFor = '';
+  const readyLink = async ({ links, full }) => {
+    const text = chosen.size ? [encodeURIComponent(name), ...cites()].join('\n') : '';
+    const fits = chosen.size <= LINK_MAX;
+    full.hidden = fits;
+    if (text !== linkFor) {
+      linkFor = text;
+      link = '';
+      if (fits && text && typeof CompressionStream === 'function') {
+        try {
+          const squeezed = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+          const bytes = new Uint8Array(await new Response(squeezed).arrayBuffer());
+          const packed = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+          // The list may have changed meanwhile.
+          if (linkFor === text) {
+            link = `${window.location.origin}${window.location.pathname}#list=1.${packed}`;
+          }
+        }
+        catch (error) {
+          // No link this time: the buttons stay out.
+        }
+      }
+    }
+    links.forEach((button) => {
+      button.hidden = !link;
+    });
+  };
+
+  // Anyone can write a link, so nothing in one is taken on trust: only the
+  // keys a citation uses, shown as text, and only addresses results here have.
+  const KEYS = /^(ctx_ver|rft_val_fmt|rft_id|rfr_id|rft\.[a-z]+|pf\.call)$/i;
+  const HOSTS = ['lsu.edu', 'lsu.ent.sirsi.net', 'doi.org', 'ebscohost.com', 'ebsco.com', 'louisianadigitallibrary.org'];
+  const known = (address) => {
+    try {
+      const { protocol, hostname, username, pathname } = new URL(address);
+      const at = (hosts) => hosts.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+      if (!/^https?:$/.test(protocol) || username) {
+        return false;
+      }
+      // The library's proxy sends on to whatever address follows.
+      if (hostname === 'libezp.lib.lsu.edu') {
+        const [, next = ''] = address.match(/[?&]q?url=(.+)$/i) || [];
+        const to = new URL(/^https?%3a/i.test(next) ? decodeURIComponent(next) : next);
+        return pathname === '/login' && /^https?:$/.test(to.protocol) && !to.username
+          && ['ebscohost.com', 'ebsco.com'].some((host) => to.hostname === host || to.hostname.endsWith(`.${host}`));
+      }
+      return hostname === window.location.hostname || at(HOSTS);
+    }
+    catch (error) {
+      return false;
+    }
+  };
+  const cleaned = (cite) => {
+    try {
+      const pairs = Drupal.palefireCites.pairs(cite)
+        .filter(([key, value]) => KEYS.test(key) && value && (key !== 'rft_id' || !/^https?:/i.test(value) || known(value)))
+        .filter(([key, value]) => key !== 'rft_id' || /^(https?:|info:doi\/)/i.test(value));
+      const clean = pairs.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
+      return cite.length < 8000 && read(clean).title ? clean : '';
+    }
+    catch (error) {
+      return '';
+    }
+  };
+
+  // What an address carries: { called, shared }, its name and citations. None
+  // when they can't be read.
+  const listIn = async (hash) => {
+    const [, packed] = hash.match(/^#list=1\.([\w-]+)$/) || [];
+    const none = { called: '', shared: [] };
+    if (!packed) {
+      return none;
+    }
+    try {
+      const bytes = Uint8Array.from(atob(packed.replace(/-/g, '+').replace(/_/g, '/')), (letter) => letter.charCodeAt(0));
+      const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      const decoder = new TextDecoder();
+      let text = '';
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        text += decoder.decode(part.value, { stream: true });
+        if (text.length > LINK_MAX * 8000) {
+          reader.cancel();
+          return none;
+        }
+      }
+      const [called, ...lines] = text.split('\n');
+      return { called: tidy(decodeURIComponent(called)), shared: [...new Set(lines.slice(0, LINK_MAX).map(cleaned).filter(Boolean))] };
+    }
+    catch (error) {
+      // Cut short on its way, or never a list.
+      return none;
+    }
+  };
+
+  // A list someone shared, over the results: what's in it, then Add to your
+  // list or Dismiss. Never added unasked.
+  const showShared = async () => {
+    const root = document.querySelector('[data-pf-index]');
+    const main = root?.querySelector('[data-pf-index-main]');
+    const { hash } = window.location;
+    if (!main || root.dataset.pfIndexShared === hash || !hash.startsWith('#list=')) {
+      return;
+    }
+    root.dataset.pfIndexShared = hash;
+    const { called, shared } = await listIn(hash);
+    root.querySelector('.pf-index-shared')?.remove();
+
+    const box = make('section', 'pf-index-shared');
+    box.setAttribute('aria-labelledby', 'pf-index-shared-title');
+    const title = make('h2', 'pf-index-shared__title', shared.length ? Drupal.t('A list shared with you') : Drupal.t('This link’s list can’t be read'));
+    title.id = 'pf-index-shared-title';
+    const about = shared.length
+      ? `${Drupal.formatPlural(shared.length, '1 result', '@count results')}. ${Drupal.t('Whoever sent the link made this list. The Libraries haven’t checked it.')}`
+      : Drupal.t('It may have been cut short on its way. Ask for it again.');
+    box.append(title, ...(called && shared.length ? [make('p', 'pf-index-shared__called', called)] : []), make('p', 'pf-index-shared__about', about));
+
+    if (shared.length) {
+      const list = make('ul', 'pf-index-shared__list');
+      list.setAttribute('role', 'list');
+      list.append(...shared.map((cite) => {
+        const { all, one, title: work, url } = read(cite);
+        const item = make('li');
+        const words = make(url ? 'a' : 'span', 'pf-index-shared__name', work);
+        if (url) {
+          words.href = url;
+        }
+        const by = [[...all('rft.au'), ...all('rft.aucorp')][0], one('rft.date')].filter(Boolean).join(' · ');
+        item.append(words, ...(by ? [make('span', 'pf-index-shared__by', by)] : []));
+        return item;
+      }));
+      box.append(list);
+    }
+
+    // Done with either way: out of the page and its address.
+    const finish = (focus) => {
+      box.remove();
+      delete root.dataset.pfIndexShared;
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      focus?.focus({ preventScroll: true });
+    };
+    const ways = make('div', 'pf-index-shared__ways');
+    if (shared.length) {
+      const add = make('button', 'pf-index-shared__add', Drupal.t('Add to your list'));
+      add.type = 'button';
+      add.addEventListener('click', () => {
+        // Its name too, unless there's a list here already.
+        name = chosen.size ? name : called;
+        shared.forEach((cite) => {
+          const key = keyOf(cite);
+          // One already there knows more: where it is, and its drawer.
+          if (!chosen.has(key)) {
+            chosen.set(key, { cite, where: '', drawer: null, seen: 0 });
+          }
+        });
+        keep(true);
+        show();
+        Drupal.palefireCites.changed();
+        finish(bars.get(root)?.count);
+        Drupal.announce(Drupal.formatPlural(chosen.size, '1 result on your list', '@count results on your list'));
+      });
+      ways.append(add);
+    }
+    const dismiss = make('button', 'pf-index-shared__dismiss', Drupal.t('Dismiss'));
+    dismiss.type = 'button';
+    dismiss.addEventListener('click', () => finish(main));
+    ways.append(dismiss);
+    box.append(ways);
+    main.before(box);
+    Drupal.announce(title.textContent);
+  };
+
   // The page as the choice stands: checkboxes, bar, and the Export citations
   // card's button (index-search.js).
   const show = () => {
@@ -364,7 +586,12 @@
     parts.bar.hidden = !chosen.size;
     parts.number.textContent = chosen.size;
     parts.keeper.checked = until > 0;
+    // Not under the visitor's typing.
+    if (document.activeElement !== parts.namer) {
+      parts.namer.value = name;
+    }
     fillList(parts);
+    readyLink(parts);
   };
 
   const addCheckbox = (row) => {
@@ -553,7 +780,7 @@
     const page = make('section', 'pf-index-print');
     page.append(
       make('p', 'pf-index-print__from', Drupal.t('LSU Libraries')),
-      make('h1', '', Drupal.t('Your list')),
+      make('h1', '', name || Drupal.t('Your list')),
       make('p', 'pf-index-print__when', `${Drupal.formatPlural(chosen.size, '1 record', '@count records')}, ${moment(Date.now())}`),
     );
     const list = make('ol');
@@ -564,7 +791,7 @@
 
     // The title names the file when it's saved as a PDF.
     const title = document.title;
-    document.title = Drupal.t('LSU Libraries list');
+    document.title = `${Drupal.t('LSU Libraries')} ${name || Drupal.t('list')} ${Drupal.palefireCites.stamp()}`;
     window.addEventListener('afterprint', () => {
       document.title = title;
       // A moment later: some phones say it's over before they've read the page.
@@ -577,12 +804,14 @@
   };
 
   // What's chosen, for the Export citations card: [] for none.
-  Drupal.palefireChosen = cites;
+  // title(): what its file is called.
+  Drupal.palefireChosen = Object.assign(() => cites(), { title: () => name || 'list' });
 
   Drupal.behaviors.palefireIndexSelect = {
     attach() {
       once('pf-index-select', 'html').forEach(() => {
         document.addEventListener('pf-index-cites', refresh);
+        window.addEventListener('hashchange', showShared);
         // The kept list as another tab left it. Emptied, it was cleared there;
         // gone, it was turned off there, and this tab keeps what it has.
         const follow = (words) => {
@@ -593,6 +822,7 @@
           if (kept) {
             // A tab with a list of its own adds it.
             chosen = new Map([...kept.items, ...(until ? [] : chosen)]);
+            name = tidy(kept.name) || (until ? '' : name);
           }
           until = kept?.items.length ? kept.until : 0;
           keep();
@@ -616,6 +846,7 @@
           }
         });
       });
+      showShared();
     },
     detach(context, settings, trigger) {
       // Leaving the Index (Swup): the bar goes with the page, and the room
