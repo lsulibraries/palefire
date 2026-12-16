@@ -3,7 +3,7 @@
  * Choosing results on Combined Search (/v2/search), to export or print.
  *
  * - Each result that can be cited (index-search.js's COinS spans) gets a
- *   checkbox. With any chosen, a bar at the foot of the window says how many,
+ *   checkbox, dressed as Select with the row buttons' plus. With any chosen, a bar at the foot of the window says how many,
  *   with Export (a RIS file), Print and Clear. With none, Export citations
  *   takes every result shown, as before.
  * - The choice is kept for this tab (sessionStorage), so it carries from one
@@ -12,14 +12,18 @@
  * - The count opens the list of what's chosen, each with Remove, since some
  *   may be from an earlier search.
  * - Print makes a plain list of the chosen records, not the page: what each
- *   is, its call number, where it was held and when that was checked.
+ *   is, and what its drawer holds, open or not (every copy and its shelf,
+ *   box contents, status, About this item), with when that was checked. A
+ *   record keeps its drawer's words with it, so one from an earlier search
+ *   prints whole.
  *
  * Without this file there are no checkboxes and the page works as it did.
  */
 ((Drupal, once) => {
   const KEY = 'pf-index-chosen';
 
-  // Chosen records by key: { cite, where, seen }. seen: when where was read.
+  // Chosen records by key: { cite, where, drawer, seen }. drawer: drawerOf().
+  // seen: when where and the drawer were read.
   let chosen = new Map();
   try {
     chosen = new Map(JSON.parse(window.sessionStorage.getItem(KEY)) || []);
@@ -72,11 +76,60 @@
     return `${url}|${title}`;
   };
 
+  // An element's words as they're seen: no icons, buttons or asides for screen
+  // readers.
+  const words = (element) => {
+    if (!element) {
+      return '';
+    }
+    const copy = element.cloneNode(true);
+    copy.querySelectorAll('svg, button, .visually-hidden').forEach((part) => part.remove());
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  };
+  const each = (parent, selector) => [...parent.querySelectorAll(selector)];
+
+  // What a row's drawer says, or null without one:
+  // places: each library's { name, detail, note, has, label, copies, more },
+  //   copies each { call, contents, copy, status };
+  // about: each { label, items };
+  // classes: an E-Textbook's, each a list of [name, value].
+  const drawerOf = (row) => {
+    const places = each(row, '.pf-index-row__place').map((place) => ({
+      name: words(place.querySelector('.pf-index-row__place-name')),
+      detail: words(place.querySelector('.pf-index-row__place-detail')),
+      // Without its link, How requests work.
+      note: (place.querySelector('.pf-index-row__copy-note > span')?.firstChild?.textContent || '').trim(),
+      has: each(place, '.pf-index-row__copy-has p:not(.pf-index-row__copy-has-label)').map(words),
+      label: place.querySelector('.pf-index-row__item-call')?.dataset.label || '',
+      copies: each(place, '.pf-index-row__copy-item').map((copy) => ({
+        call: words(copy.querySelector('.pf-index-row__item-number')),
+        contents: each(copy, '.pf-index-row__item-contents > span:not(.visually-hidden)').map(words),
+        copy: words(copy.querySelector('.pf-index-row__item-copy')),
+        status: words(copy.querySelector('.pf-index-row__item-status')),
+      })),
+      more: words(place.querySelector('.pf-index-row__copy-more td')),
+    }));
+    // Folded values too: nothing opens on paper.
+    const about = each(row, '.pf-index-row__about-group').map((group) => ({
+      key: group.dataset.pfIndexDetail,
+      label: words(group.querySelector('dt')),
+      items: each(group, 'dd:not(.pf-index-row__about-fold), .pf-index-row__about-fold li').map(words).filter(Boolean),
+    }));
+    // A short summary moves from the drawer to the row (index-search.js).
+    const summary = row.querySelector('[data-pf-index-summary]:not([hidden]):not([data-pf-index-holdings-for])');
+    if (summary && !about.some(({ key }) => key === 'summary') && words(summary)) {
+      about.unshift({ key: 'summary', label: Drupal.t('Summary'), items: [words(summary)] });
+    }
+    const classes = each(row, '.pf-index-row__label .pf-index-row__copies > li').map((entry) => each(entry, 'dl > div').map((pair) => [words(pair.querySelector('dt')), words(pair.querySelector('dd'))]));
+    return places.length || about.length || classes.length ? { places, about, classes } : null;
+  };
+
   // A row's record as it stands: where it's held arrives after the row.
   const recordOf = (row, cite) => {
     const place = row.querySelector('.pf-index-row__where, .pf-index-row__holdings .pf-index-row__status, .pf-index-row__open--online .pf-index-row__status');
     const where = place ? place.textContent.replace(/\s+/g, ' ').trim() : '';
-    return { cite, where, seen: where ? Date.now() : 0 };
+    const drawer = drawerOf(row);
+    return { cite, where, drawer, seen: where || drawer ? Date.now() : 0 };
   };
 
   const citable = (root) => [...root.querySelectorAll(Drupal.palefireCites.selector)]
@@ -103,8 +156,8 @@
     count.type = 'button';
     count.setAttribute('aria-expanded', 'false');
     count.setAttribute('aria-controls', list.id);
-    const words = make('span');
-    count.append(words);
+    const number = make('span');
+    count.append(number);
     count.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg>');
 
     const action = (text, className, run) => {
@@ -143,7 +196,7 @@
     }));
     bar.append(list, line);
     root.append(bar);
-    const parts = { bar, list, words, count, open };
+    const parts = { bar, list, number, open };
     bars.set(root, parts);
     return parts;
   };
@@ -204,7 +257,7 @@
     }
     const parts = bars.get(root) || makeBar(root);
     parts.bar.hidden = !chosen.size;
-    parts.words.textContent = Drupal.t('@count selected', { '@count': chosen.size });
+    parts.number.textContent = Drupal.t('@count selected', { '@count': chosen.size });
     fillList(parts);
   };
 
@@ -214,7 +267,12 @@
     input.type = 'checkbox';
     input.setAttribute('data-pf-index-choose', '');
     const name = read(row.querySelector(Drupal.palefireCites.selector).title).title;
-    label.append(input, make('span', 'visually-hidden', Drupal.t('Select @title', { '@title': name })));
+    // Select, or Selected once it is: the one that shows is the one read out,
+    // with the title after it.
+    const says = make('span', 'pf-index-row__choose-words');
+    says.append(make('span', 'pf-index-row__choose-off', Drupal.t('Select')), make('span', 'pf-index-row__choose-on', Drupal.t('Selected')));
+    label.append(input, says, make('span', 'visually-hidden', ` ${name}`));
+    label.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="pf-index-row__choose-off" d="M12 5v14M5 12h14"/><path class="pf-index-row__choose-on" d="m5 12.5 4.5 4.5L19 7.5"/></svg>');
     input.addEventListener('change', () => {
       // Read now: the holdings may have added to it since.
       const { title: cite } = row.querySelector(Drupal.palefireCites.selector);
@@ -242,8 +300,9 @@
         const key = keyOf(cite);
         if (chosen.has(key)) {
           const now = recordOf(row, cite);
-          const was = chosen.get(key);
-          chosen.set(key, now.where ? now : { ...was, cite });
+          chosen.set(key, now.seen ? now : { ...chosen.get(key), cite });
+          // Copy numbers usually wait for the drawer to open.
+          Drupal.palefireCites.askCopies(row.querySelector('details[data-pf-index-copies]'));
         }
       });
       keep();
@@ -272,7 +331,72 @@
 
   const moment = (time) => new Date(time).toLocaleString(document.documentElement.lang || 'en-US', { dateStyle: 'long', timeStyle: 'short' });
 
-  const printed = ({ cite, where, seen }) => {
+  // A drawer on paper: each library with a table of its copies, then About
+  // this item. said: the About groups the lines above already give.
+  const printedDrawer = (item, { places, about, classes }, seen, said) => {
+    if (places.length) {
+      item.append(make('h3', '', Drupal.t('Copies, checked @time', { '@time': moment(seen) })));
+    }
+    places.forEach((place) => {
+      const part = make('div', 'pf-index-print__place');
+      const head = make('p');
+      head.append(make('strong', '', place.name), place.detail ? ` · ${place.detail}` : '');
+      part.append(head);
+      if (place.note) {
+        part.append(make('p', '', place.note));
+      }
+      if (place.has.length) {
+        const has = make('p');
+        has.append(make('strong', '', `${Drupal.t('LSU has')}: `), place.has.join('; '));
+        part.append(has);
+      }
+      // Only the columns that say something, the widest for what varies most.
+      const numbered = place.copies.some(({ copy }) => copy);
+      const filled = place.copies.some(({ contents }) => contents.length);
+      const table = make('table');
+      const row = ([call, contents, copy, status], tag) => {
+        const line = make('tr');
+        const cells = [call, ...(filled ? [contents] : []), ...(numbered ? [copy] : []), status];
+        cells.forEach((cell, index) => {
+          const box = make(tag, index === (filled ? 1 : 0) ? 'pf-index-print__wide' : '', cell);
+          if (tag === 'th') {
+            box.scope = 'col';
+          }
+          line.append(box);
+        });
+        return line;
+      };
+      const top = make('thead');
+      top.append(row([place.label, Drupal.t('Contents'), Drupal.t('Copy'), Drupal.t('Status')], 'th'));
+      const body = make('tbody');
+      place.copies.forEach(({ call, contents, copy, status }) => {
+        body.append(row([call, contents.join('; '), copy, status], 'td'));
+      });
+      table.append(top, body);
+      part.append(table);
+      if (place.more) {
+        part.append(make('p', '', place.more));
+      }
+      item.append(part);
+    });
+
+    if (classes.length) {
+      item.append(make('h3', '', Drupal.t('Used in')));
+      classes.forEach((entry) => item.append(make('p', '', entry.map(([name, value]) => `${name}: ${value}`).join(' · '))));
+    }
+
+    const rest = about.filter(({ key, items }) => items.length && !said.includes(key));
+    if (rest.length) {
+      item.append(make('h3', '', Drupal.t('About this item')));
+      rest.forEach(({ label, items }) => {
+        const line = make('p');
+        line.append(make('strong', '', `${label}: `), items.join('; '));
+        item.append(line);
+      });
+    }
+  };
+
+  const printed = ({ cite, where, drawer, seen }) => {
     const { all, one, title, url } = read(cite);
     const thesis = one('rft_val_fmt').endsWith(':dissertation');
     const type = thesis ? 'thesis' : one('rft.genre', 'rft.type');
@@ -297,7 +421,8 @@
       [Drupal.t('Interviewer'), type === 'interview' ? all('rft.contributor').join('; ') : ''],
       [Drupal.t('Series'), one('rft.series')],
       [Drupal.t('Call number'), one('pf.call')],
-      [Drupal.t('Location'), where && `${where} (${Drupal.t('checked @time', { '@time': moment(seen) })})`],
+      // The drawer says it copy by copy.
+      [Drupal.t('Location'), where && !drawer?.places.length && `${where} (${Drupal.t('checked @time', { '@time': moment(seen) })})`],
       [Drupal.t('Link'), url],
     ];
     facts.filter(([, value]) => value).forEach(([name, value]) => {
@@ -308,6 +433,9 @@
       line.append(value);
       item.append(line);
     });
+    if (drawer) {
+      printedDrawer(item, drawer, seen, [one('rft.pub') && 'published', one('rft.edition') && 'edition'].filter(Boolean));
+    }
     return item;
   };
 

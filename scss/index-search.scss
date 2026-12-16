@@ -38,7 +38,7 @@ $pf-index-bar-shadow:
 }
 
 // A checkbox or round button: square and clear, as the page's fields, filled
-// with the accent once chosen. The filters' and the results' own.
+// with the accent once chosen.
 @mixin pf-index-check {
   flex: none;
   display: grid;
@@ -2935,40 +2935,113 @@ html.pf-index-docked {
 }
 
 // Choosing a result to export or print (index-select.js), on each that can be
-// cited. At the row's end, over the text, which keeps clear of it from the
-// start, so nothing moves when the script adds it. From 75rem, where the
-// results bar no longer runs beside the rows, it hangs in the margin instead.
+// cited: Select and the row buttons' thin plus, at the end of the type's line.
+// Chosen, it's Selected and a tick in the headings' color. A real checkbox,
+// out of sight, does the work. The line keeps clear of it from the start, so
+// nothing moves when the script adds it.
 .pf-index-row__text:has(.Z3988) {
   position: relative;
 
-  @media (max-width: 74.98rem) {
-    > :is(.pf-index-row__tags, .pf-index-row__title) {
-      padding-inline-end: 2.75rem;
-    }
+  > .pf-index-row__tags,
+  &:not(:has(> .pf-index-row__tags)) > .pf-index-row__title {
+    padding-inline-end: 6.25rem;
   }
 }
 
 .pf-index-row__choose {
   position: absolute;
   top: -.75rem;
-  inset-inline-end: -.8125rem;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  inset-inline-end: 0;
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--pf-index-muted);
+  font-size: .875rem;
+  line-height: 1.3;
   cursor: pointer;
 
-  input {
-    @include pf-index-check;
+  @include pf-index-motion {
+    transition: color $pf-hover-out ease;
   }
 
-  @media (min-width: 75rem) {
-    inset-inline: -2.75rem auto;
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  path {
+    transform-origin: center;
+
+    @include pf-index-motion {
+      transition: opacity .2s ease, transform .25s var(--pf-index-ease);
+    }
+  }
+
+  .pf-index-row__choose-on {
+    visibility: hidden;
+  }
+
+  path.pf-index-row__choose-on {
+    visibility: visible;
+    opacity: 0;
+    transform: scale(.6);
+  }
+
+  &:hover {
+    color: var(--pf-index-fg);
+    transition-duration: $pf-hover-in;
+  }
+
+  &:has(:checked) {
+    color: var(--pf-index-fg);
+
+    svg {
+      color: var(--pf-index-highlight);
+    }
+
+    .pf-index-row__choose-off {
+      visibility: hidden;
+    }
+
+    path.pf-index-row__choose-off {
+      visibility: visible;
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+
+    .pf-index-row__choose-on {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--pf-index-highlight);
+    outline-offset: -4px;
   }
 }
 
-.pf-index-row__text:hover > .pf-index-row__choose input:not(:checked) {
-  border-color: var(--pf-index-fg);
+// Both words in one cell, so the longer one's width is kept.
+.pf-index-row__choose-words {
+  display: grid;
+  text-align: end;
+
+  > span {
+    grid-area: 1 / 1;
+  }
 }
 
 // A picture at the row's end when there is one. The box is sized by CSS, so the
@@ -5174,8 +5247,52 @@ html.pf-index-has-chosen {
     li {
       padding-block: .75rem;
       border-top: 1px solid #c8c8c8;
-      break-inside: avoid;
+      // A record with many boxes runs over pages; its parts stay whole.
+      break-inside: auto;
       overflow-wrap: anywhere;
+    }
+
+    p,
+    tr {
+      break-inside: avoid;
+    }
+
+    h3 {
+      margin: .625rem 0 .125rem;
+      font-size: 10.5pt;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      margin: .25rem 0 0;
+      border-collapse: collapse;
+      break-inside: auto;
+      font-size: 9.5pt;
+    }
+
+    // Headed again on each page the table reaches.
+    thead {
+      display: table-header-group;
+    }
+
+    th,
+    td {
+      padding: .1875rem .75rem .1875rem 0;
+      border-bottom: 1px solid #ddd;
+      text-align: start;
+      vertical-align: top;
+    }
+
+    th {
+      color: #555;
+      font-size: 9pt;
+      font-weight: 400;
+    }
+
+    :is(th, td):not(.pf-index-print__wide) {
+      width: 1%;
+      white-space: nowrap;
     }
 
     h2 {
@@ -5184,6 +5301,10 @@ html.pf-index-has-chosen {
       font-weight: 600;
       line-height: 1.3;
     }
+  }
+
+  .pf-index-print__place + .pf-index-print__place {
+    margin-top: .5rem;
   }
 
   .pf-index-print__from,

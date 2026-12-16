@@ -551,7 +551,8 @@ HTML),
 <ul>
 <li>Each result that can be cited has a checkbox. Once one is ticked, a bar at the foot of the window says how many are selected, with Export, Print and Clear. With none ticked, Export citations takes every result shown, as before.</li>
 <li>The selection carries from one search to the next in the same tab, and the count opens a list where any can be removed. It is gone when the tab closes, since library computers are shared, and nothing is sent or saved anywhere else.</li>
-<li>Print gives a plain list of the selected records: what each is, its author, source and date, its call number and link, and where it was held with the time that was checked. The browser can save it as a PDF.</li>
+<li>Print gives a plain list of the selected records: what each is, its author, source, date and link, and everything in its Show location drawer, opened or not: each library and shelf, each box with its contents and status, what LSU has, and About this item, with the time it was checked. The browser can save it as a PDF.</li>
+<li>The checkbox first hung in the margin as a small empty box, which looked like a form on a page with none. It is now the word Select with the same thin plus as Show location, at the end of the line that says Book or Finding aid. Once chosen it says Selected, with a tick.</li>
 <li>Left out on purpose: emailing results and saving lists to an account, which would mean keeping personal details.</li>
 </ul>
 HTML),

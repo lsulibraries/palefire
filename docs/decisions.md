@@ -44,8 +44,13 @@ it) when it is reversed, and say what replaced it.
   `sessionStorage`, so they're gone when the tab closes: library computers
   are shared. No accounts, saved lists or emailing, which would hold
   personal data. Nothing chosen means every result shown, as before. The
-  checkboxes keep the fields' 3:1 line at rest, not a fainter one, and hang
-  in the margin from 75rem, where the held results bar is out of the way.
+  control is a checkbox dressed as Select and a plus, at the end of the
+  type's line. A hollow box in the margin shipped first and looked like a
+  form stuck on the page.
+
+- **2026-12-16: a printed record has its whole drawer**, with folded values
+  open, since nothing opens on paper. Contents have a column of their own,
+  so most boxes take one line.
 
 - **2026-12-16: citations are COinS.**
   Page-level `citation_*` tags describe one work, not a list, and unAPI has

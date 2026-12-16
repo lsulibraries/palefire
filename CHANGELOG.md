@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-16:** A manuscript’s typed transcription has a map of the page beside it: the scan small, the lines in view lit, the chosen one marked. A click or a drag on it goes there. On a narrow stage it sits beside the handwriting strip. `js/manuscript.js` (`pageMap()`), from the line maps already there. The strip’s layout follows the stage’s width (container query), so its handwriting stays large at 1024px. A catalog link in the viewer’s label has one arrow, not two.
+
 - **2026-12-16:** The object view’s Full transcription has no box and lines up with the text above it: the starter kit’s `details` border and label padding showed through. Below lg an open transcription sheet has the whole screen down to the arrows, and the text under it, cut to a sliver before, returns with the page. Every entry opens at the top of its text (`js/viewer.js`: the panel kept the last entry’s scroll), and a catalog link in the label says “(opens in a new tab)” once.
 
 - **2026-12-16:** Manuscripts can be read as type in the object view. A Transcription button fades the scan into a typeset sheet (level lines, one size, the writer’s own line breaks), and a strip under it shows the chosen line’s handwriting, leveled and enlarged, so each marking can be matched to its words. The full transcription beside the stage folds, leaving the exhibition’s text on its own, and a scroll marks manuscripts on the wall as the sound wave marks clips. Line maps for eight Audubon pages are in `transcripts/manuscripts/`; format and readings to check in `docs/manuscript-transcriptions.md`. New: `js/manuscript.js`, `scss/manuscript.scss`, library `palefire/manuscript`, loaded only where a scan has a map.

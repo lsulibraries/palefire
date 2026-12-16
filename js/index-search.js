@@ -309,7 +309,7 @@
 
   // For index-select.js.
   Drupal.palefireCites = {
-    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(),
+    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(), askCopies: (details) => askCopies(details),
   };
 
   // One row's place filled from its part of an answer. false: nothing for it.
@@ -2179,9 +2179,8 @@
   };
 
   // Holdings: the catalog's copy numbers, the first time a table opens.
-  const loadCopies = async (event) => {
-    const details = event.target;
-    if (!(details instanceof HTMLDetailsElement) || !details.open || !details.dataset.pfIndexCopies || details.dataset.pfIndexCopiesAsked) {
+  const askCopies = async (details) => {
+    if (!details?.dataset.pfIndexCopies || details.dataset.pfIndexCopiesAsked) {
       return;
     }
     const cells = details.querySelectorAll('[data-pf-index-copy-of]');
@@ -2200,12 +2199,18 @@
           cell.textContent = String(copy);
         }
       });
+      citesChanged();
     }
     catch (error) {
       // The column stays empty.
     }
     finally {
       window.clearTimeout(timer);
+    }
+  };
+  const loadCopies = (event) => {
+    if (event.target instanceof HTMLDetailsElement && event.target.open) {
+      askCopies(event.target);
     }
   };
 
