@@ -46,6 +46,11 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
+- **2026-12-16: adding to the list opens it once, not every time.** The
+  first add in a tab shows where the list is and what it can do. Opened on
+  each add, it would cover the results still being chosen from. It folds on
+  scroll only while untouched: a phone's keyboard scrolls the page as the
+  name is typed.
 - **2026-12-16: Combined Search says What's new, not a version.**
   A version number means nothing to a visitor and goes stale, and "Last
   updated" beside results reads as the Catalog's. The link

@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-16:** Typing in the Combined Search box stirs its glow, as breath does a candle: each key makes it waver, and it settles in a little over a second (`stirGlow()` in `js/index-search.js`, `.pf-index__flame`). Nothing moves by itself, and it holds still for reduced motion and while the box is empty. The open list has Hide at its end: the count’s arrow alone wasn’t a clear way to fold it away.
+
 - **2026-12-16:** Choosing results on Combined Search is now making a list: Select and its plus, which elsewhere on the page means “open”, became Add to list and a bookmark that fills in. The list can be kept: Keep this list on this device, under its records and off until ticked, stores it in that browser (`localStorage`) for 30 days from its last change, open tabs follow each other, and Clear removes it everywhere in that browser. Otherwise it still goes with the tab. Export says Export citations (.ris), or Export .ris on a phone. The active search field has no gold frame: its foot line stays and a glow rises from it, the hairline as it was. Its Search button is set in the scope menu’s monospace capitals. The hero fields are unchanged.
 
 - **2026-12-16:** Printing chosen results on Combined Search includes what each one’s drawer holds, open or not: every library with its shelf, call numbers or boxes, contents, copy numbers and status, what LSU has, and About this item in full. The words are kept with the record (`drawerOf()` in `js/index-select.js`), so one from an earlier search prints whole. The checkbox in the margin looked like a form on a page with none: it is now Select and the row buttons’ thin plus at the end of the type’s line, and Selected with a tick once chosen.

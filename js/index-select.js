@@ -19,6 +19,10 @@
  *   browsers don't send to a server. Whoever opens it is shown the list, as
  *   shared and unchecked, and can add it to their own. Hide folds the list away again, as the
  *   count and Escape do.
+ * - The first result added in a tab opens the list by itself, so its options
+ *   are found. Left alone, it folds away as the page is scrolled or focus
+ *   moves on. Used, or opened by the visitor, it stays. Later adds leave it
+ *   closed: the bar says what was added for a moment.
  * - Print makes a plain list of the chosen records, not the page: what each
  *   is, and what its drawer holds, open or not (every copy and its shelf,
  *   box contents, status, About this item), with when that was checked. A
@@ -30,6 +34,11 @@
 ((Drupal, once) => {
   const KEY = 'pf-index-chosen';
   const KEPT = 'pf-index-list';
+  // The list has opened by itself, or been opened, in this tab.
+  const MET = 'pf-index-list-met';
+  // How far the page is scrolled before a list that opened by itself folds.
+  const FOLD_PX = 48;
+  const ADDED_MS = 3000;
   const DAYS = 30;
   // Records to a link: more would be too long for some mail and chat programs.
   const LINK_MAX = 25;
@@ -299,9 +308,13 @@
     count.setAttribute('aria-expanded', 'false');
     count.setAttribute('aria-controls', panel.id);
     const number = make('span');
+    // What was just added, for a moment, in place of the count. The button is
+    // still called by its count, and the announcement says the rest.
+    const added = make('span', 'pf-index-chosen__added');
+    added.setAttribute('aria-hidden', 'true');
     // Fewer words on a phone, here and on Export.
     const whose = make('span', 'pf-index-chosen__long');
-    count.append(number, whose, make('span', 'pf-index-chosen__short', Drupal.t('in list')));
+    count.append(number, whose, make('span', 'pf-index-chosen__short', Drupal.t('in list')), added);
     count.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg>');
 
     // Its duotone (search-icons.html.twig), or nothing where there is none.
@@ -318,11 +331,27 @@
       button.addEventListener('click', run);
       return button;
     };
+    let folding = null;
     const open = (state) => {
+      folding?.cancel();
+      folding = null;
       count.setAttribute('aria-expanded', String(state));
       panel.hidden = !state;
     };
-    count.addEventListener('click', () => open(panel.hidden));
+    count.addEventListener('click', () => {
+      meet();
+      sayAdded(bars.get(root));
+      open(panel.hidden);
+    });
+    // As open(false), but seen to go: nobody pressed anything.
+    const fold = () => {
+      open(false);
+      if (!still() && panel.animate) {
+        panel.hidden = false;
+        folding = panel.animate([{ height: `${panel.offsetHeight}px`, opacity: 1 }, { height: 0, opacity: 0 }], { duration: 200, easing: 'ease-in' });
+        folding.onfinish = () => open(false);
+      }
+    };
     // Copy link to list: beside Print where there's room, or else in the list.
     const links = ['line', 'panel'].map((place) => Drupal.palefireCites.shareButton({
       url: () => link,
@@ -373,9 +402,82 @@
     }), 'clear'));
     bar.append(panel, line);
     root.append(bar);
-    const parts = { bar, list, number, open, keeper, count, links, full, namer, namerOn, whose };
+    const parts = { bar, panel, fold, added, list, number, open, keeper, count, links, full, namer, namerOn, whose };
     bars.set(root, parts);
     return parts;
+  };
+
+  // Less motion, by the device's setting or the site's.
+  const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pf-a11y-motion');
+
+  let met = false;
+  try {
+    met = Boolean(window.sessionStorage.getItem(MET));
+  }
+  catch (error) {
+    // Known for this page only.
+  }
+  const meet = () => {
+    met = true;
+    try {
+      window.sessionStorage.setItem(MET, '1');
+    }
+    catch (error) {
+      // As above.
+    }
+  };
+
+  // The list open by itself, until the page is scrolled or focus goes on
+  // elsewhere; or for good, once anything in the bar is used. at: the control
+  // that added the result, kept in sight above it.
+  const introduce = ({ bar, open, fold }, at) => {
+    meet();
+    open(true);
+    const from = window.scrollY;
+    const under = at.getBoundingClientRect().bottom + 16 - (window.innerHeight - bar.offsetHeight);
+    const to = from + Math.max(0, under);
+    if (under > 0) {
+      window.scrollBy({ top: under, behavior: still() ? 'instant' : 'smooth' });
+    }
+    const left = new AbortController();
+    const { signal } = left;
+    const leave = () => {
+      left.abort();
+      fold();
+    };
+    ['pointerdown', 'focusin', 'keydown', 'click'].forEach((type) => bar.addEventListener(type, () => left.abort(), { signal }));
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < from - FOLD_PX || window.scrollY > to + FOLD_PX) {
+        leave();
+      }
+    }, { signal, passive: true });
+    document.addEventListener('focusin', ({ target }) => {
+      if (!bar.contains(target) && !at.contains(target)) {
+        leave();
+      }
+    }, { signal });
+    document.addEventListener('keydown', ({ key, target }) => {
+      if (key === 'Escape' && !bar.contains(target)) {
+        leave();
+      }
+    }, { signal });
+  };
+
+  // "Added: Green Lantern" in the bar for a moment ("Added" on a phone).
+  // Without a title, the count is back.
+  let addedTimer;
+  const sayAdded = ({ added, count }, title = '') => {
+    window.clearTimeout(addedTimer);
+    count.classList.toggle('is-adding', Boolean(title));
+    if (!title) {
+      added.replaceChildren();
+      return;
+    }
+    const long = make('span', 'pf-index-chosen__long');
+    const [before, after = ''] = Drupal.t('Added: [title]').split('[title]');
+    long.append(before, make('span', 'pf-index-chosen__called', title), after);
+    added.replaceChildren(long, make('span', 'pf-index-chosen__short', Drupal.t('Added')));
+    addedTimer = window.setTimeout(() => sayAdded({ added, count }), ADDED_MS);
   };
 
   const nameField = ({ namer, namerOn }) => {
@@ -628,6 +730,10 @@
     }
     const parts = bars.get(root) || makeBar(root);
     parts.bar.hidden = !chosen.size;
+    if (!chosen.size) {
+      parts.open(false);
+      sayAdded(parts);
+    }
     parts.number.textContent = chosen.size;
     parts.keeper.checked = until > 0;
     // A name from a shared link, another tab or an earlier page shows its
@@ -669,6 +775,13 @@
       show();
       Drupal.palefireCites.changed();
       Drupal.announce(Drupal.formatPlural(chosen.size, '1 result on your list', '@count results on your list'));
+      const parts = bars.get(document.querySelector('[data-pf-index]'));
+      if (input.checked && !met) {
+        introduce(parts, label);
+      }
+      else if (parts) {
+        sayAdded(parts, input.checked && parts.panel.hidden ? name : '');
+      }
     });
     row.querySelector('.pf-index-row__text')?.prepend(label);
   };

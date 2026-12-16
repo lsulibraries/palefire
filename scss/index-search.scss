@@ -5246,6 +5246,36 @@ html.pf-index-docked {
   }
 }
 
+// What was just added, in the count's place for a moment (sayAdded()). The
+// count keeps its words for screen readers.
+.pf-index-chosen__added {
+  display: none;
+  min-width: 0;
+
+  .is-adding > & {
+    display: flex;
+
+    @include pf-index-motion {
+      animation: pf-index-chosen-added .25s ease;
+    }
+  }
+}
+
+.pf-index-chosen__count.is-adding > span:not(.pf-index-chosen__added) {
+  @include visually-hidden;
+}
+
+@keyframes pf-index-chosen-added {
+  from {
+    opacity: 0;
+  }
+}
+
+// Folding away by itself, its height goes to nothing.
+.pf-index-chosen__panel {
+  overflow: hidden;
+}
+
 .pf-index-chosen__called {
   min-width: 0;
   max-width: 24rem;
