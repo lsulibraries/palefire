@@ -570,7 +570,7 @@
 
   // Anyone can write a link, so nothing in one is taken on trust: only the
   // keys a citation uses, shown as text, and only addresses results here have.
-  const KEYS = /^(ctx_ver|rft_val_fmt|rft_id|rfr_id|rft\.[a-z]+|pf\.call)$/i;
+  const KEYS = /^(ctx_ver|rft_val_fmt|rft_id|rfr_id|rft\.[a-z]+|pf\.(call|kind))$/i;
   const HOSTS = ['lsu.edu', 'lsu.ent.sirsi.net', 'doi.org', 'ebscohost.com', 'ebsco.com', 'louisianadigitallibrary.org'];
   const known = (address) => {
     try {
@@ -823,6 +823,10 @@
     artwork: 'Image',
     audioRecording: 'Audio recording',
     videoRecording: 'Video',
+    // pf.kind, for web pages.
+    guide: 'Research guide',
+    database: 'Database',
+    webpage: 'Web page',
   };
 
   const moment = (time) => new Date(time).toLocaleString(document.documentElement.lang || 'en-US', { dateStyle: 'long', timeStyle: 'short' });
@@ -897,8 +901,9 @@
     const thesis = one('rft_val_fmt').endsWith(':dissertation');
     const type = thesis ? 'thesis' : one('rft.genre', 'rft.type');
     const item = make('li');
-    if (TYPES[type]) {
-      item.append(make('p', 'pf-index-print__type', Drupal.t(TYPES[type])));
+    const kind = TYPES[one('pf.kind')] || TYPES[type];
+    if (kind) {
+      item.append(make('p', 'pf-index-print__type', Drupal.t(kind)));
     }
     item.append(make('h2', '', title));
 

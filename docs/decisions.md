@@ -46,6 +46,10 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
+- **2026-12-17: guides and databases can go on a list, but aren't in Export
+  citations by default.** A list is for keeping and sharing sources, and
+  they're sources. People seldom cite them, so the file of every result shown
+  leaves them out. Library pages, news, gear and staff have no Add to list.
 - **2026-12-16: Search everything shows only when nothing is found** in a
   narrower scope. Tried on the total's line too, and dropped: with results,
   the page was too busy, and the menu in the field already does it. Beside

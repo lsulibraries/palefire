@@ -177,7 +177,10 @@
   };
 
   // Every citation on the page, once each: a record can be in two sections.
-  const citesIn = (root) => [...new Set([...root.querySelectorAll(CITE)].map((span) => span.title))];
+  // Without the guides and databases, which help find sources and are seldom
+  // cited themselves: they're exported when someone puts them on a list.
+  const WEBPAGE = /(?:^|&)rft\.type=webpage(?:&|$)/;
+  const citesIn = (root) => [...new Set([...root.querySelectorAll(CITE)].map((span) => span.title))].filter((cite) => !WEBPAGE.test(cite));
 
   // Results came or went: Zotero looks at the page again (its own event), and
   // Export citations shows while there are any. Once for a burst of sections.
@@ -227,6 +230,7 @@
     artwork: 'ART',
     audioRecording: 'SOUND',
     videoRecording: 'VIDEO',
+    webpage: 'ELEC',
   };
 
   // RIS takes family names first: Joseph Fedele as Fedele, Joseph. Without a

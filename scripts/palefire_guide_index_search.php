@@ -574,6 +574,13 @@ HTML),
 <li>The glow in the active search box is about half as strong, at rest and while typing.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Guides and databases on a list', <<<'HTML'
+<ul>
+<li>Research Guides, Special Collections Guides and Databases now have Add to list, so a list can hold the places to look as well as the books and articles. They can be named, kept, shared, printed and exported with the rest.</li>
+<li>A page of a guide is listed with its guide’s name first (Rare Books – History), since many are only called Databases or Journals. A database’s link is the A–Z list’s own permanent one, which goes through the LSU login and keeps working if the vendor changes.</li>
+<li>Export citations still leaves them out unless they are on the list: people seldom cite a guide or a database itself. Zotero does offer them.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

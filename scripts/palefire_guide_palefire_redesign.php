@@ -2599,6 +2599,11 @@ HTML),
 <li>[design] The Export citations card shows each program’s logo, in a light or dark version to match the page.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Guides and databases on a search list', <<<'HTML'
+<ul>
+<li>[feature] On Combined Search, Research Guides, Special Collections Guides and Databases can be added to a list with the books and articles, then named, shared, printed or exported with them.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
