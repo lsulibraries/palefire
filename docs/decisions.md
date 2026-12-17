@@ -239,6 +239,10 @@ it) when it is reversed, and say what replaced it.
   make the first one louder or repeat it. Once per page load, never for a
   bar already in view or opened by a link, and off for reduced motion.
 
+- **2026-12-17: the hero's Upcoming list is hidden for now.** The landing hero
+  shows no events until `PALEFIRE_HERO_COMING` in `palefire.theme` is TRUE
+  again. The list's template, styles and script stay, and News and events
+  stays held back by its own switch, as below.
 - **2026-12-14: News and events is held back; its next events sit under the
   hero's search.** Up to three rows (Upcoming, All events) under the search
   on the first screen, in the section's row voice; the section itself, its

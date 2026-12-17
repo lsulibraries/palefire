@@ -2620,6 +2620,11 @@ HTML),
 <li>[fix] A gallery title in an exhibition no longer splits in the middle of a long word. “Transportation and Progress” in the Baton Rouge history exhibition broke on wide screens, and “Acknowledgments” in AVES broke on every screen. A title too wide for its column is now set a little smaller, so each word stays whole.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Upcoming events hidden on Special Collections', <<<'HTML'
+<ul>
+<li>[design] The Upcoming events list under the search on the Special Collections homepage is hidden for now. The events are still in the library calendar, and one switch in the theme brings the list back.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

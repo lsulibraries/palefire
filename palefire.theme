@@ -481,6 +481,15 @@ function _palefire_hero_rules(ParagraphInterface $paragraph): array {
 const PALEFIRE_HERO_NEWS_PART = FALSE;
 
 /**
+ * Whether the landing hero lists the next events under its search.
+ *
+ * Only read while News and events is held back (PALEFIRE_HERO_NEWS_PART).
+ * Off for now (2026-12-17): the hero shows no events. TRUE brings the
+ * Upcoming list back (_palefire_hero_coming()).
+ */
+const PALEFIRE_HERO_COMING = FALSE;
+
+/**
  * The landing hero's index numbers, by rule key (_palefire_hero_rules()).
  *
  * Each is a section of its own, in the order the hero shows them. With the
@@ -849,8 +858,9 @@ function palefire_preprocess_paragraph__landing_hero(array &$variables): void {
     }
     // Part 02: the page's News and events (_palefire_hero_news_part()).
     $variables['hero_news'] = isset($variables['hero_index']['news']) ? _palefire_hero_news_part($paragraph, $variables) : NULL;
-    // Held back: its next events under the search (_palefire_hero_coming()).
-    $variables['hero_coming'] = PALEFIRE_HERO_NEWS_PART ? [] : _palefire_hero_coming($paragraph, $variables);
+    // Held back: its next events under the search (_palefire_hero_coming()),
+    // itself off for now (PALEFIRE_HERO_COMING).
+    $variables['hero_coming'] = PALEFIRE_HERO_COMING && !PALEFIRE_HERO_NEWS_PART ? _palefire_hero_coming($paragraph, $variables) : [];
     // Hidden or not, its cache tags, so the hero redraws when it has
     // something to show (_palefire_page_news()).
     if ($host instanceof NodeInterface) {
