@@ -46,6 +46,12 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
+- **2026-12-17: a list is put in order by hand, and always numbered.** No
+  sorting by title or author: lists are short, and the drawer has enough in
+  it. Numbers have no setting, so a list reads the same on screen, on paper
+  and by link. Citation programs sort by their own rules.
+- **2026-12-17: the ribbon is about a third slower,** to keep the page calm. It
+  still quickens for a search, by a little over twice its resting speed.
 - **2026-12-17: the list tags each item with its source, not its type.** The
   source says where to find it again. It's the source it was first added from,
   when a record is in two.

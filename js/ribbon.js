@@ -26,13 +26,13 @@
   const TAU = Math.PI * 2;
   const FRAME_MS = 32;
   // How fast the wave follows a change, in seconds (smaller is quicker).
-  const EASE_S = 0.55;
+  const EASE_S = 0.8;
   // At rest, and while a search is out.
-  const CALM = { speed: 1, amp: 1, gain: 1 };
-  const BUSY = { speed: 2.2, amp: 1.05, gain: 1.2 };
+  const CALM = { speed: 0.65, amp: 1, gain: 1 };
+  const BUSY = { speed: 1.4, amp: 1.05, gain: 1.2 };
   // A ripple: how far it runs in a second (in widths), how much brighter its
   // middle is, and its half-width (in widths).
-  const RIPPLE = { speed: 0.9, lift: 1.5, wide: 0.07 };
+  const RIPPLE = { speed: 0.6, lift: 1.5, wide: 0.07 };
 
   // Each sheet: its strands, middle (share of the band's height), the terms
   // of its center line [height, waves across, speed in rad/s, phase], and its

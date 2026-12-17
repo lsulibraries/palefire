@@ -2606,6 +2606,8 @@ HTML),
 <li>[design] Each item on a Combined Search list has a small tag for its source, such as Catalog or Research Guide.</li>
 <li>[fix] Those tags also show for items added while one source is chosen.</li>
 <li>[fix] Combined Search no longer shows a stray 1 under Scholarly Repository results whose record has a number where its abstract would be.</li>
+<li>[feature] A Combined Search list is numbered and can be put in order by dragging or with an up arrow. Printing, exporting and sharing keep the order.</li>
+<li>[design] The ribbon behind Combined Search moves about a third slower.</li>
 </ul>
 HTML),
   $text('Thu Dec 17: Two Natchez letters corrected', <<<'HTML'

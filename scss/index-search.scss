@@ -5467,43 +5467,152 @@ html.pf-index-docked {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   list-style: none;
+  counter-reset: pf-index-item;
 
   li {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
+    counter-increment: pf-index-item;
     min-height: 2.75rem;
     border-bottom: 1px solid var(--pf-index-line);
     font-size: .9375rem;
     line-height: 1.35;
     overflow-wrap: anywhere;
+
+    // Its place on the list, which the printed page and a shared list show too.
+    &::before {
+      flex: none;
+      min-width: 1.25rem;
+      color: var(--pf-index-muted);
+      font-variant-numeric: tabular-nums;
+      content: counter(pf-index-item);
+    }
+
+    &.is-dragging {
+      position: relative;
+      z-index: 1;
+      outline: 1px solid var(--pf-index-control);
+      outline-offset: -1px;
+    }
+  }
+
+  .pf-index-chosen__title {
+    flex: 1;
+    min-width: 0;
   }
 
   // Each item's source: by Remove, or under its title on a phone.
   .pf-index-source-tag {
     flex: none;
-    margin-inline-start: auto;
   }
 
+  // One item has nowhere to go.
+  li:only-child .pf-index-chosen__movers {
+    display: none;
+  }
+
+  // On a phone: number, title and the movers, then the source and Remove.
   @media (max-width: 35.98rem) {
-    li:has(> .pf-index-source-tag) {
+    li {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: .25rem 1rem;
-      padding-block: .5rem;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0 .5rem;
+      padding-block: .125rem .25rem;
+    }
+
+    .pf-index-chosen__title {
+      grid-column: 2;
+    }
+
+    li:only-child .pf-index-chosen__title {
+      grid-column: 2 / 4;
     }
 
     .pf-index-source-tag {
       grid-row: 2;
+      grid-column: 2;
       justify-self: start;
-      margin-inline-start: 0;
     }
 
     .pf-index-chosen__remove {
-      grid-row: 1 / 3;
-      grid-column: 2;
+      grid-row: 2;
+      grid-column: 3;
+      justify-self: end;
     }
+
+    .pf-index-chosen__movers {
+      grid-row: 1;
+      grid-column: 3;
+      justify-self: end;
+    }
+  }
+}
+
+// Two lines an item on a phone: Remove a little shorter, so more items show.
+@media (max-width: 35.98rem) {
+  .pf-index .pf-index-chosen .pf-index-chosen__list .pf-index-chosen__remove {
+    min-height: 2.25rem;
+  }
+}
+
+// Move up and the handle, as on a Source filter. Each is 24px wide or more
+// (WCAG 2.5.8), and Move up is the way to reorder without dragging (2.5.7).
+.pf-index-chosen__movers {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: .125rem;
+}
+
+.pf-index .pf-index-chosen :is(.pf-index-chosen__up, .pf-index-chosen__grip) {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pf-index-muted);
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:hover {
+    color: var(--pf-index-fg);
+  }
+
+  // A finger needs more room.
+  @media (hover: none) {
+    width: 2.25rem;
+    height: 2.5rem;
+  }
+}
+
+.pf-index .pf-index-chosen .pf-index-chosen__up {
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-index-highlight);
+    outline-offset: -2px;
+  }
+
+  &[aria-disabled="true"] {
+    cursor: default;
+    opacity: .45;
+  }
+}
+
+.pf-index-chosen__grip {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  .is-dragging & {
+    cursor: grabbing;
   }
 }
 
@@ -5541,9 +5650,23 @@ html.pf-index-docked {
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
+  counter-reset: pf-index-item;
 
+  // Numbered in the order its maker gave it.
   li {
+    position: relative;
     padding-block: .625rem;
+    padding-inline-start: 2.25rem;
+    counter-increment: pf-index-item;
+
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--pf-index-muted);
+      font-variant-numeric: tabular-nums;
+      content: counter(pf-index-item);
+    }
+
     border-top: 1px solid var(--pf-index-line);
     line-height: 1.4;
     overflow-wrap: anywhere;

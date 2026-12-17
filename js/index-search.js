@@ -322,7 +322,7 @@
 
   // For index-select.js.
   Drupal.palefireCites = {
-    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(), askCopies: (details) => askCopies(details), shareButton: (options) => shareButton(options), stamp,
+    selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(), askCopies: (details) => askCopies(details), shareButton: (options) => shareButton(options), stamp, slide: (rows, change) => slide(rows, change), icon: (path) => icon(path),
   };
 
   // Text off the end of an element, leaving the marks before it.

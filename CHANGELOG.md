@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-17:** Combined Search: the line under a result’s title (author, date, call number) marks the searched words as its title does, so it’s clear why a book by the author searched is there. A quoted name also marks the catalog’s order (Asimov, Isaac). Needs the matching `palefire_search` update.
+
 - **2026-12-17:** Combined Search: Research Guides, Special Collections Guides and Databases have Add to list. The `palefire_search` update gives them web page citations (a guide’s page with its guide’s name first; a database at the A–Z list’s permanent address, so a shared list keeps its link). They export as `ELEC` and print as Research guide or Database (`pf.kind`). Export citations leaves them out unless they’re on the list. Needs the matching `palefire_search` update.
 
 - **2026-12-17:** New from Old Natchez: three misread words are corrected against the scans. General Farrar’s papers: the January 1864 order is signed W. Q. Gresham (was “Surham”) and says “conscript the hands” (was “corrupt”); its title and summary had the order backward, and now say it returns hands taken from Mosville Plantation. Tonie Quitman Lovell’s 1866 letter names her husband, Storrow (was “Linton”). `scripts/palefire_exhibit_natchez_fixes.php` changes the page; `data/natchez.json` and the line map match it.

@@ -10,16 +10,19 @@
  * - The list is kept for this tab (sessionStorage), so it carries from one
  *   search to the next and is gone when the tab closes: many visitors share a
  *   library computer. Nothing is sent anywhere.
- * - The count opens the list, each with a tag for the source it came from
- *   (its section's, kept with it as pf.from) and Remove, since some may be from an
- *   earlier search. Under them, two options, off until ticked. Name this
- *   list shows a field: the exported file, the printed page and a link to
- *   the list carry the name. Keep this list on this device: it then stays in this browser (localStorage) for 30 days from its
- *   last change. Clear ends that too. Copy link to list (Share list on a
- *   touch screen) puts the citations in the link itself, after its #, which
- *   browsers don't send to a server. Whoever opens it is shown the list, as
- *   shared and unchecked, and can add it to their own. Hide folds the list away again, as the
- *   count and Escape do.
+ * - The count opens the list, numbered, each with a tag for the source it came
+ *   from (its section's, kept with it as pf.from) and Remove, since some may
+ *   be from an earlier search. With two or more, each has a handle to drag and
+ *   a button that moves it up one. The printed page, the file and a shared
+ *   link follow that order. Under them, two options, off until ticked. Name
+ *   this list shows a field: the exported file, the printed page and a link to
+ *   the list carry the name. Keep this list on this device: it then stays in
+ *   this browser (localStorage) for 30 days from its last change. Clear ends
+ *   that too. Copy link to list (Share list on a touch screen) puts the
+ *   citations in the link itself, after its #, which browsers don't send to a
+ *   server. Whoever opens it is shown the list, as shared and unchecked, and
+ *   can add it to their own. Hide folds the list away again, as the count and
+ *   Escape do.
  * - The first result added in a tab opens the list by itself, so its options
  *   are found. Left alone, it folds away as the page is scrolled or focus
  *   moves on. Used, or opened by the visitor, it stays. Later adds leave it
@@ -285,7 +288,7 @@
     const panel = make('div', 'pf-index-chosen__panel');
     panel.id = 'pf-index-chosen-list';
     panel.hidden = true;
-    const list = make('ul', 'pf-index-chosen__list');
+    const list = make('ol', 'pf-index-chosen__list');
     list.setAttribute('role', 'list');
     // Name this list: its field beside it once ticked.
     const naming = make('div', 'pf-index-chosen__naming');
@@ -547,9 +550,123 @@
 
   const cites = () => [...chosen.values()].map(({ cite }) => cite);
 
+  // What the list shows, in order, to tell when it has to be drawn again.
+  const drawn = () => JSON.stringify([...chosen].map(([key, { cite }]) => [key, read(cite).one('pf.from')]));
+  // Each item's record, by its key.
+  const keyFor = new WeakMap();
+
+  // The records in the order their items now stand. The items are already
+  // right, so they aren't drawn again and focus stays.
+  const reordered = (list, item) => {
+    const items = [...list.children];
+    chosen = new Map(items.map((entry) => [keyFor.get(entry), chosen.get(keyFor.get(entry))]));
+    list.dataset.keys = drawn();
+    firstUp(list);
+    keep(true);
+    show();
+    Drupal.announce(Drupal.t('@title moved to position @place of @total.', { '@title': words(item.querySelector('.pf-index-chosen__title')), '@place': items.indexOf(item) + 1, '@total': items.length }));
+  };
+  const firstUp = (list) => [...list.children].forEach((item, index) => {
+    item.querySelector('.pf-index-chosen__up').setAttribute('aria-disabled', String(index === 0));
+  });
+
+  // How near the list's edge a drag scrolls it, and how far a frame.
+  const EDGE_PX = 28;
+  const EDGE_STEP = 6;
+  const drag = (list, item, grip, event) => {
+    event.preventDefault();
+    grip.setPointerCapture(event.pointerId);
+    item.classList.add('is-dragging');
+    const start = [...list.children].indexOf(item);
+    let y = event.clientY;
+    // From the handle to the item's middle: on a phone it's above it.
+    const box = item.getBoundingClientRect();
+    const toMiddle = box.top + box.height / 2 - y;
+    let frame = 0;
+    // Moves the items around it: an element that's moved itself loses the
+    // pointer, and the drag would end there.
+    const place = () => {
+      const all = [...list.children];
+      const others = all.filter((other) => other !== item);
+      const next = others.findIndex((other) => {
+        // Where it rests, not where its slide has it.
+        const top = list.getBoundingClientRect().top + other.offsetTop - list.offsetTop - list.scrollTop;
+        return y + toMiddle < top + other.offsetHeight / 2;
+      });
+      const from = all.indexOf(item);
+      const to = next === -1 ? others.length : next;
+      if (to < from) {
+        Drupal.palefireCites.slide(others, () => item.after(...all.slice(to, from)));
+      }
+      else if (to > from) {
+        Drupal.palefireCites.slide(others, () => item.before(...all.slice(from + 1, to + 1)));
+      }
+    };
+    const scroll = () => {
+      const { top, bottom } = list.getBoundingClientRect();
+      const before = list.scrollTop;
+      if (y < top + EDGE_PX) {
+        list.scrollTop -= EDGE_STEP;
+      }
+      else if (y > bottom - EDGE_PX) {
+        list.scrollTop += EDGE_STEP;
+      }
+      if (list.scrollTop !== before) {
+        place();
+      }
+      frame = window.requestAnimationFrame(scroll);
+    };
+    const move = (moved) => {
+      y = moved.clientY;
+      place();
+    };
+    const left = new AbortController();
+    const end = () => {
+      left.abort();
+      window.cancelAnimationFrame(frame);
+      item.classList.remove('is-dragging');
+      // Another tab can have drawn the list anew meanwhile.
+      if (item.isConnected && [...list.children].indexOf(item) !== start) {
+        reordered(list, item);
+      }
+    };
+    grip.addEventListener('pointermove', move, { signal: left.signal });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => grip.addEventListener(type, end, { signal: left.signal }));
+    frame = window.requestAnimationFrame(scroll);
+  };
+
+  // An item's handle, for a mouse or finger, and its Move up, which does the
+  // same with one press or key: as the Source filters have (index-search.js).
+  const movers = (list, item, title) => {
+    const up = make('button', 'pf-index-chosen__up');
+    up.type = 'button';
+    up.setAttribute('aria-label', Drupal.t('Move @title up', { '@title': title }));
+    up.innerHTML = Drupal.palefireCites.icon('M12 19V5M6 11l6-6 6 6');
+    up.addEventListener('click', () => {
+      if (up.getAttribute('aria-disabled') === 'true') {
+        return;
+      }
+      Drupal.palefireCites.slide([...list.children], () => item.after(item.previousElementSibling));
+      reordered(list, item);
+      item.scrollIntoView({ block: 'nearest' });
+    });
+    const grip = make('span', 'pf-index-chosen__grip');
+    grip.setAttribute('aria-hidden', 'true');
+    grip.title = Drupal.t('Drag to reorder');
+    grip.innerHTML = Drupal.palefireCites.icon('M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01');
+    grip.addEventListener('pointerdown', (event) => {
+      if (event.button === 0) {
+        drag(list, item, grip, event);
+      }
+    });
+    const both = make('span', 'pf-index-chosen__movers');
+    both.append(up, grip);
+    return both;
+  };
+
   const fillList = ({ list, open }) => {
     // Drawn again only when it differs, so focus in it stays.
-    const keys = JSON.stringify([...chosen].map(([key, { cite }]) => [key, read(cite).one('pf.from')]));
+    const keys = drawn();
     if (list.dataset.keys === keys) {
       return;
     }
@@ -567,7 +684,7 @@
         show();
         Drupal.palefireCites.changed();
         // Focus to the next Remove, or the last, or the count.
-        const rest = list.querySelectorAll('button');
+        const rest = list.querySelectorAll('.pf-index-chosen__remove');
         if (rest.length) {
           rest[Math.min(at, rest.length - 1)].focus();
         }
@@ -577,9 +694,11 @@
         }
         Drupal.announce(Drupal.formatPlural(chosen.size, '1 result on your list', '@count results on your list'));
       });
-      item.append(make('span', 'pf-index-chosen__title', title), ...sourceTag(cite), remove);
+      item.append(make('span', 'pf-index-chosen__title', title), ...sourceTag(cite), remove, movers(list, item, title));
+      keyFor.set(item, key);
       return item;
     }));
+    firstUp(list);
   };
 
   // Links to a list. ----------------------------------------------------------
@@ -705,7 +824,7 @@
     box.append(title, ...(called && shared.length ? [make('p', 'pf-index-shared__called', called)] : []), make('p', 'pf-index-shared__about', about));
 
     if (shared.length) {
-      const list = make('ul', 'pf-index-shared__list');
+      const list = make('ol', 'pf-index-shared__list');
       list.setAttribute('role', 'list');
       list.append(...shared.map((cite) => {
         const { all, one, title: work, url } = read(cite);

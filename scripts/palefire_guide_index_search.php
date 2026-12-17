@@ -579,6 +579,8 @@ HTML),
 <li>Research Guides, Special Collections Guides and Databases now have Add to list, so a list can hold the places to look as well as the books and articles. They can be named, kept, shared, printed and exported with the rest.</li>
 <li>A page of a guide is listed with its guide’s name first (Rare Books – History), since many are only called Databases or Journals. A database’s link is the A–Z list’s own permanent one, which goes through the LSU login and keeps working if the vendor changes.</li>
 <li>Each item on a list has a tag for the source it came from, such as Catalog, Discovery or Research Guide. A list shared by link shows them too.</li>
+<li>A list is numbered, and its items can be put in order: drag one by its dots, or press its up arrow. The printed page, the exported file and a shared link keep the order, though programs such as Zotero sort by their own rules.</li>
+<li>The ribbon behind the search moves about a third slower, so the page feels calmer.</li>
 <li>Export citations still leaves them out unless they are on the list: people seldom cite a guide or a database itself. Zotero does offer them.</li>
 </ul>
 HTML),
