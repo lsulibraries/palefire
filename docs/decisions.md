@@ -46,6 +46,9 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
+- **2026-12-17: searched words are marked in a result's author line too.** A
+  search for an author finds books whose titles don't have the name, and the
+  mark shows why. The whole line follows the title's rule, not only the name.
 - **2026-12-17: guides and databases can go on a list, but aren't in Export
   citations by default.** A list is for keeping and sharing sources, and
   they're sources. People seldom cite them, so the file of every result shown

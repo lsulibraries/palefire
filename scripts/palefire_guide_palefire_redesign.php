@@ -2602,6 +2602,7 @@ HTML),
   $text('Thu Dec 17: Guides and databases on a search list', <<<'HTML'
 <ul>
 <li>[feature] On Combined Search, Research Guides, Special Collections Guides and Databases can be added to a list with the books and articles, then named, shared, printed or exported with them.</li>
+<li>[design] Combined Search marks the searched words in the line under each title, such as the author’s name, as well as in the title.</li>
 </ul>
 HTML),
   $text('Thu Dec 17: Two Natchez letters corrected', <<<'HTML'

@@ -581,6 +581,11 @@ HTML),
 <li>Export citations still leaves them out unless they are on the list: people seldom cite a guide or a database itself. Zotero does offer them.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Why a result matched', <<<'HTML'
+<ul>
+<li>Searched words are now marked in the line under a result’s title as well as in the title, so a search for isaac asimov shows the name on each of Asimov’s books. A name in quotation marks is marked in the catalog’s order too, as Asimov, Isaac.</li>
+</ul>
+HTML),
 ]);
 
 // End of sections. ---------------------------------------------------------

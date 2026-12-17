@@ -325,6 +325,25 @@
     selector: CITE, pairs: citePairs, save: saveCites, changed: () => citesChanged(), askCopies: (details) => askCopies(details), shareButton: (options) => shareButton(options), stamp,
   };
 
+  // Text off the end of an element, leaving the marks before it.
+  const trimEnd = (element, length) => {
+    const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (texts.nextNode()) {
+      nodes.push(texts.currentNode);
+    }
+    let left = length;
+    while (left > 0 && nodes.length) {
+      const node = nodes.pop();
+      const cut = Math.min(left, node.length);
+      node.deleteData(node.length - cut, cut);
+      left -= cut;
+      if (!node.length) {
+        (node.parentNode === element ? node : node.parentNode).remove();
+      }
+    }
+  };
+
   // One row's place filled from its part of an answer. false: nothing for it.
   const fillPlace = (place, found) => {
     if (!found) {
@@ -336,7 +355,8 @@
     const meta = place.closest('.pf-index-row')?.querySelector('.pf-index-row__meta');
     const { pfIndexCall: call, pfIndexCallFirst: first } = found.dataset;
     if (meta && call && first && meta.textContent.endsWith(first)) {
-      meta.textContent = meta.textContent.slice(0, -first.length) + call;
+      trimEnd(meta, first.length);
+      meta.append(call);
     }
     fillSummary(place, found.dataset.pfIndexSummary);
     addToCite(place, found.dataset.pfIndexCite);
