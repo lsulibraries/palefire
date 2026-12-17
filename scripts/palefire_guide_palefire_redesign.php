@@ -2604,6 +2604,11 @@ HTML),
 <li>[feature] On Combined Search, Research Guides, Special Collections Guides and Databases can be added to a list with the books and articles, then named, shared, printed or exported with them.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Two Natchez letters corrected', <<<'HTML'
+<ul>
+<li>[content] In New from Old Natchez, a January 1864 army order is now signed by the right general, W. Q. Gresham, and its title and summary say what it does: it returns workers taken from Mosville Plantation. Tonie Quitman Lovell’s 1866 letter names her husband, Storrow.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

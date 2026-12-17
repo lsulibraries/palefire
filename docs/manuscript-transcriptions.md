@@ -89,8 +89,6 @@ the dress with a yoke) and Rebecca Minor 1856 (Miss Mary Linton). The February
 **For a curator to check.** The published text modernizes spelling. These are
 more than spelling, and nothing was changed:
 
-- Farrar, January 1864, line 13: published "corrupt the hands"; the hand has
-  "conscript".
 - Loring, 1817: "timewill" is a typing slip for "time will" (the map has the
   space; the page doesn't).
 - Brady, 1823: published "the cash", perhaps "the cost"; "havoc of rot",
@@ -102,5 +100,15 @@ more than spelling, and nothing was changed:
   "Let me know from you", perhaps "let me hear from you".
 - McMurran, 1858: published "Jimmy", perhaps "Jinny"; two lines about the
   spring shoes are left out.
+
+**Corrected (2026-12-17)** by `scripts/palefire_exhibit_natchez_fixes.php`, in
+the page, its data and the map:
+
+- Farrar, January 1864: "conscript the hands", was "corrupt"; signed W. Q.
+  Gresham, the general commanding at Natchez, was "Surham". The G is the one
+  in "Genl" under it. The title and summary now say what the order does: it
+  returns hands conscripted from Mosville Plantation. The entry's anchor is
+  still `farrar-surham-1864`, so links keep working.
+- Lovell, 1866: "Storrow", her husband William Storrow Lovell, was "Linton".
 - Anderson, 1844: one line, about Mr. Anderson not going to Attakapas, is left
   out.
