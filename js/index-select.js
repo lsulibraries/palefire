@@ -229,10 +229,27 @@
     archive: 'PDF Finding Aid',
     oral_histories: 'Oral history',
   };
+  // The key of the source a row is from: its section's. A page of one source
+  // has no sections, but that source is the one ticked in the filters (as the
+  // page came, not as it's being changed). In a list of several, each row's tag
+  // is its source's name there.
+  const sourceOf = (row) => {
+    const section = row.closest('[data-pf-index-source]');
+    if (section) {
+      return section.dataset.pfIndexSource;
+    }
+    const inputs = [...(row.closest('[data-pf-index]')?.querySelectorAll('[data-pf-index-form] input[name="source[]"]') || [])];
+    const ticked = inputs.filter((input) => input.defaultChecked);
+    if (ticked.length === 1) {
+      return ticked[0].value;
+    }
+    const tag = words(row.querySelector('.pf-index-row__type'));
+    return tag && inputs.find((input) => words(input.closest('.pf-index__option')?.querySelector('.pf-index__option-label')) === tag)?.value;
+  };
   // A citation with the source its row is under, or the one it was first
   // chosen from (held, its citation then). Only this list reads it.
   const sourced = (row, cite, held = '') => {
-    const from = (held && read(held).one('pf.from')) || row.closest('[data-pf-index-source]')?.dataset.pfIndexSource;
+    const from = (held && read(held).one('pf.from')) || sourceOf(row);
     return SOURCES[from] ? `${cite}&pf.from=${from}` : cite;
   };
   // Its tag, or nothing for one kept before sources were.

@@ -2,6 +2,10 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-17:** Combined Search: Research Guides, Special Collections Guides and Databases have Add to list. The `palefire_search` update gives them web page citations (a guide’s page with its guide’s name first; a database at the A–Z list’s permanent address, so a shared list keeps its link). They export as `ELEC` and print as Research guide or Database (`pf.kind`). Export citations leaves them out unless they’re on the list. Needs the matching `palefire_search` update.
+
+- **2026-12-17:** New from Old Natchez: three misread words are corrected against the scans. General Farrar’s papers: the January 1864 order is signed W. Q. Gresham (was “Surham”) and says “conscript the hands” (was “corrupt”); its title and summary had the order backward, and now say it returns hands taken from Mosville Plantation. Tonie Quitman Lovell’s 1866 letter names her husband, Storrow (was “Linton”). `scripts/palefire_exhibit_natchez_fixes.php` changes the page; `data/natchez.json` and the line map match it.
+
 - **2026-12-16:** Combined Search: when nothing is found in Research, Special Collections or Website, the No results message has Search everything. It’s the modes’ own All link, so the same words are searched in place (`js/index-flair.js`). It was also on the total’s line for a short while, which made the page too busy.
 
 - **2026-12-16:** Combined Search: the first Add to list in a tab opens the list by itself, so its options are found. Untouched, it folds away once the page is scrolled 48px, focus moves on or Escape is pressed; used, or opened by its count, it stays (`introduce()` in `js/index-select.js`). Later adds leave it closed, and the bar says “Added: …” for three seconds (“Added” on a phone).
