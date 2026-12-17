@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-16:** Combined Search: when nothing is found in Research, Special Collections or Website, the No results message has Search everything. It’s the modes’ own All link, so the same words are searched in place (`js/index-flair.js`). It was also on the total’s line for a short while, which made the page too busy.
+
 - **2026-12-16:** Combined Search: the first Add to list in a tab opens the list by itself, so its options are found. Untouched, it folds away once the page is scrolled 48px, focus moves on or Escape is pressed; used, or opened by its count, it stays (`introduce()` in `js/index-select.js`). Later adds leave it closed, and the bar says “Added: …” for three seconds (“Added” on a phone).
 
 - **2026-12-16:** Combined Search: with results, Export citations, Feedback and Search tips are back over the search field, on the line with the total, as they are before a search; they had been under the sources from 62rem. What’s new joins them at the end of the row from 62rem, without its date (the card has them), and stays at the page’s end below that. The search field’s glow is about half as strong: 11% of the highlight, was 20%, and 16% for the flame typing stirs, was 30%.

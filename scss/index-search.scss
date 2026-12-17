@@ -4260,6 +4260,7 @@ html.pf-index-docked {
 }
 
 .pf-index-row__type,
+.pf-index-source-tag,
 .pf-index-row__login {
   padding: .1em .45em;
   border: 1px solid var(--pf-index-line);
@@ -5478,6 +5479,32 @@ html.pf-index-docked {
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
+
+  // Each item's source: by Remove, or under its title on a phone.
+  .pf-index-source-tag {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 35.98rem) {
+    li:has(> .pf-index-source-tag) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .25rem 1rem;
+      padding-block: .5rem;
+    }
+
+    .pf-index-source-tag {
+      grid-row: 2;
+      justify-self: start;
+      margin-inline-start: 0;
+    }
+
+    .pf-index-chosen__remove {
+      grid-row: 1 / 3;
+      grid-column: 2;
+    }
+  }
 }
 
 // A list someone shared by link (index-select.js), over the results: ruled off
@@ -5540,6 +5567,11 @@ html.pf-index-docked {
     outline: 2px solid var(--pf-index-highlight);
     outline-offset: 2px;
   }
+}
+
+.pf-index-shared__list .pf-index-source-tag {
+  margin-inline-start: .625rem;
+  white-space: nowrap;
 }
 
 .pf-index-shared__by {

@@ -46,6 +46,9 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
+- **2026-12-17: the list tags each item with its source, not its type.** The
+  source says where to find it again. It's the source it was first added from,
+  when a record is in two.
 - **2026-12-17: searched words are marked in a result's author line too.** A
   search for an author finds books whose titles don't have the name, and the
   mark shows why. The whole line follows the title's rule, not only the name.

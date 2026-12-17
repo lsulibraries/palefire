@@ -10,7 +10,8 @@
  * - The list is kept for this tab (sessionStorage), so it carries from one
  *   search to the next and is gone when the tab closes: many visitors share a
  *   library computer. Nothing is sent anywhere.
- * - The count opens the list, each with Remove, since some may be from an
+ * - The count opens the list, each with a tag for the source it came from
+ *   (its section's, kept with it as pf.from) and Remove, since some may be from an
  *   earlier search. Under them, two options, off until ticked. Name this
  *   list shows a field: the exported file, the printed page and a link to
  *   the list carry the name. Keep this list on this device: it then stays in this browser (localStorage) for 30 days from its
@@ -212,8 +213,38 @@
     return places.length || about.length || classes.length ? { places, about, classes } : null;
   };
 
+  // What one result from each source is called, by the source's key
+  // (palefire_search's SearchSources). No prototype: a shared link's words are
+  // looked up here too.
+  const SOURCES = {
+    __proto__: null,
+    articles: 'Discovery',
+    catalog: 'Catalog',
+    journals: 'Journal',
+    guides: 'Research Guide',
+    special_guides: 'Special Collections Guide',
+    databases: 'Database',
+    repository: 'Scholarly Repository',
+    etextbooks: 'E-Textbook',
+    archive: 'PDF Finding Aid',
+    oral_histories: 'Oral history',
+  };
+  // A citation with the source its row is under, or the one it was first
+  // chosen from (held, its citation then). Only this list reads it.
+  const sourced = (row, cite, held = '') => {
+    const from = (held && read(held).one('pf.from')) || row.closest('[data-pf-index-source]')?.dataset.pfIndexSource;
+    return SOURCES[from] ? `${cite}&pf.from=${from}` : cite;
+  };
+  // Its tag, or nothing for one kept before sources were.
+  const sourceTag = (cite) => {
+    const { one } = read(cite);
+    const source = SOURCES[one('pf.from')] || SOURCES[`${one('pf.kind')}s`];
+    return source ? [make('span', 'pf-index-source-tag', Drupal.t(source))] : [];
+  };
+
   // A row's record as it stands: where it's held arrives after the row.
-  const recordOf = (row, cite) => {
+  const recordOf = (row, plain, held) => {
+    const cite = sourced(row, plain, held);
     const place = row.querySelector('.pf-index-row__where, .pf-index-row__holdings .pf-index-row__status, .pf-index-row__open--online .pf-index-row__status');
     const where = place ? place.textContent.replace(/\s+/g, ' ').trim() : '';
     const drawer = drawerOf(row);
@@ -501,7 +532,7 @@
 
   const fillList = ({ list, open }) => {
     // Drawn again only when it differs, so focus in it stays.
-    const keys = JSON.stringify([...chosen.keys()]);
+    const keys = JSON.stringify([...chosen].map(([key, { cite }]) => [key, read(cite).one('pf.from')]));
     if (list.dataset.keys === keys) {
       return;
     }
@@ -529,7 +560,7 @@
         }
         Drupal.announce(Drupal.formatPlural(chosen.size, '1 result on your list', '@count results on your list'));
       });
-      item.append(make('span', 'pf-index-chosen__title', title), remove);
+      item.append(make('span', 'pf-index-chosen__title', title), ...sourceTag(cite), remove);
       return item;
     }));
   };
@@ -570,7 +601,7 @@
 
   // Anyone can write a link, so nothing in one is taken on trust: only the
   // keys a citation uses, shown as text, and only addresses results here have.
-  const KEYS = /^(ctx_ver|rft_val_fmt|rft_id|rfr_id|rft\.[a-z]+|pf\.(call|kind))$/i;
+  const KEYS = /^(ctx_ver|rft_val_fmt|rft_id|rfr_id|rft\.[a-z]+|pf\.(call|kind|from))$/i;
   const HOSTS = ['lsu.edu', 'lsu.ent.sirsi.net', 'doi.org', 'ebscohost.com', 'ebsco.com', 'louisianadigitallibrary.org'];
   const known = (address) => {
     try {
@@ -667,7 +698,7 @@
           words.href = url;
         }
         const by = [[...all('rft.au'), ...all('rft.aucorp')][0], one('rft.date')].filter(Boolean).join(' · ');
-        item.append(words, ...(by ? [make('span', 'pf-index-shared__by', by)] : []));
+        item.append(words, ...sourceTag(cite), ...(by ? [make('span', 'pf-index-shared__by', by)] : []));
         return item;
       }));
       box.append(list);
@@ -795,8 +826,9 @@
         once('pf-index-choose', row).forEach(addCheckbox);
         const key = keyOf(cite);
         if (chosen.has(key)) {
-          const now = recordOf(row, cite);
-          chosen.set(key, now.seen ? now : { ...chosen.get(key), cite });
+          const held = chosen.get(key);
+          const now = recordOf(row, cite, held.cite);
+          chosen.set(key, now.seen ? now : { ...held, cite: now.cite });
           // Copy numbers usually wait for the drawer to open.
           Drupal.palefireCites.askCopies(row.querySelector('details[data-pf-index-copies]'));
         }
@@ -809,6 +841,7 @@
   // Print. --------------------------------------------------------------------
 
   const TYPES = {
+    __proto__: null,
     article: 'Journal article',
     book: 'Book',
     bookitem: 'Book chapter',
