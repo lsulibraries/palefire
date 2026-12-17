@@ -2593,7 +2593,7 @@ HTML),
 <li>[fix] Search tips and Export citations on Combined Search open at their full width, not squeezed into a narrow column, and What’s new opens on every search.</li>
 <li>[design] On Combined Search, Export citations, Feedback and Search tips are back above the search field when there are results, the same place as before a search, with What’s new beside them.</li>
 <li>[feature] On Combined Search, the first Add to list opens the list so its options are easy to find, and it folds away as you scroll. After that, the bar briefly says what was added.</li>
-<li>[feature] On Combined Search, a search limited to one area, such as Special Collections, has a Search everything link beside its total and when nothing is found.</li>
+<li>[feature] On Combined Search, a search limited to one area, such as Special Collections, offers Search everything when nothing is found.</li>
 <li>[design] The active search box on Combined Search has a gold line along its foot with a soft glow above it, in place of a full gold frame, and its Search button matches the lettering of the menu beside it.</li>
 <li>[design] Typing in the Combined Search box stirs its glow like a candle flame, which settles in about a second. It stays still for anyone who asks for less motion.</li>
 <li>[design] The Export citations card shows each program’s logo, in a light or dark version to match the page.</li>

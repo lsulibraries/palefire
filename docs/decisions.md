@@ -46,10 +46,10 @@ it) when it is reversed, and say what replaced it.
   in that browser, off by default, with a warning about shared computers
   beside it. No accounts or emailing, which would hold personal data here.
   Nothing chosen means every result shown, as before.
-- **2026-12-16: Search everything sits on the total's line**, not under the
-  Source filters beside Reset order, where it would read as a filter setting
-  and be hidden in Filters on a phone. The total's line is where the page
-  says the search is limited.
+- **2026-12-16: Search everything shows only when nothing is found** in a
+  narrower scope. Tried on the total's line too, and dropped: with results,
+  the page was too busy, and the menu in the field already does it. Beside
+  Reset order it would have read as a filter setting.
 - **2026-12-16: adding to the list opens it once, not every time.** The
   first add in a tab shows where the list is and what it can do. Opened on
   each add, it would cover the results still being chosen from. It folds on

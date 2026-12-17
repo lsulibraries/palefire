@@ -167,10 +167,6 @@
     const place2 = head.querySelector('.pf-index__kicker-place');
     const was = { title: title?.textContent, kicker: place2?.textContent, page: document.title };
     let sum = null;
-    // The sum's words, and Search everything after them in a narrower scope:
-    // the same search in All, followed in place as the modes' links are.
-    let total = null;
-    let wider = null;
     let shown = null;
     const tally = (results) => {
       if (!sum || !shown) {
@@ -179,13 +175,13 @@
       const count = results?.[shown.value];
       const where = shown.value === 'all' ? Drupal.t('across the Libraries') : Drupal.t('in @scope', { '@scope': shown.label });
       if (!count || !count.text) {
-        total.textContent = Drupal.t('Results @where', { '@where': where });
+        sum.textContent = Drupal.t('Results @where', { '@where': where });
       }
       else {
-        total.textContent = count.text === '1' ? Drupal.t('1 result @where', { '@where': where }) : Drupal.t('@count results @where', { '@count': count.text, '@where': where });
+        sum.textContent = count.text === '1' ? Drupal.t('1 result @where', { '@where': where }) : Drupal.t('@count results @where', { '@count': count.text, '@where': where });
       }
     };
-    const titled = (query, scope, all) => {
+    const titled = (query, scope) => {
       if (!title) {
         return;
       }
@@ -212,20 +208,6 @@
       if (!sum) {
         sum = document.createElement('p');
         sum.className = 'pf-index__sum';
-        total = document.createElement('span');
-        wider = document.createElement('span');
-        wider.className = 'pf-index__wider';
-        const dot = document.createElement('span');
-        dot.setAttribute('aria-hidden', 'true');
-        dot.textContent = ' · ';
-        const link = document.createElement('a');
-        link.textContent = Drupal.t('Search everything');
-        wider.append(dot, link);
-        sum.append(total, ' ', wider);
-      }
-      wider.hidden = !scope || !all || scope.value === 'all';
-      if (all) {
-        wider.querySelector('a').href = all.link.href;
       }
       title.after(sum);
       shown = scope;
@@ -302,7 +284,7 @@
 
       // The counts, for the words this page searched.
       const query = input.defaultValue.trim();
-      titled(query, scopes.find((scope) => scope.value === current), scopes.find((scope) => scope.value === 'all'));
+      titled(query, scopes.find((scope) => scope.value === current));
       if (!query) {
         return;
       }

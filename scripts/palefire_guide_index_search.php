@@ -569,7 +569,7 @@ HTML),
 <li>It says What’s new and not Last updated, which could be taken for when the Catalog was last updated.</li>
 <li>Later the same day: What’s new did nothing after a search with News and Notes results, and now opens every time. Its card, Search tips and Export citations are also as wide as they were designed to be; they had been narrow on the live site.</li>
 <li>Export citations, Feedback and Search tips are back over the search field when there are results, on the line with the total, so they stay in one place before and after a search. What’s new sits beside them on a computer, without its date: the list it opens has them.</li>
-<li>A search limited to Research, Special Collections or Website now offers Search everything, right after the line that says so (542+ results in Special Collections) and when nothing is found. It runs the same words across everything, without leaving the page.</li>
+<li>A search limited to Research, Special Collections or Website now offers Search everything when nothing is found. It runs the same words across everything, without leaving the page. It was also beside the number of results at first, but that made the page too busy.</li>
 <li>The first time someone presses Add to list, the list opens by itself, showing its name, keep and share options. If they don’t use it, it folds away as they scroll on. After that it stays closed and the bar says what was added for a few seconds, so nothing covers the results while they choose more.</li>
 <li>The glow in the active search box is about half as strong, at rest and while typing.</li>
 </ul>
