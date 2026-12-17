@@ -2609,6 +2609,11 @@ HTML),
 <li>[content] In New from Old Natchez, a January 1864 army order is now signed by the right general, W. Q. Gresham, and its title and summary say what it does: it returns workers taken from Mosville Plantation. Tonie Quitman Lovell’s 1866 letter names her husband, Storrow.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Long words in exhibition titles', <<<'HTML'
+<ul>
+<li>[fix] A gallery title in an exhibition no longer splits in the middle of a long word. “Transportation and Progress” in the Baton Rouge history exhibition broke on wide screens, and “Acknowledgments” in AVES broke on every screen. A title too wide for its column is now set a little smaller, so each word stays whole.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

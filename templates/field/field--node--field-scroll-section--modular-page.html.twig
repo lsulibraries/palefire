@@ -121,8 +121,20 @@
                 {% set title_parts = { main: title_rest, sub: '', date: title_date } %}
               {% endif %}
             {% endif %}
+            {# The longest word's width in ems, estimated from its letters
+               (narrow .3, wide .82, the rest .54; words also break after a
+               hyphen or a dash). Printed only when it can be wider than an
+               exhibition's title column, which then sizes the title by it
+               (_exhibition.scss, --pf-title-em). #}
+            {% set title_em = 0 %}
+            {% for word in (title_parts.main ?? title_text|striptags)|replace({'-': '- ', '–': '– '})|split(' ') %}
+              {% set narrow = word|length - word|replace({'i': '', 'j': '', 'l': '', 't': '', 'f': '', 'r': '', 'I': '', ',': '', '.': '', ':': '', ';': '', '’': '', '-': ''})|length %}
+              {% set wide = word|length - word|replace({'m': '', 'w': '', 'M': '', 'W': ''})|length %}
+              {% set title_em = max(title_em, 0.54 * (word|length - narrow - wide) + 0.3 * narrow + 0.82 * wide) %}
+            {% endfor %}
             <h2 id="{{ item.section.title_id }}"
                 class="pf-section__title{{ item.section.title_hidden or band ? ' visually-hidden' }}"
+                {%- if title_em > 5.4 %} style="--pf-title-em: {{ title_em|round(2) }}"{% endif %}
                 tabindex="-1">
               {%- if title_parts -%}
                 <span class="pf-section__title-main">{{ title_parts.main }}</span>

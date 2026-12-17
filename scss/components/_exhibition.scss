@@ -3987,16 +3987,20 @@ $pf-covered: 'html[data-pf-mode="exhibition"] .pf-sections > .pf-section > .pf-s
   // The title at the hero size, held to the text's column (above), so it
   // squares with the facts and the intro under it. From lg that column is
   // at most 36rem, so the size is held by the screen's width too (6.5vw,
-  // 104px at most): the longest single word ("Integration") still fits.
+  // 104px at most). A title whose longest word is still wider than the
+  // column ("Acknowledgments", "Transportation" on a wide screen) carries
+  // that word's width in ems, --pf-title-em
+  // (field--node--field-scroll-section--modular-page.html.twig), and steps
+  // down until the word fits on one line. Every other title keeps its size.
   > .pf-section__title {
     grid-row: 2;
     margin-bottom: 0.85rem;
-    font-size: $pf-hero-title-size;
+    font-size: max(2rem, min(#{$pf-hero-title-size}, min(38rem, 100vw - 2.5rem) / var(--pf-title-em, 1)));
     letter-spacing: -0.035em;
     line-height: 0.95;
 
     @include media-breakpoint-up(lg) {
-      font-size: clamp(2.5rem, min(1rem + 9vmin, 6.5vw), 6.5rem);
+      font-size: max(2rem, min(clamp(2.5rem, min(1rem + 9vmin, 6.5vw), 6.5rem), min(36rem, 40vw) / var(--pf-title-em, 1)));
     }
   }
 

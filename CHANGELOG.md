@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-16:** Combined Search: with results, Export citations, Feedback and Search tips are back over the search field, on the line with the total, as they are before a search; they had been under the sources from 62rem. What’s new joins them at the end of the row from 62rem, without its date (the card has them), and stays at the page’s end below that. The search field’s glow is about half as strong: 11% of the highlight, was 20%, and 16% for the flame typing stirs, was 30%.
+
 - **2026-12-16:** Combined Search: What’s new opens on every search (its card shared an id, `pf-index-news`, with the News and Notes section’s heading, so with news results the link did nothing; now `pf-index-whats-new`). Its card, Search tips’ and Export citations’ have their own widths again: `style.css` loads after `index-search.css` on the live site, and the glossary card’s 20rem was winning.
 
 - **2026-12-16:** Combined Search has a What’s new line, with the date of the newest change, under Export citations in the sidebar (at the page’s end below 62rem). It opens a card like Search tips’ with the last 30 days of changes, one entry a day in plain words. The list is `templates/includes/search-changes.html.twig`: add a day first in `changes` when a visitor would notice the change, and the date follows. Days over 30 days old drop out by themselves. Export, Print, Copy link to list and Clear in the list bar have duotone icons from the site’s Font Awesome Pro folder (`search-icons.html.twig`), left out on phones, where there isn’t room. Needs the matching `palefire_search` update, which includes it.
