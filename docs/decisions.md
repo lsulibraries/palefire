@@ -493,6 +493,10 @@ it) when it is reversed, and say what replaced it.
   the text and chases the pointer. The hand is a little smaller than in the
   strip (the sheet's width, not the stage's); trimming the scan's margins
   was measured and gains under 10%, as the pages are written edge to edge.
+  The same day the sheet went dark around them: the lines not chosen are
+  dimmed light text on `#1f1a14` (5:1), and only the chosen line and its
+  hand stay on paper, a lit band in the dark viewer. Dimmed ink on paper
+  read as faded rather than set aside.
 - **2026-12-11: "Exhibition text" heads the entry's text in the object view.**
   Chosen over "Curators' text" (wrong where students or fellows wrote it)
   and "Panel text" (the viewer's column is already called the panel, and a

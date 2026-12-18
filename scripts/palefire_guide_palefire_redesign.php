@@ -2635,6 +2635,7 @@ HTML),
   $text('Fri Dec 18: Handwriting under its line', <<<'HTML'
 <ul>
 <li>[design] Reading a manuscript as type, the chosen line’s handwriting now opens right under it, and the rest of the page dims, so the two are side by side. It was in a strip below the page.</li>
+<li>[design] The rest of the typed page now turns dark, so the chosen line and its handwriting stand out as one lit strip of paper.</li>
 </ul>
 HTML),
 ]);

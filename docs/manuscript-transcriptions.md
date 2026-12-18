@@ -3,7 +3,8 @@
 A manuscript in an exhibition can be read as type in the object view. The
 Transcription button fades the scan into a typeset sheet with the same line
 breaks. The chosen line's handwriting opens right under it in the sheet,
-leveled and enlarged, and the other lines dim. A small map of the page lights
+leveled and enlarged, on a band of paper; the rest of the sheet is dark, its
+lines dimmed. A small map of the page lights
 the lines in view and marks the chosen one; a click or a drag on it goes there.
 
 ## How it fits together

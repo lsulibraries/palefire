@@ -9,9 +9,10 @@
 // The sheet is for reading, so it doesn't copy the hand's slant or
 // spacing: level lines, one size, the page's own line breaks, and as much
 // height as they need (it scrolls). A line too long for the sheet runs on,
-// indented. Ink on paper in every reading color: the paper stands for the
-// page it replaces. While a line is compared with its hand, the others dim
-// to $pf-ink-dim, which still reads at 4.5:1.
+// indented. The sheet is dark in every reading color, its lines dimmed
+// ($pf-night-text, 5:1); only the chosen line and its handwriting are on
+// paper, ink on paper as the page it stands for, so the two are compared in
+// a lit band.
 
 @import "variables";
 
@@ -19,7 +20,10 @@ $pf-paper: #f1ead4;
 $pf-ink: #241c12;
 $pf-ink-soft: #62533a; // 6:1 on the paper.
 $pf-ink-line: #7a6a4d; // 4:1 on the paper, for the chosen line's bar.
-$pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
+$pf-night: #1f1a14; // the sheet around the chosen line
+$pf-night-text: #958870; // 5:1 on $pf-night, for the lines not chosen
+$pf-night-hover: #c9bc9f; // 9:1, a line under the pointer
+$pf-band: #e1dac4; // the chosen line and its hand: ink at 8% on the paper
 
 @mixin motion {
   @media (prefers-reduced-motion: no-preference) {
@@ -117,10 +121,10 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
   overscroll-behavior: contain;
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: $pf-ink;
-  background: $pf-paper;
+  color: $pf-night-text;
+  background: $pf-night;
   scrollbar-width: thin;
-  scrollbar-color: $pf-ink-line transparent;
+  scrollbar-color: $pf-night-text transparent;
 
   @media (min-width: 48rem) {
     padding: 1.5rem 1rem;
@@ -129,7 +133,6 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
   &:focus-visible {
     outline: 2px solid var(--pf-viewer-accent);
     outline-offset: -2px;
-    box-shadow: inset 0 0 0 4px $pf-ink;
   }
 
   p {
@@ -138,7 +141,6 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
 
   // Screen readers don't announce a strike (as in .pf-transcription).
   s {
-    color: $pf-ink-soft;
     text-decoration-thickness: 1px;
 
     &::before,
@@ -166,7 +168,6 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
   position: relative;
   padding: .1875rem .25rem .1875rem 2rem;
   text-indent: -1.25rem;
-  color: $pf-ink-dim;
   cursor: pointer;
   box-shadow: inset 0 0 0 0 $pf-ink-line;
 
@@ -174,19 +175,15 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
     transition: color .25s ease, background-color .25s ease, box-shadow .25s ease;
   }
 
-  s {
-    color: inherit;
-  }
-
   @media (hover: hover) {
     &:hover {
-      color: $pf-ink-soft;
+      color: $pf-night-hover;
     }
   }
 
   &.is-current {
     color: $pf-ink;
-    background: rgba($pf-ink, .08);
+    background: $pf-band;
     box-shadow: inset 3px 0 0 0 $pf-ink-line;
 
     s {
@@ -206,8 +203,7 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
   margin: 1.5rem .75rem 0;
   padding-top: .75rem;
   font-size: .875rem;
-  color: $pf-ink-soft;
-  border-top: 1px solid rgba($pf-ink, .2);
+  border-top: 1px solid rgba($pf-night-text, .2);
 }
 
 // The map of the page: what the sheet has in view is lit, the rest veiled,
@@ -278,7 +274,7 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
 }
 
 // The handwriting, opened under the chosen line as part of it: the same
-// tint and bar, the scan's left edge where the line's words start. On a
+// paper and bar, the scan's left edge where the line's words start. On a
 // narrow stage it is wider than the sheet, and scrolls, so it stays large
 // enough to read.
 .pf-manuscript__hand {
@@ -286,7 +282,7 @@ $pf-ink-dim: #73654b; // 4.7:1 on the paper, for the lines not chosen.
   margin-bottom: .375rem;
   padding: .125rem .5rem .5rem .75rem;
   overflow: auto hidden;
-  background: rgba($pf-ink, .08);
+  background: $pf-band;
   box-shadow: inset 3px 0 0 0 $pf-ink-line;
   scrollbar-width: thin;
   scrollbar-color: $pf-ink-line transparent;
