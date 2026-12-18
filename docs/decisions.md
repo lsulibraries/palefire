@@ -482,6 +482,17 @@ it) when it is reversed, and say what replaced it.
   (`docs/mockups/manuscript-transcription.html`) and was too small and uneven
   to read. Matching is by line, not by word. The full transcription stays in
   the panel, folded.
+- **2026-12-18: the chosen line's handwriting opens under it in the sheet.**
+  The strip under the sheet put the hand far from its words, and the eye had
+  to cross the page to compare them. Now it opens between the chosen line and
+  the next, with the same tint and bar, and the other lines dim to a color
+  that still reads at 4.5:1. Lines it moves slide rather than jump. Pointing
+  further down, the chosen line rises to the pointer; keeping it still by
+  scrolling was tried and fails at the top of the sheet, where there is no
+  room to scroll. Laying the hand over the next lines was rejected: it hides
+  the text and chases the pointer. The hand is a little smaller than in the
+  strip (the sheet's width, not the stage's); trimming the scan's margins
+  was measured and gains under 10%, as the pages are written edge to edge.
 - **2026-12-11: "Exhibition text" heads the entry's text in the object view.**
   Chosen over "Curators' text" (wrong where students or fellows wrote it)
   and "Panel text" (the viewer's column is already called the panel, and a

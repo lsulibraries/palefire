@@ -4,10 +4,10 @@
  *
  * A picture with a line map (data-pf-lines, transcripts/manuscripts/*.json)
  * gets a Transcription button among the stage's tools. It fades the page
- * into a typeset sheet: the same lines, level and one size, on paper. Under
- * the sheet a strip shows the chosen line's handwriting, leveled and
- * enlarged, over its words. A line is chosen by pointing at it, a click or
- * a tap, or the strip's two buttons. A small map of the page keeps the
+ * into a typeset sheet: the same lines, level and one size, on paper. The
+ * chosen line's handwriting opens right under it in the sheet, leveled and
+ * enlarged, and the other lines dim. A line is chosen by pointing at it, a
+ * click or a tap, or the two buttons under the sheet. A small map of the page keeps the
  * reader's place: the lines in view lit, the chosen one marked; a click or
  * a drag on it goes there.
  *
@@ -23,7 +23,7 @@
   'use strict';
 
   const SVG = 'http://www.w3.org/2000/svg';
-  // The strip's window on the scan: above and below the baseline, px.
+  // The handwriting's window on the scan: above and below the baseline, px.
   const ABOVE = 100;
   const BELOW = 50;
   // A line's band on the map.
@@ -93,7 +93,7 @@
 
   // The map: the page, veiled but for the lines the sheet has in view
   // (look()), the chosen one marked (mark()). For a pointer only, and
-  // hidden from screen readers: the strip's buttons and the sheet's own
+  // hidden from screen readers: the line buttons and the sheet's own
   // scrolling do the same by keyboard.
   function pageMap(map, src, go) {
     const { width, height, lines } = map;
@@ -156,7 +156,8 @@
     };
   }
 
-  // The sheet, its map and its strip, put in the picture's frame.
+  // The sheet, its map and the line's handwriting, put in the picture's
+  // frame.
   function build(frame, map, link) {
     const scan = link.href;
     const box = document.createElement('div');
@@ -168,14 +169,16 @@
       + '<div class="pf-manuscript__row"><p class="pf-manuscript__where"></p>'
       + '<button type="button" class="pf-viewer__tool pf-manuscript__step">' + icon('<path d="M3.5 10 8 5.5l4.5 4.5"/>') + '<span class="visually-hidden"></span></button>'
       + '<button type="button" class="pf-viewer__tool pf-manuscript__step">' + icon('<path d="M3.5 6 8 10.5 12.5 6"/>') + '<span class="visually-hidden"></span></button></div>'
-      + '<div class="pf-manuscript__hand" tabindex="0" role="region"></div>'
-      + '<p class="pf-manuscript__words" aria-hidden="true"></p>'
       + '<p class="visually-hidden" aria-live="polite"></p>'
       + '</div>';
     const sheet = box.querySelector('.pf-manuscript__sheet');
-    const hand = box.querySelector('.pf-manuscript__hand');
+    // The handwriting goes after the chosen line, inside its paragraph (so
+    // a span). On a narrow stage it is wider than the sheet, and scrolls.
+    const hand = document.createElement('span');
+    hand.className = 'pf-manuscript__hand';
+    hand.tabIndex = 0;
+    hand.setAttribute('role', 'region');
     const where = box.querySelector('.pf-manuscript__where');
-    const typed = box.querySelector('.pf-manuscript__words');
     const live = box.querySelector('[aria-live]');
     const [up, down] = box.querySelectorAll('.pf-manuscript__step');
     sheet.setAttribute('aria-label', Drupal.t('Transcription of this page'));
@@ -250,29 +253,42 @@
         rows[at].classList.add('is-current');
         guide.mark(at);
         image.setAttribute('transform', 'translate(0 ' + (ABOVE - line.y) + ') rotate(' + (-line.a) + ' ' + (map.width / 2) + ' ' + line.y + ')');
+        // The handwriting opens under this line, and the lines it moves
+        // slide to their new places rather than jump.
+        const room = sheet.getBoundingClientRect();
+        const seen = rows.map((row) => [row, row.getBoundingClientRect().top]).filter(([, top]) => top > room.top - 120 && top < room.bottom + 40);
+        rows[at].after(hand);
         hand.scrollLeft = 0;
-        typed.replaceChildren(words(line.t));
+        if (by !== 'start' && !reduceMotion() && hand.animate) {
+          seen.forEach(([row, top]) => {
+            const shift = top - row.getBoundingClientRect().top;
+            if (Math.abs(shift) > 1) {
+              row.animate([{ transform: 'translateY(' + shift + 'px)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+            }
+          });
+        }
         where.textContent = Drupal.t('Line @n of @total', { '@n': at + 1, '@total': rows.length });
         up.setAttribute('aria-disabled', String(at === 0));
         down.setAttribute('aria-disabled', String(at === rows.length - 1));
-        if (!reduceMotion() && svg.animate && by !== 'start') {
-          svg.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
-        }
       }
       if (by === 'step') {
         live.textContent = where.textContent + ': ' + spoken(map.lines[now].t);
       }
       if (by === 'step' || by === 'map' || by === 'drag') {
-        // Kept in sight in the sheet, which alone scrolls.
-        const row = rows[now].getBoundingClientRect();
+        // Kept in sight with its handwriting in the sheet, which alone
+        // scrolls. Not when pointed at: the lines would slide under the
+        // pointer and choose another.
+        const top = rows[now].getBoundingClientRect().top;
+        const bottom = hand.getBoundingClientRect().bottom;
         const room = sheet.getBoundingClientRect();
-        if (row.top < room.top + 16 || row.bottom > room.bottom - 16) {
-          sheet.scrollBy({ top: row.top - room.top - (room.height - row.height) / 2, behavior: by === 'drag' || reduceMotion() ? 'auto' : 'smooth' });
+        if (top < room.top + 16 || bottom > room.bottom - 16) {
+          sheet.scrollBy({ top: top - room.top - (room.height - (bottom - top)) / 2, behavior: by === 'drag' || reduceMotion() ? 'auto' : 'smooth' });
         }
       }
     };
     // Pointing chooses after a moment, so a pointer crossing the sheet on
-    // its way to the strip doesn't change the line.
+    // its way to the buttons doesn't change the line. The handwriting isn't
+    // a line: pointing at it keeps the line it belongs to.
     let wait = 0;
     sheet.addEventListener('pointerover', (event) => {
       const row = event.target.closest('.pf-manuscript__line');

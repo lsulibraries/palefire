@@ -2,6 +2,8 @@
 
 Every change, newest first. The newest also appear in README.md.
 
+- **2026-12-17:** Combined Search: Scholarly Repository results whose description is only a number (“1”) show their keywords, or nothing, instead. In the `palefire_search` update.
+
 - **2026-12-17:** Combined Search: source tags on the list also show for items added from a page of one source, which has no sections to name it: the source ticked in the filters is read instead.
 
 - **2026-12-17:** Combined Search: each item on the list, and on a list shared with you, has a tag for its source (Catalog, Research Guide, Discovery). It’s kept with the item as `pf.from`, which nothing else reads. An item added before this gets its tag when it next shows in results.

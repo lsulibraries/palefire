@@ -2632,6 +2632,11 @@ HTML),
 <li>[feature] A short video can play inside an exhibition’s text. It loads only when someone presses play.</li>
 </ul>
 HTML),
+  $text('Fri Dec 18: Handwriting under its line', <<<'HTML'
+<ul>
+<li>[design] Reading a manuscript as type, the chosen line’s handwriting now opens right under it, and the rest of the page dims, so the two are side by side. It was in a strip below the page.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------
