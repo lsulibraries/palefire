@@ -16,6 +16,7 @@ use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
+use Drupal\palefire\FacultyFellows;
 use Drupal\palefire\PageReview;
 use Drupal\palefire\ResearchFigures;
 use Drupal\palefire\StaffDirectory;
@@ -1064,11 +1065,18 @@ class PalefireHooks {
    * Empty for a family of one. This one's button and canvas go back to its
    * start (#main-content, "Back to the start", an up arrow: top), not to
    * the page the reader is already on.
+   *
+   * An exhibition of a Faculty Fellow's students' work closes on the
+   * Faculty Fellows band, opened on that fellow, instead
+   * (FacultyFellows::forExhibition()).
    */
   private function exhibitEnd(NodeInterface $node): array {
     $cache = CacheableMetadata::createFromObject($node);
     $family = self::exhibitFamily($node, $cache);
-    $count = count($family['items']);
+    $fellows = class_exists(FacultyFellows::class)
+      ? FacultyFellows::forExhibition(\Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id()))
+      : NULL;
+    $count = $fellows ? 0 : count($family['items']);
     $others = [];
     if ($count > 1) {
       // All the cards’ counts in one walk (exhibitionTallies()).
@@ -1086,6 +1094,7 @@ class PalefireHooks {
     $render = [];
     $cache->applyTo($render);
     return [
+      'fellows' => $fellows,
       'others' => $others,
       'start' => $others ? $family['index'] : 0,
       'parent' => $family['parent'],

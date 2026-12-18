@@ -1141,6 +1141,50 @@ $pf-opener-moving: 'html[data-pf-mode="exhibition"]:not(.pf-a11y-motion) #{$pf-o
   padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
 }
 
+// A fellow's exhibition closes on the Faculty Fellows band (_fellows-band.scss)
+// on the page's column.
+.pf-exhibit-end__fellows {
+  margin-inline: max(var(--pf-section-pad-inline, 1.25rem), (100% - 1280px) / 2);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+// Text in an exhibition's entry: a table fits the column (the object view's
+// panel is narrow) rather than scrolling in it, and a video (ExhibitVideo)
+// keeps its own proportions.
+html[data-pf-mode="exhibition"] .pf-guide-prose {
+  table {
+    min-width: 0;
+    margin-bottom: 1.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(th, td, caption) {
+    padding: .5rem .625rem;
+    overflow-wrap: break-word;
+  }
+
+  // Four columns fit a 320px screen.
+  @media (max-width: 35.98rem) {
+    :is(th, td) {
+      padding-inline: .3rem;
+    }
+
+    thead th {
+      letter-spacing: 0;
+    }
+  }
+}
+
+.pf-exhibit-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 40rem);
+  margin-block: .75rem 1rem;
+  background: var(--pf-guide-surface, transparent);
+}
+
 .pf-exhibit-end__back {
   display: flex;
   flex-wrap: wrap;

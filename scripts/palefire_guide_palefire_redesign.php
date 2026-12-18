@@ -2625,6 +2625,13 @@ HTML),
 <li>[design] The Upcoming events list under the search on the Special Collections homepage is hidden for now. The events are still in the library calendar, and one switch in the theme brings the list back.</li>
 </ul>
 HTML),
+  $text('Thu Dec 17: Old South Baton Rouge, an exhibition of student work', <<<'HTML'
+<ul>
+<li>[feature] Three projects on Old South Baton Rouge by architecture students in William Hunter’s ARCH 5000 studio are now built as an online exhibition of ten galleries, with then-and-now pictures to compare. It stays unpublished until it has been reviewed.</li>
+<li>[feature] An exhibition of a Faculty Fellow’s student work ends on the Faculty Fellows carousel, opened on that fellow. The fellow’s card links to the work once the exhibition is published.</li>
+<li>[feature] A short video can play inside an exhibition’s text. It loads only when someone presses play.</li>
+</ul>
+HTML),
 ]);
 
 // Changes by week. ---------------------------------------------------------

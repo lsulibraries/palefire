@@ -31,6 +31,7 @@ use Drupal\palefire\ExhibitFieldGuide;
 use Drupal\palefire\ExhibitInterviews;
 use Drupal\palefire\ExhibitSources;
 use Drupal\palefire\ExhibitTimeline;
+use Drupal\palefire\ExhibitVideo;
 use Drupal\palefire\FacultyFellows;
 use Drupal\palefire\GlossaryTerms;
 use Drupal\palefire\InstagramStats;
@@ -3927,6 +3928,12 @@ function palefire_preprocess_paragraph__guide_text(array &$variables): void {
     $variables['content']['field_block_body']['#post_render'][] = [GlossaryTerms::class, 'mark'];
     $variables['content']['field_block_body']['#attached']['library'][] = 'palefire/glossary';
     $variables['content']['field_block_body']['#cache']['tags'] = Cache::mergeTags($variables['content']['field_block_body']['#cache']['tags'] ?? [], GlossaryTerms::cacheTags());
+  }
+  // In an exhibition, a paragraph that is only a link to one of the site's
+  // own MP4 files plays it there (ExhibitVideo).
+  $text_parent = $variables['paragraph']->getParentEntity();
+  if ($text_parent instanceof ParagraphInterface && in_array($text_parent->bundle(), ['exhibit_entry', 'exhibit_page'], TRUE) && class_exists(ExhibitVideo::class)) {
+    $variables['content']['field_block_body']['#post_render'][] = [ExhibitVideo::class, 'embed'];
   }
   // A link to a bird in Audubon's field guide becomes a ruled row with the
   // bird's names (ExhibitFieldGuide).

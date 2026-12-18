@@ -72,6 +72,10 @@ draws a data-driven block instead of text. The dispatch is in
 
 When you add a marker, add a row here.
 
+In an exhibition, a paragraph that is only a link to one of the site’s own MP4
+files plays it in place (`ExhibitVideo`); a JPEG of the same name beside it is
+the poster. A video with speech needs captions, which this does not add.
+
 ## Where to make a change
 
 | To change… | Look in |
@@ -112,7 +116,8 @@ parties. They are pulled on the server into Drupal State, or kept in the repo.
 | /v2/special ledger and cabinet figures | `data/special-ledger.json` | edited by hand |
 | /v2/special cabinet photos | Collection photo nodes (`field_cp_*`) | editors, in Drupal; `scripts/palefire_collection_photos_setup.php`, `_import.php`. A drawer with none uses `cabinet.photos` in the ledger file |
 | Quick Start Guides (/v2/special, /v2/oralhistory Research and Create) | Quick Start nodes (`field_qs_*`; Path, Stop, Screenshot paragraphs; shared stops in the Paragraphs Library), picked by a hero's or tab's `field_quick_start` | editors, in Drupal; `scripts/palefire_quick_start_setup.php`, `_import.php`. Until the theme reads the field, and when it is empty, `guide-request-paths.html.twig` and `landing.html.twig` draw their built-in guides |
-| Faculty fellows | `data/faculty-fellows.json` | edited by hand |
+| Faculty fellows | `data/faculty-fellows.json` | edited by hand. A fellow’s `work` that links to an exhibition here shows once that page is published (then `drush cr`), and the exhibition closes on the fellows band |
+| Old South Baton Rouge (ARCH 5000) exhibition | the students’ text and pictures, in a folder on the server (never in this repo) | `scripts/palefire_exhibit_arch_5000.php` |
 | Interviews, search showcase | `data/mossville-interviews.json`, `data/search-showcase.json` | build scripts |
 
 The nightly pulls run from the deploy user's crontab, between 5:00 and 5:35.

@@ -11,6 +11,11 @@
  * than the band's Enter, well below it, so it reads as the way out. _exhibition.scss
  * (.pf-exhibit-end), _exhibit-showcase.scss.
  *
+ * An exhibition of a Faculty Fellow's students' work closes on the Faculty
+ * Fellows band instead (includes/fellows-band.html.twig), opened on that
+ * fellow.
+ *
+ * - end.fellows: FacultyFellows::forExhibition(), or NULL.
  * - end.others: PalefireHooks::exhibitionCard() arrays, in the family's
  *   order. Empty when the family has one.
  * - end.start: this exhibition's place in them, the one shown first.
@@ -19,9 +24,13 @@
 #}
 <nav class="pf-exhibit-end" aria-labelledby="pf-exhibit-end-title">
   <h2 class="visually-hidden" id="pf-exhibit-end-title">
-    {{- end.others ? 'More from @parent'|t({'@parent': end.parent.title}) : 'Keep exploring'|t -}}
+    {{- end.fellows ? 'Faculty Fellows'|t : end.others ? 'More from @parent'|t({'@parent': end.parent.title}) : 'Keep exploring'|t -}}
   </h2>
-  {% if end.others %}
+  {% if end.fellows %}
+    <div class="pf-exhibit-end__fellows">
+      {% include '@palefire/includes/fellows-band.html.twig' with { fellows: end.fellows, id: 'pf-exhibit-end-fellows' } only %}
+    </div>
+  {% elseif end.others %}
     <div class="pf-showcase pf-exhibit-end__showcase" data-pf-showcase data-toc-skip>
       {% include '@palefire/includes/exhibit-carousel.html.twig' with {
         items: end.others,

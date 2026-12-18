@@ -12,7 +12,9 @@
  * button (else on the band). Back in Gallery from a List narrowed to a
  * year, the band shows that year.
  *
- * The view is remembered in this browser (localStorage, "pf-fellows-view").
+ * The view is remembered in this browser (localStorage, "pf-fellows-view"),
+ * except at the end of a fellow's own exhibition (data-pf-fellows-fixed),
+ * which always opens in Gallery, on that fellow.
  * Each change is announced politely. With reduced motion (the OS setting
  * or html.pf-a11y-motion) nothing fades or glides. Without this script the
  * bar stays hidden, the newest cohort's band shows and the list follows it.
@@ -206,7 +208,7 @@
 
     bar.hidden = false;
     root.classList.add('is-ready');
-    if (store.get() === 'list') {
+    if (store.get() === 'list' && !root.hasAttribute('data-pf-fellows-fixed')) {
       setView('list', true);
     }
     else {

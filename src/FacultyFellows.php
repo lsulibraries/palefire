@@ -25,7 +25,10 @@ namespace Drupal\palefire;
  * collection, else the course), and plate, a type plate in place of a
  * cover: the course's subject and number set large on the cohort's color.
  * The button goes to the most real thing the fellow has: the students'
- * work, else the collection; with neither there is no button.
+ * work, else the collection; with neither there is no button. Work that is
+ * an exhibition here (https://lib.lsu.edu/v2/…) counts once its page is
+ * published (work()), and that exhibition closes on the band, opened on
+ * its fellow (forExhibition(), includes/exhibit-end.html.twig).
  *
  * The file ships with the theme: a change shows after drush cr.
  */
@@ -49,7 +52,9 @@ final class FacultyFellows {
    * @return array|null
    *   - cohorts: newest first, each: key (the year it began), label
    *     ("2026–27"), current (the newest), tone (0–3, the plate color:
-   *     the year mod 4, so a cohort keeps its color), count, items (cards).
+   *     the year mod 4, so a cohort keeps its color), count, items (cards),
+   *     shown (the one the band opens on: the newest), start (the card it
+   *     opens on: 0).
    *   - rows: every fellow for the list, newest cohort first: name,
    *     cohort (key), label, current, department, course, classes, work
    *     (label, url) or NULL, index (its place in its cohort's band).
@@ -95,7 +100,7 @@ final class FacultyFellows {
       $items = [];
       foreach ($list as $index => $fellow) {
         $items[] = self::card($fellow, $label, $current, $index === 0);
-        $work = self::link($fellow['work'] ?? NULL, 'label');
+        $work = self::work($fellow);
         $rows[] = [
           'name' => trim((string) $fellow['name']),
           'cohort' => $year,
@@ -116,10 +121,74 @@ final class FacultyFellows {
         'tone' => $year % 4,
         'count' => count($items),
         'items' => $intro ? array_merge([$intro], $items) : $items,
+        'shown' => $current,
+        'start' => 0,
       ];
     }
 
     return ['cohorts' => $cohorts, 'rows' => $rows, 'total' => $total];
+  }
+
+  /**
+   * The band for an exhibition of a fellow's students' work, or NULL.
+   *
+   * The exhibition is a fellow's when the data file's "work" for them links
+   * to it. The band opens on that fellow's cohort and card, whose button
+   * goes back to the exhibition's start, as an exhibition's own card does
+   * in the exhibitions band (PalefireHooks::exhibitEnd()).
+   *
+   * @param string $alias
+   *   The exhibition's address ("/v2/…").
+   */
+  public static function forExhibition(string $alias): ?array {
+    $name = NULL;
+    foreach (self::data()['fellows'] ?? [] as $fellow) {
+      $work = self::link($fellow['work'] ?? NULL, 'label');
+      if ($work && self::localPath($work['url']) === $alias) {
+        $name = trim((string) ($fellow['name'] ?? ''));
+        break;
+      }
+    }
+    $band = $name ? self::band() : NULL;
+    if (!$band) {
+      return NULL;
+    }
+    foreach ($band['rows'] as $row) {
+      if ($row['name'] !== $name) {
+        continue;
+      }
+      foreach ($band['cohorts'] as &$cohort) {
+        $cohort['shown'] = $cohort['key'] === $row['cohort'];
+        if ($cohort['shown']) {
+          $cohort['start'] = $row['index'];
+          $cohort['items'][$row['index']] = [
+            'url' => '#main-content',
+            'cta' => (string) t('Back to the start'),
+            'top' => TRUE,
+          ] + $cohort['items'][$row['index']];
+        }
+      }
+      unset($cohort);
+      return $band + ['fixed' => TRUE];
+    }
+    return NULL;
+  }
+
+  /**
+   * The path of a link to this site's new pages ("/v2/…"), or ''.
+   */
+  private static function localPath(string $url): string {
+    return preg_match('#^https://lib\.lsu\.edu(/v2/[^?\#]+)#', $url, $m) ? rtrim($m[1], '/') : '';
+  }
+
+  /**
+   * A fellow's students' work, or NULL: an exhibition here only once its
+   * page is published, so the link never leads to a missing page.
+   */
+  private static function work(array $fellow): ?array {
+    $work = self::link($fellow['work'] ?? NULL, 'label');
+    $path = $work ? self::localPath($work['url']) : '';
+    return $path !== '' && !self::published($path) ? NULL : $work;
   }
 
   /**
@@ -203,7 +272,7 @@ final class FacultyFellows {
     $worked_with = array_filter(array_map('trim', (array) ($fellow['worked_with'] ?? [])));
     $summary = trim((string) ($fellow['summary'] ?? ''));
     $collection = self::link($fellow['collection'] ?? NULL, 'title');
-    $work = self::link($fellow['work'] ?? NULL, 'label');
+    $work = self::work($fellow);
 
     // The most real thing there is: what the students made, else the
     // collection (only with a link), else no button.

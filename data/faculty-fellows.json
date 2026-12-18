@@ -25,7 +25,10 @@
       "summary": "A design studio on segregation in Baton Rouge.",
       "worked_with": [],
       "collection": null,
-      "work": null
+      "work": {
+        "label": "Old South Baton Rouge",
+        "url": "https://lib.lsu.edu/v2/special/exhibitions/arch-5000"
+      }
     },
     {
       "name": "Touria Khannous",
